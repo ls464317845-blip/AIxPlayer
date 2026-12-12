@@ -1,7 +1,9 @@
+import 'dart:convert';
 import 'dart:io';
 
 import 'package:path/path.dart' as p;
 
+import '../../metadata/nfo_parser.dart';
 import '../../models/media_item.dart';
 import '../../models/source_config.dart';
 import '../media_source.dart';
@@ -85,35 +87,73 @@ class LocalFolderSource implements MediaSource {
     Set<String> seenUris,
   ) async {
     try {
-      await for (final entity in dir.list(followLinks: false)) {
+      final entities = await dir.list(followLinks: false).toList();
+      final siblingFiles = <String, File>{};
+      final subDirs = <Directory>[];
+      for (final entity in entities) {
         final base = p.basename(entity.path);
         if (base.startsWith('.')) continue;
-
         if (entity is Directory) {
-          await _walkDirectory(entity, out, seenUris);
+          subDirs.add(entity);
         } else if (entity is File) {
-          final ext = p.extension(base).toLowerCase();
-          if (!kSupportedVideoExtensions.contains(ext)) continue;
-          if (!seenUris.add(entity.path)) continue;
-          try {
-            final stat = await entity.stat();
-            final relativePath = p.relative(entity.path, from: _resolvedRootPath);
-            out.add(
-              MediaItem(
-                id: computeMediaId(id, relativePath),
-                sourceId: id,
-                sourceType: MediaSourceType.local,
-                relativePath: relativePath.replaceAll('\\', '/'),
-                title: p.basenameWithoutExtension(base),
-                uri: entity.path,
-                sizeBytes: stat.size,
-                updatedAt: stat.modified,
-              ),
-            );
-          } on FileSystemException {
-            // Skip unreadable entry without aborting the directory scan.
-          }
+          siblingFiles[base] = entity;
         }
+      }
+
+      for (final entry in siblingFiles.entries) {
+        final base = entry.key;
+        final file = entry.value;
+        final ext = p.extension(base).toLowerCase();
+        if (!kSupportedVideoExtensions.contains(ext)) continue;
+        if (!seenUris.add(file.path)) continue;
+        try {
+          final stat = await file.stat();
+          final relativePath = p.relative(file.path, from: _resolvedRootPath);
+
+          var title = p.basenameWithoutExtension(base);
+          var summary = '';
+          var tags = const <String>[];
+          final nfoName = NfoParser.findNfoFileName(base, siblingFiles.keys);
+          if (nfoName != null) {
+            final nfoFile = siblingFiles[nfoName];
+            if (nfoFile != null && (await nfoFile.length()) <= 512 * 1024) {
+              try {
+                final xml = await nfoFile.readAsString(encoding: utf8);
+                final parsed = NfoParser.parse(xml);
+                if (parsed.title.isNotEmpty) title = parsed.title;
+                summary = parsed.summary;
+                tags = parsed.tags;
+              } catch (_) {}
+            }
+          }
+
+          final posterName =
+              NfoParser.findPosterFileName(base, siblingFiles.keys);
+          final posterPath =
+              posterName != null ? siblingFiles[posterName]?.path : null;
+
+          out.add(
+            MediaItem(
+              id: computeMediaId(id, relativePath),
+              sourceId: id,
+              sourceType: MediaSourceType.local,
+              relativePath: relativePath.replaceAll('\\', '/'),
+              title: title,
+              uri: file.path,
+              sizeBytes: stat.size,
+              aiSummary: summary,
+              tags: tags,
+              thumbnailPath: posterPath,
+              updatedAt: stat.modified,
+            ),
+          );
+        } on FileSystemException {
+          // Skip unreadable entry without aborting the directory scan.
+        }
+      }
+
+      for (final sub in subDirs) {
+        await _walkDirectory(sub, out, seenUris);
       }
     } on FileSystemException {
       // Skip restricted subdirectory (e.g. Android/data or .tmfs).

@@ -1,8 +1,34 @@
 import 'dart:io';
+import 'dart:typed_data';
 
 import 'package:flutter/material.dart';
 import 'package:path/path.dart' as p;
 import 'package:path_provider/path_provider.dart';
+
+/// Saves downloaded poster bytes into `.nomedia` isolated `posters` cache dir.
+Future<String?> savePosterBytesToCache(String itemId, Uint8List bytes) async {
+  if (bytes.isEmpty) return null;
+  final supportDir = await getApplicationSupportDirectory();
+  final dir = Directory(p.join(supportDir.path, 'posters'));
+  if (!await dir.exists()) {
+    await dir.create(recursive: true);
+  }
+  final nomedia = File(p.join(dir.path, '.nomedia'));
+  if (!await nomedia.exists()) {
+    await nomedia.create();
+  }
+  final safeName = itemId.replaceAll(RegExp(r'[^a-zA-Z0-9_-]'), '_');
+  final file = File(p.join(dir.path, '$safeName.jpg'));
+  await file.writeAsBytes(bytes, flush: true);
+  return file.path;
+}
+
+/// Reads bytes from a local cached image file path, or returns `null`.
+Future<Uint8List?> readLocalImageBytes(String path) async {
+  final file = File(path);
+  if (!await file.exists()) return null;
+  return file.readAsBytes();
+}
 
 /// Copies user-picked image into app support directory so it persists safely.
 Future<String?> importCustomFavoriteIcon(String sourceFilePath) async {

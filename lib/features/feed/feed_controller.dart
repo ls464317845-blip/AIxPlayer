@@ -1,8 +1,10 @@
+import 'dart:async';
 import 'dart:math';
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../core/ai/hybrid_recommend_service.dart';
 import '../../core/models/media_item.dart';
 import '../../core/models/source_config.dart';
 import '../../core/providers/app_providers.dart';
@@ -15,7 +17,7 @@ enum FeedPlaybackMode {
   listLoop('列表循环'),
   singleLoop('单片循环'),
   shuffleNoRepeat('无重复随机'),
-  smartRecommend('本地推荐');
+  smartRecommend('智能推荐');
 
   const FeedPlaybackMode(this.label);
   final String label;
@@ -28,12 +30,14 @@ class FeedState {
     this.currentIndex = 0,
     this.playbackMode = FeedPlaybackMode.shuffleNoRepeat,
     this.isLoading = false,
+    this.aiRecommendReasons = const {},
   });
 
   final List<MediaItem> items;
   final int currentIndex;
   final FeedPlaybackMode playbackMode;
   final bool isLoading;
+  final Map<String, String> aiRecommendReasons;
 
   MediaItem? get currentItem =>
       items.isEmpty || currentIndex < 0 || currentIndex >= items.length
@@ -45,12 +49,14 @@ class FeedState {
     int? currentIndex,
     FeedPlaybackMode? playbackMode,
     bool? isLoading,
+    Map<String, String>? aiRecommendReasons,
   }) {
     return FeedState(
       items: items ?? this.items,
       currentIndex: currentIndex ?? this.currentIndex,
       playbackMode: playbackMode ?? this.playbackMode,
       isLoading: isLoading ?? this.isLoading,
+      aiRecommendReasons: aiRecommendReasons ?? this.aiRecommendReasons,
     );
   }
 }
@@ -60,6 +66,7 @@ class FeedState {
 class FeedController extends Notifier<FeedState> {
   final Random _rng = Random();
   List<MediaItem> _rawItems = const [];
+  CachedAiRecommendations? _aiCache;
   bool _hasAttemptedBootstrap = false;
 
   @override
@@ -116,6 +123,7 @@ class FeedController extends Notifier<FeedState> {
       excludeDisliked: true,
     );
     _rawItems = discovered;
+    _aiCache ??= await ref.read(hybridRecommendServiceProvider).readCache();
     final ordered = _applyOrder(discovered, state.playbackMode);
     var nextIndex = 0;
     if (focusItemId != null) {
@@ -128,7 +136,11 @@ class FeedController extends Notifier<FeedState> {
       items: ordered,
       currentIndex: nextIndex,
       isLoading: false,
+      aiRecommendReasons: _reasonsFromCache(_aiCache),
     );
+    if (state.playbackMode == FeedPlaybackMode.smartRecommend) {
+      unawaited(refreshAiRecommendations(force: false));
+    }
   }
 
   /// Sets the queue directly (e.g. when tapping a card inside Library) and
@@ -168,6 +180,53 @@ class FeedController extends Notifier<FeedState> {
       items: ordered,
       currentIndex: ordered.isEmpty ? 0 : nextIndex,
     );
+    if (mode == FeedPlaybackMode.smartRecommend) {
+      unawaited(refreshAiRecommendations(force: false));
+    }
+  }
+
+  /// Refreshes the 24h cached AI recommendation pool (returns number of picks).
+  /// When `force` is `false`, skips the LLM call if the local cache is < 24h old.
+  Future<int> refreshAiRecommendations({bool force = true}) async {
+    if (_rawItems.isEmpty) return 0;
+    final prefs = ref.read(appPreferencesProvider);
+    final service = ref.read(hybridRecommendServiceProvider);
+    final cache = await service.getOrRefreshAiRecommendations(
+      libraryItems: _rawItems,
+      llmConfig: prefs.llmConfig,
+      force: force,
+    );
+    if (cache == null) return 0;
+    _aiCache = cache;
+    final reasons = _reasonsFromCache(cache);
+    if (state.playbackMode == FeedPlaybackMode.smartRecommend && force) {
+      final current = state.currentItem;
+      final ordered = _applyOrder(
+        _rawItems,
+        FeedPlaybackMode.smartRecommend,
+        keepFirstId: current?.id,
+      );
+      final nextIndex = current == null
+          ? 0
+          : ordered
+              .indexWhere((e) => e.id == current.id)
+              .clamp(0, ordered.length - 1);
+      state = state.copyWith(
+        items: ordered,
+        currentIndex: ordered.isEmpty ? 0 : nextIndex,
+        aiRecommendReasons: reasons,
+      );
+    } else {
+      state = state.copyWith(aiRecommendReasons: reasons);
+    }
+    return reasons.length;
+  }
+
+  Map<String, String> _reasonsFromCache(CachedAiRecommendations? cache) {
+    if (cache == null || cache.entries.isEmpty) return const {};
+    return {
+      for (final entry in cache.entries.entries) entry.key: entry.value.reason,
+    };
   }
 
   Future<void> toggleFavorite(MediaItem item) async {
@@ -271,19 +330,14 @@ class FeedController extends Notifier<FeedState> {
         }
         break;
       case FeedPlaybackMode.smartRecommend:
-        // Local weighted score combining favorite, completionRate, playCount,
-        // and slight randomness so preferred items float up organically.
-        copy.sort((a, b) {
-          final scoreA = (a.isFavorite ? 3.0 : 0.0) +
-              a.completionRate * 2.0 +
-              min(a.playCount, 10) * 0.25 +
-              _rng.nextDouble();
-          final scoreB = (b.isFavorite ? 3.0 : 0.0) +
-              b.completionRate * 2.0 +
-              min(b.playCount, 10) * 0.25 +
-              _rng.nextDouble();
-          return scoreB.compareTo(scoreA);
-        });
+        final sorted = HybridRecommendService.sortRecommended(
+          copy,
+          aiCache: _aiCache,
+          rng: _rng,
+        );
+        copy
+          ..clear()
+          ..addAll(sorted);
         break;
     }
 

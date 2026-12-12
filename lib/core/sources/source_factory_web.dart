@@ -17,6 +17,12 @@ class MediaSourceRegistry {
     return _instances.putIfAbsent(config.id, () => MockWebSource(config));
   }
 
+  Future<String?> testSmbConnection(
+    SourceConfig config,
+    String password,
+  ) async =>
+      'Web 预览不支持 SMB 直连测试';
+
   Future<Stream<List<int>>?> openDownloadStream(
     SourceConfig config,
     MediaItem item,

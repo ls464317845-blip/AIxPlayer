@@ -381,4 +381,67 @@ void main() {
       expect(find.text('微信视频1'), findsOneWidget);
     },
   );
+
+  testWidgets(
+    'Library cycles 4 layout modes and Back exits multi-select mode without popping',
+    (WidgetTester tester) async {
+      final repo = InMemoryMediaStatsRepository();
+      await repo.upsertSource(
+        SourceConfig(
+          id: 'local_1',
+          name: '本机',
+          type: MediaSourceType.local,
+          rootPath: '/storage/emulated/0',
+          createdAt: DateTime(2026, 12, 1),
+        ),
+      );
+      await repo.upsertDiscoveredItems(const [
+        MediaItem(
+          id: 'vid_1',
+          sourceId: 'local_1',
+          sourceType: MediaSourceType.local,
+          relativePath: 'a.mp4',
+          title: '测试视频A',
+          uri: 'file:///a.mp4',
+          sizeBytes: 1024 * 1024,
+        ),
+      ]);
+
+      await tester.pumpWidget(
+        ProviderScope(
+          overrides: [
+            mediaStatsRepositoryProvider.overrideWithValue(repo),
+            thumbnailServiceProvider.overrideWithValue(_NoopThumbnailService()),
+          ],
+          child: MaterialApp(
+            locale: const Locale('zh'),
+            supportedLocales: AppLocalizations.supportedLocales,
+            localizationsDelegates: AppLocalizations.localizationsDelegates,
+            home: const LibraryPage(scope: LibraryScope.local),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      // Cycle: folder -> grid2 -> grid3 -> list
+      final toggle = find.byKey(const Key('library_browse_mode_toggle'));
+      await tester.tap(toggle); // grid2
+      await tester.pumpAndSettle();
+      await tester.tap(toggle); // grid3
+      await tester.pumpAndSettle();
+      await tester.tap(toggle); // list
+      await tester.pumpAndSettle();
+      expect(find.byKey(const ValueKey('list_vid_1')), findsOneWidget);
+
+      // Enter multi-select mode, then press Back -> exits selection mode
+      await tester.longPress(find.byKey(const ValueKey('list_vid_1')));
+      await tester.pumpAndSettle();
+      expect(find.byType(Checkbox), findsOneWidget);
+
+      await tester.binding.handlePopRoute();
+      await tester.pumpAndSettle();
+      expect(find.byType(Checkbox), findsNothing);
+      expect(find.byKey(const ValueKey('list_vid_1')), findsOneWidget);
+    },
+  );
 }

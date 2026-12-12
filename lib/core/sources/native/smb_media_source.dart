@@ -1,9 +1,11 @@
+import 'dart:convert';
 import 'dart:io';
 import 'dart:typed_data';
 
 import 'package:path/path.dart' as p;
 import 'package:smb_connect/smb_connect.dart';
 
+import '../../metadata/nfo_parser.dart';
 import '../../models/media_item.dart';
 import '../../models/source_config.dart';
 import '../media_source.dart';
@@ -63,6 +65,15 @@ class SmbMediaSource with SequentialBatchTrash implements MediaSource {
     return _connection!;
   }
 
+  /// Verifies host reachability, authentication, and share directory access.
+  Future<void> testConnection() async {
+    final conn = await _ensureConnected();
+    final rootFolder = await conn.file(_baseSmbPath);
+    if (!rootFolder.isExists) {
+      throw StateError('共享目录不存在或无访问权限：$_baseSmbPath');
+    }
+  }
+
   @override
   Future<List<MediaItem>> scanMedia() async {
     final conn = await _ensureConnected();
@@ -80,30 +91,66 @@ class SmbMediaSource with SequentialBatchTrash implements MediaSource {
     List<MediaItem> out,
   ) async {
     final entries = await conn.listFiles(folder);
+    final siblingFiles = <String, SmbFile>{};
+    final subDirs = <SmbFile>[];
     for (final entry in entries) {
       if (entry.name.startsWith('.') || entry.isHidden()) continue;
-      final rel = prefix.isEmpty ? entry.name : '$prefix/${entry.name}';
       if (entry.isDirectory()) {
-        await _walkFolder(conn, entry, rel, out);
+        subDirs.add(entry);
       } else if (entry.isFile()) {
-        final ext = p.extension(entry.name).toLowerCase();
-        if (!kSupportedVideoExtensions.contains(ext)) continue;
-        _fileCache[entry.path] = entry;
-        out.add(
-          MediaItem(
-            id: computeMediaId(id, rel),
-            sourceId: id,
-            sourceType: MediaSourceType.smb,
-            relativePath: rel,
-            title: p.basenameWithoutExtension(entry.name),
-            uri: entry.path,
-            sizeBytes: entry.size,
-            updatedAt: entry.lastModified > 0
-                ? DateTime.fromMillisecondsSinceEpoch(entry.lastModified)
-                : null,
-          ),
-        );
+        siblingFiles[entry.name] = entry;
       }
+    }
+
+    for (final entry in siblingFiles.values) {
+      final ext = p.extension(entry.name).toLowerCase();
+      if (!kSupportedVideoExtensions.contains(ext)) continue;
+      final rel = prefix.isEmpty ? entry.name : '$prefix/${entry.name}';
+      _fileCache[entry.path] = entry;
+
+      var title = p.basenameWithoutExtension(entry.name);
+      var summary = '';
+      var tags = const <String>[];
+      final nfoName = NfoParser.findNfoFileName(entry.name, siblingFiles.keys);
+      if (nfoName != null) {
+        final nfoEntry = siblingFiles[nfoName];
+        if (nfoEntry != null && nfoEntry.size > 0 && nfoEntry.size <= 512 * 1024) {
+          try {
+            final stream = await conn.openRead(nfoEntry, 0, nfoEntry.size);
+            final chunks = <int>[];
+            await for (final chunk in stream) {
+              chunks.addAll(chunk);
+            }
+            final xml = utf8.decode(chunks, allowMalformed: true);
+            final parsed = NfoParser.parse(xml);
+            if (parsed.title.isNotEmpty) title = parsed.title;
+            summary = parsed.summary;
+            tags = parsed.tags;
+          } catch (_) {}
+        }
+      }
+
+      out.add(
+        MediaItem(
+          id: computeMediaId(id, rel),
+          sourceId: id,
+          sourceType: MediaSourceType.smb,
+          relativePath: rel,
+          title: title,
+          uri: entry.path,
+          sizeBytes: entry.size,
+          aiSummary: summary,
+          tags: tags,
+          updatedAt: entry.lastModified > 0
+              ? DateTime.fromMillisecondsSinceEpoch(entry.lastModified)
+              : null,
+        ),
+      );
+    }
+
+    for (final sub in subDirs) {
+      final rel = prefix.isEmpty ? sub.name : '$prefix/${sub.name}';
+      await _walkFolder(conn, sub, rel, out);
     }
   }
 

@@ -3,14 +3,27 @@ import 'dart:typed_data';
 
 import 'package:http/http.dart' as http;
 
+import '../models/tag_category.dart';
+import '../storage/media_stats_repository.dart';
+
+const String _kEnvLlmBaseUrl = String.fromEnvironment('DEV_LLM_BASE_URL');
+const String _kEnvLlmModel = String.fromEnvironment('DEV_LLM_MODEL');
+const String _kEnvLlmApiKey = String.fromEnvironment('DEV_LLM_API_KEY');
+
 /// Configuration for a user-supplied (BYOK) local/LAN OpenAI-compatible LLM
 /// server such as Ollama, LM Studio, or vLLM.
 class LocalLlmConfig {
   const LocalLlmConfig({
-    this.baseUrl = 'http://192.168.1.100:11434/v1',
-    this.modelName = 'qwen2.5-vl:7b',
-    this.apiKey = '',
-  });
+    String? baseUrl,
+    String? modelName,
+    String? apiKey,
+  })  : baseUrl = baseUrl ??
+            (_kEnvLlmBaseUrl != ''
+                ? _kEnvLlmBaseUrl
+                : 'http://192.168.1.100:11434/v1'),
+        modelName = modelName ??
+            (_kEnvLlmModel != '' ? _kEnvLlmModel : 'qwen2.5-vl:7b'),
+        apiKey = apiKey ?? _kEnvLlmApiKey;
 
   final String baseUrl;
   final String modelName;
@@ -82,18 +95,25 @@ class LocalLlmClient {
   }
 
   /// Sends one or more extracted JPEG keyframes to a local multimodal model
-  /// and parses structured `{summary, tags}` JSON output.
+  /// and parses structured `{summary, tags}` JSON output, respecting
+  /// [classificationMode] and [allowedCategories].
   Future<AiTagResult> tagVideoKeyframes({
     required LocalLlmConfig config,
     required String title,
     required List<Uint8List> jpegFrames,
+    AiClassificationMode classificationMode = AiClassificationMode.preferExisting,
+    Map<String, List<String>> allowedCategories = const {},
   }) async {
     final uri = Uri.parse('${_normalizedBase(config.baseUrl)}/chat/completions');
+    final promptText = buildTagPrompt(
+      title: title,
+      classificationMode: classificationMode,
+      allowedCategories: allowedCategories,
+    );
     final contentParts = <Map<String, dynamic>>[
       {
         'type': 'text',
-        'text':
-            '请根据视频标题“$title”和抽帧画面，输出严格 JSON 格式：{"summary":"一句话中文简介","tags":["标签1","标签2","标签3"]}，不要输出多余说明。',
+        'text': promptText,
       },
       for (final frame in jpegFrames)
         {
@@ -125,7 +145,8 @@ class LocalLlmClient {
       );
     }
 
-    final decoded = jsonDecode(response.body) as Map<String, dynamic>;
+    final decoded =
+        jsonDecode(utf8.decode(response.bodyBytes)) as Map<String, dynamic>;
     final choices = decoded['choices'] as List<dynamic>? ?? const [];
     final rawText = choices.isNotEmpty
         ? ((choices.first as Map<String, dynamic>)['message']
@@ -133,7 +154,89 @@ class LocalLlmClient {
             .toString()
         : '';
 
-    return _parseTagResponse(rawText);
+    final parsed = _parseTagResponse(rawText);
+    return AiTagResult(
+      summary: parsed.summary,
+      tags: applyClassificationPolicy(
+        rawTags: parsed.tags,
+        mode: classificationMode,
+        allowedCategories: allowedCategories,
+      ),
+    );
+  }
+
+  /// Builds the prompt sent to the multimodal LLM according to
+  /// [classificationMode] and [allowedCategories].
+  static String buildTagPrompt({
+    required String title,
+    required AiClassificationMode classificationMode,
+    required Map<String, List<String>> allowedCategories,
+  }) {
+    final hasAllowed = allowedCategories.values.any((list) => list.isNotEmpty);
+    final taxonomyBuffer = StringBuffer();
+    if (hasAllowed) {
+      for (final entry in allowedCategories.entries) {
+        if (entry.value.isEmpty) continue;
+        taxonomyBuffer.writeln('【${entry.key}】：${entry.value.join('、')}');
+      }
+    }
+
+    return switch (classificationMode) {
+      AiClassificationMode.strict => hasAllowed
+          ? '请根据视频标题“$title”和抽帧画面，输出严格 JSON 格式：{"summary":"一句话中文简介","tags":["标签1","标签2"]}，不要输出多余说明。\n'
+              '重要规则：你必须严格只能从以下预设分类与标签中选择 1~3 个最匹配的标签，绝对禁止创造列表之外的新标签；若均不匹配请返回 "tags":[]。\n'
+              '可选分类与标签：\n$taxonomyBuffer'
+          : '请根据视频标题“$title”和抽帧画面，输出严格 JSON 格式：{"summary":"一句话中文简介","tags":[]}，不要输出多余说明。当前为严格限定模式且暂无预设标签，请勿生成任何标签。',
+      AiClassificationMode.preferExisting => hasAllowed
+          ? '请根据视频标题“$title”和抽帧画面，输出严格 JSON 格式：{"summary":"一句话中文简介","tags":["标签1","标签2","标签3"]}，不要输出多余说明。\n'
+              '归类规则：请优先从以下已有分类与标签中选择匹配的标签；仅当现有标签明显无法覆盖核心特征时，才可额外补充 1~2 个简短中文新标签。\n'
+              '已有分类与标签：\n$taxonomyBuffer'
+          : '请根据视频标题“$title”和抽帧画面，输出严格 JSON 格式：{"summary":"一句话中文简介","tags":["标签1","标签2","标签3"]}，不要输出多余说明。',
+      AiClassificationMode.free =>
+        '请根据视频标题“$title”和抽帧画面，输出严格 JSON 格式：{"summary":"一句话中文简介","tags":["标签1","标签2","标签3"]}，不要输出多余说明。',
+    };
+  }
+
+  /// Enforces [mode] on parsed model output tags:
+  /// - [AiClassificationMode.strict]: drops any tag not in [allowedCategories],
+  ///   preserving canonical casing.
+  /// - [AiClassificationMode.preferExisting]: normalizes casing for existing
+  ///   tags while retaining new suggestions.
+  /// - [AiClassificationMode.free]: sanitizes and deduplicates as-is.
+  static List<String> applyClassificationPolicy({
+    required List<String> rawTags,
+    required AiClassificationMode mode,
+    required Map<String, List<String>> allowedCategories,
+  }) {
+    final sanitized = sanitizeMediaTags(rawTags);
+    final canonicalByLower = <String, String>{};
+    for (final list in allowedCategories.values) {
+      for (final tag in sanitizeMediaTags(list)) {
+        canonicalByLower.putIfAbsent(tag.toLowerCase(), () => tag);
+      }
+    }
+
+    if (mode == AiClassificationMode.strict) {
+      if (canonicalByLower.isEmpty) return const [];
+      final filtered = <String>[];
+      for (final tag in sanitized) {
+        final match = canonicalByLower[tag.toLowerCase()];
+        if (match != null) {
+          filtered.add(match);
+        }
+      }
+      return sanitizeMediaTags(filtered);
+    }
+
+    if (mode == AiClassificationMode.preferExisting &&
+        canonicalByLower.isNotEmpty) {
+      final normalized = sanitized
+          .map((t) => canonicalByLower[t.toLowerCase()] ?? t)
+          .toList(growable: false);
+      return sanitizeMediaTags(normalized);
+    }
+
+    return sanitized;
   }
 
   /// Runs batch tagging sequentially with a mandatory [batchDelay] between
@@ -176,5 +279,319 @@ class LocalLlmClient {
       } catch (_) {}
     }
     return AiTagResult(summary: raw.trim(), tags: const []);
+  }
+
+  /// Uses the configured LLM to design a two-tier category -> tags template
+  /// tailored to [libraryDescription] and optional [sampleTitles]/[sampleTags].
+  Future<List<TagCategory>> generateTaxonomyTemplate({
+    required LocalLlmConfig config,
+    required String libraryDescription,
+    List<String> sampleTags = const [],
+    List<String> sampleTitles = const [],
+  }) async {
+    final uri = Uri.parse('${_normalizedBase(config.baseUrl)}/chat/completions');
+    final contextParts = <String>[];
+    if (libraryDescription.trim().isNotEmpty) {
+      contextParts.add('用户库描述：${libraryDescription.trim()}');
+    }
+    if (sampleTags.isNotEmpty) {
+      contextParts.add('现有参考标签：${sampleTags.take(25).join('、')}');
+    }
+    if (sampleTitles.isNotEmpty) {
+      contextParts.add('部分视频标题：${sampleTitles.take(15).join('；')}');
+    }
+    final prompt =
+        '请为视频媒体库设计一套清晰的“分类组 → 标签”两级管理模板。\n'
+        '${contextParts.isEmpty ? '请设计通用且实用的影视/短视频分类方案。' : contextParts.join('\n')}\n'
+        '要求：\n'
+        '1. 输出 3~5 个常用分类组，每组包含 4~8 个简短中文标签。\n'
+        '2. 必须严格输出合法 JSON，格式如下，不要输出任何额外说明：\n'
+        '{"categories":[{"name":"题材","tags":["动作","科幻","悬疑"]}]}';
+
+    final response = await _http
+        .post(
+          uri,
+          headers: _headers(config.apiKey),
+          body: jsonEncode({
+            'model': config.modelName,
+            'temperature': 0.3,
+            'messages': [
+              {'role': 'user', 'content': prompt},
+            ],
+          }),
+        )
+        .timeout(const Duration(seconds: 60));
+
+    if (response.statusCode < 200 || response.statusCode >= 300) {
+      throw http.ClientException(
+        'LLM error HTTP ${response.statusCode}: ${response.body}',
+        uri,
+      );
+    }
+
+    final decoded =
+        jsonDecode(utf8.decode(response.bodyBytes)) as Map<String, dynamic>;
+    final choices = decoded['choices'] as List<dynamic>? ?? const [];
+    final rawText = choices.isNotEmpty
+        ? ((choices.first as Map<String, dynamic>)['message']
+                as Map<String, dynamic>)['content']
+            .toString()
+        : '';
+
+    return parseGeneratedCategories(rawText);
+  }
+
+  /// Parses `{"categories":[{"name":"...","tags":[...]}]}` into [TagCategory]s.
+  static List<TagCategory> parseGeneratedCategories(String raw) {
+    final start = raw.indexOf('{');
+    final end = raw.lastIndexOf('}');
+    if (start == -1 || end <= start) return const [];
+    try {
+      final obj =
+          jsonDecode(raw.substring(start, end + 1)) as Map<String, dynamic>;
+      final rawCats = obj['categories'];
+      if (rawCats is! List) return const [];
+      final result = <TagCategory>[];
+      final seenNames = <String>{};
+      for (var i = 0; i < rawCats.length; i++) {
+        final item = rawCats[i];
+        if (item is! Map) continue;
+        final name = (item['name'] ?? '').toString().trim();
+        if (name.isEmpty ||
+            name == TagTaxonomy.ungroupedName ||
+            !seenNames.add(name.toLowerCase())) {
+          continue;
+        }
+        final rawTags = item['tags'];
+        final tags = rawTags is List
+            ? sanitizeMediaTags(rawTags.map((e) => e.toString()))
+            : const <String>[];
+        final color = TagTaxonomy
+            .paletteColors[result.length % TagTaxonomy.paletteColors.length];
+        result.add(
+          TagCategory(
+            id: 'cat_ai_${DateTime.now().microsecondsSinceEpoch}_$i',
+            name: name,
+            colorValue: color,
+            aiEnabled: true,
+            tags: tags,
+          ),
+        );
+      }
+      return List<TagCategory>.unmodifiable(result);
+    } catch (_) {
+      return const [];
+    }
+  }
+
+  /// Parses a natural-language video search query into structured filter &
+  /// semantic expansion JSON using the configured LLM.
+  Future<Map<String, dynamic>> parseSearchIntent({
+    required LocalLlmConfig config,
+    required String query,
+    Map<String, List<String>> availableCategories = const {},
+  }) async {
+    final uri = Uri.parse('${_normalizedBase(config.baseUrl)}/chat/completions');
+    final catBuffer = StringBuffer();
+    for (final entry in availableCategories.entries) {
+      if (entry.value.isEmpty) continue;
+      catBuffer.writeln('【${entry.key}】：${entry.value.join('、')}');
+    }
+
+    final prompt =
+        '你是一个本地视频库语义搜片助手。请将用户的自然语言搜片需求解析为结构化检索条件，并扩展 2~6 个相关近义词/场景词。\n'
+        '用户需求：“$query”\n'
+        '${catBuffer.isNotEmpty ? '现有分类与标签：\n$catBuffer' : ''}'
+        '请严格输出合法 JSON，不要输出多余说明：\n'
+        '{"keywords":["关键词1","近义词2"],"tags":["匹配的标签"],"favoritesOnly":null,"sourceType":null,"minDurationMinutes":null,"maxDurationMinutes":null,"recentDays":null,"sort":"relevance"}\n'
+        '说明：favoritesOnly 为 true/false/null；sourceType 为 "local"/"network"/null；sort 可选 "relevance"/"newest"/"mostPlayed"/"longest"。';
+
+    final response = await _http
+        .post(
+          uri,
+          headers: _headers(config.apiKey),
+          body: jsonEncode({
+            'model': config.modelName,
+            'temperature': 0.1,
+            'messages': [
+              {'role': 'user', 'content': prompt},
+            ],
+          }),
+        )
+        .timeout(const Duration(seconds: 20));
+
+    if (response.statusCode < 200 || response.statusCode >= 300) {
+      throw http.ClientException(
+        'LLM search intent error HTTP ${response.statusCode}',
+        uri,
+      );
+    }
+
+    final decoded =
+        jsonDecode(utf8.decode(response.bodyBytes)) as Map<String, dynamic>;
+    final choices = decoded['choices'] as List<dynamic>? ?? const [];
+    final rawText = choices.isNotEmpty
+        ? ((choices.first as Map<String, dynamic>)['message']
+                as Map<String, dynamic>)['content']
+            .toString()
+        : '';
+    return _extractJsonObject(rawText);
+  }
+
+  /// Uses the configured LLM to semantically rerank candidate videos and
+  /// explain why each matches [query].
+  Future<List<({String id, String reason})>> rerankSearchCandidates({
+    required LocalLlmConfig config,
+    required String query,
+    required List<({String id, String title, String summary, List<String> tags})>
+        candidates,
+  }) async {
+    if (candidates.isEmpty) return const [];
+    final uri = Uri.parse('${_normalizedBase(config.baseUrl)}/chat/completions');
+    final listJson = jsonEncode([
+      for (final c in candidates.take(25))
+        {
+          'id': c.id,
+          'title': c.title,
+          if (c.summary.isNotEmpty) 'summary': c.summary,
+          if (c.tags.isNotEmpty) 'tags': c.tags,
+        },
+    ]);
+
+    final prompt =
+        '用户想找：“$query”\n'
+        '以下是候选视频元数据列表：\n$listJson\n'
+        '请挑选真正符合用户描述的视频，按匹配度从高到低排序，并为每个视频写一句简短中文命中理由（15字以内）。\n'
+        '严格输出合法 JSON：{"matches":[{"id":"视频id","reason":"命中理由"}]}，不要输出多余说明。';
+
+    final response = await _http
+        .post(
+          uri,
+          headers: _headers(config.apiKey),
+          body: jsonEncode({
+            'model': config.modelName,
+            'temperature': 0.1,
+            'messages': [
+              {'role': 'user', 'content': prompt},
+            ],
+          }),
+        )
+        .timeout(const Duration(seconds: 25));
+
+    if (response.statusCode < 200 || response.statusCode >= 300) {
+      throw http.ClientException(
+        'LLM rerank error HTTP ${response.statusCode}',
+        uri,
+      );
+    }
+
+    final decoded =
+        jsonDecode(utf8.decode(response.bodyBytes)) as Map<String, dynamic>;
+    final choices = decoded['choices'] as List<dynamic>? ?? const [];
+    final rawText = choices.isNotEmpty
+        ? ((choices.first as Map<String, dynamic>)['message']
+                as Map<String, dynamic>)['content']
+            .toString()
+        : '';
+
+    final obj = _extractJsonObject(rawText);
+    final rawMatches = obj['matches'];
+    if (rawMatches is! List) return const [];
+    final results = <({String id, String reason})>[];
+    for (final m in rawMatches) {
+      if (m is! Map) continue;
+      final id = (m['id'] ?? '').toString().trim();
+      final reason = (m['reason'] ?? '').toString().trim();
+      if (id.isNotEmpty) {
+        results.add((id: id, reason: reason));
+      }
+    }
+    return results;
+  }
+
+  /// Picks up to 15 recommended video IDs with concise reasons from a compact
+  /// candidate pool based on [topPreferredTags]. Designed to use minimal tokens
+  /// and pair with a 24h local cache.
+  Future<List<({String id, String reason})>> recommendFromCandidates({
+    required LocalLlmConfig config,
+    required List<String> topPreferredTags,
+    required List<({String id, String title, String summary, List<String> tags})>
+        candidates,
+  }) async {
+    if (candidates.isEmpty) return const [];
+    final uri = Uri.parse('${_normalizedBase(config.baseUrl)}/chat/completions');
+    final compactCandidates = jsonEncode([
+      for (final c in candidates.take(40))
+        {
+          'id': c.id,
+          't': c.title,
+          if (c.tags.isNotEmpty) 'g': c.tags.take(4).toList(),
+          if (c.summary.isNotEmpty)
+            's': c.summary.length > 36
+                ? c.summary.substring(0, 36)
+                : c.summary,
+        },
+    ]);
+
+    final prompt =
+        '用户偏好标签：${topPreferredTags.isEmpty ? '暂无明显偏好，选精彩有趣的' : topPreferredTags.take(10).join('、')}\n'
+        '候选池：$compactCandidates\n'
+        '请挑选最多 15 部最值得推荐的视频，返回严格 JSON（reason 控制在 12 字内）：\n'
+        '{"picks":[{"id":"视频id","reason":"推荐理由"}]}';
+
+    final response = await _http
+        .post(
+          uri,
+          headers: _headers(config.apiKey),
+          body: jsonEncode({
+            'model': config.modelName,
+            'temperature': 0.3,
+            'messages': [
+              {'role': 'user', 'content': prompt},
+            ],
+          }),
+        )
+        .timeout(const Duration(seconds: 25));
+
+    if (response.statusCode < 200 || response.statusCode >= 300) {
+      throw http.ClientException(
+        'LLM recommend error HTTP ${response.statusCode}',
+        uri,
+      );
+    }
+
+    final decoded =
+        jsonDecode(utf8.decode(response.bodyBytes)) as Map<String, dynamic>;
+    final choices = decoded['choices'] as List<dynamic>? ?? const [];
+    final rawText = choices.isNotEmpty
+        ? ((choices.first as Map<String, dynamic>)['message']
+                as Map<String, dynamic>)['content']
+            .toString()
+        : '';
+
+    final obj = _extractJsonObject(rawText);
+    final rawPicks = obj['picks'];
+    if (rawPicks is! List) return const [];
+    final results = <({String id, String reason})>[];
+    for (final p in rawPicks) {
+      if (p is! Map) continue;
+      final id = (p['id'] ?? '').toString().trim();
+      final reason = (p['reason'] ?? '').toString().trim();
+      if (id.isNotEmpty) {
+        results.add((id: id, reason: reason));
+      }
+    }
+    return results;
+  }
+
+  static Map<String, dynamic> _extractJsonObject(String raw) {
+    final start = raw.indexOf('{');
+    final end = raw.lastIndexOf('}');
+    if (start == -1 || end <= start) return const {};
+    try {
+      final decoded = jsonDecode(raw.substring(start, end + 1));
+      if (decoded is Map<String, dynamic>) return decoded;
+    } catch (_) {}
+    return const {};
   }
 }

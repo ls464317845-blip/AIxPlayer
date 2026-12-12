@@ -143,3 +143,16 @@ Set-Location <repo_root>
 9. **带 `SnackBarAction` 的提示必须显式设置 `persist: false`**
    - Flutter 3.35+ 中 `SnackBar` 默认 `persist = persist ?? action != null`；在 `ScaffoldMessengerState` 中只要 `snackBar.persist == true` 就会在超时回调里直接 `return`，导致带有「撤销」等 `SnackBarAction` 的提示永久常驻不消失。
    - 所有瞬态反馈统一通过 `lib/core/ui/quick_snackbar.dart` 的 `showQuickFeedbackSnackBar` 弹出（显式传入 `persist: false` 与 `duration: kQuickUndoDuration` 等，并先清理排队中的旧 SnackBar），避免切 Tab 或无障碍模式下残留不消。
+10. **弹窗 `TextEditingController` 严禁在 `showDialog` 返回后立即同步销毁**
+   - `showDialog` 关闭时存在退出过渡动画，若在 `await showDialog(...)` 之后立即调用 `controller.dispose()`，仍处于退出动画中的 `TextField` 会触发 `'_dependents.isEmpty': is not true` 崩溃。所有带输入框的弹窗需封装为独立 `StatefulWidget`，并在 `State.dispose()` 中销毁控制器。
+
+---
+
+## 5. 近期增量功能模块速查 (Recent Feature Modules)
+
+- **分类与标签体系**：`lib/core/models/tag_category.dart`（两级分类模型、`AiClassificationMode` 策略、4 套内置模板、批量输入解析）+ `lib/features/library/tag_category_manager_page.dart`（「分类组 / 标签库」双 Tab、批量创建、AI 建模板、合并与清理）。
+- **混合元数据刮削**：`lib/core/metadata/`（`nfo_parser.dart` 兼容 Kodi/Emby/MDCx `.nfo`、`tmdb_scraper_client.dart`、`hybrid_metadata_service.dart`）。
+- **AI 语义搜片**：`lib/core/ai/ai_video_search_service.dart` + `lib/features/library/ai_search_sheet.dart`（自然语言意图解析 + 本地离线回退 + 跨库联合检索 + 命中理由 + 一键连播队列），集成于 `LibraryPage` 顶部居中全宽展开搜索栏。
+- **混合推荐引擎**：`lib/core/ai/hybrid_recommend_service.dart`（本地 0 Token 偏好算分 + 24h 本地缓存 AI 推荐池），接入 `FeedController` (`FeedPlaybackMode.smartRecommend`) 并在 `FeedPage` 展示轻量推荐理由徽标。
+- **观影统计与体验优化**：`lib/features/settings/viewing_stats_page.dart`（累计时长/完播率/分类标签偏好报告）；竖屏清屏单击优先暂停并唤醒控件；网络缓冲 ≥ 5s 或 ≥ 2 次提示预估流畅网速；`PlaybackOptionsSheet` 支持顶部下拉手势收起。
+- **4 种媒体库布局与重复清理**：`LibraryBrowseMode`（`folder` / `grid2` / `grid3` / `list`）分库持久化；多选模式支持系统返回键先退出多选；`lib/core/storage/duplicate_video_finder.dart` + `ColdCleanupSheet`（「冷门大文件 / 重复视频」双 Tab、默认 0 预选、强制二次确认）。

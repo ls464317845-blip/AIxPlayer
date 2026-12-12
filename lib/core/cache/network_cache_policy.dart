@@ -107,6 +107,7 @@ extension NetworkCacheMaxSizeX on NetworkCacheMaxSize {
 
 /// Lifecycle state of a single network video cache download task.
 enum CacheTaskStatus {
+  queued,
   downloading,
   completed,
   failed,
@@ -150,7 +151,8 @@ class NetworkCacheTaskInfo {
   final DateTime? createdAt;
   final DateTime? updatedAt;
 
-  bool get isActive => status == CacheTaskStatus.downloading;
+  bool get isActive =>
+      status == CacheTaskStatus.downloading || status == CacheTaskStatus.queued;
 
   double? get progress =>
       totalBytes > 0 ? (receivedBytes / totalBytes).clamp(0.0, 1.0) : null;

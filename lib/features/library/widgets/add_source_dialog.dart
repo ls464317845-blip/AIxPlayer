@@ -27,11 +27,14 @@ class AddSourceDialog extends StatefulWidget {
     this.initialConfig,
     this.defaultType = MediaSourceType.local,
     this.lockType = false,
+    this.onTestSmbConnection,
   });
 
   final SourceConfig? initialConfig;
   final MediaSourceType defaultType;
   final bool lockType;
+  final Future<String?> Function(SourceConfig config, String password)?
+      onTestSmbConnection;
 
   @override
   State<AddSourceDialog> createState() => _AddSourceDialogState();
@@ -47,8 +50,51 @@ class _AddSourceDialogState extends State<AddSourceDialog> {
   late final TextEditingController _userCtrl;
   final _passCtrl = TextEditingController();
   late final TextEditingController _domainCtrl;
+  bool _testing = false;
+  String? _testStatus;
+  bool _testSuccess = false;
 
   bool get _isEditing => widget.initialConfig != null;
+
+  Future<void> _runConnectionTest() async {
+    final host = _hostCtrl.text.trim();
+    final share = _shareCtrl.text.trim();
+    if (host.isEmpty || share.isEmpty || widget.onTestSmbConnection == null) {
+      setState(() {
+        _testStatus = '请先填写主机地址和共享名';
+        _testSuccess = false;
+      });
+      return;
+    }
+    setState(() {
+      _testing = true;
+      _testStatus = '正在测试连接…';
+      _testSuccess = false;
+    });
+    final cfg = SourceConfig(
+      id: widget.initialConfig?.id ?? 'test_smb',
+      name: _nameCtrl.text.trim().isEmpty ? '$host/$share' : _nameCtrl.text.trim(),
+      type: MediaSourceType.smb,
+      host: host,
+      port: int.tryParse(_portCtrl.text.trim()) ?? 445,
+      shareName: share,
+      rootPath: _pathCtrl.text.trim(),
+      username: _userCtrl.text.trim(),
+      domain: _domainCtrl.text.trim(),
+    );
+    final error = await widget.onTestSmbConnection!(cfg, _passCtrl.text);
+    if (!mounted) return;
+    setState(() {
+      _testing = false;
+      if (error == null) {
+        _testSuccess = true;
+        _testStatus = '连接成功，共享目录可访问';
+      } else {
+        _testSuccess = false;
+        _testStatus = '连接失败：$error';
+      }
+    });
+  }
 
   @override
   void initState() {
@@ -362,12 +408,37 @@ class _AddSourceDialogState extends State<AddSourceDialog> {
                     border: OutlineInputBorder(),
                   ),
                 ),
+                if (_testStatus != null) ...[
+                  const SizedBox(height: 10),
+                  Text(
+                    _testStatus!,
+                    style: TextStyle(
+                      fontSize: 12.5,
+                      color: _testSuccess
+                          ? Colors.green
+                          : Theme.of(context).colorScheme.error,
+                    ),
+                  ),
+                ],
               ],
             ],
           ),
         ),
       ),
       actions: [
+        if (_type == MediaSourceType.smb && widget.onTestSmbConnection != null)
+          TextButton.icon(
+            key: const Key('add_source_test_connection'),
+            onPressed: _testing ? null : _runConnectionTest,
+            icon: _testing
+                ? const SizedBox(
+                    width: 14,
+                    height: 14,
+                    child: CircularProgressIndicator(strokeWidth: 2),
+                  )
+                : const Icon(Icons.network_check_rounded, size: 17),
+            label: const Text('测试连接'),
+          ),
         TextButton(
           onPressed: () => Navigator.of(context).pop(),
           child: const Text('取消'),

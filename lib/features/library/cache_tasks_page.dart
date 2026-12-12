@@ -209,6 +209,7 @@ class _CacheTaskCard extends StatelessWidget {
     final accent = Theme.of(context).colorScheme.primary;
     final pct = task.progress;
     final statusLabel = switch (task.status) {
+      CacheTaskStatus.queued => '排队等待中…',
       CacheTaskStatus.downloading => pct != null
           ? '${_formatBytes(task.receivedBytes)} / ${_formatBytes(task.totalBytes)} · ${(pct * 100).toStringAsFixed(0)}%'
           : '已下载 ${_formatBytes(task.receivedBytes)}…',
@@ -231,6 +232,7 @@ class _CacheTaskCard extends StatelessWidget {
               children: [
                 Icon(
                   switch (task.status) {
+                    CacheTaskStatus.queued => Icons.hourglass_top_rounded,
                     CacheTaskStatus.downloading => Icons.downloading_rounded,
                     CacheTaskStatus.completed => Icons.check_circle_rounded,
                     CacheTaskStatus.cancelled => Icons.cancel_outlined,
@@ -238,6 +240,7 @@ class _CacheTaskCard extends StatelessWidget {
                   },
                   size: 19,
                   color: switch (task.status) {
+                    CacheTaskStatus.queued => tokens.mutedText,
                     CacheTaskStatus.downloading => accent,
                     CacheTaskStatus.completed => Colors.green,
                     CacheTaskStatus.cancelled => tokens.mutedText,

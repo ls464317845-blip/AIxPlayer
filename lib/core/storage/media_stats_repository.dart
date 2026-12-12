@@ -84,6 +84,12 @@ abstract interface class MediaStatsRepository {
     required List<String> tags,
   });
 
+  /// Updates the cached or sidecar poster [thumbnailPath] for [itemId].
+  Future<void> updateThumbnailPath({
+    required String itemId,
+    required String thumbnailPath,
+  });
+
   /// Permanently removes a media item record from local DB.
   Future<void> removeItem(String itemId);
 
@@ -109,4 +115,25 @@ abstract interface class MediaStatsRepository {
     int maxPlayCount = 0,
     int minSizeBytes = 0,
   });
+
+  /// Returns a map of `tagName -> non-trashed item count`.
+  Future<Map<String, int>> getTagUsageCounts({
+    String? sourceId,
+    MediaSourceType? sourceType,
+  });
+
+  /// Renames [oldTag] to [newTag] across all media items (case-insensitive match).
+  Future<void> renameTagGlobally({
+    required String oldTag,
+    required String newTag,
+  });
+
+  /// Merges all [sourceTags] into [targetTag] across all media items.
+  Future<void> mergeTagsGlobally({
+    required List<String> sourceTags,
+    required String targetTag,
+  });
+
+  /// Removes [tag] from all media items.
+  Future<void> deleteTagGlobally(String tag);
 }

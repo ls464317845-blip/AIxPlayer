@@ -3,10 +3,15 @@ import 'dart:async';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../ai/ai_video_search_service.dart';
+import '../ai/hybrid_recommend_service.dart';
 import '../ai/local_llm_client.dart';
 import '../cache/network_cache_policy.dart';
 import '../cache/network_video_cache.dart';
 import '../database/database_factory.dart';
+import '../metadata/hybrid_metadata_service.dart';
+import '../metadata/tmdb_scraper_client.dart';
+import '../models/tag_category.dart';
 import '../player/media_kit_video_engine.dart';
 import '../player/video_engine.dart';
 import '../privacy/credential_vault.dart';
@@ -105,6 +110,23 @@ extension VideoFitModeX on VideoFitMode {
       };
 }
 
+/// Browse layout modes supported by Local and Network libraries.
+enum LibraryBrowseMode {
+  folder,
+  grid2,
+  grid3,
+  list,
+}
+
+extension LibraryBrowseModeX on LibraryBrowseMode {
+  String get label => switch (this) {
+        LibraryBrowseMode.folder => '文件夹层级',
+        LibraryBrowseMode.grid2 => '双列海报网格',
+        LibraryBrowseMode.grid3 => '三列紧凑网格',
+        LibraryBrowseMode.list => '详细列表',
+      };
+}
+
 /// Application preferences state managed by [AppPreferencesNotifier].
 class AppPreferences {
   const AppPreferences({
@@ -127,7 +149,12 @@ class AppPreferences {
     this.networkCacheMaxSize = NetworkCacheMaxSize.gb2,
     this.favoriteIconStyle = FavoriteIconStyle.star,
     this.customFavoriteIconPath,
+    this.tmdbApiKey = '',
     this.llmConfig = const LocalLlmConfig(),
+    this.aiClassificationMode = AiClassificationMode.preferExisting,
+    this.tagTaxonomy,
+    this.localBrowseMode = LibraryBrowseMode.folder,
+    this.networkBrowseMode = LibraryBrowseMode.grid2,
   });
 
   final DeleteBehavior deleteBehavior;
@@ -151,7 +178,15 @@ class AppPreferences {
   final NetworkCacheMaxSize networkCacheMaxSize;
   final FavoriteIconStyle favoriteIconStyle;
   final String? customFavoriteIconPath;
+  final String tmdbApiKey;
   final LocalLlmConfig llmConfig;
+  final AiClassificationMode aiClassificationMode;
+  final TagTaxonomy? tagTaxonomy;
+  final LibraryBrowseMode localBrowseMode;
+  final LibraryBrowseMode networkBrowseMode;
+
+  TagTaxonomy get effectiveTagTaxonomy =>
+      tagTaxonomy ?? TagTaxonomy.defaultPreset();
 
   AppPreferences copyWith({
     DeleteBehavior? deleteBehavior,
@@ -174,7 +209,12 @@ class AppPreferences {
     FavoriteIconStyle? favoriteIconStyle,
     String? customFavoriteIconPath,
     bool clearCustomFavoriteIcon = false,
+    String? tmdbApiKey,
     LocalLlmConfig? llmConfig,
+    AiClassificationMode? aiClassificationMode,
+    TagTaxonomy? tagTaxonomy,
+    LibraryBrowseMode? localBrowseMode,
+    LibraryBrowseMode? networkBrowseMode,
   }) {
     return AppPreferences(
       deleteBehavior: deleteBehavior ?? this.deleteBehavior,
@@ -204,7 +244,12 @@ class AppPreferences {
       customFavoriteIconPath: clearCustomFavoriteIcon
           ? null
           : (customFavoriteIconPath ?? this.customFavoriteIconPath),
+      tmdbApiKey: tmdbApiKey ?? this.tmdbApiKey,
       llmConfig: llmConfig ?? this.llmConfig,
+      aiClassificationMode: aiClassificationMode ?? this.aiClassificationMode,
+      tagTaxonomy: tagTaxonomy ?? this.tagTaxonomy,
+      localBrowseMode: localBrowseMode ?? this.localBrowseMode,
+      networkBrowseMode: networkBrowseMode ?? this.networkBrowseMode,
     );
   }
 }
@@ -220,6 +265,7 @@ Future<AppPreferences> loadPersistedAppPreferences(
   try {
     final savedTheme = await vault.readAppPref('theme_preset');
     final savedLocale = await vault.readAppPref('locale_code');
+    final savedDeleteBehavior = await vault.readAppPref('delete_behavior');
     final savedAutoPlay = await vault.readAppPref('auto_play_next');
     final savedCurtain = await vault.readAppPref('privacy_curtain_enabled');
     final savedSecure = await vault.readAppPref('secure_screen_enabled');
@@ -240,6 +286,14 @@ Future<AppPreferences> loadPersistedAppPreferences(
     final savedFavStyle = await vault.readAppPref('favorite_icon_style');
     final savedCustomFavPath =
         await vault.readAppPref('custom_favorite_icon_path');
+    final savedLlmBaseUrl = await vault.readAppPref('llm_base_url');
+    final savedLlmModel = await vault.readAppPref('llm_model_name');
+    final savedLlmApiKey = await vault.readAppPref('llm_api_key');
+    final savedTmdbApiKey = await vault.readAppPref('tmdb_api_key');
+    final savedAiMode = await vault.readAppPref('ai_classification_mode');
+    final savedTaxonomyJson = await vault.readAppPref('tag_taxonomy_json');
+    final savedLocalBrowse = await vault.readAppPref('local_browse_mode');
+    final savedNetworkBrowse = await vault.readAppPref('network_browse_mode');
     final hasPin = await vault.hasPin();
 
     AppThemePreset? parsedTheme;
@@ -265,6 +319,10 @@ Future<AppPreferences> loadPersistedAppPreferences(
         hasPin && (savedAppLock == null || savedAppLock == 'true');
 
     prefs = prefs.copyWith(
+      deleteBehavior: DeleteBehavior.values
+              .where((d) => d.name == savedDeleteBehavior)
+              .firstOrNull ??
+          prefs.deleteBehavior,
       themePreset: parsedTheme ?? prefs.themePreset,
       localeCode: (savedLocale != null && savedLocale.isNotEmpty)
           ? savedLocale
@@ -317,6 +375,29 @@ Future<AppPreferences> loadPersistedAppPreferences(
           (savedCustomFavPath != null && savedCustomFavPath.isNotEmpty)
               ? savedCustomFavPath
               : null,
+      tmdbApiKey: savedTmdbApiKey ?? prefs.tmdbApiKey,
+      llmConfig: LocalLlmConfig(
+        baseUrl: (savedLlmBaseUrl != null && savedLlmBaseUrl.isNotEmpty)
+            ? savedLlmBaseUrl
+            : prefs.llmConfig.baseUrl,
+        modelName: (savedLlmModel != null && savedLlmModel.isNotEmpty)
+            ? savedLlmModel
+            : prefs.llmConfig.modelName,
+        apiKey: savedLlmApiKey ?? prefs.llmConfig.apiKey,
+      ),
+      aiClassificationMode: AiClassificationMode.values
+              .where((e) => e.name == savedAiMode)
+              .firstOrNull ??
+          prefs.aiClassificationMode,
+      tagTaxonomy: TagTaxonomy.fromJsonString(savedTaxonomyJson),
+      localBrowseMode: LibraryBrowseMode.values
+              .where((e) => e.name == savedLocalBrowse)
+              .firstOrNull ??
+          prefs.localBrowseMode,
+      networkBrowseMode: LibraryBrowseMode.values
+              .where((e) => e.name == savedNetworkBrowse)
+              .firstOrNull ??
+          prefs.networkBrowseMode,
     );
   } catch (_) {
     // Safe no-op in headless widget tests without keystore channels.
@@ -356,6 +437,7 @@ class AppPreferencesNotifier extends Notifier<AppPreferences> {
 
   void setDeleteBehavior(DeleteBehavior behavior) {
     state = state.copyWith(deleteBehavior: behavior);
+    unawaited(_savePref('delete_behavior', behavior.name));
   }
 
   void setPrivacyCurtainEnabled(bool enabled) {
@@ -460,6 +542,173 @@ class AppPreferencesNotifier extends Notifier<AppPreferences> {
 
   void updateLlmConfig(LocalLlmConfig config) {
     state = state.copyWith(llmConfig: config);
+    unawaited(_savePref('llm_base_url', config.baseUrl));
+    unawaited(_savePref('llm_model_name', config.modelName));
+    unawaited(_savePref('llm_api_key', config.apiKey));
+  }
+
+  void setTmdbApiKey(String apiKey) {
+    final trimmed = apiKey.trim();
+    state = state.copyWith(tmdbApiKey: trimmed);
+    unawaited(_savePref('tmdb_api_key', trimmed));
+  }
+
+  void setAiClassificationMode(AiClassificationMode mode) {
+    state = state.copyWith(aiClassificationMode: mode);
+    unawaited(_savePref('ai_classification_mode', mode.name));
+  }
+
+  void setLibraryBrowseMode({
+    required bool isLocal,
+    required LibraryBrowseMode mode,
+  }) {
+    if (isLocal) {
+      state = state.copyWith(localBrowseMode: mode);
+      unawaited(_savePref('local_browse_mode', mode.name));
+    } else {
+      state = state.copyWith(networkBrowseMode: mode);
+      unawaited(_savePref('network_browse_mode', mode.name));
+    }
+  }
+
+  void updateTagTaxonomy(TagTaxonomy taxonomy) {
+    state = state.copyWith(tagTaxonomy: taxonomy);
+    unawaited(_savePref('tag_taxonomy_json', taxonomy.toJsonString()));
+  }
+
+  void addCategoriesBatch(List<String> names) {
+    final current = state.effectiveTagTaxonomy;
+    final existingLower =
+        current.categories.map((c) => c.name.toLowerCase()).toSet();
+    final nextCategories = [...current.categories];
+    var added = false;
+    var indexOffset = nextCategories.length;
+    for (final raw in names) {
+      final name = raw.trim();
+      if (name.isEmpty || name == TagTaxonomy.ungroupedName) continue;
+      if (!existingLower.add(name.toLowerCase())) continue;
+      final color = TagTaxonomy
+          .paletteColors[indexOffset % TagTaxonomy.paletteColors.length];
+      indexOffset++;
+      nextCategories.add(
+        TagCategory(
+          id: 'cat_${DateTime.now().microsecondsSinceEpoch}_$indexOffset',
+          name: name,
+          colorValue: color,
+          aiEnabled: true,
+        ),
+      );
+      added = true;
+    }
+    if (added) {
+      updateTagTaxonomy(current.copyWith(categories: nextCategories));
+    }
+  }
+
+  void renameCategory(String categoryId, String newName) {
+    final trimmed = newName.trim();
+    if (trimmed.isEmpty || trimmed == TagTaxonomy.ungroupedName) return;
+    final current = state.effectiveTagTaxonomy;
+    final next = current.categories
+        .map((c) => c.id == categoryId ? c.copyWith(name: trimmed) : c)
+        .toList(growable: false);
+    updateTagTaxonomy(current.copyWith(categories: next));
+  }
+
+  void deleteCategory(String categoryId) {
+    final current = state.effectiveTagTaxonomy;
+    final next = current.categories
+        .where((c) => c.id != categoryId)
+        .toList(growable: false);
+    updateTagTaxonomy(current.copyWith(categories: next));
+  }
+
+  void toggleCategoryAiEnabled(String categoryId, bool enabled) {
+    final current = state.effectiveTagTaxonomy;
+    final next = current.categories
+        .map((c) => c.id == categoryId ? c.copyWith(aiEnabled: enabled) : c)
+        .toList(growable: false);
+    updateTagTaxonomy(current.copyWith(categories: next));
+  }
+
+  void setCategoryColor(String categoryId, int colorValue) {
+    final current = state.effectiveTagTaxonomy;
+    final next = current.categories
+        .map((c) => c.id == categoryId ? c.copyWith(colorValue: colorValue) : c)
+        .toList(growable: false);
+    updateTagTaxonomy(current.copyWith(categories: next));
+  }
+
+  /// Adds [tags] to [categoryId] and removes them from other categories so
+  /// every curated tag belongs to a single category.
+  void moveTagsToCategory({
+    required List<String> tags,
+    required String targetCategoryId,
+  }) {
+    final cleaned = sanitizeMediaTags(tags);
+    if (cleaned.isEmpty) return;
+    final moveLower = cleaned.map((t) => t.toLowerCase()).toSet();
+    final current = state.effectiveTagTaxonomy;
+
+    final next = current.categories.map((cat) {
+      final remaining = cat.tags
+          .where((t) => !moveLower.contains(t.toLowerCase()))
+          .toList(growable: false);
+      if (cat.id == targetCategoryId) {
+        return cat.copyWith(tags: sanitizeMediaTags([...remaining, ...cleaned]));
+      }
+      return cat.copyWith(tags: remaining);
+    }).toList(growable: false);
+
+    updateTagTaxonomy(current.copyWith(categories: next));
+  }
+
+  void removeTagFromCategories(String tag) {
+    final lower = tag.trim().toLowerCase();
+    if (lower.isEmpty) return;
+    final current = state.effectiveTagTaxonomy;
+    final next = current.categories
+        .map(
+          (cat) => cat.copyWith(
+            tags: cat.tags
+                .where((t) => t.toLowerCase() != lower)
+                .toList(growable: false),
+          ),
+        )
+        .toList(growable: false);
+    updateTagTaxonomy(current.copyWith(categories: next));
+  }
+
+  void mergeTagsInTaxonomy({
+    required List<String> sourceTags,
+    required String targetTag,
+  }) {
+    final cleanedTarget = sanitizeMediaTags([targetTag]);
+    if (cleanedTarget.isEmpty) return;
+    final target = cleanedTarget.first;
+    final sourceLower = sourceTags
+        .map((e) => e.trim().toLowerCase())
+        .where((e) => e.isNotEmpty)
+        .toSet();
+    if (sourceLower.isEmpty) return;
+
+    final current = state.effectiveTagTaxonomy;
+    final next = current.categories.map((cat) {
+      var hadMatch = false;
+      final updated = <String>[];
+      for (final tag in cat.tags) {
+        if (sourceLower.contains(tag.toLowerCase())) {
+          updated.add(target);
+          hadMatch = true;
+        } else {
+          updated.add(tag);
+        }
+      }
+      if (!hadMatch) return cat;
+      return cat.copyWith(tags: sanitizeMediaTags(updated));
+    }).toList(growable: false);
+
+    updateTagTaxonomy(current.copyWith(categories: next));
   }
 }
 
@@ -543,6 +792,33 @@ final videoEngineProvider = Provider<VideoEngine>((ref) {
 
 final localLlmClientProvider = Provider<LocalLlmClient>((ref) {
   return LocalLlmClient();
+});
+
+final aiVideoSearchServiceProvider = Provider<AiVideoSearchService>((ref) {
+  return AiVideoSearchService(
+    llmClient: ref.watch(localLlmClientProvider),
+    repository: ref.watch(mediaStatsRepositoryProvider),
+  );
+});
+
+final hybridRecommendServiceProvider = Provider<HybridRecommendService>((ref) {
+  return HybridRecommendService(
+    llmClient: ref.watch(localLlmClientProvider),
+    vault: ref.watch(credentialVaultProvider),
+  );
+});
+
+final tmdbScraperClientProvider = Provider<TmdbScraperClient>((ref) {
+  return TmdbScraperClient();
+});
+
+final hybridMetadataServiceProvider = Provider<HybridMetadataService>((ref) {
+  return HybridMetadataService(
+    llmClient: ref.watch(localLlmClientProvider),
+    tmdbClient: ref.watch(tmdbScraperClientProvider),
+    repository: ref.watch(mediaStatsRepositoryProvider),
+    thumbnailService: ref.watch(thumbnailServiceProvider),
+  );
 });
 
 final thumbnailServiceProvider = Provider<ThumbnailService>((ref) {

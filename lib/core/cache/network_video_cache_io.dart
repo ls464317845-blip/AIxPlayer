@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:collection';
 import 'dart:convert';
 import 'dart:io';
 
@@ -18,6 +19,8 @@ class NetworkVideoCache {
   Directory? _cacheDir;
   final Set<String> _inFlight = {};
   final Set<String> _cancelledIds = {};
+  final ListQueue<_QueuedCacheJob> _pendingQueue = ListQueue<_QueuedCacheJob>();
+  bool _isProcessingQueue = false;
   final Map<String, NetworkCacheTaskInfo> _tasks = {};
   final ValueNotifier<List<NetworkCacheTaskInfo>> tasksNotifier =
       ValueNotifier<List<NetworkCacheTaskInfo>>(const []);
@@ -26,6 +29,11 @@ class NetworkVideoCache {
     final list = _tasks.values.toList(growable: false)
       ..sort((a, b) {
         if (a.isActive != b.isActive) return a.isActive ? -1 : 1;
+        if (a.status != b.status &&
+            a.isActive &&
+            b.isActive) {
+          return a.status == CacheTaskStatus.downloading ? -1 : 1;
+        }
         final at = a.createdAt ?? a.updatedAt ?? DateTime.fromMillisecondsSinceEpoch(0);
         final bt = b.createdAt ?? b.updatedAt ?? DateTime.fromMillisecondsSinceEpoch(0);
         final cmp = bt.compareTo(at);
@@ -42,10 +50,29 @@ class NetworkVideoCache {
     _emitTasks();
   }
 
-  /// Requests cancellation of an active download task for [itemId].
+  /// Requests cancellation of an active or queued download task for [itemId].
   void cancelTask(String itemId) {
     if (_inFlight.contains(itemId)) {
       _cancelledIds.add(itemId);
+      final queued = _pendingQueue.where((j) => j.itemId == itemId).firstOrNull;
+      if (queued != null) {
+        _pendingQueue.remove(queued);
+        _inFlight.remove(itemId);
+        _cancelledIds.remove(itemId);
+        _upsertTask(
+          NetworkCacheTaskInfo(
+            itemId: itemId,
+            title: queued.displayTitle,
+            status: CacheTaskStatus.cancelled,
+            triggerSource: queued.triggerSource,
+            totalBytes: queued.expectedTotalBytes,
+            updatedAt: DateTime.now(),
+          ),
+        );
+        if (!queued.completer.isCompleted) {
+          queued.completer.complete();
+        }
+      }
     }
   }
 
@@ -126,10 +153,8 @@ class NetworkVideoCache {
     return path == null ? null : Uri.file(path);
   }
 
-  /// Downloads and persists a network video stream into the local cache.
-  ///
-  /// Deduplicates concurrent requests for the same [itemId] and writes via a
-  /// `.tmp` file before atomic rename, then runs [prune].
+  /// Enqueues a network video stream for serial (`maxConcurrency = 1`) local
+  /// disk caching so background downloads never saturate SMB playback bandwidth.
   Future<void> cacheFromStream({
     required String itemId,
     String title = '',
@@ -152,11 +177,67 @@ class NetworkVideoCache {
       NetworkCacheTaskInfo(
         itemId: itemId,
         title: displayTitle,
-        status: CacheTaskStatus.downloading,
+        status: CacheTaskStatus.queued,
         triggerSource: triggerSource,
         totalBytes: expectedTotalBytes,
         createdAt: now,
         updatedAt: now,
+      ),
+    );
+
+    final job = _QueuedCacheJob(
+      itemId: itemId,
+      displayTitle: displayTitle,
+      expectedTotalBytes: expectedTotalBytes,
+      extensionHint: extensionHint,
+      triggerSource: triggerSource,
+      openStream: openStream,
+      maxAge: maxAge,
+      maxBytes: maxBytes,
+      completer: Completer<void>(),
+    );
+    _pendingQueue.addLast(job);
+    unawaited(_pumpQueue());
+    return job.completer.future;
+  }
+
+  Future<void> _pumpQueue() async {
+    if (_isProcessingQueue) return;
+    _isProcessingQueue = true;
+    try {
+      while (_pendingQueue.isNotEmpty) {
+        final job = _pendingQueue.removeFirst();
+        try {
+          await _executeCacheJob(job);
+        } finally {
+          if (!job.completer.isCompleted) {
+            job.completer.complete();
+          }
+        }
+      }
+    } finally {
+      _isProcessingQueue = false;
+    }
+  }
+
+  Future<void> _executeCacheJob(_QueuedCacheJob job) async {
+    final itemId = job.itemId;
+    final displayTitle = job.displayTitle;
+    final expectedTotalBytes = job.expectedTotalBytes;
+    final extensionHint = job.extensionHint;
+    final triggerSource = job.triggerSource;
+    final openStream = job.openStream;
+    final maxAge = job.maxAge;
+    final maxBytes = job.maxBytes;
+
+    _upsertTask(
+      NetworkCacheTaskInfo(
+        itemId: itemId,
+        title: displayTitle,
+        status: CacheTaskStatus.downloading,
+        triggerSource: triggerSource,
+        totalBytes: expectedTotalBytes,
+        updatedAt: DateTime.now(),
       ),
     );
     File? tmpFile;
@@ -394,4 +475,28 @@ class NetworkVideoCache {
       }
     } catch (_) {}
   }
+}
+
+class _QueuedCacheJob {
+  const _QueuedCacheJob({
+    required this.itemId,
+    required this.displayTitle,
+    required this.expectedTotalBytes,
+    required this.extensionHint,
+    required this.triggerSource,
+    required this.openStream,
+    required this.maxAge,
+    required this.maxBytes,
+    required this.completer,
+  });
+
+  final String itemId;
+  final String displayTitle;
+  final int expectedTotalBytes;
+  final String extensionHint;
+  final CacheTriggerSource triggerSource;
+  final Future<Stream<List<int>>?> Function() openStream;
+  final Duration? maxAge;
+  final int? maxBytes;
+  final Completer<void> completer;
 }

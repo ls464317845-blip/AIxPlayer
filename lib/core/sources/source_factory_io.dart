@@ -55,6 +55,27 @@ class MediaSourceRegistry {
     return null;
   }
 
+  /// Tests SMB connectivity and share accessibility; returns `null` on success
+  /// or a concise error description on failure.
+  Future<String?> testSmbConnection(
+    SourceConfig config,
+    String password,
+  ) async {
+    final temp = SmbMediaSource(
+      config: config,
+      password: password,
+      proxy: _proxy,
+    );
+    try {
+      await temp.testConnection().timeout(const Duration(seconds: 8));
+      return null;
+    } catch (e) {
+      return '$e';
+    } finally {
+      await temp.dispose();
+    }
+  }
+
   /// Opens a sequential byte stream for [item] if it belongs to an SMB source,
   /// enabling background disk caching without exposing `dart:io` to UI layers.
   Future<Stream<List<int>>?> openDownloadStream(

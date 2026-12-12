@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:io';
 
 import 'package:flutter/material.dart';
@@ -17,6 +18,7 @@ import 'package:swipe_nas_player/features/feed/feed_controller.dart';
 import 'package:swipe_nas_player/features/feed/widgets/playback_options_sheet.dart';
 import 'package:swipe_nas_player/features/library/cache_tasks_page.dart';
 import 'package:swipe_nas_player/features/library/library_page.dart';
+import 'package:swipe_nas_player/features/library/widgets/add_source_dialog.dart';
 import 'package:swipe_nas_player/features/library/widgets/poster_placeholder_cover.dart';
 import 'package:swipe_nas_player/features/settings/favorite_icon_settings_page.dart';
 import 'package:swipe_nas_player/features/settings/gesture_settings_page.dart';
@@ -214,6 +216,43 @@ void main() {
 
       cache.clearFinishedTasks();
       expect(cache.tasksNotifier.value, isEmpty);
+    });
+
+    test('serializes concurrent cache downloads with queued status', () async {
+      final firstGate = Completer<void>();
+      var secondStarted = false;
+
+      final f1 = cache.cacheFromStream(
+        itemId: 'q_1',
+        title: '队列任务1',
+        openStream: () async {
+          await firstGate.future;
+          return Stream.value(List<int>.filled(300, 1));
+        },
+      );
+      final f2 = cache.cacheFromStream(
+        itemId: 'q_2',
+        title: '队列任务2',
+        openStream: () async {
+          secondStarted = true;
+          return Stream.value(List<int>.filled(300, 2));
+        },
+      );
+
+      await Future<void>.delayed(const Duration(milliseconds: 20));
+      expect(secondStarted, isFalse);
+      final q2Task =
+          cache.tasksNotifier.value.firstWhere((t) => t.itemId == 'q_2');
+      expect(q2Task.status, CacheTaskStatus.queued);
+
+      firstGate.complete();
+      await Future.wait([f1, f2]);
+      expect(secondStarted, isTrue);
+      expect(
+        cache.tasksNotifier.value
+            .every((t) => t.status == CacheTaskStatus.completed),
+        isTrue,
+      );
     });
   });
 
@@ -540,6 +579,37 @@ void main() {
       await tester.pumpAndSettle();
       expect(find.text('正在缓存视频'), findsNothing);
       expect(find.text('已完成缓存视频'), findsOneWidget);
+    },
+  );
+
+  testWidgets(
+    'AddSourceDialog SMB test connection button displays connection feedback',
+    (WidgetTester tester) async {
+      await tester.pumpWidget(
+        MaterialApp(
+          home: Scaffold(
+            body: AddSourceDialog(
+              defaultType: MediaSourceType.smb,
+              lockType: true,
+              onTestSmbConnection: (_, _) async => null,
+            ),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      await tester.enterText(
+        find.widgetWithText(TextField, 'NAS / 电脑 IP 或主机名 *'),
+        '192.168.1.88',
+      );
+      await tester.enterText(
+        find.widgetWithText(TextField, '共享名 (Share Name) *'),
+        'movies',
+      );
+      await tester.tap(find.byKey(const Key('add_source_test_connection')));
+      await tester.pumpAndSettle();
+
+      expect(find.text('连接成功，共享目录可访问'), findsOneWidget);
     },
   );
 }

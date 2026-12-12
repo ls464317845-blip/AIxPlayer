@@ -272,7 +272,37 @@ void main() {
 
       await tester.tap(tagButtonFinder);
       await tester.pumpAndSettle();
-      expect(find.byType(CheckboxListTile), findsNWidgets(3));
+      expect(find.text('分类与标签筛选'), findsOneWidget);
+      final sheetFinder = find.byType(BottomSheet);
+      expect(
+        find.descendant(of: sheetFinder, matching: find.text('#风景')),
+        findsOneWidget,
+      );
+      expect(
+        find.descendant(of: sheetFinder, matching: find.text('#旅行')),
+        findsOneWidget,
+      );
+      expect(
+        find.descendant(of: sheetFinder, matching: find.text('#日常')),
+        findsOneWidget,
+      );
+
+      // Dismiss bottom sheet, then verify top search bar + clear button
+      await tester.tapAt(const Offset(10, 10));
+      await tester.pumpAndSettle();
+
+      final searchField = find.byKey(const Key('library_search_field'));
+      expect(searchField, findsOneWidget);
+      await tester.enterText(searchField, '山顶');
+      await tester.pumpAndSettle();
+      expect(find.text('山顶日出'), findsOneWidget);
+      expect(find.text('办公室记录'), findsNothing);
+
+      final clearBtn = find.byKey(const Key('library_search_clear_button'));
+      expect(clearBtn, findsOneWidget);
+      await tester.tap(clearBtn);
+      await tester.pumpAndSettle();
+      expect(find.text('山顶日出'), findsOneWidget);
     },
   );
 }

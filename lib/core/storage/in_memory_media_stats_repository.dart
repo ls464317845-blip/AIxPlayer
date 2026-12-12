@@ -41,6 +41,18 @@ class InMemoryMediaStatsRepository implements MediaStatsRepository {
           durationMs:
               item.durationMs > 0 ? item.durationMs : existing.durationMs,
           codec: item.codec.isNotEmpty ? item.codec : existing.codec,
+          aiSummary: existing.aiSummary.isEmpty && item.aiSummary.isNotEmpty
+              ? item.aiSummary
+              : existing.aiSummary,
+          tags: existing.tags.isEmpty && item.tags.isNotEmpty
+              ? sanitizeMediaTags(item.tags)
+              : existing.tags,
+          thumbnailPath: ((existing.thumbnailPath == null ||
+                      existing.thumbnailPath!.isEmpty) &&
+                  item.thumbnailPath != null &&
+                  item.thumbnailPath!.isNotEmpty)
+              ? item.thumbnailPath
+              : existing.thumbnailPath,
           updatedAt: now,
         );
       }
@@ -163,6 +175,19 @@ class InMemoryMediaStatsRepository implements MediaStatsRepository {
   }
 
   @override
+  Future<void> updateThumbnailPath({
+    required String itemId,
+    required String thumbnailPath,
+  }) async {
+    final existing = _items[itemId];
+    if (existing == null) return;
+    _items[itemId] = existing.copyWith(
+      thumbnailPath: thumbnailPath,
+      updatedAt: DateTime.now(),
+    );
+  }
+
+  @override
   Future<void> removeItem(String itemId) async {
     _items.remove(itemId);
   }
@@ -259,6 +284,84 @@ class InMemoryMediaStatsRepository implements MediaStatsRepository {
         final playCmp = a.playCount.compareTo(b.playCount);
         if (playCmp != 0) return playCmp;
         return b.sizeBytes.compareTo(a.sizeBytes);
+    }
+  }
+
+  @override
+  Future<Map<String, int>> getTagUsageCounts({
+    String? sourceId,
+    MediaSourceType? sourceType,
+  }) async {
+    final counts = <String, int>{};
+    for (final item in _items.values) {
+      if (item.isTrashed) continue;
+      if (sourceId != null && item.sourceId != sourceId) continue;
+      if (sourceType != null && item.sourceType != sourceType) continue;
+      for (final tag in sanitizeMediaTags(item.tags)) {
+        counts[tag] = (counts[tag] ?? 0) + 1;
+      }
+    }
+    return counts;
+  }
+
+  @override
+  Future<void> renameTagGlobally({
+    required String oldTag,
+    required String newTag,
+  }) async {
+    await mergeTagsGlobally(sourceTags: [oldTag], targetTag: newTag);
+  }
+
+  @override
+  Future<void> mergeTagsGlobally({
+    required List<String> sourceTags,
+    required String targetTag,
+  }) async {
+    final cleanedTarget = sanitizeMediaTags([targetTag]);
+    if (cleanedTarget.isEmpty) return;
+    final target = cleanedTarget.first;
+    final sourceLower = sourceTags
+        .map((e) => e.trim().toLowerCase())
+        .where((e) => e.isNotEmpty)
+        .toSet();
+    if (sourceLower.isEmpty) return;
+
+    final now = DateTime.now();
+    for (final entry in _items.entries.toList()) {
+      final item = entry.value;
+      var changed = false;
+      final nextTags = <String>[];
+      for (final tag in item.tags) {
+        if (sourceLower.contains(tag.trim().toLowerCase())) {
+          nextTags.add(target);
+          changed = true;
+        } else {
+          nextTags.add(tag);
+        }
+      }
+      if (!changed) continue;
+      _items[entry.key] = item.copyWith(
+        tags: sanitizeMediaTags(nextTags),
+        updatedAt: now,
+      );
+    }
+  }
+
+  @override
+  Future<void> deleteTagGlobally(String tag) async {
+    final targetLower = tag.trim().toLowerCase();
+    if (targetLower.isEmpty) return;
+    final now = DateTime.now();
+    for (final entry in _items.entries.toList()) {
+      final item = entry.value;
+      final filtered = item.tags
+          .where((t) => t.trim().toLowerCase() != targetLower)
+          .toList(growable: false);
+      if (filtered.length == item.tags.length) continue;
+      _items[entry.key] = item.copyWith(
+        tags: filtered,
+        updatedAt: now,
+      );
     }
   }
 }

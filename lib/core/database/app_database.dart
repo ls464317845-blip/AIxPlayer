@@ -172,6 +172,24 @@ class DriftMediaStatsRepository implements MediaStatsRepository {
               codec: Value(
                 item.codec.isNotEmpty ? item.codec : existing.codec,
               ),
+              aiSummary: Value(
+                existing.aiSummary.isEmpty && item.aiSummary.isNotEmpty
+                    ? item.aiSummary
+                    : existing.aiSummary,
+              ),
+              aiTagsJson: Value(
+                (_itemFromRow(existing).tags.isEmpty && item.tags.isNotEmpty)
+                    ? jsonEncode(sanitizeMediaTags(item.tags))
+                    : existing.aiTagsJson,
+              ),
+              thumbnailPath: Value(
+                ((existing.thumbnailPath == null ||
+                            existing.thumbnailPath!.isEmpty) &&
+                        item.thumbnailPath != null &&
+                        item.thumbnailPath!.isNotEmpty)
+                    ? item.thumbnailPath
+                    : existing.thumbnailPath,
+              ),
               updatedAt: Value(now),
             ),
           );
@@ -308,6 +326,19 @@ class DriftMediaStatsRepository implements MediaStatsRepository {
       MediaItemsCompanion(
         aiSummary: Value(summary),
         aiTagsJson: Value(jsonEncode(tags)),
+        updatedAt: Value(DateTime.now()),
+      ),
+    );
+  }
+
+  @override
+  Future<void> updateThumbnailPath({
+    required String itemId,
+    required String thumbnailPath,
+  }) async {
+    await (_db.update(_db.mediaItems)..where((t) => t.id.equals(itemId))).write(
+      MediaItemsCompanion(
+        thumbnailPath: Value(thumbnailPath),
         updatedAt: Value(DateTime.now()),
       ),
     );
@@ -482,5 +513,106 @@ class DriftMediaStatsRepository implements MediaStatsRepository {
       thumbnailPath: row.thumbnailPath,
       updatedAt: row.updatedAt,
     );
+  }
+
+  @override
+  Future<Map<String, int>> getTagUsageCounts({
+    String? sourceId,
+    MediaSourceType? sourceType,
+  }) async {
+    final stmt = _db.select(_db.mediaItems)
+      ..where((t) {
+        Expression<bool> cond = t.isTrashed.equals(false);
+        if (sourceId != null) {
+          cond = cond & t.sourceId.equals(sourceId);
+        }
+        if (sourceType != null) {
+          cond = cond & t.sourceType.equals(sourceType.name);
+        }
+        return cond;
+      });
+    final rows = await stmt.get();
+    final counts = <String, int>{};
+    for (final row in rows) {
+      final item = _itemFromRow(row);
+      for (final tag in sanitizeMediaTags(item.tags)) {
+        counts[tag] = (counts[tag] ?? 0) + 1;
+      }
+    }
+    return counts;
+  }
+
+  @override
+  Future<void> renameTagGlobally({
+    required String oldTag,
+    required String newTag,
+  }) async {
+    await mergeTagsGlobally(sourceTags: [oldTag], targetTag: newTag);
+  }
+
+  @override
+  Future<void> mergeTagsGlobally({
+    required List<String> sourceTags,
+    required String targetTag,
+  }) async {
+    final cleanedTarget = sanitizeMediaTags([targetTag]);
+    if (cleanedTarget.isEmpty) return;
+    final target = cleanedTarget.first;
+    final sourceLower = sourceTags
+        .map((e) => e.trim().toLowerCase())
+        .where((e) => e.isNotEmpty)
+        .toSet();
+    if (sourceLower.isEmpty) return;
+
+    final rows = await _db.select(_db.mediaItems).get();
+    final now = DateTime.now();
+    await _db.transaction(() async {
+      for (final row in rows) {
+        final item = _itemFromRow(row);
+        var changed = false;
+        final nextTags = <String>[];
+        for (final tag in item.tags) {
+          if (sourceLower.contains(tag.trim().toLowerCase())) {
+            nextTags.add(target);
+            changed = true;
+          } else {
+            nextTags.add(tag);
+          }
+        }
+        if (!changed) continue;
+        final sanitized = sanitizeMediaTags(nextTags);
+        await (_db.update(_db.mediaItems)..where((t) => t.id.equals(row.id)))
+            .write(
+          MediaItemsCompanion(
+            aiTagsJson: Value(jsonEncode(sanitized)),
+            updatedAt: Value(now),
+          ),
+        );
+      }
+    });
+  }
+
+  @override
+  Future<void> deleteTagGlobally(String tag) async {
+    final targetLower = tag.trim().toLowerCase();
+    if (targetLower.isEmpty) return;
+    final rows = await _db.select(_db.mediaItems).get();
+    final now = DateTime.now();
+    await _db.transaction(() async {
+      for (final row in rows) {
+        final item = _itemFromRow(row);
+        final filtered = item.tags
+            .where((t) => t.trim().toLowerCase() != targetLower)
+            .toList(growable: false);
+        if (filtered.length == item.tags.length) continue;
+        await (_db.update(_db.mediaItems)..where((t) => t.id.equals(row.id)))
+            .write(
+          MediaItemsCompanion(
+            aiTagsJson: Value(jsonEncode(filtered)),
+            updatedAt: Value(now),
+          ),
+        );
+      }
+    });
   }
 }

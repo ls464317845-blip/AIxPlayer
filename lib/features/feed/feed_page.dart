@@ -511,7 +511,39 @@ class _FeedPageState extends ConsumerState<FeedPage> {
                 item,
                 currentlyCached: isNetworkCached!,
               ),
+      onAiEnrichTap: () => _handleAiEnrich(item, handle),
     );
+  }
+
+  Future<void> _handleAiEnrich(
+    MediaItem item,
+    VideoPlayerHandle? handle,
+  ) async {
+    final prefs = ref.read(appPreferencesProvider);
+    _showFeedback('正在识别并生成标签…');
+    try {
+      final frame = await handle?.screenshot();
+      final outcome = await ref.read(hybridMetadataServiceProvider).enrichItem(
+            item: item,
+            llmConfig: prefs.llmConfig,
+            tmdbApiKey: prefs.tmdbApiKey,
+            inlineKeyframeJpeg: frame,
+            classificationMode: prefs.aiClassificationMode,
+            allowedCategories: prefs.effectiveTagTaxonomy.allowedAiCategories(),
+          );
+      await ref.read(feedControllerProvider.notifier).reloadFromRepository();
+      if (!mounted) return;
+      _showFeedback(
+        '${outcome.sourceLabel}完成：已生成 ${outcome.tags.length} 个标签',
+        duration: kDefaultFeedbackDuration,
+      );
+    } catch (e) {
+      if (!mounted) return;
+      _showFeedback(
+        '识片/刮削失败：$e',
+        duration: kDefaultFeedbackDuration,
+      );
+    }
   }
 
   Future<void> _handleToggleDisliked(MediaItem item) async {
@@ -786,6 +818,10 @@ class _FeedPageState extends ConsumerState<FeedPage> {
                   favoriteIconStyle: prefs.favoriteIconStyle,
                   customFavoriteIconPath: prefs.customFavoriteIconPath,
                   streamSpeedBps: _streamSpeedBps,
+                  aiRecommendReason:
+                      feedState.playbackMode == FeedPlaybackMode.smartRecommend
+                          ? feedState.aiRecommendReasons[item.id]
+                          : null,
                   onToggleFavorite: () => ref
                       .read(feedControllerProvider.notifier)
                       .toggleFavorite(item),
@@ -882,6 +918,7 @@ class _FeedItemSlide extends StatefulWidget {
     required this.onExitAudioOnly,
     required this.onToggleLandscape,
     required this.onToggleScreenLock,
+    this.aiRecommendReason,
     this.onWakeAutoOverlay,
     this.onResetAutoClear,
   });
@@ -900,6 +937,7 @@ class _FeedItemSlide extends StatefulWidget {
   final FavoriteIconStyle favoriteIconStyle;
   final String? customFavoriteIconPath;
   final int streamSpeedBps;
+  final String? aiRecommendReason;
   final VoidCallback onToggleFavorite;
   final VoidCallback onOpenLongPressMenu;
   final VoidCallback onExitClearScreen;
@@ -920,6 +958,10 @@ class _FeedItemSlideState extends State<_FeedItemSlide> {
   bool _lockHintVisible = false;
   Timer? _controlsHideTimer;
   Timer? _lockHintTimer;
+  Timer? _stallHintTimer;
+  int _bufferingStallCount = 0;
+  bool _stallHintShown = false;
+  bool _sawPlaybackOnce = false;
   Duration _position = Duration.zero;
   Duration _duration = Duration.zero;
   Duration _buffer = Duration.zero;
@@ -964,6 +1006,7 @@ class _FeedItemSlideState extends State<_FeedItemSlide> {
   void dispose() {
     _controlsHideTimer?.cancel();
     _lockHintTimer?.cancel();
+    _stallHintTimer?.cancel();
     _detachHandleStreams();
     super.dispose();
   }
@@ -986,6 +1029,61 @@ class _FeedItemSlideState extends State<_FeedItemSlide> {
     });
     _scheduleControlsAutoHide();
     widget.onToggleScreenLock();
+  }
+
+  void _handleBufferingTelemetry(bool buffering) {
+    if (widget.item.sourceType == MediaSourceType.local || _stallHintShown) {
+      return;
+    }
+    if (!buffering) {
+      _stallHintTimer?.cancel();
+      return;
+    }
+    if (_sawPlaybackOnce) {
+      _bufferingStallCount++;
+      if (_bufferingStallCount >= 2) {
+        _showEstimatedSpeedHint();
+        return;
+      }
+    }
+    _stallHintTimer?.cancel();
+    _stallHintTimer = Timer(const Duration(seconds: 5), () {
+      if (mounted && _buffering && !_stallHintShown) {
+        _showEstimatedSpeedHint();
+      }
+    });
+  }
+
+  void _showEstimatedSpeedHint() {
+    if (_stallHintShown || !mounted) return;
+    _stallHintShown = true;
+    _stallHintTimer?.cancel();
+    final durationMs = widget.item.durationMs > 0
+        ? widget.item.durationMs
+        : _duration.inMilliseconds;
+    final recommended = _estimateSmoothSpeedLabel(
+      widget.item.sizeBytes,
+      durationMs,
+    );
+    final msg = recommended != null
+        ? '网络加载较慢，该片流畅播放预估需要 $recommended 网速，可长按手动缓存'
+        : '网络加载较慢，建议切换稳定网络或长按手动缓存';
+    showQuickFeedbackSnackBar(
+      ScaffoldMessenger.of(context),
+      message: msg,
+      duration: const Duration(seconds: 4),
+      maxLines: 2,
+    );
+  }
+
+  static String? _estimateSmoothSpeedLabel(int sizeBytes, int durationMs) {
+    if (sizeBytes <= 0 || durationMs <= 0) return null;
+    final bytesPerSec = (sizeBytes / (durationMs / 1000.0)) * 1.3;
+    final mbps = (bytesPerSec * 8) / (1000 * 1000);
+    if (bytesPerSec >= 1024 * 1024) {
+      return '${(bytesPerSec / (1024 * 1024)).toStringAsFixed(1)} MB/s（约 ${mbps.toStringAsFixed(1)} Mbps）';
+    }
+    return '${(bytesPerSec / 1024).toStringAsFixed(0)} KB/s（约 ${mbps.toStringAsFixed(1)} Mbps）';
   }
 
   void _scheduleControlsAutoHide() {
@@ -1034,12 +1132,14 @@ class _FeedItemSlideState extends State<_FeedItemSlide> {
       if (mounted && _buffer != buf) setState(() => _buffer = buf);
     });
     _playSub = handle.playingStream.listen((playing) {
+      if (playing) _sawPlaybackOnce = true;
       if (mounted) setState(() => _playing = playing);
     });
     _bufSub = handle.bufferingStream.listen((buffering) {
       if (mounted && _buffering != buffering) {
         setState(() => _buffering = buffering);
       }
+      _handleBufferingTelemetry(buffering);
     });
     _sizeSub = handle.videoSizeStream.listen((size) {
       if (!mounted) return;
@@ -1053,6 +1153,11 @@ class _FeedItemSlideState extends State<_FeedItemSlide> {
   }
 
   void _detachHandleStreams() {
+    _stallHintTimer?.cancel();
+    _stallHintTimer = null;
+    _bufferingStallCount = 0;
+    _stallHintShown = false;
+    _sawPlaybackOnce = false;
     unawaited(_posSub?.cancel());
     unawaited(_durSub?.cancel());
     unawaited(_bufPosSub?.cancel());
@@ -1160,6 +1265,12 @@ class _FeedItemSlideState extends State<_FeedItemSlide> {
               }
               if (widget.isAutoOverlayHidden) {
                 widget.onWakeAutoOverlay?.call();
+                if (handle != null && handle.isPlaying) {
+                  unawaited(handle.pause());
+                  setState(() => _playing = false);
+                } else if (isPlaying) {
+                  setState(() => _playing = false);
+                }
                 return;
               }
               if (handle != null) {
@@ -1390,6 +1501,47 @@ class _FeedItemSlideState extends State<_FeedItemSlide> {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     mainAxisSize: MainAxisSize.min,
                     children: [
+                      if (widget.aiRecommendReason != null &&
+                          widget.aiRecommendReason!.isNotEmpty) ...[
+                        Container(
+                          margin: const EdgeInsets.only(bottom: 6),
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: 8,
+                            vertical: 3,
+                          ),
+                          decoration: BoxDecoration(
+                            color: Colors.black.withValues(alpha: 0.56),
+                            borderRadius: BorderRadius.circular(10),
+                            border: Border.all(
+                              color: Colors.tealAccent.withValues(alpha: 0.55),
+                              width: 0.8,
+                            ),
+                          ),
+                          child: Row(
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              const Icon(
+                                Icons.auto_awesome,
+                                size: 12,
+                                color: Colors.tealAccent,
+                              ),
+                              const SizedBox(width: 4),
+                              Flexible(
+                                child: Text(
+                                  'AI 推荐 · ${widget.aiRecommendReason!}',
+                                  maxLines: 1,
+                                  overflow: TextOverflow.ellipsis,
+                                  style: const TextStyle(
+                                    color: Colors.tealAccent,
+                                    fontSize: 11.5,
+                                    fontWeight: FontWeight.w600,
+                                  ),
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                      ],
                       Text(
                         widget.item.title,
                         maxLines: 2,

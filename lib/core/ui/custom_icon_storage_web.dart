@@ -1,4 +1,11 @@
+import 'dart:typed_data';
+
 import 'package:flutter/material.dart';
+
+Future<String?> savePosterBytesToCache(String itemId, Uint8List bytes) async =>
+    null;
+
+Future<Uint8List?> readLocalImageBytes(String path) async => null;
 
 Future<String?> importCustomFavoriteIcon(String sourceFilePath) async => null;
 

@@ -31,6 +31,7 @@ Future<void> showPlaybackOptionsSheet({
   ValueChanged<VideoFitMode>? onSelectFit,
   bool? isNetworkCached,
   VoidCallback? onToggleNetworkCacheTap,
+  VoidCallback? onAiEnrichTap,
 }) {
   return showModalBottomSheet<void>(
     context: context,
@@ -58,6 +59,7 @@ Future<void> showPlaybackOptionsSheet({
       onSelectFit: onSelectFit,
       isNetworkCached: isNetworkCached,
       onToggleNetworkCacheTap: onToggleNetworkCacheTap,
+      onAiEnrichTap: onAiEnrichTap,
     ),
   );
 }
@@ -85,6 +87,7 @@ class _PlaybackOptionsSheet extends StatefulWidget {
     this.onSelectFit,
     this.isNetworkCached,
     this.onToggleNetworkCacheTap,
+    this.onAiEnrichTap,
   });
 
   final BuildContext sheetContext;
@@ -108,6 +111,7 @@ class _PlaybackOptionsSheet extends StatefulWidget {
   final ValueChanged<VideoFitMode>? onSelectFit;
   final bool? isNetworkCached;
   final VoidCallback? onToggleNetworkCacheTap;
+  final VoidCallback? onAiEnrichTap;
 
   @override
   State<_PlaybackOptionsSheet> createState() => _PlaybackOptionsSheetState();
@@ -120,6 +124,15 @@ class _PlaybackOptionsSheetState extends State<_PlaybackOptionsSheet> {
   late bool _clearScreen;
   late bool _autoPlay;
   VideoFitMode? _selectedFit;
+  final ScrollController _scrollCtrl = ScrollController();
+  double? _dragStartY;
+  bool _dismissTriggered = false;
+
+  @override
+  void dispose() {
+    _scrollCtrl.dispose();
+    super.dispose();
+  }
 
   @override
   void initState() {
@@ -141,14 +154,35 @@ class _PlaybackOptionsSheetState extends State<_PlaybackOptionsSheet> {
         : widget.currentTags.length <= 2
             ? widget.currentTags.map((t) => '#$t').join(' ')
             : '${widget.currentTags.take(2).map((t) => '#$t').join(' ')} +${widget.currentTags.length - 2}';
-    return Container(
-      decoration: const BoxDecoration(
-        color: Color(0xFF1A1A1D),
-        borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
-      ),
-      padding: EdgeInsets.fromLTRB(16, 10, 16, 16 + bottomInset),
-      child: SingleChildScrollView(
-        child: Column(
+    return Listener(
+      onPointerDown: (event) {
+        _dragStartY = event.position.dy;
+        _dismissTriggered = false;
+      },
+      onPointerMove: (event) {
+        if (_dismissTriggered || _dragStartY == null) return;
+        final atTop = !_scrollCtrl.hasClients || _scrollCtrl.offset <= 1.0;
+        if (!atTop) {
+          _dragStartY = null;
+          return;
+        }
+        if (event.position.dy - _dragStartY! > 90) {
+          _dismissTriggered = true;
+          Navigator.of(widget.sheetContext).pop();
+        }
+      },
+      onPointerUp: (_) => _dragStartY = null,
+      onPointerCancel: (_) => _dragStartY = null,
+      child: Container(
+        decoration: const BoxDecoration(
+          color: Color(0xFF1A1A1D),
+          borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
+        ),
+        padding: EdgeInsets.fromLTRB(16, 10, 16, 16 + bottomInset),
+        child: SingleChildScrollView(
+          controller: _scrollCtrl,
+          physics: const ClampingScrollPhysics(),
+          child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
             // Drag handle
@@ -190,6 +224,19 @@ class _PlaybackOptionsSheetState extends State<_PlaybackOptionsSheet> {
                       widget.onEditTagsTap();
                     },
                   ),
+                  if (widget.onAiEnrichTap != null) ...[
+                    const Divider(height: 1, color: Colors.white12),
+                    _SheetActionRow(
+                      key: const Key('playback_options_ai_enrich'),
+                      icon: Icons.auto_awesome_outlined,
+                      iconColor: const Color(0xFF00E5D4),
+                      title: 'AI 识片 / 刮削打标',
+                      onTap: () {
+                        Navigator.of(widget.sheetContext).pop();
+                        widget.onAiEnrichTap!();
+                      },
+                    ),
+                  ],
                   if (widget.isNetworkCached != null &&
                       widget.onToggleNetworkCacheTap != null) ...[
                     const Divider(height: 1, color: Colors.white12),
@@ -432,6 +479,7 @@ class _PlaybackOptionsSheetState extends State<_PlaybackOptionsSheet> {
           ],
         ),
       ),
+    ),
     );
   }
 }

@@ -4,13 +4,16 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../core/ai/local_llm_client.dart';
 import '../../core/cache/network_cache_policy.dart';
 import '../../core/l10n/app_localizations.dart';
+import '../../core/models/tag_category.dart';
 import '../../core/providers/app_providers.dart';
 import '../../core/theme/app_themes.dart';
 import '../../core/ui/quick_snackbar.dart';
+import '../library/tag_category_manager_page.dart';
 import 'favorite_icon_settings_page.dart';
 import 'gesture_settings_page.dart';
 import 'network_cache_settings_page.dart';
 import 'video_fit_settings_page.dart';
+import 'viewing_stats_page.dart';
 
 /// Playback preferences, Apple-inspired themes, 100-language picker,
 /// privacy/anti-peek lock, thumbnail cache controls, and local-LLM BYOK settings.
@@ -25,6 +28,7 @@ class _SettingsPageState extends ConsumerState<SettingsPage> {
   late final TextEditingController _baseUrlCtrl;
   late final TextEditingController _modelCtrl;
   late final TextEditingController _apiKeyCtrl;
+  late final TextEditingController _tmdbKeyCtrl;
 
   int _cacheBytes = 0;
   int _networkCacheBytes = 0;
@@ -34,10 +38,12 @@ class _SettingsPageState extends ConsumerState<SettingsPage> {
   @override
   void initState() {
     super.initState();
-    final llm = ref.read(appPreferencesProvider).llmConfig;
+    final prefs = ref.read(appPreferencesProvider);
+    final llm = prefs.llmConfig;
     _baseUrlCtrl = TextEditingController(text: llm.baseUrl);
     _modelCtrl = TextEditingController(text: llm.modelName);
     _apiKeyCtrl = TextEditingController(text: llm.apiKey);
+    _tmdbKeyCtrl = TextEditingController(text: prefs.tmdbApiKey);
     _refreshCacheSize();
   }
 
@@ -46,6 +52,7 @@ class _SettingsPageState extends ConsumerState<SettingsPage> {
     _baseUrlCtrl.dispose();
     _modelCtrl.dispose();
     _apiKeyCtrl.dispose();
+    _tmdbKeyCtrl.dispose();
     super.dispose();
   }
 
@@ -110,6 +117,9 @@ class _SettingsPageState extends ConsumerState<SettingsPage> {
       apiKey: _apiKeyCtrl.text.trim(),
     );
     ref.read(appPreferencesProvider.notifier).updateLlmConfig(config);
+    ref
+        .read(appPreferencesProvider.notifier)
+        .setTmdbApiKey(_tmdbKeyCtrl.text.trim());
     await ref.read(credentialVaultProvider).saveLlmApiKey(config.apiKey);
 
     setState(() {
@@ -767,6 +777,29 @@ class _SettingsPageState extends ConsumerState<SettingsPage> {
             ],
           ),
 
+          // 3.5 Viewing Stats & Preferences Report
+          _SettingsSectionHeader('观影统计与偏好'),
+          _GroupedInsetCard(
+            children: [
+              ListTile(
+                leading: const Icon(Icons.analytics_outlined),
+                title: const Text('观影偏好与时长报告'),
+                subtitle: Text(
+                  '查看累计观影时长、完播率、最爱分类与高频标签排行',
+                  style: TextStyle(fontSize: 12, color: tokens.mutedText),
+                ),
+                trailing: const Icon(Icons.chevron_right_rounded),
+                onTap: () {
+                  Navigator.of(context).push(
+                    MaterialPageRoute<void>(
+                      builder: (_) => const ViewingStatsPage(),
+                    ),
+                  );
+                },
+              ),
+            ],
+          ),
+
           // 4. Local LLM Engine
           _SettingsSectionHeader(l10n.sectionAiEngine),
           _GroupedInsetCard(
@@ -808,7 +841,69 @@ class _SettingsPageState extends ConsumerState<SettingsPage> {
                         labelText: 'API Key（可选）',
                       ),
                     ),
+                    const SizedBox(height: 10),
+                    TextField(
+                      controller: _tmdbKeyCtrl,
+                      obscureText: true,
+                      decoration: const InputDecoration(
+                        labelText: 'TMDB API Key（可选 · 优先刮削影视海报与标签）',
+                        hintText: '留空则优先读取本地 .nfo，未命中时走 AI 识片',
+                      ),
+                    ),
                     const SizedBox(height: 14),
+                    Text(
+                      'AI 分类与打标策略',
+                      style: TextStyle(
+                        fontSize: 13,
+                        fontWeight: FontWeight.w600,
+                        color: Theme.of(context).colorScheme.onSurface,
+                      ),
+                    ),
+                    const SizedBox(height: 8),
+                    Wrap(
+                      spacing: 8,
+                      runSpacing: 8,
+                      children: [
+                        for (final mode in AiClassificationMode.values)
+                          ChoiceChip(
+                            label: Text(mode.label),
+                            selected: prefs.aiClassificationMode == mode,
+                            onSelected: (_) {
+                              ref
+                                  .read(appPreferencesProvider.notifier)
+                                  .setAiClassificationMode(mode);
+                            },
+                          ),
+                      ],
+                    ),
+                    const SizedBox(height: 6),
+                    Text(
+                      prefs.aiClassificationMode.description,
+                      style: TextStyle(
+                        fontSize: 12,
+                        color: tokens.mutedText,
+                        height: 1.35,
+                      ),
+                    ),
+                    const SizedBox(height: 10),
+                    ListTile(
+                      contentPadding: EdgeInsets.zero,
+                      leading: const Icon(Icons.category_outlined),
+                      title: const Text('分类与标签管理'),
+                      subtitle: Text(
+                        '${prefs.effectiveTagTaxonomy.categories.length} 个分类 · ${prefs.effectiveTagTaxonomy.allowedAiCategories().values.fold<int>(0, (sum, list) => sum + list.length)} 个 AI 可用标签（支持批量创建）',
+                        style: TextStyle(fontSize: 12, color: tokens.mutedText),
+                      ),
+                      trailing: const Icon(Icons.chevron_right_rounded),
+                      onTap: () {
+                        Navigator.of(context).push(
+                          MaterialPageRoute<void>(
+                            builder: (_) => const TagCategoryManagerPage(),
+                          ),
+                        );
+                      },
+                    ),
+                    const SizedBox(height: 10),
                     SizedBox(
                       width: double.infinity,
                       child: FilledButton.icon(
