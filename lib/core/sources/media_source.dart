@@ -59,11 +59,29 @@ abstract interface class MediaSource {
   /// Backend type of this source.
   MediaSourceType get type => config.type;
 
+  /// Whether this source is read-only (remote feeds / extension scripts).
+  bool get isReadOnly => config.type.isReadOnly;
+
+  /// Whether this source supports incremental pagination via [fetchPage].
+  bool get supportsPagination => false;
+
   /// Scans the configured directory or share and returns discovered media items.
   Future<List<MediaItem>> scanMedia();
 
+  /// Fetches a single page of media items (defaults to [scanMedia] on page 1).
+  Future<List<MediaItem>> fetchPage({int page = 1, String? query}) async =>
+      page == 1 ? scanMedia() : const [];
+
   /// Resolves a playable URI (local file URI or `127.0.0.1` HTTP Range proxy URL).
   Future<Uri> resolvePlayableUri(MediaItem item);
+
+  /// Resolves both playable URI and optional HTTP headers for remote streams.
+  Future<({Uri uri, Map<String, String> headers})> resolvePlayableStream(
+    MediaItem item,
+  ) async {
+    final uri = await resolvePlayableUri(item);
+    return (uri: uri, headers: item.httpHeaders);
+  }
 
   /// Safely moves [item] into `<root>/.swipe_trash/` and returns the new URI.
   Future<String> moveToTrash(MediaItem item);
@@ -97,9 +115,26 @@ abstract interface class MediaSource {
 /// no cheaper bulk path (SMB, WebDAV, web mock); a source with a real bulk
 /// primitive (e.g. Android's system recycle bin) overrides these instead.
 mixin SequentialBatchTrash {
+  SourceConfig get config;
+  Future<List<MediaItem>> scanMedia();
+  Future<Uri> resolvePlayableUri(MediaItem item);
   Future<String> moveToTrash(MediaItem item);
   Future<String> restoreFromTrash(MediaItem item);
   Future<bool> deletePermanently(MediaItem item);
+
+  bool get isReadOnly => config.type.isReadOnly;
+
+  bool get supportsPagination => false;
+
+  Future<List<MediaItem>> fetchPage({int page = 1, String? query}) async =>
+      page == 1 ? scanMedia() : const [];
+
+  Future<({Uri uri, Map<String, String> headers})> resolvePlayableStream(
+    MediaItem item,
+  ) async {
+    final uri = await resolvePlayableUri(item);
+    return (uri: uri, headers: item.httpHeaders);
+  }
 
   Future<Map<String, String>> moveManyToTrash(List<MediaItem> items) async {
     final moved = <String, String>{};

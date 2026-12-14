@@ -50,8 +50,31 @@ class NetworkVideoCache {
     _emitTasks();
   }
 
+  /// Registers or updates an external download task (e.g. direct local
+  /// `Movies/SwipeNasPlayer` downloads) so progress appears in [CacheTasksPage].
+  void upsertExternalTask(NetworkCacheTaskInfo info) {
+    if (!info.isActive) {
+      _cancelledIds.remove(info.itemId);
+    }
+    _upsertTask(info);
+  }
+
+  /// Returns whether cancellation was requested for an external download task.
+  bool isExternalTaskCancelled(String itemId) => _cancelledIds.contains(itemId);
+
   /// Requests cancellation of an active or queued download task for [itemId].
   void cancelTask(String itemId) {
+    final existing = _tasks[itemId];
+    if (existing != null && existing.isActive && !_inFlight.contains(itemId)) {
+      _cancelledIds.add(itemId);
+      _upsertTask(
+        existing.copyWith(
+          status: CacheTaskStatus.cancelled,
+          updatedAt: DateTime.now(),
+        ),
+      );
+      return;
+    }
     if (_inFlight.contains(itemId)) {
       _cancelledIds.add(itemId);
       final queued = _pendingQueue.where((j) => j.itemId == itemId).firstOrNull;
@@ -165,6 +188,10 @@ class NetworkVideoCache {
     Duration? maxAge,
     int? maxBytes,
   }) async {
+    final normalizedExt = extensionHint.trim().toLowerCase();
+    if (normalizedExt.contains('m3u8') || normalizedExt.contains('hls')) {
+      return;
+    }
     if (_inFlight.contains(itemId)) return;
     final existing = await getCachedFilePath(itemId, maxAge: maxAge);
     if (existing != null) return;

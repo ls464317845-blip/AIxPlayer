@@ -29,6 +29,24 @@ class LocalFolderSource implements MediaSource {
   @override
   MediaSourceType get type => MediaSourceType.local;
 
+  @override
+  bool get isReadOnly => false;
+
+  @override
+  bool get supportsPagination => false;
+
+  @override
+  Future<List<MediaItem>> fetchPage({int page = 1, String? query}) async =>
+      page == 1 ? scanMedia() : const [];
+
+  @override
+  Future<({Uri uri, Map<String, String> headers})> resolvePlayableStream(
+    MediaItem item,
+  ) async {
+    final uri = await resolvePlayableUri(item);
+    return (uri: uri, headers: const <String, String>{});
+  }
+
   bool get _isDeviceDefault => config.rootPath == kDefaultDeviceMediaRoot;
 
   String get _resolvedRootPath {

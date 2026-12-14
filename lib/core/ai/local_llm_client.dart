@@ -584,6 +584,110 @@ class LocalLlmClient {
     return results;
   }
 
+  /// Strips noisy `<style>`, `<script>`, `<svg>`, and comments from [rawHtml]
+  /// so page samples fit comfortably inside local LLM context windows.
+  static String compactPageSample(String rawHtml, {int maxLength = 6000}) {
+    var cleaned = rawHtml
+        .replaceAll(RegExp(r'<script\b[^>]*>[\s\S]*?</script>', caseSensitive: false), ' ')
+        .replaceAll(RegExp(r'<style\b[^>]*>[\s\S]*?</style>', caseSensitive: false), ' ')
+        .replaceAll(RegExp(r'<svg\b[^>]*>[\s\S]*?</svg>', caseSensitive: false), ' ')
+        .replaceAll(RegExp(r'<!--[\s\S]*?-->'), ' ')
+        .replaceAll(RegExp(r'\s+'), ' ')
+        .trim();
+    if (cleaned.length > maxLength) {
+      cleaned = cleaned.substring(0, maxLength);
+    }
+    return cleaned;
+  }
+
+  /// Generates or repairs a `ScriptMediaSource` JS plugin or `RemoteFeedSource`
+  /// configuration from a target URL and fetched page/API sample.
+  Future<({
+    String mode,
+    String scriptCode,
+    String format,
+    Map<String, String> headers,
+    String explanation,
+  })> generateOrRepairSourceScript({
+    required LocalLlmConfig config,
+    required String targetUrl,
+    required String samplePayload,
+    String existingScript = '',
+    String lastError = '',
+  }) async {
+    final uri = Uri.parse('${_normalizedBase(config.baseUrl)}/chat/completions');
+    final compactSample = compactPageSample(samplePayload);
+
+    final buffer = StringBuffer()
+      ..writeln('你是跨平台视频播放器扩展脚本专家。请根据目标网址与页面/接口样本，生成或修复扩展脚本。')
+      ..writeln('目标网址：$targetUrl')
+      ..writeln('页面/接口样本：$compactSample');
+    if (existingScript.trim().isNotEmpty) {
+      buffer.writeln('已有旧脚本（请在此基础上修复）：\n$existingScript');
+    }
+    if (lastError.trim().isNotEmpty) {
+      buffer.writeln('上次沙箱试跑报错（请针对性修正）：\n$lastError');
+    }
+    buffer.writeln('''
+若目标网址本身已是标准 M3U 或 JSON/苹果CMS 接口，可返回 mode="remoteFeed"；若需要网页抓取/正则提取，请返回 mode="script"，并严格遵循以下 JS 契约：
+- 仅可调用全局异步函数 `httpGet(url, headers)` 与 `httpPost(url, body, headers)`（返回 `{status, headers, body}`）。
+- 必须导出 `async function fetchFeed(page, category)`，返回数组 `[{ id, title, posterUrl, playUrl, headers, tags }]`。
+- 可选导出 `async function search(keyword, page)` 与 `async function resolvePlayUrl(item)`。
+请仅返回严格 JSON（不要 markdown 代码块）：
+{"mode":"script","scriptCode":"JS源码","format":"auto","headers":{},"explanation":"简短中文说明"}''');
+
+    final response = await _http
+        .post(
+          uri,
+          headers: _headers(config.apiKey),
+          body: jsonEncode({
+            'model': config.modelName,
+            'temperature': 0.2,
+            'messages': [
+              {'role': 'user', 'content': buffer.toString()},
+            ],
+          }),
+        )
+        .timeout(const Duration(seconds: 40));
+
+    if (response.statusCode < 200 || response.statusCode >= 300) {
+      throw http.ClientException(
+        'LLM script generation error HTTP ${response.statusCode}',
+        uri,
+      );
+    }
+
+    final decoded =
+        jsonDecode(utf8.decode(response.bodyBytes)) as Map<String, dynamic>;
+    final choices = decoded['choices'] as List<dynamic>? ?? const [];
+    final rawText = choices.isNotEmpty
+        ? ((choices.first as Map<String, dynamic>)['message']
+                as Map<String, dynamic>)['content']
+            .toString()
+        : '';
+
+    final obj = _extractJsonObject(rawText);
+    final mode = (obj['mode'] ?? 'script').toString().trim();
+    final scriptCode = (obj['scriptCode'] ?? '').toString();
+    final format = (obj['format'] ?? 'auto').toString().trim();
+    final explanation = (obj['explanation'] ?? '').toString().trim();
+    final headers = <String, String>{};
+    if (obj['headers'] is Map) {
+      (obj['headers'] as Map).forEach((k, v) {
+        final key = k.toString().trim();
+        final val = v?.toString().trim() ?? '';
+        if (key.isNotEmpty && val.isNotEmpty) headers[key] = val;
+      });
+    }
+    return (
+      mode: mode == 'remoteFeed' ? 'remoteFeed' : 'script',
+      scriptCode: scriptCode,
+      format: format,
+      headers: headers,
+      explanation: explanation,
+    );
+  }
+
   static Map<String, dynamic> _extractJsonObject(String raw) {
     final start = raw.indexOf('{');
     final end = raw.lastIndexOf('}');

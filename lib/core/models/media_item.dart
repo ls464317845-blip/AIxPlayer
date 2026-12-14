@@ -1,8 +1,21 @@
+import 'dart:convert';
+
 /// Supported storage backends for a media item.
 enum MediaSourceType {
   local,
   smb,
   webdav,
+  remoteFeed,
+  script,
+}
+
+extension MediaSourceTypeX on MediaSourceType {
+  /// Whether this backend fetches media over the network rather than local disk.
+  bool get isNetworkSource => this != MediaSourceType.local;
+
+  /// Whether this backend is strictly read-only (no remote trash/delete).
+  bool get isReadOnly =>
+      this == MediaSourceType.remoteFeed || this == MediaSourceType.script;
 }
 
 /// Sorting options for the media library waterfall view.
@@ -45,6 +58,8 @@ class MediaItem {
     this.aiSummary = '',
     this.tags = const [],
     this.thumbnailPath,
+    this.posterUrl,
+    this.headersJson = '{}',
     this.updatedAt,
   });
 
@@ -67,7 +82,23 @@ class MediaItem {
   final String aiSummary;
   final List<String> tags;
   final String? thumbnailPath;
+  final String? posterUrl;
+  final String headersJson;
   final DateTime? updatedAt;
+
+  /// Decoded HTTP headers (e.g. `Referer`, `User-Agent`) for remote playback.
+  Map<String, String> get httpHeaders {
+    if (headersJson.isEmpty || headersJson == '{}') return const {};
+    try {
+      final decoded = jsonDecode(headersJson);
+      if (decoded is Map) {
+        return decoded.map(
+          (k, v) => MapEntry(k.toString(), v?.toString() ?? ''),
+        )..removeWhere((k, v) => k.isEmpty || v.isEmpty);
+      }
+    } catch (_) {}
+    return const {};
+  }
 
   MediaItem copyWith({
     String? id,
@@ -89,6 +120,8 @@ class MediaItem {
     String? aiSummary,
     List<String>? tags,
     String? thumbnailPath,
+    String? posterUrl,
+    String? headersJson,
     DateTime? updatedAt,
   }) {
     return MediaItem(
@@ -111,6 +144,8 @@ class MediaItem {
       aiSummary: aiSummary ?? this.aiSummary,
       tags: tags ?? this.tags,
       thumbnailPath: thumbnailPath ?? this.thumbnailPath,
+      posterUrl: posterUrl ?? this.posterUrl,
+      headersJson: headersJson ?? this.headersJson,
       updatedAt: updatedAt ?? this.updatedAt,
     );
   }

@@ -48,7 +48,8 @@ dependencies:
   path: ^1.9.1
   crypto: ^3.0.8
   http: ^1.4.0
-
+  flutter_inappwebview: ^6.1.5
+  pointycastle: ^3.9.1
 dev_dependencies:
   flutter_test:
     sdk: flutter

@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 import 'package:file_picker/file_picker.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
@@ -5,6 +7,8 @@ import 'package:flutter/material.dart';
 import '../../../core/models/media_item.dart';
 import '../../../core/models/source_config.dart';
 import '../../../core/sources/media_source.dart';
+import '../../../core/sources/script/script_media_source.dart';
+import 'script_assistant_sheet.dart';
 
 /// Result returned when the user submits [AddSourceDialog].
 ///
@@ -50,6 +54,9 @@ class _AddSourceDialogState extends State<AddSourceDialog> {
   late final TextEditingController _userCtrl;
   final _passCtrl = TextEditingController();
   late final TextEditingController _domainCtrl;
+  late final TextEditingController _scriptCodeCtrl;
+  late final TextEditingController _refererCtrl;
+  String _feedFormat = 'auto';
   bool _testing = false;
   String? _testStatus;
   bool _testSuccess = false;
@@ -100,10 +107,7 @@ class _AddSourceDialogState extends State<AddSourceDialog> {
   void initState() {
     super.initState();
     final cfg = widget.initialConfig;
-    _type = cfg?.type ??
-        (widget.defaultType == MediaSourceType.smb
-            ? MediaSourceType.smb
-            : MediaSourceType.local);
+    _type = cfg?.type ?? widget.defaultType;
     _nameCtrl = TextEditingController(text: cfg?.name ?? '');
     _pathCtrl = TextEditingController(text: cfg?.rootPath ?? '');
     _hostCtrl = TextEditingController(text: cfg?.host ?? '');
@@ -111,6 +115,22 @@ class _AddSourceDialogState extends State<AddSourceDialog> {
     _shareCtrl = TextEditingController(text: cfg?.shareName ?? '');
     _userCtrl = TextEditingController(text: cfg?.username ?? '');
     _domainCtrl = TextEditingController(text: cfg?.domain ?? '');
+    final parsedScript = ScriptSourceConfig.fromJsonString(cfg?.extraConfigJson ?? '');
+    _scriptCodeCtrl = TextEditingController(text: parsedScript.scriptCode);
+    var initialReferer = parsedScript.headers['Referer'] ?? '';
+    if (cfg?.extraConfigJson.isNotEmpty ?? false) {
+      try {
+        final decoded = jsonDecode(cfg!.extraConfigJson);
+        if (decoded is Map) {
+          _feedFormat = decoded['format']?.toString() ?? 'auto';
+          if (decoded['headers'] is Map) {
+            initialReferer =
+                (decoded['headers'] as Map)['Referer']?.toString() ?? initialReferer;
+          }
+        }
+      } catch (_) {}
+    }
+    _refererCtrl = TextEditingController(text: initialReferer);
   }
 
   @override
@@ -123,7 +143,30 @@ class _AddSourceDialogState extends State<AddSourceDialog> {
     _userCtrl.dispose();
     _passCtrl.dispose();
     _domainCtrl.dispose();
+    _scriptCodeCtrl.dispose();
+    _refererCtrl.dispose();
     super.dispose();
+  }
+
+  Future<void> _pickScriptFile() async {
+    final files = await FilePicker.pickFiles(
+      dialogTitle: '选择 JS 扩展脚本文件',
+      type: FileType.custom,
+      allowedExtensions: const ['js', 'txt'],
+    );
+    if (files.isEmpty || !mounted) return;
+    final picked = files.first;
+    final bytes = await picked.xFile.readAsBytes();
+    if (bytes.isEmpty || !mounted) return;
+    final content = utf8.decode(bytes, allowMalformed: true);
+    setState(() {
+      _scriptCodeCtrl.text = content;
+      if (_nameCtrl.text.trim().isEmpty) {
+        final fileName = picked.name;
+        _nameCtrl.text =
+            fileName.replaceAll(RegExp(r'\.(?:js|txt)$', caseSensitive: false), '');
+      }
+    });
   }
 
   Future<void> _pickLocalDirectory() async {
@@ -194,6 +237,83 @@ class _AddSourceDialogState extends State<AddSourceDialog> {
       return;
     }
 
+    if (_type == MediaSourceType.webdav) {
+      final url = _pathCtrl.text.trim();
+      if (url.isEmpty) return;
+      final name = _nameCtrl.text.trim().isEmpty ? 'WebDAV 网盘' : _nameCtrl.text.trim();
+      final enteredPass = _passCtrl.text;
+      Navigator.of(context).pop(
+        AddSourceResult(
+          config: SourceConfig(
+            id: sourceId,
+            name: name,
+            type: MediaSourceType.webdav,
+            rootPath: url,
+            username: _userCtrl.text.trim(),
+            createdAt: createdAt,
+          ),
+          password: _isEditing && enteredPass.isEmpty ? null : enteredPass,
+        ),
+      );
+      return;
+    }
+
+    if (_type == MediaSourceType.remoteFeed) {
+      final url = _pathCtrl.text.trim();
+      if (url.isEmpty) return;
+      final name = _nameCtrl.text.trim().isEmpty ? '网络订阅源' : _nameCtrl.text.trim();
+      final headers = <String, String>{};
+      if (_refererCtrl.text.trim().isNotEmpty) {
+        headers['Referer'] = _refererCtrl.text.trim();
+      }
+      Navigator.of(context).pop(
+        AddSourceResult(
+          config: SourceConfig(
+            id: sourceId,
+            name: name,
+            type: MediaSourceType.remoteFeed,
+            rootPath: url,
+            extraConfigJson: jsonEncode({
+              'format': _feedFormat,
+              'headers': headers,
+            }),
+            createdAt: createdAt,
+          ),
+        ),
+      );
+      return;
+    }
+
+    if (_type == MediaSourceType.script) {
+      final code = _scriptCodeCtrl.text.trim();
+      if (code.isEmpty) return;
+      final name = _nameCtrl.text.trim().isEmpty ? 'JS 扩展源' : _nameCtrl.text.trim();
+      final headers = <String, String>{};
+      if (_refererCtrl.text.trim().isNotEmpty) {
+        headers['Referer'] = _refererCtrl.text.trim();
+      }
+      final prevCode = existing != null
+          ? ScriptSourceConfig.fromJsonString(existing.extraConfigJson).scriptCode
+          : '';
+      Navigator.of(context).pop(
+        AddSourceResult(
+          config: SourceConfig(
+            id: sourceId,
+            name: name,
+            type: MediaSourceType.script,
+            rootPath: _pathCtrl.text.trim(),
+            extraConfigJson: ScriptSourceConfig(
+              scriptCode: code,
+              previousScriptCode: prevCode != code ? prevCode : '',
+              headers: headers,
+            ).toJsonString(),
+            createdAt: createdAt,
+          ),
+        ),
+      );
+      return;
+    }
+
     final host = _hostCtrl.text.trim();
     final share = _shareCtrl.text.trim();
     if (host.isEmpty || share.isEmpty) return;
@@ -254,6 +374,38 @@ class _AddSourceDialogState extends State<AddSourceDialog> {
                 ),
                 const SizedBox(height: 16),
               ],
+              if (_type != MediaSourceType.local && !_isEditing) ...[
+                Wrap(
+                  spacing: 8,
+                  runSpacing: 6,
+                  children: [
+                    ChoiceChip(
+                      label: const Text('SMB / NAS'),
+                      selected: _type == MediaSourceType.smb,
+                      onSelected: (_) => setState(() => _type = MediaSourceType.smb),
+                    ),
+                    ChoiceChip(
+                      label: const Text('WebDAV'),
+                      selected: _type == MediaSourceType.webdav,
+                      onSelected: (_) => setState(() => _type = MediaSourceType.webdav),
+                    ),
+                    ChoiceChip(
+                      label: const Text('M3U/JSON 订阅'),
+                      selected: _type == MediaSourceType.remoteFeed,
+                      onSelected: (_) =>
+                          setState(() => _type = MediaSourceType.remoteFeed),
+                    ),
+                    if (!kIsWeb)
+                      ChoiceChip(
+                        label: const Text('JS 扩展脚本'),
+                        selected: _type == MediaSourceType.script,
+                        onSelected: (_) =>
+                            setState(() => _type = MediaSourceType.script),
+                      ),
+                  ],
+                ),
+                const SizedBox(height: 12),
+              ],
               TextField(
                 controller: _nameCtrl,
                 decoration: const InputDecoration(
@@ -262,7 +414,131 @@ class _AddSourceDialogState extends State<AddSourceDialog> {
                 ),
               ),
               const SizedBox(height: 12),
-              if (_type == MediaSourceType.local) ...[
+              if (_type == MediaSourceType.webdav) ...[
+                TextField(
+                  controller: _pathCtrl,
+                  decoration: const InputDecoration(
+                    labelText: 'WebDAV 地址',
+                    hintText: 'https://pan.example.com/dav',
+                    border: OutlineInputBorder(),
+                  ),
+                ),
+                const SizedBox(height: 12),
+                TextField(
+                  controller: _userCtrl,
+                  decoration: const InputDecoration(
+                    labelText: '用户名（可选）',
+                    border: OutlineInputBorder(),
+                  ),
+                ),
+                const SizedBox(height: 12),
+                TextField(
+                  controller: _passCtrl,
+                  obscureText: true,
+                  decoration: InputDecoration(
+                    labelText: _isEditing ? '密码（留空保留原密码）' : '密码（可选）',
+                    border: const OutlineInputBorder(),
+                  ),
+                ),
+              ] else if (_type == MediaSourceType.remoteFeed) ...[
+                TextField(
+                  controller: _pathCtrl,
+                  decoration: const InputDecoration(
+                    labelText: '订阅 URL (M3U / JSON API)',
+                    hintText: 'https://example.com/feed.m3u',
+                    border: OutlineInputBorder(),
+                  ),
+                ),
+                const SizedBox(height: 12),
+                DropdownButtonFormField<String>(
+                  initialValue: _feedFormat,
+                  decoration: const InputDecoration(
+                    labelText: '订阅格式',
+                    border: OutlineInputBorder(),
+                  ),
+                  items: const [
+                    DropdownMenuItem(value: 'auto', child: Text('自动识别 (M3U/JSON)')),
+                    DropdownMenuItem(value: 'm3u', child: Text('M3U / M3U8 列表')),
+                    DropdownMenuItem(value: 'json', child: Text('标准 JSON / 苹果 CMS')),
+                  ],
+                  onChanged: (v) {
+                    if (v != null) setState(() => _feedFormat = v);
+                  },
+                ),
+                const SizedBox(height: 12),
+                TextField(
+                  controller: _refererCtrl,
+                  decoration: const InputDecoration(
+                    labelText: 'Referer 请求头（可选）',
+                    border: OutlineInputBorder(),
+                  ),
+                ),
+              ] else if (_type == MediaSourceType.script) ...[
+                TextField(
+                  controller: _pathCtrl,
+                  decoration: const InputDecoration(
+                    labelText: '目标站点参考 URL（可选）',
+                    hintText: 'https://example.com/videos',
+                    border: OutlineInputBorder(),
+                  ),
+                ),
+                const SizedBox(height: 12),
+                TextField(
+                  controller: _scriptCodeCtrl,
+                  maxLines: 6,
+                  decoration: const InputDecoration(
+                    labelText: 'JS 扩展脚本 (需导出 fetchFeed)',
+                    hintText: 'async function fetchFeed(page, category) { ... }',
+                    border: OutlineInputBorder(),
+                  ),
+                ),
+                const SizedBox(height: 10),
+                Wrap(
+                  spacing: 8,
+                  runSpacing: 8,
+                  children: [
+                    OutlinedButton.icon(
+                      onPressed: _pickScriptFile,
+                      icon: const Icon(Icons.upload_file_outlined),
+                      label: const Text('导入 .js 文件'),
+                    ),
+                    OutlinedButton.icon(
+                      onPressed: () async {
+                        final res =
+                            await showModalBottomSheet<ScriptAssistantResult>(
+                          context: context,
+                          isScrollControlled: true,
+                          builder: (_) => ScriptAssistantSheet(
+                            initialUrl: _pathCtrl.text.trim(),
+                            existingScript: _scriptCodeCtrl.text,
+                          ),
+                        );
+                        if (res == null || !mounted) return;
+                        setState(() {
+                          if (res.targetUrl.isNotEmpty) {
+                            _pathCtrl.text = res.targetUrl;
+                          }
+                          if (res.mode == 'remoteFeed') {
+                            _type = MediaSourceType.remoteFeed;
+                            _feedFormat = res.format;
+                          } else {
+                            _scriptCodeCtrl.text = res.scriptCode;
+                          }
+                          if (res.headers['Referer'] != null) {
+                            _refererCtrl.text = res.headers['Referer']!;
+                          }
+                        });
+                      },
+                      icon: const Icon(Icons.auto_awesome),
+                      label: Text(
+                        _scriptCodeCtrl.text.trim().isEmpty
+                            ? 'AI 抓取页面并生成脚本'
+                            : 'AI 修复当前脚本',
+                      ),
+                    ),
+                  ],
+                ),
+              ] else if (_type == MediaSourceType.local) ...[
                 Wrap(
                   spacing: 6,
                   runSpacing: 6,

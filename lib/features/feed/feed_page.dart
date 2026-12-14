@@ -3,8 +3,10 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:http/http.dart' as http;
 import 'package:path/path.dart' as p;
 
+import '../../core/browser/hls_downloader.dart';
 import '../../core/cache/network_cache_policy.dart';
 import '../../core/l10n/app_localizations.dart';
 import '../../core/models/media_item.dart';
@@ -65,6 +67,7 @@ class _FeedPageState extends ConsumerState<FeedPage> {
     _pool = PlayerPoolController(
       engine: ref.read(videoEngineProvider),
       uriResolver: _resolvePlayableUri,
+      streamResolver: _resolvePlayableStream,
       preloadDelay: const Duration(milliseconds: 900),
     );
     _speedSub = ref
@@ -193,7 +196,7 @@ class _FeedPageState extends ConsumerState<FeedPage> {
   }
 
   Future<Uri> _resolvePlayableUri(MediaItem item) async {
-    if (item.sourceType == MediaSourceType.smb) {
+    if (item.sourceType.isNetworkSource) {
       final prefs = ref.read(appPreferencesProvider);
       final cachedUri = await ref
           .read(networkVideoCacheProvider)
@@ -215,32 +218,93 @@ class _FeedPageState extends ConsumerState<FeedPage> {
     return source.resolvePlayableUri(item);
   }
 
+  Future<({Uri uri, Map<String, String> headers})> _resolvePlayableStream(
+    MediaItem item,
+  ) async {
+    if (item.sourceType.isNetworkSource) {
+      final prefs = ref.read(appPreferencesProvider);
+      final cachedUri = await ref
+          .read(networkVideoCacheProvider)
+          .getCachedFileUri(
+            item.id,
+            maxAge: prefs.networkCacheRetention.maxAge,
+          );
+      if (cachedUri != null) {
+        return (uri: cachedUri, headers: const <String, String>{});
+      }
+    }
+    final sources = await ref.read(mediaStatsRepositoryProvider).getSources();
+    final config = sources.where((s) => s.id == item.sourceId).firstOrNull;
+    if (config == null) {
+      return (
+        uri: Uri.tryParse(item.uri) ?? Uri.file(item.uri),
+        headers: item.httpHeaders,
+      );
+    }
+    final source =
+        await ref.read(mediaSourceRegistryProvider).getOrCreate(config);
+    return source.resolvePlayableStream(item);
+  }
+
   Future<void> _triggerBackgroundNetworkCache(
     MediaItem item, {
     bool forceManual = false,
   }) async {
-    if (item.sourceType != MediaSourceType.smb) return;
+    if (!item.sourceType.isNetworkSource) return;
+    if (!forceManual && item.sourceType != MediaSourceType.smb) return;
     final prefs = ref.read(appPreferencesProvider);
     if (!forceManual &&
         prefs.networkCacheStrategy == NetworkCacheStrategy.disabled) {
       return;
     }
 
-    final sources = await ref.read(mediaStatsRepositoryProvider).getSources();
-    final config = sources.where((s) => s.id == item.sourceId).firstOrNull;
-    if (config == null) return;
+    final uri = Uri.tryParse(item.uri);
+    final isHls = uri != null && uri.path.toLowerCase().endsWith('.m3u8');
 
-    final ext = p.extension(item.relativePath);
-    final registry = ref.read(mediaSourceRegistryProvider);
+    if (item.sourceType == MediaSourceType.smb) {
+      final sources = await ref.read(mediaStatsRepositoryProvider).getSources();
+      final config = sources.where((s) => s.id == item.sourceId).firstOrNull;
+      if (config == null) return;
+      final ext = p.extension(item.relativePath);
+      final registry = ref.read(mediaSourceRegistryProvider);
+      await ref.read(networkVideoCacheProvider).cacheFromStream(
+            itemId: item.id,
+            title: item.title,
+            expectedTotalBytes: item.sizeBytes,
+            extensionHint: ext.isEmpty ? '.mp4' : ext,
+            triggerSource: forceManual
+                ? CacheTriggerSource.manual
+                : CacheTriggerSource.auto,
+            openStream: () => registry.openDownloadStream(config, item),
+            maxAge: prefs.networkCacheRetention.maxAge,
+            maxBytes: prefs.networkCacheMaxSize.maxBytes,
+          );
+      return;
+    }
+
+    if (uri == null || (!uri.isScheme('http') && !uri.isScheme('https'))) {
+      return;
+    }
+    final rawExt = p.extension(uri.path);
+    final extHint = isHls ? '.ts' : (rawExt.isEmpty ? '.mp4' : rawExt);
     await ref.read(networkVideoCacheProvider).cacheFromStream(
           itemId: item.id,
           title: item.title,
           expectedTotalBytes: item.sizeBytes,
-          extensionHint: ext.isEmpty ? '.mp4' : ext,
-          triggerSource: forceManual
-              ? CacheTriggerSource.manual
-              : CacheTriggerSource.auto,
-          openStream: () => registry.openDownloadStream(config, item),
+          extensionHint: extHint,
+          triggerSource:
+              forceManual ? CacheTriggerSource.manual : CacheTriggerSource.auto,
+          openStream: () async {
+            if (isHls) {
+              return HlsSegmentStream.open(
+                playlistUri: uri,
+                headers: item.httpHeaders,
+              );
+            }
+            final req = http.Request('GET', uri)..headers.addAll(item.httpHeaders);
+            final streamed = await http.Client().send(req);
+            return streamed.stream;
+          },
           maxAge: prefs.networkCacheRetention.maxAge,
           maxBytes: prefs.networkCacheMaxSize.maxBytes,
         );
@@ -451,7 +515,7 @@ class _FeedPageState extends ConsumerState<FeedPage> {
     final activeFit =
         _isLandscape ? prefs.landscapeVideoFit : prefs.portraitVideoFit;
     bool? isNetworkCached;
-    if (item.sourceType == MediaSourceType.smb) {
+    if (item.sourceType.isNetworkSource) {
       final cachedPath = await ref
           .read(networkVideoCacheProvider)
           .getCachedFilePath(
@@ -697,6 +761,11 @@ class _FeedPageState extends ConsumerState<FeedPage> {
 
   @override
   Widget build(BuildContext context) {
+    ref.listen<int>(navigationTabProvider, (prev, next) {
+      if (prev == 0 && next != 0 && !ref.read(audioOnlyModeProvider)) {
+        unawaited(_pool.pauseActive());
+      }
+    });
     final feedState = ref.watch(feedControllerProvider);
     final isAudioOnly = ref.watch(audioOnlyModeProvider);
     final prefs = ref.watch(appPreferencesProvider);

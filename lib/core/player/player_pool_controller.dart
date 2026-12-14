@@ -6,6 +6,10 @@ import 'video_engine.dart';
 /// Resolves a playable [Uri] for a [MediaItem] when loading into the pool.
 typedef PlayableUriResolver = Future<Uri> Function(MediaItem item);
 
+/// Resolves both playable [Uri] and optional HTTP headers for a [MediaItem].
+typedef PlayableStreamResolver =
+    Future<({Uri uri, Map<String, String> headers})> Function(MediaItem item);
+
 /// Sliding-window video player pool strictly capping active decoder instances
 /// to at most 3 (`[currentIndex - 1, currentIndex, currentIndex + 1]`).
 ///
@@ -16,11 +20,13 @@ class PlayerPoolController {
   PlayerPoolController({
     required this.engine,
     required this.uriResolver,
+    this.streamResolver,
     this.preloadDelay = Duration.zero,
   });
 
   final VideoEngine engine;
   final PlayableUriResolver uriResolver;
+  final PlayableStreamResolver? streamResolver;
   final Duration preloadDelay;
 
   final Map<int, VideoPlayerHandle> _slots = {};
@@ -125,7 +131,9 @@ class PlayerPoolController {
     _loadingIndices.add(index);
     try {
       final item = _items[index];
-      final uri = await uriResolver(item);
+      final resolved = streamResolver != null
+          ? await streamResolver!(item)
+          : (uri: await uriResolver(item), headers: item.httpHeaders);
       final handle = _recycled.isNotEmpty
           ? _recycled.removeLast()
           : await engine.createPlayer();
@@ -143,7 +151,11 @@ class PlayerPoolController {
 
       _slots[index] = handle;
       await handle.setVolume(autoPlay ? 100 : 0);
-      await handle.open(uri, play: autoPlay);
+      await handle.open(
+        resolved.uri,
+        play: autoPlay,
+        httpHeaders: resolved.headers,
+      );
       if (!autoPlay) {
         await handle.pause();
       }

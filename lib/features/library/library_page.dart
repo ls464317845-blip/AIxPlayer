@@ -142,9 +142,11 @@ class _LibraryPageState extends ConsumerState<LibraryPage> {
       _selectedSourceId = null;
     }
 
+    final querySourceType =
+        widget.scope == LibraryScope.local ? MediaSourceType.local : null;
     final availableTags = await repo.getAllTags(
       sourceId: _selectedSourceId,
-      sourceType: _scopedSourceType,
+      sourceType: querySourceType,
     );
     final taxonomy = ref.read(appPreferencesProvider).effectiveTagTaxonomy;
     final effectiveFilterTags = taxonomy.expandFilterTags(
@@ -157,7 +159,7 @@ class _LibraryPageState extends ConsumerState<LibraryPage> {
         : _tagMatchMode;
     var items = await repo.queryLibrary(
       sourceId: _selectedSourceId,
-      sourceType: _scopedSourceType,
+      sourceType: querySourceType,
       sort: _sort,
       favoritesOnly: _filter == _LibraryFilter.favorites,
       trashedOnly: _filter == _LibraryFilter.trashed,
@@ -167,6 +169,11 @@ class _LibraryPageState extends ConsumerState<LibraryPage> {
       tagMatchMode: effectiveMatchMode,
       searchQuery: _searchQuery,
     );
+    if (widget.scope == LibraryScope.network) {
+      items = items
+          .where((e) => e.sourceType.isNetworkSource)
+          .toList(growable: false);
+    }
 
     if (widget.scope == LibraryScope.network &&
         _filter == _LibraryFilter.cached) {
@@ -1800,23 +1807,21 @@ class _LibraryPageState extends ConsumerState<LibraryPage> {
                         ),
                         PopupMenuButton<String>(
                           tooltip: '更多操作',
-                          icon: widget.scope == LibraryScope.network
-                              ? ValueListenableBuilder<
-                                  List<NetworkCacheTaskInfo>>(
-                                  valueListenable: ref
-                                      .read(networkVideoCacheProvider)
-                                      .tasksNotifier,
-                                  builder: (ctx, tasks, _) {
-                                    final activeCount =
-                                        tasks.where((t) => t.isActive).length;
-                                    return Badge(
-                                      isLabelVisible: activeCount > 0,
-                                      label: Text('$activeCount'),
-                                      child: const Icon(Icons.more_horiz_rounded),
-                                    );
-                                  },
-                                )
-                              : const Icon(Icons.more_horiz_rounded),
+                          icon: ValueListenableBuilder<
+                              List<NetworkCacheTaskInfo>>(
+                            valueListenable: ref
+                                .read(networkVideoCacheProvider)
+                                .tasksNotifier,
+                            builder: (ctx, tasks, _) {
+                              final activeCount =
+                                  tasks.where((t) => t.isActive).length;
+                              return Badge(
+                                isLabelVisible: activeCount > 0,
+                                label: Text('$activeCount'),
+                                child: const Icon(Icons.more_horiz_rounded),
+                              );
+                            },
+                          ),
                           onSelected: (action) async {
                             switch (action) {
                               case 'add_source':
@@ -2450,6 +2455,14 @@ class _MediaCardState extends ConsumerState<_MediaCard> {
                 children: [
                   if (_thumbPath != null)
                     buildLocalThumbnailImage(_thumbPath!, fit: BoxFit.cover)
+                  else if (widget.item.posterUrl != null &&
+                      widget.item.posterUrl!.isNotEmpty)
+                    Image.network(
+                      widget.item.posterUrl!,
+                      fit: BoxFit.cover,
+                      errorBuilder: (_, _, _) =>
+                          PosterPlaceholderCover(item: widget.item),
+                    )
                   else
                     PosterPlaceholderCover(item: widget.item),
                   if (widget.selected)
@@ -2694,7 +2707,15 @@ class _MediaListTileState extends ConsumerState<_MediaListTile> {
                 height: 60,
                 child: _thumbPath != null && _thumbPath!.isNotEmpty
                     ? buildLocalThumbnailImage(_thumbPath!, fit: BoxFit.cover)
-                    : PosterPlaceholderCover(item: widget.item),
+                    : (widget.item.posterUrl != null &&
+                            widget.item.posterUrl!.isNotEmpty)
+                        ? Image.network(
+                            widget.item.posterUrl!,
+                            fit: BoxFit.cover,
+                            errorBuilder: (_, _, _) =>
+                                PosterPlaceholderCover(item: widget.item),
+                          )
+                        : PosterPlaceholderCover(item: widget.item),
               ),
             ),
             const SizedBox(width: 12),

@@ -15,6 +15,7 @@ class SourceConfig {
     this.shareName = '',
     this.username = '',
     this.domain = '',
+    this.extraConfigJson = '',
     this.createdAt,
   });
 
@@ -27,6 +28,7 @@ class SourceConfig {
   final String shareName;
   final String username;
   final String domain;
+  final String extraConfigJson;
   final DateTime? createdAt;
 
   SourceConfig copyWith({
@@ -39,6 +41,7 @@ class SourceConfig {
     String? shareName,
     String? username,
     String? domain,
+    String? extraConfigJson,
     DateTime? createdAt,
   }) {
     return SourceConfig(
@@ -51,6 +54,7 @@ class SourceConfig {
       shareName: shareName ?? this.shareName,
       username: username ?? this.username,
       domain: domain ?? this.domain,
+      extraConfigJson: extraConfigJson ?? this.extraConfigJson,
       createdAt: createdAt ?? this.createdAt,
     );
   }

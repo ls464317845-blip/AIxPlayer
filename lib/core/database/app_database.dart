@@ -21,6 +21,7 @@ class MediaSources extends Table {
   TextColumn get rootPath => text()();
   TextColumn get username => text().withDefault(const Constant(''))();
   TextColumn get domain => text().withDefault(const Constant(''))();
+  TextColumn get extraConfigJson => text().withDefault(const Constant(''))();
   DateTimeColumn get createdAt => dateTime().withDefault(currentDateAndTime)();
 
   @override
@@ -56,6 +57,8 @@ class MediaItems extends Table {
   TextColumn get aiSummary => text().withDefault(const Constant(''))();
   TextColumn get aiTagsJson => text().withDefault(const Constant('[]'))();
   TextColumn get thumbnailPath => text().nullable()();
+  TextColumn get posterUrl => text().nullable()();
+  TextColumn get headersJson => text().withDefault(const Constant('{}'))();
   DateTimeColumn get updatedAt => dateTime().withDefault(currentDateAndTime)();
 
   @override
@@ -67,7 +70,7 @@ class AppDatabase extends _$AppDatabase {
   AppDatabase(super.executor);
 
   @override
-  int get schemaVersion => 2;
+  int get schemaVersion => 3;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -75,6 +78,11 @@ class AppDatabase extends _$AppDatabase {
         onUpgrade: (m, from, to) async {
           if (from < 2) {
             await m.addColumn(mediaItems, mediaItems.isDisliked);
+          }
+          if (from < 3) {
+            await m.addColumn(mediaSources, mediaSources.extraConfigJson);
+            await m.addColumn(mediaItems, mediaItems.posterUrl);
+            await m.addColumn(mediaItems, mediaItems.headersJson);
           }
         },
       );
@@ -99,6 +107,7 @@ class DriftMediaStatsRepository implements MediaStatsRepository {
             rootPath: Value(config.rootPath),
             username: Value(config.username),
             domain: Value(config.domain),
+            extraConfigJson: Value(config.extraConfigJson),
             createdAt: Value(config.createdAt ?? DateTime.now()),
           ),
         );
@@ -154,6 +163,8 @@ class DriftMediaStatsRepository implements MediaStatsRepository {
                   aiSummary: Value(item.aiSummary),
                   aiTagsJson: Value(jsonEncode(item.tags)),
                   thumbnailPath: Value(item.thumbnailPath),
+                  posterUrl: Value(item.posterUrl),
+                  headersJson: Value(item.headersJson),
                   updatedAt: Value(item.updatedAt ?? now),
                 ),
               );
@@ -189,6 +200,16 @@ class DriftMediaStatsRepository implements MediaStatsRepository {
                         item.thumbnailPath!.isNotEmpty)
                     ? item.thumbnailPath
                     : existing.thumbnailPath,
+              ),
+              posterUrl: Value(
+                (item.posterUrl != null && item.posterUrl!.isNotEmpty)
+                    ? item.posterUrl
+                    : existing.posterUrl,
+              ),
+              headersJson: Value(
+                item.headersJson.isNotEmpty && item.headersJson != '{}'
+                    ? item.headersJson
+                    : existing.headersJson,
               ),
               updatedAt: Value(now),
             ),
@@ -474,6 +495,7 @@ class DriftMediaStatsRepository implements MediaStatsRepository {
       rootPath: row.rootPath,
       username: row.username,
       domain: row.domain,
+      extraConfigJson: row.extraConfigJson,
       createdAt: row.createdAt,
     );
   }
@@ -511,6 +533,8 @@ class DriftMediaStatsRepository implements MediaStatsRepository {
       aiSummary: row.aiSummary,
       tags: parsedTags,
       thumbnailPath: row.thumbnailPath,
+      posterUrl: row.posterUrl,
+      headersJson: row.headersJson,
       updatedAt: row.updatedAt,
     );
   }

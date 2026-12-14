@@ -6,8 +6,9 @@ import 'core/layout/responsive_layout.dart';
 import 'core/privacy/privacy_curtain.dart';
 import 'core/providers/app_providers.dart';
 import 'core/theme/app_themes.dart';
+import 'features/browser/in_app_browser_page.dart';
 import 'features/feed/feed_page.dart';
-import 'features/library/library_page.dart';
+import 'features/library/resource_hub_page.dart';
 import 'features/settings/settings_page.dart';
 
 /// Root application widget with adaptive phone/tablet navigation,
@@ -51,19 +52,27 @@ class SwipeNasPlayerApp extends ConsumerWidget {
   }
 }
 
-class _AdaptiveShell extends ConsumerWidget {
+class _AdaptiveShell extends ConsumerStatefulWidget {
   const _AdaptiveShell();
+
+  @override
+  ConsumerState<_AdaptiveShell> createState() => _AdaptiveShellState();
+}
+
+class _AdaptiveShellState extends ConsumerState<_AdaptiveShell> {
+  final Set<int> _visitedTabs = <int>{0};
 
   static const _pages = <Widget>[
     FeedPage(),
-    LibraryPage(key: ValueKey('local_library'), scope: LibraryScope.local),
-    LibraryPage(key: ValueKey('network_library'), scope: LibraryScope.network),
+    ResourceHubPage(),
+    InAppBrowserPage(),
     SettingsPage(),
   ];
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  Widget build(BuildContext context) {
     final selectedIndex = ref.watch(navigationTabProvider);
+    _visitedTabs.add(selectedIndex);
     final onSelect = ref.read(navigationTabProvider.notifier).selectTab;
     final useRail = ResponsiveLayout.isTabletOrLarger(context);
     final isImmersiveFeed =
@@ -85,14 +94,14 @@ class _AdaptiveShell extends ConsumerWidget {
                   label: Text(l10n.tabFeed),
                 ),
                 NavigationRailDestination(
-                  icon: const Icon(Icons.folder_outlined),
-                  selectedIcon: const Icon(Icons.folder_rounded),
-                  label: Text(l10n.tabLocalLibrary),
+                  icon: const Icon(Icons.video_library_outlined),
+                  selectedIcon: const Icon(Icons.video_library_rounded),
+                  label: const Text('资源库'),
                 ),
                 NavigationRailDestination(
-                  icon: const Icon(Icons.cloud_outlined),
-                  selectedIcon: const Icon(Icons.cloud_rounded),
-                  label: Text(l10n.tabNetworkLibrary),
+                  icon: const Icon(Icons.public_outlined),
+                  selectedIcon: const Icon(Icons.public_rounded),
+                  label: const Text('浏览器'),
                 ),
                 NavigationRailDestination(
                   icon: const Icon(Icons.settings_outlined),
@@ -103,7 +112,17 @@ class _AdaptiveShell extends ConsumerWidget {
             ),
             const VerticalDivider(width: 1),
           ],
-          Expanded(child: _pages[selectedIndex]),
+          Expanded(
+            child: IndexedStack(
+              index: selectedIndex,
+              children: [
+                for (var i = 0; i < _pages.length; i++)
+                  _visitedTabs.contains(i)
+                      ? _pages[i]
+                      : const SizedBox.shrink(),
+              ],
+            ),
+          ),
         ],
       ),
       bottomNavigationBar: (!useRail && !isImmersiveFeed)
@@ -119,14 +138,14 @@ class _AdaptiveShell extends ConsumerWidget {
                     label: l10n.tabFeed,
                   ),
                   NavigationDestination(
-                    icon: const Icon(Icons.folder_outlined),
-                    selectedIcon: const Icon(Icons.folder_rounded),
-                    label: l10n.tabLocalLibrary,
+                    icon: const Icon(Icons.video_library_outlined),
+                    selectedIcon: const Icon(Icons.video_library_rounded),
+                    label: '资源库',
                   ),
                   NavigationDestination(
-                    icon: const Icon(Icons.cloud_outlined),
-                    selectedIcon: const Icon(Icons.cloud_rounded),
-                    label: l10n.tabNetworkLibrary,
+                    icon: const Icon(Icons.public_outlined),
+                    selectedIcon: const Icon(Icons.public_rounded),
+                    label: '浏览器',
                   ),
                   NavigationDestination(
                     icon: const Icon(Icons.settings_outlined),

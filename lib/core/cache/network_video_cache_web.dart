@@ -11,6 +11,10 @@ class NetworkVideoCache {
   final ValueNotifier<List<NetworkCacheTaskInfo>> tasksNotifier =
       ValueNotifier<List<NetworkCacheTaskInfo>>(const []);
 
+  void upsertExternalTask(NetworkCacheTaskInfo info) {}
+
+  bool isExternalTaskCancelled(String itemId) => false;
+
   void cancelTask(String itemId) {}
 
   void clearFinishedTasks() {}

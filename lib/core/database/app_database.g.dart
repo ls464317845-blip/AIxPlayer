@@ -101,6 +101,18 @@ class $MediaSourcesTable extends MediaSources
     requiredDuringInsert: false,
     defaultValue: const Constant(''),
   );
+  static const VerificationMeta _extraConfigJsonMeta = const VerificationMeta(
+    'extraConfigJson',
+  );
+  @override
+  late final GeneratedColumn<String> extraConfigJson = GeneratedColumn<String>(
+    'extra_config_json',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(''),
+  );
   static const VerificationMeta _createdAtMeta = const VerificationMeta(
     'createdAt',
   );
@@ -124,6 +136,7 @@ class $MediaSourcesTable extends MediaSources
     rootPath,
     username,
     domain,
+    extraConfigJson,
     createdAt,
   ];
   @override
@@ -197,6 +210,15 @@ class $MediaSourcesTable extends MediaSources
         domain.isAcceptableOrUnknown(data['domain']!, _domainMeta),
       );
     }
+    if (data.containsKey('extra_config_json')) {
+      context.handle(
+        _extraConfigJsonMeta,
+        extraConfigJson.isAcceptableOrUnknown(
+          data['extra_config_json']!,
+          _extraConfigJsonMeta,
+        ),
+      );
+    }
     if (data.containsKey('created_at')) {
       context.handle(
         _createdAtMeta,
@@ -248,6 +270,10 @@ class $MediaSourcesTable extends MediaSources
         DriftSqlType.string,
         data['${effectivePrefix}domain'],
       )!,
+      extraConfigJson: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}extra_config_json'],
+      )!,
       createdAt: attachedDatabase.typeMapping.read(
         DriftSqlType.dateTime,
         data['${effectivePrefix}created_at'],
@@ -271,6 +297,7 @@ class MediaSourceData extends DataClass implements Insertable<MediaSourceData> {
   final String rootPath;
   final String username;
   final String domain;
+  final String extraConfigJson;
   final DateTime createdAt;
   const MediaSourceData({
     required this.id,
@@ -282,6 +309,7 @@ class MediaSourceData extends DataClass implements Insertable<MediaSourceData> {
     required this.rootPath,
     required this.username,
     required this.domain,
+    required this.extraConfigJson,
     required this.createdAt,
   });
   @override
@@ -296,6 +324,7 @@ class MediaSourceData extends DataClass implements Insertable<MediaSourceData> {
     map['root_path'] = Variable<String>(rootPath);
     map['username'] = Variable<String>(username);
     map['domain'] = Variable<String>(domain);
+    map['extra_config_json'] = Variable<String>(extraConfigJson);
     map['created_at'] = Variable<DateTime>(createdAt);
     return map;
   }
@@ -311,6 +340,7 @@ class MediaSourceData extends DataClass implements Insertable<MediaSourceData> {
       rootPath: Value(rootPath),
       username: Value(username),
       domain: Value(domain),
+      extraConfigJson: Value(extraConfigJson),
       createdAt: Value(createdAt),
     );
   }
@@ -330,6 +360,7 @@ class MediaSourceData extends DataClass implements Insertable<MediaSourceData> {
       rootPath: serializer.fromJson<String>(json['rootPath']),
       username: serializer.fromJson<String>(json['username']),
       domain: serializer.fromJson<String>(json['domain']),
+      extraConfigJson: serializer.fromJson<String>(json['extraConfigJson']),
       createdAt: serializer.fromJson<DateTime>(json['createdAt']),
     );
   }
@@ -346,6 +377,7 @@ class MediaSourceData extends DataClass implements Insertable<MediaSourceData> {
       'rootPath': serializer.toJson<String>(rootPath),
       'username': serializer.toJson<String>(username),
       'domain': serializer.toJson<String>(domain),
+      'extraConfigJson': serializer.toJson<String>(extraConfigJson),
       'createdAt': serializer.toJson<DateTime>(createdAt),
     };
   }
@@ -360,6 +392,7 @@ class MediaSourceData extends DataClass implements Insertable<MediaSourceData> {
     String? rootPath,
     String? username,
     String? domain,
+    String? extraConfigJson,
     DateTime? createdAt,
   }) => MediaSourceData(
     id: id ?? this.id,
@@ -371,6 +404,7 @@ class MediaSourceData extends DataClass implements Insertable<MediaSourceData> {
     rootPath: rootPath ?? this.rootPath,
     username: username ?? this.username,
     domain: domain ?? this.domain,
+    extraConfigJson: extraConfigJson ?? this.extraConfigJson,
     createdAt: createdAt ?? this.createdAt,
   );
   MediaSourceData copyWithCompanion(MediaSourcesCompanion data) {
@@ -384,6 +418,9 @@ class MediaSourceData extends DataClass implements Insertable<MediaSourceData> {
       rootPath: data.rootPath.present ? data.rootPath.value : this.rootPath,
       username: data.username.present ? data.username.value : this.username,
       domain: data.domain.present ? data.domain.value : this.domain,
+      extraConfigJson: data.extraConfigJson.present
+          ? data.extraConfigJson.value
+          : this.extraConfigJson,
       createdAt: data.createdAt.present ? data.createdAt.value : this.createdAt,
     );
   }
@@ -400,6 +437,7 @@ class MediaSourceData extends DataClass implements Insertable<MediaSourceData> {
           ..write('rootPath: $rootPath, ')
           ..write('username: $username, ')
           ..write('domain: $domain, ')
+          ..write('extraConfigJson: $extraConfigJson, ')
           ..write('createdAt: $createdAt')
           ..write(')'))
         .toString();
@@ -416,6 +454,7 @@ class MediaSourceData extends DataClass implements Insertable<MediaSourceData> {
     rootPath,
     username,
     domain,
+    extraConfigJson,
     createdAt,
   );
   @override
@@ -431,6 +470,7 @@ class MediaSourceData extends DataClass implements Insertable<MediaSourceData> {
           other.rootPath == this.rootPath &&
           other.username == this.username &&
           other.domain == this.domain &&
+          other.extraConfigJson == this.extraConfigJson &&
           other.createdAt == this.createdAt);
 }
 
@@ -444,6 +484,7 @@ class MediaSourcesCompanion extends UpdateCompanion<MediaSourceData> {
   final Value<String> rootPath;
   final Value<String> username;
   final Value<String> domain;
+  final Value<String> extraConfigJson;
   final Value<DateTime> createdAt;
   final Value<int> rowid;
   const MediaSourcesCompanion({
@@ -456,6 +497,7 @@ class MediaSourcesCompanion extends UpdateCompanion<MediaSourceData> {
     this.rootPath = const Value.absent(),
     this.username = const Value.absent(),
     this.domain = const Value.absent(),
+    this.extraConfigJson = const Value.absent(),
     this.createdAt = const Value.absent(),
     this.rowid = const Value.absent(),
   });
@@ -469,6 +511,7 @@ class MediaSourcesCompanion extends UpdateCompanion<MediaSourceData> {
     required String rootPath,
     this.username = const Value.absent(),
     this.domain = const Value.absent(),
+    this.extraConfigJson = const Value.absent(),
     this.createdAt = const Value.absent(),
     this.rowid = const Value.absent(),
   }) : id = Value(id),
@@ -485,6 +528,7 @@ class MediaSourcesCompanion extends UpdateCompanion<MediaSourceData> {
     Expression<String>? rootPath,
     Expression<String>? username,
     Expression<String>? domain,
+    Expression<String>? extraConfigJson,
     Expression<DateTime>? createdAt,
     Expression<int>? rowid,
   }) {
@@ -498,6 +542,7 @@ class MediaSourcesCompanion extends UpdateCompanion<MediaSourceData> {
       if (rootPath != null) 'root_path': rootPath,
       if (username != null) 'username': username,
       if (domain != null) 'domain': domain,
+      if (extraConfigJson != null) 'extra_config_json': extraConfigJson,
       if (createdAt != null) 'created_at': createdAt,
       if (rowid != null) 'rowid': rowid,
     });
@@ -513,6 +558,7 @@ class MediaSourcesCompanion extends UpdateCompanion<MediaSourceData> {
     Value<String>? rootPath,
     Value<String>? username,
     Value<String>? domain,
+    Value<String>? extraConfigJson,
     Value<DateTime>? createdAt,
     Value<int>? rowid,
   }) {
@@ -526,6 +572,7 @@ class MediaSourcesCompanion extends UpdateCompanion<MediaSourceData> {
       rootPath: rootPath ?? this.rootPath,
       username: username ?? this.username,
       domain: domain ?? this.domain,
+      extraConfigJson: extraConfigJson ?? this.extraConfigJson,
       createdAt: createdAt ?? this.createdAt,
       rowid: rowid ?? this.rowid,
     );
@@ -561,6 +608,9 @@ class MediaSourcesCompanion extends UpdateCompanion<MediaSourceData> {
     if (domain.present) {
       map['domain'] = Variable<String>(domain.value);
     }
+    if (extraConfigJson.present) {
+      map['extra_config_json'] = Variable<String>(extraConfigJson.value);
+    }
     if (createdAt.present) {
       map['created_at'] = Variable<DateTime>(createdAt.value);
     }
@@ -582,6 +632,7 @@ class MediaSourcesCompanion extends UpdateCompanion<MediaSourceData> {
           ..write('rootPath: $rootPath, ')
           ..write('username: $username, ')
           ..write('domain: $domain, ')
+          ..write('extraConfigJson: $extraConfigJson, ')
           ..write('createdAt: $createdAt, ')
           ..write('rowid: $rowid')
           ..write(')'))
@@ -816,6 +867,29 @@ class $MediaItemsTable extends MediaItems
     type: DriftSqlType.string,
     requiredDuringInsert: false,
   );
+  static const VerificationMeta _posterUrlMeta = const VerificationMeta(
+    'posterUrl',
+  );
+  @override
+  late final GeneratedColumn<String> posterUrl = GeneratedColumn<String>(
+    'poster_url',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _headersJsonMeta = const VerificationMeta(
+    'headersJson',
+  );
+  @override
+  late final GeneratedColumn<String> headersJson = GeneratedColumn<String>(
+    'headers_json',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    defaultValue: const Constant('{}'),
+  );
   static const VerificationMeta _updatedAtMeta = const VerificationMeta(
     'updatedAt',
   );
@@ -849,6 +923,8 @@ class $MediaItemsTable extends MediaItems
     aiSummary,
     aiTagsJson,
     thumbnailPath,
+    posterUrl,
+    headersJson,
     updatedAt,
   ];
   @override
@@ -1004,6 +1080,21 @@ class $MediaItemsTable extends MediaItems
         ),
       );
     }
+    if (data.containsKey('poster_url')) {
+      context.handle(
+        _posterUrlMeta,
+        posterUrl.isAcceptableOrUnknown(data['poster_url']!, _posterUrlMeta),
+      );
+    }
+    if (data.containsKey('headers_json')) {
+      context.handle(
+        _headersJsonMeta,
+        headersJson.isAcceptableOrUnknown(
+          data['headers_json']!,
+          _headersJsonMeta,
+        ),
+      );
+    }
     if (data.containsKey('updated_at')) {
       context.handle(
         _updatedAtMeta,
@@ -1095,6 +1186,14 @@ class $MediaItemsTable extends MediaItems
         DriftSqlType.string,
         data['${effectivePrefix}thumbnail_path'],
       ),
+      posterUrl: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}poster_url'],
+      ),
+      headersJson: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}headers_json'],
+      )!,
       updatedAt: attachedDatabase.typeMapping.read(
         DriftSqlType.dateTime,
         data['${effectivePrefix}updated_at'],
@@ -1128,6 +1227,8 @@ class MediaItemData extends DataClass implements Insertable<MediaItemData> {
   final String aiSummary;
   final String aiTagsJson;
   final String? thumbnailPath;
+  final String? posterUrl;
+  final String headersJson;
   final DateTime updatedAt;
   const MediaItemData({
     required this.id,
@@ -1149,6 +1250,8 @@ class MediaItemData extends DataClass implements Insertable<MediaItemData> {
     required this.aiSummary,
     required this.aiTagsJson,
     this.thumbnailPath,
+    this.posterUrl,
+    required this.headersJson,
     required this.updatedAt,
   });
   @override
@@ -1177,6 +1280,10 @@ class MediaItemData extends DataClass implements Insertable<MediaItemData> {
     if (!nullToAbsent || thumbnailPath != null) {
       map['thumbnail_path'] = Variable<String>(thumbnailPath);
     }
+    if (!nullToAbsent || posterUrl != null) {
+      map['poster_url'] = Variable<String>(posterUrl);
+    }
+    map['headers_json'] = Variable<String>(headersJson);
     map['updated_at'] = Variable<DateTime>(updatedAt);
     return map;
   }
@@ -1206,6 +1313,10 @@ class MediaItemData extends DataClass implements Insertable<MediaItemData> {
       thumbnailPath: thumbnailPath == null && nullToAbsent
           ? const Value.absent()
           : Value(thumbnailPath),
+      posterUrl: posterUrl == null && nullToAbsent
+          ? const Value.absent()
+          : Value(posterUrl),
+      headersJson: Value(headersJson),
       updatedAt: Value(updatedAt),
     );
   }
@@ -1235,6 +1346,8 @@ class MediaItemData extends DataClass implements Insertable<MediaItemData> {
       aiSummary: serializer.fromJson<String>(json['aiSummary']),
       aiTagsJson: serializer.fromJson<String>(json['aiTagsJson']),
       thumbnailPath: serializer.fromJson<String?>(json['thumbnailPath']),
+      posterUrl: serializer.fromJson<String?>(json['posterUrl']),
+      headersJson: serializer.fromJson<String>(json['headersJson']),
       updatedAt: serializer.fromJson<DateTime>(json['updatedAt']),
     );
   }
@@ -1261,6 +1374,8 @@ class MediaItemData extends DataClass implements Insertable<MediaItemData> {
       'aiSummary': serializer.toJson<String>(aiSummary),
       'aiTagsJson': serializer.toJson<String>(aiTagsJson),
       'thumbnailPath': serializer.toJson<String?>(thumbnailPath),
+      'posterUrl': serializer.toJson<String?>(posterUrl),
+      'headersJson': serializer.toJson<String>(headersJson),
       'updatedAt': serializer.toJson<DateTime>(updatedAt),
     };
   }
@@ -1285,6 +1400,8 @@ class MediaItemData extends DataClass implements Insertable<MediaItemData> {
     String? aiSummary,
     String? aiTagsJson,
     Value<String?> thumbnailPath = const Value.absent(),
+    Value<String?> posterUrl = const Value.absent(),
+    String? headersJson,
     DateTime? updatedAt,
   }) => MediaItemData(
     id: id ?? this.id,
@@ -1308,6 +1425,8 @@ class MediaItemData extends DataClass implements Insertable<MediaItemData> {
     thumbnailPath: thumbnailPath.present
         ? thumbnailPath.value
         : this.thumbnailPath,
+    posterUrl: posterUrl.present ? posterUrl.value : this.posterUrl,
+    headersJson: headersJson ?? this.headersJson,
     updatedAt: updatedAt ?? this.updatedAt,
   );
   MediaItemData copyWithCompanion(MediaItemsCompanion data) {
@@ -1351,6 +1470,10 @@ class MediaItemData extends DataClass implements Insertable<MediaItemData> {
       thumbnailPath: data.thumbnailPath.present
           ? data.thumbnailPath.value
           : this.thumbnailPath,
+      posterUrl: data.posterUrl.present ? data.posterUrl.value : this.posterUrl,
+      headersJson: data.headersJson.present
+          ? data.headersJson.value
+          : this.headersJson,
       updatedAt: data.updatedAt.present ? data.updatedAt.value : this.updatedAt,
     );
   }
@@ -1377,13 +1500,15 @@ class MediaItemData extends DataClass implements Insertable<MediaItemData> {
           ..write('aiSummary: $aiSummary, ')
           ..write('aiTagsJson: $aiTagsJson, ')
           ..write('thumbnailPath: $thumbnailPath, ')
+          ..write('posterUrl: $posterUrl, ')
+          ..write('headersJson: $headersJson, ')
           ..write('updatedAt: $updatedAt')
           ..write(')'))
         .toString();
   }
 
   @override
-  int get hashCode => Object.hash(
+  int get hashCode => Object.hashAll([
     id,
     sourceId,
     sourceType,
@@ -1403,8 +1528,10 @@ class MediaItemData extends DataClass implements Insertable<MediaItemData> {
     aiSummary,
     aiTagsJson,
     thumbnailPath,
+    posterUrl,
+    headersJson,
     updatedAt,
-  );
+  ]);
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
@@ -1428,6 +1555,8 @@ class MediaItemData extends DataClass implements Insertable<MediaItemData> {
           other.aiSummary == this.aiSummary &&
           other.aiTagsJson == this.aiTagsJson &&
           other.thumbnailPath == this.thumbnailPath &&
+          other.posterUrl == this.posterUrl &&
+          other.headersJson == this.headersJson &&
           other.updatedAt == this.updatedAt);
 }
 
@@ -1451,6 +1580,8 @@ class MediaItemsCompanion extends UpdateCompanion<MediaItemData> {
   final Value<String> aiSummary;
   final Value<String> aiTagsJson;
   final Value<String?> thumbnailPath;
+  final Value<String?> posterUrl;
+  final Value<String> headersJson;
   final Value<DateTime> updatedAt;
   final Value<int> rowid;
   const MediaItemsCompanion({
@@ -1473,6 +1604,8 @@ class MediaItemsCompanion extends UpdateCompanion<MediaItemData> {
     this.aiSummary = const Value.absent(),
     this.aiTagsJson = const Value.absent(),
     this.thumbnailPath = const Value.absent(),
+    this.posterUrl = const Value.absent(),
+    this.headersJson = const Value.absent(),
     this.updatedAt = const Value.absent(),
     this.rowid = const Value.absent(),
   });
@@ -1496,6 +1629,8 @@ class MediaItemsCompanion extends UpdateCompanion<MediaItemData> {
     this.aiSummary = const Value.absent(),
     this.aiTagsJson = const Value.absent(),
     this.thumbnailPath = const Value.absent(),
+    this.posterUrl = const Value.absent(),
+    this.headersJson = const Value.absent(),
     this.updatedAt = const Value.absent(),
     this.rowid = const Value.absent(),
   }) : id = Value(id),
@@ -1524,6 +1659,8 @@ class MediaItemsCompanion extends UpdateCompanion<MediaItemData> {
     Expression<String>? aiSummary,
     Expression<String>? aiTagsJson,
     Expression<String>? thumbnailPath,
+    Expression<String>? posterUrl,
+    Expression<String>? headersJson,
     Expression<DateTime>? updatedAt,
     Expression<int>? rowid,
   }) {
@@ -1547,6 +1684,8 @@ class MediaItemsCompanion extends UpdateCompanion<MediaItemData> {
       if (aiSummary != null) 'ai_summary': aiSummary,
       if (aiTagsJson != null) 'ai_tags_json': aiTagsJson,
       if (thumbnailPath != null) 'thumbnail_path': thumbnailPath,
+      if (posterUrl != null) 'poster_url': posterUrl,
+      if (headersJson != null) 'headers_json': headersJson,
       if (updatedAt != null) 'updated_at': updatedAt,
       if (rowid != null) 'rowid': rowid,
     });
@@ -1572,6 +1711,8 @@ class MediaItemsCompanion extends UpdateCompanion<MediaItemData> {
     Value<String>? aiSummary,
     Value<String>? aiTagsJson,
     Value<String?>? thumbnailPath,
+    Value<String?>? posterUrl,
+    Value<String>? headersJson,
     Value<DateTime>? updatedAt,
     Value<int>? rowid,
   }) {
@@ -1595,6 +1736,8 @@ class MediaItemsCompanion extends UpdateCompanion<MediaItemData> {
       aiSummary: aiSummary ?? this.aiSummary,
       aiTagsJson: aiTagsJson ?? this.aiTagsJson,
       thumbnailPath: thumbnailPath ?? this.thumbnailPath,
+      posterUrl: posterUrl ?? this.posterUrl,
+      headersJson: headersJson ?? this.headersJson,
       updatedAt: updatedAt ?? this.updatedAt,
       rowid: rowid ?? this.rowid,
     );
@@ -1660,6 +1803,12 @@ class MediaItemsCompanion extends UpdateCompanion<MediaItemData> {
     if (thumbnailPath.present) {
       map['thumbnail_path'] = Variable<String>(thumbnailPath.value);
     }
+    if (posterUrl.present) {
+      map['poster_url'] = Variable<String>(posterUrl.value);
+    }
+    if (headersJson.present) {
+      map['headers_json'] = Variable<String>(headersJson.value);
+    }
     if (updatedAt.present) {
       map['updated_at'] = Variable<DateTime>(updatedAt.value);
     }
@@ -1691,6 +1840,8 @@ class MediaItemsCompanion extends UpdateCompanion<MediaItemData> {
           ..write('aiSummary: $aiSummary, ')
           ..write('aiTagsJson: $aiTagsJson, ')
           ..write('thumbnailPath: $thumbnailPath, ')
+          ..write('posterUrl: $posterUrl, ')
+          ..write('headersJson: $headersJson, ')
           ..write('updatedAt: $updatedAt, ')
           ..write('rowid: $rowid')
           ..write(')'))
@@ -1754,6 +1905,7 @@ typedef $$MediaSourcesTableCreateCompanionBuilder =
       required String rootPath,
       Value<String> username,
       Value<String> domain,
+      Value<String> extraConfigJson,
       Value<DateTime> createdAt,
       Value<int> rowid,
     });
@@ -1768,6 +1920,7 @@ typedef $$MediaSourcesTableUpdateCompanionBuilder =
       Value<String> rootPath,
       Value<String> username,
       Value<String> domain,
+      Value<String> extraConfigJson,
       Value<DateTime> createdAt,
       Value<int> rowid,
     });
@@ -1823,6 +1976,11 @@ class $$MediaSourcesTableFilterComposer
 
   ColumnFilters<String> get domain => $composableBuilder(
     column: $table.domain,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get extraConfigJson => $composableBuilder(
+    column: $table.extraConfigJson,
     builder: (column) => ColumnFilters(column),
   );
 
@@ -1886,6 +2044,11 @@ class $$MediaSourcesTableOrderingComposer
     builder: (column) => ColumnOrderings(column),
   );
 
+  ColumnOrderings<String> get extraConfigJson => $composableBuilder(
+    column: $table.extraConfigJson,
+    builder: (column) => ColumnOrderings(column),
+  );
+
   ColumnOrderings<DateTime> get createdAt => $composableBuilder(
     column: $table.createdAt,
     builder: (column) => ColumnOrderings(column),
@@ -1927,6 +2090,11 @@ class $$MediaSourcesTableAnnotationComposer
 
   GeneratedColumn<String> get domain =>
       $composableBuilder(column: $table.domain, builder: (column) => column);
+
+  GeneratedColumn<String> get extraConfigJson => $composableBuilder(
+    column: $table.extraConfigJson,
+    builder: (column) => column,
+  );
 
   GeneratedColumn<DateTime> get createdAt =>
       $composableBuilder(column: $table.createdAt, builder: (column) => column);
@@ -1972,6 +2140,7 @@ class $$MediaSourcesTableTableManager
                 Value<String> rootPath = const Value.absent(),
                 Value<String> username = const Value.absent(),
                 Value<String> domain = const Value.absent(),
+                Value<String> extraConfigJson = const Value.absent(),
                 Value<DateTime> createdAt = const Value.absent(),
                 Value<int> rowid = const Value.absent(),
               }) => MediaSourcesCompanion(
@@ -1984,6 +2153,7 @@ class $$MediaSourcesTableTableManager
                 rootPath: rootPath,
                 username: username,
                 domain: domain,
+                extraConfigJson: extraConfigJson,
                 createdAt: createdAt,
                 rowid: rowid,
               ),
@@ -1998,6 +2168,7 @@ class $$MediaSourcesTableTableManager
                 required String rootPath,
                 Value<String> username = const Value.absent(),
                 Value<String> domain = const Value.absent(),
+                Value<String> extraConfigJson = const Value.absent(),
                 Value<DateTime> createdAt = const Value.absent(),
                 Value<int> rowid = const Value.absent(),
               }) => MediaSourcesCompanion.insert(
@@ -2010,6 +2181,7 @@ class $$MediaSourcesTableTableManager
                 rootPath: rootPath,
                 username: username,
                 domain: domain,
+                extraConfigJson: extraConfigJson,
                 createdAt: createdAt,
                 rowid: rowid,
               ),
@@ -2068,6 +2240,8 @@ typedef $$MediaItemsTableCreateCompanionBuilder =
       Value<String> aiSummary,
       Value<String> aiTagsJson,
       Value<String?> thumbnailPath,
+      Value<String?> posterUrl,
+      Value<String> headersJson,
       Value<DateTime> updatedAt,
       Value<int> rowid,
     });
@@ -2092,6 +2266,8 @@ typedef $$MediaItemsTableUpdateCompanionBuilder =
       Value<String> aiSummary,
       Value<String> aiTagsJson,
       Value<String?> thumbnailPath,
+      Value<String?> posterUrl,
+      Value<String> headersJson,
       Value<DateTime> updatedAt,
       Value<int> rowid,
     });
@@ -2197,6 +2373,16 @@ class $$MediaItemsTableFilterComposer
 
   ColumnFilters<String> get thumbnailPath => $composableBuilder(
     column: $table.thumbnailPath,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get posterUrl => $composableBuilder(
+    column: $table.posterUrl,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get headersJson => $composableBuilder(
+    column: $table.headersJson,
     builder: (column) => ColumnFilters(column),
   );
 
@@ -2310,6 +2496,16 @@ class $$MediaItemsTableOrderingComposer
     builder: (column) => ColumnOrderings(column),
   );
 
+  ColumnOrderings<String> get posterUrl => $composableBuilder(
+    column: $table.posterUrl,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get headersJson => $composableBuilder(
+    column: $table.headersJson,
+    builder: (column) => ColumnOrderings(column),
+  );
+
   ColumnOrderings<DateTime> get updatedAt => $composableBuilder(
     column: $table.updatedAt,
     builder: (column) => ColumnOrderings(column),
@@ -2402,6 +2598,14 @@ class $$MediaItemsTableAnnotationComposer
     builder: (column) => column,
   );
 
+  GeneratedColumn<String> get posterUrl =>
+      $composableBuilder(column: $table.posterUrl, builder: (column) => column);
+
+  GeneratedColumn<String> get headersJson => $composableBuilder(
+    column: $table.headersJson,
+    builder: (column) => column,
+  );
+
   GeneratedColumn<DateTime> get updatedAt =>
       $composableBuilder(column: $table.updatedAt, builder: (column) => column);
 }
@@ -2456,6 +2660,8 @@ class $$MediaItemsTableTableManager
                 Value<String> aiSummary = const Value.absent(),
                 Value<String> aiTagsJson = const Value.absent(),
                 Value<String?> thumbnailPath = const Value.absent(),
+                Value<String?> posterUrl = const Value.absent(),
+                Value<String> headersJson = const Value.absent(),
                 Value<DateTime> updatedAt = const Value.absent(),
                 Value<int> rowid = const Value.absent(),
               }) => MediaItemsCompanion(
@@ -2478,6 +2684,8 @@ class $$MediaItemsTableTableManager
                 aiSummary: aiSummary,
                 aiTagsJson: aiTagsJson,
                 thumbnailPath: thumbnailPath,
+                posterUrl: posterUrl,
+                headersJson: headersJson,
                 updatedAt: updatedAt,
                 rowid: rowid,
               ),
@@ -2502,6 +2710,8 @@ class $$MediaItemsTableTableManager
                 Value<String> aiSummary = const Value.absent(),
                 Value<String> aiTagsJson = const Value.absent(),
                 Value<String?> thumbnailPath = const Value.absent(),
+                Value<String?> posterUrl = const Value.absent(),
+                Value<String> headersJson = const Value.absent(),
                 Value<DateTime> updatedAt = const Value.absent(),
                 Value<int> rowid = const Value.absent(),
               }) => MediaItemsCompanion.insert(
@@ -2524,6 +2734,8 @@ class $$MediaItemsTableTableManager
                 aiSummary: aiSummary,
                 aiTagsJson: aiTagsJson,
                 thumbnailPath: thumbnailPath,
+                posterUrl: posterUrl,
+                headersJson: headersJson,
                 updatedAt: updatedAt,
                 rowid: rowid,
               ),

@@ -9,7 +9,11 @@ import 'package:flutter/widgets.dart';
 /// headlessly without native shared libraries.
 abstract interface class VideoPlayerHandle {
   /// Opens [uri] and optionally starts playback immediately.
-  Future<void> open(Uri uri, {bool play = false});
+  Future<void> open(
+    Uri uri, {
+    bool play = false,
+    Map<String, String> httpHeaders = const {},
+  });
 
   Future<void> play();
   Future<void> pause();

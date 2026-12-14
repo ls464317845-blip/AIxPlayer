@@ -139,6 +139,8 @@ class NetworkCacheTaskInfo {
     this.errorMessage,
     this.createdAt,
     this.updatedAt,
+    this.localUri,
+    this.isLocalDownload = false,
   });
 
   final String itemId;
@@ -150,6 +152,8 @@ class NetworkCacheTaskInfo {
   final String? errorMessage;
   final DateTime? createdAt;
   final DateTime? updatedAt;
+  final String? localUri;
+  final bool isLocalDownload;
 
   bool get isActive =>
       status == CacheTaskStatus.downloading || status == CacheTaskStatus.queued;
@@ -165,6 +169,8 @@ class NetworkCacheTaskInfo {
     String? errorMessage,
     DateTime? createdAt,
     DateTime? updatedAt,
+    String? localUri,
+    bool? isLocalDownload,
   }) {
     return NetworkCacheTaskInfo(
       itemId: itemId,
@@ -176,6 +182,8 @@ class NetworkCacheTaskInfo {
       errorMessage: errorMessage ?? this.errorMessage,
       createdAt: createdAt ?? this.createdAt,
       updatedAt: updatedAt ?? this.updatedAt,
+      localUri: localUri ?? this.localUri,
+      isLocalDownload: isLocalDownload ?? this.isLocalDownload,
     );
   }
 }

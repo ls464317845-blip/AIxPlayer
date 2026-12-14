@@ -46,7 +46,11 @@ class _NoopVideoPlayerHandle implements VideoPlayerHandle {
   @override
   Stream<bool> get completedStream => const Stream.empty();
   @override
-  Future<void> open(Uri uri, {bool play = false}) async {}
+  Future<void> open(
+    Uri uri, {
+    bool play = false,
+    Map<String, String> httpHeaders = const {},
+  }) async {}
   @override
   Future<void> play() async {}
   @override

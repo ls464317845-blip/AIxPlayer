@@ -283,13 +283,20 @@ void main() {
       await tester.pumpAndSettle();
 
       await tester.scrollUntilVisible(
+        find.text('高级功能'),
+        200,
+        scrollable: find.byType(Scrollable).first,
+      );
+      await tester.pumpAndSettle();
+      expect(find.text('高级功能'), findsOneWidget);
+
+      await tester.scrollUntilVisible(
         find.byKey(const Key('settings_network_cache_entry')),
-        300,
+        200,
         scrollable: find.byType(Scrollable).first,
       );
       await tester.pumpAndSettle();
 
-      expect(find.text('高级功能'), findsOneWidget);
       expect(find.text('网络缓存设置'), findsOneWidget);
 
       await tester.tap(find.byKey(const Key('settings_network_cache_entry')));

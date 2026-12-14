@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:convert';
 
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -16,6 +17,7 @@ import '../player/media_kit_video_engine.dart';
 import '../player/video_engine.dart';
 import '../privacy/credential_vault.dart';
 import '../privacy/privacy_guard.dart';
+import '../sources/script/script_sandbox.dart';
 import '../sources/source_factory.dart';
 import '../storage/media_stats_repository.dart';
 import '../theme/app_themes.dart';
@@ -127,6 +129,131 @@ extension LibraryBrowseModeX on LibraryBrowseMode {
       };
 }
 
+/// Global settings for WebDAV & M3U/JSON remote feed subscriptions.
+class NetworkFeedSettings {
+  const NetworkFeedSettings({
+    this.defaultUserAgent = '',
+    this.defaultReferer = '',
+    this.autoRefreshHours = 12,
+  });
+
+  final String defaultUserAgent;
+  final String defaultReferer;
+  final int autoRefreshHours;
+
+  Map<String, String> toDefaultHeaders() {
+    final headers = <String, String>{};
+    if (defaultUserAgent.trim().isNotEmpty) {
+      headers['User-Agent'] = defaultUserAgent.trim();
+    }
+    if (defaultReferer.trim().isNotEmpty) {
+      headers['Referer'] = defaultReferer.trim();
+    }
+    return headers;
+  }
+
+  NetworkFeedSettings copyWith({
+    String? defaultUserAgent,
+    String? defaultReferer,
+    int? autoRefreshHours,
+  }) {
+    return NetworkFeedSettings(
+      defaultUserAgent: defaultUserAgent ?? this.defaultUserAgent,
+      defaultReferer: defaultReferer ?? this.defaultReferer,
+      autoRefreshHours: autoRefreshHours ?? this.autoRefreshHours,
+    );
+  }
+
+  String toJsonString() => jsonEncode({
+        'defaultUserAgent': defaultUserAgent,
+        'defaultReferer': defaultReferer,
+        'autoRefreshHours': autoRefreshHours,
+      });
+
+  static NetworkFeedSettings fromJsonString(String? raw) {
+    if (raw == null || raw.trim().isEmpty) return const NetworkFeedSettings();
+    try {
+      final map = jsonDecode(raw);
+      if (map is! Map) return const NetworkFeedSettings();
+      return NetworkFeedSettings(
+        defaultUserAgent: map['defaultUserAgent']?.toString() ?? '',
+        defaultReferer: map['defaultReferer']?.toString() ?? '',
+        autoRefreshHours:
+            ((map['autoRefreshHours'] as num?)?.toInt() ?? 12).clamp(1, 168),
+      );
+    } catch (_) {
+      return const NetworkFeedSettings();
+    }
+  }
+}
+
+/// Global settings for the QuickJS extension script sandbox engine.
+class ScriptEngineSettings {
+  const ScriptEngineSettings({
+    this.enabled = true,
+    this.timeoutSeconds = 10,
+    this.maxRequestsPerRun = 15,
+    this.allowedDomains = const [],
+  });
+
+  final bool enabled;
+  final int timeoutSeconds;
+  final int maxRequestsPerRun;
+  final List<String> allowedDomains;
+
+  ScriptSandboxPolicy toSandboxPolicy() => ScriptSandboxPolicy(
+        enabled: enabled,
+        executionTimeout: Duration(seconds: timeoutSeconds.clamp(3, 60)),
+        maxHttpRequestsPerRun: maxRequestsPerRun.clamp(1, 50),
+        allowedDomains: allowedDomains,
+      );
+
+  ScriptEngineSettings copyWith({
+    bool? enabled,
+    int? timeoutSeconds,
+    int? maxRequestsPerRun,
+    List<String>? allowedDomains,
+  }) {
+    return ScriptEngineSettings(
+      enabled: enabled ?? this.enabled,
+      timeoutSeconds: timeoutSeconds ?? this.timeoutSeconds,
+      maxRequestsPerRun: maxRequestsPerRun ?? this.maxRequestsPerRun,
+      allowedDomains: allowedDomains ?? this.allowedDomains,
+    );
+  }
+
+  String toJsonString() => jsonEncode({
+        'enabled': enabled,
+        'timeoutSeconds': timeoutSeconds,
+        'maxRequestsPerRun': maxRequestsPerRun,
+        'allowedDomains': allowedDomains,
+      });
+
+  static ScriptEngineSettings fromJsonString(String? raw) {
+    if (raw == null || raw.trim().isEmpty) return const ScriptEngineSettings();
+    try {
+      final map = jsonDecode(raw);
+      if (map is! Map) return const ScriptEngineSettings();
+      final domains = (map['allowedDomains'] is List)
+          ? (map['allowedDomains'] as List)
+              .map((e) => e.toString().trim())
+              .where((e) => e.isNotEmpty)
+              .toList(growable: false)
+          : const <String>[];
+      return ScriptEngineSettings(
+        enabled: map['enabled'] is bool ? map['enabled'] as bool : true,
+        timeoutSeconds:
+            ((map['timeoutSeconds'] as num?)?.toInt() ?? 10).clamp(3, 60),
+        maxRequestsPerRun:
+            ((map['maxRequestsPerRun'] as num?)?.toInt() ?? 15).clamp(1, 50),
+        allowedDomains: domains,
+      );
+    } catch (_) {
+      return const ScriptEngineSettings();
+    }
+  }
+}
+
 /// Application preferences state managed by [AppPreferencesNotifier].
 class AppPreferences {
   const AppPreferences({
@@ -155,6 +282,8 @@ class AppPreferences {
     this.tagTaxonomy,
     this.localBrowseMode = LibraryBrowseMode.folder,
     this.networkBrowseMode = LibraryBrowseMode.grid2,
+    this.networkFeedSettings = const NetworkFeedSettings(),
+    this.scriptEngineSettings = const ScriptEngineSettings(),
   });
 
   final DeleteBehavior deleteBehavior;
@@ -184,6 +313,8 @@ class AppPreferences {
   final TagTaxonomy? tagTaxonomy;
   final LibraryBrowseMode localBrowseMode;
   final LibraryBrowseMode networkBrowseMode;
+  final NetworkFeedSettings networkFeedSettings;
+  final ScriptEngineSettings scriptEngineSettings;
 
   TagTaxonomy get effectiveTagTaxonomy =>
       tagTaxonomy ?? TagTaxonomy.defaultPreset();
@@ -215,6 +346,8 @@ class AppPreferences {
     TagTaxonomy? tagTaxonomy,
     LibraryBrowseMode? localBrowseMode,
     LibraryBrowseMode? networkBrowseMode,
+    NetworkFeedSettings? networkFeedSettings,
+    ScriptEngineSettings? scriptEngineSettings,
   }) {
     return AppPreferences(
       deleteBehavior: deleteBehavior ?? this.deleteBehavior,
@@ -250,6 +383,8 @@ class AppPreferences {
       tagTaxonomy: tagTaxonomy ?? this.tagTaxonomy,
       localBrowseMode: localBrowseMode ?? this.localBrowseMode,
       networkBrowseMode: networkBrowseMode ?? this.networkBrowseMode,
+      networkFeedSettings: networkFeedSettings ?? this.networkFeedSettings,
+      scriptEngineSettings: scriptEngineSettings ?? this.scriptEngineSettings,
     );
   }
 }
@@ -294,6 +429,9 @@ Future<AppPreferences> loadPersistedAppPreferences(
     final savedTaxonomyJson = await vault.readAppPref('tag_taxonomy_json');
     final savedLocalBrowse = await vault.readAppPref('local_browse_mode');
     final savedNetworkBrowse = await vault.readAppPref('network_browse_mode');
+    final savedFeedSettings = await vault.readAppPref('network_feed_settings');
+    final savedScriptSettings =
+        await vault.readAppPref('script_engine_settings');
     final hasPin = await vault.hasPin();
 
     AppThemePreset? parsedTheme;
@@ -398,6 +536,10 @@ Future<AppPreferences> loadPersistedAppPreferences(
               .where((e) => e.name == savedNetworkBrowse)
               .firstOrNull ??
           prefs.networkBrowseMode,
+      networkFeedSettings:
+          NetworkFeedSettings.fromJsonString(savedFeedSettings),
+      scriptEngineSettings:
+          ScriptEngineSettings.fromJsonString(savedScriptSettings),
     );
   } catch (_) {
     // Safe no-op in headless widget tests without keystore channels.
@@ -710,6 +852,20 @@ class AppPreferencesNotifier extends Notifier<AppPreferences> {
 
     updateTagTaxonomy(current.copyWith(categories: next));
   }
+
+  void setNetworkFeedSettings(NetworkFeedSettings settings) {
+    state = state.copyWith(networkFeedSettings: settings);
+    unawaited(
+      _savePref('network_feed_settings', settings.toJsonString()),
+    );
+  }
+
+  void setScriptEngineSettings(ScriptEngineSettings settings) {
+    state = state.copyWith(scriptEngineSettings: settings);
+    unawaited(
+      _savePref('script_engine_settings', settings.toJsonString()),
+    );
+  }
 }
 
 /// Tracks which library tab (`1` = Local, `2` = Network) opened the feed so
@@ -834,7 +990,13 @@ final networkVideoCacheProvider = Provider<NetworkVideoCache>((ref) {
 
 final mediaSourceRegistryProvider = Provider<MediaSourceRegistry>((ref) {
   final vault = ref.watch(credentialVaultProvider);
-  final registry = MediaSourceRegistry(vault: vault);
+  final registry = MediaSourceRegistry(
+    vault: vault,
+    scriptPolicyProvider: () =>
+        ref.read(appPreferencesProvider).scriptEngineSettings.toSandboxPolicy(),
+    feedHeadersProvider: () =>
+        ref.read(appPreferencesProvider).networkFeedSettings.toDefaultHeaders(),
+  );
   ref.onDispose(registry.dispose);
   return registry;
 });

@@ -142,3 +142,8 @@ Set-Location <repo_root>
     - `showDialog` 关闭时存在退出过渡动画，若在 `await showDialog(...)` 之后立即调用 `controller.dispose()`，仍处于退出动画中的 `TextField` 会触发 `'_dependents.isEmpty': is not true` 崩溃。所有带输入框的弹窗需封装为独立 `StatefulWidget`，并在 `State.dispose()` 中销毁控制器。
 11. **测试环境密钥隔离**
     - 本地 `.env.local` 与 `.agents/rules/local-test-env.md` 均已加入 `.gitignore`，严禁将真实测试 API Key 写入任何 Git 追踪文件。
+12. **AGP 9 + `flutter_js` Kotlin JVM 目标版本对齐**
+    - `flutter_js` 默认以 `1.8` 编译 Kotlin，而 AGP 9 默认 `JavaCompile` 为 `11`，会导致 `:flutter_js:compileDebugKotlin` 报错。已在 `android/build.gradle.kts` 的 `subprojects` 中通过 `afterEvaluate` 将其 `kotlinOptions.jvmTarget` 对齐至 `"11"`，升级或新增旧版 Kotlin 插件时需沿用此方式。
+13. **网络库非 SMB 源过滤与 `file_picker` v13 契约**
+    - `LibraryScope.network` 查询媒体库与标签时不能写死 `MediaSourceType.smb`，必须覆盖所有 `isNetworkSource`（含 `webdav`、`remoteFeed`、`script`）。
+    - `file_picker` ^13.6.1 的 `FilePicker.pickFiles(...)` 返回 `List<PlatformFile>` 且无 `withData`/`bytes` 字段，读取文件内容统一使用 `await picked.xFile.readAsBytes()`。

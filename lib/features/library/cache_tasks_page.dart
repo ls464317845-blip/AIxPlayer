@@ -2,8 +2,11 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/cache/network_cache_policy.dart';
+import '../../core/models/media_item.dart';
 import '../../core/providers/app_providers.dart';
+import '../../core/sources/media_source.dart';
 import '../../core/theme/app_themes.dart';
+import '../feed/feed_controller.dart';
 
 enum _CacheTaskFilter { all, active, completed }
 
@@ -18,6 +21,42 @@ class CacheTasksPage extends ConsumerStatefulWidget {
 
 class _CacheTasksPageState extends ConsumerState<CacheTasksPage> {
   _CacheTaskFilter _filter = _CacheTaskFilter.all;
+
+  Future<void> _playCompletedTask(NetworkCacheTaskInfo task) async {
+    final MediaItem item;
+    if (task.isLocalDownload &&
+        task.localUri != null &&
+        task.localUri!.isNotEmpty) {
+      item = MediaItem(
+        id: computeMediaId(kDefaultDeviceMediaSourceId, task.localUri!),
+        sourceId: kDefaultDeviceMediaSourceId,
+        sourceType: MediaSourceType.local,
+        relativePath: task.localUri!,
+        title: task.title,
+        uri: task.localUri!,
+        sizeBytes: task.receivedBytes,
+        updatedAt: DateTime.now(),
+      );
+    } else {
+      final cache = ref.read(networkVideoCacheProvider);
+      final cachedUri = await cache.getCachedFileUri(task.itemId);
+      if (cachedUri == null || !mounted) return;
+      item = MediaItem(
+        id: task.itemId,
+        sourceId: 'browser_sniffed_source',
+        sourceType: MediaSourceType.remoteFeed,
+        relativePath: cachedUri.path,
+        title: task.title,
+        uri: cachedUri.toString(),
+        sizeBytes: task.receivedBytes,
+        updatedAt: DateTime.now(),
+      );
+    }
+    if (!mounted) return;
+    ref.read(feedControllerProvider.notifier).setQueue([item], initialIndex: 0);
+    ref.read(navigationTabProvider.notifier).selectTab(0);
+    if (mounted) Navigator.of(context).pop();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -44,7 +83,7 @@ class _CacheTasksPageState extends ConsumerState<CacheTasksPage> {
 
         return Scaffold(
           appBar: AppBar(
-            title: const Text('网络缓存任务'),
+            title: const Text('下载与缓存任务'),
             actions: [
               if (hasFinished)
                 TextButton(
@@ -135,6 +174,9 @@ class _CacheTasksPageState extends ConsumerState<CacheTasksPage> {
                       onCancel: task.isActive
                           ? () => cache.cancelTask(task.itemId)
                           : null,
+                      onPlay: task.status == CacheTaskStatus.completed
+                          ? () => _playCompletedTask(task)
+                          : null,
                     );
                   },
                 ),
@@ -191,10 +233,12 @@ class _CacheTaskCard extends StatelessWidget {
     super.key,
     required this.task,
     this.onCancel,
+    this.onPlay,
   });
 
   final NetworkCacheTaskInfo task;
   final VoidCallback? onCancel;
+  final VoidCallback? onPlay;
 
   String _formatBytes(int bytes) {
     if (bytes >= 1024 * 1024 * 1024) {
@@ -223,8 +267,10 @@ class _CacheTaskCard extends StatelessWidget {
       color: tokens.cardBackground,
       borderRadius: BorderRadius.circular(14),
       clipBehavior: Clip.antiAlias,
-      child: Padding(
-        padding: const EdgeInsets.fromLTRB(14, 12, 12, 12),
+      child: InkWell(
+        onTap: onPlay,
+        child: Padding(
+          padding: const EdgeInsets.fromLTRB(14, 12, 12, 12),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
@@ -290,6 +336,13 @@ class _CacheTaskCard extends StatelessWidget {
                     onPressed: onCancel,
                     icon: const Icon(Icons.close_rounded, size: 18),
                   ),
+                if (onPlay != null)
+                  IconButton(
+                    tooltip: '播放缓存视频',
+                    visualDensity: VisualDensity.compact,
+                    onPressed: onPlay,
+                    icon: const Icon(Icons.play_circle_outline_rounded, size: 22),
+                  ),
               ],
             ),
             const SizedBox(height: 8),
@@ -312,6 +365,7 @@ class _CacheTaskCard extends StatelessWidget {
             ),
           ],
         ),
+      ),
       ),
     );
   }

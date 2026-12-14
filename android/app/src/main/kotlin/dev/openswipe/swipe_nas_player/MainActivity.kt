@@ -2,10 +2,12 @@ package dev.openswipe.swipe_nas_player
 
 import android.Manifest
 import android.content.ContentUris
+import android.content.ContentValues
 import android.content.Intent
 import android.content.pm.PackageManager
 import android.graphics.Bitmap
 import android.media.MediaMetadataRetriever
+import android.media.MediaScannerConnection
 import android.media.ThumbnailUtils
 import android.net.Uri
 import android.os.Build
@@ -90,6 +92,19 @@ class MainActivity : FlutterFragmentActivity() {
                     "deleteMediaItems" -> {
                         val paths = call.argument<List<String>>("paths") ?: emptyList()
                         handleMediaStoreRequest(paths, isDelete = true, trash = false, result = result)
+                    }
+                    "saveVideoToMovies" -> {
+                        val tempPath = call.argument<String>("tempPath") ?: ""
+                        val displayName = call.argument<String>("displayName") ?: "video.mp4"
+                        val mimeType = call.argument<String>("mimeType") ?: "video/mp4"
+                        Thread {
+                            try {
+                                val savedPath = saveVideoToPublicMovies(tempPath, displayName, mimeType)
+                                runOnUiThread { result.success(savedPath) }
+                            } catch (e: Exception) {
+                                runOnUiThread { result.error("save_video_error", e.message, null) }
+                            }
+                        }.start()
                     }
                     else -> result.notImplemented()
                 }
@@ -475,5 +490,75 @@ class MainActivity : FlutterFragmentActivity() {
             return "$externalRoot/${trimmed.removePrefix("/sdcard/")}"
         }
         return trimmed
+    }
+
+    private fun saveVideoToPublicMovies(
+        tempPath: String,
+        displayName: String,
+        mimeType: String
+    ): String {
+        val srcFile = File(tempPath)
+        if (!srcFile.exists() || srcFile.length() == 0L) {
+            throw IllegalStateException("临时下载文件不存在或为空")
+        }
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+            val values = ContentValues().apply {
+                put(MediaStore.Video.Media.DISPLAY_NAME, displayName)
+                put(MediaStore.Video.Media.MIME_TYPE, mimeType)
+                put(
+                    MediaStore.Video.Media.RELATIVE_PATH,
+                    "${Environment.DIRECTORY_MOVIES}/SwipeNasPlayer"
+                )
+                put(MediaStore.Video.Media.IS_PENDING, 1)
+            }
+            val collection = MediaStore.Video.Media.getContentUri(MediaStore.VOLUME_EXTERNAL_PRIMARY)
+            val uri = contentResolver.insert(collection, values)
+                ?: throw IllegalStateException("无法创建系统媒体库条目")
+            try {
+                contentResolver.openOutputStream(uri)?.use { out ->
+                    srcFile.inputStream().use { input ->
+                        input.copyTo(out, bufferSize = 65536)
+                    }
+                } ?: throw IllegalStateException("无法打开媒体库写入流")
+                values.clear()
+                values.put(MediaStore.Video.Media.IS_PENDING, 0)
+                contentResolver.update(uri, values, null, null)
+            } catch (e: Exception) {
+                contentResolver.delete(uri, null, null)
+                throw e
+            }
+            var resolvedPath: String? = null
+            contentResolver.query(
+                uri,
+                arrayOf(MediaStore.Video.Media.DATA),
+                null,
+                null,
+                null
+            )?.use { cursor ->
+                if (cursor.moveToFirst()) {
+                    val idx = cursor.getColumnIndex(MediaStore.Video.Media.DATA)
+                    if (idx >= 0) resolvedPath = cursor.getString(idx)
+                }
+            }
+            return resolvedPath?.takeIf { it.isNotEmpty() } ?: uri.toString()
+        } else {
+            @Suppress("DEPRECATION")
+            val moviesDir = Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_MOVIES)
+            val targetDir = File(moviesDir, "SwipeNasPlayer")
+            if (!targetDir.exists()) targetDir.mkdirs()
+            val destFile = File(targetDir, displayName)
+            srcFile.inputStream().use { input ->
+                destFile.outputStream().use { out ->
+                    input.copyTo(out, bufferSize = 65536)
+                }
+            }
+            MediaScannerConnection.scanFile(
+                this,
+                arrayOf(destFile.absolutePath),
+                arrayOf(mimeType),
+                null
+            )
+            return destFile.absolutePath
+        }
     }
 }

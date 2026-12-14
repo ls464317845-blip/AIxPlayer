@@ -105,9 +105,19 @@ class _MediaKitPlayerHandle implements VideoPlayerHandle {
   Stream<bool> get completedStream => _player.stream.completed;
 
   @override
-  Future<void> open(Uri uri, {bool play = false}) async {
+  Future<void> open(
+    Uri uri, {
+    bool play = false,
+    Map<String, String> httpHeaders = const {},
+  }) async {
     if (_disposed) return;
-    await _player.open(Media(uri.toString()), play: play);
+    await _player.open(
+      Media(
+        uri.toString(),
+        httpHeaders: httpHeaders.isEmpty ? null : httpHeaders,
+      ),
+      play: play,
+    );
   }
 
   @override

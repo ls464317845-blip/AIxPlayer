@@ -6,16 +6,25 @@ import 'native/local_folder_source.dart';
 import 'native/random_access_byte_source.dart';
 import 'native/smb_media_source.dart';
 import 'native/smb_stream_proxy.dart';
-import 'native/webdav_source_stub.dart';
+import 'remote/remote_feed_source.dart';
+import 'remote/webdav_media_source.dart';
+import 'script/script_media_source.dart';
+import 'script/script_sandbox.dart';
 
 /// Native (Android / iOS / Desktop) source registry managing [MediaSource]
 /// instances and the shared singleton [SmbStreamProxy].
 class MediaSourceRegistry {
-  MediaSourceRegistry({required this.vault}) {
+  MediaSourceRegistry({
+    required this.vault,
+    this.scriptPolicyProvider,
+    this.feedHeadersProvider,
+  }) {
     _proxy = SmbStreamProxy(resolver: _resolveSmbByteSource);
   }
 
   final CredentialVault vault;
+  final ScriptSandboxPolicy Function()? scriptPolicyProvider;
+  final Map<String, String> Function()? feedHeadersProvider;
   late final SmbStreamProxy _proxy;
   final Map<String, MediaSource> _instances = {};
 
@@ -38,7 +47,18 @@ class MediaSourceRegistry {
           proxy: _proxy,
         );
       case MediaSourceType.webdav:
-        created = WebDavSourceStub(config);
+        final password = await vault.readSourcePassword(config.id) ?? '';
+        created = WebDavMediaSource(config, password: password);
+      case MediaSourceType.remoteFeed:
+        created = RemoteFeedSource(
+          config,
+          defaultHeaders: feedHeadersProvider?.call() ?? const {},
+        );
+      case MediaSourceType.script:
+        created = ScriptMediaSource(
+          config,
+          policy: scriptPolicyProvider?.call() ?? const ScriptSandboxPolicy(),
+        );
     }
     _instances[config.id] = created;
     return created;

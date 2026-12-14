@@ -47,9 +47,16 @@ class FakePlayerHandle implements VideoPlayerHandle {
   @override
   Stream<bool> get completedStream => const Stream.empty();
 
+  Map<String, String> openedHeaders = const {};
+
   @override
-  Future<void> open(Uri uri, {bool play = false}) async {
+  Future<void> open(
+    Uri uri, {
+    bool play = false,
+    Map<String, String> httpHeaders = const {},
+  }) async {
     openedUri = uri;
+    openedHeaders = httpHeaders;
     _playing = play;
   }
 
