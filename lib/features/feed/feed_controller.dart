@@ -28,6 +28,7 @@ class FeedState {
   const FeedState({
     this.items = const [],
     this.currentIndex = 0,
+    this.queueRevision = 0,
     this.playbackMode = FeedPlaybackMode.shuffleNoRepeat,
     this.isLoading = false,
     this.aiRecommendReasons = const {},
@@ -35,6 +36,7 @@ class FeedState {
 
   final List<MediaItem> items;
   final int currentIndex;
+  final int queueRevision;
   final FeedPlaybackMode playbackMode;
   final bool isLoading;
   final Map<String, String> aiRecommendReasons;
@@ -47,6 +49,7 @@ class FeedState {
   FeedState copyWith({
     List<MediaItem>? items,
     int? currentIndex,
+    int? queueRevision,
     FeedPlaybackMode? playbackMode,
     bool? isLoading,
     Map<String, String>? aiRecommendReasons,
@@ -54,6 +57,7 @@ class FeedState {
     return FeedState(
       items: items ?? this.items,
       currentIndex: currentIndex ?? this.currentIndex,
+      queueRevision: queueRevision ?? this.queueRevision,
       playbackMode: playbackMode ?? this.playbackMode,
       isLoading: isLoading ?? this.isLoading,
       aiRecommendReasons: aiRecommendReasons ?? this.aiRecommendReasons,
@@ -117,11 +121,12 @@ class FeedController extends Notifier<FeedState> {
       } catch (_) {}
     }
     final repo = ref.read(mediaStatsRepositoryProvider);
-    final discovered = await repo.queryLibrary(
+    final rawDiscovered = await repo.queryLibrary(
       sort: LibrarySort.newestAdded,
       trashedOnly: false,
       excludeDisliked: true,
     );
+    final discovered = deduplicateLocalMediaItems(rawDiscovered);
     _rawItems = discovered;
     _aiCache ??= await ref.read(hybridRecommendServiceProvider).readCache();
     final ordered = _applyOrder(discovered, state.playbackMode);
@@ -135,6 +140,7 @@ class FeedController extends Notifier<FeedState> {
     state = state.copyWith(
       items: ordered,
       currentIndex: nextIndex,
+      queueRevision: state.queueRevision + 1,
       isLoading: false,
       aiRecommendReasons: _reasonsFromCache(_aiCache),
     );
@@ -146,13 +152,26 @@ class FeedController extends Notifier<FeedState> {
   /// Sets the queue directly (e.g. when tapping a card inside Library) and
   /// switches to [initialIndex].
   void setQueue(List<MediaItem> items, {int initialIndex = 0}) {
-    _rawItems = List<MediaItem>.unmodifiable(items);
     final clamped = items.isEmpty ? 0 : initialIndex.clamp(0, items.length - 1);
+    final isSameQueueAndTarget =
+        state.currentIndex == clamped &&
+        state.items.length == items.length &&
+        _hasSameItemIds(state.items, items);
+    _rawItems = List<MediaItem>.unmodifiable(items);
     state = state.copyWith(
       items: _rawItems,
       currentIndex: clamped,
+      queueRevision:
+          isSameQueueAndTarget ? state.queueRevision : state.queueRevision + 1,
       isLoading: false,
     );
+  }
+
+  static bool _hasSameItemIds(List<MediaItem> a, List<MediaItem> b) {
+    for (var i = 0; i < a.length; i++) {
+      if (a[i].id != b[i].id) return false;
+    }
+    return true;
   }
 
   void setCurrentIndex(int index) {
@@ -179,6 +198,7 @@ class FeedController extends Notifier<FeedState> {
       playbackMode: mode,
       items: ordered,
       currentIndex: ordered.isEmpty ? 0 : nextIndex,
+      queueRevision: state.queueRevision + 1,
     );
     if (mode == FeedPlaybackMode.smartRecommend) {
       unawaited(refreshAiRecommendations(force: false));

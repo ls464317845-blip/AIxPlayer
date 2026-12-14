@@ -41,9 +41,13 @@ class _ResourceHubPageState extends State<ResourceHubPage> {
           ),
         ),
         Expanded(
-          child: LibraryPage(
-            key: ValueKey(_scope),
-            scope: _scope,
+          child: MediaQuery.removePadding(
+            context: context,
+            removeTop: true,
+            child: LibraryPage(
+              key: ValueKey(_scope),
+              scope: _scope,
+            ),
           ),
         ),
       ],

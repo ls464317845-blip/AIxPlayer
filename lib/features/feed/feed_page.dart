@@ -197,13 +197,16 @@ class _FeedPageState extends ConsumerState<FeedPage> {
 
   Future<Uri> _resolvePlayableUri(MediaItem item) async {
     if (item.sourceType.isNetworkSource) {
+      final cache = ref.read(networkVideoCacheProvider);
+      final downloadedUri = await cache.getDownloadedFileUri(item.id);
+      if (downloadedUri != null) {
+        return downloadedUri;
+      }
       final prefs = ref.read(appPreferencesProvider);
-      final cachedUri = await ref
-          .read(networkVideoCacheProvider)
-          .getCachedFileUri(
-            item.id,
-            maxAge: prefs.networkCacheRetention.maxAge,
-          );
+      final cachedUri = await cache.getCachedFileUri(
+        item.id,
+        maxAge: prefs.networkCacheRetention.maxAge,
+      );
       if (cachedUri != null) {
         return cachedUri;
       }
@@ -222,13 +225,16 @@ class _FeedPageState extends ConsumerState<FeedPage> {
     MediaItem item,
   ) async {
     if (item.sourceType.isNetworkSource) {
+      final cache = ref.read(networkVideoCacheProvider);
+      final downloadedUri = await cache.getDownloadedFileUri(item.id);
+      if (downloadedUri != null) {
+        return (uri: downloadedUri, headers: const <String, String>{});
+      }
       final prefs = ref.read(appPreferencesProvider);
-      final cachedUri = await ref
-          .read(networkVideoCacheProvider)
-          .getCachedFileUri(
-            item.id,
-            maxAge: prefs.networkCacheRetention.maxAge,
-          );
+      final cachedUri = await cache.getCachedFileUri(
+        item.id,
+        maxAge: prefs.networkCacheRetention.maxAge,
+      );
       if (cachedUri != null) {
         return (uri: cachedUri, headers: const <String, String>{});
       }
@@ -252,6 +258,11 @@ class _FeedPageState extends ConsumerState<FeedPage> {
   }) async {
     if (!item.sourceType.isNetworkSource) return;
     if (!forceManual && item.sourceType != MediaSourceType.smb) return;
+    final cache = ref.read(networkVideoCacheProvider);
+    if (cache.isOriginDownloading(item.id) ||
+        await cache.getDownloadedFileUri(item.id) != null) {
+      return;
+    }
     final prefs = ref.read(appPreferencesProvider);
     if (!forceManual &&
         prefs.networkCacheStrategy == NetworkCacheStrategy.disabled) {
@@ -324,8 +335,66 @@ class _FeedPageState extends ConsumerState<FeedPage> {
     unawaited(_triggerBackgroundNetworkCache(item, forceManual: true));
   }
 
+  Future<void> _handleDownloadNetworkItem(
+    MediaItem item, {
+    required bool alreadyDownloaded,
+    required bool currentlyCached,
+  }) async {
+    if (alreadyDownloaded) {
+      _showFeedback('该视频已永久下载到 Movies/SwipeNasPlayer');
+      return;
+    }
+    final cache = ref.read(networkVideoCacheProvider);
+    if (currentlyCached) {
+      _showFeedback('正在将本地缓存转存为永久下载…');
+      final res = await cache.promoteCacheToDownload(
+        item.id,
+        title: item.title,
+      );
+      if (!mounted) return;
+      _showFeedback(
+        res != null ? '已转存到 Movies/SwipeNasPlayer' : '转存失败，请重试',
+      );
+      return;
+    }
+
+    _showFeedback('已开始永久下载到 Movies/SwipeNasPlayer');
+    unawaited(
+      cache.enqueueNetworkItemDownload(
+        item: item,
+        openStream: () async {
+          if (item.sourceType == MediaSourceType.smb) {
+            final sources =
+                await ref.read(mediaStatsRepositoryProvider).getSources();
+            final config =
+                sources.where((s) => s.id == item.sourceId).firstOrNull;
+            if (config == null) return null;
+            return ref
+                .read(mediaSourceRegistryProvider)
+                .openDownloadStream(config, item);
+          }
+          final uri = Uri.tryParse(item.uri);
+          if (uri == null ||
+              (!uri.isScheme('http') && !uri.isScheme('https'))) {
+            return null;
+          }
+          if (uri.path.toLowerCase().endsWith('.m3u8')) {
+            return HlsSegmentStream.open(
+              playlistUri: uri,
+              headers: item.httpHeaders,
+            );
+          }
+          final req = http.Request('GET', uri)..headers.addAll(item.httpHeaders);
+          final streamed = await http.Client().send(req);
+          return streamed.stream;
+        },
+      ),
+    );
+  }
+
   void _syncPoolIfNeeded(FeedState feedState) {
-    final sig = feedState.items.map((e) => e.id).join(',');
+    final sig =
+        '${feedState.queueRevision}:${feedState.items.map((e) => e.id).join(',')}';
     if (sig == _lastPlaylistSignature) return;
     _lastPlaylistSignature = sig;
     final isFeedTab = ref.read(navigationTabProvider) == 0;
@@ -524,13 +593,17 @@ class _FeedPageState extends ConsumerState<FeedPage> {
     final activeFit =
         _isLandscape ? prefs.landscapeVideoFit : prefs.portraitVideoFit;
     bool? isNetworkCached;
+    bool? isNetworkDownloaded;
+    bool isNetworkDownloading = false;
     if (item.sourceType.isNetworkSource) {
-      final cachedPath = await ref
-          .read(networkVideoCacheProvider)
-          .getCachedFilePath(
-            item.id,
-            maxAge: prefs.networkCacheRetention.maxAge,
-          );
+      final cache = ref.read(networkVideoCacheProvider);
+      isNetworkDownloading = cache.isOriginDownloading(item.id);
+      final downloadedUri = await cache.getDownloadedFileUri(item.id);
+      isNetworkDownloaded = downloadedUri != null;
+      final cachedPath = await cache.getCachedFilePath(
+        item.id,
+        maxAge: prefs.networkCacheRetention.maxAge,
+      );
       isNetworkCached = cachedPath != null;
     }
     if (!mounted) return;
@@ -583,6 +656,15 @@ class _FeedPageState extends ConsumerState<FeedPage> {
           : () => _handleToggleManualNetworkCache(
                 item,
                 currentlyCached: isNetworkCached!,
+              ),
+      isNetworkDownloaded: isNetworkDownloaded,
+      isNetworkDownloading: isNetworkDownloading,
+      onDownloadToLocalTap: isNetworkDownloaded == null
+          ? null
+          : () => _handleDownloadNetworkItem(
+                item,
+                alreadyDownloaded: isNetworkDownloaded!,
+                currentlyCached: isNetworkCached ?? false,
               ),
       onAiEnrichTap: () => _handleAiEnrich(item, handle),
     );
@@ -774,7 +856,9 @@ class _FeedPageState extends ConsumerState<FeedPage> {
       if (prev == 0 && next != 0 && !ref.read(audioOnlyModeProvider)) {
         unawaited(_pool.pauseActive());
       } else if (prev != 0 && next == 0) {
-        if (ref.read(appPreferencesProvider).autoPlayOnEnterFeed) {
+        final hasReturnTab = ref.read(feedReturnTabProvider) != null;
+        if (hasReturnTab ||
+            ref.read(appPreferencesProvider).autoPlayOnEnterFeed) {
           unawaited(_pool.resumeActive());
         } else {
           unawaited(_pool.pauseActive());
@@ -888,6 +972,7 @@ class _FeedPageState extends ConsumerState<FeedPage> {
                 final item = feedState.items[index];
                 final handle = _pool.handleAt(index);
                 return _FeedItemSlide(
+                  key: ValueKey(item.id),
                   item: item,
                   handle: handle,
                   playbackRate: _playbackRate,
@@ -959,8 +1044,12 @@ class _FeedPageState extends ConsumerState<FeedPage> {
                           const SizedBox(width: 5),
                           Text(
                             returnTab == 2
-                                ? l10n.tabNetworkLibrary
-                                : l10n.tabLocalLibrary,
+                                ? '浏览器'
+                                : (feedState.currentItem?.sourceType
+                                            .isNetworkSource ==
+                                        true
+                                    ? l10n.tabNetworkLibrary
+                                    : l10n.tabLocalLibrary),
                             style: const TextStyle(
                               color: Colors.white,
                               fontSize: 13,
@@ -982,6 +1071,7 @@ class _FeedPageState extends ConsumerState<FeedPage> {
 
 class _FeedItemSlide extends StatefulWidget {
   const _FeedItemSlide({
+    super.key,
     required this.item,
     required this.handle,
     required this.playbackRate,
@@ -1115,11 +1205,19 @@ class _FeedItemSlideState extends State<_FeedItemSlide> {
     widget.onToggleScreenLock();
   }
 
+  bool get _isNearPlaybackEnd {
+    final totalMs = widget.item.durationMs > 0
+        ? widget.item.durationMs
+        : _duration.inMilliseconds;
+    if (totalMs <= 0) return false;
+    return _position.inMilliseconds >= (totalMs * 0.90).round();
+  }
+
   void _handleBufferingTelemetry(bool buffering) {
     if (widget.item.sourceType == MediaSourceType.local || _stallHintShown) {
       return;
     }
-    if (!buffering) {
+    if (!buffering || _isNearPlaybackEnd) {
       _stallHintTimer?.cancel();
       return;
     }
@@ -1132,14 +1230,14 @@ class _FeedItemSlideState extends State<_FeedItemSlide> {
     }
     _stallHintTimer?.cancel();
     _stallHintTimer = Timer(const Duration(seconds: 5), () {
-      if (mounted && _buffering && !_stallHintShown) {
+      if (mounted && _buffering && !_stallHintShown && !_isNearPlaybackEnd) {
         _showEstimatedSpeedHint();
       }
     });
   }
 
   void _showEstimatedSpeedHint() {
-    if (_stallHintShown || !mounted) return;
+    if (_stallHintShown || !mounted || _isNearPlaybackEnd) return;
     _stallHintShown = true;
     _stallHintTimer?.cancel();
     final durationMs = widget.item.durationMs > 0

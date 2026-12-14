@@ -31,6 +31,9 @@ Future<void> showPlaybackOptionsSheet({
   ValueChanged<VideoFitMode>? onSelectFit,
   bool? isNetworkCached,
   VoidCallback? onToggleNetworkCacheTap,
+  bool? isNetworkDownloaded,
+  bool isNetworkDownloading = false,
+  VoidCallback? onDownloadToLocalTap,
   VoidCallback? onAiEnrichTap,
 }) {
   return showModalBottomSheet<void>(
@@ -59,6 +62,9 @@ Future<void> showPlaybackOptionsSheet({
       onSelectFit: onSelectFit,
       isNetworkCached: isNetworkCached,
       onToggleNetworkCacheTap: onToggleNetworkCacheTap,
+      isNetworkDownloaded: isNetworkDownloaded,
+      isNetworkDownloading: isNetworkDownloading,
+      onDownloadToLocalTap: onDownloadToLocalTap,
       onAiEnrichTap: onAiEnrichTap,
     ),
   );
@@ -87,6 +93,9 @@ class _PlaybackOptionsSheet extends StatefulWidget {
     this.onSelectFit,
     this.isNetworkCached,
     this.onToggleNetworkCacheTap,
+    this.isNetworkDownloaded,
+    this.isNetworkDownloading = false,
+    this.onDownloadToLocalTap,
     this.onAiEnrichTap,
   });
 
@@ -111,6 +120,9 @@ class _PlaybackOptionsSheet extends StatefulWidget {
   final ValueChanged<VideoFitMode>? onSelectFit;
   final bool? isNetworkCached;
   final VoidCallback? onToggleNetworkCacheTap;
+  final bool? isNetworkDownloaded;
+  final bool isNetworkDownloading;
+  final VoidCallback? onDownloadToLocalTap;
   final VoidCallback? onAiEnrichTap;
 
   @override
@@ -238,7 +250,9 @@ class _PlaybackOptionsSheetState extends State<_PlaybackOptionsSheet> {
                     ),
                   ],
                   if (widget.isNetworkCached != null &&
-                      widget.onToggleNetworkCacheTap != null) ...[
+                      widget.onToggleNetworkCacheTap != null &&
+                      widget.isNetworkDownloaded != true &&
+                      !widget.isNetworkDownloading) ...[
                     const Divider(height: 1, color: Colors.white12),
                     _SheetActionRow(
                       key: const Key('playback_options_network_cache'),
@@ -251,10 +265,45 @@ class _PlaybackOptionsSheetState extends State<_PlaybackOptionsSheet> {
                       title: widget.isNetworkCached!
                           ? '已缓存到本地 · 删除缓存'
                           : '缓存到本地',
-                      trailingText: widget.isNetworkCached! ? '已缓存' : null,
+                      trailingText:
+                          widget.isNetworkCached! ? '已缓存' : '临时可清理',
                       onTap: () {
                         Navigator.of(widget.sheetContext).pop();
                         widget.onToggleNetworkCacheTap!();
+                      },
+                    ),
+                  ],
+                  if (widget.isNetworkDownloaded != null &&
+                      widget.onDownloadToLocalTap != null) ...[
+                    const Divider(height: 1, color: Colors.white12),
+                    _SheetActionRow(
+                      key: const Key('playback_options_network_download'),
+                      icon: widget.isNetworkDownloaded!
+                          ? Icons.download_done_rounded
+                          : (widget.isNetworkDownloading
+                              ? Icons.downloading_rounded
+                              : Icons.save_alt_rounded),
+                      iconColor: widget.isNetworkDownloaded! ||
+                              widget.isNetworkDownloading
+                          ? Colors.lightBlueAccent
+                          : null,
+                      title: widget.isNetworkDownloaded!
+                          ? '已永久下载到相册'
+                          : (widget.isNetworkDownloading
+                              ? '正在永久下载到相册…'
+                              : (widget.isNetworkCached == true
+                                  ? '将缓存转存为永久下载'
+                                  : '下载到相册（永久保存）')),
+                      trailingText: widget.isNetworkDownloaded!
+                          ? '已下载'
+                          : (widget.isNetworkDownloading
+                              ? '下载中'
+                              : (widget.isNetworkCached == true
+                                  ? '秒转存'
+                                  : '不受清理')),
+                      onTap: () {
+                        Navigator.of(widget.sheetContext).pop();
+                        widget.onDownloadToLocalTap!();
                       },
                     ),
                   ],

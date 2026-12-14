@@ -89,7 +89,9 @@ class _AiSearchSheetState extends ConsumerState<AiSearchSheet> {
   Future<void> _backfillUnindexedBatch() async {
     if (_indexing) return;
     final repo = ref.read(mediaStatsRepositoryProvider);
-    final all = await repo.queryLibrary(sourceType: _scope);
+    final all = deduplicateLocalMediaItems(
+      await repo.queryLibrary(sourceType: _scope),
+    );
     final unindexed = all
         .where((e) => e.aiSummary.trim().isEmpty && e.tags.isEmpty)
         .take(10)

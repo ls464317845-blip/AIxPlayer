@@ -169,6 +169,9 @@ class _LibraryPageState extends ConsumerState<LibraryPage> {
       tagMatchMode: effectiveMatchMode,
       searchQuery: _searchQuery,
     );
+    if (widget.scope == LibraryScope.local && _selectedSourceId == null) {
+      items = deduplicateLocalMediaItems(items);
+    }
     if (widget.scope == LibraryScope.network) {
       items = items
           .where((e) => e.sourceType.isNetworkSource)
@@ -893,7 +896,7 @@ class _LibraryPageState extends ConsumerState<LibraryPage> {
         .setQueue(queue, initialIndex: index.clamp(0, queue.length - 1));
     ref
         .read(navigationTabProvider.notifier)
-        .openFeedFromTab(widget.scope == LibraryScope.local ? 1 : 2);
+        .openFeedFromTab(1);
   }
 
   void _navigateUpFolder() {

@@ -6,12 +6,14 @@ import '../../core/models/media_item.dart';
 import '../../core/providers/app_providers.dart';
 import '../../core/sources/media_source.dart';
 import '../../core/theme/app_themes.dart';
+import '../../core/ui/quick_snackbar.dart';
 import '../feed/feed_controller.dart';
 
 enum _CacheTaskFilter { all, active, completed }
 
-/// Dedicated page displaying active and finished network video cache tasks
-/// with `全部 / 进行中 / 已完成` filters, live progress, and cancel/clear actions.
+/// Dedicated page splitting permanent local downloads (`Movies/SwipeNasPlayer`)
+/// and temporary network video caches (`network_video_cache/`), with per-tab
+/// `全部 / 进行中 / 已完成` filters and cache-to-download promotion.
 class CacheTasksPage extends ConsumerStatefulWidget {
   const CacheTasksPage({super.key});
 
@@ -19,8 +21,53 @@ class CacheTasksPage extends ConsumerStatefulWidget {
   ConsumerState<CacheTasksPage> createState() => _CacheTasksPageState();
 }
 
-class _CacheTasksPageState extends ConsumerState<CacheTasksPage> {
+class _CacheTasksPageState extends ConsumerState<CacheTasksPage>
+    with SingleTickerProviderStateMixin {
+  late final TabController _tabController;
   _CacheTaskFilter _filter = _CacheTaskFilter.all;
+
+  @override
+  void initState() {
+    super.initState();
+    final tasks = ref.read(networkVideoCacheProvider).tasksNotifier.value;
+    final hasDownloads = tasks.any((t) => t.isLocalDownload);
+    final hasCaches = tasks.any((t) => !t.isLocalDownload);
+    final initialIndex = (!hasDownloads && hasCaches) ? 1 : 0;
+    _tabController = TabController(
+      length: 2,
+      vsync: this,
+      initialIndex: initialIndex,
+    )..addListener(() {
+        if (!_tabController.indexIsChanging && mounted) {
+          setState(() {});
+        }
+      });
+  }
+
+  @override
+  void dispose() {
+    _tabController.dispose();
+    super.dispose();
+  }
+
+  Future<void> _promoteToDownload(NetworkCacheTaskInfo task) async {
+    final cache = ref.read(networkVideoCacheProvider);
+    final messenger = ScaffoldMessenger.of(context);
+    final res = await cache.promoteCacheToDownload(
+      task.itemId,
+      title: task.title,
+    );
+    if (!mounted) return;
+    showQuickFeedbackSnackBar(
+      messenger,
+      message: res != null
+          ? '已转存到 Movies/SwipeNasPlayer（永久保存）'
+          : '转存失败，缓存文件可能已失效',
+    );
+    if (res != null) {
+      _tabController.animateTo(0);
+    }
+  }
 
   Future<void> _playCompletedTask(NetworkCacheTaskInfo task) async {
     final MediaItem item;
@@ -66,7 +113,15 @@ class _CacheTasksPageState extends ConsumerState<CacheTasksPage> {
 
     return ValueListenableBuilder<List<NetworkCacheTaskInfo>>(
       valueListenable: cache.tasksNotifier,
-      builder: (ctx, tasks, _) {
+      builder: (ctx, allTasks, _) {
+        final isDownloadTab = _tabController.index == 0;
+        final downloadTasks = allTasks
+            .where((t) => t.isLocalDownload)
+            .toList(growable: false);
+        final cacheTasks = allTasks
+            .where((t) => !t.isLocalDownload)
+            .toList(growable: false);
+        final tasks = isDownloadTab ? downloadTasks : cacheTasks;
         final activeCount = tasks.where((t) => t.isActive).length;
         final completedCount =
             tasks.where((t) => t.status == CacheTaskStatus.completed).length;
@@ -89,47 +144,62 @@ class _CacheTasksPageState extends ConsumerState<CacheTasksPage> {
             actions: [
               if (hasFinished)
                 TextButton(
-                  onPressed: cache.clearFinishedTasks,
+                  onPressed: () => cache.clearFinishedTasks(
+                    isLocalDownload: isDownloadTab,
+                  ),
                   child: const Text('清除已完成'),
                 ),
             ],
             bottom: PreferredSize(
-              preferredSize: const Size.fromHeight(48),
-              child: Padding(
-                padding: const EdgeInsets.fromLTRB(16, 4, 16, 10),
-                child: Row(
-                  children: [
-                    _TaskFilterPill(
-                      key: const Key('cache_tasks_filter_all'),
-                      label: '全部 (${tasks.length})',
-                      selected: _filter == _CacheTaskFilter.all,
-                      accent: accent,
-                      tokens: tokens,
-                      onTap: () =>
-                          setState(() => _filter = _CacheTaskFilter.all),
+              preferredSize: const Size.fromHeight(94),
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  TabBar(
+                    controller: _tabController,
+                    tabs: [
+                      Tab(text: '下载 (${downloadTasks.length})'),
+                      Tab(text: '缓存 (${cacheTasks.length})'),
+                    ],
+                  ),
+                  Padding(
+                    padding: const EdgeInsets.fromLTRB(16, 8, 16, 10),
+                    child: Row(
+                      children: [
+                        _TaskFilterPill(
+                          key: const Key('cache_tasks_filter_all'),
+                          label: '全部 (${tasks.length})',
+                          selected: _filter == _CacheTaskFilter.all,
+                          accent: accent,
+                          tokens: tokens,
+                          onTap: () =>
+                              setState(() => _filter = _CacheTaskFilter.all),
+                        ),
+                        const SizedBox(width: 8),
+                        _TaskFilterPill(
+                          key: const Key('cache_tasks_filter_active'),
+                          label: '进行中 ($activeCount)',
+                          selected: _filter == _CacheTaskFilter.active,
+                          accent: accent,
+                          tokens: tokens,
+                          onTap: () =>
+                              setState(() => _filter = _CacheTaskFilter.active),
+                        ),
+                        const SizedBox(width: 8),
+                        _TaskFilterPill(
+                          key: const Key('cache_tasks_filter_completed'),
+                          label: '已完成 ($completedCount)',
+                          selected: _filter == _CacheTaskFilter.completed,
+                          accent: accent,
+                          tokens: tokens,
+                          onTap: () => setState(
+                            () => _filter = _CacheTaskFilter.completed,
+                          ),
+                        ),
+                      ],
                     ),
-                    const SizedBox(width: 8),
-                    _TaskFilterPill(
-                      key: const Key('cache_tasks_filter_active'),
-                      label: '进行中 ($activeCount)',
-                      selected: _filter == _CacheTaskFilter.active,
-                      accent: accent,
-                      tokens: tokens,
-                      onTap: () =>
-                          setState(() => _filter = _CacheTaskFilter.active),
-                    ),
-                    const SizedBox(width: 8),
-                    _TaskFilterPill(
-                      key: const Key('cache_tasks_filter_completed'),
-                      label: '已完成 ($completedCount)',
-                      selected: _filter == _CacheTaskFilter.completed,
-                      accent: accent,
-                      tokens: tokens,
-                      onTap: () =>
-                          setState(() => _filter = _CacheTaskFilter.completed),
-                    ),
-                  ],
-                ),
+                  ),
+                ],
               ),
             ),
           ),
@@ -141,18 +211,27 @@ class _CacheTasksPageState extends ConsumerState<CacheTasksPage> {
                       mainAxisSize: MainAxisSize.min,
                       children: [
                         Icon(
-                          Icons.cloud_done_outlined,
+                          isDownloadTab
+                              ? Icons.download_done_rounded
+                              : Icons.cloud_done_outlined,
                           size: 48,
                           color: tokens.mutedText,
                         ),
                         const SizedBox(height: 12),
                         Text(
-                          switch (_filter) {
-                            _CacheTaskFilter.all =>
-                              '暂无缓存任务\n播放网络视频或长按/多选「缓存到本地」后将在此显示实时进度',
-                            _CacheTaskFilter.active => '当前没有正在进行中的缓存任务',
-                            _CacheTaskFilter.completed => '暂无已完成的缓存任务',
-                          },
+                          isDownloadTab
+                              ? switch (_filter) {
+                                  _CacheTaskFilter.all =>
+                                    '暂无永久下载任务\n视频保存在 Movies/SwipeNasPlayer，不受缓存自动清理影响',
+                                  _CacheTaskFilter.active => '当前没有进行中的下载任务',
+                                  _CacheTaskFilter.completed => '暂无已完成的下载任务',
+                                }
+                              : switch (_filter) {
+                                  _CacheTaskFilter.all =>
+                                    '暂无临时缓存任务\n播放网络视频或长按「缓存到本地」后将在此显示实时进度',
+                                  _CacheTaskFilter.active => '当前没有进行中的缓存任务',
+                                  _CacheTaskFilter.completed => '暂无已完成的缓存任务',
+                                },
                           textAlign: TextAlign.center,
                           style: TextStyle(
                             fontSize: 13.5,
@@ -181,6 +260,10 @@ class _CacheTasksPageState extends ConsumerState<CacheTasksPage> {
                           : null,
                       onCancel: (task.isActive || task.canResume)
                           ? () => cache.cancelTask(task.itemId)
+                          : null,
+                      onPromoteToDownload: (!task.isLocalDownload &&
+                              task.status == CacheTaskStatus.completed)
+                          ? () => _promoteToDownload(task)
                           : null,
                       onPlay: task.status == CacheTaskStatus.completed
                           ? () => _playCompletedTask(task)
@@ -243,6 +326,7 @@ class _CacheTaskCard extends StatelessWidget {
     this.onPause,
     this.onResume,
     this.onCancel,
+    this.onPromoteToDownload,
     this.onPlay,
   });
 
@@ -250,6 +334,7 @@ class _CacheTaskCard extends StatelessWidget {
   final VoidCallback? onPause;
   final VoidCallback? onResume;
   final VoidCallback? onCancel;
+  final VoidCallback? onPromoteToDownload;
   final VoidCallback? onPlay;
 
   String _formatBytes(int bytes) {
@@ -367,9 +452,17 @@ class _CacheTaskCard extends StatelessWidget {
                     onPressed: onCancel,
                     icon: const Icon(Icons.close_rounded, size: 18),
                   ),
+                if (onPromoteToDownload != null)
+                  IconButton(
+                    key: Key('cache_task_promote_${task.itemId}'),
+                    tooltip: '转为永久下载',
+                    visualDensity: VisualDensity.compact,
+                    onPressed: onPromoteToDownload,
+                    icon: const Icon(Icons.save_alt_rounded, size: 19),
+                  ),
                 if (onPlay != null)
                   IconButton(
-                    tooltip: '播放缓存视频',
+                    tooltip: task.isLocalDownload ? '播放下载视频' : '播放缓存视频',
                     visualDensity: VisualDensity.compact,
                     onPressed: onPlay,
                     icon: const Icon(Icons.play_circle_outline_rounded, size: 22),

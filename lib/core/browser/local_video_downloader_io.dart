@@ -61,7 +61,6 @@ class LocalVideoDownloader {
   }) async {
     final uri = Uri.parse(url);
     final safeBase = _sanitizeFileName(title.isEmpty ? 'video' : title);
-    final stamp = DateTime.now().millisecondsSinceEpoch;
     final key = _safeTaskKey(taskId ?? 'dl_${safeBase}_${url.hashCode}');
 
     final workDir = await _downloadsWorkDir();
@@ -265,37 +264,72 @@ class LocalVideoDownloader {
     final isMp4Container =
         !isHls || HlsSegmentStream.looksLikeMp4Box(headBytes);
     final ext = isMp4Container ? '.mp4' : '.ts';
-    final mimeType = isMp4Container ? 'video/mp4' : 'video/mp2t';
-    final fileName = '${safeBase}_$stamp$ext';
 
     try {
-      if (Platform.isAndroid) {
-        final savedPath = await _localMediaChannel.invokeMethod<String>(
-          'saveVideoToMovies',
-          {
-            'tempPath': partFile.path,
-            'displayName': fileName,
-            'mimeType': mimeType,
-          },
-        );
-        if (savedPath == null || savedPath.isEmpty) {
-          throw StateError('写入系统 Movies/SwipeNasPlayer 目录失败');
-        }
-        return (uri: savedPath, fileName: fileName, sizeBytes: written);
-      }
-
-      final baseDir =
-          await getDownloadsDirectory() ?? await getApplicationDocumentsDirectory();
-      final outDir = Directory(p.join(baseDir.path, 'SwipeNasPlayer'));
-      if (!await outDir.exists()) {
-        await outDir.create(recursive: true);
-      }
-      final destFile = File(p.join(outDir.path, fileName));
-      await partFile.copy(destFile.path);
-      return (uri: destFile.path, fileName: fileName, sizeBytes: written);
+      return await saveLocalFileToMovies(
+        sourceFile: partFile,
+        title: title,
+        extensionHint: ext,
+      );
     } finally {
       await cleanupTaskArtifacts(key);
     }
+  }
+
+  /// Copies [sourceFile] into the public `Movies/SwipeNasPlayer` directory
+  /// (Android MediaStore) or the user's `Downloads/SwipeNasPlayer` folder on
+  /// desktop platforms, returning the saved URI, file name, and byte size.
+  static Future<({String uri, String fileName, int sizeBytes})>
+      saveLocalFileToMovies({
+    required File sourceFile,
+    required String title,
+    String? extensionHint,
+  }) async {
+    final sizeBytes = await sourceFile.length();
+    if (sizeBytes <= 0) {
+      throw StateError('文件为空，无法写入 Movies/SwipeNasPlayer');
+    }
+    final safeBase = _sanitizeFileName(title.isEmpty ? 'video' : title);
+    final stamp = DateTime.now().millisecondsSinceEpoch;
+    final rawExt = (extensionHint ?? p.extension(sourceFile.path))
+        .trim()
+        .toLowerCase();
+    final ext = rawExt.isEmpty
+        ? '.mp4'
+        : (rawExt.startsWith('.') ? rawExt : '.$rawExt');
+    final mimeType = switch (ext) {
+      '.ts' => 'video/mp2t',
+      '.mkv' => 'video/x-matroska',
+      '.webm' => 'video/webm',
+      '.mov' => 'video/quicktime',
+      _ => 'video/mp4',
+    };
+    final fileName = '${safeBase}_$stamp$ext';
+
+    if (Platform.isAndroid) {
+      final savedPath = await _localMediaChannel.invokeMethod<String>(
+        'saveVideoToMovies',
+        {
+          'tempPath': sourceFile.path,
+          'displayName': fileName,
+          'mimeType': mimeType,
+        },
+      );
+      if (savedPath == null || savedPath.isEmpty) {
+        throw StateError('写入系统 Movies/SwipeNasPlayer 目录失败');
+      }
+      return (uri: savedPath, fileName: fileName, sizeBytes: sizeBytes);
+    }
+
+    final baseDir =
+        await getDownloadsDirectory() ?? await getApplicationDocumentsDirectory();
+    final outDir = Directory(p.join(baseDir.path, 'SwipeNasPlayer'));
+    if (!await outDir.exists()) {
+      await outDir.create(recursive: true);
+    }
+    final destFile = File(p.join(outDir.path, fileName));
+    await sourceFile.copy(destFile.path);
+    return (uri: destFile.path, fileName: fileName, sizeBytes: sizeBytes);
   }
 
   static int _parseTotalBytes(

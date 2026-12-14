@@ -29,7 +29,13 @@ class MediaKitVideoEngine implements VideoEngine {
 
   @override
   Future<VideoPlayerHandle> createPlayer() async {
-    final player = Player();
+    final player = Player(
+      configuration: const PlayerConfiguration(
+        // 64 MB forward & back demuxer cache so scrubbing back on NAS streams
+        // stays in memory longer without re-requesting SMB ranges.
+        bufferSize: 64 * 1024 * 1024,
+      ),
+    );
     final controller = VideoController(player);
     return _MediaKitPlayerHandle(player, controller);
   }

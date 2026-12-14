@@ -34,6 +34,7 @@ class PlayerPoolController {
   final Set<int> _loadingIndices = {};
   List<MediaItem> _items = const [];
   int _activeIndex = -1;
+  int _playlistEpoch = 0;
   bool _disposed = false;
 
   /// Number of currently bound feed slots in the sliding window (always <= 3).
@@ -51,13 +52,17 @@ class PlayerPoolController {
     int initialIndex = 0,
     bool autoPlay = true,
   }) async {
-    await _recycleAllSlots();
+    final epoch = ++_playlistEpoch;
     _items = List<MediaItem>.unmodifiable(items);
     if (_items.isEmpty) {
       _activeIndex = -1;
+      await _recycleAllSlots();
       return;
     }
     final clamped = initialIndex.clamp(0, _items.length - 1);
+    _activeIndex = clamped;
+    await _recycleAllSlots();
+    if (_disposed || epoch != _playlistEpoch) return;
     await activateIndex(clamped, autoPlay: autoPlay);
   }
 
@@ -145,17 +150,26 @@ class PlayerPoolController {
     if (_loadingIndices.contains(index)) return null;
 
     _loadingIndices.add(index);
+    final epoch = _playlistEpoch;
     try {
       final item = _items[index];
       final resolved = streamResolver != null
           ? await streamResolver!(item)
           : (uri: await uriResolver(item), headers: item.httpHeaders);
+      if (_disposed ||
+          epoch != _playlistEpoch ||
+          (index - _activeIndex).abs() > 1) {
+        return null;
+      }
       final handle = _recycled.isNotEmpty
           ? _recycled.removeLast()
           : await engine.createPlayer();
 
-      // Re-check window after async resolution in case user swiped rapidly.
-      if (_disposed || (index - _activeIndex).abs() > 1) {
+      // Re-check epoch and window after async resolution in case playlist
+      // changed or user swiped rapidly.
+      if (_disposed ||
+          epoch != _playlistEpoch ||
+          (index - _activeIndex).abs() > 1) {
         if (!_disposed) {
           await handle.stop();
           _recycled.add(handle);
@@ -172,6 +186,17 @@ class PlayerPoolController {
         play: autoPlay,
         httpHeaders: resolved.headers,
       );
+      if (_disposed || epoch != _playlistEpoch) {
+        await handle.pause();
+        await handle.stop();
+        _slots.remove(index);
+        if (!_disposed) {
+          _recycled.add(handle);
+        } else {
+          await handle.dispose();
+        }
+        return null;
+      }
       if (!autoPlay) {
         await handle.pause();
       }
@@ -213,6 +238,7 @@ class PlayerPoolController {
   /// Permanently disposes this pool controller and all handles.
   Future<void> dispose() async {
     _disposed = true;
+    _playlistEpoch++;
     await disposeAllHandles();
   }
 }

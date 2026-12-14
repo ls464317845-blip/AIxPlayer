@@ -150,3 +150,50 @@ class MediaItem {
     );
   }
 }
+
+/// Deduplicates [MediaSourceType.local] items that point to the same physical
+/// file [MediaItem.uri] across overlapping local sources (e.g. `mediastore://all`
+/// and a custom subfolder source such as `DCIM`), preserving non-local items
+/// and original list ordering while keeping the richest metadata record.
+List<MediaItem> deduplicateLocalMediaItems(List<MediaItem> items) {
+  if (items.length <= 1) return items;
+
+  final result = <MediaItem>[];
+  final seenLocalIndexByUri = <String, int>{};
+
+  for (final item in items) {
+    if (item.sourceType != MediaSourceType.local) {
+      result.add(item);
+      continue;
+    }
+    final normalizedUri = item.uri.trim().replaceAll('\\', '/');
+    if (normalizedUri.isEmpty) {
+      result.add(item);
+      continue;
+    }
+
+    final existingIdx = seenLocalIndexByUri[normalizedUri];
+    if (existingIdx == null) {
+      seenLocalIndexByUri[normalizedUri] = result.length;
+      result.add(item);
+    } else if (_localItemRichnessScore(item) >
+        _localItemRichnessScore(result[existingIdx])) {
+      result[existingIdx] = item;
+    }
+  }
+
+  return result;
+}
+
+int _localItemRichnessScore(MediaItem item) {
+  var score = 0;
+  if (item.isFavorite) score += 1000;
+  if (item.aiSummary.trim().isNotEmpty) score += 200;
+  score += item.tags.length * 50;
+  score += item.playCount * 10;
+  score += (item.completionRate * 100).round();
+  // Prefer deeper root-relative paths (e.g. `DCIM/Camera/x.mp4` from full
+  // device library over `Camera/x.mp4` from a subfolder source) on ties.
+  score += item.relativePath.replaceAll('\\', '/').split('/').length;
+  return score;
+}

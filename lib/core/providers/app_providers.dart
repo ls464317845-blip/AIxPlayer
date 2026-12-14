@@ -1050,7 +1050,11 @@ final networkVideoCacheProvider = Provider<NetworkVideoCache>((ref) {
     );
     await repo.upsertDiscoveredItems([localItem]);
   };
-  cache.restorePersistedDownloads();
+  unawaited(
+    cache.restorePersistedDownloads(
+      loadKnownItems: () => ref.read(mediaStatsRepositoryProvider).queryLibrary(),
+    ),
+  );
   return cache;
 });
 

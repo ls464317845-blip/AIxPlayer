@@ -448,4 +448,48 @@ void main() {
       expect(find.byKey(const ValueKey('list_vid_1')), findsOneWidget);
     },
   );
+
+  test(
+    'deduplicateLocalMediaItems collapses overlapping local sources by uri and keeps richest item',
+    () {
+      const fromDefault = MediaItem(
+        id: 'id_default',
+        sourceId: 'local_default',
+        sourceType: MediaSourceType.local,
+        relativePath: 'DCIM/Camera/clip.mp4',
+        title: 'clip',
+        uri: '/storage/emulated/0/DCIM/Camera/clip.mp4',
+        playCount: 1,
+      );
+      const fromFolder = MediaItem(
+        id: 'id_dcim',
+        sourceId: 'local_dcim',
+        sourceType: MediaSourceType.local,
+        relativePath: 'Camera/clip.mp4',
+        title: 'clip',
+        uri: '/storage/emulated/0/DCIM/Camera/clip.mp4',
+        playCount: 3,
+        isFavorite: true,
+        tags: ['精选'],
+      );
+      const smbItem = MediaItem(
+        id: 'id_smb',
+        sourceId: 'smb_1',
+        sourceType: MediaSourceType.smb,
+        relativePath: 'Camera/clip.mp4',
+        title: 'clip',
+        uri: '/storage/emulated/0/DCIM/Camera/clip.mp4',
+      );
+
+      final deduped = deduplicateLocalMediaItems([
+        fromDefault,
+        fromFolder,
+        smbItem,
+      ]);
+
+      expect(deduped.length, 2);
+      expect(deduped.first.id, 'id_dcim');
+      expect(deduped.last.id, 'id_smb');
+    },
+  );
 }

@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:flutter/foundation.dart';
 
+import '../models/media_item.dart';
 import 'network_cache_policy.dart';
 
 /// Web no-op stub for [NetworkVideoCache] (browser streams directly).
@@ -25,7 +26,9 @@ class NetworkVideoCache {
 
   Future<void> resumeTask(String itemId) async {}
 
-  Future<void> restorePersistedDownloads() async {}
+  Future<void> restorePersistedDownloads({
+    Future<List<MediaItem>> Function()? loadKnownItems,
+  }) async {}
 
   Future<({String uri, String fileName, int sizeBytes})?> enqueueLocalDownload({
     required String url,
@@ -38,7 +41,25 @@ class NetworkVideoCache {
 
   void cancelTask(String itemId) {}
 
-  void clearFinishedTasks() {}
+  void clearFinishedTasks({bool? isLocalDownload}) {}
+
+  bool isOriginDownloading(String originItemId) => false;
+
+  Future<Uri?> getDownloadedFileUri(String originItemId) async => null;
+
+  Future<({String uri, String fileName, int sizeBytes})?>
+      promoteCacheToDownload(
+    String itemId, {
+    String? title,
+  }) async =>
+          null;
+
+  Future<({String uri, String fileName, int sizeBytes})?>
+      enqueueNetworkItemDownload({
+    required MediaItem item,
+    Future<Stream<List<int>>?> Function()? openStream,
+  }) async =>
+          null;
 
   Future<String?> getCachedFilePath(
     String itemId, {

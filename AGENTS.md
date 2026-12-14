@@ -19,18 +19,18 @@
 - `lib/main.dart` / `lib/app.dart`：启动预加载 `AppPreferences`、响应式根布局与主题/多语言注入；`_AdaptiveShell` 采用纯按需懒加载 `IndexedStack`（`_visitedTabs` 初始为空，未访问「刷片」Tab 时不提前实例化 `FeedPage`），切标签时保留浏览器页面状态，并在离开「刷片」Tab 时自动暂停播放（非听视频模式下）。
 - `lib/core/providers/app_providers.dart`：基于 Riverpod 管理全局状态，持久化主题、语言、**默认启动页面（`defaultStartupTab`）**、**进入刷片自动播放开关（`autoPlayOnEnterFeed`，默认关闭防公共场合社死）**、播放手势预设、竖屏自动隐藏延时、画面适配模式、网络缓存策略/保留时长/上限、收藏图标样式与自定义图标、分库视图布局（`localBrowseMode` / `networkBrowseMode`）、`AiClassificationMode`、`TagTaxonomy`（JSON）、SMB 凭据、PIN 哈希、TMDB API Key 及 BYOK LLM 配置。
 - `lib/core/layout/responsive_layout.dart`：自适应布局（手机端 4 Tab 底部导航栏：`刷片` / `资源库` / `浏览器` / `设置`；平板/桌面端侧边 `NavigationRail`）。
-- `NavigationTabNotifier` + `feedReturnTabProvider` + `libraryFolderPathsProvider`：记录从本地库/网络库（及具体子目录）跳转进刷片流，系统返回键直接回到原媒体库 Tab 与原目录，不直接退出桌面。
+- `NavigationTabNotifier` + `feedReturnTabProvider` + `libraryFolderPathsProvider`：记录从资源库（Tab 1，本地库/网络库）或浏览器（Tab 2）跳转进刷片流，系统返回键与左上角返回按钮准确回到原 Tab 与原目录，不直接退出桌面。
 
 ### 2.2 播放内核与网络缓存 (`lib/core/player/`, `lib/core/cache/`)
-- `video_engine.dart` / `media_kit_video_engine.dart`：封装 `media_kit`（`libmpv`）及 `resolveOrientedVideoSize`（`90°/270°` 旋转校正）。
-- `player_pool_controller.dart`：3 槽位滑动窗口解码器池（`[index - 1, index, index + 1]`，实例数 `<= 3`），支持复用与静音预加载。
+- `video_engine.dart` / `media_kit_video_engine.dart`：封装 `media_kit`（`libmpv`，配置 64 MB `bufferSize` 前后向解复用缓存）及 `resolveOrientedVideoSize`（`90°/270°` 旋转校正）。
+- `player_pool_controller.dart`：3 槽位滑动窗口解码器池（`[index - 1, index, index + 1]`，实例数 `<= 3`），支持复用与静音预加载；通过 `_playlistEpoch` 代际校验与 `setPlaylist` 同步更新 `_items`/`_activeIndex` 防止切库竞态导致视频与标题错位。
 - `network_cache_policy.dart` / `network_video_cache.dart`（`_io.dart` / `_web.dart`）：
   - 缓存策略：`deepWatch`（深度观看默认：≥ 15s 或 ≥ 60%）、`balanced`、`instant`、`disabled`，且仅按**实际播放时长**累计（不计入加载/缓冲时间）。
-  - 支持自动缓存与手动缓存区分、串行排队任务列表（`tasksNotifier`）、保留时长（`7天` 等）与容量上限 LRU 淘汰。
-  - `NetworkCacheTaskInfo` 支持 `paused` 状态、`localUri` 与 `isLocalDownload`，`NetworkVideoCache` 提供 `enqueueLocalDownload`、`pauseTask` / `resumeTask`、`restorePersistedDownloads`（通过 `download_manifest.json` 持久化未完成/暂停/已完成记录，直到用户清除已完成或删除），并在有活跃任务时联动 `DownloadForegroundBridge` 启动/更新 Android 前台服务保活。
+  - **缓存与下载职责隔离**：临时缓存存放在 `network_video_cache/`（通过 `cache_manifest.json` 持久化并在启动时与数据库自愈对账，受保留时长与容量上限 LRU 淘汰）；永久下载写入 `Movies/SwipeNasPlayer`（通过 `download_manifest.json` 持久化并记录 `originItemId` 关联，不受自动清理策略控制）。
+  - **相辅相成与并发优先**：支持 NAS/网络视频直接永久下载（`enqueueNetworkItemDownload`）及已缓存视频秒转存为永久下载（`promoteCacheToDownload`，转存成功后自动删除临时缓存副本）；已永久下载的视频播放时优先直连本地文件并跳过后台缓存；手动下载触发时自动取消同视频进行中/排队中的临时缓存任务，并在手动下载期间暂停 `auto` 缓存队列出队，结束后自动恢复；有活跃任务时联动 `DownloadForegroundBridge` 启动/更新 Android 前台服务保活。
 
 ### 2.3 数据模型、数据库与重复清理 (`lib/core/models/`, `lib/core/database/`, `lib/core/storage/`)
-- `lib/core/models/media_item.dart`：核心实体 `MediaItem`，包含播放次数、进度、完播率、收藏、不感兴趣、待清理、AI 简介、`tags`、`thumbnailPath` 与 `TagMatchMode`。
+- `lib/core/models/media_item.dart`：核心实体 `MediaItem`，包含播放次数、进度、完播率、收藏、不感兴趣、待清理、AI 简介、`tags`、`thumbnailPath` 与 `TagMatchMode`；提供 `deduplicateLocalMediaItems` 按物理 `uri` 去重重叠本地源（如 `mediastore://all` 与自定义 `DCIM` 源），保留元数据最完整的记录。
 - `lib/core/models/tag_category.dart`：「分类组 → 标签」两级体系模型（`TagCategory`、`TagTaxonomy`、`TagTaxonomyTemplate` 4 套内置模板）、`AiClassificationMode`（`strict` 严格限定 / `preferExisting` 优先已有 / `free` 自由生成）及批量输入解析 `parseBatchTagInput` / `parseBatchCategoryNames`。
 - `lib/core/models/source_config.dart`：本地目录、全机媒体库与 SMB 数据源配置模型（支持编辑已有配置且留空保留原密码）。
 - `lib/core/database/app_database.dart` / `app_database.g.dart`：Drift SQLite（`schemaVersion = 2`），通过 `database_factory.dart` 区分 Native 与 Web。
@@ -55,19 +55,19 @@
 
 ### 2.6 四大核心业务模块 (`lib/features/`)
 1. **刷片流 (`lib/features/feed/`)**：
-   - `feed_controller.dart`：`FeedPlaybackMode`（顺序、列表循环、单片循环、无重复随机、**智能推荐**——接入 `HybridRecommendService` 混排与 24h AI 推荐缓存）。
+   - `feed_controller.dart`：`FeedPlaybackMode`（顺序、列表循环、单片循环、无重复随机、**智能推荐**——接入 `HybridRecommendService` 混排与 24h AI 推荐缓存），通过 `queueRevision` 区分同队列切选与重进同视频（同队列同索引复用已缓冲句柄）。
    - `playback_view_tracker.dart`：单轮实际播放 `>= 5s` 或进度 `>= 30%` 记 1 次有效浏览（不计缓冲暂停时间）。
-   - `feed_page.dart`：竖屏经典模式定时自动隐藏控件（默认 3s，不复用持久清屏模式；隐藏后**单击优先暂停并复现隐藏控件**）；网络视频缓冲持续 `>= 5s` 或卡顿 `>= 2` 次时基于码率自动提示预估流畅网速；展示轻量 `✨ AI 推荐` 理由徽标与底部可交互进度条；自适应主题与自定义收藏图标。
-   - `widgets/playback_options_sheet.dart`：支持**顶部往下长滑收起**、倍速、画面比例（适应/铺满/拉伸）、播放模式、自动连播、标签管理、AI 识片/刮削、手动缓存网络视频、投屏、后台听视频与清屏。
+   - `feed_page.dart`：竖屏经典模式定时自动隐藏控件（默认 3s，不复用持久清屏模式；隐藏后**单击优先暂停并复现隐藏控件**）；网络视频缓冲持续 `>= 5s` 或卡顿 `>= 2` 次（且非结尾阶段 `progress < 90%`）时基于码率自动提示预估流畅网速；`_FeedItemSlide` 绑定 `ValueKey(item.id)` 防止状态复用；展示轻量 `✨ AI 推荐` 理由徽标与底部可交互进度条；自适应主题与自定义收藏图标。
+   - `widgets/playback_options_sheet.dart`：支持**顶部往下长滑收起**、倍速、画面比例（适应/铺满/拉伸）、播放模式、自动连播、标签管理、AI 识片/刮削、**临时缓存与永久下载到相册（含缓存秒转存与下载中状态）**、投屏、后台听视频与清屏。
    - `widgets/swipe_gesture_overlay.dart` / `widgets/tag_editor_sheet.dart` / `widgets/favorite_icon_widget.dart`。
 2. **资源库 (`lib/features/library/`, `resource_hub_page.dart`, `LibraryScope.local` / `LibraryScope.network`)**：
-   - `resource_hub_page.dart`：将「本地库」与「网络库」合并为统一的「资源库」Tab，内部分库切换展示。
+   - `resource_hub_page.dart`：将「本地库」与「网络库」合并为统一的「资源库」Tab，内部分库切换展示，并通过 `MediaQuery.removePadding(removeTop: true)` 消除与内层 `SliverAppBar` 的重复状态栏留白。
    - `library_page.dart`：顶部**居中胶囊搜索栏**（激活聚焦时自动收起左右图标并横向全宽展开，带 `×` 一键清空与 `✨ AI` 语义搜片入口）；右上角 `⋯` 菜单聚合添加/修改源、扫描本机、下载与缓存任务（本地/网络库均显示活跃任务角标）与硬盘瘦身助手。
    - 支持 **4 种视图布局**（`文件夹层级`、`双列海报网格`、`三列紧凑网格`、`详细列表`），点击循环切换、长按直选并分库记忆。
    - 两级分组筛选：点击 `分类/标签 ▾` 打开分组筛选面板（支持按整组或单标签筛选及跳转分类管理）；支持批量多选操作，**按系统返回键先退出多选模式**。
    - `ai_search_sheet.dart`：跨本地+NAS 语义搜片弹窗，展示命中理由、一键连播队列与未索引视频静默补全。
    - `tag_category_manager_page.dart`：**「分类组 / 标签库」双 Tab 分页**（分类卡默认折叠、批量新建分类与标签、色标与 AI 开关、4 套模板与 AI 生成模板、未分组/空标签筛选与批量移动/合并/清理）。
-   - `cache_tasks_page.dart`：独立「下载与缓存任务」页（统一展示网络缓存与浏览器 `Movies/SwipeNasPlayer` 本地下载任务，支持全部/进行中/已完成筛选、暂停/继续断点续传、取消/删除与直接播放）。
+   - `cache_tasks_page.dart`：独立「下载与缓存任务」页，顶部拆分为 **「下载」**（`Movies/SwipeNasPlayer`，不受自动清理影响）与 **「缓存」**（`network_video_cache/`，支持一键「转为永久下载」）双 Tab，各自支持全部/进行中/已完成筛选、暂停/继续断点续传、取消/删除与直接播放。
    - `widgets/cold_cleanup_sheet.dart`：**「冷门大文件 / 重复视频」双 Tab**，默认 0 预选防误删，支持一键勾选精确重复多余副本，所有移入/清空操作强制二次确认。
    - `widgets/folder_browser_view.dart` / `widgets/poster_placeholder_cover.dart`（主题自适应纯色几何封面）/ `widgets/add_source_dialog.dart`（支持修改已有网络源）/ `widgets/script_assistant_sheet.dart`（AI 扩展脚本生成与修复助手）。
 3. **内置嗅探浏览器 (`lib/features/browser/in_app_browser_page.dart`)**：
