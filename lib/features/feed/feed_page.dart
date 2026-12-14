@@ -328,9 +328,18 @@ class _FeedPageState extends ConsumerState<FeedPage> {
     final sig = feedState.items.map((e) => e.id).join(',');
     if (sig == _lastPlaylistSignature) return;
     _lastPlaylistSignature = sig;
+    final isFeedTab = ref.read(navigationTabProvider) == 0;
+    final hasReturnTab = ref.read(feedReturnTabProvider) != null;
+    final shouldAutoPlay =
+        isFeedTab &&
+        (hasReturnTab || ref.read(appPreferencesProvider).autoPlayOnEnterFeed);
     unawaited(
       _pool
-          .setPlaylist(feedState.items, initialIndex: feedState.currentIndex)
+          .setPlaylist(
+            feedState.items,
+            initialIndex: feedState.currentIndex,
+            autoPlay: shouldAutoPlay,
+          )
           .then((_) {
         if (!mounted) return;
         final activeState = ref.read(feedControllerProvider);
@@ -764,6 +773,12 @@ class _FeedPageState extends ConsumerState<FeedPage> {
     ref.listen<int>(navigationTabProvider, (prev, next) {
       if (prev == 0 && next != 0 && !ref.read(audioOnlyModeProvider)) {
         unawaited(_pool.pauseActive());
+      } else if (prev != 0 && next == 0) {
+        if (ref.read(appPreferencesProvider).autoPlayOnEnterFeed) {
+          unawaited(_pool.resumeActive());
+        } else {
+          unawaited(_pool.pauseActive());
+        }
       }
     });
     final feedState = ref.watch(feedControllerProvider);

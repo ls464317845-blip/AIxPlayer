@@ -95,6 +95,48 @@ document.querySelectorAll('.ad').forEach(e => e.remove());
       expect(imported, hasLength(1));
       expect(imported.first.title, 'Blender Open Movies & "4K"');
       expect(imported.first.url, 'https://studio.blender.org/films/');
+      expect(imported.first.folder, '');
+    });
+
+    test('preserves bookmark folders in JSON and Netscape HTML import/export', () {
+      final bookmarks = [
+        BrowserBookmark(
+          id: 'bm_1',
+          title: '开源电影',
+          url: 'https://studio.blender.org/films/',
+          createdAt: DateTime(2026, 12, 14),
+          folder: '影视',
+        ),
+        BrowserBookmark(
+          id: 'bm_2',
+          title: 'Flutter',
+          url: 'https://flutter.dev',
+          createdAt: DateTime(2026, 12, 14),
+          folder: '技术',
+        ),
+        BrowserBookmark(
+          id: 'bm_3',
+          title: 'Bing',
+          url: 'https://www.bing.com',
+          createdAt: DateTime(2026, 12, 14),
+        ),
+      ];
+
+      final decodedJson = BrowserDataCodec.decodeBookmarks(
+        BrowserDataCodec.encodeBookmarks(bookmarks),
+      );
+      expect(decodedJson.map((b) => b.folder).toList(), ['影视', '技术', '']);
+
+      final html = BrowserDataCodec.exportBookmarksToNetscapeHtml(bookmarks);
+      expect(html, contains('<H3'));
+      expect(html, contains('影视'));
+      expect(html, contains('技术'));
+
+      final imported = BrowserDataCodec.importBookmarksFromNetscapeHtml(html);
+      expect(imported, hasLength(3));
+      expect(imported.firstWhere((b) => b.url == 'https://studio.blender.org/films/').folder, '影视');
+      expect(imported.firstWhere((b) => b.url == 'https://flutter.dev').folder, '技术');
+      expect(imported.firstWhere((b) => b.url == 'https://www.bing.com').folder, '');
     });
 
     test('round-trips bookmarks and history JSON', () {

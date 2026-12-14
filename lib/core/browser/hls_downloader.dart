@@ -34,6 +34,9 @@ class HlsSegmentStream {
     required Uri playlistUri,
     Map<String, String> headers = const {},
     http.Client? httpClient,
+    int startSegmentIndex = 0,
+    void Function(int totalSegments)? onSegmentsParsed,
+    void Function(int completedIndex, int totalSegments)? onSegmentCompleted,
   }) async* {
     final client = httpClient ?? http.Client();
     final keyCache = <String, Uint8List>{};
@@ -54,9 +57,19 @@ class HlsSegmentStream {
       if (segments.isEmpty) {
         throw StateError('HLS 列表未包含可下载的视频分片');
       }
+      onSegmentsParsed?.call(segments.length);
 
+      final safeStart = startSegmentIndex.clamp(0, segments.length);
       String? lastMapKey;
-      for (final seg in segments) {
+      if (safeStart > 0) {
+        final prevSeg = segments[safeStart - 1];
+        if (prevSeg.mapUri != null) {
+          lastMapKey = '${prevSeg.mapUri}|${prevSeg.mapByteRange ?? ''}';
+        }
+      }
+
+      for (var idx = safeStart; idx < segments.length; idx++) {
+        final seg = segments[idx];
         if (seg.mapUri != null) {
           final mapKey = '${seg.mapUri}|${seg.mapByteRange ?? ''}';
           if (mapKey != lastMapKey) {
@@ -88,7 +101,10 @@ class HlsSegmentStream {
         final segResp = await client
             .get(seg.uri, headers: headers)
             .timeout(const Duration(seconds: 20));
-        if (segResp.statusCode < 200 || segResp.statusCode >= 300) continue;
+        if (segResp.statusCode < 200 || segResp.statusCode >= 300) {
+          onSegmentCompleted?.call(idx + 1, segments.length);
+          continue;
+        }
 
         var bytes = segResp.bodyBytes;
         if (seg.keyUri != null) {
@@ -107,6 +123,7 @@ class HlsSegmentStream {
         } else {
           yield stripDisguisedHeader(bytes);
         }
+        onSegmentCompleted?.call(idx + 1, segments.length);
       }
     } finally {
       if (httpClient == null) client.close();

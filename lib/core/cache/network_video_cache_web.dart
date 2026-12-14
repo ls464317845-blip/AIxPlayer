@@ -11,9 +11,30 @@ class NetworkVideoCache {
   final ValueNotifier<List<NetworkCacheTaskInfo>> tasksNotifier =
       ValueNotifier<List<NetworkCacheTaskInfo>>(const []);
 
+  Future<void> Function(
+    ({String uri, String fileName, int sizeBytes, String title}) res,
+  )? onLocalDownloadCompleted;
+
   void upsertExternalTask(NetworkCacheTaskInfo info) {}
 
   bool isExternalTaskCancelled(String itemId) => false;
+
+  bool isExternalTaskPaused(String itemId) => false;
+
+  void pauseTask(String itemId) {}
+
+  Future<void> resumeTask(String itemId) async {}
+
+  Future<void> restorePersistedDownloads() async {}
+
+  Future<({String uri, String fileName, int sizeBytes})?> enqueueLocalDownload({
+    required String url,
+    required String title,
+    required bool isHls,
+    Map<String, String> headers = const {},
+    String? existingTaskId,
+  }) async =>
+      null;
 
   void cancelTask(String itemId) {}
 

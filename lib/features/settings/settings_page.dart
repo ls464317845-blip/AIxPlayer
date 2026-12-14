@@ -294,6 +294,47 @@ class _SettingsPageState extends ConsumerState<SettingsPage> {
     return preset == GesturePreset.classicSwipe ? '经典刷片' : '抖音精选';
   }
 
+  String _startupTabLabel(int tabIndex) => switch (tabIndex) {
+        0 => '刷片',
+        1 => '资源库',
+        2 => '浏览器',
+        3 => '设置',
+        _ => '资源库',
+      };
+
+  Future<void> _pickDefaultStartupTab(
+    BuildContext context,
+    AppPreferences prefs,
+  ) async {
+    final selected = await showDialog<int>(
+      context: context,
+      builder: (ctx) => SimpleDialog(
+        title: const Text('默认启动页面'),
+        children: [
+          for (final idx in const [0, 1, 2, 3])
+            SimpleDialogOption(
+              onPressed: () => Navigator.pop(ctx, idx),
+              child: Row(
+                children: [
+                  Icon(
+                    prefs.defaultStartupTab == idx
+                        ? Icons.radio_button_checked
+                        : Icons.radio_button_off,
+                    size: 20,
+                  ),
+                  const SizedBox(width: 12),
+                  Text(_startupTabLabel(idx)),
+                ],
+              ),
+            ),
+        ],
+      ),
+    );
+    if (selected != null) {
+      ref.read(appPreferencesProvider.notifier).setDefaultStartupTab(selected);
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     final prefs = ref.watch(appPreferencesProvider);
@@ -464,6 +505,75 @@ class _SettingsPageState extends ConsumerState<SettingsPage> {
           const _SettingsSectionHeader('高级功能'),
           _GroupedInsetCard(
             children: [
+              InkWell(
+                key: const Key('settings_startup_tab_entry'),
+                borderRadius: BorderRadius.circular(14),
+                onTap: () => _pickDefaultStartupTab(context, prefs),
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 16,
+                    vertical: 14,
+                  ),
+                  child: Row(
+                    children: [
+                      Icon(
+                        Icons.home_outlined,
+                        size: 20,
+                        color: tokens.mutedText,
+                      ),
+                      const SizedBox(width: 12),
+                      Expanded(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            const Text(
+                              '默认启动页面',
+                              style: TextStyle(
+                                fontSize: 15,
+                                fontWeight: FontWeight.w500,
+                              ),
+                            ),
+                            const SizedBox(height: 2),
+                            Text(
+                              '下次启动 App 时默认打开：${_startupTabLabel(prefs.defaultStartupTab)}',
+                              style: TextStyle(
+                                fontSize: 12,
+                                color: tokens.mutedText,
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                      Icon(
+                        Icons.chevron_right_rounded,
+                        color: tokens.mutedText,
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+              const Divider(indent: 48),
+              SwitchListTile(
+                key: const Key('settings_autoplay_enter_feed_switch'),
+                secondary: Icon(
+                  Icons.play_disabled_rounded,
+                  size: 20,
+                  color: tokens.mutedText,
+                ),
+                title: const Text(
+                  '进入刷片自动播放',
+                  style: TextStyle(fontSize: 15, fontWeight: FontWeight.w500),
+                ),
+                subtitle: Text(
+                  '关闭后进入或切回刷片页时保持暂停，防止公共场合突然出声',
+                  style: TextStyle(fontSize: 12, color: tokens.mutedText),
+                ),
+                value: prefs.autoPlayOnEnterFeed,
+                onChanged: (enabled) => ref
+                    .read(appPreferencesProvider.notifier)
+                    .setAutoPlayOnEnterFeed(enabled),
+              ),
+              const Divider(indent: 48),
               InkWell(
                 key: const Key('settings_gesture_entry'),
                 borderRadius: BorderRadius.circular(14),

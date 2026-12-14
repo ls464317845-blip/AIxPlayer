@@ -28,10 +28,13 @@ import java.io.FileOutputStream
 class MainActivity : FlutterFragmentActivity() {
     private val privacyChannel = "dev.openswipe.swipe_nas_player/privacy"
     private val localMediaChannel = "dev.openswipe.swipe_nas_player/local_media"
+    private val downloadServiceChannel = "dev.openswipe.swipe_nas_player/download_service"
     private val videoPermissionRequestCode = 4102
+    private val notificationPermissionRequestCode = 4104
     private val trashRequestCode = 4103
 
     private var pendingPermissionResult: MethodChannel.Result? = null
+    private var pendingNotificationPermissionResult: MethodChannel.Result? = null
     private var pendingTrashResult: MethodChannel.Result? = null
 
     override fun configureFlutterEngine(flutterEngine: FlutterEngine) {
@@ -49,6 +52,58 @@ class MainActivity : FlutterFragmentActivity() {
                                 window.clearFlags(WindowManager.LayoutParams.FLAG_SECURE)
                             }
                         }
+                        result.success(null)
+                    }
+                    else -> result.notImplemented()
+                }
+            }
+
+        MethodChannel(flutterEngine.dartExecutor.binaryMessenger, downloadServiceChannel)
+            .setMethodCallHandler { call, result ->
+                when (call.method) {
+                    "ensureNotificationPermission" -> {
+                        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU) {
+                            result.success(true)
+                        } else {
+                            val granted = ContextCompat.checkSelfPermission(
+                                this,
+                                Manifest.permission.POST_NOTIFICATIONS
+                            ) == PackageManager.PERMISSION_GRANTED
+                            if (granted) {
+                                result.success(true)
+                            } else {
+                                pendingNotificationPermissionResult?.success(false)
+                                pendingNotificationPermissionResult = result
+                                ActivityCompat.requestPermissions(
+                                    this,
+                                    arrayOf(Manifest.permission.POST_NOTIFICATIONS),
+                                    notificationPermissionRequestCode
+                                )
+                            }
+                        }
+                    }
+                    "startOrUpdate" -> {
+                        val title = call.argument<String>("title") ?: "正在下载视频"
+                        val progress = call.argument<Int>("progress") ?: -1
+                        val activeCount = call.argument<Int>("activeCount") ?: 1
+                        val intent = Intent(this, DownloadForegroundService::class.java).apply {
+                            action = DownloadForegroundService.ACTION_START_OR_UPDATE
+                            putExtra(DownloadForegroundService.EXTRA_TITLE, title)
+                            putExtra(DownloadForegroundService.EXTRA_PROGRESS, progress)
+                            putExtra(DownloadForegroundService.EXTRA_ACTIVE_COUNT, activeCount)
+                        }
+                        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+                            startForegroundService(intent)
+                        } else {
+                            startService(intent)
+                        }
+                        result.success(null)
+                    }
+                    "stop" -> {
+                        val intent = Intent(this, DownloadForegroundService::class.java).apply {
+                            action = DownloadForegroundService.ACTION_STOP
+                        }
+                        startService(intent)
                         result.success(null)
                     }
                     else -> result.notImplemented()
@@ -378,6 +433,18 @@ class MainActivity : FlutterFragmentActivity() {
             val pending = pendingPermissionResult
             pendingPermissionResult = null
             pending?.success(hasVideoPermission())
+        } else if (requestCode == notificationPermissionRequestCode) {
+            val pending = pendingNotificationPermissionResult
+            pendingNotificationPermissionResult = null
+            val granted = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+                ContextCompat.checkSelfPermission(
+                    this,
+                    Manifest.permission.POST_NOTIFICATIONS
+                ) == PackageManager.PERMISSION_GRANTED
+            } else {
+                true
+            }
+            pending?.success(granted)
         }
     }
 

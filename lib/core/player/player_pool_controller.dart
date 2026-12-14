@@ -46,7 +46,11 @@ class PlayerPoolController {
   VideoPlayerHandle? handleAt(int index) => _slots[index];
 
   /// Replaces the backing playlist and resets playback slots.
-  Future<void> setPlaylist(List<MediaItem> items, {int initialIndex = 0}) async {
+  Future<void> setPlaylist(
+    List<MediaItem> items, {
+    int initialIndex = 0,
+    bool autoPlay = true,
+  }) async {
     await _recycleAllSlots();
     _items = List<MediaItem>.unmodifiable(items);
     if (_items.isEmpty) {
@@ -54,12 +58,12 @@ class PlayerPoolController {
       return;
     }
     final clamped = initialIndex.clamp(0, _items.length - 1);
-    await activateIndex(clamped);
+    await activateIndex(clamped, autoPlay: autoPlay);
   }
 
   /// Activates [index], recycles handles outside `[index - 1, index + 1]`,
-  /// pauses neighbors, starts playing [index], and silently preloads `index + 1`.
-  Future<void> activateIndex(int index) async {
+  /// pauses neighbors, optionally starts playing [index], and silently preloads `index + 1`.
+  Future<void> activateIndex(int index, {bool autoPlay = true}) async {
     if (_disposed || _items.isEmpty) return;
     if (index < 0 || index >= _items.length) return;
     _activeIndex = index;
@@ -88,11 +92,15 @@ class PlayerPoolController {
       }
     }
 
-    // 3. Ensure active index is loaded and playing.
-    final currentHandle = await _ensureLoaded(index, autoPlay: true);
+    // 3. Ensure active index is loaded and playing/paused per [autoPlay].
+    final currentHandle = await _ensureLoaded(index, autoPlay: autoPlay);
     if (currentHandle != null && _activeIndex == index && !_disposed) {
       await currentHandle.setVolume(100);
-      await currentHandle.play();
+      if (autoPlay) {
+        await currentHandle.play();
+      } else {
+        await currentHandle.pause();
+      }
     }
 
     // 4. Silently preload next item (index + 1) paused & muted, optionally
@@ -117,6 +125,14 @@ class PlayerPoolController {
     final handle = _slots[_activeIndex];
     if (handle != null) {
       await handle.pause();
+    }
+  }
+
+  /// Resumes the currently active player (e.g. when returning to Feed tab).
+  Future<void> resumeActive() async {
+    final handle = _slots[_activeIndex];
+    if (handle != null) {
+      await handle.play();
     }
   }
 

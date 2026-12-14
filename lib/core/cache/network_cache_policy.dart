@@ -109,6 +109,7 @@ extension NetworkCacheMaxSizeX on NetworkCacheMaxSize {
 enum CacheTaskStatus {
   queued,
   downloading,
+  paused,
   completed,
   failed,
   cancelled,
@@ -125,6 +126,20 @@ extension CacheTriggerSourceX on CacheTriggerSource {
         CacheTriggerSource.auto => '自动缓存',
         CacheTriggerSource.manual => '手动缓存',
       };
+}
+
+/// Thrown when a download/cache task is paused by the user (preserving partial data).
+class DownloadPausedException implements Exception {
+  const DownloadPausedException();
+  @override
+  String toString() => '已暂停下载';
+}
+
+/// Thrown when a download/cache task is permanently cancelled by the user.
+class DownloadCancelledException implements Exception {
+  const DownloadCancelledException();
+  @override
+  String toString() => '已取消下载';
 }
 
 /// Snapshot of a network video cache task for live progress UI.
@@ -157,6 +172,9 @@ class NetworkCacheTaskInfo {
 
   bool get isActive =>
       status == CacheTaskStatus.downloading || status == CacheTaskStatus.queued;
+
+  bool get canResume =>
+      status == CacheTaskStatus.paused || status == CacheTaskStatus.failed;
 
   double? get progress =>
       totalBytes > 0 ? (receivedBytes / totalBytes).clamp(0.0, 1.0) : null;

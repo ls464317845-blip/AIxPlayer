@@ -60,7 +60,7 @@ class _AdaptiveShell extends ConsumerStatefulWidget {
 }
 
 class _AdaptiveShellState extends ConsumerState<_AdaptiveShell> {
-  final Set<int> _visitedTabs = <int>{0};
+  final Set<int> _visitedTabs = <int>{};
 
   static const _pages = <Widget>[
     FeedPage(),
@@ -76,7 +76,8 @@ class _AdaptiveShellState extends ConsumerState<_AdaptiveShell> {
     final onSelect = ref.read(navigationTabProvider.notifier).selectTab;
     final useRail = ResponsiveLayout.isTabletOrLarger(context);
     final isImmersiveFeed =
-        selectedIndex == 0 && ref.watch(immersiveFeedProvider);
+        (selectedIndex == 0 && ref.watch(immersiveFeedProvider)) ||
+        (selectedIndex == 2 && ref.watch(immersiveBrowserProvider));
     final l10n = AppLocalizations.of(context);
 
     return Scaffold(

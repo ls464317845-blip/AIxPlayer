@@ -70,7 +70,9 @@ class _CacheTasksPageState extends ConsumerState<CacheTasksPage> {
         final activeCount = tasks.where((t) => t.isActive).length;
         final completedCount =
             tasks.where((t) => t.status == CacheTaskStatus.completed).length;
-        final hasFinished = tasks.any((t) => !t.isActive);
+        final hasFinished = tasks.any(
+          (t) => !t.isActive && t.status != CacheTaskStatus.paused,
+        );
 
         final filtered = switch (_filter) {
           _CacheTaskFilter.all => tasks,
@@ -171,7 +173,13 @@ class _CacheTasksPageState extends ConsumerState<CacheTasksPage> {
                     return _CacheTaskCard(
                       key: ValueKey('cache_task_${task.itemId}'),
                       task: task,
-                      onCancel: task.isActive
+                      onPause: task.isActive
+                          ? () => cache.pauseTask(task.itemId)
+                          : null,
+                      onResume: task.canResume
+                          ? () => cache.resumeTask(task.itemId)
+                          : null,
+                      onCancel: (task.isActive || task.canResume)
                           ? () => cache.cancelTask(task.itemId)
                           : null,
                       onPlay: task.status == CacheTaskStatus.completed
@@ -232,11 +240,15 @@ class _CacheTaskCard extends StatelessWidget {
   const _CacheTaskCard({
     super.key,
     required this.task,
+    this.onPause,
+    this.onResume,
     this.onCancel,
     this.onPlay,
   });
 
   final NetworkCacheTaskInfo task;
+  final VoidCallback? onPause;
+  final VoidCallback? onResume;
   final VoidCallback? onCancel;
   final VoidCallback? onPlay;
 
@@ -257,6 +269,9 @@ class _CacheTaskCard extends StatelessWidget {
       CacheTaskStatus.downloading => pct != null
           ? '${_formatBytes(task.receivedBytes)} / ${_formatBytes(task.totalBytes)} · ${(pct * 100).toStringAsFixed(0)}%'
           : '已下载 ${_formatBytes(task.receivedBytes)}…',
+      CacheTaskStatus.paused => pct != null
+          ? '已暂停 · ${_formatBytes(task.receivedBytes)} / ${_formatBytes(task.totalBytes)} · ${(pct * 100).toStringAsFixed(0)}%'
+          : '已暂停 · 已下载 ${_formatBytes(task.receivedBytes)}',
       CacheTaskStatus.completed =>
         '已完成 · ${_formatBytes(task.receivedBytes)}',
       CacheTaskStatus.cancelled => '已取消',
@@ -280,6 +295,7 @@ class _CacheTaskCard extends StatelessWidget {
                   switch (task.status) {
                     CacheTaskStatus.queued => Icons.hourglass_top_rounded,
                     CacheTaskStatus.downloading => Icons.downloading_rounded,
+                    CacheTaskStatus.paused => Icons.pause_circle_outline_rounded,
                     CacheTaskStatus.completed => Icons.check_circle_rounded,
                     CacheTaskStatus.cancelled => Icons.cancel_outlined,
                     CacheTaskStatus.failed => Icons.error_outline_rounded,
@@ -288,6 +304,7 @@ class _CacheTaskCard extends StatelessWidget {
                   color: switch (task.status) {
                     CacheTaskStatus.queued => tokens.mutedText,
                     CacheTaskStatus.downloading => accent,
+                    CacheTaskStatus.paused => Colors.amber,
                     CacheTaskStatus.completed => Colors.green,
                     CacheTaskStatus.cancelled => tokens.mutedText,
                     CacheTaskStatus.failed =>
@@ -329,9 +346,23 @@ class _CacheTaskCard extends StatelessWidget {
                     ),
                   ),
                 ),
+                if (onPause != null)
+                  IconButton(
+                    tooltip: '暂停下载',
+                    visualDensity: VisualDensity.compact,
+                    onPressed: onPause,
+                    icon: const Icon(Icons.pause_rounded, size: 19),
+                  ),
+                if (onResume != null)
+                  IconButton(
+                    tooltip: '继续下载',
+                    visualDensity: VisualDensity.compact,
+                    onPressed: onResume,
+                    icon: const Icon(Icons.play_arrow_rounded, size: 20),
+                  ),
                 if (onCancel != null)
                   IconButton(
-                    tooltip: '取消缓存',
+                    tooltip: task.isActive ? '取消下载' : '删除任务',
                     visualDensity: VisualDensity.compact,
                     onPressed: onCancel,
                     icon: const Icon(Icons.close_rounded, size: 18),
@@ -346,7 +377,7 @@ class _CacheTaskCard extends StatelessWidget {
               ],
             ),
             const SizedBox(height: 8),
-            if (task.isActive) ...[
+            if (task.isActive || task.status == CacheTaskStatus.paused) ...[
               ClipRRect(
                 borderRadius: BorderRadius.circular(4),
                 child: LinearProgressIndicator(

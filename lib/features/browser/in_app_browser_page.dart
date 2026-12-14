@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:convert';
 
 import 'package:file_picker/file_picker.dart';
@@ -10,7 +11,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../core/browser/adblock_filter.dart';
 import '../../core/browser/browser_persistence.dart';
 import '../../core/browser/browser_storage.dart';
-import '../../core/browser/local_video_downloader.dart';
 import '../../core/browser/userscript_manager.dart';
 import '../../core/browser/video_sniffer.dart';
 import '../../core/cache/network_cache_policy.dart';
@@ -47,6 +47,7 @@ class _InAppBrowserPageState extends ConsumerState<InAppBrowserPage> {
   ];
 
   late final TextEditingController _urlCtrl;
+  late final TextEditingController _homeSearchCtrl;
   final AdblockFilter _adblock = AdblockFilter();
   late final VideoSniffer _sniffer = VideoSniffer(adblockFilter: _adblock);
   final BrowserPersistence _persistence = BrowserPersistence();
@@ -57,6 +58,10 @@ class _InAppBrowserPageState extends ConsumerState<InAppBrowserPage> {
 
   InAppWebViewController? _webCtrl;
   bool _showHome = true;
+  bool _isFullscreen = false;
+  bool _fullscreenLandscape = true;
+  bool _canGoBack = false;
+  bool _canGoForward = false;
   String _currentUrl = '';
   String _pageTitle = '';
   String? _loadError;
@@ -67,13 +72,104 @@ class _InAppBrowserPageState extends ConsumerState<InAppBrowserPage> {
   void initState() {
     super.initState();
     _urlCtrl = TextEditingController();
+    _homeSearchCtrl = TextEditingController();
     _loadPersistedBrowserData();
   }
 
   @override
   void dispose() {
+    if (_isFullscreen) {
+      unawaited(SystemChrome.setEnabledSystemUIMode(SystemUiMode.edgeToEdge));
+      unawaited(SystemChrome.setPreferredOrientations(const []));
+    }
     _urlCtrl.dispose();
+    _homeSearchCtrl.dispose();
     super.dispose();
+  }
+
+  Future<void> _enterBrowserFullscreen(InAppWebViewController ctrl) async {
+    if (mounted) {
+      setState(() => _isFullscreen = true);
+    } else {
+      _isFullscreen = true;
+    }
+    ref.read(immersiveBrowserProvider.notifier).setImmersive(true);
+    unawaited(
+      SystemChrome.setEnabledSystemUIMode(SystemUiMode.immersiveSticky),
+    );
+
+    String orientationHint = 'unknown';
+    try {
+      final raw = await ctrl.evaluateJavascript(source: _jsFullscreenInspect);
+      if (raw != null) {
+        orientationHint = raw.toString().replaceAll('"', '').trim();
+      }
+    } catch (_) {}
+
+    if (!_isFullscreen) return;
+    if (orientationHint == 'portrait') {
+      _fullscreenLandscape = false;
+      unawaited(
+        SystemChrome.setPreferredOrientations(const [
+          DeviceOrientation.portraitUp,
+        ]),
+      );
+    } else if (orientationHint == 'landscape') {
+      _fullscreenLandscape = true;
+      unawaited(
+        SystemChrome.setPreferredOrientations(const [
+          DeviceOrientation.landscapeLeft,
+          DeviceOrientation.landscapeRight,
+        ]),
+      );
+    } else {
+      // Cross-origin iframe or uninitialized stream: allow free sensor rotation.
+      _fullscreenLandscape = true;
+      unawaited(SystemChrome.setPreferredOrientations(const []));
+    }
+  }
+
+  void _toggleFullscreenOrientation() {
+    if (!_isFullscreen) return;
+    _fullscreenLandscape = !_fullscreenLandscape;
+    if (_fullscreenLandscape) {
+      unawaited(
+        SystemChrome.setPreferredOrientations(const [
+          DeviceOrientation.landscapeLeft,
+          DeviceOrientation.landscapeRight,
+        ]),
+      );
+    } else {
+      unawaited(
+        SystemChrome.setPreferredOrientations(const [
+          DeviceOrientation.portraitUp,
+        ]),
+      );
+    }
+  }
+
+  void _exitBrowserFullscreen(InAppWebViewController? ctrl) {
+    if (!_isFullscreen) return;
+    if (mounted) {
+      setState(() => _isFullscreen = false);
+    } else {
+      _isFullscreen = false;
+    }
+    ref.read(immersiveBrowserProvider.notifier).setImmersive(false);
+    unawaited(SystemChrome.setEnabledSystemUIMode(SystemUiMode.edgeToEdge));
+    unawaited(
+      SystemChrome.setPreferredOrientations(const [
+        DeviceOrientation.portraitUp,
+      ]),
+    );
+    if (ctrl != null) {
+      unawaited(
+        ctrl.evaluateJavascript(
+          source:
+              "var b=document.getElementById('__swipeRotateBtn');if(b)b.remove();",
+        ),
+      );
+    }
   }
 
   Future<void> _loadPersistedBrowserData() async {
@@ -148,27 +244,62 @@ class _InAppBrowserPageState extends ConsumerState<InAppBrowserPage> {
   bool get _isCurrentBookmarked =>
       _currentUrl.isNotEmpty && _bookmarks.any((b) => b.url == _currentUrl);
 
-  void _toggleCurrentBookmark() {
-    if (_showHome || _currentUrl.isEmpty) return;
-    setState(() {
-      if (_isCurrentBookmarked) {
-        _bookmarks.removeWhere((b) => b.url == _currentUrl);
-      } else {
-        _bookmarks.insert(
-          0,
-          BrowserBookmark(
-            id: 'bm_${DateTime.now().millisecondsSinceEpoch}',
-            title: _pageTitle.trim().isNotEmpty ? _pageTitle.trim() : _currentUrl,
-            url: _currentUrl,
-            createdAt: DateTime.now(),
-          ),
-        );
+  List<String> get _bookmarkFolders {
+    final seen = <String>{};
+    final result = <String>[];
+    for (final bm in _bookmarks) {
+      final f = bm.folder.trim();
+      if (f.isNotEmpty && seen.add(f)) {
+        result.add(f);
       }
+    }
+    result.sort((a, b) => a.toLowerCase().compareTo(b.toLowerCase()));
+    return result;
+  }
+
+  Future<void> _toggleCurrentBookmark() async {
+    if (_showHome || _currentUrl.isEmpty) return;
+    if (_isCurrentBookmarked) {
+      setState(() {
+        _bookmarks.removeWhere((b) => b.url == _currentUrl);
+      });
+      _persistBookmarks();
+      if (!mounted) return;
+      showQuickFeedbackSnackBar(
+        ScaffoldMessenger.of(context),
+        message: '已取消书签收藏',
+      );
+      return;
+    }
+
+    final defaultTitle =
+        _pageTitle.trim().isNotEmpty ? _pageTitle.trim() : _currentUrl;
+    final saved = await showDialog<({String title, String folder})>(
+      context: context,
+      builder: (_) => _BookmarkSaveDialog(
+        initialTitle: defaultTitle,
+        existingFolders: _bookmarkFolders,
+      ),
+    );
+    if (saved == null || !mounted) return;
+    setState(() {
+      _bookmarks.insert(
+        0,
+        BrowserBookmark(
+          id: 'bm_${DateTime.now().millisecondsSinceEpoch}',
+          title: saved.title.isNotEmpty ? saved.title : defaultTitle,
+          url: _currentUrl,
+          createdAt: DateTime.now(),
+          folder: saved.folder,
+        ),
+      );
     });
     _persistBookmarks();
     showQuickFeedbackSnackBar(
       ScaffoldMessenger.of(context),
-      message: _isCurrentBookmarked ? '已添加到书签' : '已取消书签收藏',
+      message: saved.folder.isEmpty
+          ? '已添加到书签'
+          : '已添加到「${saved.folder}」分组',
     );
   }
 
@@ -219,14 +350,31 @@ class _InAppBrowserPageState extends ConsumerState<InAppBrowserPage> {
   void _goHome() {
     _sniffer.clear();
     _persistLastUrl('');
+    _homeSearchCtrl.clear();
     setState(() {
       _showHome = true;
+      _canGoBack = false;
+      _canGoForward = false;
       _loadError = null;
       _progress = 1.0;
       _currentUrl = '';
       _pageTitle = '';
       _urlCtrl.clear();
     });
+  }
+
+  Future<void> _syncNavAvailability() async {
+    final ctrl = _webCtrl;
+    if (ctrl == null) return;
+    final back = await ctrl.canGoBack();
+    final forward = await ctrl.canGoForward();
+    if (!mounted) return;
+    if (back != _canGoBack || forward != _canGoForward) {
+      setState(() {
+        _canGoBack = back;
+        _canGoForward = forward;
+      });
+    }
   }
 
   MediaItem _toMediaItem(SniffedVideo video) {
@@ -250,7 +398,7 @@ class _InAppBrowserPageState extends ConsumerState<InAppBrowserPage> {
       initialIndex: 0,
     );
     if (!mounted) return;
-    ref.read(navigationTabProvider.notifier).selectTab(0);
+    ref.read(navigationTabProvider.notifier).openFeedFromTab(2);
   }
 
   Future<void> _saveToLibrary(
@@ -285,19 +433,6 @@ class _InAppBrowserPageState extends ConsumerState<InAppBrowserPage> {
 
   Future<void> _downloadToLocalMovies(SniffedVideo video) async {
     final cache = ref.read(networkVideoCacheProvider);
-    final taskId =
-        'local_dl_${video.url.hashCode}_${DateTime.now().millisecondsSinceEpoch}';
-    cache.upsertExternalTask(
-      NetworkCacheTaskInfo(
-        itemId: taskId,
-        title: video.title,
-        status: CacheTaskStatus.downloading,
-        triggerSource: CacheTriggerSource.manual,
-        isLocalDownload: true,
-        updatedAt: DateTime.now(),
-      ),
-    );
-
     final messenger = ScaffoldMessenger.of(context);
     showQuickFeedbackSnackBar(
       messenger,
@@ -308,79 +443,32 @@ class _InAppBrowserPageState extends ConsumerState<InAppBrowserPage> {
       ),
     );
 
-    var lastReportMs = 0;
-    var lastTotalBytes = 0;
-
     try {
-      final res = await LocalVideoDownloader.downloadToPublicMovies(
+      final res = await cache.enqueueLocalDownload(
         url: video.url,
         title: video.title,
         isHls: video.isHls,
         headers: video.headers,
-        isCancelled: () => cache.isExternalTaskCancelled(taskId),
-        onProgress: (receivedBytes, totalBytes) {
-          final nowMs = DateTime.now().millisecondsSinceEpoch;
-          if (nowMs - lastReportMs < 250 && totalBytes == lastTotalBytes) {
-            return;
-          }
-          lastReportMs = nowMs;
-          lastTotalBytes = totalBytes;
-          cache.upsertExternalTask(
-            NetworkCacheTaskInfo(
-              itemId: taskId,
-              title: video.title,
-              status: CacheTaskStatus.downloading,
-              triggerSource: CacheTriggerSource.manual,
-              receivedBytes: receivedBytes,
-              totalBytes: totalBytes,
-              isLocalDownload: true,
-              updatedAt: DateTime.now(),
-            ),
-          );
-        },
       );
-      final repo = ref.read(mediaStatsRepositoryProvider);
-      await repo.upsertSource(
-        const SourceConfig(
-          id: kDefaultDeviceMediaSourceId,
-          name: '本机媒体库（默认）',
-          type: MediaSourceType.local,
-          rootPath: kDefaultDeviceMediaRoot,
-        ),
-      );
-      final relPath = 'Movies/SwipeNasPlayer/${res.fileName}';
-      final localItem = MediaItem(
-        id: computeMediaId(kDefaultDeviceMediaSourceId, relPath),
-        sourceId: kDefaultDeviceMediaSourceId,
-        sourceType: MediaSourceType.local,
-        relativePath: relPath,
-        title: video.title,
-        uri: res.uri,
-        sizeBytes: res.sizeBytes,
-        tags: const ['浏览器下载'],
-        updatedAt: DateTime.now(),
-      );
-      await repo.upsertDiscoveredItems([localItem]);
-      cache.upsertExternalTask(
-        NetworkCacheTaskInfo(
-          itemId: taskId,
-          title: video.title,
-          status: CacheTaskStatus.completed,
-          triggerSource: CacheTriggerSource.manual,
-          receivedBytes: res.sizeBytes,
-          totalBytes: res.sizeBytes,
-          localUri: res.uri,
-          isLocalDownload: true,
-          updatedAt: DateTime.now(),
-        ),
-      );
-      if (!mounted) return;
+      if (res == null || !mounted) return;
       showQuickFeedbackSnackBar(
         ScaffoldMessenger.of(context),
         message: '已下载到 Movies/SwipeNasPlayer',
         action: SnackBarAction(
           label: '立即播放',
           onPressed: () {
+            final relPath = 'Movies/SwipeNasPlayer/${res.fileName}';
+            final localItem = MediaItem(
+              id: computeMediaId(kDefaultDeviceMediaSourceId, relPath),
+              sourceId: kDefaultDeviceMediaSourceId,
+              sourceType: MediaSourceType.local,
+              relativePath: relPath,
+              title: video.title,
+              uri: res.uri,
+              sizeBytes: res.sizeBytes,
+              tags: const ['浏览器下载'],
+              updatedAt: DateTime.now(),
+            );
             ref.read(feedControllerProvider.notifier).setQueue(
               [localItem],
               initialIndex: 0,
@@ -390,34 +478,10 @@ class _InAppBrowserPageState extends ConsumerState<InAppBrowserPage> {
         ),
       );
     } catch (e) {
-      if (cache.isExternalTaskCancelled(taskId)) {
-        cache.upsertExternalTask(
-          NetworkCacheTaskInfo(
-            itemId: taskId,
-            title: video.title,
-            status: CacheTaskStatus.cancelled,
-            triggerSource: CacheTriggerSource.manual,
-            isLocalDownload: true,
-            updatedAt: DateTime.now(),
-          ),
-        );
-        return;
-      }
-      cache.upsertExternalTask(
-        NetworkCacheTaskInfo(
-          itemId: taskId,
-          title: video.title,
-          status: CacheTaskStatus.failed,
-          triggerSource: CacheTriggerSource.manual,
-          errorMessage: '$e',
-          isLocalDownload: true,
-          updatedAt: DateTime.now(),
-        ),
-      );
       if (!mounted) return;
       showQuickFeedbackSnackBar(
         ScaffoldMessenger.of(context),
-        message: '下载失败：$e',
+        message: '下载中断（可前往任务页断点续传）：$e',
       );
     }
   }
@@ -537,83 +601,193 @@ class _InAppBrowserPageState extends ConsumerState<InAppBrowserPage> {
   }
 
   void _openBookmarksSheet() {
+    // '__all__' = all, '' = ungrouped, otherwise folder name
+    String selectedFolder = '__all__';
     showModalBottomSheet<void>(
       context: context,
       isScrollControlled: true,
       builder: (ctx) => StatefulBuilder(
-        builder: (ctx, setSheetState) => SafeArea(
-          child: Padding(
-            padding: const EdgeInsets.all(16),
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                Row(
-                  children: [
-                    Text(
-                      '书签收藏 (${_bookmarks.length})',
-                      style: Theme.of(ctx).textTheme.titleMedium,
-                    ),
-                    const Spacer(),
-                    TextButton.icon(
-                      onPressed: () async {
-                        Navigator.pop(ctx);
-                        await _importBookmarksHtml();
-                      },
-                      icon: const Icon(Icons.file_upload_outlined, size: 18),
-                      label: const Text('导入'),
-                    ),
-                    TextButton.icon(
-                      onPressed: _bookmarks.isEmpty
-                          ? null
-                          : () async {
-                              Navigator.pop(ctx);
-                              await _exportBookmarksHtml();
-                            },
-                      icon: const Icon(Icons.file_download_outlined, size: 18),
-                      label: const Text('导出 Chrome'),
+        builder: (ctx, setSheetState) {
+          final folders = _bookmarkFolders;
+          final hasUngrouped = _bookmarks.any((b) => b.folder.trim().isEmpty);
+          if (selectedFolder != '__all__' &&
+              selectedFolder != '' &&
+              !folders.contains(selectedFolder)) {
+            selectedFolder = '__all__';
+          }
+          final visible = _bookmarks.where((bm) {
+            if (selectedFolder == '__all__') return true;
+            return bm.folder.trim() == selectedFolder;
+          }).toList(growable: false);
+
+          return SafeArea(
+            child: Padding(
+              padding: const EdgeInsets.all(16),
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  Row(
+                    children: [
+                      Text(
+                        '书签收藏 (${_bookmarks.length})',
+                        style: Theme.of(ctx).textTheme.titleMedium,
+                      ),
+                      const Spacer(),
+                      TextButton.icon(
+                        onPressed: () async {
+                          Navigator.pop(ctx);
+                          await _importBookmarksHtml();
+                        },
+                        icon: const Icon(Icons.file_upload_outlined, size: 18),
+                        label: const Text('导入'),
+                      ),
+                      TextButton.icon(
+                        onPressed: _bookmarks.isEmpty
+                            ? null
+                            : () async {
+                                Navigator.pop(ctx);
+                                await _exportBookmarksHtml();
+                              },
+                        icon: const Icon(Icons.file_download_outlined, size: 18),
+                        label: const Text('导出 Chrome'),
+                      ),
+                    ],
+                  ),
+                  if (_bookmarks.isNotEmpty &&
+                      (folders.isNotEmpty || hasUngrouped)) ...[
+                    const SizedBox(height: 6),
+                    SingleChildScrollView(
+                      scrollDirection: Axis.horizontal,
+                      child: Row(
+                        children: [
+                          Padding(
+                            padding: const EdgeInsets.only(right: 6),
+                            child: ChoiceChip(
+                              label: Text('全部 (${_bookmarks.length})'),
+                              selected: selectedFolder == '__all__',
+                              onSelected: (_) =>
+                                  setSheetState(() => selectedFolder = '__all__'),
+                            ),
+                          ),
+                          for (final folder in folders)
+                            Padding(
+                              padding: const EdgeInsets.only(right: 6),
+                              child: ChoiceChip(
+                                label: Text(folder),
+                                selected: selectedFolder == folder,
+                                onSelected: (_) =>
+                                    setSheetState(() => selectedFolder = folder),
+                              ),
+                            ),
+                          if (hasUngrouped && folders.isNotEmpty)
+                            ChoiceChip(
+                              label: const Text('未分组'),
+                              selected: selectedFolder == '',
+                              onSelected: (_) =>
+                                  setSheetState(() => selectedFolder = ''),
+                            ),
+                        ],
+                      ),
                     ),
                   ],
-                ),
-                const SizedBox(height: 8),
-                if (_bookmarks.isEmpty)
-                  const Padding(
-                    padding: EdgeInsets.symmetric(vertical: 24),
-                    child: Center(child: Text('暂无书签，浏览网页时点击地址栏星标即可收藏')),
-                  )
-                else
-                  ConstrainedBox(
-                    constraints: const BoxConstraints(maxHeight: 360),
-                    child: ListView.builder(
-                      shrinkWrap: true,
-                      itemCount: _bookmarks.length,
-                      itemBuilder: (_, idx) {
-                        final bm = _bookmarks[idx];
-                        return ListTile(
-                          dense: true,
-                          leading: const Icon(Icons.bookmark_outline),
-                          title: Text(bm.title, maxLines: 1, overflow: TextOverflow.ellipsis),
-                          subtitle: Text(bm.url, maxLines: 1, overflow: TextOverflow.ellipsis),
-                          trailing: IconButton(
-                            icon: const Icon(Icons.delete_outline, size: 18),
-                            onPressed: () {
-                              setState(() => _bookmarks.removeAt(idx));
-                              setSheetState(() {});
-                              _persistBookmarks();
+                  const SizedBox(height: 8),
+                  if (_bookmarks.isEmpty)
+                    const Padding(
+                      padding: EdgeInsets.symmetric(vertical: 24),
+                      child: Center(child: Text('暂无书签，浏览网页时点击地址栏星标即可收藏')),
+                    )
+                  else if (visible.isEmpty)
+                    const Padding(
+                      padding: EdgeInsets.symmetric(vertical: 24),
+                      child: Center(child: Text('当前分组暂无书签')),
+                    )
+                  else
+                    ConstrainedBox(
+                      constraints: const BoxConstraints(maxHeight: 360),
+                      child: ListView.builder(
+                        shrinkWrap: true,
+                        itemCount: visible.length,
+                        itemBuilder: (_, idx) {
+                          final bm = visible[idx];
+                          final folderLabel = bm.folder.trim();
+                          return ListTile(
+                            dense: true,
+                            leading: const Icon(Icons.bookmark_outline),
+                            title: Text(
+                              bm.title,
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                            ),
+                            subtitle: Text(
+                              folderLabel.isNotEmpty &&
+                                      selectedFolder == '__all__'
+                                  ? '[$folderLabel] ${bm.url}'
+                                  : bm.url,
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                            ),
+                            trailing: Row(
+                              mainAxisSize: MainAxisSize.min,
+                              children: [
+                                IconButton(
+                                  tooltip: '移动分组',
+                                  icon: const Icon(
+                                    Icons.drive_file_move_outlined,
+                                    size: 18,
+                                  ),
+                                  onPressed: () async {
+                                    final targetFolder =
+                                        await showDialog<String>(
+                                      context: ctx,
+                                      builder: (_) =>
+                                          _BookmarkFolderPickerDialog(
+                                        initialFolder: bm.folder,
+                                        existingFolders: _bookmarkFolders,
+                                      ),
+                                    );
+                                    if (targetFolder == null) return;
+                                    final realIndex = _bookmarks.indexWhere(
+                                      (b) => b.id == bm.id,
+                                    );
+                                    if (realIndex >= 0) {
+                                      setState(() {
+                                        _bookmarks[realIndex] =
+                                            _bookmarks[realIndex].copyWith(
+                                          folder: targetFolder,
+                                        );
+                                      });
+                                      setSheetState(() {});
+                                      _persistBookmarks();
+                                    }
+                                  },
+                                ),
+                                IconButton(
+                                  tooltip: '删除',
+                                  icon: const Icon(Icons.delete_outline, size: 18),
+                                  onPressed: () {
+                                    setState(() {
+                                      _bookmarks.removeWhere((b) => b.id == bm.id);
+                                    });
+                                    setSheetState(() {});
+                                    _persistBookmarks();
+                                  },
+                                ),
+                              ],
+                            ),
+                            onTap: () {
+                              Navigator.pop(ctx);
+                              _navigateToInput(bm.url);
                             },
-                          ),
-                          onTap: () {
-                            Navigator.pop(ctx);
-                            _navigateToInput(bm.url);
-                          },
-                        );
-                      },
+                          );
+                        },
+                      ),
                     ),
-                  ),
-              ],
+                ],
+              ),
             ),
-          ),
-        ),
+          );
+        },
       ),
     );
   }
@@ -708,9 +882,79 @@ class _InAppBrowserPageState extends ConsumerState<InAppBrowserPage> {
   }
 
   Widget _buildHomeView() {
+    final colorScheme = Theme.of(context).colorScheme;
     return ListView(
-      padding: const EdgeInsets.fromLTRB(20, 28, 20, 24),
+      padding: const EdgeInsets.fromLTRB(20, 32, 20, 24),
       children: [
+        const SizedBox(height: 12),
+        Center(
+          child: Column(
+            children: [
+              Container(
+                width: 56,
+                height: 56,
+                decoration: BoxDecoration(
+                  color: colorScheme.primaryContainer.withValues(alpha: 0.55),
+                  borderRadius: BorderRadius.circular(18),
+                ),
+                child: Icon(
+                  Icons.explore_rounded,
+                  size: 32,
+                  color: colorScheme.primary,
+                ),
+              ),
+              const SizedBox(height: 10),
+              Text(
+                '主页',
+                style: Theme.of(context).textTheme.titleLarge?.copyWith(
+                      fontWeight: FontWeight.w600,
+                    ),
+              ),
+            ],
+          ),
+        ),
+        const SizedBox(height: 20),
+        TextField(
+          controller: _homeSearchCtrl,
+          textInputAction: TextInputAction.go,
+          onSubmitted: (value) {
+            _navigateToInput(value);
+            _homeSearchCtrl.clear();
+          },
+          decoration: InputDecoration(
+            hintText: '搜索或输入网址',
+            filled: true,
+            fillColor:
+                colorScheme.surfaceContainerHighest.withValues(alpha: 0.6),
+            contentPadding: const EdgeInsets.symmetric(
+              horizontal: 18,
+              vertical: 12,
+            ),
+            border: OutlineInputBorder(
+              borderRadius: BorderRadius.circular(28),
+              borderSide: BorderSide(
+                color: colorScheme.outlineVariant.withValues(alpha: 0.5),
+              ),
+            ),
+            enabledBorder: OutlineInputBorder(
+              borderRadius: BorderRadius.circular(28),
+              borderSide: BorderSide(
+                color: colorScheme.outlineVariant.withValues(alpha: 0.5),
+              ),
+            ),
+            prefixIcon: const Icon(Icons.search_rounded, size: 20),
+            suffixIcon: IconButton(
+              tooltip: '前往',
+              icon: const Icon(Icons.arrow_forward_rounded, size: 20),
+              onPressed: () {
+                FocusScope.of(context).unfocus();
+                _navigateToInput(_homeSearchCtrl.text);
+                _homeSearchCtrl.clear();
+              },
+            ),
+          ),
+        ),
+        const SizedBox(height: 28),
         Text(
           '常用站点',
           style: Theme.of(context).textTheme.titleMedium,
@@ -797,41 +1041,294 @@ class _InAppBrowserPageState extends ConsumerState<InAppBrowserPage> {
     );
   }
 
-  @override
-  Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(
-        titleSpacing: 8,
-        title: Row(
-          children: [
-            Expanded(
-              child: TextField(
-                controller: _urlCtrl,
-                textInputAction: TextInputAction.go,
-                onSubmitted: _navigateToInput,
-                decoration: InputDecoration(
-                  hintText: '输入网址或搜索关键词',
-                  isDense: true,
-                  contentPadding:
-                      const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
-                  border: const OutlineInputBorder(),
-                  prefixIcon: IconButton(
-                    tooltip: '主页',
-                    icon: const Icon(Icons.home_outlined, size: 18),
-                    onPressed: _goHome,
+  Widget _buildBrowserBottomBar() {
+    final colorScheme = Theme.of(context).colorScheme;
+    final isLoading = !_showHome && _progress < 0.99;
+    final disabledColor = colorScheme.onSurface.withValues(alpha: 0.3);
+    final activeColor = colorScheme.onSurface;
+
+    return Container(
+      height: 48,
+      decoration: BoxDecoration(
+        color: colorScheme.surface,
+        border: Border(
+          top: BorderSide(
+            color: colorScheme.outlineVariant.withValues(alpha: 0.4),
+            width: 0.6,
+          ),
+        ),
+      ),
+      child: Row(
+        mainAxisAlignment: MainAxisAlignment.spaceAround,
+        children: [
+          IconButton(
+            tooltip: '后退',
+            icon: Icon(
+              Icons.chevron_left_rounded,
+              size: 26,
+              color: _showHome ? disabledColor : activeColor,
+            ),
+            onPressed: _showHome
+                ? null
+                : () async {
+                    if (await _webCtrl?.canGoBack() ?? false) {
+                      await _webCtrl?.goBack();
+                      await _syncNavAvailability();
+                    } else {
+                      _goHome();
+                    }
+                  },
+          ),
+          IconButton(
+            tooltip: '前进',
+            icon: Icon(
+              Icons.chevron_right_rounded,
+              size: 26,
+              color: (!_showHome && _canGoForward) ? activeColor : disabledColor,
+            ),
+            onPressed: (!_showHome && _canGoForward)
+                ? () async {
+                    await _webCtrl?.goForward();
+                    await _syncNavAvailability();
+                  }
+                : null,
+          ),
+          IconButton(
+            tooltip: isLoading ? '停止加载' : '刷新',
+            icon: Icon(
+              isLoading ? Icons.close_rounded : Icons.refresh_rounded,
+              size: 22,
+              color: _showHome ? disabledColor : activeColor,
+            ),
+            onPressed: _showHome
+                ? null
+                : () {
+                    if (isLoading) {
+                      _webCtrl?.stopLoading();
+                    } else {
+                      setState(() => _loadError = null);
+                      _webCtrl?.reload();
+                    }
+                  },
+          ),
+          IconButton(
+            tooltip: '主页',
+            icon: Icon(
+              _showHome ? Icons.home_rounded : Icons.home_outlined,
+              size: 23,
+              color: _showHome ? colorScheme.primary : activeColor,
+            ),
+            onPressed: _goHome,
+          ),
+          ValueListenableBuilder<List<NetworkCacheTaskInfo>>(
+            valueListenable:
+                ref.read(networkVideoCacheProvider).tasksNotifier,
+            builder: (ctx, tasks, _) {
+              final activeCount = tasks.where((t) => t.isActive).length;
+              return IconButton(
+                tooltip: '浏览器菜单',
+                onPressed: _openBrowserMenuSheet,
+                icon: Badge(
+                  isLabelVisible: activeCount > 0,
+                  label: Text('$activeCount'),
+                  child: Icon(
+                    Icons.menu_rounded,
+                    size: 23,
+                    color: activeColor,
                   ),
                 ),
+              );
+            },
+          ),
+        ],
+      ),
+    );
+  }
+
+  void _openBrowserMenuSheet() {
+    showModalBottomSheet<void>(
+      context: context,
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
+      ),
+      builder: (ctx) => StatefulBuilder(
+        builder: (ctx, setSheetState) {
+          final colorScheme = Theme.of(ctx).colorScheme;
+          return SafeArea(
+            child: Padding(
+              padding: const EdgeInsets.fromLTRB(16, 12, 16, 16),
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Container(
+                    width: 36,
+                    height: 4,
+                    margin: const EdgeInsets.only(bottom: 16),
+                    decoration: BoxDecoration(
+                      color: colorScheme.outlineVariant,
+                      borderRadius: BorderRadius.circular(2),
+                    ),
+                  ),
+                  GridView.count(
+                    shrinkWrap: true,
+                    physics: const NeverScrollableScrollPhysics(),
+                    crossAxisCount: 4,
+                    mainAxisSpacing: 12,
+                    crossAxisSpacing: 8,
+                    childAspectRatio: 1.0,
+                    children: [
+                      _BrowserMenuTile(
+                        icon: Icons.bookmarks_outlined,
+                        label: '书签',
+                        onTap: () {
+                          Navigator.pop(ctx);
+                          _openBookmarksSheet();
+                        },
+                      ),
+                      _BrowserMenuTile(
+                        icon: Icons.history_rounded,
+                        label: '历史记录',
+                        onTap: () {
+                          Navigator.pop(ctx);
+                          _openHistorySheet();
+                        },
+                      ),
+                      ValueListenableBuilder<List<NetworkCacheTaskInfo>>(
+                        valueListenable:
+                            ref.read(networkVideoCacheProvider).tasksNotifier,
+                        builder: (_, tasks, _) {
+                          final activeCount =
+                              tasks.where((t) => t.isActive).length;
+                          return _BrowserMenuTile(
+                            icon: Icons.download_for_offline_outlined,
+                            label: '下载任务',
+                            badgeCount: activeCount,
+                            onTap: () {
+                              Navigator.pop(ctx);
+                              _openDownloadTasksPage();
+                            },
+                          );
+                        },
+                      ),
+                      _BrowserMenuTile(
+                        icon: Icons.code_rounded,
+                        label: 'Via 脚本',
+                        onTap: () {
+                          Navigator.pop(ctx);
+                          _openUserscriptSheet();
+                        },
+                      ),
+                      _BrowserMenuTile(
+                        icon: _adblockEnabled
+                            ? Icons.shield_rounded
+                            : Icons.shield_outlined,
+                        label: _adblockEnabled ? '去广告: 开' : '去广告: 关',
+                        isActive: _adblockEnabled,
+                        onTap: () {
+                          setState(() => _adblockEnabled = !_adblockEnabled);
+                          setSheetState(() {});
+                          if (!_showHome) {
+                            _webCtrl?.reload();
+                          }
+                        },
+                      ),
+                      _BrowserMenuTile(
+                        icon: _isCurrentBookmarked
+                            ? Icons.star_rounded
+                            : Icons.star_border_rounded,
+                        label: _isCurrentBookmarked ? '已收藏' : '添加书签',
+                        enabled: !_showHome,
+                        isActive: _isCurrentBookmarked,
+                        onTap: () {
+                          Navigator.pop(ctx);
+                          _toggleCurrentBookmark();
+                        },
+                      ),
+                      _BrowserMenuTile(
+                        icon: Icons.refresh_rounded,
+                        label: '刷新页面',
+                        enabled: !_showHome,
+                        onTap: () {
+                          Navigator.pop(ctx);
+                          setState(() => _loadError = null);
+                          _webCtrl?.reload();
+                        },
+                      ),
+                      _BrowserMenuTile(
+                        icon: Icons.home_outlined,
+                        label: '回到主页',
+                        onTap: () {
+                          Navigator.pop(ctx);
+                          _goHome();
+                        },
+                      ),
+                    ],
+                  ),
+                ],
               ),
             ),
-            IconButton(
-              tooltip: '前往',
-              icon: const Icon(Icons.arrow_forward_rounded, size: 20),
-              onPressed: () {
-                FocusScope.of(context).unfocus();
-                _navigateToInput(_urlCtrl.text);
+          );
+        },
+      ),
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final colorScheme = Theme.of(context).colorScheme;
+    final isBrowserTabActive = ref.watch(navigationTabProvider) == 2;
+    return PopScope(
+      canPop: !isBrowserTabActive || _showHome,
+      onPopInvokedWithResult: isBrowserTabActive
+          ? (didPop, _) async {
+              if (didPop || _showHome) return;
+              if (await _webCtrl?.canGoBack() ?? false) {
+                await _webCtrl?.goBack();
+                await _syncNavAvailability();
+              } else {
+                _goHome();
+              }
+            }
+          : null,
+      child: Scaffold(
+        appBar: _isFullscreen
+            ? null
+            : AppBar(
+                toolbarHeight: 54,
+        titleSpacing: 12,
+        title: TextField(
+          controller: _urlCtrl,
+          textInputAction: TextInputAction.go,
+          onSubmitted: _navigateToInput,
+          style: const TextStyle(fontSize: 14),
+          decoration: InputDecoration(
+            hintText: '输入网址或搜索关键词',
+            isDense: true,
+            filled: true,
+            fillColor:
+                colorScheme.surfaceContainerHighest.withValues(alpha: 0.6),
+            contentPadding:
+                const EdgeInsets.symmetric(horizontal: 14, vertical: 9),
+            border: OutlineInputBorder(
+              borderRadius: BorderRadius.circular(24),
+              borderSide: BorderSide.none,
+            ),
+            prefixIcon: Icon(
+              _showHome ? Icons.search_rounded : Icons.public_rounded,
+              size: 18,
+            ),
+            suffixIcon: ValueListenableBuilder<TextEditingValue>(
+              valueListenable: _urlCtrl,
+              builder: (_, value, _) {
+                if (value.text.isEmpty) return const SizedBox.shrink();
+                return IconButton(
+                  tooltip: '清空',
+                  icon: const Icon(Icons.close_rounded, size: 18),
+                  onPressed: () => _urlCtrl.clear(),
+                );
               },
             ),
-          ],
+          ),
         ),
         actions: [
           if (!_showHome)
@@ -842,77 +1339,14 @@ class _InAppBrowserPageState extends ConsumerState<InAppBrowserPage> {
                     ? Icons.star_rounded
                     : Icons.star_border_rounded,
                 size: 22,
+                color: _isCurrentBookmarked ? colorScheme.primary : null,
               ),
               onPressed: _toggleCurrentBookmark,
             ),
-          IconButton(
-            tooltip: '后退',
-            icon: const Icon(Icons.arrow_back_ios_new_rounded, size: 18),
-            onPressed: () async {
-              if (await _webCtrl?.canGoBack() ?? false) {
-                await _webCtrl?.goBack();
-              } else {
-                _goHome();
-              }
-            },
-          ),
-          IconButton(
-            tooltip: '刷新',
-            icon: const Icon(Icons.refresh_rounded, size: 20),
-            onPressed: () {
-              if (_showHome) return;
-              setState(() => _loadError = null);
-              _webCtrl?.reload();
-            },
-          ),
-          IconButton(
-            tooltip: '下载与缓存任务',
-            onPressed: _openDownloadTasksPage,
-            icon: ValueListenableBuilder<List<NetworkCacheTaskInfo>>(
-              valueListenable:
-                  ref.read(networkVideoCacheProvider).tasksNotifier,
-              builder: (ctx, tasks, _) {
-                final activeCount = tasks.where((t) => t.isActive).length;
-                return Badge(
-                  isLabelVisible: activeCount > 0,
-                  label: Text('$activeCount'),
-                  child: const Icon(Icons.download_for_offline_outlined),
-                );
-              },
-            ),
-          ),
-          PopupMenuButton<String>(
-            tooltip: '浏览器菜单',
-            onSelected: (value) {
-              Future<void>.delayed(Duration.zero, () {
-                if (!mounted) return;
-                switch (value) {
-                  case 'home':
-                    _goHome();
-                  case 'bookmarks':
-                    _openBookmarksSheet();
-                  case 'history':
-                    _openHistorySheet();
-                  case 'scripts':
-                    _openUserscriptSheet();
-                  case 'adblock':
-                    setState(() => _adblockEnabled = !_adblockEnabled);
-                }
-              });
-            },
-            itemBuilder: (_) => [
-              const PopupMenuItem(value: 'home', child: Text('回到主页')),
-              const PopupMenuItem(value: 'bookmarks', child: Text('书签与导出 Chrome')),
-              const PopupMenuItem(value: 'history', child: Text('浏览历史')),
-              const PopupMenuItem(value: 'scripts', child: Text('Via 用户脚本')),
-              PopupMenuItem(
-                value: 'adblock',
-                child: Text(_adblockEnabled ? '去广告：已开启' : '去广告：已关闭'),
-              ),
-            ],
-          ),
+          const SizedBox(width: 4),
         ],
       ),
+      bottomNavigationBar: _isFullscreen ? null : _buildBrowserBottomBar(),
       body: Stack(
         children: [
           Column(
@@ -988,6 +1422,7 @@ class _InAppBrowserPageState extends ConsumerState<InAppBrowserPage> {
                             ),
                             initialSettings: InAppWebViewSettings(
                               useHybridComposition: true,
+                              useShouldOverrideUrlLoading: true,
                               useOnLoadResource: true,
                               useOnDownloadStart: true,
                               javaScriptEnabled: true,
@@ -1032,6 +1467,68 @@ class _InAppBrowserPageState extends ConsumerState<InAppBrowserPage> {
                                   if (hit != null && mounted) setState(() {});
                                 },
                               );
+                              ctrl.addJavaScriptHandler(
+                                handlerName: 'onToggleFullscreenOrientation',
+                                callback: (_) {
+                                  _toggleFullscreenOrientation();
+                                },
+                              );
+                            },
+                            shouldOverrideUrlLoading: (ctrl, navAction) async {
+                              final uri = navAction.request.url;
+                              if (uri == null) {
+                                return NavigationActionPolicy.ALLOW;
+                              }
+                              final scheme = uri.scheme.toLowerCase();
+                              if (const {
+                                'http',
+                                'https',
+                                'about',
+                                'data',
+                                'blob',
+                                'javascript',
+                              }.contains(scheme)) {
+                                return NavigationActionPolicy.ALLOW;
+                              }
+
+                              // Convert bilibili://video/<aid|bvid> deep links back to web URL.
+                              if (scheme == 'bilibili' &&
+                                  uri.host == 'video' &&
+                                  uri.pathSegments.isNotEmpty) {
+                                final vid = uri.pathSegments.first.trim();
+                                if (vid.isNotEmpty) {
+                                  final webUrl = RegExp(r'^\d+$').hasMatch(vid)
+                                      ? 'https://m.bilibili.com/video/av$vid'
+                                      : 'https://m.bilibili.com/video/$vid';
+                                  await ctrl.loadUrl(
+                                    urlRequest: URLRequest(url: WebUri(webUrl)),
+                                  );
+                                }
+                              } else if (scheme == 'intent') {
+                                final raw = uri.toString();
+                                final match = RegExp(
+                                  r'S\.browser_fallback_url=([^;]+)',
+                                ).firstMatch(raw);
+                                if (match != null) {
+                                  final fallback =
+                                      Uri.decodeComponent(match.group(1)!);
+                                  if (fallback.startsWith('http://') ||
+                                      fallback.startsWith('https://')) {
+                                    await ctrl.loadUrl(
+                                      urlRequest:
+                                          URLRequest(url: WebUri(fallback)),
+                                    );
+                                  }
+                                }
+                              }
+                              // Block unknown app-scheme hijacking so WebView never hits ERR_UNKNOWN_URL_SCHEME.
+                              return NavigationActionPolicy.CANCEL;
+                            },
+                            onEnterFullscreen: (ctrl) {
+                              unawaited(_enterBrowserFullscreen(ctrl));
+                            },
+                            onExitFullscreen: (ctrl) {
+                              _exitBrowserFullscreen(ctrl);
                             },
                             onProgressChanged: (_, p) {
                               if (mounted) setState(() => _progress = p / 100.0);
@@ -1039,12 +1536,30 @@ class _InAppBrowserPageState extends ConsumerState<InAppBrowserPage> {
                             onLoadStart: (ctrl, url) {
                               if (url != null && mounted) {
                                 final urlStr = url.toString();
+                                if (urlStr != _currentUrl) {
+                                  _sniffer.clear();
+                                }
                                 _recordHistory(urlStr, _pageTitle);
                                 setState(() {
                                   _loadError = null;
                                   _currentUrl = urlStr;
                                   _urlCtrl.text = urlStr;
                                 });
+                                _syncNavAvailability();
+                              }
+                            },
+                            onUpdateVisitedHistory: (ctrl, url, isReload) {
+                              if (url != null && mounted) {
+                                final urlStr = url.toString();
+                                if (urlStr != _currentUrl && isReload != true) {
+                                  _sniffer.clear();
+                                  _recordHistory(urlStr, _pageTitle);
+                                  setState(() {
+                                    _currentUrl = urlStr;
+                                    _urlCtrl.text = urlStr;
+                                  });
+                                  _syncNavAvailability();
+                                }
                               }
                             },
                             onTitleChanged: (_, title) {
@@ -1091,6 +1606,7 @@ class _InAppBrowserPageState extends ConsumerState<InAppBrowserPage> {
                               if (url != null) {
                                 _recordHistory(url.toString(), _pageTitle);
                               }
+                              await _syncNavAvailability();
                               await ctrl.evaluateJavascript(
                                 source: _jsSnifferHook,
                               );
@@ -1159,7 +1675,7 @@ class _InAppBrowserPageState extends ConsumerState<InAppBrowserPage> {
               ),
             ],
           ),
-          if (!_showHome && _sniffer.count > 0)
+          if (!_showHome && !_isFullscreen && _sniffer.count > 0)
             Positioned(
               right: 16,
               bottom: 16,
@@ -1170,6 +1686,7 @@ class _InAppBrowserPageState extends ConsumerState<InAppBrowserPage> {
               ),
             ),
         ],
+      ),
       ),
     );
   }
@@ -1259,6 +1776,297 @@ class _UserscriptSheetState extends State<_UserscriptSheet> {
     );
   }
 }
+
+class _BookmarkSaveDialog extends StatefulWidget {
+  const _BookmarkSaveDialog({
+    required this.initialTitle,
+    required this.existingFolders,
+  });
+
+  final String initialTitle;
+  final List<String> existingFolders;
+
+  @override
+  State<_BookmarkSaveDialog> createState() => _BookmarkSaveDialogState();
+}
+
+class _BookmarkSaveDialogState extends State<_BookmarkSaveDialog> {
+  late final TextEditingController _titleCtrl;
+  late final TextEditingController _folderCtrl;
+
+  @override
+  void initState() {
+    super.initState();
+    _titleCtrl = TextEditingController(text: widget.initialTitle);
+    _folderCtrl = TextEditingController();
+  }
+
+  @override
+  void dispose() {
+    _titleCtrl.dispose();
+    _folderCtrl.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return AlertDialog(
+      title: const Text('添加书签'),
+      content: SingleChildScrollView(
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            TextField(
+              controller: _titleCtrl,
+              decoration: const InputDecoration(
+                labelText: '名称',
+                border: OutlineInputBorder(),
+                isDense: true,
+              ),
+            ),
+            const SizedBox(height: 12),
+            TextField(
+              controller: _folderCtrl,
+              decoration: const InputDecoration(
+                labelText: '分组（留空为未分组，或输入新分组名）',
+                border: OutlineInputBorder(),
+                isDense: true,
+              ),
+            ),
+            if (widget.existingFolders.isNotEmpty) ...[
+              const SizedBox(height: 10),
+              Wrap(
+                spacing: 6,
+                runSpacing: 4,
+                children: [
+                  ActionChip(
+                    label: const Text('未分组'),
+                    onPressed: () => _folderCtrl.clear(),
+                  ),
+                  for (final folder in widget.existingFolders)
+                    ActionChip(
+                      label: Text(folder),
+                      onPressed: () => _folderCtrl.text = folder,
+                    ),
+                ],
+              ),
+            ],
+          ],
+        ),
+      ),
+      actions: [
+        TextButton(
+          onPressed: () => Navigator.pop(context),
+          child: const Text('取消'),
+        ),
+        FilledButton(
+          onPressed: () => Navigator.pop(
+            context,
+            (title: _titleCtrl.text.trim(), folder: _folderCtrl.text.trim()),
+          ),
+          child: const Text('保存'),
+        ),
+      ],
+    );
+  }
+}
+
+class _BookmarkFolderPickerDialog extends StatefulWidget {
+  const _BookmarkFolderPickerDialog({
+    required this.initialFolder,
+    required this.existingFolders,
+  });
+
+  final String initialFolder;
+  final List<String> existingFolders;
+
+  @override
+  State<_BookmarkFolderPickerDialog> createState() =>
+      _BookmarkFolderPickerDialogState();
+}
+
+class _BookmarkFolderPickerDialogState
+    extends State<_BookmarkFolderPickerDialog> {
+  late final TextEditingController _folderCtrl;
+
+  @override
+  void initState() {
+    super.initState();
+    _folderCtrl = TextEditingController(text: widget.initialFolder);
+  }
+
+  @override
+  void dispose() {
+    _folderCtrl.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return AlertDialog(
+      title: const Text('移动书签分组'),
+      content: SingleChildScrollView(
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            TextField(
+              controller: _folderCtrl,
+              decoration: const InputDecoration(
+                labelText: '分组名称（留空为未分组）',
+                border: OutlineInputBorder(),
+                isDense: true,
+              ),
+            ),
+            if (widget.existingFolders.isNotEmpty) ...[
+              const SizedBox(height: 10),
+              Wrap(
+                spacing: 6,
+                runSpacing: 4,
+                children: [
+                  ActionChip(
+                    label: const Text('未分组'),
+                    onPressed: () => _folderCtrl.clear(),
+                  ),
+                  for (final folder in widget.existingFolders)
+                    ActionChip(
+                      label: Text(folder),
+                      onPressed: () => _folderCtrl.text = folder,
+                    ),
+                ],
+              ),
+            ],
+          ],
+        ),
+      ),
+      actions: [
+        TextButton(
+          onPressed: () => Navigator.pop(context),
+          child: const Text('取消'),
+        ),
+        FilledButton(
+          onPressed: () => Navigator.pop(context, _folderCtrl.text.trim()),
+          child: const Text('确定'),
+        ),
+      ],
+    );
+  }
+}
+
+class _BrowserMenuTile extends StatelessWidget {
+  const _BrowserMenuTile({
+    required this.icon,
+    required this.label,
+    required this.onTap,
+    this.enabled = true,
+    this.isActive = false,
+    this.badgeCount = 0,
+  });
+
+  final IconData icon;
+  final String label;
+  final VoidCallback onTap;
+  final bool enabled;
+  final bool isActive;
+  final int badgeCount;
+
+  @override
+  Widget build(BuildContext context) {
+    final colorScheme = Theme.of(context).colorScheme;
+    final fgColor = !enabled
+        ? colorScheme.onSurface.withValues(alpha: 0.35)
+        : (isActive ? colorScheme.primary : colorScheme.onSurface);
+    final bgColor = isActive && enabled
+        ? colorScheme.primaryContainer.withValues(alpha: 0.45)
+        : colorScheme.surfaceContainerHighest.withValues(alpha: 0.45);
+
+    return InkWell(
+      borderRadius: BorderRadius.circular(14),
+      onTap: enabled ? onTap : null,
+      child: Column(
+        mainAxisAlignment: MainAxisAlignment.center,
+        children: [
+          Badge(
+            isLabelVisible: badgeCount > 0,
+            label: Text('$badgeCount'),
+            child: Container(
+              width: 44,
+              height: 44,
+              decoration: BoxDecoration(
+                color: bgColor,
+                borderRadius: BorderRadius.circular(14),
+              ),
+              child: Icon(icon, size: 22, color: fgColor),
+            ),
+          ),
+          const SizedBox(height: 6),
+          Text(
+            label,
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+            style: TextStyle(fontSize: 12, color: fgColor),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+const String _jsFullscreenInspect = r'''
+(function() {
+  try {
+    var fs = document.fullscreenElement || document.webkitFullscreenElement;
+    var vid = null;
+    if (fs) {
+      if (fs.tagName === 'VIDEO') {
+        vid = fs;
+      } else if (fs.querySelector) {
+        vid = fs.querySelector('video');
+      }
+    }
+    if (!vid || !vid.videoWidth) {
+      var vids = Array.from(document.querySelectorAll('video'));
+      vid = vids.find(function(v) { return !v.paused && v.videoWidth > 0; }) ||
+            vids.find(function(v) { return v.videoWidth > 0; }) ||
+            null;
+    }
+    if (fs && fs.tagName !== 'IFRAME' && !document.getElementById('__swipeRotateBtn')) {
+      var host = fs.tagName === 'VIDEO' ? (fs.parentElement || document.body) : fs;
+      if (host && host.appendChild) {
+        var btn = document.createElement('button');
+        btn.id = '__swipeRotateBtn';
+        btn.type = 'button';
+        btn.title = '切换横竖屏';
+        btn.innerHTML =
+          '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' +
+          '<rect x="3" y="4" width="9" height="13" rx="2"/>' +
+          '<path d="M12 11h7a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-9a2 2 0 0 1-2-2v-1"/>' +
+          '</svg>';
+        btn.style.cssText =
+          'position:fixed;bottom:68px;right:16px;z-index:2147483647;' +
+          'width:38px;height:38px;border-radius:19px;border:none;padding:0;' +
+          'display:flex;align-items:center;justify-content:center;' +
+          'background:rgba(0,0,0,0.48);color:#fff;' +
+          'backdrop-filter:blur(6px);' +
+          'box-shadow:0 2px 8px rgba(0,0,0,0.3);cursor:pointer;';
+        btn.addEventListener('click', function(e) {
+          e.stopPropagation();
+          e.preventDefault();
+          if (window.flutter_inappwebview) {
+            window.flutter_inappwebview.callHandler('onToggleFullscreenOrientation');
+          }
+        });
+        host.appendChild(btn);
+      }
+    }
+    if (vid && vid.videoWidth > 0 && vid.videoHeight > 0) {
+      return vid.videoHeight > vid.videoWidth ? 'portrait' : 'landscape';
+    }
+  } catch (_) {}
+  return 'unknown';
+})();
+''';
 
 const String _jsSnifferHook = r'''
 (function() {

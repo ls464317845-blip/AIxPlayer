@@ -16,8 +16,8 @@
 ## 2. 整体架构与目录映射 (Architecture & Directory Map)
 
 ### 2.1 应用入口与全局状态 (`lib/main.dart`, `lib/app.dart`, `lib/core/providers/`)
-- `lib/main.dart` / `lib/app.dart`：启动预加载 `AppPreferences`、响应式根布局与主题/多语言注入；`_AdaptiveShell` 采用按需懒加载 `IndexedStack`（`_visitedTabs`），切标签时保留浏览器页面状态，并在离开「刷片」Tab 时自动暂停播放（非听视频模式下）。
-- `lib/core/providers/app_providers.dart`：基于 Riverpod 管理全局状态，持久化主题、语言、播放手势预设、竖屏自动隐藏延时、画面适配模式、网络缓存策略/保留时长/上限、收藏图标样式与自定义图标、分库视图布局（`localBrowseMode` / `networkBrowseMode`）、`AiClassificationMode`、`TagTaxonomy`（JSON）、SMB 凭据、PIN 哈希、TMDB API Key 及 BYOK LLM 配置。
+- `lib/main.dart` / `lib/app.dart`：启动预加载 `AppPreferences`、响应式根布局与主题/多语言注入；`_AdaptiveShell` 采用纯按需懒加载 `IndexedStack`（`_visitedTabs` 初始为空，未访问「刷片」Tab 时不提前实例化 `FeedPage`），切标签时保留浏览器页面状态，并在离开「刷片」Tab 时自动暂停播放（非听视频模式下）。
+- `lib/core/providers/app_providers.dart`：基于 Riverpod 管理全局状态，持久化主题、语言、**默认启动页面（`defaultStartupTab`）**、**进入刷片自动播放开关（`autoPlayOnEnterFeed`，默认关闭防公共场合社死）**、播放手势预设、竖屏自动隐藏延时、画面适配模式、网络缓存策略/保留时长/上限、收藏图标样式与自定义图标、分库视图布局（`localBrowseMode` / `networkBrowseMode`）、`AiClassificationMode`、`TagTaxonomy`（JSON）、SMB 凭据、PIN 哈希、TMDB API Key 及 BYOK LLM 配置。
 - `lib/core/layout/responsive_layout.dart`：自适应布局（手机端 4 Tab 底部导航栏：`刷片` / `资源库` / `浏览器` / `设置`；平板/桌面端侧边 `NavigationRail`）。
 - `NavigationTabNotifier` + `feedReturnTabProvider` + `libraryFolderPathsProvider`：记录从本地库/网络库（及具体子目录）跳转进刷片流，系统返回键直接回到原媒体库 Tab 与原目录，不直接退出桌面。
 
@@ -27,7 +27,7 @@
 - `network_cache_policy.dart` / `network_video_cache.dart`（`_io.dart` / `_web.dart`）：
   - 缓存策略：`deepWatch`（深度观看默认：≥ 15s 或 ≥ 60%）、`balanced`、`instant`、`disabled`，且仅按**实际播放时长**累计（不计入加载/缓冲时间）。
   - 支持自动缓存与手动缓存区分、串行排队任务列表（`tasksNotifier`）、保留时长（`7天` 等）与容量上限 LRU 淘汰。
-  - `NetworkCacheTaskInfo` 支持 `localUri` 与 `isLocalDownload`，`NetworkVideoCache` 提供 `upsertExternalTask` / `isExternalTaskCancelled`，统一追踪网络缓存与浏览器本地 `Movies/SwipeNasPlayer` 下载任务。
+  - `NetworkCacheTaskInfo` 支持 `paused` 状态、`localUri` 与 `isLocalDownload`，`NetworkVideoCache` 提供 `enqueueLocalDownload`、`pauseTask` / `resumeTask`、`restorePersistedDownloads`（通过 `download_manifest.json` 持久化未完成/暂停/已完成记录，直到用户清除已完成或删除），并在有活跃任务时联动 `DownloadForegroundBridge` 启动/更新 Android 前台服务保活。
 
 ### 2.3 数据模型、数据库与重复清理 (`lib/core/models/`, `lib/core/database/`, `lib/core/storage/`)
 - `lib/core/models/media_item.dart`：核心实体 `MediaItem`，包含播放次数、进度、完播率、收藏、不感兴趣、待清理、AI 简介、`tags`、`thumbnailPath` 与 `TagMatchMode`。
@@ -48,9 +48,9 @@
 - `remote/` & `script/`：新增 `webdav_media_source.dart`（WebDAV 源）、`remote_feed_source.dart`（M3U/M3U8/JSON 订阅源）、`script_media_source.dart` / `script_sandbox.dart` / `script_runtime_factory.dart`（基于 `flutter_js` QuickJS 的扩展脚本沙箱，支持 `.js` 文件导入与 AI 生成/修复）。
 - `lib/core/browser/`：
   - `adblock_filter.dart` / `userscript_manager.dart` / `video_sniffer.dart`：广告域拦截与 CSS 隐藏、Via 用户脚本解析与匹配、JS Hook + 资源监听视频嗅探。
-  - `browser_storage.dart` / `browser_persistence.dart`（`_io.dart` / `_web.dart`）：书签（含 Chrome Netscape HTML 导入/导出）、历史记录与最近访问 URL（`browser_last_url_v1`）持久化。
-  - `hls_downloader.dart` & `local_video_downloader.dart`（`_io.dart` / `_web.dart`）：支持 `.mp4` 直链及 `.m3u8`（Master Playlist、`AES-128-CBC`、`#EXT-X-MAP` 含 `BYTERANGE` 的 fMP4 初始化分片、容器自动识别 `.mp4`/`.ts`）下载并写入系统公共 `Movies/SwipeNasPlayer`。
-- `MainActivity.kt`：Android 权限申请、MediaStore 扫描、硬件缩略图提取（兼容 `.trashed-`）、`saveVideoToMovies`（通过 `MediaStore.Video.Media` 写入 `Movies/SwipeNasPlayer`）、Android 11+ Scoped Storage 回收站/删除确认，以及无线投屏设置跳转。
+  - `browser_storage.dart` / `browser_persistence.dart`（`_io.dart` / `_web.dart`）：书签（支持 `folder` 分组字段及 Chrome Netscape HTML `<H3>` 文件夹层级导入/导出）、历史记录与最近访问 URL（`browser_last_url_v1`）持久化。
+  - `hls_downloader.dart` / `local_video_downloader.dart` / `download_foreground_bridge.dart`（`_io.dart` / `_web.dart`）：支持 `.mp4`（HTTP `Range` 断点续传 + 自动退避重试）及 `.m3u8`（Master Playlist、`AES-128-CBC`、`#EXT-X-MAP` 含 `BYTERANGE` 的 fMP4 初始化分片、分片序号级断点续传、容器自动识别 `.mp4`/`.ts`）下载并写入系统公共 `Movies/SwipeNasPlayer`；未完成分片持久化至 `ApplicationSupportDirectory/downloads/`。
+- `MainActivity.kt` & `DownloadForegroundService.kt`：Android 权限申请（含 Android 13+ `POST_NOTIFICATIONS`）、`dataSync` 前台服务与 `WakeLock`/`WifiLock` 后台下载保活、MediaStore 扫描、硬件缩略图提取（兼容 `.trashed-`）、`saveVideoToMovies`、Android 11+ Scoped Storage 回收站/删除确认，以及无线投屏设置跳转。
 - `thumbnail_service_io.dart` + `local_thumbnail_image.dart`：`.nomedia` 隔离目录 500 MB LRU 缩略图缓存。
 
 ### 2.6 四大核心业务模块 (`lib/features/`)
@@ -67,14 +67,16 @@
    - 两级分组筛选：点击 `分类/标签 ▾` 打开分组筛选面板（支持按整组或单标签筛选及跳转分类管理）；支持批量多选操作，**按系统返回键先退出多选模式**。
    - `ai_search_sheet.dart`：跨本地+NAS 语义搜片弹窗，展示命中理由、一键连播队列与未索引视频静默补全。
    - `tag_category_manager_page.dart`：**「分类组 / 标签库」双 Tab 分页**（分类卡默认折叠、批量新建分类与标签、色标与 AI 开关、4 套模板与 AI 生成模板、未分组/空标签筛选与批量移动/合并/清理）。
-   - `cache_tasks_page.dart`：独立「下载与缓存任务」页（统一展示网络缓存与浏览器 `Movies/SwipeNasPlayer` 本地下载任务，支持全部/进行中/已完成筛选、取消任务与直接播放）。
+   - `cache_tasks_page.dart`：独立「下载与缓存任务」页（统一展示网络缓存与浏览器 `Movies/SwipeNasPlayer` 本地下载任务，支持全部/进行中/已完成筛选、暂停/继续断点续传、取消/删除与直接播放）。
    - `widgets/cold_cleanup_sheet.dart`：**「冷门大文件 / 重复视频」双 Tab**，默认 0 预选防误删，支持一键勾选精确重复多余副本，所有移入/清空操作强制二次确认。
    - `widgets/folder_browser_view.dart` / `widgets/poster_placeholder_cover.dart`（主题自适应纯色几何封面）/ `widgets/add_source_dialog.dart`（支持修改已有网络源）/ `widgets/script_assistant_sheet.dart`（AI 扩展脚本生成与修复助手）。
 3. **内置嗅探浏览器 (`lib/features/browser/in_app_browser_page.dart`)**：
-   - Via 风格主页快捷站点、地址栏搜索/直达、书签收藏与 Chrome Netscape HTML 导入/导出、浏览历史、Via 用户脚本管理、去广告开关与实时视频嗅探面板（一键直连播放、保存到网络库、真正下载到 `Movies/SwipeNasPlayer` 并以 `MediaSourceType.local` 录入本地库）。
-   - 顶部栏提供任务角标入口与内联实时下载进度条；支持切底部导航保活与重启 App 自动恢复最近访问页面（回到主页时清空）。
+   - **Via 风格布局与菜单**：极简顶部全宽胶囊地址栏（右侧仅保留网页收藏星标）+ 位于全局 Tab 栏上方的 5 键底部工具栏（`后退`/`前进`/`刷新或停止`/`主页`/`菜单≡` 带下载角标），点击 `≡` 弹出 Via 风格底部宫格菜单面板；主页提供居中图标与搜索框、常用站点与我的书签网格。
+   - **书签分组与导航体验**：收藏时支持选择/新建分组，书签面板支持按分组筛选与移动分组；`PopScope` 拦截系统返回键逐级后退至主页再退出；`onLoadStart` 与 `onUpdateVisitedHistory` 切页自动清空旧嗅探结果；`shouldOverrideUrlLoading` 自动将 `bilibili://video/...` 转为网页 URL 并拦截非法 App Scheme。
+   - **网页视频全屏**：保留网页原生播放器控制栏，进入全屏时自动识别 `<video>` 宽高比决定横屏或竖屏全屏（跨域 `iframe` 放开重力感应自由旋转），并在右下角注入「横竖屏切换」SVG 悬浮按钮。
+   - **视频嗅探与下载**：支持实时视频嗅探面板（一键直连播放并由 `openFeedFromTab(2)` 记忆返回浏览器、保存到网络库、后台断点续传下载到 `Movies/SwipeNasPlayer` 并录入本地库）、内联实时下载进度条与重启自动恢复最近访问页面。
 4. **设置、统计与体验配置 (`lib/features/settings/`, `lib/core/theme/`, `lib/core/l10n/`, `lib/core/privacy/`)**：
-   - `settings_page.dart`：5 套 iOS/暗黑主题、100 国语言、高级功能（删除策略、网络缓存设置、网络订阅源 `network_feed_settings_page.dart`、脚本引擎 `script_engine_settings_page.dart`、手势与竖屏自动隐藏延时、画面比例、收藏图标样式）、**观影偏好与时长统计报告**入口、AI 识片配置（Base URL/模型/Key/TMDB Key、`AI 分类与打标策略`及分类管理入口）。
+   - `settings_page.dart`：5 套 iOS/暗黑主题、100 国语言、高级功能（**默认启动页面**、**进入刷片自动播放**、删除策略、网络缓存设置、网络订阅源 `network_feed_settings_page.dart`、脚本引擎 `script_engine_settings_page.dart`、手势与竖屏自动隐藏延时、画面比例、收藏图标样式）、**观影偏好与时长统计报告**入口、AI 识片配置（Base URL/模型/Key/TMDB Key、`AI 分类与打标策略`及分类管理入口）。
    - `viewing_stats_page.dart`：估算累计观影时长、完播率、收藏率、偏好分类/标签权重排行、本地/NAS 容量分布与最常重温 Top 5。
    - `network_cache_settings_page.dart` / `gesture_settings_page.dart` / `video_fit_settings_page.dart` / `favorite_icon_settings_page.dart`。
 
@@ -160,4 +162,6 @@ Set-Location <repo_root>
 14. **HLS fMP4（`#EXT-X-MAP`）与容器识别**
     - 部分站点 `.m3u8` 使用 fMP4（`#EXT-X-MAP` + `.m4s` 分片）而非 MPEG-TS；`HlsSegmentStream` 必须解析 `#EXT-X-MAP`（含 `BYTERANGE`）并在首片前拼接 `ftyp`/`moov` 初始化分片，且对 MP4 box（`ftyp`/`styp`/`moov`/`moof` 等）跳过 `0x47` TS 同步头剥离、以 `.mp4`（`video/mp4`）写入 `MediaStore`，否则播放器无法解码。
 15. **新增跨平台桥接文件的 Web 兼容**
-    - `browser_persistence.dart`、`local_video_downloader.dart` 与 `script_runtime_factory.dart` 均采用 `_io.dart` / `_web.dart` 条件导入，切勿在 `lib/features/*` 直接引入 `dart:io` 或 `flutter_js`。
+    - `browser_persistence.dart`、`local_video_downloader.dart`、`download_foreground_bridge.dart` 与 `script_runtime_factory.dart` 均采用 `_io.dart` / `_web.dart` 条件导入，切勿在 `lib/features/*` 直接引入 `dart:io` 或 `flutter_js`。
+16. **`IndexedStack` 内多 Tab 的 `PopScope` 隔离**
+    - Flutter 中同一 `ModalRoute` 下所有已挂载的 `PopScope.onPopInvokedWithResult` 在返回事件时都会被触发（即便某个子 Tab 的 `canPop == true`）。`IndexedStack` 内的 Tab 页面若使用 `PopScope`，务必在当前 Tab 未激活时将 `onPopInvokedWithResult` 设为 `null`，避免后台 Tab 误响应返回操作。

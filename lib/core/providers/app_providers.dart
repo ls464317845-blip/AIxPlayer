@@ -12,11 +12,14 @@ import '../cache/network_video_cache.dart';
 import '../database/database_factory.dart';
 import '../metadata/hybrid_metadata_service.dart';
 import '../metadata/tmdb_scraper_client.dart';
+import '../models/media_item.dart';
+import '../models/source_config.dart';
 import '../models/tag_category.dart';
 import '../player/media_kit_video_engine.dart';
 import '../player/video_engine.dart';
 import '../privacy/credential_vault.dart';
 import '../privacy/privacy_guard.dart';
+import '../sources/media_source.dart';
 import '../sources/script/script_sandbox.dart';
 import '../sources/source_factory.dart';
 import '../storage/media_stats_repository.dart';
@@ -265,6 +268,8 @@ class AppPreferences {
     this.themePreset = AppThemePreset.iosDark,
     this.localeCode = 'system',
     this.autoPlayNext = false,
+    this.defaultStartupTab = 1,
+    this.autoPlayOnEnterFeed = false,
     this.portraitGesturePreset = GesturePreset.classicSwipe,
     this.landscapeGesturePreset = GesturePreset.douyinSelected,
     this.portraitAutoClearDelay = PortraitAutoClearDelay.sec3,
@@ -296,6 +301,12 @@ class AppPreferences {
 
   /// When `true`, the feed advances to the next video after one finishes.
   final bool autoPlayNext;
+
+  /// Default tab index on app launch (0 = Feed, 1 = Library, 2 = Browser, 3 = Settings).
+  final int defaultStartupTab;
+
+  /// When `true`, entering or switching to the Feed tab automatically starts playback.
+  final bool autoPlayOnEnterFeed;
   final GesturePreset portraitGesturePreset;
   final GesturePreset landscapeGesturePreset;
   final PortraitAutoClearDelay portraitAutoClearDelay;
@@ -328,6 +339,8 @@ class AppPreferences {
     AppThemePreset? themePreset,
     String? localeCode,
     bool? autoPlayNext,
+    int? defaultStartupTab,
+    bool? autoPlayOnEnterFeed,
     GesturePreset? portraitGesturePreset,
     GesturePreset? landscapeGesturePreset,
     PortraitAutoClearDelay? portraitAutoClearDelay,
@@ -359,6 +372,8 @@ class AppPreferences {
       themePreset: themePreset ?? this.themePreset,
       localeCode: localeCode ?? this.localeCode,
       autoPlayNext: autoPlayNext ?? this.autoPlayNext,
+      defaultStartupTab: defaultStartupTab ?? this.defaultStartupTab,
+      autoPlayOnEnterFeed: autoPlayOnEnterFeed ?? this.autoPlayOnEnterFeed,
       portraitGesturePreset:
           portraitGesturePreset ?? this.portraitGesturePreset,
       landscapeGesturePreset:
@@ -402,6 +417,9 @@ Future<AppPreferences> loadPersistedAppPreferences(
     final savedLocale = await vault.readAppPref('locale_code');
     final savedDeleteBehavior = await vault.readAppPref('delete_behavior');
     final savedAutoPlay = await vault.readAppPref('auto_play_next');
+    final savedStartupTab = await vault.readAppPref('default_startup_tab');
+    final savedAutoPlayEnter =
+        await vault.readAppPref('auto_play_on_enter_feed');
     final savedCurtain = await vault.readAppPref('privacy_curtain_enabled');
     final savedSecure = await vault.readAppPref('secure_screen_enabled');
     final savedAppLock = await vault.readAppPref('app_lock_enabled');
@@ -452,6 +470,7 @@ Future<AppPreferences> loadPersistedAppPreferences(
     }
 
     final parsedLongPressSpeed = double.tryParse(savedLongPressSpeed ?? '');
+    final parsedStartupTab = int.tryParse(savedStartupTab ?? '');
 
     final appLockEnabled =
         hasPin && (savedAppLock == null || savedAppLock == 'true');
@@ -468,6 +487,12 @@ Future<AppPreferences> loadPersistedAppPreferences(
       autoPlayNext: savedAutoPlay != null
           ? savedAutoPlay == 'true'
           : prefs.autoPlayNext,
+      defaultStartupTab: parsedStartupTab != null
+          ? parsedStartupTab.clamp(0, 3)
+          : prefs.defaultStartupTab,
+      autoPlayOnEnterFeed: savedAutoPlayEnter != null
+          ? savedAutoPlayEnter == 'true'
+          : prefs.autoPlayOnEnterFeed,
       privacyCurtainEnabled: savedCurtain != null
           ? savedCurtain == 'true'
           : prefs.privacyCurtainEnabled,
@@ -611,6 +636,17 @@ class AppPreferencesNotifier extends Notifier<AppPreferences> {
   void setAutoPlayNext(bool enabled) {
     state = state.copyWith(autoPlayNext: enabled);
     unawaited(_savePref('auto_play_next', enabled.toString()));
+  }
+
+  void setDefaultStartupTab(int tabIndex) {
+    final clamped = tabIndex.clamp(0, 3);
+    state = state.copyWith(defaultStartupTab: clamped);
+    unawaited(_savePref('default_startup_tab', clamped.toString()));
+  }
+
+  void setAutoPlayOnEnterFeed(bool enabled) {
+    state = state.copyWith(autoPlayOnEnterFeed: enabled);
+    unawaited(_savePref('auto_play_on_enter_feed', enabled.toString()));
   }
 
   void setLocaleCode(String localeCode) {
@@ -902,13 +938,17 @@ final libraryFolderPathsProvider =
 /// Defaults to Local Library (1) so launching the app never auto-plays audio/video.
 class NavigationTabNotifier extends Notifier<int> {
   @override
-  int build() => 1;
+  int build() =>
+      ref.read(appPreferencesProvider).defaultStartupTab.clamp(0, 3);
 
   void selectTab(int index) {
     state = index;
     if (index != 0) {
       ref.read(immersiveFeedProvider.notifier).setImmersive(false);
       ref.read(feedReturnTabProvider.notifier).setReturnTab(null);
+    }
+    if (index != 2) {
+      ref.read(immersiveBrowserProvider.notifier).setImmersive(false);
     }
   }
 
@@ -985,7 +1025,33 @@ final thumbnailServiceProvider = Provider<ThumbnailService>((ref) {
 });
 
 final networkVideoCacheProvider = Provider<NetworkVideoCache>((ref) {
-  return NetworkVideoCache();
+  final cache = NetworkVideoCache();
+  cache.onLocalDownloadCompleted = (res) async {
+    final repo = ref.read(mediaStatsRepositoryProvider);
+    await repo.upsertSource(
+      const SourceConfig(
+        id: kDefaultDeviceMediaSourceId,
+        name: '本机媒体库（默认）',
+        type: MediaSourceType.local,
+        rootPath: kDefaultDeviceMediaRoot,
+      ),
+    );
+    final relPath = 'Movies/SwipeNasPlayer/${res.fileName}';
+    final localItem = MediaItem(
+      id: computeMediaId(kDefaultDeviceMediaSourceId, relPath),
+      sourceId: kDefaultDeviceMediaSourceId,
+      sourceType: MediaSourceType.local,
+      relativePath: relPath,
+      title: res.title,
+      uri: res.uri,
+      sizeBytes: res.sizeBytes,
+      tags: const ['浏览器下载'],
+      updatedAt: DateTime.now(),
+    );
+    await repo.upsertDiscoveredItems([localItem]);
+  };
+  cache.restorePersistedDownloads();
+  return cache;
 });
 
 final mediaSourceRegistryProvider = Provider<MediaSourceRegistry>((ref) {
@@ -1025,6 +1091,11 @@ class ImmersiveFeedNotifier extends Notifier<bool> {
 }
 
 final immersiveFeedProvider = NotifierProvider<ImmersiveFeedNotifier, bool>(
+  ImmersiveFeedNotifier.new,
+);
+
+/// Controls whether the in-app browser is currently in HTML5 video fullscreen.
+final immersiveBrowserProvider = NotifierProvider<ImmersiveFeedNotifier, bool>(
   ImmersiveFeedNotifier.new,
 );
 
