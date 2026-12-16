@@ -6,10 +6,11 @@
 
 ## 1. 项目概览 (Project Overview)
 
-- **项目名称**：`aix_player` —— 跨平台 Flutter 本地与局域网 NAS（SMB）短视频刷片播放器（支持 Android、iOS/iPadOS、Desktop 及 Web 预览）。
-- **本地路径**：仓库根目录（`<repo_root>`）
-- **GitHub 远端**：`https://github.com/youppos/AIxPlayer.git`（主分支 `main`）
+- **项目名称 / 品牌**：**AIxPlayer**（Dart 包名 `aix_player`，Android `applicationId` / iOS `Bundle Identifier` 为 `dev.aixplayer.app`，当前版本 `0.1.0+1`）—— 跨平台 Flutter 本地与局域网 NAS（SMB / WebDAV / 订阅 / 脚本）短视频刷片播放器（支持 Android、iOS/iPadOS、Desktop 及 Web 预览）。
+- **本地路径**：仓库根目录（`<repo_root>`，注：本地文件夹名仍为 `swipe_nas_player`，仓库内品牌、包名与远端均已迁移至 `AIxPlayer`）
+- **GitHub 远端**：`https://github.com/youppos/AIxPlayer.git`（主分支 `main`，首个 Release `v0.1.0`）
 - **真机调试设备**：Android 真机（如 Android 16 / SDK 36，运行 `adb devices` 获取 `<device_id>`）
+- **视觉与文档资产**：全平台已替换为 `AI+` 玻璃质感应用图标（含 Android Adaptive Icon `mipmap-anydpi-v26/ic_launcher.xml`）及深空蓝黑启动页（`#0D1224`，`values/`、`values-night/`、`values-v31/`、`drawable/`）；`README.md` 已同步当前全量特性与 `docs/media/` 下 4 张演示 GIF（`feed_swipe.gif`、`library.gif`、`browser.gif`、`settings.gif`）。
 
 ---
 
@@ -127,6 +128,12 @@ Set-Location <repo_root>
      ```
   5. 若用户正在真机复现特定页面交互，可按需结合 `adb -s <device_id> logcat -d` 抓取实时报错堆栈定位并修复后重新安装验证。
 
+### 3.4 正式签名与 GitHub Actions 自动发版 (`v*` Tag → Release)
+- **正式签名配置**：`android/app/build.gradle.kts` 通过读取 `android/key.properties`（指向 `android/keystore/aixplayer-release.jks`，均已 `.gitignore` 隔离）加载 `release` 签名；若外部 Fork 环境不存在 `key.properties` 则自动回退 `debug` 签名以保证可编译性。
+- **云端 Secrets**：GitHub 仓库已配置 `ANDROID_KEYSTORE_BASE64`、`ANDROID_STORE_PASSWORD`、`ANDROID_KEY_PASSWORD`、`ANDROID_KEY_ALIAS`。
+- **发版触发流程**：`.github/workflows/build-apk.yml` 监听 `v*` 标签推送及 `workflow_dispatch` 手动触发，依次执行 `flutter pub get` → AGP 9 插件 ProGuard 兼容修补 → `build_runner` → `flutter analyze` → `flutter test --no-pub --concurrency=1` → `flutter build apk --release --split-per-abi --no-pub`，提取 `arm64-v8a` APK（命名为 `AIxPlayer-<tag>-arm64-v8a.apk`）并附带 SHA-256 自动发布到 GitHub Releases。
+- **标准发新版本操作**：更新 `pubspec.yaml` 版本号并提交推送 `main` 后，执行 `git tag vX.Y.Z; git push origin vX.Y.Z` 即可全自动发版。
+
 ---
 
 ## 4. 红线约束与已踩坑记录 (Constraints & Known Pitfalls)
@@ -152,8 +159,9 @@ Set-Location <repo_root>
    - 所有瞬态反馈统一通过 `lib/core/ui/quick_snackbar.dart` 的 `showQuickFeedbackSnackBar` 弹出（显式传入 `persist: false` 与 `duration: kQuickUndoDuration` 等，并先清理排队中的旧 SnackBar），避免切 Tab 或无障碍模式下残留不消。
 10. **弹窗 `TextEditingController` 严禁在 `showDialog` 返回后立即同步销毁**
     - `showDialog` 关闭时存在退出过渡动画，若在 `await showDialog(...)` 之后立即调用 `controller.dispose()`，仍处于退出动画中的 `TextField` 会触发 `'_dependents.isEmpty': is not true` 崩溃。所有带输入框的弹窗需封装为独立 `StatefulWidget`，并在 `State.dispose()` 中销毁控制器。
-11. **测试环境密钥隔离**
-    - 本地 `.env.local` 与 `.agents/rules/local-test-env.md` 均已加入 `.gitignore`，严禁将真实测试 API Key 写入任何 Git 追踪文件。
+11. **测试环境密钥与 Release 签名凭据隔离**
+    - 本地 `.env.local`、`.agents/rules/local-test-env.md` 以及正式签名文件（`/android/key.properties`、`/android/keystore/`、`*.jks`、`*.keystore`）均已加入 `.gitignore`，严禁将任何测试 API Key 或签名私钥/密码写入 Git 追踪文件或命令行日志。
+    - 在 Windows PowerShell 中更新 GitHub Secrets 时务必使用 `gh secret set <NAME> --body $val`，切勿使用 `$val | gh secret set` 管道以免末尾带入 `\r\n` 导致 Linux CI `base64 --decode` 报错。
 12. **AGP 9 + `flutter_js` Kotlin JVM 目标版本对齐**
     - `flutter_js` 默认以 `1.8` 编译 Kotlin，而 AGP 9 默认 `JavaCompile` 为 `11`，会导致 `:flutter_js:compileDebugKotlin` 报错。已在 `android/build.gradle.kts` 的 `subprojects` 中通过 `afterEvaluate` 将其 `kotlinOptions.jvmTarget` 对齐至 `"11"`，升级或新增旧版 Kotlin 插件时需沿用此方式。
 13. **网络库非 SMB 源过滤与 `file_picker` v13 契约**
@@ -164,4 +172,7 @@ Set-Location <repo_root>
 15. **新增跨平台桥接文件的 Web 兼容**
     - `browser_persistence.dart`、`local_video_downloader.dart`、`download_foreground_bridge.dart` 与 `script_runtime_factory.dart` 均采用 `_io.dart` / `_web.dart` 条件导入，切勿在 `lib/features/*` 直接引入 `dart:io` 或 `flutter_js`。
 16. **`IndexedStack` 内多 Tab 的 `PopScope` 隔离**
-    - Flutter 中同一 `ModalRoute` 下所有已挂载的 `PopScope.onPopInvokedWithResult` 在返回事件时都会被触发（即便某个子 Tab 的 `canPop == true`）。`IndexedStack` 内的 Tab 页面若使用 `PopScope`，务必在当前 Tab 未激活时将 `onPopInvokedWithResult` 设为 `null`，避免后台 Tab 误响应返回操作。
+    - Flutter 中同一 `ModalRoute` 下所有已挂载的 `PopScope.onPopInvokedWithResult` 在返回事件时都会被触发（即便某个子 Tab 的 `canPop == true`）。`IndexedStack` 内的 Tab 页面若使用 `PopScope`，务必在当前 Tab 未激活时将 `onPopInvokedWithResult` 设为 `null`（已在 `FeedPage` Tab 0、`LibraryPage` Tab 1 与 `InAppBrowserPage` Tab 2 中统一通过 `navigationTabProvider` 隔离），避免后台 Tab 误响应返回操作。
+17. **AGP 9 插件 `proguard-android.txt` 兼容性与 Release R8 约定**
+    - `flutter_inappwebview_android` 1.1.3 原包仍引用 AGP 9 已移除的 `getDefaultProguardFile('proguard-android.txt')`。CI 在 `flutter pub get` 后会自动将 `PUB_CACHE` 中的插件 `build.gradle*` 替换为 `proguard-android-optimize.txt`，本地如清理过 `.pub-cache` 也需留意保持该兼容。
+    - `android/app/build.gradle.kts` 中 `release` 构建类型显式设置 `isMinifyEnabled = false` 与 `isShrinkResources = false`，防止 R8 裁剪 `media_kit` / `jni` / `flutter_inappwebview` 反射桥接类（Dart 代码仍为完整 Release AOT 原生编译）。
