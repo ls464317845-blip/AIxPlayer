@@ -11,7 +11,7 @@ import '../feed/feed_controller.dart';
 
 enum _CacheTaskFilter { all, active, completed }
 
-/// Dedicated page splitting permanent local downloads (`Movies/SwipeNasPlayer`)
+/// Dedicated page splitting permanent local downloads (`Movies/AIxPlayer`)
 /// and temporary network video caches (`network_video_cache/`), with per-tab
 /// `全部 / 进行中 / 已完成` filters and cache-to-download promotion.
 class CacheTasksPage extends ConsumerStatefulWidget {
@@ -61,7 +61,7 @@ class _CacheTasksPageState extends ConsumerState<CacheTasksPage>
     showQuickFeedbackSnackBar(
       messenger,
       message: res != null
-          ? '已转存到 Movies/SwipeNasPlayer（永久保存）'
+          ? '已转存到 Movies/AIxPlayer（永久保存）'
           : '转存失败，缓存文件可能已失效',
     );
     if (res != null) {
@@ -222,7 +222,7 @@ class _CacheTasksPageState extends ConsumerState<CacheTasksPage>
                           isDownloadTab
                               ? switch (_filter) {
                                   _CacheTaskFilter.all =>
-                                    '暂无永久下载任务\n视频保存在 Movies/SwipeNasPlayer，不受缓存自动清理影响',
+                                    '暂无永久下载任务\n视频保存在 Movies/AIxPlayer，不受缓存自动清理影响',
                                   _CacheTaskFilter.active => '当前没有进行中的下载任务',
                                   _CacheTaskFilter.completed => '暂无已完成的下载任务',
                                 }

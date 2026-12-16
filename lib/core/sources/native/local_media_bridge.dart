@@ -14,7 +14,7 @@ class LocalMediaBridge {
   const LocalMediaBridge._();
 
   static const _channel =
-      MethodChannel('dev.openswipe.swipe_nas_player/local_media');
+      MethodChannel('dev.aixplayer.app/local_media');
 
   /// Requests Android runtime video permission (`READ_MEDIA_VIDEO` /
   /// `READ_EXTERNAL_STORAGE`). Returns `true` when granted or unsupported.

@@ -1,4 +1,4 @@
-# Project Rules: Swipe NAS Player
+# Project Rules: AIxPlayer
 
 ## 1. Core Principles
 - **Offline-First & Privacy-First**: Never add telemetry, analytics, ads, or unrequested network calls. AI features (Phase 2) must default to user-configured local/LAN OpenAI-compatible endpoints (Ollama, LM Studio, vLLM) so private media never leaves the local network.

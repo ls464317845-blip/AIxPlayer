@@ -2,14 +2,14 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-import 'package:swipe_nas_player/core/l10n/app_localizations.dart';
-import 'package:swipe_nas_player/core/privacy/credential_vault.dart';
-import 'package:swipe_nas_player/core/privacy/privacy_curtain.dart';
-import 'package:swipe_nas_player/core/providers/app_providers.dart';
-import 'package:swipe_nas_player/core/theme/app_themes.dart';
-import 'package:swipe_nas_player/features/feed/feed_controller.dart';
-import 'package:swipe_nas_player/features/feed/widgets/playback_options_sheet.dart';
-import 'package:swipe_nas_player/features/settings/settings_page.dart';
+import 'package:aix_player/core/l10n/app_localizations.dart';
+import 'package:aix_player/core/privacy/credential_vault.dart';
+import 'package:aix_player/core/privacy/privacy_curtain.dart';
+import 'package:aix_player/core/providers/app_providers.dart';
+import 'package:aix_player/core/theme/app_themes.dart';
+import 'package:aix_player/features/feed/feed_controller.dart';
+import 'package:aix_player/features/feed/widgets/playback_options_sheet.dart';
+import 'package:aix_player/features/settings/settings_page.dart';
 
 class _InMemoryCredentialVault extends CredentialVault {
   final Map<String, String> _store = {};

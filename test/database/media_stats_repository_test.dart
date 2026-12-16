@@ -1,11 +1,11 @@
 import 'package:drift/native.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-import 'package:swipe_nas_player/core/database/app_database.dart';
-import 'package:swipe_nas_player/core/models/media_item.dart';
-import 'package:swipe_nas_player/core/models/source_config.dart';
-import 'package:swipe_nas_player/core/storage/in_memory_media_stats_repository.dart';
-import 'package:swipe_nas_player/core/storage/media_stats_repository.dart';
+import 'package:aix_player/core/database/app_database.dart';
+import 'package:aix_player/core/models/media_item.dart';
+import 'package:aix_player/core/models/source_config.dart';
+import 'package:aix_player/core/storage/in_memory_media_stats_repository.dart';
+import 'package:aix_player/core/storage/media_stats_repository.dart';
 
 void main() {
   late AppDatabase db;

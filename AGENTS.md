@@ -1,14 +1,14 @@
-# AGENTS.md — `swipe_nas_player` 项目开发与上下文指引
+# AGENTS.md — `aix_player` 项目开发与上下文指引
 
-> 本文档用于在新的对话中快速恢复 `swipe_nas_player` 的完整架构、已实现功能、本地构建/调试环境及关键踩坑约束。
+> 本文档用于在新的对话中快速恢复 `aix_player` 的完整架构、已实现功能、本地构建/调试环境及关键踩坑约束。
 
 ---
 
 ## 1. 项目概览 (Project Overview)
 
-- **项目名称**：`swipe_nas_player` —— 跨平台 Flutter 本地与局域网 NAS（SMB）短视频刷片播放器（支持 Android、iOS/iPadOS、Desktop 及 Web 预览）。
+- **项目名称**：`aix_player` —— 跨平台 Flutter 本地与局域网 NAS（SMB）短视频刷片播放器（支持 Android、iOS/iPadOS、Desktop 及 Web 预览）。
 - **本地路径**：仓库根目录（`<repo_root>`）
-- **GitHub 远端**：`https://github.com/youppos/swipe_nas_player.git`（主分支 `main`）
+- **GitHub 远端**：`https://github.com/youppos/AIxPlayer.git`（主分支 `main`）
 - **真机调试设备**：Android 真机（如 Android 16 / SDK 36，运行 `adb devices` 获取 `<device_id>`）
 
 ---
@@ -26,7 +26,7 @@
 - `player_pool_controller.dart`：3 槽位滑动窗口解码器池（`[index - 1, index, index + 1]`，实例数 `<= 3`），支持复用与静音预加载；通过 `_playlistEpoch` 代际校验与 `setPlaylist` 同步更新 `_items`/`_activeIndex` 防止切库竞态导致视频与标题错位。
 - `network_cache_policy.dart` / `network_video_cache.dart`（`_io.dart` / `_web.dart`）：
   - 缓存策略：`deepWatch`（深度观看默认：≥ 15s 或 ≥ 60%）、`balanced`、`instant`、`disabled`，且仅按**实际播放时长**累计（不计入加载/缓冲时间）。
-  - **缓存与下载职责隔离**：临时缓存存放在 `network_video_cache/`（通过 `cache_manifest.json` 持久化并在启动时与数据库自愈对账，受保留时长与容量上限 LRU 淘汰）；永久下载写入 `Movies/SwipeNasPlayer`（通过 `download_manifest.json` 持久化并记录 `originItemId` 关联，不受自动清理策略控制）。
+  - **缓存与下载职责隔离**：临时缓存存放在 `network_video_cache/`（通过 `cache_manifest.json` 持久化并在启动时与数据库自愈对账，受保留时长与容量上限 LRU 淘汰）；永久下载写入 `Movies/AIxPlayer`（通过 `download_manifest.json` 持久化并记录 `originItemId` 关联，不受自动清理策略控制）。
   - **相辅相成与并发优先**：支持 NAS/网络视频直接永久下载（`enqueueNetworkItemDownload`）及已缓存视频秒转存为永久下载（`promoteCacheToDownload`，转存成功后自动删除临时缓存副本）；已永久下载的视频播放时优先直连本地文件并跳过后台缓存；手动下载触发时自动取消同视频进行中/排队中的临时缓存任务，并在手动下载期间暂停 `auto` 缓存队列出队，结束后自动恢复；有活跃任务时联动 `DownloadForegroundBridge` 启动/更新 Android 前台服务保活。
 
 ### 2.3 数据模型、数据库与重复清理 (`lib/core/models/`, `lib/core/database/`, `lib/core/storage/`)
@@ -49,7 +49,7 @@
 - `lib/core/browser/`：
   - `adblock_filter.dart` / `userscript_manager.dart` / `video_sniffer.dart`：广告域拦截与 CSS 隐藏、Via 用户脚本解析与匹配、JS Hook + 资源监听视频嗅探。
   - `browser_storage.dart` / `browser_persistence.dart`（`_io.dart` / `_web.dart`）：书签（支持 `folder` 分组字段及 Chrome Netscape HTML `<H3>` 文件夹层级导入/导出）、历史记录与最近访问 URL（`browser_last_url_v1`）持久化。
-  - `hls_downloader.dart` / `local_video_downloader.dart` / `download_foreground_bridge.dart`（`_io.dart` / `_web.dart`）：支持 `.mp4`（HTTP `Range` 断点续传 + 自动退避重试）及 `.m3u8`（Master Playlist、`AES-128-CBC`、`#EXT-X-MAP` 含 `BYTERANGE` 的 fMP4 初始化分片、分片序号级断点续传、容器自动识别 `.mp4`/`.ts`）下载并写入系统公共 `Movies/SwipeNasPlayer`；未完成分片持久化至 `ApplicationSupportDirectory/downloads/`。
+  - `hls_downloader.dart` / `local_video_downloader.dart` / `download_foreground_bridge.dart`（`_io.dart` / `_web.dart`）：支持 `.mp4`（HTTP `Range` 断点续传 + 自动退避重试）及 `.m3u8`（Master Playlist、`AES-128-CBC`、`#EXT-X-MAP` 含 `BYTERANGE` 的 fMP4 初始化分片、分片序号级断点续传、容器自动识别 `.mp4`/`.ts`）下载并写入系统公共 `Movies/AIxPlayer`；未完成分片持久化至 `ApplicationSupportDirectory/downloads/`。
 - `MainActivity.kt` & `DownloadForegroundService.kt`：Android 权限申请（含 Android 13+ `POST_NOTIFICATIONS`）、`dataSync` 前台服务与 `WakeLock`/`WifiLock` 后台下载保活、MediaStore 扫描、硬件缩略图提取（兼容 `.trashed-`）、`saveVideoToMovies`、Android 11+ Scoped Storage 回收站/删除确认，以及无线投屏设置跳转。
 - `thumbnail_service_io.dart` + `local_thumbnail_image.dart`：`.nomedia` 隔离目录 500 MB LRU 缩略图缓存。
 
@@ -67,14 +67,14 @@
    - 两级分组筛选：点击 `分类/标签 ▾` 打开分组筛选面板（支持按整组或单标签筛选及跳转分类管理）；支持批量多选操作，**按系统返回键先退出多选模式**。
    - `ai_search_sheet.dart`：跨本地+NAS 语义搜片弹窗，展示命中理由、一键连播队列与未索引视频静默补全。
    - `tag_category_manager_page.dart`：**「分类组 / 标签库」双 Tab 分页**（分类卡默认折叠、批量新建分类与标签、色标与 AI 开关、4 套模板与 AI 生成模板、未分组/空标签筛选与批量移动/合并/清理）。
-   - `cache_tasks_page.dart`：独立「下载与缓存任务」页，顶部拆分为 **「下载」**（`Movies/SwipeNasPlayer`，不受自动清理影响）与 **「缓存」**（`network_video_cache/`，支持一键「转为永久下载」）双 Tab，各自支持全部/进行中/已完成筛选、暂停/继续断点续传、取消/删除与直接播放。
+   - `cache_tasks_page.dart`：独立「下载与缓存任务」页，顶部拆分为 **「下载」**（`Movies/AIxPlayer`，不受自动清理影响）与 **「缓存」**（`network_video_cache/`，支持一键「转为永久下载」）双 Tab，各自支持全部/进行中/已完成筛选、暂停/继续断点续传、取消/删除与直接播放。
    - `widgets/cold_cleanup_sheet.dart`：**「冷门大文件 / 重复视频」双 Tab**，默认 0 预选防误删，支持一键勾选精确重复多余副本，所有移入/清空操作强制二次确认。
    - `widgets/folder_browser_view.dart` / `widgets/poster_placeholder_cover.dart`（主题自适应纯色几何封面）/ `widgets/add_source_dialog.dart`（支持修改已有网络源）/ `widgets/script_assistant_sheet.dart`（AI 扩展脚本生成与修复助手）。
 3. **内置嗅探浏览器 (`lib/features/browser/in_app_browser_page.dart`)**：
    - **Via 风格布局与菜单**：极简顶部全宽胶囊地址栏（右侧仅保留网页收藏星标）+ 位于全局 Tab 栏上方的 5 键底部工具栏（`后退`/`前进`/`刷新或停止`/`主页`/`菜单≡` 带下载角标），点击 `≡` 弹出 Via 风格底部宫格菜单面板；主页提供居中图标与搜索框、常用站点与我的书签网格。
    - **书签分组与导航体验**：收藏时支持选择/新建分组，书签面板支持按分组筛选与移动分组；`PopScope` 拦截系统返回键逐级后退至主页再退出；`onLoadStart` 与 `onUpdateVisitedHistory` 切页自动清空旧嗅探结果；`shouldOverrideUrlLoading` 自动将 `bilibili://video/...` 转为网页 URL 并拦截非法 App Scheme。
    - **网页视频全屏**：保留网页原生播放器控制栏，进入全屏时自动识别 `<video>` 宽高比决定横屏或竖屏全屏（跨域 `iframe` 放开重力感应自由旋转），并在右下角注入「横竖屏切换」SVG 悬浮按钮。
-   - **视频嗅探与下载**：支持实时视频嗅探面板（一键直连播放并由 `openFeedFromTab(2)` 记忆返回浏览器、保存到网络库、后台断点续传下载到 `Movies/SwipeNasPlayer` 并录入本地库）、内联实时下载进度条与重启自动恢复最近访问页面。
+   - **视频嗅探与下载**：支持实时视频嗅探面板（一键直连播放并由 `openFeedFromTab(2)` 记忆返回浏览器、保存到网络库、后台断点续传下载到 `Movies/AIxPlayer` 并录入本地库）、内联实时下载进度条与重启自动恢复最近访问页面。
 4. **设置、统计与体验配置 (`lib/features/settings/`, `lib/core/theme/`, `lib/core/l10n/`, `lib/core/privacy/`)**：
    - `settings_page.dart`：5 套 iOS/暗黑主题、100 国语言、高级功能（**默认启动页面**、**进入刷片自动播放**、删除策略、网络缓存设置、网络订阅源 `network_feed_settings_page.dart`、脚本引擎 `script_engine_settings_page.dart`、手势与竖屏自动隐藏延时、画面比例、收藏图标样式）、**观影偏好与时长统计报告**入口、AI 识片配置（Base URL/模型/Key/TMDB Key、`AI 分类与打标策略`及分类管理入口）。
    - `viewing_stats_page.dart`：估算累计观影时长、完播率、收藏率、偏好分类/标签权重排行、本地/NAS 容量分布与最常重温 Top 5。
@@ -121,7 +121,7 @@ Set-Location <repo_root>
   4. 清理旧日志并拉起应用，检查启动阶段是否存在 `flutter` / `AndroidRuntime` 异常：
      ```powershell
      adb -s <device_id> logcat -c
-     adb -s <device_id> shell am start -n dev.openswipe.swipe_nas_player/.MainActivity
+     adb -s <device_id> shell am start -n dev.aixplayer.app/.MainActivity
      Start-Sleep -Seconds 3
      adb -s <device_id> logcat -d -s flutter AndroidRuntime
      ```

@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:swipe_nas_player/core/models/media_item.dart';
-import 'package:swipe_nas_player/core/storage/duplicate_video_finder.dart';
-import 'package:swipe_nas_player/features/library/widgets/cold_cleanup_sheet.dart';
+import 'package:aix_player/core/models/media_item.dart';
+import 'package:aix_player/core/storage/duplicate_video_finder.dart';
+import 'package:aix_player/features/library/widgets/cold_cleanup_sheet.dart';
 
 void main() {
   group('DuplicateVideoFinder', () {

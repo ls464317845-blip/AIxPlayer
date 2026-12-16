@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:swipe_nas_player/features/feed/playback_view_tracker.dart';
+import 'package:aix_player/features/feed/playback_view_tracker.dart';
 
 void main() {
   group('PlaybackViewTracker', () {

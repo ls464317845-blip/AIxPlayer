@@ -23,7 +23,7 @@ Future<void> main() async {
         credentialVaultProvider.overrideWithValue(vault),
         initialAppPreferencesProvider.overrideWithValue(initialPrefs),
       ],
-      child: const SwipeNasPlayerApp(),
+      child: const AIxPlayerApp(),
     ),
   );
 }

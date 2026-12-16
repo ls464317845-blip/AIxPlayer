@@ -89,13 +89,13 @@ BEGIN
     BEGIN
         BLOCK "040904e4"
         BEGIN
-            VALUE "CompanyName", "dev.openswipe" "\0"
-            VALUE "FileDescription", "swipe_nas_player" "\0"
+            VALUE "CompanyName", "dev.aixplayer" "\0"
+            VALUE "FileDescription", "aix_player" "\0"
             VALUE "FileVersion", VERSION_AS_STRING "\0"
-            VALUE "InternalName", "swipe_nas_player" "\0"
-            VALUE "LegalCopyright", "Copyright (C) 2026 dev.openswipe. All rights reserved." "\0"
-            VALUE "OriginalFilename", "swipe_nas_player.exe" "\0"
-            VALUE "ProductName", "swipe_nas_player" "\0"
+            VALUE "InternalName", "aix_player" "\0"
+            VALUE "LegalCopyright", "Copyright (C) 2026 dev.aixplayer. All rights reserved." "\0"
+            VALUE "OriginalFilename", "aix_player.exe" "\0"
+            VALUE "ProductName", "AIxPlayer" "\0"
             VALUE "ProductVersion", VERSION_AS_STRING "\0"
         END
     END

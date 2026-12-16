@@ -8,7 +8,7 @@ class DownloadForegroundBridge {
   const DownloadForegroundBridge._();
 
   static const MethodChannel _channel =
-      MethodChannel('dev.openswipe.swipe_nas_player/download_service');
+      MethodChannel('dev.aixplayer.app/download_service');
 
   static bool _permissionAsked = false;
 

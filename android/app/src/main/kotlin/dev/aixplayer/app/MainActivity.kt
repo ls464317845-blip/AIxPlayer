@@ -1,4 +1,4 @@
-package dev.openswipe.swipe_nas_player
+package dev.aixplayer.app
 
 import android.Manifest
 import android.content.ContentUris
@@ -26,9 +26,9 @@ import java.io.File
 import java.io.FileOutputStream
 
 class MainActivity : FlutterFragmentActivity() {
-    private val privacyChannel = "dev.openswipe.swipe_nas_player/privacy"
-    private val localMediaChannel = "dev.openswipe.swipe_nas_player/local_media"
-    private val downloadServiceChannel = "dev.openswipe.swipe_nas_player/download_service"
+    private val privacyChannel = "dev.aixplayer.app/privacy"
+    private val localMediaChannel = "dev.aixplayer.app/local_media"
+    private val downloadServiceChannel = "dev.aixplayer.app/download_service"
     private val videoPermissionRequestCode = 4102
     private val notificationPermissionRequestCode = 4104
     private val trashRequestCode = 4103
@@ -574,7 +574,7 @@ class MainActivity : FlutterFragmentActivity() {
                 put(MediaStore.Video.Media.MIME_TYPE, mimeType)
                 put(
                     MediaStore.Video.Media.RELATIVE_PATH,
-                    "${Environment.DIRECTORY_MOVIES}/SwipeNasPlayer"
+                    "${Environment.DIRECTORY_MOVIES}/AIxPlayer"
                 )
                 put(MediaStore.Video.Media.IS_PENDING, 1)
             }
@@ -611,7 +611,7 @@ class MainActivity : FlutterFragmentActivity() {
         } else {
             @Suppress("DEPRECATION")
             val moviesDir = Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_MOVIES)
-            val targetDir = File(moviesDir, "SwipeNasPlayer")
+            val targetDir = File(moviesDir, "AIxPlayer")
             if (!targetDir.exists()) targetDir.mkdirs()
             val destFile = File(targetDir, displayName)
             srcFile.inputStream().use { input ->

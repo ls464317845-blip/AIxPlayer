@@ -3,15 +3,15 @@ import 'dart:convert';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
-import 'package:swipe_nas_player/core/ai/local_llm_client.dart';
-import 'package:swipe_nas_player/core/models/media_item.dart';
-import 'package:swipe_nas_player/core/models/source_config.dart';
-import 'package:swipe_nas_player/core/providers/app_providers.dart';
-import 'package:swipe_nas_player/core/sources/remote/remote_feed_source.dart';
-import 'package:swipe_nas_player/core/sources/remote/webdav_media_source.dart';
-import 'package:swipe_nas_player/core/sources/script/script_media_source.dart';
-import 'package:swipe_nas_player/core/sources/script/script_runtime_adapter.dart';
-import 'package:swipe_nas_player/core/sources/script/script_sandbox.dart';
+import 'package:aix_player/core/ai/local_llm_client.dart';
+import 'package:aix_player/core/models/media_item.dart';
+import 'package:aix_player/core/models/source_config.dart';
+import 'package:aix_player/core/providers/app_providers.dart';
+import 'package:aix_player/core/sources/remote/remote_feed_source.dart';
+import 'package:aix_player/core/sources/remote/webdav_media_source.dart';
+import 'package:aix_player/core/sources/script/script_media_source.dart';
+import 'package:aix_player/core/sources/script/script_runtime_adapter.dart';
+import 'package:aix_player/core/sources/script/script_sandbox.dart';
 
 class _FakeJsRuntimeAdapter implements JsRuntimeAdapter {
   _FakeJsRuntimeAdapter({required this.handler});

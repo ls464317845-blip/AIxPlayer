@@ -130,7 +130,7 @@ class BrowserDataCodec {
     'Other Bookmarks',
     '书签栏',
     '其他书签',
-    'Swipe NAS Player 书签',
+    'AIxPlayer 书签',
   };
 
   /// Exports [bookmarks] into standard Netscape Bookmark HTML format
@@ -138,7 +138,7 @@ class BrowserDataCodec {
   /// Edge, Firefox, and Via, preserving folder groupings via `<H3>` nodes.
   static String exportBookmarksToNetscapeHtml(
     List<BrowserBookmark> bookmarks, {
-    String folderName = 'Swipe NAS Player 书签',
+    String folderName = 'AIxPlayer 书签',
   }) {
     final nowSec = DateTime.now().millisecondsSinceEpoch ~/ 1000;
     final buf = StringBuffer()

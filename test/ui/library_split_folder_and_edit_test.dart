@@ -2,18 +2,18 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-import 'package:swipe_nas_player/app.dart';
-import 'package:swipe_nas_player/core/l10n/app_localizations.dart';
-import 'package:swipe_nas_player/core/models/media_item.dart';
-import 'package:swipe_nas_player/core/models/source_config.dart';
-import 'package:swipe_nas_player/core/player/video_engine.dart';
-import 'package:swipe_nas_player/core/providers/app_providers.dart';
-import 'package:swipe_nas_player/core/storage/in_memory_media_stats_repository.dart';
-import 'package:swipe_nas_player/core/theme/app_themes.dart';
-import 'package:swipe_nas_player/core/thumbnails/thumbnail_service.dart';
-import 'package:swipe_nas_player/features/library/library_page.dart';
-import 'package:swipe_nas_player/features/library/widgets/add_source_dialog.dart';
-import 'package:swipe_nas_player/features/library/widgets/folder_browser_view.dart';
+import 'package:aix_player/app.dart';
+import 'package:aix_player/core/l10n/app_localizations.dart';
+import 'package:aix_player/core/models/media_item.dart';
+import 'package:aix_player/core/models/source_config.dart';
+import 'package:aix_player/core/player/video_engine.dart';
+import 'package:aix_player/core/providers/app_providers.dart';
+import 'package:aix_player/core/storage/in_memory_media_stats_repository.dart';
+import 'package:aix_player/core/theme/app_themes.dart';
+import 'package:aix_player/core/thumbnails/thumbnail_service.dart';
+import 'package:aix_player/features/library/library_page.dart';
+import 'package:aix_player/features/library/widgets/add_source_dialog.dart';
+import 'package:aix_player/features/library/widgets/folder_browser_view.dart';
 
 class _NoopThumbnailService extends Fake implements ThumbnailService {
   @override
@@ -175,7 +175,7 @@ void main() {
               InMemoryMediaStatsRepository(),
             ),
           ],
-          child: const SwipeNasPlayerApp(),
+          child: const AIxPlayerApp(),
         ),
       );
       await tester.pumpAndSettle();
@@ -359,7 +359,7 @@ void main() {
       await tester.pumpWidget(
         UncontrolledProviderScope(
           container: container,
-          child: const SwipeNasPlayerApp(),
+          child: const AIxPlayerApp(),
         ),
       );
       await tester.pumpAndSettle();

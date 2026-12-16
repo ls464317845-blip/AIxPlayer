@@ -341,7 +341,7 @@ class _FeedPageState extends ConsumerState<FeedPage> {
     required bool currentlyCached,
   }) async {
     if (alreadyDownloaded) {
-      _showFeedback('该视频已永久下载到 Movies/SwipeNasPlayer');
+      _showFeedback('该视频已永久下载到 Movies/AIxPlayer');
       return;
     }
     final cache = ref.read(networkVideoCacheProvider);
@@ -353,12 +353,12 @@ class _FeedPageState extends ConsumerState<FeedPage> {
       );
       if (!mounted) return;
       _showFeedback(
-        res != null ? '已转存到 Movies/SwipeNasPlayer' : '转存失败，请重试',
+        res != null ? '已转存到 Movies/AIxPlayer' : '转存失败，请重试',
       );
       return;
     }
 
-    _showFeedback('已开始永久下载到 Movies/SwipeNasPlayer');
+    _showFeedback('已开始永久下载到 Movies/AIxPlayer');
     unawaited(
       cache.enqueueNetworkItemDownload(
         item: item,

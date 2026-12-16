@@ -8,7 +8,7 @@ class PrivacyGuard {
   PrivacyGuard({LocalAuthentication? localAuth})
       : _localAuth = localAuth ?? LocalAuthentication();
 
-  static const _channel = MethodChannel('dev.openswipe.swipe_nas_player/privacy');
+  static const _channel = MethodChannel('dev.aixplayer.app/privacy');
 
   final LocalAuthentication _localAuth;
 

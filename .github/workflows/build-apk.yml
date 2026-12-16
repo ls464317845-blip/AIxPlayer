@@ -43,13 +43,13 @@ jobs:
       - name: Upload arm64-v8a APK
         uses: actions/upload-artifact@v4
         with:
-          name: swipe-nas-player-arm64-v8a-apk
+          name: aix-player-arm64-v8a-apk
           path: build/app/outputs/flutter-apk/app-arm64-v8a-release.apk
           if-no-files-found: error
 
       - name: Upload armeabi-v7a APK
         uses: actions/upload-artifact@v4
         with:
-          name: swipe-nas-player-armeabi-v7a-apk
+          name: aix-player-armeabi-v7a-apk
           path: build/app/outputs/flutter-apk/app-armeabi-v7a-release.apk
           if-no-files-found: error

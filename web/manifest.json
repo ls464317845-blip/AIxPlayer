@@ -1,6 +1,6 @@
 {
-    "name": "swipe_nas_player",
-    "short_name": "swipe_nas_player",
+    "name": "AIxPlayer",
+    "short_name": "AIxPlayer",
     "start_url": ".",
     "display": "standalone",
     "background_color": "#0175C2",

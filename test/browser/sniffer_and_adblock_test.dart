@@ -5,13 +5,13 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
 import 'package:pointycastle/export.dart';
-import 'package:swipe_nas_player/core/browser/adblock_filter.dart';
-import 'package:swipe_nas_player/core/browser/browser_storage.dart';
-import 'package:swipe_nas_player/core/browser/hls_downloader.dart';
-import 'package:swipe_nas_player/core/browser/userscript_manager.dart';
-import 'package:swipe_nas_player/core/browser/video_sniffer.dart';
-import 'package:swipe_nas_player/core/cache/network_cache_policy.dart';
-import 'package:swipe_nas_player/core/cache/network_video_cache.dart';
+import 'package:aix_player/core/browser/adblock_filter.dart';
+import 'package:aix_player/core/browser/browser_storage.dart';
+import 'package:aix_player/core/browser/hls_downloader.dart';
+import 'package:aix_player/core/browser/userscript_manager.dart';
+import 'package:aix_player/core/browser/video_sniffer.dart';
+import 'package:aix_player/core/cache/network_cache_policy.dart';
+import 'package:aix_player/core/cache/network_video_cache.dart';
 
 void main() {
   group('AdblockFilter', () {
@@ -296,12 +296,12 @@ seg0.m4s
           status: CacheTaskStatus.completed,
           receivedBytes: 2048,
           totalBytes: 2048,
-          localUri: '/storage/emulated/0/Movies/SwipeNasPlayer/demo.mp4',
+          localUri: '/storage/emulated/0/Movies/AIxPlayer/demo.mp4',
           isLocalDownload: true,
         ),
       );
       final done = cache.tasksNotifier.value.firstWhere((t) => t.itemId == 'local_dl_2');
-      expect(done.localUri, '/storage/emulated/0/Movies/SwipeNasPlayer/demo.mp4');
+      expect(done.localUri, '/storage/emulated/0/Movies/AIxPlayer/demo.mp4');
       expect(done.isActive, isFalse);
     });
   });

@@ -5,6 +5,6 @@ import 'app_database.dart';
 
 /// Creates the native Drift SQLite-backed [MediaStatsRepository].
 MediaStatsRepository createDefaultMediaStatsRepository() {
-  final db = AppDatabase(driftDatabase(name: 'swipe_nas_player_db'));
+  final db = AppDatabase(driftDatabase(name: 'aix_player_db'));
   return DriftMediaStatsRepository(db);
 }

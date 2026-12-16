@@ -2,9 +2,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-import 'package:swipe_nas_player/app.dart';
-import 'package:swipe_nas_player/core/providers/app_providers.dart';
-import 'package:swipe_nas_player/core/storage/in_memory_media_stats_repository.dart';
+import 'package:aix_player/app.dart';
+import 'package:aix_player/core/providers/app_providers.dart';
+import 'package:aix_player/core/storage/in_memory_media_stats_repository.dart';
 
 void main() {
   testWidgets(
@@ -22,7 +22,7 @@ void main() {
               InMemoryMediaStatsRepository(),
             ),
           ],
-          child: const SwipeNasPlayerApp(),
+          child: const AIxPlayerApp(),
         ),
       );
       await tester.pumpAndSettle();

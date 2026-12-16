@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:swipe_nas_player/core/player/media_kit_video_engine.dart';
+import 'package:aix_player/core/player/media_kit_video_engine.dart';
 
 void main() {
   group('resolveOrientedVideoSize', () {

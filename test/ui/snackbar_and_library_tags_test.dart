@@ -4,16 +4,16 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-import 'package:swipe_nas_player/core/l10n/app_localizations.dart';
-import 'package:swipe_nas_player/core/models/media_item.dart';
-import 'package:swipe_nas_player/core/models/source_config.dart';
-import 'package:swipe_nas_player/core/player/video_engine.dart';
-import 'package:swipe_nas_player/core/providers/app_providers.dart';
-import 'package:swipe_nas_player/core/storage/in_memory_media_stats_repository.dart';
-import 'package:swipe_nas_player/core/theme/app_themes.dart';
-import 'package:swipe_nas_player/core/thumbnails/thumbnail_service.dart';
-import 'package:swipe_nas_player/core/ui/quick_snackbar.dart';
-import 'package:swipe_nas_player/features/library/library_page.dart';
+import 'package:aix_player/core/l10n/app_localizations.dart';
+import 'package:aix_player/core/models/media_item.dart';
+import 'package:aix_player/core/models/source_config.dart';
+import 'package:aix_player/core/player/video_engine.dart';
+import 'package:aix_player/core/providers/app_providers.dart';
+import 'package:aix_player/core/storage/in_memory_media_stats_repository.dart';
+import 'package:aix_player/core/theme/app_themes.dart';
+import 'package:aix_player/core/thumbnails/thumbnail_service.dart';
+import 'package:aix_player/core/ui/quick_snackbar.dart';
+import 'package:aix_player/features/library/library_page.dart';
 
 class _NoopVideoPlayerHandle implements VideoPlayerHandle {
   @override

@@ -1,4 +1,4 @@
-# Swipe NAS Player — 架构设计文档
+# AIxPlayer — 架构设计文档
 
 开源、离线优先、跨平台（Android / iOS / 平板 / Chrome 预览）的本地与局域网 NAS 短视频滑动播放器。
 

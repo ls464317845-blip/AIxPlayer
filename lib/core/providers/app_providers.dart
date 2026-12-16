@@ -1036,7 +1036,7 @@ final networkVideoCacheProvider = Provider<NetworkVideoCache>((ref) {
         rootPath: kDefaultDeviceMediaRoot,
       ),
     );
-    final relPath = 'Movies/SwipeNasPlayer/${res.fileName}';
+    final relPath = 'Movies/AIxPlayer/${res.fileName}';
     final localItem = MediaItem(
       id: computeMediaId(kDefaultDeviceMediaSourceId, relPath),
       sourceId: kDefaultDeviceMediaSourceId,

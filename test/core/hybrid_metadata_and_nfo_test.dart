@@ -6,13 +6,13 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
 
-import 'package:swipe_nas_player/core/ai/local_llm_client.dart';
-import 'package:swipe_nas_player/core/metadata/hybrid_metadata_service.dart';
-import 'package:swipe_nas_player/core/metadata/nfo_parser.dart';
-import 'package:swipe_nas_player/core/metadata/tmdb_scraper_client.dart';
-import 'package:swipe_nas_player/core/models/media_item.dart';
-import 'package:swipe_nas_player/core/storage/in_memory_media_stats_repository.dart';
-import 'package:swipe_nas_player/core/thumbnails/thumbnail_service.dart';
+import 'package:aix_player/core/ai/local_llm_client.dart';
+import 'package:aix_player/core/metadata/hybrid_metadata_service.dart';
+import 'package:aix_player/core/metadata/nfo_parser.dart';
+import 'package:aix_player/core/metadata/tmdb_scraper_client.dart';
+import 'package:aix_player/core/models/media_item.dart';
+import 'package:aix_player/core/storage/in_memory_media_stats_repository.dart';
+import 'package:aix_player/core/thumbnails/thumbnail_service.dart';
 
 class _AllowRealHttpOverrides extends HttpOverrides {}
 

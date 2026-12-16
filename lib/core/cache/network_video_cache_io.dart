@@ -100,7 +100,7 @@ class NetworkVideoCache {
   }
 
   /// Registers or updates an external download task (e.g. direct local
-  /// `Movies/SwipeNasPlayer` downloads) so progress appears in [CacheTasksPage].
+  /// `Movies/AIxPlayer` downloads) so progress appears in [CacheTasksPage].
   void upsertExternalTask(NetworkCacheTaskInfo info) {
     if (!info.isActive) {
       _cancelledIds.remove(info.itemId);
@@ -403,7 +403,7 @@ class NetworkVideoCache {
   }
 
   /// Enqueues or resumes a persistent browser video download to
-  /// `Movies/SwipeNasPlayer`, keeping Android alive via foreground service.
+  /// `Movies/AIxPlayer`, keeping Android alive via foreground service.
   Future<({String uri, String fileName, int sizeBytes})?> enqueueLocalDownload({
     required String url,
     required String title,
@@ -619,7 +619,7 @@ class NetworkVideoCache {
   }
 
   /// Returns the local `file://` or `content://` URI if [originItemId] has
-  /// already been permanently downloaded to `Movies/SwipeNasPlayer`.
+  /// already been permanently downloaded to `Movies/AIxPlayer`.
   Future<Uri?> getDownloadedFileUri(String originItemId) async {
     final raw = _downloadedLocalUriByOriginId[originItemId];
     if (raw == null || raw.isEmpty) return null;
@@ -635,7 +635,7 @@ class NetworkVideoCache {
   }
 
   /// Promotes an already-cached temporary video in `network_video_cache/` to a
-  /// permanent download in `Movies/SwipeNasPlayer` without re-downloading, then
+  /// permanent download in `Movies/AIxPlayer` without re-downloading, then
   /// removes the temporary cache copy to avoid duplicate storage.
   Future<({String uri, String fileName, int sizeBytes})?>
       promoteCacheToDownload(
@@ -691,7 +691,7 @@ class NetworkVideoCache {
     return res;
   }
 
-  /// Downloads a NAS/network [MediaItem] permanently into `Movies/SwipeNasPlayer`.
+  /// Downloads a NAS/network [MediaItem] permanently into `Movies/AIxPlayer`.
   /// If it is already cached locally, promotes the cached file immediately.
   Future<({String uri, String fileName, int sizeBytes})?>
       enqueueNetworkItemDownload({

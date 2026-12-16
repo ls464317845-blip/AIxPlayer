@@ -4,8 +4,8 @@ import 'dart:typed_data';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
 
-import 'package:swipe_nas_player/core/sources/native/random_access_byte_source.dart';
-import 'package:swipe_nas_player/core/sources/native/smb_stream_proxy.dart';
+import 'package:aix_player/core/sources/native/random_access_byte_source.dart';
+import 'package:aix_player/core/sources/native/smb_stream_proxy.dart';
 
 void main() {
   late Uint8List payload;

@@ -4,9 +4,9 @@ import 'dart:typed_data';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-import 'package:swipe_nas_player/core/models/media_item.dart';
-import 'package:swipe_nas_player/core/player/player_pool_controller.dart';
-import 'package:swipe_nas_player/core/player/video_engine.dart';
+import 'package:aix_player/core/models/media_item.dart';
+import 'package:aix_player/core/player/player_pool_controller.dart';
+import 'package:aix_player/core/player/video_engine.dart';
 
 class FakePlayerHandle implements VideoPlayerHandle {
   Uri? openedUri;

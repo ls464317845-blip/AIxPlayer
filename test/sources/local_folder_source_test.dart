@@ -2,9 +2,9 @@ import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
 
-import 'package:swipe_nas_player/core/models/media_item.dart';
-import 'package:swipe_nas_player/core/models/source_config.dart';
-import 'package:swipe_nas_player/core/sources/native/local_folder_source.dart';
+import 'package:aix_player/core/models/media_item.dart';
+import 'package:aix_player/core/models/source_config.dart';
+import 'package:aix_player/core/sources/native/local_folder_source.dart';
 
 void main() {
   late Directory tempRoot;

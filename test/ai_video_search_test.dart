@@ -5,13 +5,13 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
-import 'package:swipe_nas_player/core/ai/ai_video_search_service.dart';
-import 'package:swipe_nas_player/core/ai/local_llm_client.dart';
-import 'package:swipe_nas_player/core/models/media_item.dart';
-import 'package:swipe_nas_player/core/models/tag_category.dart';
-import 'package:swipe_nas_player/core/providers/app_providers.dart';
-import 'package:swipe_nas_player/core/storage/in_memory_media_stats_repository.dart';
-import 'package:swipe_nas_player/features/library/ai_search_sheet.dart';
+import 'package:aix_player/core/ai/ai_video_search_service.dart';
+import 'package:aix_player/core/ai/local_llm_client.dart';
+import 'package:aix_player/core/models/media_item.dart';
+import 'package:aix_player/core/models/tag_category.dart';
+import 'package:aix_player/core/providers/app_providers.dart';
+import 'package:aix_player/core/storage/in_memory_media_stats_repository.dart';
+import 'package:aix_player/features/library/ai_search_sheet.dart';
 
 void main() {
   group('AiSearchIntent offline parser', () {

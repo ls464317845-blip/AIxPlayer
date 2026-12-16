@@ -11,14 +11,14 @@ import '../cache/network_cache_policy.dart';
 import 'hls_downloader.dart';
 
 /// Downloads a remote `.mp4` or `.m3u8` (AES-128 & fMP4 supported) video into
-/// the user's public `Movies/SwipeNasPlayer` folder, with persistent `.part`
+/// the user's public `Movies/AIxPlayer` folder, with persistent `.part`
 /// resume (HTTP `Range` for MP4 and segment-index checkpoint for HLS) and
 /// automatic transient-error retries.
 class LocalVideoDownloader {
   const LocalVideoDownloader._();
 
   static const MethodChannel _localMediaChannel =
-      MethodChannel('dev.openswipe.swipe_nas_player/local_media');
+      MethodChannel('dev.aixplayer.app/local_media');
 
   static const int _maxAutoRetries = 3;
 
@@ -276,8 +276,8 @@ class LocalVideoDownloader {
     }
   }
 
-  /// Copies [sourceFile] into the public `Movies/SwipeNasPlayer` directory
-  /// (Android MediaStore) or the user's `Downloads/SwipeNasPlayer` folder on
+  /// Copies [sourceFile] into the public `Movies/AIxPlayer` directory
+  /// (Android MediaStore) or the user's `Downloads/AIxPlayer` folder on
   /// desktop platforms, returning the saved URI, file name, and byte size.
   static Future<({String uri, String fileName, int sizeBytes})>
       saveLocalFileToMovies({
@@ -287,7 +287,7 @@ class LocalVideoDownloader {
   }) async {
     final sizeBytes = await sourceFile.length();
     if (sizeBytes <= 0) {
-      throw StateError('文件为空，无法写入 Movies/SwipeNasPlayer');
+      throw StateError('文件为空，无法写入 Movies/AIxPlayer');
     }
     final safeBase = _sanitizeFileName(title.isEmpty ? 'video' : title);
     final stamp = DateTime.now().millisecondsSinceEpoch;
@@ -316,14 +316,14 @@ class LocalVideoDownloader {
         },
       );
       if (savedPath == null || savedPath.isEmpty) {
-        throw StateError('写入系统 Movies/SwipeNasPlayer 目录失败');
+        throw StateError('写入系统 Movies/AIxPlayer 目录失败');
       }
       return (uri: savedPath, fileName: fileName, sizeBytes: sizeBytes);
     }
 
     final baseDir =
         await getDownloadsDirectory() ?? await getApplicationDocumentsDirectory();
-    final outDir = Directory(p.join(baseDir.path, 'SwipeNasPlayer'));
+    final outDir = Directory(p.join(baseDir.path, 'AIxPlayer'));
     if (!await outDir.exists()) {
       await outDir.create(recursive: true);
     }

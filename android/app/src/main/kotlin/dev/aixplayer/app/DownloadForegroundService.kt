@@ -1,4 +1,4 @@
-package dev.openswipe.swipe_nas_player
+package dev.aixplayer.app
 
 import android.app.Notification
 import android.app.NotificationChannel
@@ -21,10 +21,10 @@ import androidx.core.app.NotificationCompat
  */
 class DownloadForegroundService : Service() {
     companion object {
-        const val CHANNEL_ID = "swipe_nas_player_downloads"
+        const val CHANNEL_ID = "aix_player_downloads"
         const val NOTIFICATION_ID = 4108
-        const val ACTION_START_OR_UPDATE = "dev.openswipe.swipe_nas_player.DOWNLOAD_UPDATE"
-        const val ACTION_STOP = "dev.openswipe.swipe_nas_player.DOWNLOAD_STOP"
+        const val ACTION_START_OR_UPDATE = "dev.aixplayer.app.DOWNLOAD_UPDATE"
+        const val ACTION_STOP = "dev.aixplayer.app.DOWNLOAD_STOP"
 
         const val EXTRA_TITLE = "title"
         const val EXTRA_PROGRESS = "progress"
@@ -144,7 +144,7 @@ class DownloadForegroundService : Service() {
                 val pm = getSystemService(Context.POWER_SERVICE) as PowerManager
                 wakeLock = pm.newWakeLock(
                     PowerManager.PARTIAL_WAKE_LOCK,
-                    "SwipeNasPlayer:DownloadWakeLock"
+                    "AIxPlayer:DownloadWakeLock"
                 ).apply {
                     setReferenceCounted(false)
                     acquire(2 * 60 * 60 * 1000L)
@@ -161,7 +161,7 @@ class DownloadForegroundService : Service() {
                     @Suppress("DEPRECATION")
                     WifiManager.WIFI_MODE_FULL_HIGH_PERF
                 }
-                wifiLock = wm.createWifiLock(mode, "SwipeNasPlayer:DownloadWifiLock").apply {
+                wifiLock = wm.createWifiLock(mode, "AIxPlayer:DownloadWifiLock").apply {
                     setReferenceCounted(false)
                     acquire()
                 }

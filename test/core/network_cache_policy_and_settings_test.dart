@@ -5,24 +5,24 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-import 'package:swipe_nas_player/core/cache/network_cache_policy.dart';
-import 'package:swipe_nas_player/core/cache/network_video_cache.dart';
-import 'package:swipe_nas_player/core/l10n/app_localizations.dart';
-import 'package:swipe_nas_player/core/models/media_item.dart';
-import 'package:swipe_nas_player/core/models/source_config.dart';
-import 'package:swipe_nas_player/core/providers/app_providers.dart';
-import 'package:swipe_nas_player/core/storage/in_memory_media_stats_repository.dart';
-import 'package:swipe_nas_player/core/theme/app_themes.dart';
-import 'package:swipe_nas_player/core/thumbnails/thumbnail_service.dart';
-import 'package:swipe_nas_player/features/feed/feed_controller.dart';
-import 'package:swipe_nas_player/features/feed/widgets/playback_options_sheet.dart';
-import 'package:swipe_nas_player/features/library/cache_tasks_page.dart';
-import 'package:swipe_nas_player/features/library/library_page.dart';
-import 'package:swipe_nas_player/features/library/widgets/add_source_dialog.dart';
-import 'package:swipe_nas_player/features/library/widgets/poster_placeholder_cover.dart';
-import 'package:swipe_nas_player/features/settings/favorite_icon_settings_page.dart';
-import 'package:swipe_nas_player/features/settings/gesture_settings_page.dart';
-import 'package:swipe_nas_player/features/settings/settings_page.dart';
+import 'package:aix_player/core/cache/network_cache_policy.dart';
+import 'package:aix_player/core/cache/network_video_cache.dart';
+import 'package:aix_player/core/l10n/app_localizations.dart';
+import 'package:aix_player/core/models/media_item.dart';
+import 'package:aix_player/core/models/source_config.dart';
+import 'package:aix_player/core/providers/app_providers.dart';
+import 'package:aix_player/core/storage/in_memory_media_stats_repository.dart';
+import 'package:aix_player/core/theme/app_themes.dart';
+import 'package:aix_player/core/thumbnails/thumbnail_service.dart';
+import 'package:aix_player/features/feed/feed_controller.dart';
+import 'package:aix_player/features/feed/widgets/playback_options_sheet.dart';
+import 'package:aix_player/features/library/cache_tasks_page.dart';
+import 'package:aix_player/features/library/library_page.dart';
+import 'package:aix_player/features/library/widgets/add_source_dialog.dart';
+import 'package:aix_player/features/library/widgets/poster_placeholder_cover.dart';
+import 'package:aix_player/features/settings/favorite_icon_settings_page.dart';
+import 'package:aix_player/features/settings/gesture_settings_page.dart';
+import 'package:aix_player/features/settings/settings_page.dart';
 
 class _NoopThumbnailService extends Fake implements ThumbnailService {
   @override

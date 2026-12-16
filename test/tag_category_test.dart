@@ -1,13 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:swipe_nas_player/core/ai/local_llm_client.dart';
-import 'package:swipe_nas_player/core/models/media_item.dart';
-import 'package:swipe_nas_player/core/models/tag_category.dart';
-import 'package:swipe_nas_player/core/providers/app_providers.dart';
-import 'package:swipe_nas_player/core/storage/in_memory_media_stats_repository.dart';
-import 'package:swipe_nas_player/features/library/tag_category_manager_page.dart';
-import 'package:swipe_nas_player/features/settings/viewing_stats_page.dart';
+import 'package:aix_player/core/ai/local_llm_client.dart';
+import 'package:aix_player/core/models/media_item.dart';
+import 'package:aix_player/core/models/tag_category.dart';
+import 'package:aix_player/core/providers/app_providers.dart';
+import 'package:aix_player/core/storage/in_memory_media_stats_repository.dart';
+import 'package:aix_player/features/library/tag_category_manager_page.dart';
+import 'package:aix_player/features/settings/viewing_stats_page.dart';
 
 void main() {
   group('Batch tag & category parsing', () {

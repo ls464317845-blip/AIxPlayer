@@ -436,7 +436,7 @@ class _InAppBrowserPageState extends ConsumerState<InAppBrowserPage> {
     final messenger = ScaffoldMessenger.of(context);
     showQuickFeedbackSnackBar(
       messenger,
-      message: '开始下载到 Movies/SwipeNasPlayer…',
+      message: '开始下载到 Movies/AIxPlayer…',
       action: SnackBarAction(
         label: '查看进度',
         onPressed: _openDownloadTasksPage,
@@ -453,11 +453,11 @@ class _InAppBrowserPageState extends ConsumerState<InAppBrowserPage> {
       if (res == null || !mounted) return;
       showQuickFeedbackSnackBar(
         ScaffoldMessenger.of(context),
-        message: '已下载到 Movies/SwipeNasPlayer',
+        message: '已下载到 Movies/AIxPlayer',
         action: SnackBarAction(
           label: '立即播放',
           onPressed: () {
-            final relPath = 'Movies/SwipeNasPlayer/${res.fileName}';
+            final relPath = 'Movies/AIxPlayer/${res.fileName}';
             final localItem = MediaItem(
               id: computeMediaId(kDefaultDeviceMediaSourceId, relPath),
               sourceId: kDefaultDeviceMediaSourceId,

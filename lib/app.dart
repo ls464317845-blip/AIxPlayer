@@ -14,8 +14,8 @@ import 'features/settings/settings_page.dart';
 /// Root application widget with adaptive phone/tablet navigation,
 /// curated Apple-inspired / dark-cinema themes, 50-language support, and
 /// privacy curtain / app lock protection.
-class SwipeNasPlayerApp extends ConsumerWidget {
-  const SwipeNasPlayerApp({super.key});
+class AIxPlayerApp extends ConsumerWidget {
+  const AIxPlayerApp({super.key});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -24,7 +24,7 @@ class SwipeNasPlayerApp extends ConsumerWidget {
     final guard = ref.read(privacyGuardProvider);
 
     return MaterialApp(
-      title: 'Swipe NAS Player',
+      title: 'AIxPlayer',
       debugShowCheckedModeBanner: false,
       theme: buildAppTheme(prefs.themePreset),
       locale: resolvePreferredLocale(prefs.localeCode),
