@@ -49,10 +49,14 @@ jobs:
         run: |
           if [ -n "$KEYSTORE_B64" ]; then
             mkdir -p android/keystore
-            echo "$KEYSTORE_B64" | base64 --decode > android/keystore/aixplayer-release.jks
+            printf '%s' "$KEYSTORE_B64" | tr -d ' \t\r\n' | base64 --decode > android/keystore/aixplayer-release.jks
+            STORE_PW="$(printf '%s' "$STORE_PASSWORD" | tr -d '\r\n')"
+            KEY_PW="$(printf '%s' "$KEY_PASSWORD" | tr -d '\r\n')"
+            ALIAS_NAME="$(printf '%s' "$KEY_ALIAS" | tr -d '\r\n')"
+            keytool -list -keystore android/keystore/aixplayer-release.jks -storepass "$STORE_PW" >/dev/null
             printf "storePassword=%s\nkeyPassword=%s\nkeyAlias=%s\nstoreFile=keystore/aixplayer-release.jks\n" \
-              "$STORE_PASSWORD" "$KEY_PASSWORD" "$KEY_ALIAS" > android/key.properties
-            echo "Release signing configured."
+              "$STORE_PW" "$KEY_PW" "$ALIAS_NAME" > android/key.properties
+            echo "Release signing configured and verified."
           else
             echo "No release keystore secret found; falling back to debug signing."
           fi
@@ -109,6 +113,6 @@ jobs:
           else
             gh release create "$TAG" "$APK_FILE" \
               --title "AIxPlayer ${TAG}" \
-              --notes-file "$NOTES_FILE" \
+              --notes "$(cat "$NOTES_FILE")" \
               --generate-notes
           fi
