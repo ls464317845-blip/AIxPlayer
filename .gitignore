@@ -48,3 +48,9 @@ app.*.map.json
 # Local-only test secrets & untracked agent rules
 .env.local
 .agents/rules/local-test-env.md
+
+# Android release signing credentials (never commit)
+/android/key.properties
+/android/keystore/
+*.jks
+*.keystore

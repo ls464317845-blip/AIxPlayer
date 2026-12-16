@@ -1632,19 +1632,24 @@ class _LibraryPageState extends ConsumerState<LibraryPage> {
         ? buildDirectorySlice(_items, _currentFolderPath)
         : null;
 
+    final isLibraryTabActive = ref.watch(navigationTabProvider) == 1;
+
     return PopScope(
-      canPop: !_selectionMode && (!isFolderMode || _currentFolderPath.isEmpty),
-      onPopInvokedWithResult: (didPop, _) {
-        if (didPop) return;
-        if (_selectionMode) {
-          setState(() {
-            _selectionMode = false;
-            _selectedItemIds.clear();
-          });
-        } else {
-          _navigateUpFolder();
-        }
-      },
+      canPop: !isLibraryTabActive ||
+          (!_selectionMode && (!isFolderMode || _currentFolderPath.isEmpty)),
+      onPopInvokedWithResult: isLibraryTabActive
+          ? (didPop, _) {
+              if (didPop) return;
+              if (_selectionMode) {
+                setState(() {
+                  _selectionMode = false;
+                  _selectedItemIds.clear();
+                });
+              } else {
+                _navigateUpFolder();
+              }
+            }
+          : null,
       child: Scaffold(
       bottomNavigationBar:
           _selectionMode ? _buildBatchActionBar(context, l10n, tokens) : null,

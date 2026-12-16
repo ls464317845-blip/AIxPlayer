@@ -42,18 +42,13 @@
 
 详细架构请参考 [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) 与 [AGENTS.md](AGENTS.md)。
 
-## 云端编译与下载 APK（GitHub Actions）
+## 下载安装与自动发版（GitHub Releases）
 
-项目已配置 [.github/workflows/build-apk.yml](.github/workflows/build-apk.yml)，支持在 GitHub Actions 页面通过 **Run workflow（`workflow_dispatch`）** 手动触发云端构建，依次执行：
-1. `dart run build_runner build`
-2. `flutter analyze` 与 `flutter test`
-3. `flutter build apk --release --split-per-abi`
-
-编译完成后，前往仓库的 **Actions** → 对应 `Build Android APK` 运行记录 → **Artifacts** 下载 `aix-player-arm64-v8a-apk` 安装到手机，或在终端执行：
-
-```bash
-gh run download --name aix-player-arm64-v8a-apk
-```
+- **直接下载安装包**：前往 [**GitHub Releases 最新版本**](https://github.com/youppos/AIxPlayer/releases/latest) 下载 `AIxPlayer-v*-arm64-v8a.apk`（适用于主流 64 位 Android 手机与平板，Android 7.0+）。
+- **云端自动构建与发布**：项目已配置 [.github/workflows/build-apk.yml](.github/workflows/build-apk.yml)，每当推送 `v*` 版本标签（或在 Actions 页面手动触发 `workflow_dispatch`），GitHub Actions 会自动在隔离环境中依次执行：
+  1. `dart run build_runner build --delete-conflicting-outputs`
+  2. `flutter analyze` 与 `flutter test`
+  3. 使用正式签名证书构建 `arm64-v8a` Release APK，并自动发布到 GitHub Releases（附带 SHA-256 校验值）。
 
 ## 本地开发与验证
 

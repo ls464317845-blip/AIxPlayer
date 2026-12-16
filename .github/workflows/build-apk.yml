@@ -1,7 +1,13 @@
 name: Build Android APK
 
 on:
+  push:
+    tags:
+      - 'v*'
   workflow_dispatch:
+
+permissions:
+  contents: write
 
 jobs:
   build-apk:
@@ -25,31 +31,80 @@ jobs:
           channel: stable
           cache: true
 
+      - name: Tune Gradle JVM memory for CI Release R8 build
+        run: |
+          mkdir -p ~/.gradle
+          cat << 'EOF' > ~/.gradle/gradle.properties
+          org.gradle.jvmargs=-Xmx4g -XX:MaxMetaspaceSize=1g
+          kotlin.daemon.jvm.options=-Xmx2g
+          org.gradle.workers.max=4
+          EOF
+
+      - name: Configure Android release signing
+        if: ${{ secrets.ANDROID_KEYSTORE_BASE64 != '' }}
+        env:
+          KEYSTORE_B64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          STORE_PASSWORD: ${{ secrets.ANDROID_STORE_PASSWORD }}
+          KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+        run: |
+          mkdir -p android/keystore
+          echo "$KEYSTORE_B64" | base64 --decode > android/keystore/aixplayer-release.jks
+          printf "storePassword=%s\nkeyPassword=%s\nkeyAlias=%s\nstoreFile=keystore/aixplayer-release.jks\n" \
+            "$STORE_PASSWORD" "$KEY_PASSWORD" "$KEY_ALIAS" > android/key.properties
+
       - name: Install dependencies
         run: flutter pub get
 
       - name: Run build_runner
-        run: dart run build_runner build
+        run: dart run build_runner build --delete-conflicting-outputs
 
       - name: Analyze code
         run: flutter analyze
 
       - name: Run tests
-        run: flutter test
+        run: flutter test --no-pub --concurrency=1
 
-      - name: Build split release APKs
-        run: flutter build apk --release --split-per-abi
+      - name: Build arm64-v8a release APK
+        run: |
+          VERSION_LABEL="${GITHUB_REF_NAME:-dev}"
+          flutter build apk --release --split-per-abi
+          APK_SRC="build/app/outputs/flutter-apk/app-arm64-v8a-release.apk"
+          APK_OUT="AIxPlayer-${VERSION_LABEL}-arm64-v8a.apk"
+          cp "$APK_SRC" "$APK_OUT"
+          sha256sum "$APK_OUT" > "${APK_OUT}.sha256"
+          echo "APK_FILE=$APK_OUT" >> "$GITHUB_ENV"
+          echo "APK_SHA256=$(awk '{print $1}' "${APK_OUT}.sha256")" >> "$GITHUB_ENV"
 
-      - name: Upload arm64-v8a APK
+      - name: Upload arm64-v8a APK artifact
         uses: actions/upload-artifact@v4
         with:
           name: aix-player-arm64-v8a-apk
-          path: build/app/outputs/flutter-apk/app-arm64-v8a-release.apk
+          path: ${{ env.APK_FILE }}
           if-no-files-found: error
 
-      - name: Upload armeabi-v7a APK
-        uses: actions/upload-artifact@v4
-        with:
-          name: aix-player-armeabi-v7a-apk
-          path: build/app/outputs/flutter-apk/app-armeabi-v7a-release.apk
-          if-no-files-found: error
+      - name: Publish GitHub Release on version tag
+        if: startsWith(github.ref, 'refs/tags/v')
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          TAG="${GITHUB_REF_NAME}"
+          NOTES_FILE="release_notes.md"
+          cat << EOF > "$NOTES_FILE"
+          ## AIxPlayer ${TAG}
+
+          ### 📥 安装包下载 (Android)
+          - **\`${APK_FILE}\`**：适用于主流 64 位 Android 手机与平板（\`arm64-v8a\`，Android 7.0+）
+          - **SHA-256**：\`${APK_SHA256}\`
+
+          > 已使用官方 Release 签名证书签名，后续版本可直接覆盖安装升级并保留本地媒体库、标签与书签数据。
+          EOF
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" "$APK_FILE" --clobber
+            gh release edit "$TAG" --notes-file "$NOTES_FILE"
+          else
+            gh release create "$TAG" "$APK_FILE" \
+              --title "AIxPlayer ${TAG}" \
+              --notes-file "$NOTES_FILE" \
+              --generate-notes
+          fi

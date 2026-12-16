@@ -936,26 +936,30 @@ class _FeedPageState extends ConsumerState<FeedPage> {
       );
     }
 
+    final isFeedTabActive = ref.watch(navigationTabProvider) == 0;
     final returnTab = ref.watch(feedReturnTabProvider);
 
     return PopScope(
-      canPop: !_isLandscape &&
-          !_clearScreenMode &&
-          !_isScreenLocked &&
-          returnTab == null,
-      onPopInvokedWithResult: (didPop, _) {
-        if (didPop) return;
-        if (_isScreenLocked) {
-          return;
-        }
-        if (_isLandscape) {
-          _setLandscape(false);
-        } else if (_clearScreenMode) {
-          _setClearScreen(false);
-        } else if (returnTab != null) {
-          ref.read(navigationTabProvider.notifier).returnFromFeed();
-        }
-      },
+      canPop: !isFeedTabActive ||
+          (!_isLandscape &&
+              !_clearScreenMode &&
+              !_isScreenLocked &&
+              returnTab == null),
+      onPopInvokedWithResult: isFeedTabActive
+          ? (didPop, _) {
+              if (didPop) return;
+              if (_isScreenLocked) {
+                return;
+              }
+              if (_isLandscape) {
+                _setLandscape(false);
+              } else if (_clearScreenMode) {
+                _setClearScreen(false);
+              } else if (returnTab != null) {
+                ref.read(navigationTabProvider.notifier).returnFromFeed();
+              }
+            }
+          : null,
       child: Scaffold(
         backgroundColor: Colors.black,
         body: Stack(
