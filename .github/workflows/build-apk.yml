@@ -64,6 +64,11 @@ jobs:
       - name: Install dependencies
         run: flutter pub get
 
+      - name: Patch legacy plugin proguard-android.txt for AGP 9
+        run: |
+          find "${PUB_CACHE:-$HOME/.pub-cache}" -path "*/android/build.gradle*" -exec sed -i \
+            "s/getDefaultProguardFile('proguard-android\.txt')/getDefaultProguardFile('proguard-android-optimize.txt')/g" {} +
+
       - name: Run build_runner
         run: dart run build_runner build --delete-conflicting-outputs
 
@@ -76,7 +81,7 @@ jobs:
       - name: Build arm64-v8a release APK
         run: |
           VERSION_LABEL="${GITHUB_REF_NAME:-dev}"
-          flutter build apk --release --split-per-abi
+          flutter build apk --release --split-per-abi --no-pub
           APK_SRC="build/app/outputs/flutter-apk/app-arm64-v8a-release.apk"
           APK_OUT="AIxPlayer-${VERSION_LABEL}-arm64-v8a.apk"
           cp "$APK_SRC" "$APK_OUT"
