@@ -1,5 +1,7 @@
 # AIxPlayer
 
+[![GitHub Downloads](https://img.shields.io/github/downloads/youppos/AIxPlayer/total)](https://github.com/youppos/AIxPlayer/releases/latest)
+
 开源、隐私优先、跨平台（Android / iOS / 平板 / 桌面 / Web 预览）的本地与局域网 NAS 短视频滑动播放器。支持像刷抖音一样流畅浏览本地文件夹、局域网 SMB / WebDAV、网络订阅与脚本扩展源中的大体积视频，内置 Via 风格视频嗅探浏览器、断点续传下载器、防误删待清理箱、冷热与重复视频瘦身助手、防社死隐私保护及混合 AI 识片/搜片/推荐引擎。
 
 ## 界面演示
