@@ -7,8 +7,6 @@ import 'package:flutter/material.dart';
 import '../../../core/models/media_item.dart';
 import '../../../core/models/source_config.dart';
 import '../../../core/sources/media_source.dart';
-import '../../../core/sources/script/script_media_source.dart';
-import 'script_assistant_sheet.dart';
 
 /// Result returned when the user submits [AddSourceDialog].
 ///
@@ -54,7 +52,6 @@ class _AddSourceDialogState extends State<AddSourceDialog> {
   late final TextEditingController _userCtrl;
   final _passCtrl = TextEditingController();
   late final TextEditingController _domainCtrl;
-  late final TextEditingController _scriptCodeCtrl;
   late final TextEditingController _refererCtrl;
   String _feedFormat = 'auto';
   bool _testing = false;
@@ -115,9 +112,7 @@ class _AddSourceDialogState extends State<AddSourceDialog> {
     _shareCtrl = TextEditingController(text: cfg?.shareName ?? '');
     _userCtrl = TextEditingController(text: cfg?.username ?? '');
     _domainCtrl = TextEditingController(text: cfg?.domain ?? '');
-    final parsedScript = ScriptSourceConfig.fromJsonString(cfg?.extraConfigJson ?? '');
-    _scriptCodeCtrl = TextEditingController(text: parsedScript.scriptCode);
-    var initialReferer = parsedScript.headers['Referer'] ?? '';
+    var initialReferer = '';
     if (cfg?.extraConfigJson.isNotEmpty ?? false) {
       try {
         final decoded = jsonDecode(cfg!.extraConfigJson);
@@ -143,30 +138,8 @@ class _AddSourceDialogState extends State<AddSourceDialog> {
     _userCtrl.dispose();
     _passCtrl.dispose();
     _domainCtrl.dispose();
-    _scriptCodeCtrl.dispose();
     _refererCtrl.dispose();
     super.dispose();
-  }
-
-  Future<void> _pickScriptFile() async {
-    final files = await FilePicker.pickFiles(
-      dialogTitle: '选择 JS 扩展脚本文件',
-      type: FileType.custom,
-      allowedExtensions: const ['js', 'txt'],
-    );
-    if (files.isEmpty || !mounted) return;
-    final picked = files.first;
-    final bytes = await picked.xFile.readAsBytes();
-    if (bytes.isEmpty || !mounted) return;
-    final content = utf8.decode(bytes, allowMalformed: true);
-    setState(() {
-      _scriptCodeCtrl.text = content;
-      if (_nameCtrl.text.trim().isEmpty) {
-        final fileName = picked.name;
-        _nameCtrl.text =
-            fileName.replaceAll(RegExp(r'\.(?:js|txt)$', caseSensitive: false), '');
-      }
-    });
   }
 
   Future<void> _pickLocalDirectory() async {
@@ -284,36 +257,6 @@ class _AddSourceDialogState extends State<AddSourceDialog> {
       return;
     }
 
-    if (_type == MediaSourceType.script) {
-      final code = _scriptCodeCtrl.text.trim();
-      if (code.isEmpty) return;
-      final name = _nameCtrl.text.trim().isEmpty ? 'JS 扩展源' : _nameCtrl.text.trim();
-      final headers = <String, String>{};
-      if (_refererCtrl.text.trim().isNotEmpty) {
-        headers['Referer'] = _refererCtrl.text.trim();
-      }
-      final prevCode = existing != null
-          ? ScriptSourceConfig.fromJsonString(existing.extraConfigJson).scriptCode
-          : '';
-      Navigator.of(context).pop(
-        AddSourceResult(
-          config: SourceConfig(
-            id: sourceId,
-            name: name,
-            type: MediaSourceType.script,
-            rootPath: _pathCtrl.text.trim(),
-            extraConfigJson: ScriptSourceConfig(
-              scriptCode: code,
-              previousScriptCode: prevCode != code ? prevCode : '',
-              headers: headers,
-            ).toJsonString(),
-            createdAt: createdAt,
-          ),
-        ),
-      );
-      return;
-    }
-
     final host = _hostCtrl.text.trim();
     final share = _shareCtrl.text.trim();
     if (host.isEmpty || share.isEmpty) return;
@@ -395,13 +338,6 @@ class _AddSourceDialogState extends State<AddSourceDialog> {
                       onSelected: (_) =>
                           setState(() => _type = MediaSourceType.remoteFeed),
                     ),
-                    if (!kIsWeb)
-                      ChoiceChip(
-                        label: const Text('JS 扩展脚本'),
-                        selected: _type == MediaSourceType.script,
-                        onSelected: (_) =>
-                            setState(() => _type = MediaSourceType.script),
-                      ),
                   ],
                 ),
                 const SizedBox(height: 12),
@@ -472,71 +408,6 @@ class _AddSourceDialogState extends State<AddSourceDialog> {
                     labelText: 'Referer 请求头（可选）',
                     border: OutlineInputBorder(),
                   ),
-                ),
-              ] else if (_type == MediaSourceType.script) ...[
-                TextField(
-                  controller: _pathCtrl,
-                  decoration: const InputDecoration(
-                    labelText: '目标站点参考 URL（可选）',
-                    hintText: 'https://example.com/videos',
-                    border: OutlineInputBorder(),
-                  ),
-                ),
-                const SizedBox(height: 12),
-                TextField(
-                  controller: _scriptCodeCtrl,
-                  maxLines: 6,
-                  decoration: const InputDecoration(
-                    labelText: 'JS 扩展脚本 (需导出 fetchFeed)',
-                    hintText: 'async function fetchFeed(page, category) { ... }',
-                    border: OutlineInputBorder(),
-                  ),
-                ),
-                const SizedBox(height: 10),
-                Wrap(
-                  spacing: 8,
-                  runSpacing: 8,
-                  children: [
-                    OutlinedButton.icon(
-                      onPressed: _pickScriptFile,
-                      icon: const Icon(Icons.upload_file_outlined),
-                      label: const Text('导入 .js 文件'),
-                    ),
-                    OutlinedButton.icon(
-                      onPressed: () async {
-                        final res =
-                            await showModalBottomSheet<ScriptAssistantResult>(
-                          context: context,
-                          isScrollControlled: true,
-                          builder: (_) => ScriptAssistantSheet(
-                            initialUrl: _pathCtrl.text.trim(),
-                            existingScript: _scriptCodeCtrl.text,
-                          ),
-                        );
-                        if (res == null || !mounted) return;
-                        setState(() {
-                          if (res.targetUrl.isNotEmpty) {
-                            _pathCtrl.text = res.targetUrl;
-                          }
-                          if (res.mode == 'remoteFeed') {
-                            _type = MediaSourceType.remoteFeed;
-                            _feedFormat = res.format;
-                          } else {
-                            _scriptCodeCtrl.text = res.scriptCode;
-                          }
-                          if (res.headers['Referer'] != null) {
-                            _refererCtrl.text = res.headers['Referer']!;
-                          }
-                        });
-                      },
-                      icon: const Icon(Icons.auto_awesome),
-                      label: Text(
-                        _scriptCodeCtrl.text.trim().isEmpty
-                            ? 'AI 抓取页面并生成脚本'
-                            : 'AI 修复当前脚本',
-                      ),
-                    ),
-                  ],
                 ),
               ] else if (_type == MediaSourceType.local) ...[
                 Wrap(

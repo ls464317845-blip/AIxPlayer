@@ -13,7 +13,6 @@ import 'favorite_icon_settings_page.dart';
 import 'gesture_settings_page.dart';
 import 'network_cache_settings_page.dart';
 import 'network_feed_settings_page.dart';
-import 'script_engine_settings_page.dart';
 import 'video_fit_settings_page.dart';
 import 'viewing_stats_page.dart';
 
@@ -930,66 +929,6 @@ class _SettingsPageState extends ConsumerState<SettingsPage> {
                             const SizedBox(height: 2),
                             Text(
                               'M3U/JSON 默认请求头与每 ${prefs.networkFeedSettings.autoRefreshHours} 小时刷新',
-                              style: TextStyle(
-                                fontSize: 12,
-                                color: tokens.mutedText,
-                              ),
-                            ),
-                          ],
-                        ),
-                      ),
-                      Icon(
-                        Icons.chevron_right_rounded,
-                        color: tokens.mutedText,
-                      ),
-                    ],
-                  ),
-                ),
-              ),
-              Divider(
-                height: 1,
-                indent: 48,
-                color: tokens.hairlineSeparator,
-              ),
-              InkWell(
-                key: const Key('settings_script_engine_entry'),
-                borderRadius: BorderRadius.circular(14),
-                onTap: () {
-                  Navigator.of(context).push(
-                    MaterialPageRoute<void>(
-                      builder: (_) => const ScriptEngineSettingsPage(),
-                    ),
-                  );
-                },
-                child: Padding(
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: 16,
-                    vertical: 14,
-                  ),
-                  child: Row(
-                    children: [
-                      Icon(
-                        Icons.code_rounded,
-                        size: 20,
-                        color: tokens.mutedText,
-                      ),
-                      const SizedBox(width: 12),
-                      Expanded(
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            const Text(
-                              'JS 扩展脚本引擎设置',
-                              style: TextStyle(
-                                fontSize: 15,
-                                fontWeight: FontWeight.w500,
-                              ),
-                            ),
-                            const SizedBox(height: 2),
-                            Text(
-                              prefs.scriptEngineSettings.enabled
-                                  ? '已启用 QuickJS 沙箱 · 超时 ${prefs.scriptEngineSettings.timeoutSeconds}s'
-                                  : '已关闭脚本沙箱',
                               style: TextStyle(
                                 fontSize: 12,
                                 color: tokens.mutedText,
