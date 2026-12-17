@@ -56,10 +56,104 @@ void main() {
       expect(lastSeek, isNotNull);
       expect(lastSeek!.inSeconds, greaterThan(30));
 
-      // 4. Long press anywhere -> open playback options sheet callback
+      // 4. Long press in center -> open playback options sheet callback
       await tester.longPress(detector);
       await tester.pump();
       expect(menuOpenCount, 1);
+    },
+  );
+
+  testWidgets(
+    'portrait classic mode triggers hold-to-speed on left/right 20% edges and menu in center',
+    (WidgetTester tester) async {
+      var menuOpenCount = 0;
+      var holdSpeedStartCount = 0;
+      var holdSpeedEndCount = 0;
+
+      await tester.pumpWidget(
+        MaterialApp(
+          home: Scaffold(
+            body: SizedBox(
+              width: 360,
+              height: 640,
+              child: SwipeGestureOverlay(
+                isPlaying: true,
+                currentPosition: const Duration(seconds: 10),
+                totalDuration: const Duration(seconds: 120),
+                onTogglePlayPause: () {},
+                onDoubleTapFavorite: () {},
+                onSeek: (_) {},
+                onLongPressMenu: () => menuOpenCount++,
+                onHoldSpeedStart: () => holdSpeedStartCount++,
+                onHoldSpeedEnd: () => holdSpeedEndCount++,
+                child: const ColoredBox(color: Colors.black),
+              ),
+            ),
+          ),
+        ),
+      );
+
+      // Left edge (x=30 <= 72) -> hold speed
+      final leftGesture = await tester.startGesture(const Offset(30, 320));
+      await tester.pump(kLongPressTimeout + const Duration(milliseconds: 50));
+      expect(holdSpeedStartCount, 1);
+      expect(find.byKey(const Key('hold_speed_hud')), findsOneWidget);
+      await leftGesture.up();
+      await tester.pump();
+      expect(holdSpeedEndCount, 1);
+      expect(find.byKey(const Key('hold_speed_hud')), findsNothing);
+      expect(menuOpenCount, 0);
+
+      // Right edge (x=330 >= 288) -> hold speed
+      final rightGesture = await tester.startGesture(const Offset(330, 320));
+      await tester.pump(kLongPressTimeout + const Duration(milliseconds: 50));
+      expect(holdSpeedStartCount, 2);
+      await rightGesture.up();
+      await tester.pump();
+      expect(holdSpeedEndCount, 2);
+      expect(menuOpenCount, 0);
+
+      // Center (x=180) -> open menu
+      await tester.longPressAt(const Offset(180, 320));
+      await tester.pump();
+      expect(menuOpenCount, 1);
+      expect(holdSpeedStartCount, 2);
+    },
+  );
+
+  testWidgets(
+    'landscape classic mode opens menu even when long-pressing side edges',
+    (WidgetTester tester) async {
+      var menuOpenCount = 0;
+      var holdSpeedStartCount = 0;
+
+      await tester.pumpWidget(
+        MaterialApp(
+          home: Scaffold(
+            body: SizedBox(
+              width: 640,
+              height: 360,
+              child: SwipeGestureOverlay(
+                isPlaying: true,
+                isLandscape: true,
+                currentPosition: const Duration(seconds: 10),
+                totalDuration: const Duration(seconds: 120),
+                onTogglePlayPause: () {},
+                onDoubleTapFavorite: () {},
+                onSeek: (_) {},
+                onLongPressMenu: () => menuOpenCount++,
+                onHoldSpeedStart: () => holdSpeedStartCount++,
+                child: const ColoredBox(color: Colors.black),
+              ),
+            ),
+          ),
+        ),
+      );
+
+      await tester.longPressAt(const Offset(30, 180));
+      await tester.pump();
+      expect(menuOpenCount, 1);
+      expect(holdSpeedStartCount, 0);
     },
   );
 }

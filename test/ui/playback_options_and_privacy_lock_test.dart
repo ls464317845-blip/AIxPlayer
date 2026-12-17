@@ -99,14 +99,34 @@ void main() {
       await tester.tap(find.text('Open'));
       await tester.pumpAndSettle();
 
+      final sheetContainer = find.byKey(
+        const Key('playback_options_sheet_container'),
+      );
+      expect(sheetContainer, findsOneWidget);
+      expect(tester.getSize(sheetContainer).height, closeTo(300.0, 0.5));
+
       final switchFinder = find.byType(Switch);
       expect(switchFinder, findsOneWidget);
       expect(tester.widget<Switch>(switchFinder).value, isFalse);
 
+      await tester.ensureVisible(switchFinder);
+      await tester.pumpAndSettle();
       await tester.tap(switchFinder);
       await tester.pumpAndSettle();
 
       expect(tester.widget<Switch>(switchFinder).value, isTrue);
+
+      // Scroll back to top, then pull down via drag handle to dismiss
+      final topRow = find.byIcon(Icons.heart_broken_outlined);
+      await tester.ensureVisible(topRow);
+      await tester.pumpAndSettle();
+      expect(sheetContainer, findsOneWidget);
+      await tester.drag(
+        find.byKey(const Key('playback_options_drag_handle')),
+        const Offset(0, 140),
+      );
+      await tester.pumpAndSettle();
+      expect(sheetContainer, findsNothing);
     },
   );
 

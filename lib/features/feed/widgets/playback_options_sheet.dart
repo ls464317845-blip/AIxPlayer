@@ -1,3 +1,5 @@
+import 'dart:ui';
+
 import 'package:flutter/material.dart';
 
 import '../../../core/l10n/app_localizations.dart';
@@ -39,6 +41,7 @@ Future<void> showPlaybackOptionsSheet({
   return showModalBottomSheet<void>(
     context: context,
     backgroundColor: Colors.transparent,
+    barrierColor: Colors.black.withValues(alpha: 0.25),
     isScrollControlled: true,
     builder: (sheetContext) => _PlaybackOptionsSheet(
       sheetContext: sheetContext,
@@ -68,6 +71,97 @@ Future<void> showPlaybackOptionsSheet({
       onAiEnrichTap: onAiEnrichTap,
     ),
   );
+}
+
+class _SheetPalette {
+  const _SheetPalette({
+    required this.isDark,
+    required this.sheetBg,
+    required this.topBorder,
+    required this.handleColor,
+    required this.cardBg,
+    required this.dividerColor,
+    required this.primaryText,
+    required this.secondaryText,
+    required this.chevronColor,
+    required this.accent,
+    required this.pillBg,
+    required this.pillSelectedBg,
+    required this.pillText,
+    required this.pillSelectedText,
+    required this.switchInactiveTrack,
+    required this.cacheActiveColor,
+    required this.downloadActiveColor,
+    required this.deleteColor,
+  });
+
+  factory _SheetPalette.of(BuildContext context) {
+    final theme = Theme.of(context);
+    final scheme = theme.colorScheme;
+    final isDark = theme.brightness == Brightness.dark;
+    final accent = scheme.primary;
+    if (isDark) {
+      return _SheetPalette(
+        isDark: true,
+        sheetBg: scheme.surface.withValues(alpha: 0.74),
+        topBorder: Colors.white.withValues(alpha: 0.14),
+        handleColor: Colors.white24,
+        cardBg: scheme.surfaceContainerHighest.withValues(alpha: 0.56),
+        dividerColor: Colors.white12,
+        primaryText: scheme.onSurface,
+        secondaryText: scheme.onSurface.withValues(alpha: 0.6),
+        chevronColor: scheme.onSurface.withValues(alpha: 0.38),
+        accent: accent,
+        pillBg: Colors.white.withValues(alpha: 0.08),
+        pillSelectedBg: accent.withValues(alpha: 0.2),
+        pillText: scheme.onSurface.withValues(alpha: 0.75),
+        pillSelectedText: accent,
+        switchInactiveTrack: Colors.white24,
+        cacheActiveColor: Colors.lightGreenAccent,
+        downloadActiveColor: Colors.lightBlueAccent,
+        deleteColor: Colors.orangeAccent,
+      );
+    }
+    return _SheetPalette(
+      isDark: false,
+      sheetBg: scheme.surface.withValues(alpha: 0.80),
+      topBorder: Colors.white.withValues(alpha: 0.65),
+      handleColor: Colors.black.withValues(alpha: 0.18),
+      cardBg: Colors.white.withValues(alpha: 0.74),
+      dividerColor: Colors.black.withValues(alpha: 0.08),
+      primaryText: scheme.onSurface,
+      secondaryText: scheme.onSurface.withValues(alpha: 0.62),
+      chevronColor: scheme.onSurface.withValues(alpha: 0.38),
+      accent: accent,
+      pillBg: Colors.black.withValues(alpha: 0.05),
+      pillSelectedBg: accent.withValues(alpha: 0.14),
+      pillText: scheme.onSurface.withValues(alpha: 0.75),
+      pillSelectedText: accent,
+      switchInactiveTrack: Colors.black.withValues(alpha: 0.18),
+      cacheActiveColor: Colors.green.shade600,
+      downloadActiveColor: Colors.blue.shade600,
+      deleteColor: Colors.deepOrange.shade500,
+    );
+  }
+
+  final bool isDark;
+  final Color sheetBg;
+  final Color topBorder;
+  final Color handleColor;
+  final Color cardBg;
+  final Color dividerColor;
+  final Color primaryText;
+  final Color secondaryText;
+  final Color chevronColor;
+  final Color accent;
+  final Color pillBg;
+  final Color pillSelectedBg;
+  final Color pillText;
+  final Color pillSelectedText;
+  final Color switchInactiveTrack;
+  final Color cacheActiveColor;
+  final Color downloadActiveColor;
+  final Color deleteColor;
 }
 
 class _PlaybackOptionsSheet extends StatefulWidget {
@@ -129,7 +223,8 @@ class _PlaybackOptionsSheet extends StatefulWidget {
   State<_PlaybackOptionsSheet> createState() => _PlaybackOptionsSheetState();
 }
 
-class _PlaybackOptionsSheetState extends State<_PlaybackOptionsSheet> {
+class _PlaybackOptionsSheetState extends State<_PlaybackOptionsSheet>
+    with SingleTickerProviderStateMixin {
   late double _selectedRate;
   late FeedPlaybackMode _selectedMode;
   late bool _audioOnly;
@@ -137,14 +232,15 @@ class _PlaybackOptionsSheetState extends State<_PlaybackOptionsSheet> {
   late bool _autoPlay;
   VideoFitMode? _selectedFit;
   final ScrollController _scrollCtrl = ScrollController();
-  double? _dragStartY;
-  bool _dismissTriggered = false;
+  late final AnimationController _snapBackCtrl;
+  Animation<double>? _snapBackAnim;
 
-  @override
-  void dispose() {
-    _scrollCtrl.dispose();
-    super.dispose();
-  }
+  double _dragOffset = 0;
+  double? _lastPointerY;
+  DateTime? _lastPointerTime;
+  double _lastVelocityY = 0;
+  bool _pullingSheet = false;
+  bool _dismissTriggered = false;
 
   @override
   void initState() {
@@ -155,10 +251,52 @@ class _PlaybackOptionsSheetState extends State<_PlaybackOptionsSheet> {
     _clearScreen = widget.isClearScreen;
     _autoPlay = widget.isAutoPlayNext;
     _selectedFit = widget.currentFit;
+    _snapBackCtrl = AnimationController(
+      vsync: this,
+      duration: const Duration(milliseconds: 220),
+    )..addListener(() {
+        if (_snapBackAnim != null && mounted) {
+          setState(() => _dragOffset = _snapBackAnim!.value);
+        }
+      });
+  }
+
+  @override
+  void dispose() {
+    _snapBackCtrl.dispose();
+    _scrollCtrl.dispose();
+    super.dispose();
+  }
+
+  void _animateSnapBack() {
+    if (_dragOffset <= 0) return;
+    _snapBackAnim = Tween<double>(begin: _dragOffset, end: 0).animate(
+      CurvedAnimation(parent: _snapBackCtrl, curve: Curves.easeOutCubic),
+    );
+    _snapBackCtrl.forward(from: 0);
+  }
+
+  void _finishDrag(double sheetHeight) {
+    if (_dismissTriggered) return;
+    final shouldDismiss =
+        _dragOffset > sheetHeight * 0.24 || _lastVelocityY > 650;
+    _pullingSheet = false;
+    _lastPointerY = null;
+    _lastPointerTime = null;
+    _lastVelocityY = 0;
+    if (shouldDismiss) {
+      _dismissTriggered = true;
+      Navigator.of(widget.sheetContext).pop();
+    } else {
+      _animateSnapBack();
+    }
   }
 
   @override
   Widget build(BuildContext context) {
+    final palette = _SheetPalette.of(context);
+    final screenHeight = MediaQuery.sizeOf(context).height;
+    final sheetHeight = screenHeight * 0.5;
     final bottomInset = MediaQuery.viewPaddingOf(context).bottom;
     final l10n = AppLocalizations.of(context);
     final tagsPreview = widget.currentTags.isEmpty
@@ -166,50 +304,112 @@ class _PlaybackOptionsSheetState extends State<_PlaybackOptionsSheet> {
         : widget.currentTags.length <= 2
             ? widget.currentTags.map((t) => '#$t').join(' ')
             : '${widget.currentTags.take(2).map((t) => '#$t').join(' ')} +${widget.currentTags.length - 2}';
-    return Listener(
-      onPointerDown: (event) {
-        _dragStartY = event.position.dy;
-        _dismissTriggered = false;
-      },
-      onPointerMove: (event) {
-        if (_dismissTriggered || _dragStartY == null) return;
-        final atTop = !_scrollCtrl.hasClients || _scrollCtrl.offset <= 1.0;
-        if (!atTop) {
-          _dragStartY = null;
-          return;
-        }
-        if (event.position.dy - _dragStartY! > 90) {
-          _dismissTriggered = true;
-          Navigator.of(widget.sheetContext).pop();
-        }
-      },
-      onPointerUp: (_) => _dragStartY = null,
-      onPointerCancel: (_) => _dragStartY = null,
-      child: Container(
-        decoration: const BoxDecoration(
-          color: Color(0xFF1A1A1D),
-          borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
-        ),
-        padding: EdgeInsets.fromLTRB(16, 10, 16, 16 + bottomInset),
-        child: SingleChildScrollView(
-          controller: _scrollCtrl,
-          physics: const ClampingScrollPhysics(),
-          child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            // Drag handle
-            Container(
-              width: 38,
-              height: 4,
-              margin: const EdgeInsets.only(bottom: 14),
+    return Transform.translate(
+      offset: Offset(0, _dragOffset),
+      child: Listener(
+        onPointerDown: (event) {
+          _snapBackCtrl.stop();
+          _lastPointerY = event.position.dy;
+          _lastPointerTime = DateTime.now();
+          _lastVelocityY = 0;
+          _pullingSheet = false;
+          _dismissTriggered = false;
+        },
+        onPointerMove: (event) {
+          if (_dismissTriggered) return;
+          final prevY = _lastPointerY;
+          final prevTime = _lastPointerTime;
+          final now = DateTime.now();
+          _lastPointerY = event.position.dy;
+          _lastPointerTime = now;
+          if (prevY == null) return;
+          final dy = event.position.dy - prevY;
+          if (prevTime != null) {
+            final dtMs = now.difference(prevTime).inMilliseconds;
+            if (dtMs > 0) {
+              _lastVelocityY = (dy / dtMs) * 1000;
+            }
+          }
+          final atTop = !_scrollCtrl.hasClients || _scrollCtrl.offset <= 0.5;
+          if (!_pullingSheet) {
+            if (atTop && dy > 0) {
+              _pullingSheet = true;
+            } else {
+              return;
+            }
+          }
+          final nextOffset = (_dragOffset + dy).clamp(0.0, sheetHeight);
+          if (nextOffset == 0 && dy < 0) {
+            _pullingSheet = false;
+          }
+          setState(() => _dragOffset = nextOffset);
+        },
+        onPointerUp: (_) => _finishDrag(sheetHeight),
+        onPointerCancel: (_) => _finishDrag(sheetHeight),
+        child: ClipRRect(
+          borderRadius: const BorderRadius.vertical(top: Radius.circular(20)),
+          child: BackdropFilter(
+            filter: ImageFilter.blur(sigmaX: 26, sigmaY: 26),
+            child: Container(
+              key: const Key('playback_options_sheet_container'),
+              height: sheetHeight,
               decoration: BoxDecoration(
-                color: Colors.white24,
-                borderRadius: BorderRadius.circular(2),
+                color: palette.sheetBg,
+                borderRadius:
+                    const BorderRadius.vertical(top: Radius.circular(20)),
+                border: Border(
+                  top: BorderSide(
+                    color: palette.topBorder,
+                    width: 0.9,
+                  ),
+                ),
               ),
-            ),
+              padding: const EdgeInsets.fromLTRB(16, 10, 16, 0),
+          child: Column(
+            children: [
+              // Fixed drag handle at the top of the half-screen sheet
+              GestureDetector(
+                behavior: HitTestBehavior.opaque,
+                onVerticalDragUpdate: (details) {
+                  if (_dismissTriggered) return;
+                  _snapBackCtrl.stop();
+                  final nextOffset = (_dragOffset + details.delta.dy)
+                      .clamp(0.0, sheetHeight);
+                  setState(() => _dragOffset = nextOffset);
+                },
+                onVerticalDragEnd: (details) {
+                  _lastVelocityY = details.velocity.pixelsPerSecond.dy;
+                  _finishDrag(sheetHeight);
+                },
+                child: Padding(
+                  padding: const EdgeInsets.only(top: 2, bottom: 12),
+                  child: Center(
+                    child: Container(
+                      key: const Key('playback_options_drag_handle'),
+                      width: 38,
+                      height: 4,
+                      decoration: BoxDecoration(
+                        color: palette.handleColor,
+                        borderRadius: BorderRadius.circular(2),
+                      ),
+                    ),
+                  ),
+                ),
+              ),
+              Expanded(
+                child: SingleChildScrollView(
+                  key: const Key('playback_options_scroll_view'),
+                  controller: _scrollCtrl,
+                  physics: _pullingSheet && _dragOffset > 0
+                      ? const NeverScrollableScrollPhysics()
+                      : const ClampingScrollPhysics(),
+                  padding: EdgeInsets.only(bottom: 16 + bottomInset),
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
             // Top quick action card: not interested, tags, delete / trash
             Material(
-              color: const Color(0xFF28282D),
+              color: palette.cardBg,
               borderRadius: BorderRadius.circular(14),
               clipBehavior: Clip.antiAlias,
               child: Column(
@@ -226,7 +426,7 @@ class _PlaybackOptionsSheetState extends State<_PlaybackOptionsSheet> {
                       widget.onToggleDislikeTap();
                     },
                   ),
-                  const Divider(height: 1, color: Colors.white12),
+                  Divider(height: 1, color: palette.dividerColor),
                   _SheetActionRow(
                     icon: Icons.label_outline_rounded,
                     title: l10n.manageTags,
@@ -237,11 +437,11 @@ class _PlaybackOptionsSheetState extends State<_PlaybackOptionsSheet> {
                     },
                   ),
                   if (widget.onAiEnrichTap != null) ...[
-                    const Divider(height: 1, color: Colors.white12),
+                    Divider(height: 1, color: palette.dividerColor),
                     _SheetActionRow(
                       key: const Key('playback_options_ai_enrich'),
                       icon: Icons.auto_awesome_outlined,
-                      iconColor: const Color(0xFF00E5D4),
+                      iconColor: palette.accent,
                       title: 'AI 识片 / 刮削打标',
                       onTap: () {
                         Navigator.of(widget.sheetContext).pop();
@@ -253,14 +453,14 @@ class _PlaybackOptionsSheetState extends State<_PlaybackOptionsSheet> {
                       widget.onToggleNetworkCacheTap != null &&
                       widget.isNetworkDownloaded != true &&
                       !widget.isNetworkDownloading) ...[
-                    const Divider(height: 1, color: Colors.white12),
+                    Divider(height: 1, color: palette.dividerColor),
                     _SheetActionRow(
                       key: const Key('playback_options_network_cache'),
                       icon: widget.isNetworkCached!
                           ? Icons.cloud_done_rounded
                           : Icons.cloud_download_outlined,
                       iconColor: widget.isNetworkCached!
-                          ? Colors.lightGreenAccent
+                          ? palette.cacheActiveColor
                           : null,
                       title: widget.isNetworkCached!
                           ? '已缓存到本地 · 删除缓存'
@@ -275,7 +475,7 @@ class _PlaybackOptionsSheetState extends State<_PlaybackOptionsSheet> {
                   ],
                   if (widget.isNetworkDownloaded != null &&
                       widget.onDownloadToLocalTap != null) ...[
-                    const Divider(height: 1, color: Colors.white12),
+                    Divider(height: 1, color: palette.dividerColor),
                     _SheetActionRow(
                       key: const Key('playback_options_network_download'),
                       icon: widget.isNetworkDownloaded!
@@ -285,7 +485,7 @@ class _PlaybackOptionsSheetState extends State<_PlaybackOptionsSheet> {
                               : Icons.save_alt_rounded),
                       iconColor: widget.isNetworkDownloaded! ||
                               widget.isNetworkDownloading
-                          ? Colors.lightBlueAccent
+                          ? palette.downloadActiveColor
                           : null,
                       title: widget.isNetworkDownloaded!
                           ? '已永久下载到相册'
@@ -307,10 +507,10 @@ class _PlaybackOptionsSheetState extends State<_PlaybackOptionsSheet> {
                       },
                     ),
                   ],
-                  const Divider(height: 1, color: Colors.white12),
+                  Divider(height: 1, color: palette.dividerColor),
                   _SheetActionRow(
                     icon: Icons.delete_outline_rounded,
-                    iconColor: Colors.orangeAccent,
+                    iconColor: palette.deleteColor,
                     title: l10n.cleanupToTrash,
                     onTap: () {
                       Navigator.of(widget.sheetContext).pop();
@@ -324,79 +524,97 @@ class _PlaybackOptionsSheetState extends State<_PlaybackOptionsSheet> {
             // Main settings card
             Container(
               decoration: BoxDecoration(
-                color: const Color(0xFF28282D),
+                color: palette.cardBg,
                 borderRadius: BorderRadius.circular(14),
               ),
               child: Column(
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  // Speed selector row
+                  // Compact Douyin-style single-line speed selector row
                   Padding(
-                    padding: const EdgeInsets.fromLTRB(16, 14, 16, 12),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
+                    padding: const EdgeInsets.fromLTRB(16, 12, 16, 12),
+                    child: Row(
                       children: [
-                        const Row(
-                          children: [
-                            Icon(
-                              Icons.fast_forward_rounded,
-                              color: Colors.white,
-                              size: 20,
-                            ),
-                            SizedBox(width: 10),
-                            Text(
-                              '倍速',
-                              style: TextStyle(
-                                color: Colors.white,
-                                fontSize: 15,
-                                fontWeight: FontWeight.w500,
-                              ),
-                            ),
-                          ],
+                        Icon(
+                          Icons.fast_forward_rounded,
+                          color: palette.primaryText,
+                          size: 20,
                         ),
-                        const SizedBox(height: 10),
-                        SingleChildScrollView(
-                          scrollDirection: Axis.horizontal,
-                          child: Row(
-                            children: [
-                              for (final rate in kPlaybackSpeedOptions)
-                                Padding(
-                                  padding: const EdgeInsets.only(right: 8),
-                                  child: _SheetOptionPill(
-                                    label: '${rate}x',
-                                    selected:
-                                        (_selectedRate - rate).abs() < 0.05,
-                                    onTap: () {
-                                      setState(() => _selectedRate = rate);
-                                      widget.onSelectRate(rate);
-                                    },
+                        const SizedBox(width: 10),
+                        Text(
+                          '倍速',
+                          style: TextStyle(
+                            color: palette.primaryText,
+                            fontSize: 15,
+                            fontWeight: FontWeight.w500,
+                          ),
+                        ),
+                        const SizedBox(width: 14),
+                        Expanded(
+                          child: SingleChildScrollView(
+                            scrollDirection: Axis.horizontal,
+                            child: Row(
+                              children: [
+                                for (final rate in kPlaybackSpeedOptions)
+                                  Padding(
+                                    padding: const EdgeInsets.only(right: 4),
+                                    child: InkWell(
+                                      borderRadius: BorderRadius.circular(14),
+                                      onTap: () {
+                                        setState(() => _selectedRate = rate);
+                                        widget.onSelectRate(rate);
+                                      },
+                                      child: Padding(
+                                        padding: const EdgeInsets.symmetric(
+                                          horizontal: 8,
+                                          vertical: 4,
+                                        ),
+                                        child: Text(
+                                          rate == rate.roundToDouble()
+                                              ? rate.toStringAsFixed(1)
+                                              : rate.toString(),
+                                          style: TextStyle(
+                                            color: (_selectedRate - rate).abs() <
+                                                    0.05
+                                                ? palette.accent
+                                                : palette.pillText,
+                                            fontSize: 14,
+                                            fontWeight:
+                                                (_selectedRate - rate).abs() <
+                                                        0.05
+                                                    ? FontWeight.w700
+                                                    : FontWeight.w500,
+                                          ),
+                                        ),
+                                      ),
+                                    ),
                                   ),
-                                ),
-                            ],
+                              ],
+                            ),
                           ),
                         ),
                       ],
                     ),
                   ),
-                  const Divider(height: 1, color: Colors.white12),
+                  Divider(height: 1, color: palette.dividerColor),
                   if (widget.onSelectFit != null && _selectedFit != null) ...[
                     Padding(
                       padding: const EdgeInsets.fromLTRB(16, 12, 16, 12),
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          const Row(
+                          Row(
                             children: [
                               Icon(
                                 Icons.aspect_ratio_rounded,
-                                color: Colors.white,
+                                color: palette.primaryText,
                                 size: 20,
                               ),
-                              SizedBox(width: 10),
+                              const SizedBox(width: 10),
                               Text(
                                 '画面比例',
                                 style: TextStyle(
-                                  color: Colors.white,
+                                  color: palette.primaryText,
                                   fontSize: 15,
                                   fontWeight: FontWeight.w500,
                                 ),
@@ -426,7 +644,7 @@ class _PlaybackOptionsSheetState extends State<_PlaybackOptionsSheet> {
                         ],
                       ),
                     ),
-                    const Divider(height: 1, color: Colors.white12),
+                    Divider(height: 1, color: palette.dividerColor),
                   ],
                   // Playback mode selector row
                   Padding(
@@ -434,18 +652,18 @@ class _PlaybackOptionsSheetState extends State<_PlaybackOptionsSheet> {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        const Row(
+                        Row(
                           children: [
                             Icon(
                               Icons.repeat_rounded,
-                              color: Colors.white,
+                              color: palette.primaryText,
                               size: 20,
                             ),
-                            SizedBox(width: 10),
+                            const SizedBox(width: 10),
                             Text(
                               '播放顺序',
                               style: TextStyle(
-                                color: Colors.white,
+                                color: palette.primaryText,
                                 fontSize: 15,
                                 fontWeight: FontWeight.w500,
                               ),
@@ -471,7 +689,7 @@ class _PlaybackOptionsSheetState extends State<_PlaybackOptionsSheet> {
                       ],
                     ),
                   ),
-                  const Divider(height: 1, color: Colors.white12),
+                  Divider(height: 1, color: palette.dividerColor),
                   // Auto-play next video toggle
                   _SheetSwitchRow(
                     icon: Icons.skip_next_rounded,
@@ -483,7 +701,7 @@ class _PlaybackOptionsSheetState extends State<_PlaybackOptionsSheet> {
                       widget.onToggleAutoPlayNext(v);
                     },
                   ),
-                  const Divider(height: 1, color: Colors.white12),
+                  Divider(height: 1, color: palette.dividerColor),
                   // System wireless cast
                   _SheetActionRow(
                     icon: Icons.cast_rounded,
@@ -494,7 +712,7 @@ class _PlaybackOptionsSheetState extends State<_PlaybackOptionsSheet> {
                       widget.onCastTap();
                     },
                   ),
-                  const Divider(height: 1, color: Colors.white12),
+                  Divider(height: 1, color: palette.dividerColor),
                   // Audio-only background mode
                   _SheetActionRow(
                     icon: Icons.headphones_rounded,
@@ -508,7 +726,7 @@ class _PlaybackOptionsSheetState extends State<_PlaybackOptionsSheet> {
                       widget.onToggleAudioOnly(next);
                     },
                   ),
-                  const Divider(height: 1, color: Colors.white12),
+                  Divider(height: 1, color: palette.dividerColor),
                   // Clear screen mode
                   _SheetActionRow(
                     icon: Icons.crop_free_rounded,
@@ -525,10 +743,16 @@ class _PlaybackOptionsSheetState extends State<_PlaybackOptionsSheet> {
                 ],
               ),
             ),
-          ],
+                    ],
+                  ),
+                ),
+              ),
+            ],
+          ),
+        ),
+          ),
         ),
       ),
-    ),
     );
   }
 }
@@ -550,6 +774,7 @@ class _SheetSwitchRow extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final palette = _SheetPalette.of(context);
     return InkWell(
       onTap: () => onChanged(!value),
       child: Padding(
@@ -558,7 +783,7 @@ class _SheetSwitchRow extends StatelessWidget {
           children: [
             Icon(
               icon,
-              color: value ? const Color(0xFF00E5D4) : Colors.white,
+              color: value ? palette.accent : palette.primaryText,
               size: 21,
             ),
             const SizedBox(width: 12),
@@ -568,8 +793,8 @@ class _SheetSwitchRow extends StatelessWidget {
                 children: [
                   Text(
                     title,
-                    style: const TextStyle(
-                      color: Colors.white,
+                    style: TextStyle(
+                      color: palette.primaryText,
                       fontSize: 15,
                       fontWeight: FontWeight.w500,
                     ),
@@ -577,7 +802,10 @@ class _SheetSwitchRow extends StatelessWidget {
                   const SizedBox(height: 2),
                   Text(
                     subtitle,
-                    style: const TextStyle(color: Colors.white54, fontSize: 12),
+                    style: TextStyle(
+                      color: palette.secondaryText,
+                      fontSize: 12,
+                    ),
                   ),
                 ],
               ),
@@ -585,9 +813,9 @@ class _SheetSwitchRow extends StatelessWidget {
             Switch(
               value: value,
               activeThumbColor: Colors.white,
-              activeTrackColor: const Color(0xFF00C2B3),
-              inactiveThumbColor: Colors.white70,
-              inactiveTrackColor: Colors.white24,
+              activeTrackColor: palette.accent,
+              inactiveThumbColor: Colors.white,
+              inactiveTrackColor: palette.switchInactiveTrack,
               onChanged: onChanged,
             ),
           ],
@@ -610,6 +838,7 @@ class _SheetOptionPill extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final palette = _SheetPalette.of(context);
     return InkWell(
       borderRadius: BorderRadius.circular(18),
       onTap: onTap,
@@ -617,18 +846,16 @@ class _SheetOptionPill extends StatelessWidget {
         duration: const Duration(milliseconds: 140),
         padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
         decoration: BoxDecoration(
-          color: selected
-              ? const Color(0xFF00D1C1).withValues(alpha: 0.2)
-              : Colors.white.withValues(alpha: 0.08),
+          color: selected ? palette.pillSelectedBg : palette.pillBg,
           borderRadius: BorderRadius.circular(18),
           border: Border.all(
-            color: selected ? const Color(0xFF00D1C1) : Colors.transparent,
+            color: selected ? palette.accent : Colors.transparent,
           ),
         ),
         child: Text(
           label,
           style: TextStyle(
-            color: selected ? const Color(0xFF00E5D4) : Colors.white70,
+            color: selected ? palette.pillSelectedText : palette.pillText,
             fontSize: 13,
             fontWeight: selected ? FontWeight.w700 : FontWeight.w500,
           ),
@@ -658,7 +885,8 @@ class _SheetActionRow extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final accent = highlighted ? const Color(0xFF00E5D4) : Colors.white;
+    final palette = _SheetPalette.of(context);
+    final accent = highlighted ? palette.accent : palette.primaryText;
     return InkWell(
       onTap: onTap,
       child: Padding(
@@ -685,17 +913,17 @@ class _SheetActionRow extends StatelessWidget {
                       overflow: TextOverflow.ellipsis,
                       style: TextStyle(
                         color: highlighted
-                            ? const Color(0xFF00E5D4)
-                            : Colors.white54,
+                            ? palette.accent
+                            : palette.secondaryText,
                         fontSize: 12,
                       ),
                     )
                   : const SizedBox.shrink(),
             ),
             const SizedBox(width: 4),
-            const Icon(
+            Icon(
               Icons.chevron_right_rounded,
-              color: Colors.white38,
+              color: palette.chevronColor,
               size: 20,
             ),
           ],

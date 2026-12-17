@@ -1438,6 +1438,7 @@ class _FeedItemSlideState extends State<_FeedItemSlide> {
             currentPosition: currentPos,
             totalDuration: totalDur,
             gesturePreset: widget.gesturePreset,
+            isLandscape: widget.isLandscape,
             longPressSpeed: widget.longPressSpeed,
             onToggleControls: _toggleControlsVisibility,
             onHoldSpeedStart: () =>

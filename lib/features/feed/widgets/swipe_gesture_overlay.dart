@@ -1,4 +1,7 @@
+import 'dart:math' as math;
+
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 
 import '../../../core/providers/app_providers.dart';
 
@@ -21,6 +24,7 @@ class SwipeGestureOverlay extends StatefulWidget {
     required this.onSeek,
     this.onLongPressMenu,
     this.gesturePreset = GesturePreset.classicSwipe,
+    this.isLandscape = false,
     this.longPressSpeed = 2.0,
     this.onToggleControls,
     this.onHoldSpeedStart,
@@ -36,6 +40,7 @@ class SwipeGestureOverlay extends StatefulWidget {
   final ValueChanged<Duration> onSeek;
   final VoidCallback? onLongPressMenu;
   final GesturePreset gesturePreset;
+  final bool isLandscape;
   final double longPressSpeed;
   final VoidCallback? onToggleControls;
   final VoidCallback? onHoldSpeedStart;
@@ -108,6 +113,7 @@ class _SwipeGestureOverlayState extends State<SwipeGestureOverlay> {
     return LayoutBuilder(
       builder: (context, constraints) {
         final width = constraints.maxWidth;
+        final sideZoneWidth = math.min(width * 0.20, 120.0);
         return GestureDetector(
           key: const Key('swipe_gesture_detector'),
           behavior: HitTestBehavior.opaque,
@@ -116,29 +122,36 @@ class _SwipeGestureOverlayState extends State<SwipeGestureOverlay> {
           onHorizontalDragStart: _handleHorizontalDragStart,
           onHorizontalDragUpdate: (d) => _handleHorizontalDragUpdate(d, width),
           onHorizontalDragEnd: _handleHorizontalDragEnd,
-          onLongPress: isDouyin ? null : widget.onLongPressMenu,
-          onLongPressStart: isDouyin
-              ? (_) {
-                  setState(() => _isHoldSpeeding = true);
-                  widget.onHoldSpeedStart?.call();
-                }
-              : null,
-          onLongPressEnd: isDouyin
-              ? (_) {
-                  if (_isHoldSpeeding) {
-                    setState(() => _isHoldSpeeding = false);
-                    widget.onHoldSpeedEnd?.call();
-                  }
-                }
-              : null,
-          onLongPressCancel: isDouyin
-              ? () {
-                  if (_isHoldSpeeding) {
-                    setState(() => _isHoldSpeeding = false);
-                    widget.onHoldSpeedEnd?.call();
-                  }
-                }
-              : null,
+          onLongPressStart: (details) {
+            if (isDouyin) {
+              HapticFeedback.mediumImpact();
+              setState(() => _isHoldSpeeding = true);
+              widget.onHoldSpeedStart?.call();
+              return;
+            }
+            final x = details.localPosition.dx;
+            final inSideZone = !widget.isLandscape &&
+                (x <= sideZoneWidth || x >= width - sideZoneWidth);
+            if (inSideZone && widget.onHoldSpeedStart != null) {
+              HapticFeedback.mediumImpact();
+              setState(() => _isHoldSpeeding = true);
+              widget.onHoldSpeedStart?.call();
+            } else {
+              widget.onLongPressMenu?.call();
+            }
+          },
+          onLongPressEnd: (_) {
+            if (_isHoldSpeeding) {
+              setState(() => _isHoldSpeeding = false);
+              widget.onHoldSpeedEnd?.call();
+            }
+          },
+          onLongPressCancel: () {
+            if (_isHoldSpeeding) {
+              setState(() => _isHoldSpeeding = false);
+              widget.onHoldSpeedEnd?.call();
+            }
+          },
           child: Stack(
             fit: StackFit.expand,
             children: [
