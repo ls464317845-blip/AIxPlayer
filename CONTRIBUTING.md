@@ -1,49 +1,17 @@
 # Contributing to AIxPlayer
 
-Thank you for your interest in contributing to **AIxPlayer**! Whether you are fixing a bug, adding tests, improving iOS/Desktop support, or proofreading translations, your help is appreciated.
+Thank you for your interest in **AIxPlayer**! At this stage, the repository is open for **community testing, bug reports, and feature feedback**.
 
-## Getting Started
+## How to Contribute
 
-1. **Fork & Clone** the repository:
-   ```bash
-   git clone https://github.com/<your-username>/AIxPlayer.git
-   cd AIxPlayer
-   ```
-2. **Install dependencies & generate code**:
-   ```bash
-   flutter pub get
-   dart run build_runner build --delete-conflicting-outputs
-   ```
-3. **Run static analysis & tests** before and after your changes:
-   ```bash
-   flutter analyze
-   flutter test --no-pub --concurrency=1
-   ```
-4. **Quick UI preview** (uses built-in demo data on desktop/web):
-   ```bash
-   flutter run -d chrome
-   ```
-
-## Finding Tasks
-
-- Browse open [`good first issue`](https://github.com/youppos/AIxPlayer/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22) or [`help wanted`](https://github.com/youppos/AIxPlayer/issues?q=is%3Aissue+is%3Aopen+label%3A%22help+wanted%22) issues.
-- Comment on an issue before starting work so maintainers know it's being worked on.
-- Read [AGENTS.md](AGENTS.md) and [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) to understand the project's architecture and conventions.
-
-## Pull Request Guidelines
-
-- Keep PRs focused and scoped to one feature or fix.
-- Ensure `flutter analyze` passes with zero errors and `flutter test --no-pub --concurrency=1` passes.
-- Use clear commit messages (e.g., `feat(...)`, `fix(...)`, `docs(...)`, `test(...)`).
-- By submitting a Pull Request, you agree that your contributions will be licensed under the project's **GNU GPL v3.0** license.
+- **Bug Reports & Feature Requests**: Please open an [Issue](https://github.com/youppos/AIxPlayer/issues) with your device model, Android/iOS version, reproduction steps, and logs/screenshots if available.
+- **Code Pull Requests**: **We are currently not accepting external code Pull Requests**, as the project's licensing and long-term roadmap are still evolving. If you have a fix or idea, please share it in an Issue first so the maintainer can review and implement it directly.
 
 ---
 
-# 参与贡献（中文指南）
+# 参与反馈与贡献（中文指南）
 
-欢迎为 **AIxPlayer** 提交 Issue 或 Pull Request！
+感谢你关注 **AIxPlayer**！现阶段本仓库主要面向**内测体验、Bug 反馈与功能建议**开放。
 
-1. **本地环境准备**：依次运行 `flutter pub get` 和 `dart run build_runner build --delete-conflicting-outputs`。
-2. **代码检查与测试**：提交 PR 前请确保 `flutter analyze` 与 `flutter test --no-pub --concurrency=1` 全部通过。
-3. **认领任务**：可以从 [`good first issue`](https://github.com/youppos/AIxPlayer/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22) 中挑选感兴趣的小任务，在 Issue 下留言认领后再开发。
-4. **开源协议**：所有提交的 PR 默认基于本项目的 **GNU GPL v3.0** 协议开源。
+1. **提交 Bug 与建议**：欢迎直接在 [Issues](https://github.com/youppos/AIxPlayer/issues) 中反馈问题，提交时请尽量附上设备型号、系统版本、复现步骤及截图/日志。
+2. **代码贡献说明（PR）**：由于项目后续商业化与闭源演进规划，**当前暂不接收外部代码 Pull Request（PR）**。如果你有修复思路或新功能想法，欢迎先在 Issue 中留言讨论，由项目作者统一评估并合入。

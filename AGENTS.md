@@ -6,7 +6,7 @@
 
 ## 1. 项目概览 (Project Overview)
 
-- **项目名称 / 品牌**：**AIxPlayer**（Dart 包名 `aix_player`，Android `applicationId` / iOS `Bundle Identifier` 为 `dev.aixplayer.app`，当前版本 `0.1.0+1`）—— 跨平台 Flutter 本地与局域网 NAS（SMB / WebDAV / 订阅 / 脚本）短视频刷片播放器（支持 Android、iOS/iPadOS、Desktop 及 Web 预览）。
+- **项目名称 / 品牌**：**AIxPlayer**（Dart 包名 `aix_player`，Android `applicationId` / iOS `Bundle Identifier` 为 `dev.aixplayer.app`，当前版本 `0.1.2+3`）—— 跨平台 Flutter 本地与局域网 NAS（SMB / WebDAV / 订阅）短视频刷片播放器（支持 Android、iOS/iPadOS、Desktop 及 Web 预览）。
 - **本地路径**：仓库根目录（`<repo_root>`，注：本地文件夹名仍为 `swipe_nas_player`，仓库内品牌、包名与远端均已迁移至 `AIxPlayer`）
 - **GitHub 远端**：`https://github.com/youppos/AIxPlayer.git`（主分支 `main`，首个 Release `v0.1.0`）
 - **真机调试设备**：Android 真机（如 Android 16 / SDK 36，运行 `adb devices` 获取 `<device_id>`）
@@ -46,7 +46,7 @@
 
 ### 2.5 媒体源、内置浏览器、缩略图与 Android 原生桥 (`lib/core/sources/`, `lib/core/browser/`, `lib/core/thumbnails/`, `android/.../MainActivity.kt`)
 - `media_source.dart` / `local_folder_source.dart` / `smb_media_source.dart` / `smb_stream_proxy.dart`：支持全机默认媒体库（`mediastore://all`）、自定义本地文件夹与纯 Dart SMB v2/v3 流式代理。
-- `remote/` & `script/`：新增 `webdav_media_source.dart`（WebDAV 源）、`remote_feed_source.dart`（M3U/M3U8/JSON 订阅源）、`script_media_source.dart` / `script_sandbox.dart` / `script_runtime_factory.dart`（基于 `flutter_js` QuickJS 的扩展脚本沙箱，支持 `.js` 文件导入与 AI 生成/修复）。
+- `remote/`：新增 `webdav_media_source.dart`（WebDAV 源）与 `remote_feed_source.dart`（M3U/M3U8/JSON 订阅源）；（注：原 `script/` 与 `flutter_js` 扩展脚本功能已于 `v0.1.2` 移除）。
 - `lib/core/browser/`：
   - `adblock_filter.dart` / `userscript_manager.dart` / `video_sniffer.dart`：广告域拦截与 CSS 隐藏、Via 用户脚本解析与匹配、JS Hook + 资源监听视频嗅探。
   - `browser_storage.dart` / `browser_persistence.dart`（`_io.dart` / `_web.dart`）：书签（支持 `folder` 分组字段及 Chrome Netscape HTML `<H3>` 文件夹层级导入/导出）、历史记录与最近访问 URL（`browser_last_url_v1`）持久化。
@@ -70,14 +70,14 @@
    - `tag_category_manager_page.dart`：**「分类组 / 标签库」双 Tab 分页**（分类卡默认折叠、批量新建分类与标签、色标与 AI 开关、4 套模板与 AI 生成模板、未分组/空标签筛选与批量移动/合并/清理）。
    - `cache_tasks_page.dart`：独立「下载与缓存任务」页，顶部拆分为 **「下载」**（`Movies/AIxPlayer`，不受自动清理影响）与 **「缓存」**（`network_video_cache/`，支持一键「转为永久下载」）双 Tab，各自支持全部/进行中/已完成筛选、暂停/继续断点续传、取消/删除与直接播放。
    - `widgets/cold_cleanup_sheet.dart`：**「冷门大文件 / 重复视频」双 Tab**，默认 0 预选防误删，支持一键勾选精确重复多余副本，所有移入/清空操作强制二次确认。
-   - `widgets/folder_browser_view.dart` / `widgets/poster_placeholder_cover.dart`（主题自适应纯色几何封面）/ `widgets/add_source_dialog.dart`（支持修改已有网络源）/ `widgets/script_assistant_sheet.dart`（AI 扩展脚本生成与修复助手）。
+   - `widgets/folder_browser_view.dart` / `widgets/poster_placeholder_cover.dart`（主题自适应纯色几何封面）/ `widgets/add_source_dialog.dart`（支持修改已有网络源）。
 3. **内置嗅探浏览器 (`lib/features/browser/in_app_browser_page.dart`)**：
    - **Via 风格布局与菜单**：极简顶部全宽胶囊地址栏（右侧仅保留网页收藏星标）+ 位于全局 Tab 栏上方的 5 键底部工具栏（`后退`/`前进`/`刷新或停止`/`主页`/`菜单≡` 带下载角标），点击 `≡` 弹出 Via 风格底部宫格菜单面板；主页提供居中图标与搜索框、常用站点与我的书签网格。
    - **书签分组与导航体验**：收藏时支持选择/新建分组，书签面板支持按分组筛选与移动分组；`PopScope` 拦截系统返回键逐级后退至主页再退出；`onLoadStart` 与 `onUpdateVisitedHistory` 切页自动清空旧嗅探结果；`shouldOverrideUrlLoading` 自动将 `bilibili://video/...` 转为网页 URL 并拦截非法 App Scheme。
    - **网页视频全屏**：保留网页原生播放器控制栏，进入全屏时自动识别 `<video>` 宽高比决定横屏或竖屏全屏（跨域 `iframe` 放开重力感应自由旋转），并在右下角注入「横竖屏切换」SVG 悬浮按钮。
    - **视频嗅探与下载**：支持实时视频嗅探面板（一键直连播放并由 `openFeedFromTab(2)` 记忆返回浏览器、保存到网络库、后台断点续传下载到 `Movies/AIxPlayer` 并录入本地库）、内联实时下载进度条与重启自动恢复最近访问页面。
 4. **设置、统计与体验配置 (`lib/features/settings/`, `lib/core/theme/`, `lib/core/l10n/`, `lib/core/privacy/`)**：
-   - `settings_page.dart`：5 套 iOS/暗黑主题、100 国语言、高级功能（**默认启动页面**、**进入刷片自动播放**、删除策略、网络缓存设置、网络订阅源 `network_feed_settings_page.dart`、脚本引擎 `script_engine_settings_page.dart`、手势与竖屏自动隐藏延时、画面比例、收藏图标样式）、**观影偏好与时长统计报告**入口、AI 识片配置（Base URL/模型/Key/TMDB Key、`AI 分类与打标策略`及分类管理入口）。
+   - `settings_page.dart`：5 套 iOS/暗黑主题、100 国语言、高级功能（**默认启动页面**、**进入刷片自动播放**、删除策略、网络缓存设置、网络订阅源 `network_feed_settings_page.dart`、手势与竖屏自动隐藏延时、画面比例、收藏图标样式）、**观影偏好与时长统计报告**入口、AI 识片配置（Base URL/模型/Key/TMDB Key、`AI 分类与打标策略`及分类管理入口）。
    - `viewing_stats_page.dart`：估算累计观影时长、完播率、收藏率、偏好分类/标签权重排行、本地/NAS 容量分布与最常重温 Top 5。
    - `network_cache_settings_page.dart` / `gesture_settings_page.dart` / `video_fit_settings_page.dart` / `favorite_icon_settings_page.dart`。
 
@@ -162,15 +162,15 @@ Set-Location <repo_root>
 11. **测试环境密钥与 Release 签名凭据隔离**
     - 本地 `.env.local`、`.agents/rules/local-test-env.md` 以及正式签名文件（`/android/key.properties`、`/android/keystore/`、`*.jks`、`*.keystore`）均已加入 `.gitignore`，严禁将任何测试 API Key 或签名私钥/密码写入 Git 追踪文件或命令行日志。
     - 在 Windows PowerShell 中更新 GitHub Secrets 时务必使用 `gh secret set <NAME> --body $val`，切勿使用 `$val | gh secret set` 管道以免末尾带入 `\r\n` 导致 Linux CI `base64 --decode` 报错。
-12. **AGP 9 + `flutter_js` Kotlin JVM 目标版本对齐**
-    - `flutter_js` 默认以 `1.8` 编译 Kotlin，而 AGP 9 默认 `JavaCompile` 为 `11`，会导致 `:flutter_js:compileDebugKotlin` 报错。已在 `android/build.gradle.kts` 的 `subprojects` 中通过 `afterEvaluate` 将其 `kotlinOptions.jvmTarget` 对齐至 `"11"`，升级或新增旧版 Kotlin 插件时需沿用此方式。
+12. **旧版 Kotlin 插件 JVM 目标版本对齐**
+    - 部分第三方旧版 Android 插件默认以 `1.8` 编译 Kotlin，而 AGP 9 默认 `JavaCompile` 为 `11`。已在 `android/build.gradle.kts` 的 `subprojects` 中通过 `afterEvaluate` 将其 `kotlinOptions.jvmTarget` 对齐至 `"11"`，新增旧版 Kotlin 插件时需沿用此方式。
 13. **网络库非 SMB 源过滤与 `file_picker` v13 契约**
-    - `LibraryScope.network` 查询媒体库与标签时不能写死 `MediaSourceType.smb`，必须覆盖所有 `isNetworkSource`（含 `webdav`、`remoteFeed`、`script`）。
+    - `LibraryScope.network` 查询媒体库与标签时不能写死 `MediaSourceType.smb`，必须覆盖所有 `isNetworkSource`（含 `webdav`、`remoteFeed`）。
     - `file_picker` ^13.6.1 的 `FilePicker.pickFiles(...)` 返回 `List<PlatformFile>` 且无 `withData`/`bytes` 字段，读取文件内容统一使用 `await picked.xFile.readAsBytes()`。
 14. **HLS fMP4（`#EXT-X-MAP`）与容器识别**
     - 部分站点 `.m3u8` 使用 fMP4（`#EXT-X-MAP` + `.m4s` 分片）而非 MPEG-TS；`HlsSegmentStream` 必须解析 `#EXT-X-MAP`（含 `BYTERANGE`）并在首片前拼接 `ftyp`/`moov` 初始化分片，且对 MP4 box（`ftyp`/`styp`/`moov`/`moof` 等）跳过 `0x47` TS 同步头剥离、以 `.mp4`（`video/mp4`）写入 `MediaStore`，否则播放器无法解码。
 15. **新增跨平台桥接文件的 Web 兼容**
-    - `browser_persistence.dart`、`local_video_downloader.dart`、`download_foreground_bridge.dart` 与 `script_runtime_factory.dart` 均采用 `_io.dart` / `_web.dart` 条件导入，切勿在 `lib/features/*` 直接引入 `dart:io` 或 `flutter_js`。
+    - `browser_persistence.dart`、`local_video_downloader.dart` 与 `download_foreground_bridge.dart` 均采用 `_io.dart` / `_web.dart` 条件导入，切勿在 `lib/features/*` 直接引入 `dart:io`。
 16. **`IndexedStack` 内多 Tab 的 `PopScope` 隔离**
     - Flutter 中同一 `ModalRoute` 下所有已挂载的 `PopScope.onPopInvokedWithResult` 在返回事件时都会被触发（即便某个子 Tab 的 `canPop == true`）。`IndexedStack` 内的 Tab 页面若使用 `PopScope`，务必在当前 Tab 未激活时将 `onPopInvokedWithResult` 设为 `null`（已在 `FeedPage` Tab 0、`LibraryPage` Tab 1 与 `InAppBrowserPage` Tab 2 中统一通过 `navigationTabProvider` 隔离），避免后台 Tab 误响应返回操作。
 17. **AGP 9 插件 `proguard-android.txt` 兼容性与 Release R8 约定**
