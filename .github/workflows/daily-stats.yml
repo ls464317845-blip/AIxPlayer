@@ -1,0 +1,56 @@
+name: Daily Repo Stats
+
+on:
+  schedule:
+    # 每天北京时间 23:55 (UTC 15:55) 记录当天累计与增量
+    - cron: '55 15 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update-stats:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout main (scripts)
+        uses: actions/checkout@v4
+        with:
+          path: repo
+
+      - name: Checkout or init stats branch
+        shell: bash
+        run: |
+          mkdir -p stats
+          cd stats
+          git init
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git remote add origin "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git"
+          if git ls-remote --exit-code --heads origin stats >/dev/null 2>&1; then
+            git fetch --depth 1 origin stats
+            git checkout -B stats FETCH_HEAD
+          else
+            git checkout --orphan stats
+          fi
+
+      - name: Collect stats and generate SVG
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+        run: |
+          python3 repo/scripts/update_stats.py \
+            --data stats/history.json \
+            --svg stats/stats_trend.svg
+
+      - name: Commit and push to stats branch
+        shell: bash
+        run: |
+          cd stats
+          git add history.json stats_trend.svg
+          if git diff --cached --quiet; then
+            echo "No changes to commit."
+            exit 0
+          fi
+          git commit -m "chore(stats): update daily star & download trend"
+          git push -u origin stats

@@ -80,6 +80,12 @@
   2. `flutter analyze` 与 `flutter test`
   3. 使用正式签名证书构建 `arm64-v8a` Release APK，并自动发布到 GitHub Releases（附带 SHA-256 校验值）。
 
+## Star 与下载量趋势
+
+<p align="center">
+  <img src="https://raw.githubusercontent.com/youppos/AIxPlayer/stats/stats_trend.svg" alt="Star 与下载量每日趋势" width="100%" />
+</p>
+
 ## 本地开发与验证
 
 ```bash
