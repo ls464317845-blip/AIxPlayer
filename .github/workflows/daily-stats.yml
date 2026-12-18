@@ -41,13 +41,14 @@ jobs:
         run: |
           python3 repo/scripts/update_stats.py \
             --data stats/history.json \
-            --svg stats/stats_trend.svg
+            --stars-svg stats/stars_trend.svg \
+            --downloads-svg stats/downloads_trend.svg
 
       - name: Commit and push to stats branch
         shell: bash
         run: |
           cd stats
-          git add history.json stats_trend.svg
+          git add history.json stars_trend.svg downloads_trend.svg
           if git diff --cached --quiet; then
             echo "No changes to commit."
             exit 0

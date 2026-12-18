@@ -11,6 +11,8 @@
 > **硬盘里囤了几百 G 甚至几个 T 的日韩、国产、欧美小姐姐的视频，却永远在文件夹里吃灰？**
 >
 > **AIxPlayer** 专为“电子仓鼠”与**深夜私人影库**打造——把本地文件夹、局域网 **SMB / WebDAV** 与 **M3U 订阅**变成只属于你自己的「抖音」，上下一划秒开，**0.5x~5.0x 长按快进**找名场面，**AI 自动识片打标 + 语义搜片**帮你想起“那部叫啥来着”。配备**切后台秒高斯模糊、Android `FLAG_SECURE` 防截屏、PIN/指纹锁**与**默认关闭自动播放**防社死设计，内置 **Via 风格嗅探浏览器**与**断点续传下载**，无广告、无遥测，数据只留在你自己的设备里。
+>
+> ⭐️ **如果 AIxPlayer 帮你的硬盘/NAS 焕发了第二春，欢迎点亮右上角 Star 支持作者持续更新！**
 
 ## 界面演示
 
@@ -82,8 +84,12 @@
 
 ## Star 与下载量趋势
 
+| ⭐ Stars 趋势（按天） | ⬇️ 下载量趋势（按天） |
+| :---: | :---: |
+| <img src="https://raw.githubusercontent.com/youppos/AIxPlayer/stats/stars_trend.svg" alt="Star 每日趋势" width="100%" /> | <img src="https://raw.githubusercontent.com/youppos/AIxPlayer/stats/downloads_trend.svg" alt="下载量每日趋势" width="100%" /> |
+
 <p align="center">
-  <img src="https://raw.githubusercontent.com/youppos/AIxPlayer/stats/stats_trend.svg" alt="Star 与下载量每日趋势" width="100%" />
+  觉得好用的话，欢迎在页面右上角点一个免费的 <strong>⭐️ Star</strong>，你的支持是项目持续迭代的最大动力！
 </p>
 
 ## 本地开发与验证

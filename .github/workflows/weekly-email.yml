@@ -1,0 +1,61 @@
+name: Weekly Saturday Report
+
+on:
+  schedule:
+    # 每周六北京时间 10:00 (UTC 02:00) 自动发布周报评论并触发 GitHub 邮件通知
+    - cron: '0 2 * * 6'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  post-weekly-report:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout main (scripts)
+        uses: actions/checkout@v4
+        with:
+          path: repo
+
+      - name: Checkout stats branch (if exists)
+        shell: bash
+        run: |
+          mkdir -p stats
+          cd stats
+          git init
+          git remote add origin "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git"
+          if git ls-remote --exit-code --heads origin stats >/dev/null 2>&1; then
+            git fetch --depth 1 origin stats
+            git checkout -B stats FETCH_HEAD
+          else
+            echo "[]" > history.json
+          fi
+
+      - name: Build weekly Markdown report
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+        run: |
+          python3 repo/scripts/weekly_report.py \
+            --history stats/history.json \
+            --md-out weekly_report.md
+
+      - name: Post report to Weekly Report Issue (triggers GitHub email)
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          TITLE="[Weekly Report] AIxPlayer 每周数据周报"
+          ISSUE_NUM=$(gh issue list --repo "$GH_REPO" --state open --search "\"$TITLE\" in:title" --json number --jq '.[0].number // empty')
+          if [ -z "$ISSUE_NUM" ]; then
+            gh issue create \
+              --repo "$GH_REPO" \
+              --title "$TITLE" \
+              --body-file weekly_report.md
+          else
+            gh issue comment "$ISSUE_NUM" \
+              --repo "$GH_REPO" \
+              --body-file weekly_report.md
+          fi
