@@ -6,7 +6,11 @@
 [![GitHub Downloads](https://img.shields.io/github/downloads/youppos/AIxPlayer/total)](https://github.com/youppos/AIxPlayer/releases/latest)
 [![License: GPL v3](https://img.shields.io/badge/License-GPLv3-blue.svg)](LICENSE)
 
-开源、隐私优先、跨平台（Android / iOS / 平板 / 桌面 / Web 预览）的本地与局域网 NAS 短视频滑动播放器。支持像刷抖音一样流畅浏览本地文件夹、局域网 SMB / WebDAV 与网络订阅源中的大体积视频，内置 Via 风格视频嗅探浏览器、断点续传下载器、防误删待清理箱、冷热与重复视频瘦身助手、防社死隐私保护及混合 AI 识片/搜片/推荐引擎。
+[![Typing SVG](https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=20&duration=3200&pause=1200&color=38BDF8&center=false&vCenter=true&width=720&lines=%E8%AE%A9%E4%BD%A0%E7%9A%84+NAS+%E5%92%8C%E7%A1%AC%E7%9B%98%E4%B8%8D%E5%86%8D%E5%90%83%E7%81%B0%EF%BC%8C%E5%83%8F%E5%88%B7%E6%8A%96%E9%9F%B3%E4%B8%80%E6%A0%B7%E7%9C%8B%E7%89%87;%E5%88%87%E5%90%8E%E5%8F%B0%E7%A7%92%E6%A8%A1%E7%B3%8A+%2B+%E9%98%B2%E6%88%AA%E5%B1%8F+%2B+%E9%BB%98%E8%AE%A4%E4%B8%8D%E8%87%AA%E5%8A%A8%E6%92%AD%E6%94%BE%E9%98%B2%E7%A4%BE%E6%AD%BB;%E6%97%A0%E5%B9%BF%E5%91%8A+%C2%B7+%E6%97%A0%E9%81%A5%E6%B5%8B+%C2%B7+Via+%E5%97%85%E6%8E%A2+%C2%B7+BYOK+AI+%E8%AF%86%E7%89%87%E6%90%9C%E7%89%87)](https://github.com/youppos/AIxPlayer)
+
+> **硬盘里囤了几百 G 甚至几个 T 的日韩、国产、欧美小姐姐的视频，却永远在文件夹里吃灰？**
+>
+> **AIxPlayer** 专为“电子仓鼠”与**深夜私人影库**打造——把本地文件夹、局域网 **SMB / WebDAV** 与 **M3U 订阅**变成只属于你自己的「抖音」，上下一划秒开，**0.5x~5.0x 长按快进**找名场面，**AI 自动识片打标 + 语义搜片**帮你想起“那部叫啥来着”。配备**切后台秒高斯模糊、Android `FLAG_SECURE` 防截屏、PIN/指纹锁**与**默认关闭自动播放**防社死设计，内置 **Via 风格嗅探浏览器**与**断点续传下载**，无广告、无遥测，数据只留在你自己的设备里。
 
 ## 界面演示
 
@@ -14,7 +18,26 @@
 | :---: | :---: | :---: | :---: |
 | <img src="docs/media/feed_swipe.gif" width="200"/> | <img src="docs/media/library.gif" width="200"/> | <img src="docs/media/browser.gif" width="200"/> | <img src="docs/media/settings.gif" width="200"/> |
 
-## 核心特性
+## 核心特性全景
+
+<p align="center">
+  <img src="docs/media/feature_mindmap.svg" alt="AIxPlayer 功能全景思维导图" width="100%" />
+</p>
+
+### 功能速览
+
+| 模块 | 核心亮点 |
+| :--- | :--- |
+| **隐私与防社死** | 无广告无遥测；Keystore/Keychain 加密凭据；切后台高斯模糊遮罩 + `FLAG_SECURE` 防截屏；PIN/指纹解锁；自定义默认启动页（默认关闭自动播放） |
+| **多数据源直连** | 全机 MediaStore + 自定义目录（自动去重）；内置 `127.0.0.1` Token 校验 SMB HTTP `Range` 代理；WebDAV 与 M3U/JSON 订阅 |
+| **抖音式刷片流** | `[prev, current, next]` 3 实例池防 OOM；顺序/列表循环/单片循环/洗牌/AI 智能推荐；单击/双击/进度 HUD/右侧 `0.5x~5.0x` 长按调速/双指缩放 |
+| **嗅探与双轨下载** | Via 风格浏览器（AdBlock + 用户脚本 + 书签分组）；实时嗅探直连或后台下载；`network_video_cache/` 临时缓存与 `Movies/AIxPlayer` 永久下载隔离 |
+| **资源库与瘦身** | 4 种视图布局；「分类组 → 标签」两级体系（4 套模板 + AI 生成）；`.nomedia` 500MB 封面缓存；`.swipe_trash/` 防误删 + 冷门/重复视频清理 |
+| **AI 与三级刮削** | 支持 Ollama / LM Studio / vLLM / Gemini；`.nfo` → TMDB → 多模态 AI 关键帧打标；语义搜片与观影统计报告 |
+| **主题与多端适配** | 5 套 iOS/暗黑主题、100 国语言、自定义收藏图标；手机 4 Tab 磨砂底栏 + 平板/桌面 `NavigationRail` |
+
+<details>
+<summary>点击展开完整技术规格与细节</summary>
 
 - **隐私优先与防社死保护**：
   - 无广告、无遥测、无强制公网上传；SMB / WebDAV 密码、TMDB Key 与 AI Key 均通过系统级 Keystore / Keychain 加密存储。
@@ -41,8 +64,8 @@
   - 兼容 Ollama / LM Studio / vLLM 与 Google AI Studio。
   - **三级刮削流水线**：优先读取 Kodi/Emby/MDCx `.nfo` 与本地海报 → 可选 TMDB 在线刮削 → 回退多模态 AI 关键帧识片与打标（支持严格限定 / 优先已有 / 自由生成 3 种策略）。
   - **✨ AI 跨库语义搜片**（意图解析 + 离线兜底 + 候选重排 + 一键连播）与**观影偏好/时长统计报告**。
-- **精致主题与多语言适配**：
-  - 内置 5 套 iOS / 暗黑精选主题、支持 **100 国语言**、自定义收藏图标，响应式适配手机端 4 Tab 磨砂底部导航栏与平板/桌面端侧边 `NavigationRail`。
+
+</details>
 
 ## 架构说明
 
@@ -68,9 +91,9 @@ flutter test --no-pub --concurrency=1
 flutter run -d chrome
 ```
 
-## 参与贡献
+## 参与反馈
 
-非常欢迎任何形式的贡献（Bug 修复、新平台构建、测试补充、多语言校对或新功能提案）！请先阅读 [CONTRIBUTING.md](CONTRIBUTING.md)，也可以直接查看仓库中的 [`good first issue`](https://github.com/youppos/AIxPlayer/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22) 认领任务。
+非常欢迎提交 Bug 报告、体验反馈、多语言校对或新功能建议！请先阅读 [CONTRIBUTING.md](CONTRIBUTING.md) 并在 [Issues](https://github.com/youppos/AIxPlayer/issues) 中留言。
 
 ## 开源协议与商业授权 / License
 
