@@ -11,6 +11,7 @@ import '../ai/hybrid_recommend_service.dart';
 import '../ai/local_llm_client.dart';
 import '../cache/network_cache_policy.dart';
 import '../cache/network_video_cache.dart';
+import '../config/pro_features.dart';
 import '../database/database_factory.dart';
 import '../metadata/hybrid_metadata_service.dart';
 import '../metadata/tmdb_scraper_client.dart';
@@ -435,6 +436,8 @@ class AppPreferences {
     this.hiddenFolderPaths = const [],
     this.feedSourceMode = FeedSourceMode.all,
     this.feedSelectedSourceIds = const [],
+    this.dailyDownloadDate = '',
+    this.dailyDownloadCount = 0,
   });
 
   final DeleteBehavior deleteBehavior;
@@ -474,6 +477,14 @@ class AppPreferences {
   final List<String> hiddenFolderPaths;
   final FeedSourceMode feedSourceMode;
   final List<String> feedSelectedSourceIds;
+  final String dailyDownloadDate;
+  final int dailyDownloadCount;
+
+  /// Number of browser/stream downloads already started on [date] (defaults to today).
+  int downloadsUsedOn([DateTime? date]) {
+    final todayKey = formatDailyQuotaDateKey(date ?? DateTime.now());
+    return dailyDownloadDate == todayKey ? dailyDownloadCount : 0;
+  }
 
   TagTaxonomy get effectiveTagTaxonomy =>
       tagTaxonomy ?? TagTaxonomy.defaultPreset();
@@ -522,6 +533,8 @@ class AppPreferences {
     List<String>? hiddenFolderPaths,
     FeedSourceMode? feedSourceMode,
     List<String>? feedSelectedSourceIds,
+    String? dailyDownloadDate,
+    int? dailyDownloadCount,
   }) {
     return AppPreferences(
       deleteBehavior: deleteBehavior ?? this.deleteBehavior,
@@ -564,6 +577,8 @@ class AppPreferences {
       feedSourceMode: feedSourceMode ?? this.feedSourceMode,
       feedSelectedSourceIds:
           feedSelectedSourceIds ?? this.feedSelectedSourceIds,
+      dailyDownloadDate: dailyDownloadDate ?? this.dailyDownloadDate,
+      dailyDownloadCount: dailyDownloadCount ?? this.dailyDownloadCount,
     );
   }
 }
@@ -616,6 +631,10 @@ Future<AppPreferences> loadPersistedAppPreferences(
     final savedFeedSourceMode = await vault.readAppPref('feed_source_mode');
     final savedFeedSourceIds =
         await vault.readAppPref('feed_selected_source_ids');
+    final savedDailyDownloadDate =
+        await vault.readAppPref('daily_download_date');
+    final savedDailyDownloadCount =
+        await vault.readAppPref('daily_download_count');
     final hasPin = await vault.hasPin();
 
     List<String> parseStringList(String? raw) {
@@ -750,6 +769,8 @@ Future<AppPreferences> loadPersistedAppPreferences(
               .firstOrNull ??
           prefs.feedSourceMode,
       feedSelectedSourceIds: parseStringList(savedFeedSourceIds),
+      dailyDownloadDate: savedDailyDownloadDate ?? '',
+      dailyDownloadCount: int.tryParse(savedDailyDownloadCount ?? '') ?? 0,
     );
   } catch (_) {
     // Safe no-op in headless widget tests without keystore channels.
@@ -1107,6 +1128,19 @@ class AppPreferencesNotifier extends Notifier<AppPreferences> {
       current.add(norm);
     }
     setHiddenFolderPaths(current);
+  }
+
+  /// Records a new browser/stream download against today's local quota.
+  void recordDailyDownload([DateTime? now]) {
+    final todayKey = formatDailyQuotaDateKey(now ?? DateTime.now());
+    final nextCount =
+        state.dailyDownloadDate == todayKey ? state.dailyDownloadCount + 1 : 1;
+    state = state.copyWith(
+      dailyDownloadDate: todayKey,
+      dailyDownloadCount: nextCount,
+    );
+    unawaited(_savePref('daily_download_date', todayKey));
+    unawaited(_savePref('daily_download_count', nextCount.toString()));
   }
 
   void setFeedSourceMode(FeedSourceMode mode) {

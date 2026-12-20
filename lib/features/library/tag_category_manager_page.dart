@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../core/config/pro_features.dart';
 import '../../core/models/tag_category.dart';
 import '../../core/providers/app_providers.dart';
 import '../../core/storage/media_stats_repository.dart';
@@ -325,6 +326,15 @@ class _TagCategoryManagerPageState extends ConsumerState<TagCategoryManagerPage>
   }
 
   Future<void> _showAiGenerateTemplateDialog() async {
+    if (!ref.read(proEntitlementProvider).canUseAiSuite) {
+      await showProFeatureDialog(
+        context,
+        featureName: 'AI 一键生成分类模板',
+        description:
+            'AI 根据片库内容智能生成分类模板将在 Pro 版本中开放。内置模板与手动分类/标签管理保持免费使用。',
+      );
+      return;
+    }
     final prefs = ref.read(appPreferencesProvider);
     final items = await ref.read(mediaStatsRepositoryProvider).queryLibrary();
     if (!mounted) return;

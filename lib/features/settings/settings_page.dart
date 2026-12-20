@@ -1,10 +1,12 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/ai/local_llm_client.dart';
 import '../../core/cache/network_cache_policy.dart';
+import '../../core/config/pro_features.dart';
 import '../../core/l10n/app_localizations.dart';
 import '../../core/models/media_item.dart';
 import '../../core/models/source_config.dart';
@@ -660,11 +662,28 @@ class _SettingsPageState extends ConsumerState<SettingsPage> {
                         itemBuilder: (context, index) {
                           final preset = AppThemePreset.values[index];
                           final selected = prefs.themePreset == preset;
+                          final isLocked = !ref
+                              .watch(proEntitlementProvider)
+                              .canUseTheme(preset);
                           return _ThemePreviewTile(
                             preset: preset,
                             label: l10n.themeName(preset),
                             selected: selected,
-                            onTap: () => notifier.setThemePreset(preset),
+                            locked: isLocked,
+                            onTap: () {
+                              if (isLocked) {
+                                unawaited(
+                                  showProFeatureDialog(
+                                    context,
+                                    featureName: '${l10n.themeName(preset)} 主题',
+                                    description:
+                                        '免费版内置「iOS 深色 / iOS 浅色 / 极光青」3 套基础主题；其余 7 套精选高颜值主题将在 Pro 版本中开放。',
+                                  ),
+                                );
+                                return;
+                              }
+                              notifier.setThemePreset(preset);
+                            },
                           );
                         },
                       ),
@@ -1276,13 +1295,32 @@ class _SettingsPageState extends ConsumerState<SettingsPage> {
             children: [
               ListTile(
                 leading: const Icon(Icons.analytics_outlined),
-                title: const Text('观影偏好与时长报告'),
+                title: Row(
+                  children: [
+                    const Flexible(child: Text('观影偏好与时长报告')),
+                    if (!ref.watch(proEntitlementProvider).canUseViewingStats) ...[
+                      const SizedBox(width: 6),
+                      const ProBadge(),
+                    ],
+                  ],
+                ),
                 subtitle: Text(
                   '查看累计观影时长、完播率、最爱分类与高频标签排行',
                   style: TextStyle(fontSize: 12, color: tokens.mutedText),
                 ),
                 trailing: const Icon(Icons.chevron_right_rounded),
                 onTap: () {
+                  if (!ref.read(proEntitlementProvider).canUseViewingStats) {
+                    unawaited(
+                      showProFeatureDialog(
+                        context,
+                        featureName: '观影偏好与时长统计报告',
+                        description:
+                            '累计观影时长、偏好排行与片库数据分析报告将在 Pro 版本中开放。',
+                      ),
+                    );
+                    return;
+                  }
                   Navigator.of(context).push(
                     MaterialPageRoute<void>(
                       builder: (_) => const ViewingStatsPage(),
@@ -1427,6 +1465,32 @@ class _SettingsPageState extends ConsumerState<SettingsPage> {
               ),
             ],
           ),
+
+          // 5. Community & Pro Contact
+          const _SettingsSectionHeader('交流群与 Pro 授权'),
+          _GroupedInsetCard(
+            children: [
+              ListTile(
+                key: const Key('settings_copy_qq_group'),
+                leading: const Icon(Icons.forum_outlined),
+                title: const Text('AIxPlayer 官方 QQ 群'),
+                subtitle: Text(
+                  '群号：$kCommunityQqGroup（反馈、交流、获取 Pro 激活码）',
+                  style: TextStyle(fontSize: 12, color: tokens.mutedText),
+                ),
+                trailing: const Icon(Icons.copy_rounded, size: 18),
+                onTap: () {
+                  Clipboard.setData(
+                    const ClipboardData(text: kCommunityQqGroup),
+                  );
+                  showQuickFeedbackSnackBar(
+                    ScaffoldMessenger.of(context),
+                    message: '已复制 QQ 群号：$kCommunityQqGroup',
+                  );
+                },
+              ),
+            ],
+          ),
         ],
       ),
     );
@@ -1482,12 +1546,14 @@ class _ThemePreviewTile extends StatelessWidget {
     required this.label,
     required this.selected,
     required this.onTap,
+    this.locked = false,
   });
 
   final AppThemePreset preset;
   final String label;
   final bool selected;
   final VoidCallback onTap;
+  final bool locked;
 
   @override
   Widget build(BuildContext context) {
@@ -1542,6 +1608,8 @@ class _ThemePreviewTile extends StatelessWidget {
                           size: 14,
                           color: accent,
                         )
+                      else if (locked)
+                        const ProBadge(label: 'PRO')
                       else
                         Icon(
                           preset.isLight

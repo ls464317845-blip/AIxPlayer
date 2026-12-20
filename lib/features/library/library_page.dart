@@ -881,6 +881,15 @@ class _LibraryPageState extends ConsumerState<LibraryPage> {
   }
 
   Future<void> _openColdCleanupAssistant() async {
+    if (!ref.read(proEntitlementProvider).canUseCleanupAndDuplicates) {
+      await showProFeatureDialog(
+        context,
+        featureName: '重复视频检测与硬盘瘦身助手',
+        description:
+            '冷门大文件分析与重复视频指纹查重清理将在 Pro 版本中开放。日常删除与待清理箱回收站保持免费使用。',
+      );
+      return;
+    }
     final repo = ref.read(mediaStatsRepositoryProvider);
     final cutoff = DateTime.now().subtract(const Duration(days: 90));
     final coldItems = await repo.findColdItems(cutoff: cutoff, maxPlayCount: 0);
@@ -978,6 +987,15 @@ class _LibraryPageState extends ConsumerState<LibraryPage> {
   }
 
   Future<void> _openAiSearchSheet() async {
+    if (!ref.read(proEntitlementProvider).canUseAiSuite) {
+      await showProFeatureDialog(
+        context,
+        featureName: 'AI 自然语言语义搜片',
+        description:
+            '跨库 AI 语义搜片与重排将在 Pro 版本中开放。标题关键词搜索与分类/标签筛选均保持免费使用。',
+      );
+      return;
+    }
     await showModalBottomSheet<void>(
       context: context,
       isScrollControlled: true,
@@ -1059,7 +1077,11 @@ class _LibraryPageState extends ConsumerState<LibraryPage> {
         context,
         items: queue,
         initialIndex: index.clamp(0, queue.length - 1),
-      ),
+      ).then((_) {
+        if (mounted) {
+          unawaited(_loadData(silent: true));
+        }
+      }),
     );
   }
 

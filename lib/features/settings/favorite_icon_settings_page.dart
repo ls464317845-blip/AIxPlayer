@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/providers/app_providers.dart';
+import '../../core/config/pro_features.dart';
 import '../../core/theme/app_themes.dart';
 import '../../core/ui/custom_icon_storage.dart';
 import '../../core/ui/quick_snackbar.dart';
@@ -19,6 +20,15 @@ class FavoriteIconSettingsPage extends ConsumerWidget {
     WidgetRef ref,
     AppPreferencesNotifier notifier,
   ) async {
+    if (!ref.read(proEntitlementProvider).canUseCustomFavoriteIcon) {
+      await showProFeatureDialog(
+        context,
+        featureName: '自定义收藏图标',
+        description:
+            '导入本地图片作为收藏图标将在 Pro 版本中开放。内置多种精致图标样式均可免费使用。',
+      );
+      return;
+    }
     if (kIsWeb) {
       showQuickFeedbackSnackBar(
         ScaffoldMessenger.of(context),

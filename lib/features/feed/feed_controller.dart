@@ -536,6 +536,7 @@ class FeedController extends Notifier<FeedState> {
             : old.completionRate,
       ),
     );
+    ref.read(localLibraryRevisionProvider.notifier).bump();
   }
 
   /// Removes an item from the active feed list (after trashing or deleting).

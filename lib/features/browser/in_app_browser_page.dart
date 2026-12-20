@@ -14,6 +14,7 @@ import '../../core/browser/browser_storage.dart';
 import '../../core/browser/userscript_manager.dart';
 import '../../core/browser/video_sniffer.dart';
 import '../../core/cache/network_cache_policy.dart';
+import '../../core/config/pro_features.dart';
 import '../../core/models/media_item.dart';
 import '../../core/models/source_config.dart';
 import '../../core/providers/app_providers.dart';
@@ -471,6 +472,35 @@ class _InAppBrowserPageState extends ConsumerState<InAppBrowserPage> {
   }
 
   Future<void> _downloadToLocalMovies(SniffedVideo video) async {
+    final entitlement = ref.read(proEntitlementProvider);
+    final prefs = ref.read(appPreferencesProvider);
+    final usedToday = prefs.downloadsUsedOn();
+    if (!entitlement.canStartDownload(usedToday)) {
+      final limit = entitlement.dailyDownloadLimit ?? 0;
+      if (!mounted) return;
+      await showDialog<void>(
+        context: context,
+        builder: (ctx) => AlertDialog(
+          title: const Text('今日下载次数已用完'),
+          content: Text(
+            '免费版每日可下载 $limit 次（今日已用 $usedToday/$limit 次），明日 0:00 自动重置。'
+            '嗅探在线播放与收藏到网络库不受次数限制，后续升级 Pro 可解锁无限下载。',
+          ),
+          actions: [
+            FilledButton(
+              onPressed: () => Navigator.of(ctx).pop(),
+              child: const Text('知道了'),
+            ),
+          ],
+        ),
+      );
+      return;
+    }
+
+    if (!entitlement.hasUnlimitedDownloads) {
+      ref.read(appPreferencesProvider.notifier).recordDailyDownload();
+    }
+
     final cache = ref.read(networkVideoCacheProvider);
     final messenger = ScaffoldMessenger.of(context);
     showQuickFeedbackSnackBar(

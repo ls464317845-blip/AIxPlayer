@@ -8,6 +8,7 @@ import 'package:path/path.dart' as p;
 
 import '../../core/browser/hls_downloader.dart';
 import '../../core/cache/network_cache_policy.dart';
+import '../../core/config/pro_features.dart';
 import '../../core/l10n/app_localizations.dart';
 import '../../core/models/media_item.dart';
 import '../../core/player/player_pool_controller.dart';
@@ -515,12 +516,33 @@ class _StandaloneVideoPlayerPageState
         final rate = durMs > 0
             ? (pos.inMilliseconds / durMs).clamp(0.0, 1.0)
             : 0.3;
+        final now = DateTime.now();
+        final idx = _items.indexWhere((e) => e.id == item.id);
+        if (idx != -1 && mounted) {
+          final old = _items[idx];
+          setState(() {
+            _items[idx] = old.copyWith(
+              playCount: old.playCount + 1,
+              lastPlayedAt: now,
+              lastPositionMs: pos.inMilliseconds,
+              completionRate:
+                  rate > old.completionRate ? rate : old.completionRate,
+            );
+          });
+        }
         unawaited(
-          ref.read(mediaStatsRepositoryProvider).recordPlayback(
+          ref
+              .read(mediaStatsRepositoryProvider)
+              .recordPlayback(
                 itemId: item.id,
                 positionMs: pos.inMilliseconds,
                 completionRate: rate,
-              ),
+              )
+              .then((_) {
+            if (mounted) {
+              ref.read(localLibraryRevisionProvider.notifier).bump();
+            }
+          }),
         );
       }
 
@@ -676,6 +698,15 @@ class _StandaloneVideoPlayerPageState
     MediaItem item,
     VideoPlayerHandle? handle,
   ) async {
+    if (!ref.read(proEntitlementProvider).canUseAiSuite) {
+      await showProFeatureDialog(
+        context,
+        featureName: 'AI 识片与自动打标',
+        description:
+            '多模态 AI 关键帧识片与自动打标将在 Pro 版本中开放。手动标签与本地 .nfo 解析均保持免费使用。',
+      );
+      return;
+    }
     final prefs = ref.read(appPreferencesProvider);
     if (!isAiLlmConfigured(prefs.llmConfig)) {
       await showAiNotConfiguredDialog(
@@ -831,7 +862,21 @@ class _StandaloneVideoPlayerPageState
         }
       },
       currentMode: _playbackMode,
-      onSelectMode: (mode) => setState(() => _playbackMode = mode),
+      onSelectMode: (mode) {
+        if (mode == FeedPlaybackMode.smartRecommend &&
+            !ref.read(proEntitlementProvider).canUseAiSuite) {
+          unawaited(
+            showProFeatureDialog(
+              context,
+              featureName: 'AI 智能推荐流',
+              description:
+                  'AI 智能推荐流将在 Pro 版本中开放。当前顺序、列表循环、单片循环与无重复随机播放均免费可用。',
+            ),
+          );
+          return;
+        }
+        setState(() => _playbackMode = mode);
+      },
       isAudioOnly: audioOnly,
       onToggleAudioOnly: (enabled) {
         ref.read(audioOnlyModeProvider.notifier).setAudioOnly(enabled);

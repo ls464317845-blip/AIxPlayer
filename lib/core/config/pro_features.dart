@@ -1,5 +1,10 @@
 import 'package:flutter/foundation.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+
+import '../theme/app_themes.dart';
+import '../ui/quick_snackbar.dart';
 
 /// Master compile-time flag to enable Pro-only features in release builds
 /// (`--dart-define=ENABLE_PRO_FEATURES=true` or via `.env.local`).
@@ -15,6 +20,38 @@ const bool kEnableFolderLockFlag = bool.fromEnvironment(
   defaultValue: kEnableProFeatures,
 );
 
+/// Default daily browser/stream download quota for Free release builds.
+/// Override via `--dart-define=FREE_DAILY_DOWNLOAD_LIMIT=5` (0 disables free downloads).
+const int kFreeDailyDownloadLimit = int.fromEnvironment(
+  'FREE_DAILY_DOWNLOAD_LIMIT',
+  defaultValue: 3,
+);
+
+/// Official community QQ group for feedback, updates, and Pro license requests.
+const String kCommunityQqGroup = String.fromEnvironment(
+  'COMMUNITY_QQ_GROUP',
+  defaultValue: '1080525648',
+);
+
+/// Built-in themes always available in the Free release.
+const Set<AppThemePreset> kFreeThemePresets = {
+  AppThemePreset.iosDark,
+  AppThemePreset.iosLight,
+  AppThemePreset.auroraTeal,
+};
+
+/// Returns `true` when [preset] requires Pro entitlement.
+bool isProThemePreset(AppThemePreset preset) =>
+    !kFreeThemePresets.contains(preset);
+
+/// Formats [date] as a local calendar day key (`YYYY-MM-DD`).
+String formatDailyQuotaDateKey(DateTime date) {
+  final y = date.year.toString().padLeft(4, '0');
+  final m = date.month.toString().padLeft(2, '0');
+  final d = date.day.toString().padLeft(2, '0');
+  return '$y-$m-$d';
+}
+
 /// Centralized Pro feature entitlement snapshot.
 ///
 /// Today this is driven by [kDebugMode] (always enabled on developer debug
@@ -26,6 +63,12 @@ class ProEntitlement {
   const ProEntitlement({
     required this.isPro,
     required this.canUseFolderLock,
+    this.canUseAiSuite = false,
+    this.canUseProThemes = false,
+    this.canUseCustomFavoriteIcon = false,
+    this.canUseCleanupAndDuplicates = false,
+    this.canUseViewingStats = false,
+    this.dailyDownloadLimit,
   });
 
   /// Default runtime entitlement: enabled in Debug builds or when explicitly
@@ -36,24 +79,169 @@ class ProEntitlement {
     return ProEntitlement(
       isPro: unlockedPro,
       canUseFolderLock: unlockedFolderLock,
+      canUseAiSuite: unlockedPro,
+      canUseProThemes: unlockedPro,
+      canUseCustomFavoriteIcon: unlockedPro,
+      canUseCleanupAndDuplicates: unlockedPro,
+      canUseViewingStats: unlockedPro,
+      dailyDownloadLimit: unlockedPro ? null : kFreeDailyDownloadLimit,
     );
   }
 
   /// Convenience preset representing a public Free release build.
-  const ProEntitlement.free()
-      : isPro = false,
-        canUseFolderLock = false;
+  const ProEntitlement.free({
+    this.dailyDownloadLimit = kFreeDailyDownloadLimit,
+  })  : isPro = false,
+        canUseFolderLock = false,
+        canUseAiSuite = false,
+        canUseProThemes = false,
+        canUseCustomFavoriteIcon = false,
+        canUseCleanupAndDuplicates = false,
+        canUseViewingStats = false;
 
   /// Convenience preset representing an unlocked Pro build.
   const ProEntitlement.pro()
       : isPro = true,
-        canUseFolderLock = true;
+        canUseFolderLock = true,
+        canUseAiSuite = true,
+        canUseProThemes = true,
+        canUseCustomFavoriteIcon = true,
+        canUseCleanupAndDuplicates = true,
+        canUseViewingStats = true,
+        dailyDownloadLimit = null;
 
   final bool isPro;
   final bool canUseFolderLock;
+  final bool canUseAiSuite;
+  final bool canUseProThemes;
+  final bool canUseCustomFavoriteIcon;
+  final bool canUseCleanupAndDuplicates;
+  final bool canUseViewingStats;
+
+  /// Maximum number of browser/stream downloads allowed per local calendar day.
+  /// `null` means unlimited (Debug & Pro builds).
+  final int? dailyDownloadLimit;
+
+  bool get hasUnlimitedDownloads => dailyDownloadLimit == null;
+
+  bool canUseTheme(AppThemePreset preset) =>
+      !isProThemePreset(preset) || canUseProThemes;
+
+  /// Returns whether another download is permitted given [usedToday].
+  bool canStartDownload(int usedToday) {
+    final limit = dailyDownloadLimit;
+    if (limit == null) return true;
+    return usedToday < limit;
+  }
+
+  /// Remaining downloads for today (`null` when unlimited).
+  int? remainingDownloads(int usedToday) {
+    final limit = dailyDownloadLimit;
+    if (limit == null) return null;
+    final left = limit - usedToday;
+    return left < 0 ? 0 : left;
+  }
 }
 
 /// Global provider for checking Pro feature access across the UI.
 final proEntitlementProvider = Provider<ProEntitlement>(
   (ref) => ProEntitlement.fromBuildConfig(),
 );
+
+/// Standard compact badge marking a Pro-only entry inside Settings / Menus.
+class ProBadge extends StatelessWidget {
+  const ProBadge({super.key, this.label = 'PRO'});
+
+  final String label;
+
+  @override
+  Widget build(BuildContext context) {
+    final accent = Theme.of(context).colorScheme.primary;
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 1.5),
+      decoration: BoxDecoration(
+        color: accent.withValues(alpha: 0.16),
+        borderRadius: BorderRadius.circular(6),
+        border: Border.all(
+          color: accent.withValues(alpha: 0.45),
+          width: 0.7,
+        ),
+      ),
+      child: Text(
+        label,
+        style: TextStyle(
+          fontSize: 9.5,
+          fontWeight: FontWeight.w800,
+          letterSpacing: 0.5,
+          color: accent,
+        ),
+      ),
+    );
+  }
+}
+
+/// Unified dialog shown when a Free build user taps a Pro-gated feature.
+Future<void> showProFeatureDialog(
+  BuildContext context, {
+  required String featureName,
+  String? description,
+}) {
+  final messenger = ScaffoldMessenger.maybeOf(context);
+  return showDialog<void>(
+    context: context,
+    builder: (ctx) => AlertDialog(
+      title: Row(
+        children: [
+          const Icon(Icons.workspace_premium_rounded, color: Colors.amber),
+          const SizedBox(width: 8),
+          Expanded(child: Text('$featureName（Pro 功能）')),
+        ],
+      ),
+      content: SingleChildScrollView(
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(
+              description ??
+                  '「$featureName」为 Pro 专属功能。基础播放、手动标签、本地 .nfo 解析、基础主题与每日 3 次嗅探下载均保持免费使用。',
+            ),
+            const SizedBox(height: 12),
+            const Text(
+              '早鸟永久买断（限前 500 名）：\n'
+              '· 1~50 名 ¥5.9 ｜ 51~100 名 ¥9.9\n'
+              '· 101~300 名 ¥14.9 ｜ 301~500 名 ¥19.9\n'
+              '· 500 名后恢复 ¥24.9',
+              style: TextStyle(fontSize: 12.5, height: 1.45),
+            ),
+            const SizedBox(height: 10),
+            Text(
+              '联系获取激活码：\n'
+              'QQ 交流群：$kCommunityQqGroup',
+              style: const TextStyle(fontSize: 12.5, height: 1.45),
+            ),
+          ],
+        ),
+      ),
+      actions: [
+        TextButton(
+          onPressed: () {
+            Clipboard.setData(const ClipboardData(text: kCommunityQqGroup));
+            Navigator.of(ctx).pop();
+            if (messenger != null) {
+              showQuickFeedbackSnackBar(
+                messenger,
+                message: '已复制 QQ 群号：$kCommunityQqGroup',
+              );
+            }
+          },
+          child: const Text('复制 QQ 群'),
+        ),
+        FilledButton(
+          onPressed: () => Navigator.of(ctx).pop(),
+          child: const Text('知道了'),
+        ),
+      ],
+    ),
+  );
+}
