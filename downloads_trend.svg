@@ -24,12 +24,12 @@
 
   <!-- Header -->
   <text x="26" y="38" class="font-base title">Releases 下载量每日趋势</text>
-  <text x="26" y="58" class="font-base subtitle">2026-12-18 ~ 2026-12-20 · 最近 2 天</text>
+  <text x="26" y="58" class="font-base subtitle">2026-12-18 ~ 2026-12-21 · 最近 3 天</text>
 
   <!-- Summary Pill -->
   <rect x="410" y="22" width="164" height="36" rx="10" fill="#131C33" stroke="#38BDF8" stroke-opacity="0.55" stroke-width="1.2"/>
   <circle cx="428" cy="40" r="4.5" fill="#38BDF8"/>
-  <text x="440" y="44.5" class="font-base pill-text">156 (+87 今日)</text>
+  <text x="440" y="44.5" class="font-base pill-text">21 (-135 今日)</text>
 
   <!-- Y Axis Title -->
   <text x="48" y="84" text-anchor="end" class="font-base axis-title">次数</text>
@@ -38,13 +38,14 @@
   <line x1="58" y1="288.0" x2="572" y2="288.0" stroke="#334155" stroke-width="1.2"/><text x="48" y="292.0" text-anchor="end" class="font-base axis-y">0</text><line x1="58" y1="240.0" x2="572" y2="240.0" stroke="#1E293B" stroke-width="1" stroke-dasharray="4 4"/><text x="48" y="244.0" text-anchor="end" class="font-base axis-y">50</text><line x1="58" y1="192.0" x2="572" y2="192.0" stroke="#1E293B" stroke-width="1" stroke-dasharray="4 4"/><text x="48" y="196.0" text-anchor="end" class="font-base axis-y">100</text><line x1="58" y1="144.0" x2="572" y2="144.0" stroke="#1E293B" stroke-width="1" stroke-dasharray="4 4"/><text x="48" y="148.0" text-anchor="end" class="font-base axis-y">150</text><line x1="58" y1="96.0" x2="572" y2="96.0" stroke="#1E293B" stroke-width="1" stroke-dasharray="4 4"/><text x="48" y="100.0" text-anchor="end" class="font-base axis-y">200</text>
 
   <!-- Data -->
-  <path d="M 58.0 288.0 L 58.0 221.8 L 572.0 138.2 L 572.0 288.0 Z" fill="url(#areaGrad)"/>
-  <polyline fill="none" stroke="#38BDF8" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" points="58.0,221.8 572.0,138.2"/>
+  <path d="M 58.0 288.0 L 58.0 221.8 L 315.0 138.2 L 572.0 267.8 L 572.0 288.0 Z" fill="url(#areaGrad)"/>
+  <polyline fill="none" stroke="#38BDF8" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" points="58.0,221.8 315.0,138.2 572.0,267.8"/>
   <circle cx="58.0" cy="221.8" r="4" fill="#0F172A" stroke="#38BDF8" stroke-width="2.2"/>
-  <circle cx="572.0" cy="138.2" r="4" fill="#0F172A" stroke="#38BDF8" stroke-width="2.2"/>
-  <text x="572.0" y="128.2" text-anchor="middle" class="font-base val-tag">156</text>
+  <circle cx="315.0" cy="138.2" r="4" fill="#0F172A" stroke="#38BDF8" stroke-width="2.2"/>
+  <circle cx="572.0" cy="267.8" r="4" fill="#0F172A" stroke="#38BDF8" stroke-width="2.2"/>
+  <text x="572.0" y="257.8" text-anchor="middle" class="font-base val-tag">21</text>
 
   <!-- X Axis Dates -->
-  <text x="58.0" y="310" text-anchor="middle" class="font-base axis-x">12-18</text><text x="572.0" y="310" text-anchor="middle" class="font-base axis-x">12-20</text>
+  <text x="58.0" y="310" text-anchor="middle" class="font-base axis-x">12-18</text><text x="315.0" y="310" text-anchor="middle" class="font-base axis-x">12-20</text><text x="572.0" y="310" text-anchor="middle" class="font-base axis-x">12-21</text>
   <text x="572" y="328" text-anchor="end" class="font-base subtitle">日期 (UTC+8)</text>
 </svg>
