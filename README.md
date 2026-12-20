@@ -20,11 +20,13 @@
 | :---: | :---: | :---: | :---: |
 | <img src="docs/media/feed_swipe.gif" width="200"/> | <img src="docs/media/library.gif" width="200"/> | <img src="docs/media/browser.gif" width="200"/> | <img src="docs/media/settings.gif" width="200"/> |
 
-### 交流群与反馈
-
-| 二维码 | 联系方式 |
-| :---: | :--- |
-| <img src="docs/media/qq_group_qr.jpg" width="140" alt="AIxPlayer 官方 QQ 交流群二维码" /> | 欢迎加入官方群交流体验、反馈 Bug 或提出新功能建议：<br><br>**QQ 交流群**：`1080525648`<br>**备用邮箱**：`3222792823@qq.com`<br>**版本下载**：[GitHub Releases](https://github.com/youppos/AIxPlayer/releases/latest) |
+> **官方 QQ 交流群**：`1080525648`（问题反馈 / 使用交流 / 功能建议）
+>
+> <details>
+> <summary>点击展开 QQ 群二维码</summary>
+> <br/>
+> <img src="docs/media/qq_group_qr.jpg" alt="AIxPlayer 官方 QQ 交流群二维码" width="200" />
+> </details>
 
 ## 核心特性全景
 
