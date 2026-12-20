@@ -29,8 +29,8 @@
       <sub>上下滑动秒开<br />顺序 / 随机 / 智能推荐</sub>
     </td>
     <td width="33%" align="center" valign="top">
-      <h4>⚡ 长按变速</h4>
-      <sub>0.5x ~ 5.0x 倍速<br />下滑锁定 · 亮度 / 音量增益</sub>
+      <h4>🧹 清理查重</h4>
+      <sub>指纹查重 · 冷门大文件<br />待清理箱防误删 · 随时恢复</sub>
     </td>
   </tr>
   <tr>
@@ -49,7 +49,7 @@
   </tr>
 </table>
 
-<p><code>无广告</code> · <code>无遥测</code> · <code>数据仅留本地</code></p>
+<p><code>无广告</code> · <code>无病毒</code> · <code>数据仅留本地</code></p>
 
 </div>
 
@@ -57,20 +57,18 @@
 
 ## 界面演示
 
-<table>
-  <tr>
-    <th width="25%" align="center">沉浸刷片流</th>
-    <th width="25%" align="center">统一资源库</th>
-    <th width="25%" align="center">嗅探浏览器</th>
-    <th width="25%" align="center">主题与 AI 设置</th>
-  </tr>
-  <tr>
-    <td align="center"><img src="docs/media/feed_swipe.gif" width="100%" alt="沉浸刷片流" /></td>
-    <td align="center"><img src="docs/media/library.gif" width="100%" alt="统一资源库" /></td>
-    <td align="center"><img src="docs/media/browser.gif" width="100%" alt="嗅探浏览器" /></td>
-    <td align="center"><img src="docs/media/settings.gif" width="100%" alt="主题与 AI 设置" /></td>
-  </tr>
-</table>
+<p align="center">
+  <sub>沉浸刷片 · 播放顺序与投屏 · 长按功能菜单 · 侧边 5 档倍速</sub><br />
+  <img src="docs/media/showcase_feed.png" width="100%" alt="AIxPlayer 刷片与播控演示" />
+</p>
+<p align="center">
+  <sub>本地库与隐藏文件夹 · 网络库 · 浏览器发现视频 · 嗅探弹窗</sub><br />
+  <img src="docs/media/showcase_library_browser.png" width="100%" alt="AIxPlayer 资源库与嗅探浏览器演示" />
+</p>
+<p align="center">
+  <sub>下载与缓存任务 · 主题与隐私保护 · 播放与缓存设置 · 统计报告与 AI 配置</sub><br />
+  <img src="docs/media/showcase_settings.png" width="100%" alt="AIxPlayer 下载管理与设置演示" />
+</p>
 
 <br />
 

@@ -29,8 +29,8 @@
       <sub>Instant swipe playback<br />Sequential / Shuffle / Smart</sub>
     </td>
     <td width="33%" align="center" valign="top">
-      <h4>⚡ Hold to Speed Up</h4>
-      <sub>0.5x ~ 5.0x speed<br />Slide-down lock · Brightness / Volume boost</sub>
+      <h4>🧹 Cleanup & Dedup</h4>
+      <sub>Duplicate detection · Cold files<br />Trash bin safety · Easy restore</sub>
     </td>
   </tr>
   <tr>
@@ -49,7 +49,7 @@
   </tr>
 </table>
 
-<p><code>No Ads</code> · <code>No Telemetry</code> · <code>Data Stays Local</code></p>
+<p><code>No Ads</code> · <code>Virus-Free</code> · <code>Data Stays Local</code></p>
 
 </div>
 
@@ -57,20 +57,18 @@
 
 ## Screenshots
 
-<table>
-  <tr>
-    <th width="25%" align="center">Swipe Feed</th>
-    <th width="25%" align="center">Unified Library</th>
-    <th width="25%" align="center">Sniffing Browser</th>
-    <th width="25%" align="center">Themes & AI Settings</th>
-  </tr>
-  <tr>
-    <td align="center"><img src="docs/media/feed_swipe.gif" width="100%" alt="Swipe Feed" /></td>
-    <td align="center"><img src="docs/media/library.gif" width="100%" alt="Unified Library" /></td>
-    <td align="center"><img src="docs/media/browser.gif" width="100%" alt="Sniffing Browser" /></td>
-    <td align="center"><img src="docs/media/settings.gif" width="100%" alt="Themes & AI Settings" /></td>
-  </tr>
-</table>
+<p align="center">
+  <sub>Swipe Feed · Playback & Cast · Long-Press Menu · 5-Level Edge Speed</sub><br />
+  <img src="docs/media/showcase_feed.png" width="100%" alt="AIxPlayer Feed & Playback Controls" />
+</p>
+<p align="center">
+  <sub>Local Library & Hidden Folders · Network Library · Video Detection · Sniffed Sheet</sub><br />
+  <img src="docs/media/showcase_library_browser.png" width="100%" alt="AIxPlayer Library & Sniffing Browser" />
+</p>
+<p align="center">
+  <sub>Downloads & Cache Tasks · Themes & Privacy · Playback & Cache Settings · Stats & Local AI</sub><br />
+  <img src="docs/media/showcase_settings.png" width="100%" alt="AIxPlayer Downloads & Settings" />
+</p>
 
 <br />
 
