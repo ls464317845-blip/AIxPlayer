@@ -16,12 +16,14 @@ import '../../core/player/player_pool_controller.dart';
 import '../../core/player/screen_brightness_bridge.dart';
 import '../../core/player/video_engine.dart';
 import '../../core/providers/app_providers.dart';
+import '../../core/sources/local_file_probe.dart';
 import '../../core/sources/media_source.dart';
 import '../../core/sources/system_cast_bridge.dart';
 import '../../core/ui/quick_snackbar.dart';
 import 'feed_controller.dart';
 import 'playback_view_tracker.dart';
 import 'widgets/favorite_icon_widget.dart';
+import 'widgets/feed_source_picker_sheet.dart';
 import 'widgets/playback_options_sheet.dart';
 import 'widgets/swipe_gesture_overlay.dart';
 import 'widgets/tag_editor_sheet.dart';
@@ -103,6 +105,7 @@ class _FeedPageState extends ConsumerState<FeedPage> {
   double _volume = 100.0;
   double? _customBrightness;
   bool _clearScreenMode = false;
+  bool _hasShownIntroThisSession = false;
   bool _autoOverlayHidden = false;
   bool _isLandscape = false;
   bool _isScreenLocked = false;
@@ -138,7 +141,50 @@ class _FeedPageState extends ConsumerState<FeedPage> {
       } else {
         _syncPoolIfNeeded(state);
       }
+      _maybeShowFirstVisitFeedIntro();
     });
+  }
+
+  void _maybeShowFirstVisitFeedIntro() {
+    if (_hasShownIntroThisSession || !mounted) return;
+    if (ref.read(appPreferencesProvider).feedIntroDismissed) return;
+    _hasShownIntroThisSession = true;
+    unawaited(
+      showDialog<void>(
+        context: context,
+        builder: (ctx) => AlertDialog(
+          title: const Row(
+            children: [
+              Icon(Icons.touch_app_outlined),
+              SizedBox(width: 8),
+              Expanded(child: Text('刷片小提示')),
+            ],
+          ),
+          content: const Text(
+            '· 长按屏幕可随时设置「刷片内容来源」（支持精确到本地或 NAS 文件夹）、倍速、视频详情、亮度与 200% 音量增益。\n'
+            '· 按住加速并下滑至底部锁区可锁定/解锁倍速。',
+            style: TextStyle(fontSize: 13.5, height: 1.5),
+          ),
+          actions: [
+            TextButton(
+              key: const Key('feed_intro_dont_show_again'),
+              onPressed: () {
+                ref
+                    .read(appPreferencesProvider.notifier)
+                    .setFeedIntroDismissed(true);
+                Navigator.of(ctx).pop();
+              },
+              child: const Text('不再提示'),
+            ),
+            FilledButton(
+              key: const Key('feed_intro_confirm'),
+              onPressed: () => Navigator.of(ctx).pop(),
+              child: const Text('确认'),
+            ),
+          ],
+        ),
+      ),
+    );
   }
 
   @override
@@ -723,6 +769,12 @@ class _FeedPageState extends ConsumerState<FeedPage> {
       isDisliked: item.isDisliked,
       onToggleDislikeTap: () => _handleToggleDisliked(item),
       currentTags: item.tags,
+      currentFeedSourceLabel:
+          formatFeedSourceSummary(ref.read(appPreferencesProvider)),
+      onSelectFeedSourceTap: () => showFeedSourcePickerSheet(
+        context: context,
+        ref: ref,
+      ),
       onEditTagsTap: () => _handleEditTags(item),
       isNetworkCached: isNetworkCached,
       onToggleNetworkCacheTap: isNetworkCached == null
@@ -890,12 +942,21 @@ class _FeedPageState extends ConsumerState<FeedPage> {
           final source = await registry.getOrCreate(config);
           final removed = await source.deletePermanently(item);
           if (!removed) {
+            final exists = item.sourceType == MediaSourceType.local
+                ? await probeLocalFileExists(item.uri)
+                : null;
+            if (exists == false) {
+              await feed.deleteItemRecords([item.id]);
+              ref.read(localLibraryRevisionProvider.notifier).bump();
+              _showFeedback('文件已不存在，已清理残留记录：${item.title}');
+              return;
+            }
             _showFeedback('删除失败：文件不存在或没有权限');
             return;
           }
         }
-        await repo.removeItem(item.id);
-        feed.removeFromFeed(item.id);
+        await feed.deleteItemRecords([item.id]);
+        ref.read(localLibraryRevisionProvider.notifier).bump();
         _showFeedback('已彻底删除：${item.title}');
       } catch (e) {
         _showFeedback('删除失败：$e');

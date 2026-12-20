@@ -495,6 +495,14 @@ class _LibraryPageState extends ConsumerState<LibraryPage> {
             await repo.removeItem(id);
             processed++;
           }
+          if (removedIds.isNotEmpty) {
+            try {
+              await ref
+                  .read(thumbnailServiceProvider)
+                  .deleteThumbnails(removedIds);
+            } catch (_) {}
+            ref.read(localLibraryRevisionProvider.notifier).bump();
+          }
         } else {
           Map<String, String> movedMap = {
             for (final item in entry.value) item.id: item.uri,
@@ -730,8 +738,23 @@ class _LibraryPageState extends ConsumerState<LibraryPage> {
       await ref
           .read(mediaStatsRepositoryProvider)
           .upsertDiscoveredItems(discovered);
+      var removedCount = 0;
+      if (config.type == MediaSourceType.local) {
+        removedCount = await ref
+            .read(feedControllerProvider.notifier)
+            .pruneMissingLocalItems(
+              sourceId: config.id,
+              skipIds: {for (final item in discovered) item.id},
+            );
+      }
       await ref.read(feedControllerProvider.notifier).reloadFromRepository();
-      _showSnack('扫描完成：在「${config.name}」发现 ${discovered.length} 个视频');
+      if (removedCount > 0) {
+        _showSnack(
+          '扫描完成：在「${config.name}」发现 ${discovered.length} 个视频，已清理 $removedCount 个失效记录',
+        );
+      } else {
+        _showSnack('扫描完成：在「${config.name}」发现 ${discovered.length} 个视频');
+      }
     } catch (e) {
       _showSnack('扫描失败：$e');
     } finally {
@@ -948,8 +971,15 @@ class _LibraryPageState extends ConsumerState<LibraryPage> {
       totalRemoved += await src.emptyTrash();
     }
     final trashed = await repo.queryLibrary(trashedOnly: true);
-    for (final item in trashed) {
-      await repo.removeItem(item.id);
+    final trashedIds = [for (final item in trashed) item.id];
+    for (final id in trashedIds) {
+      await repo.removeItem(id);
+    }
+    if (trashedIds.isNotEmpty) {
+      try {
+        await ref.read(thumbnailServiceProvider).deleteThumbnails(trashedIds);
+      } catch (_) {}
+      ref.read(localLibraryRevisionProvider.notifier).bump();
     }
     await _loadData();
     _showSnack('已清空 .swipe_trash，共释放 $totalRemoved 个文件');

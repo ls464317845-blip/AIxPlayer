@@ -1,77 +1,194 @@
+<div align="center">
+
 # AIxPlayer
 
-**English** | [简体中文](README.md)
+<h3>Turn the videos on your drives and NAS into your own private short-video feed</h3>
 
-[![GitHub Stars](https://img.shields.io/github/stars/youppos/AIxPlayer?style=flat)](https://github.com/youppos/AIxPlayer/stargazers)
-[![GitHub Downloads](https://img.shields.io/github/downloads/youppos/AIxPlayer/total)](https://github.com/youppos/AIxPlayer/releases/latest)
-[![License: GPL v3](https://img.shields.io/badge/License-GPLv3-blue.svg)](LICENSE)
+<p>
+  <a href="https://github.com/youppos/AIxPlayer/stargazers">
+    <img src="https://img.shields.io/badge/⭐_Enjoying_it%3F_Star_this_repo_to_support_development-f59e0b?style=for-the-badge" alt="Star AIxPlayer" />
+  </a>
+</p>
 
-An open-source, offline-first, privacy-focused cross-platform (Android / iOS / Tablet / Desktop / Web preview) TikTok-style vertical video player for local storage and LAN NAS (SMB / WebDAV). Swipe smoothly through large videos from local folders, SMB v2/v3 shares, WebDAV, and M3U/JSON subscriptions—with a built-in Via-style video-sniffing browser, resumable downloader, anti-accidental-deletion trash bin, duplicate/cold-file storage cleaner, privacy protection, and BYOK local/cloud AI tagging & semantic search.
+<p>
+  <a href="https://github.com/youppos/AIxPlayer/stargazers"><img src="https://img.shields.io/github/stars/youppos/AIxPlayer?style=flat-square&color=0ea5e9" alt="GitHub Stars" /></a>&nbsp;<a href="https://github.com/youppos/AIxPlayer/releases/latest"><img src="https://img.shields.io/github/downloads/youppos/AIxPlayer/total?style=flat-square&color=10b981" alt="GitHub Downloads" /></a>&nbsp;<a href="https://github.com/youppos/AIxPlayer/releases/latest"><img src="https://img.shields.io/github/v/release/youppos/AIxPlayer?style=flat-square&color=6366f1" alt="Release" /></a>&nbsp;<a href="LICENSE"><img src="https://img.shields.io/badge/License-GPLv3-64748b?style=flat-square" alt="License: GPL v3" /></a>
+</p>
 
-## Screenshots & Demos
+<p>English · <a href="README.md">简体中文</a></p>
 
-| Swipe Feed | Unified Library | Sniffing Browser | Themes & AI Settings |
-| :---: | :---: | :---: | :---: |
-| <img src="docs/media/feed_swipe.gif" width="200"/> | <img src="docs/media/library.gif" width="200"/> | <img src="docs/media/browser.gif" width="200"/> | <img src="docs/media/settings.gif" width="200"/> |
+<br />
 
-## Key Features
+<table>
+  <tr>
+    <td width="33%" align="center" valign="top">
+      <h4>📂 Multi-Source</h4>
+      <sub>Device gallery / custom folders<br />SMB · WebDAV · M3U feeds</sub>
+    </td>
+    <td width="33%" align="center" valign="top">
+      <h4>📱 TikTok-Style Feed</h4>
+      <sub>Instant swipe playback<br />Sequential / Shuffle / Smart</sub>
+    </td>
+    <td width="33%" align="center" valign="top">
+      <h4>⚡ Hold to Speed Up</h4>
+      <sub>0.5x ~ 5.0x speed<br />Slide-down lock · Brightness / Volume boost</sub>
+    </td>
+  </tr>
+  <tr>
+    <td width="33%" align="center" valign="top">
+      <h4>🔒 Privacy First</h4>
+      <sub>Background blur · Anti-screenshot<br />PIN / Biometric lock · Hidden folders</sub>
+    </td>
+    <td width="33%" align="center" valign="top">
+      <h4>⬇️ Sniff & Download</h4>
+      <sub>Built-in sniffing browser<br />Multi-threaded · Resumable</sub>
+    </td>
+    <td width="33%" align="center" valign="top">
+      <h4>🤖 AI Tagging & Search</h4>
+      <sub>Auto tags · Semantic search<br />Viewing statistics report</sub>
+    </td>
+  </tr>
+</table>
 
-- **Privacy-First & Shoulder-Surfing Protection**:
-  - Zero ads, zero telemetry, no forced cloud uploads. SMB / WebDAV credentials, TMDB keys, and AI keys are encrypted via system Keystore / Keychain.
-  - Automatically pauses and overlays a full-screen Gaussian blur mask when backgrounded; Android natively enables `FLAG_SECURE` to block screenshots and recent-apps previews.
-  - Supports PIN and biometric (`local_auth`) lock, customizable default startup tab, and disables autoplay on feed entry by default.
-- **Multi-Source Direct Playback**:
-  - **Local Media Library**: Full-device MediaStore scan + recursive custom directory scanning (skips hidden folders and `.swipe_trash`, handles Android 11+ Scoped Storage and physical URI deduplication).
-  - **LAN SMB v2/v3 Streaming**: Built-in `127.0.0.1` random-port + token-authenticated local HTTP `Range` proxy (`200`/`206`/`416`), enabling instant scrubbing on large NAS videos with `media_kit` (`libmpv`).
-  - **WebDAV & Network Subscriptions**: WebDAV directory mounting and M3U / M3U8 / JSON subscription feeds.
-- **TikTok-Style Swipe Feed & 3-Instance Anti-OOM Pool**:
-  - Strictly maintains at most 3 active player instances `[prev, current, next]`, releasing decoder memory immediately on swipe-out while silently pre-buffering the next video's first frame.
-  - **5 Playback Modes**: Sequential, List Loop, Single Loop, Non-repeating Shuffle, and **Smart Recommendations** (local zero-token preference/completion scoring + 24h AI recommendation mix with reason badges).
-  - **Full Gesture Controls**: Tap to pause/toggle controls, double-tap custom favorite icon, horizontal drag seek HUD, right-edge hold & vertical drag for `0.5x–5.0x` stepless speed control, pinch-to-zoom & pan, interactive bottom scrubber, stall speed estimation, background audio, and casting.
-- **Built-in Sniffing Browser & Dual-Track Cache/Download**:
-  - **Via-Style Minimalist Browser**: Full-width capsule address bar, 5-button bottom toolbar, AdBlock filtering, user scripts, bookmark groups (Chrome Netscape HTML import/export), and adaptive fullscreen orientation.
-  - **Real-Time Video Sniffing**: Detects media streams on web pages for instant swipe-feed playback, saving to the network library, or background downloading.
-  - **Isolated Cache vs. Permanent Downloads**: Temporary cache (`network_video_cache/`) with configurable LRU policies and 1-tap promotion to permanent storage (`Movies/AIxPlayer`), supporting `.mp4` Range resume and `.m3u8` (including fMP4 `#EXT-X-MAP` & `AES-128-CBC`) segment-level resume with Android foreground service keep-alive.
-- **Unified Library, Two-Level Tags & Storage Cleaner**:
-  - Separate Local / Network library views with **4 remembered layouts** (Folder tree, 2-column poster grid, 3-column compact grid, Detailed list).
-  - **Category Group -> Tag** hierarchy with 4 built-in templates, AI-generated templates, color labels, batch management, and filtering.
-  - **Private Cover Cache**: `.nomedia`-isolated with **500 MB LRU** eviction and hardware thumbnail extraction.
-  - **Safe Trash & Cleaner**: `.swipe_trash/` staging bin or Android system trash (undo/restore/empty), plus a dual-tab **Cold Large Files / Duplicate Videos** cleaner (0 pre-selected by default with mandatory double confirmation).
-- **Local LLM (BYOK) & 3-Tier Hybrid Scraping**:
-  - Compatible with Ollama / LM Studio / vLLM and Google AI Studio.
-  - **3-Tier Pipeline**: Kodi/Emby/MDCx `.nfo` & local posters -> optional TMDB online scraping -> multimodal AI keyframe recognition & tagging.
-  - **AI Cross-Library Semantic Search** and watch-time/preference statistics.
-- **Themes & Localization**:
-  - 5 curated iOS / dark themes, **100 languages**, custom favorite icons, and responsive layout (frosted 4-tab bottom bar on phones, `NavigationRail` on tablets/desktop).
+<p><code>No Ads</code> · <code>No Telemetry</code> · <code>Data Stays Local</code></p>
 
-## Architecture
+</div>
 
-See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) and [AGENTS.md](AGENTS.md) for detailed architecture notes.
+<br />
 
-## Download & CI/CD Releases
+## Screenshots
 
-- **Direct APK Download**: Grab `AIxPlayer-v*-arm64-v8a.apk` from [**GitHub Releases**](https://github.com/youppos/AIxPlayer/releases/latest) (Android 7.0+, 64-bit).
-- **China Mirror (Lanzou Cloud)**: [v0.1.2 APK](https://wwauh.lanzouu.com/iap6B4k188na) (Access code: `1wmp`).
-- **Automated Cloud Builds**: [.github/workflows/build-apk.yml](.github/workflows/build-apk.yml) runs `build_runner`, `flutter analyze`, `flutter test`, and builds a signed `arm64-v8a` Release APK with SHA-256 checksums on every `v*` tag push.
+<table>
+  <tr>
+    <th width="25%" align="center">Swipe Feed</th>
+    <th width="25%" align="center">Unified Library</th>
+    <th width="25%" align="center">Sniffing Browser</th>
+    <th width="25%" align="center">Themes & AI Settings</th>
+  </tr>
+  <tr>
+    <td align="center"><img src="docs/media/feed_swipe.gif" width="100%" alt="Swipe Feed" /></td>
+    <td align="center"><img src="docs/media/library.gif" width="100%" alt="Unified Library" /></td>
+    <td align="center"><img src="docs/media/browser.gif" width="100%" alt="Sniffing Browser" /></td>
+    <td align="center"><img src="docs/media/settings.gif" width="100%" alt="Themes & AI Settings" /></td>
+  </tr>
+</table>
+
+<br />
+
+## Community
+
+<table>
+  <tr>
+    <td width="168" align="center">
+      <img src="docs/media/qq_group_qr.jpg" width="150" alt="AIxPlayer official QQ group QR code" />
+    </td>
+    <td>
+      <h3>AIxPlayer Official QQ Group</h3>
+      <p>Group ID: <code>1080525648</code></p>
+      <p>Join to report bugs, share NAS / WebDAV setups, or suggest new features.</p>
+    </td>
+  </tr>
+</table>
+
+<br />
+
+## Features at a Glance
+
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <h4>🔒 Privacy & Discretion</h4>
+      <ul>
+        <li>No ads, no telemetry, data stays on device</li>
+        <li>Auto blur when backgrounded + anti-screenshot</li>
+        <li>PIN / biometric unlock, autoplay off by default</li>
+        <li>Credentials encrypted by system Keystore / Keychain</li>
+      </ul>
+    </td>
+    <td width="50%" valign="top">
+      <h4>📂 Multi-Source Playback</h4>
+      <ul>
+        <li>Full device gallery + custom folders, auto dedup</li>
+        <li>Smooth seeking on LAN SMB shares</li>
+        <li>WebDAV 16-level deep scan, OpenList compatible</li>
+        <li>M3U / JSON subscription feeds</li>
+      </ul>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <h4>📱 TikTok-Style Feed</h4>
+      <ul>
+        <li>Instant swipe playback with low memory use</li>
+        <li>Sequential / loop / shuffle / smart recommendations</li>
+        <li>Hold-to-speed with slide-down lock, thick scrubber</li>
+        <li>Brightness, 200% volume boost, pinch-to-zoom</li>
+      </ul>
+    </td>
+    <td width="50%" valign="top">
+      <h4>⬇️ Sniffing & Downloads</h4>
+      <ul>
+        <li>Via-style browser with AdBlock + user scripts</li>
+        <li>Duplicate streams merged, duration & size estimated</li>
+        <li>Multi-threaded segmented, resumable downloads</li>
+        <li>Temporary cache kept apart from permanent downloads</li>
+      </ul>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <h4>🗂️ Library & Storage Cleanup</h4>
+      <ul>
+        <li>Folder / grid / compact / list views</li>
+        <li>Two-level category & tag system</li>
+        <li>Trash bin to prevent accidental deletion</li>
+        <li>Cold large file & duplicate video cleaner</li>
+      </ul>
+    </td>
+    <td width="50%" valign="top">
+      <h4>🤖 AI Recognition & Scraping</h4>
+      <ul>
+        <li>Ollama / LM Studio / vLLM / Gemini support</li>
+        <li>.nfo → TMDB → AI three-tier tagging pipeline</li>
+        <li>Semantic search: find videos with one sentence</li>
+        <li>Clickable viewing statistics report</li>
+      </ul>
+    </td>
+  </tr>
+  <tr>
+    <td colspan="2" align="center">
+      🎨 10 curated themes &nbsp;·&nbsp; 🌍 100 languages &nbsp;·&nbsp; ⭐ Custom favorite icons &nbsp;·&nbsp; 💻 Phone / tablet / desktop layouts
+    </td>
+  </tr>
+</table>
+
+<br />
+
+## Download & Releases
+
+- GitHub Releases: [Latest version](https://github.com/youppos/AIxPlayer/releases/latest) (`AIxPlayer-v*-arm64-v8a.apk`, Android 7.0+)
+- China mirror (Lanzou Cloud): [v0.1.2 APK](https://wwauh.lanzouu.com/iap6B4k188na) (access code: `1wmp`)
+- Automated builds: pushing a `v*` tag triggers [.github/workflows/build-apk.yml](.github/workflows/build-apk.yml) for code generation, analysis, tests, signed Release build, and SHA-256 checksums.
 
 ## Local Development
+
+See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) and [AGENTS.md](AGENTS.md) for architecture details.
 
 ```bash
 flutter pub get
 dart run build_runner build --delete-conflicting-outputs
 flutter analyze
 flutter test --no-pub --concurrency=1
-# Quick UI preview on Windows/Desktop with built-in demo data
+# Quick UI preview with built-in demo data
 flutter run -d chrome
 ```
 
 ## Contributing
 
-Contributions are very welcome! Check out [CONTRIBUTING.md](CONTRIBUTING.md) and browse [`good first issue`](https://github.com/youppos/AIxPlayer/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22) to get started.
+Bug reports, feedback, translation fixes, and feature ideas are welcome. Please read [CONTRIBUTING.md](CONTRIBUTING.md) and open an [Issue](https://github.com/youppos/AIxPlayer/issues).
 
 ## License
 
-This project is dual-licensed under the **[GNU GPL v3.0](LICENSE)** and a **Commercial License**:
+This project is dual-licensed under GPLv3 and a Commercial License:
 
-- **Open Source (Personal / Free Use)**: Licensed under [GNU GPL v3.0](LICENSE). You may freely use, study, modify, and distribute this project, provided that any derivative works or distributed applications are also open-sourced under GPL-3.0.
-- **Commercial License**: For closed-source commercial integration, redistribution without GPL-3.0 obligations, or dedicated commercial support, please contact `youppos` via [GitHub Issues](https://github.com/youppos/AIxPlayer/issues).
+- Open source (personal / free use): licensed under [GNU GPL v3.0](LICENSE). You may freely use, study, modify, and distribute this project, provided that derivative works or distributed apps are also open-sourced under GPL-3.0.
+- Commercial license: for closed-source commercial integration or dedicated support, contact `youppos` via [GitHub Issues](https://github.com/youppos/AIxPlayer/issues).

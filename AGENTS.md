@@ -10,7 +10,7 @@
 - **本地路径**：仓库根目录（`<repo_root>`）
 - **GitHub 远端**：`https://github.com/youppos/AIxPlayer.git`（主分支 `main`，自动发版 Tag `v*`）
 - **真机调试设备**：Android 真机（如 Android 16 / SDK 36，运行 `adb devices` 获取 `<device_id>`）
-- **视觉与文档资产**：全平台已替换为 `AI+` 玻璃质感应用图标（含 Android Adaptive Icon `mipmap-anydpi-v26/ic_launcher.xml`）及深空蓝黑启动页（`#0D1224`，`values/`、`values-night/`、`values-v31/`、`drawable/`）；`README.md` 已同步当前全量特性与 `docs/media/` 下 4 张演示 GIF（`feed_swipe.gif`、`library.gif`、`browser.gif`、`settings.gif`）。
+- **视觉与文档资产**：全平台已替换为 `AI+` 玻璃质感应用图标（含 Android Adaptive Icon `mipmap-anydpi-v26/ic_launcher.xml`）及深空蓝黑启动页（`#0D1224`，`values/`、`values-night/`、`values-v31/`、`drawable/`）；`README.md` / `README_EN.md` 中英双语同构：顶部居中 Hero（一句话标语 + 橙色大号 `for-the-badge` Star 号召按钮 + 单行 HTML 内联徽章 + 3×2 六宫格核心功能 + `无广告 · 无遥测 · 数据仅留本地` 标签），`界面演示` 4 列固定 25% GIF 表格（`docs/media/` 下 `feed_swipe.gif`、`library.gif`、`browser.gif`、`settings.gif`），`官方交流群` 直接展开 QQ 群二维码（`docs/media/qq_group_qr.jpg`，群号 `1080525648`），`功能速览` 为 2 列 × 3 行 HTML 卡片（每卡 4 条通俗短句，技术细节折叠在 `<details>`）。
 
 ---
 
@@ -53,15 +53,18 @@
   - `browser_storage.dart` / `browser_persistence.dart`（`_io.dart` / `_web.dart`）：书签（支持 `folder` 分组字段及 Chrome Netscape HTML `<H3>` 文件夹层级导入/导出）、历史记录与最近访问 URL（`browser_last_url_v1`）持久化。
   - `hls_downloader.dart` / `local_video_downloader.dart` / `download_foreground_bridge.dart`（`_io.dart` / `_web.dart`）：支持 `.mp4`（支持 `Accept-Ranges` 且 ≥ 2 MB 时自动多线程分段并发 + 每段断点续传）及 `.m3u8`（6 并发分片池 `HlsConcurrentDownloader`、Master Playlist、`AES-128-CBC`、`#EXT-X-MAP` 含 `BYTERANGE` 的 fMP4 初始化分片、任意分片集合级断点续传、分段进度可视化 `segmentProgress`、容器自动识别 `.mp4`/`.ts`）下载并写入系统公共 `Movies/AIxPlayer`；未完成分片持久化至 `ApplicationSupportDirectory/downloads/`。
 - `MainActivity.kt` & `DownloadForegroundService.kt`：Android 权限申请（含 `POST_NOTIFICATIONS`、`MANAGE_EXTERNAL_STORAGE` 一次性跳转授权）、`EventChannel('dev.aixplayer.app/local_media_events')` 实时媒体/电报目录监听、窗口亮度控制、`.nomedia` 文件夹隐藏与恢复、`dataSync` 前台服务与 `WakeLock`/`WifiLock` 后台下载保活、MediaStore 扫描、硬件缩略图提取（兼容 `.trashed-`）、`saveVideoToMovies`、Android 11+ Scoped Storage 回收站/删除确认，以及无线投屏设置跳转。
-- `thumbnail_service_io.dart` + `local_thumbnail_image.dart`：`.nomedia` 隔离目录 500 MB LRU 缩略图缓存。
+- `thumbnail_service_io.dart` / `thumbnail_service_web.dart` + `local_thumbnail_image.dart`：`.nomedia` 隔离目录 500 MB LRU 缩略图缓存（文件名为 `sha256(itemId).jpg`），提供 `deleteThumbnail` / `deleteThumbnails` 在删除视频或清理失效记录时同步删除封面缓存并取消排队任务。
+- `local_file_probe.dart`（`_io.dart` / `_web.dart`）：`probeLocalFileExists(uri)` 三态探测——仅对明确的本地文件路径（`/...`、`C:\...`、`file://`）返回 `true`/`false`，对 `content://`、`http(s)://`、`smb://`、`mock://` 或权限异常一律返回 `null`（视为未知，绝不据此删除）。
 
 ### 2.6 四大核心业务模块 (`lib/features/`)
 1. **刷片流与页内独立播放器 (`lib/features/feed/`)**：
-   - `feed_controller.dart`：`FeedPlaybackMode`（顺序、列表循环、单片循环、无重复随机、**智能推荐**）、按设置中的 `FeedSourceMode` 过滤刷片流，以及 `syncLocalMediaIncremental` 轻量增量本地同步。
+   - `feed_controller.dart`：`FeedPlaybackMode`（顺序、列表循环、单片循环、无重复随机、**智能推荐**）、`filterItemsForFeedSource` 按 `FeedSourceMode` + `feedSelectedSourceIds` + **精确文件夹前缀 `feedSelectedFolderPrefixes`（`sourceId::folderRelPath`，含子目录）** 过滤刷片流；`syncLocalMediaIncremental` 轻量增量本地同步，并自动清理物理文件已被外部删除的本地脏记录（`LocalSyncResult.removedCount`）；`deleteItemRecords(ids)` 统一删除 DB 记录 + 封面缓存 + 刷片队列；`pruneMissingLocalItems(sourceId:)` 供手动重扫本地源时清理失效记录。
+   - `widgets/feed_source_picker_sheet.dart`：设置页与刷片长按弹窗共用的「刷片内容来源」底部弹窗；`buildFolderTree` 将扁平路径构建为**可折叠多级树**（自动补全中间目录、汇总子树视频数），`resolveFolderCheckState` / `toggleFolderNodeSelection` 实现**三态多选**（勾父覆盖子并合并冗余键、部分子选父显示半选、勾父后取消某子自动保留兄弟分支），支持全部展开/收起与恢复全部文件夹。
+   - 首次进入刷片弹出来源提示（`确认` / `不再提示`，持久化 `feedIntroDismissed`）；测试中构造 `AppPreferences` 需传 `feedIntroDismissed: true` 避免弹窗遮挡。
    - `standalone_player_page.dart`：独立全屏页内播放器，供资源库、浏览器、下载任务页直接 `Navigator.push` 播放并留在当前 Tab，不切回 Tab 0、不覆盖刷片队列。
    - `feed_page.dart`：竖屏经典模式定时自动隐藏控件（默认 3s，已移除竖屏左上角库返回胶囊）；横屏模式禁用上下滑切视频、退出全屏精简为纯图标、单击暂停模式下暂停自动展示进度条与控制栏；全模式底部进度条 `_FeedProgressScrubber` 加粗至 `11px` 轨道 / `20px` 圆点 / `52px` 触控热区；长按弹窗点击 AI 打标前校验配置并在未配置时弹出直达设置页引导。
    - `widgets/swipe_gesture_overlay.dart`：支持抖音风格**长按加速下滑至底部锁区锁定/重复下滑解锁原速**，以及暂停时中央 `▶` 按钮在任意手势模式下单击直接恢复播放。
-   - `widgets/playback_options_sheet.dart`：支持**顶部往下长滑收起**、**视频详情弹窗**、**应用内亮度滑块**、**0%~200% 软件音量增益滑块**、倍速、画面比例、播放模式、自动连播、标签管理、AI 识片/刮削、**临时缓存与永久下载到相册**、投屏、后台听视频与清屏。
+   - `widgets/playback_options_sheet.dart`：支持**顶部往下长滑收起**、**刷片内容来源入口（位于「管理标签」上方，仅 `FeedPage` 传入回调）**、**视频详情弹窗**、**应用内亮度滑块**、**0%~200% 软件音量增益滑块**、倍速、画面比例、播放模式、自动连播、标签管理、AI 识片/刮削、**临时缓存与永久下载到相册**、投屏、后台听视频与清屏。
    - `widgets/tag_editor_sheet.dart` / `widgets/favorite_icon_widget.dart`。
 2. **资源库 (`lib/features/library/`, `resource_hub_page.dart`, `LibraryScope.local` / `LibraryScope.network`)**：
    - `resource_hub_page.dart`：将「本地库」与「网络库」合并为统一的「资源库」Tab，内部分库切换展示，并通过 `MediaQuery.removePadding(removeTop: true)` 消除与内层 `SliverAppBar` 的重复状态栏留白。
@@ -71,7 +74,8 @@
    - Via 风格布局与菜单、书签分组、网页视频自适应横竖屏全屏、HLS 主/子 m3u8 智能去重与时长/大小探测、下载前重命名、分段并发下载进度条与页内独立播放。
 4. **设置、统计与体验配置 (`lib/features/settings/`, `lib/core/theme/`, `lib/core/l10n/`, `lib/core/privacy/`)**：
    - `settings_page.dart`：**10 套精选主题**（原 5 套 + Catppuccin Mocha / Tokyo Night / Nord Frost / Rosé Pine Dawn / Everforest Dark）、100 国语言、高级功能（**刷片内容来源**、**默认启动页面**、**进入刷片自动播放**、删除策略、网络缓存设置、网络订阅源、手势与竖屏自动隐藏延时、画面比例、收藏图标样式）、观影统计报告与 AI 配置。
-   - `viewing_stats_page.dart`：估算累计观影时长、完播率、收藏率、偏好分类/标签权重排行、本地/NAS 容量分布与最常重温 Top 5。
+   - `viewing_stats_page.dart`（AppBar 标题须保持 `观影偏好与统计报告`，测试依赖）：Hero 卡、双色容量占比条、`最常重温 / 耗时最长 / 近期观看` 可点击排行（点开 `StandaloneVideoPlayerPage`）；支持 `全部 / 日 / 周 / 月 / 年` `SegmentedButton<StatsPeriod>` + `< 时间窗 >` 前后翻页 + `高级筛选`（昨天 / 近 7 天 / 近 30 天 / 上个月 / 去年 + `showDateRangePicker` 自定义区间）。
+   - `pro_purchase_page.dart`：Pro 购买说明页（6 项 Pro 权益、5 档早鸟价格、QQ 群复制引导）；`pro_features.dart` 中 `_ProActivationDialog` 含琥珀色提示框与 `购买激活码 · 查看 Pro 权益与价格` 按钮，`showProFeatureDialog` 含 `购买激活码` 按钮。
    - `network_cache_settings_page.dart` / `gesture_settings_page.dart` / `video_fit_settings_page.dart` / `favorite_icon_settings_page.dart`。
 
 ---
@@ -173,3 +177,36 @@ Set-Location <repo_root>
     - `android/.gitignore` 忽略了 `GeneratedPluginRegistrant.java`。在新克隆或清理过的仓库首次执行 `flutter build apk` 前，必须先运行一次 `flutter pub get` 确认 `android/app/src/main/java/io/flutter/plugins/GeneratedPluginRegistrant.java` 已生成，切勿直接带 `--no-pub` 构建，否则 APK 运行时会报 `ClassNotFoundException: io.flutter.plugins.GeneratedPluginRegistrant` 并卡死在 Logo 启动页。
 19. **隐藏 `.nomedia` 文件夹严禁调用 `contentResolver.delete(MediaStore.Video.Media.EXTERNAL_CONTENT_URI, ...)`**
     - Android 11+ 在已获 `MANAGE_EXTERNAL_STORAGE` 权限时，对 `MediaStore.Video.Media` 调用 `contentResolver.delete` 会连带删除磁盘上的原物理视频文件！正确做法是仅写入 `.nomedia` 空文件并调用 `MediaScannerConnection.scanFile` 让系统扫描器安全隐藏索引而不动原文件。
+20. **删除视频必须同步清理封面缓存与脏记录，且清理判断必须保守**
+    - 永久删除 / 批量删除 / 清空待清理箱后，统一走 `FeedController.deleteItemRecords` 或 `thumbnailServiceProvider.deleteThumbnails`，不要只调 `repo.removeItem`，否则会残留封面并导致点开播放失败。
+    - 自动清理失效记录只能在 `probeLocalFileExists == false` 时执行；某个本地源 `scanMedia()` 抛异常时必须跳过该源的清理（`failedSourceIds`），防止权限暂失或瞬时错误误删整库。网络源（SMB/WebDAV/订阅）一律不做存在性清理。
+    - `deletePermanently` 返回 `false` 但文件确已不存在时，应直接清理残留记录并提示「文件已不存在，已清理残留记录」，而不是报错卡死。
+21. **README 排版约定**
+    - 徽章必须写成同一行内联 HTML `<a><img/></a>`，不要用多行 Markdown 徽章（IDE 预览图片未加载时会竖排大片留白）；用户明确不喜欢大量加粗，正文与卡片避免 `**`/`<b>`。
+    - shields 静态徽章文字中的半角 `?` 必须编码为 `%3F`（中文可用全角 `？`），否则会被当作查询参数截断。
+    - 中文 README 不写价格、不放邮箱；联系方式**只保留 QQ 群 `1080525648`**（严禁在任何代码或文档中写入作者邮箱）。修改 `README.md` 时同步修改 `README_EN.md`。
+
+---
+
+## 5. Pro 商业化与发码约定 (Pro Monetization)
+
+- **门控**：所有 Pro 能力统一读取 `proEntitlementProvider`（`lib/core/config/pro_features.dart`）；Debug 包默认全开，公开 Release 免费版关闭：锁定文件夹、AI 套件、7 套精选主题、自定义收藏图标、瘦身查重、观影统计报告，嗅探下载每日限 3 次（`FREE_DAILY_DOWNLOAD_LIMIT`，计数持久化在 `daily_download_date` / `daily_download_count`）。
+- **离线激活码**：Ed25519 签名 `AIX-...`，公钥内置于 `lib/core/config/pro_license.dart`，私钥位于已忽略的 `.keys/aixplayer_ed25519_private.json`（严禁读出、打印或提交）。发码命令：
+  ```powershell
+  dart run tool/generate_license_key.dart --tier founder50 --prefix F --start 1 --count 50
+  ```
+- **早鸟永久买断价格（只写进 APK 内 `ProPurchasePage` / 激活弹窗，不写进 README）**：
+  | 名次 | 价格 | 名称 |
+  | :--- | :--- | :--- |
+  | 1 ~ 50 | ¥4.9 | 首发特惠 |
+  | 51 ~ 100 | ¥9.9 | 创世早鸟 |
+  | 101 ~ 300 | ¥14.9 | 早鸟价 |
+  | 301 ~ 500 | ¥19.9 | 抢先价 |
+  | 501 起 | ¥24.9 | 正式价 |
+- **购买渠道**：加入官方 QQ 群 `1080525648` 联系群主获取激活码（不使用爱发电等第三方平台）；App 内与 README 均只展示 QQ 群，不展示邮箱。
+
+## 6. 工作流偏好 (Collaboration Preferences)
+
+- 用户未显式输入 `/swarm` 时**不要启动 swarm**（token 消耗过大），优先单代理直接完成。
+- 有真机连接时，改完代码必须走「`dart analyze` → 定向 `flutter test --no-pub --concurrency=1` → 构建安装 Debug APK → 启动校验 `mCurrentFocus` / `logcat`」闭环。
+- **未经用户在真机确认，不要提交 / 推送 / 发版**；用户确认后再 `git commit` + `git push`。

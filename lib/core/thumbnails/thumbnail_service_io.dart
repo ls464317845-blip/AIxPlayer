@@ -215,6 +215,33 @@ class ThumbnailService {
     return total;
   }
 
+  /// Deletes the cached thumbnail JPEG for [itemId] and cancels any pending job.
+  Future<void> deleteThumbnail(String itemId) async {
+    cancelPending(itemId);
+    final dir = await _ensureCacheDir();
+    final file = File(p.join(dir.path, '${_cacheKey(itemId)}.jpg'));
+    if (await file.exists()) {
+      try {
+        await file.delete();
+      } catch (_) {}
+    }
+  }
+
+  /// Deletes cached thumbnail JPEGs for all given [itemIds].
+  Future<void> deleteThumbnails(Iterable<String> itemIds) async {
+    if (itemIds.isEmpty) return;
+    final dir = await _ensureCacheDir();
+    for (final itemId in itemIds) {
+      cancelPending(itemId);
+      final file = File(p.join(dir.path, '${_cacheKey(itemId)}.jpg'));
+      if (await file.exists()) {
+        try {
+          await file.delete();
+        } catch (_) {}
+      }
+    }
+  }
+
   /// Clears all cached thumbnails while keeping `.nomedia` intact.
   Future<void> clearCache() async {
     final dir = await _ensureCacheDir();

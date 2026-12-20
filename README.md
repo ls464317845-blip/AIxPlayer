@@ -2,24 +2,54 @@
 
 # AIxPlayer
 
-跨平台、隐私优先的本地与局域网 NAS 短视频滑动播放器
+<h3>把硬盘与 NAS 里的视频，变成你的私人短视频流</h3>
 
-[English](README_EN.md) · 简体中文
+<p>
+  <a href="https://github.com/youppos/AIxPlayer/stargazers">
+    <img src="https://img.shields.io/badge/⭐_觉得好用？点右上角_Star_支持持续迭代-f59e0b?style=for-the-badge" alt="Star AIxPlayer" />
+  </a>
+</p>
 
-[![GitHub Stars](https://img.shields.io/github/stars/youppos/AIxPlayer?style=flat-square&color=0ea5e9)](https://github.com/youppos/AIxPlayer/stargazers)
-[![GitHub Downloads](https://img.shields.io/github/downloads/youppos/AIxPlayer/total?style=flat-square&color=10b981)](https://github.com/youppos/AIxPlayer/releases/latest)
-[![Release](https://img.shields.io/github/v/release/youppos/AIxPlayer?style=flat-square&color=6366f1)](https://github.com/youppos/AIxPlayer/releases/latest)
-[![License: GPL v3](https://img.shields.io/badge/License-GPLv3-64748b?style=flat-square)](LICENSE)
+<p>
+  <a href="https://github.com/youppos/AIxPlayer/stargazers"><img src="https://img.shields.io/github/stars/youppos/AIxPlayer?style=flat-square&color=0ea5e9" alt="GitHub Stars" /></a>&nbsp;<a href="https://github.com/youppos/AIxPlayer/releases/latest"><img src="https://img.shields.io/github/downloads/youppos/AIxPlayer/total?style=flat-square&color=10b981" alt="GitHub Downloads" /></a>&nbsp;<a href="https://github.com/youppos/AIxPlayer/releases/latest"><img src="https://img.shields.io/github/v/release/youppos/AIxPlayer?style=flat-square&color=6366f1" alt="Release" /></a>&nbsp;<a href="LICENSE"><img src="https://img.shields.io/badge/License-GPLv3-64748b?style=flat-square" alt="License: GPL v3" /></a>
+</p>
+
+<p><a href="README_EN.md">English</a> · 简体中文</p>
 
 <br />
 
-把本地文件夹、局域网 SMB / WebDAV 与 M3U 订阅变成你的私人短视频流。<br />
-上下滑动秒开，支持 0.5x ~ 5.0x 长按变速、后台隐私模糊、防截屏、嗅探下载与 AI 识片搜片。<br />
-无广告 · 无遥测 · 数据仅留本地。
+<table>
+  <tr>
+    <td width="33%" align="center" valign="top">
+      <h4>📂 多源直连</h4>
+      <sub>本机相册 / 自定义文件夹<br />SMB · WebDAV · M3U 订阅</sub>
+    </td>
+    <td width="33%" align="center" valign="top">
+      <h4>📱 抖音式刷片</h4>
+      <sub>上下滑动秒开<br />顺序 / 随机 / 智能推荐</sub>
+    </td>
+    <td width="33%" align="center" valign="top">
+      <h4>⚡ 长按变速</h4>
+      <sub>0.5x ~ 5.0x 倍速<br />下滑锁定 · 亮度 / 音量增益</sub>
+    </td>
+  </tr>
+  <tr>
+    <td width="33%" align="center" valign="top">
+      <h4>🔒 隐私防社死</h4>
+      <sub>切后台模糊 · 防截屏<br />PIN / 指纹锁 · 文件夹隐藏</sub>
+    </td>
+    <td width="33%" align="center" valign="top">
+      <h4>⬇️ 嗅探下载</h4>
+      <sub>内置浏览器嗅探视频<br />多线程分片 · 断点续传</sub>
+    </td>
+    <td width="33%" align="center" valign="top">
+      <h4>🤖 AI 识片搜片</h4>
+      <sub>自动打标签 · 语义搜索<br />观影统计报告</sub>
+    </td>
+  </tr>
+</table>
 
-<br />
-
-<sub>觉得有帮助的话，欢迎在右上角点一颗 Star 支持持续迭代。</sub>
+<p><code>无广告</code> · <code>无遥测</code> · <code>数据仅留本地</code></p>
 
 </div>
 
@@ -69,15 +99,73 @@
 
 ### 功能速览
 
-| 模块 | 核心亮点 |
-| :--- | :--- |
-| 隐私与防社死 | 无广告无遥测；Keystore / Keychain 加密凭据；切后台高斯模糊遮罩 + `FLAG_SECURE` 防截屏；PIN / 指纹解锁；默认关闭自动播放 |
-| 多数据源直连 | 全机 MediaStore + 自定义目录（自动去重）；内置 `127.0.0.1` Token 校验 SMB HTTP `Range` 代理；WebDAV 深层目录与 M3U / JSON 订阅 |
-| 抖音式刷片流 | `[prev, current, next]` 3 实例池防 OOM；顺序 / 循环 / 洗牌 / 智能推荐；倍速锁、加粗进度条、亮度与 200% 音量增益、双指缩放 |
-| 嗅探与双轨下载 | Via 风格浏览器（AdBlock + 用户脚本 + 书签分组）；HLS 智能去重探测；多线程并发分片与断点续传；临时缓存与永久下载隔离 |
-| 资源库与瘦身 | 4 种视图布局；两级分类/标签体系；`.nomedia` 500MB 封面缓存；待清理箱防误删 + 冷门/重复视频清理助手 |
-| AI 与三级刮削 | 兼容 Ollama / LM Studio / vLLM / Gemini；`.nfo` → TMDB → 多模态 AI 关键帧打标；语义搜片与交互式观影统计报告 |
-| 主题与多端适配 | 10 套精选主题、100 国语言、自定义收藏图标；手机端 4 Tab 磨砂底栏 + 平板/桌面 `NavigationRail` |
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <h4>🔒 隐私与防社死</h4>
+      <ul>
+        <li>无广告、无遥测，数据只留本机</li>
+        <li>切后台自动模糊 + 防截屏</li>
+        <li>PIN / 指纹解锁，默认不自动播放</li>
+        <li>账号密码系统级加密存储</li>
+      </ul>
+    </td>
+    <td width="50%" valign="top">
+      <h4>📂 多数据源直连</h4>
+      <ul>
+        <li>全机相册 + 自定义文件夹，自动去重</li>
+        <li>局域网 SMB 流畅拖动进度</li>
+        <li>WebDAV 16 层深扫，兼容 OpenList</li>
+        <li>M3U / JSON 订阅源</li>
+      </ul>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <h4>📱 抖音式刷片</h4>
+      <ul>
+        <li>上下滑动秒开，内存占用低不闪退</li>
+        <li>顺序 / 循环 / 随机 / 智能推荐</li>
+        <li>长按倍速 + 下滑锁定、粗进度条</li>
+        <li>亮度调节、200% 音量增益、双指缩放</li>
+      </ul>
+    </td>
+    <td width="50%" valign="top">
+      <h4>⬇️ 嗅探与下载</h4>
+      <ul>
+        <li>Via 风格浏览器，广告拦截 + 用户脚本</li>
+        <li>同一视频自动去重，预估时长与大小</li>
+        <li>多线程分片下载、断点续传</li>
+        <li>缓存与永久下载分开管理</li>
+      </ul>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <h4>🗂️ 资源库与瘦身</h4>
+      <ul>
+        <li>文件夹 / 网格 / 紧凑 / 列表 4 种视图</li>
+        <li>两级分类与标签体系</li>
+        <li>待清理箱防误删</li>
+        <li>冷门大文件与重复视频清理</li>
+      </ul>
+    </td>
+    <td width="50%" valign="top">
+      <h4>🤖 AI 识片与刮削</h4>
+      <ul>
+        <li>支持 Ollama / LM Studio / vLLM / Gemini</li>
+        <li>.nfo → TMDB → AI 三级识片打标</li>
+        <li>语义搜片：说一句话就能找片</li>
+        <li>可点击播放的观影统计报告</li>
+      </ul>
+    </td>
+  </tr>
+  <tr>
+    <td colspan="2" align="center">
+      🎨 10 套精选主题 &nbsp;·&nbsp; 🌍 100 国语言 &nbsp;·&nbsp; ⭐ 自定义收藏图标 &nbsp;·&nbsp; 💻 手机 / 平板 / 桌面自适应
+    </td>
+  </tr>
+</table>
 
 <details>
 <summary>展开完整技术规格与细节</summary>

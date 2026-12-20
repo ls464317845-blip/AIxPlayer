@@ -8,6 +8,7 @@ import '../../core/ai/hybrid_recommend_service.dart';
 import '../../core/models/media_item.dart';
 import '../../core/models/source_config.dart';
 import '../../core/providers/app_providers.dart';
+import '../../core/sources/local_file_probe.dart';
 import '../../core/sources/media_source.dart';
 import '../../core/storage/media_stats_repository.dart';
 
@@ -65,12 +66,29 @@ class FeedState {
   }
 }
 
+/// Extracts the normalized folder path of a [MediaItem] relative to its source.
+String normalizedItemFolderPath(MediaItem item) {
+  final raw = item.relativePath.replaceAll('\\', '/').trim();
+  final idx = raw.lastIndexOf('/');
+  if (idx <= 0) return '';
+  return raw.substring(0, idx).replaceAll(RegExp(r'^/+|/+$'), '');
+}
+
+/// Builds a stable key pairing a [sourceId] with a [folderRelPath].
+String encodeFeedFolderKey(String sourceId, String folderRelPath) {
+  final clean =
+      folderRelPath.replaceAll('\\', '/').trim().replaceAll(RegExp(r'^/+|/+$'), '');
+  return '$sourceId::$clean';
+}
+
 /// Filters repository [items] according to the user's Feed content source
-/// configuration (`FeedSourceMode` + `feedSelectedSourceIds`).
+/// configuration (`FeedSourceMode`, `feedSelectedSourceIds`, and optional
+/// per-source `selectedFolderPrefixes`).
 List<MediaItem> filterItemsForFeedSource(
   List<MediaItem> items, {
   required FeedSourceMode mode,
   required List<String> selectedSourceIds,
+  List<String> selectedFolderPrefixes = const [],
 }) {
   switch (mode) {
     case FeedSourceMode.all:
@@ -85,10 +103,33 @@ List<MediaItem> filterItemsForFeedSource(
           .toList(growable: false);
     case FeedSourceMode.customSources:
       if (selectedSourceIds.isEmpty) return const [];
-      final allowed = selectedSourceIds.toSet();
-      return items
-          .where((e) => allowed.contains(e.sourceId))
-          .toList(growable: false);
+      final allowedSources = selectedSourceIds.toSet();
+      final foldersBySource = <String, Set<String>>{};
+      for (final raw in selectedFolderPrefixes) {
+        final sep = raw.indexOf('::');
+        if (sep <= 0) continue;
+        final srcId = raw.substring(0, sep);
+        final folder = raw
+            .substring(sep + 2)
+            .replaceAll('\\', '/')
+            .trim()
+            .replaceAll(RegExp(r'^/+|/+$'), '');
+        foldersBySource.putIfAbsent(srcId, () => <String>{}).add(folder);
+      }
+      return items.where((item) {
+        if (!allowedSources.contains(item.sourceId)) return false;
+        final restricted = foldersBySource[item.sourceId];
+        if (restricted == null || restricted.isEmpty) return true;
+        final itemFolder = normalizedItemFolderPath(item);
+        for (final prefix in restricted) {
+          if (prefix.isEmpty && itemFolder.isEmpty) return true;
+          if (prefix.isNotEmpty &&
+              (itemFolder == prefix || itemFolder.startsWith('$prefix/'))) {
+            return true;
+          }
+        }
+        return false;
+      }).toList(growable: false);
   }
 }
 
@@ -98,15 +139,17 @@ class LocalSyncResult {
     this.discoveredCount = 0,
     this.addedCount = 0,
     this.updatedCount = 0,
+    this.removedCount = 0,
     this.skipped = false,
   });
 
   final int discoveredCount;
   final int addedCount;
   final int updatedCount;
+  final int removedCount;
   final bool skipped;
 
-  bool get hasChanges => addedCount > 0 || updatedCount > 0;
+  bool get hasChanges => addedCount > 0 || updatedCount > 0 || removedCount > 0;
 }
 
 /// Manages the swipe feed queue, non-repeating shuffle / local weighted
@@ -215,6 +258,7 @@ class FeedController extends Notifier<FeedState> {
 
       final discovered = <MediaItem>[];
       final seenUris = <String>{};
+      final failedSourceIds = <String>{};
       for (final config in localSources) {
         try {
           final source = await registry.getOrCreate(config);
@@ -225,7 +269,9 @@ class FeedController extends Notifier<FeedState> {
             }
           }
         } catch (_) {
-          // One failing local source should not block the rest.
+          // One failing local source should not block the rest, and we skip
+          // pruning its existing DB entries so transient errors never wipe data.
+          failedSourceIds.add(config.id);
         }
       }
 
@@ -291,8 +337,26 @@ class FeedController extends Notifier<FeedState> {
         }
       }
 
+      final discoveredIds = <String>{for (final item in discovered) item.id};
+      final removedIds = <String>[];
+      for (final existing in [...existingLocal, ...existingTrashed]) {
+        if (failedSourceIds.contains(existing.sourceId)) continue;
+        if (discoveredIds.contains(existing.id)) continue;
+        final exists = await probeLocalFileExists(existing.uri);
+        if (exists == false) {
+          removedIds.add(existing.id);
+        }
+      }
+
+      if (removedIds.isNotEmpty) {
+        await deleteItemRecords(removedIds, removeFromFeedState: false);
+      }
+
       if (toUpsert.isNotEmpty) {
         await repo.upsertDiscoveredItems(toUpsert);
+      }
+
+      if (toUpsert.isNotEmpty || removedIds.isNotEmpty) {
         ref.read(localLibraryRevisionProvider.notifier).bump();
         if (state.items.isEmpty) {
           await reloadFromRepository();
@@ -308,9 +372,10 @@ class FeedController extends Notifier<FeedState> {
             deduplicateLocalMediaItems(rawAll),
             mode: prefs.feedSourceMode,
             selectedSourceIds: prefs.feedSelectedSourceIds,
+            selectedFolderPrefixes: prefs.feedSelectedFolderPrefixes,
           );
           _rawItems = filtered;
-          if (filtered.length != state.items.length) {
+          if (filtered.length != state.items.length || removedIds.isNotEmpty) {
             var nextIdx = state.currentIndex;
             if (currentId != null) {
               final foundIdx = filtered.indexWhere((e) => e.id == currentId);
@@ -331,6 +396,7 @@ class FeedController extends Notifier<FeedState> {
         discoveredCount: discovered.length,
         addedCount: addedCount,
         updatedCount: updatedCount,
+        removedCount: removedIds.length,
       );
     } finally {
       _isSyncingLocal = false;
@@ -360,6 +426,7 @@ class FeedController extends Notifier<FeedState> {
       deduped,
       mode: prefs.feedSourceMode,
       selectedSourceIds: prefs.feedSelectedSourceIds,
+      selectedFolderPrefixes: prefs.feedSelectedFolderPrefixes,
     );
     _rawItems = discovered;
     _aiCache ??= await ref.read(hybridRecommendServiceProvider).readCache();
@@ -537,6 +604,70 @@ class FeedController extends Notifier<FeedState> {
       ),
     );
     ref.read(localLibraryRevisionProvider.notifier).bump();
+  }
+
+  /// Deletes DB records and their cached thumbnails for [itemIds].
+  /// Optionally removes them from the in-memory feed queue as well.
+  Future<void> deleteItemRecords(
+    Iterable<String> itemIds, {
+    bool removeFromFeedState = true,
+  }) async {
+    final ids = itemIds.toList(growable: false);
+    if (ids.isEmpty) return;
+    final repo = ref.read(mediaStatsRepositoryProvider);
+    for (final id in ids) {
+      await repo.removeItem(id);
+    }
+    try {
+      await ref.read(thumbnailServiceProvider).deleteThumbnails(ids);
+    } catch (_) {
+      // Ignore thumbnail cache cleanup errors in headless/test environments.
+    }
+    if (removeFromFeedState) {
+      final idSet = ids.toSet();
+      _rawItems =
+          _rawItems.where((e) => !idSet.contains(e.id)).toList(growable: false);
+      final updated =
+          state.items.where((e) => !idSet.contains(e.id)).toList(growable: false);
+      final nextIndex =
+          updated.isEmpty ? 0 : state.currentIndex.clamp(0, updated.length - 1);
+      state = state.copyWith(items: updated, currentIndex: nextIndex);
+    }
+  }
+
+  /// Removes DB records and cached thumbnails for local items under [sourceId]
+  /// whose physical files definitively no longer exist on disk.
+  Future<int> pruneMissingLocalItems({
+    String? sourceId,
+    Set<String> skipIds = const {},
+  }) async {
+    if (kIsWeb) return 0;
+    final repo = ref.read(mediaStatsRepositoryProvider);
+    final existingLocal = await repo.queryLibrary(
+      sourceId: sourceId,
+      sourceType: MediaSourceType.local,
+      trashedOnly: false,
+      excludeDisliked: false,
+    );
+    final existingTrashed = await repo.queryLibrary(
+      sourceId: sourceId,
+      sourceType: MediaSourceType.local,
+      trashedOnly: true,
+      excludeDisliked: false,
+    );
+    final removedIds = <String>[];
+    for (final item in [...existingLocal, ...existingTrashed]) {
+      if (skipIds.contains(item.id)) continue;
+      final exists = await probeLocalFileExists(item.uri);
+      if (exists == false) {
+        removedIds.add(item.id);
+      }
+    }
+    if (removedIds.isNotEmpty) {
+      await deleteItemRecords(removedIds);
+      ref.read(localLibraryRevisionProvider.notifier).bump();
+    }
+    return removedIds.length;
   }
 
   /// Removes an item from the active feed list (after trashing or deleting).

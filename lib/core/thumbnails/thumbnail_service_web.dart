@@ -26,6 +26,10 @@ class ThumbnailService {
 
   Future<int> getCacheSizeBytes() async => 0;
 
+  Future<void> deleteThumbnail(String itemId) async {}
+
+  Future<void> deleteThumbnails(Iterable<String> itemIds) async {}
+
   Future<void> clearCache() async {}
 
   Future<void> dispose() async {}

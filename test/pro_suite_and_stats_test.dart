@@ -250,5 +250,132 @@ void main() {
         expect(find.byType(StandaloneVideoPlayerPage), findsOneWidget);
       },
     );
+
+    testWidgets(
+      'filters viewing stats by day, week, month, year, and all',
+      (WidgetTester tester) async {
+        tester.view.physicalSize = const Size(420, 900);
+        tester.view.devicePixelRatio = 1.0;
+        addTearDown(tester.view.reset);
+
+        // Fixed Sunday: 2026-12-20
+        final fixedNow = DateTime(2026, 12, 20, 19, 0);
+        final repo = InMemoryMediaStatsRepository();
+        await repo.upsertDiscoveredItems([
+          MediaItem(
+            id: 'today_vid',
+            sourceId: 'local_1',
+            sourceType: MediaSourceType.local,
+            relativePath: 'd.mp4',
+            title: '今日影片',
+            uri: '/storage/emulated/0/d.mp4',
+            durationMs: 600000,
+            playCount: 1,
+            completionRate: 1.0,
+            lastPlayedAt: DateTime(2026, 12, 20, 10, 0),
+          ),
+          MediaItem(
+            id: 'week_vid',
+            sourceId: 'local_1',
+            sourceType: MediaSourceType.local,
+            relativePath: 'w.mp4',
+            title: '本周影片',
+            uri: '/storage/emulated/0/w.mp4',
+            durationMs: 600000,
+            playCount: 1,
+            completionRate: 1.0,
+            lastPlayedAt: DateTime(2026, 12, 16, 12, 0),
+          ),
+          MediaItem(
+            id: 'month_vid',
+            sourceId: 'local_1',
+            sourceType: MediaSourceType.local,
+            relativePath: 'm.mp4',
+            title: '本月影片',
+            uri: '/storage/emulated/0/m.mp4',
+            durationMs: 600000,
+            playCount: 1,
+            completionRate: 1.0,
+            lastPlayedAt: DateTime(2026, 12, 3, 12, 0),
+          ),
+          MediaItem(
+            id: 'year_vid',
+            sourceId: 'local_1',
+            sourceType: MediaSourceType.local,
+            relativePath: 'y.mp4',
+            title: '今年影片',
+            uri: '/storage/emulated/0/y.mp4',
+            durationMs: 600000,
+            playCount: 1,
+            completionRate: 1.0,
+            lastPlayedAt: DateTime(2026, 6, 1, 12, 0),
+          ),
+          MediaItem(
+            id: 'old_vid',
+            sourceId: 'local_1',
+            sourceType: MediaSourceType.local,
+            relativePath: 'o.mp4',
+            title: '去年影片',
+            uri: '/storage/emulated/0/o.mp4',
+            durationMs: 600000,
+            playCount: 1,
+            completionRate: 1.0,
+            lastPlayedAt: DateTime(2025, 11, 1, 12, 0),
+          ),
+        ]);
+
+        final container = ProviderContainer(
+          overrides: [
+            mediaStatsRepositoryProvider.overrideWithValue(repo),
+            videoEngineProvider.overrideWithValue(_NoopVideoEngine()),
+          ],
+        );
+        addTearDown(container.dispose);
+
+        await tester.pumpWidget(
+          UncontrolledProviderScope(
+            container: container,
+            child: MaterialApp(
+              theme: buildAppTheme(AppThemePreset.iosDark),
+              locale: const Locale('zh', 'CN'),
+              supportedLocales: AppLocalizations.supportedLocales,
+              localizationsDelegates: AppLocalizations.localizationsDelegates,
+              home: ViewingStatsPage(clock: () => fixedNow),
+            ),
+          ),
+        );
+        await tester.pumpAndSettle();
+
+        // All: all 5 videos visible
+        expect(find.text('去年影片'), findsOneWidget);
+        expect(find.text('今日影片'), findsOneWidget);
+
+        // Day
+        await tester.tap(find.byKey(const Key('stats_period_day')));
+        await tester.pumpAndSettle();
+        expect(find.text('今日影片'), findsOneWidget);
+        expect(find.text('本周影片'), findsNothing);
+        expect(find.text('本月影片'), findsNothing);
+
+        // Week
+        await tester.tap(find.byKey(const Key('stats_period_week')));
+        await tester.pumpAndSettle();
+        expect(find.text('今日影片'), findsOneWidget);
+        expect(find.text('本周影片'), findsOneWidget);
+        expect(find.text('本月影片'), findsNothing);
+
+        // Month
+        await tester.tap(find.byKey(const Key('stats_period_month')));
+        await tester.pumpAndSettle();
+        expect(find.text('本月影片'), findsOneWidget);
+        expect(find.text('今年影片'), findsNothing);
+
+        // Year
+        await tester.tap(find.byKey(const Key('stats_period_year')));
+        await tester.pumpAndSettle();
+        expect(find.text('今年影片'), findsOneWidget);
+        expect(find.text('去年影片'), findsNothing);
+      },
+    );
   });
 }

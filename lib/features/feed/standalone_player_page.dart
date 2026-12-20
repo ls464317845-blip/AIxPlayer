@@ -15,6 +15,7 @@ import '../../core/player/player_pool_controller.dart';
 import '../../core/player/screen_brightness_bridge.dart';
 import '../../core/player/video_engine.dart';
 import '../../core/providers/app_providers.dart';
+import '../../core/sources/local_file_probe.dart';
 import '../../core/sources/media_source.dart';
 import '../../core/sources/system_cast_bridge.dart';
 import '../../core/ui/quick_snackbar.dart';
@@ -780,11 +781,26 @@ class _StandaloneVideoPlayerPageState
           final source = await registry.getOrCreate(config);
           final removed = await source.deletePermanently(item);
           if (!removed) {
+            final exists = item.sourceType == MediaSourceType.local
+                ? await probeLocalFileExists(item.uri)
+                : null;
+            if (exists == false) {
+              await ref
+                  .read(feedControllerProvider.notifier)
+                  .deleteItemRecords([item.id]);
+              ref.read(localLibraryRevisionProvider.notifier).bump();
+              _showFeedback('文件已不存在，已清理残留记录：${item.title}');
+              _removeItemLocally(item.id);
+              return;
+            }
             _showFeedback('删除失败：文件不存在或没有权限');
             return;
           }
         }
-        await repo.removeItem(item.id);
+        await ref
+            .read(feedControllerProvider.notifier)
+            .deleteItemRecords([item.id]);
+        ref.read(localLibraryRevisionProvider.notifier).bump();
         _showFeedback('已彻底删除：${item.title}');
         _removeItemLocally(item.id);
       } catch (e) {

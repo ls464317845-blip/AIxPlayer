@@ -282,6 +282,7 @@ void main() {
               portraitAutoClearDelay: PortraitAutoClearDelay.never,
               landscapeGesturePreset: GesturePreset.classicSwipe,
               defaultStartupTab: 0,
+              feedIntroDismissed: true,
             ),
           ),
         ],
@@ -397,6 +398,7 @@ void main() {
             const AppPreferences(
               portraitAutoClearDelay: PortraitAutoClearDelay.never,
               defaultStartupTab: 0,
+              feedIntroDismissed: true,
             ),
           ),
         ],

@@ -45,6 +45,8 @@ Future<void> showPlaybackOptionsSheet({
   ValueChanged<double>? onBrightnessChanged,
   double? currentVolume,
   ValueChanged<double>? onVolumeChanged,
+  String? currentFeedSourceLabel,
+  VoidCallback? onSelectFeedSourceTap,
 }) {
   return showModalBottomSheet<void>(
     context: context,
@@ -82,6 +84,8 @@ Future<void> showPlaybackOptionsSheet({
       onBrightnessChanged: onBrightnessChanged,
       currentVolume: currentVolume,
       onVolumeChanged: onVolumeChanged,
+      currentFeedSourceLabel: currentFeedSourceLabel,
+      onSelectFeedSourceTap: onSelectFeedSourceTap,
     ),
   );
 }
@@ -209,6 +213,8 @@ class _PlaybackOptionsSheet extends StatefulWidget {
     this.onBrightnessChanged,
     this.currentVolume,
     this.onVolumeChanged,
+    this.currentFeedSourceLabel,
+    this.onSelectFeedSourceTap,
   });
 
   final BuildContext sheetContext;
@@ -241,6 +247,8 @@ class _PlaybackOptionsSheet extends StatefulWidget {
   final ValueChanged<double>? onBrightnessChanged;
   final double? currentVolume;
   final ValueChanged<double>? onVolumeChanged;
+  final String? currentFeedSourceLabel;
+  final VoidCallback? onSelectFeedSourceTap;
 
   @override
   State<_PlaybackOptionsSheet> createState() => _PlaybackOptionsSheetState();
@@ -461,6 +469,19 @@ class _PlaybackOptionsSheetState extends State<_PlaybackOptionsSheet>
                       widget.onToggleDislikeTap();
                     },
                   ),
+                  if (widget.onSelectFeedSourceTap != null) ...[
+                    Divider(height: 1, color: palette.dividerColor),
+                    _SheetActionRow(
+                      key: const Key('playback_options_feed_source'),
+                      icon: Icons.video_collection_outlined,
+                      title: '刷片内容来源',
+                      trailingText: widget.currentFeedSourceLabel,
+                      onTap: () {
+                        Navigator.of(widget.sheetContext).pop();
+                        widget.onSelectFeedSourceTap!();
+                      },
+                    ),
+                  ],
                   Divider(height: 1, color: palette.dividerColor),
                   _SheetActionRow(
                     icon: Icons.label_outline_rounded,

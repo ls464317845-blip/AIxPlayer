@@ -437,6 +437,8 @@ class AppPreferences {
     this.hiddenFolderPaths = const [],
     this.feedSourceMode = FeedSourceMode.all,
     this.feedSelectedSourceIds = const [],
+    this.feedSelectedFolderPrefixes = const [],
+    this.feedIntroDismissed = false,
     this.dailyDownloadDate = '',
     this.dailyDownloadCount = 0,
     this.verifiedProLicense,
@@ -479,6 +481,15 @@ class AppPreferences {
   final List<String> hiddenFolderPaths;
   final FeedSourceMode feedSourceMode;
   final List<String> feedSelectedSourceIds;
+
+  /// Optional per-source folder filters formatted as `sourceId::folderRelPath`.
+  /// When a source has one or more folder entries here, only videos inside
+  /// those folders (or their subfolders) are included in the feed queue.
+  final List<String> feedSelectedFolderPrefixes;
+
+  /// Whether the user clicked "不再提示" on the first-visit Feed intro dialog.
+  final bool feedIntroDismissed;
+
   final String dailyDownloadDate;
   final int dailyDownloadCount;
   final VerifiedProLicense? verifiedProLicense;
@@ -536,6 +547,8 @@ class AppPreferences {
     List<String>? hiddenFolderPaths,
     FeedSourceMode? feedSourceMode,
     List<String>? feedSelectedSourceIds,
+    List<String>? feedSelectedFolderPrefixes,
+    bool? feedIntroDismissed,
     String? dailyDownloadDate,
     int? dailyDownloadCount,
     VerifiedProLicense? verifiedProLicense,
@@ -582,6 +595,9 @@ class AppPreferences {
       feedSourceMode: feedSourceMode ?? this.feedSourceMode,
       feedSelectedSourceIds:
           feedSelectedSourceIds ?? this.feedSelectedSourceIds,
+      feedSelectedFolderPrefixes:
+          feedSelectedFolderPrefixes ?? this.feedSelectedFolderPrefixes,
+      feedIntroDismissed: feedIntroDismissed ?? this.feedIntroDismissed,
       dailyDownloadDate: dailyDownloadDate ?? this.dailyDownloadDate,
       dailyDownloadCount: dailyDownloadCount ?? this.dailyDownloadCount,
       verifiedProLicense: clearVerifiedProLicense
@@ -639,6 +655,10 @@ Future<AppPreferences> loadPersistedAppPreferences(
     final savedFeedSourceMode = await vault.readAppPref('feed_source_mode');
     final savedFeedSourceIds =
         await vault.readAppPref('feed_selected_source_ids');
+    final savedFeedFolders =
+        await vault.readAppPref('feed_selected_folder_prefixes');
+    final savedFeedIntroDismissed =
+        await vault.readAppPref('feed_intro_dismissed');
     final savedDailyDownloadDate =
         await vault.readAppPref('daily_download_date');
     final savedDailyDownloadCount =
@@ -782,6 +802,8 @@ Future<AppPreferences> loadPersistedAppPreferences(
               .firstOrNull ??
           prefs.feedSourceMode,
       feedSelectedSourceIds: parseStringList(savedFeedSourceIds),
+      feedSelectedFolderPrefixes: parseStringList(savedFeedFolders),
+      feedIntroDismissed: savedFeedIntroDismissed == 'true',
       dailyDownloadDate: savedDailyDownloadDate ?? '',
       dailyDownloadCount: int.tryParse(savedDailyDownloadCount ?? '') ?? 0,
       verifiedProLicense: verifiedLicense,
@@ -1170,6 +1192,23 @@ class AppPreferencesNotifier extends Notifier<AppPreferences> {
   Future<void> clearProLicense() async {
     state = state.copyWith(clearVerifiedProLicense: true);
     await _savePref('pro_license_key', '');
+  }
+
+  /// Updates exact per-source folder filters (`sourceId::folderRelPath`).
+  void setFeedSelectedFolderPrefixes(List<String> prefixes) {
+    final cleaned = List<String>.unmodifiable(
+      prefixes.map((e) => e.trim()).where((e) => e.contains('::')),
+    );
+    state = state.copyWith(feedSelectedFolderPrefixes: cleaned);
+    unawaited(
+      _savePref('feed_selected_folder_prefixes', jsonEncode(cleaned)),
+    );
+  }
+
+  /// Persists whether the first-visit Feed intro tip should stay dismissed.
+  void setFeedIntroDismissed(bool dismissed) {
+    state = state.copyWith(feedIntroDismissed: dismissed);
+    unawaited(_savePref('feed_intro_dismissed', dismissed.toString()));
   }
 
   void setFeedSourceMode(FeedSourceMode mode) {

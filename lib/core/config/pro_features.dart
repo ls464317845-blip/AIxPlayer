@@ -1,11 +1,11 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../providers/app_providers.dart';
 import '../theme/app_themes.dart';
 import '../ui/quick_snackbar.dart';
+import '../../features/settings/pro_purchase_page.dart';
 import 'pro_license.dart';
 
 /// Master compile-time flag to enable Pro-only features in release builds
@@ -199,7 +199,6 @@ Future<void> showProFeatureDialog(
   required String featureName,
   String? description,
 }) {
-  final messenger = ScaffoldMessenger.maybeOf(context);
   return showDialog<void>(
     context: context,
     builder: (ctx) => AlertDialog(
@@ -222,7 +221,7 @@ Future<void> showProFeatureDialog(
             const SizedBox(height: 12),
             const Text(
               '早鸟永久买断（限前 500 名）：\n'
-              '· 1~50 名 ¥5.9 ｜ 51~100 名 ¥9.9\n'
+              '· 1~50 名 ¥4.9 ｜ 51~100 名 ¥9.9\n'
               '· 101~300 名 ¥14.9 ｜ 301~500 名 ¥19.9\n'
               '· 500 名后恢复 ¥24.9',
               style: TextStyle(fontSize: 12.5, height: 1.45),
@@ -246,16 +245,14 @@ Future<void> showProFeatureDialog(
         ),
         TextButton(
           onPressed: () {
-            Clipboard.setData(const ClipboardData(text: kCommunityQqGroup));
             Navigator.of(ctx).pop();
-            if (messenger != null) {
-              showQuickFeedbackSnackBar(
-                messenger,
-                message: '已复制 QQ 群号：$kCommunityQqGroup',
-              );
-            }
+            Navigator.of(context).push(
+              MaterialPageRoute<void>(
+                builder: (_) => const ProPurchasePage(),
+              ),
+            );
           },
-          child: const Text('复制 QQ 群'),
+          child: const Text('购买激活码'),
         ),
         FilledButton(
           onPressed: () => Navigator.of(ctx).pop(),
@@ -350,6 +347,22 @@ class _ProActivationDialogState extends ConsumerState<_ProActivationDialog> {
             '粘贴以 AIX- 开头的离线激活码，无需联网即可验证解锁全部 Pro 功能。',
             style: TextStyle(fontSize: 12.5),
           ),
+          const SizedBox(height: 10),
+          Container(
+            padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
+            decoration: BoxDecoration(
+              color: Colors.amber.withValues(alpha: 0.12),
+              borderRadius: BorderRadius.circular(10),
+              border: Border.all(
+                color: Colors.amber.withValues(alpha: 0.35),
+                width: 0.8,
+              ),
+            ),
+            child: const Text(
+              '还没有激活码？早鸟永久买断 ¥4.9 起，加入官方 QQ 群 $kCommunityQqGroup 联系群主即可获取。',
+              style: TextStyle(fontSize: 12, height: 1.4),
+            ),
+          ),
           const SizedBox(height: 12),
           TextField(
             key: const Key('pro_license_input'),
@@ -360,6 +373,29 @@ class _ProActivationDialogState extends ConsumerState<_ProActivationDialog> {
               hintText: 'AIX-...',
               errorText: _error,
               border: const OutlineInputBorder(),
+            ),
+          ),
+          const SizedBox(height: 8),
+          Align(
+            alignment: Alignment.centerLeft,
+            child: TextButton.icon(
+              key: const Key('pro_activation_buy_button'),
+              style: TextButton.styleFrom(
+                padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 4),
+                minimumSize: Size.zero,
+                tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+              ),
+              onPressed: () {
+                final navigator = Navigator.of(context);
+                navigator.pop();
+                navigator.push(
+                  MaterialPageRoute<void>(
+                    builder: (_) => const ProPurchasePage(),
+                  ),
+                );
+              },
+              icon: const Icon(Icons.workspace_premium_rounded, size: 16),
+              label: const Text('购买激活码 · 查看 Pro 权益与价格'),
             ),
           ),
         ],

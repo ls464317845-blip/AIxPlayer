@@ -11,10 +11,127 @@ import '../feed/standalone_player_page.dart';
 
 enum _StatsRankTab { rewatched, longestWatch, recent }
 
+/// Time window filter for viewing statistics.
+enum StatsPeriod { all, day, week, month, year, custom }
+
+extension StatsPeriodX on StatsPeriod {
+  String get shortLabel => switch (this) {
+        StatsPeriod.all => '全部',
+        StatsPeriod.day => '日',
+        StatsPeriod.week => '周',
+        StatsPeriod.month => '月',
+        StatsPeriod.year => '年',
+        StatsPeriod.custom => '自定义',
+      };
+
+  /// Computes the inclusive-start, exclusive-end local window relative to [anchor].
+  ({DateTime start, DateTime end})? windowFor(
+    DateTime anchor, {
+    DateTimeRange? customRange,
+  }) {
+    final ref = anchor.toLocal();
+    switch (this) {
+      case StatsPeriod.all:
+        return null;
+      case StatsPeriod.day:
+        final s = DateTime(ref.year, ref.month, ref.day);
+        return (start: s, end: s.add(const Duration(days: 1)));
+      case StatsPeriod.week:
+        final s = DateTime(ref.year, ref.month, ref.day)
+            .subtract(Duration(days: ref.weekday - DateTime.monday));
+        return (start: s, end: s.add(const Duration(days: 7)));
+      case StatsPeriod.month:
+        final s = DateTime(ref.year, ref.month, 1);
+        final e = DateTime(ref.year, ref.month + 1, 1);
+        return (start: s, end: e);
+      case StatsPeriod.year:
+        final s = DateTime(ref.year, 1, 1);
+        final e = DateTime(ref.year + 1, 1, 1);
+        return (start: s, end: e);
+      case StatsPeriod.custom:
+        if (customRange == null) return null;
+        final s = DateTime(
+          customRange.start.year,
+          customRange.start.month,
+          customRange.start.day,
+        );
+        final e = DateTime(
+          customRange.end.year,
+          customRange.end.month,
+          customRange.end.day,
+        ).add(const Duration(days: 1));
+        return (start: s, end: e);
+    }
+  }
+
+  /// Returns `true` when [date] falls inside this period relative to [anchor].
+  bool matches(
+    DateTime? date,
+    DateTime anchor, {
+    DateTimeRange? customRange,
+  }) {
+    final win = windowFor(anchor, customRange: customRange);
+    if (win == null) return true;
+    if (date == null) return false;
+    final local = date.toLocal();
+    return !local.isBefore(win.start) && local.isBefore(win.end);
+  }
+
+  /// Shifts [anchor] by [delta] units of this period.
+  DateTime shiftAnchor(DateTime anchor, int delta) {
+    final ref = anchor.toLocal();
+    switch (this) {
+      case StatsPeriod.day:
+        return DateTime(ref.year, ref.month, ref.day + delta);
+      case StatsPeriod.week:
+        return DateTime(ref.year, ref.month, ref.day + delta * 7);
+      case StatsPeriod.month:
+        return DateTime(ref.year, ref.month + delta, 1);
+      case StatsPeriod.year:
+        return DateTime(ref.year + delta, 1, 1);
+      case StatsPeriod.all:
+      case StatsPeriod.custom:
+        return ref;
+    }
+  }
+
+  String describeWindow(
+    DateTime anchor, {
+    DateTimeRange? customRange,
+  }) {
+    String fmt(DateTime dt) =>
+        '${dt.year}-${dt.month.toString().padLeft(2, '0')}-${dt.day.toString().padLeft(2, '0')}';
+    final ref = anchor.toLocal();
+    final m = ref.month.toString().padLeft(2, '0');
+    final d = ref.day.toString().padLeft(2, '0');
+    switch (this) {
+      case StatsPeriod.all:
+        return '全部历史累计';
+      case StatsPeriod.day:
+        return '${ref.year}-$m-$d';
+      case StatsPeriod.week:
+        final start = DateTime(ref.year, ref.month, ref.day)
+            .subtract(Duration(days: ref.weekday - DateTime.monday));
+        final end = start.add(const Duration(days: 6));
+        return '${start.month}/${start.day} - ${end.month}/${end.day}';
+      case StatsPeriod.month:
+        return '${ref.year}-$m';
+      case StatsPeriod.year:
+        return '${ref.year} 年';
+      case StatsPeriod.custom:
+        if (customRange == null) return '自定义时间段';
+        return '${fmt(customRange.start)} ~ ${fmt(customRange.end)}';
+    }
+  }
+}
+
 /// Viewing preferences, watch-time estimation, category/tag affinity, and
 /// interactive video ranking report accessible from Settings.
 class ViewingStatsPage extends ConsumerStatefulWidget {
-  const ViewingStatsPage({super.key});
+  const ViewingStatsPage({super.key, this.clock});
+
+  /// Optional clock override for deterministic unit testing.
+  final DateTime Function()? clock;
 
   @override
   ConsumerState<ViewingStatsPage> createState() => _ViewingStatsPageState();
@@ -24,6 +141,157 @@ class _ViewingStatsPageState extends ConsumerState<ViewingStatsPage> {
   List<MediaItem> _items = const [];
   bool _loading = true;
   _StatsRankTab _rankTab = _StatsRankTab.rewatched;
+  StatsPeriod _period = StatsPeriod.all;
+  DateTime? _anchorDate;
+  DateTimeRange? _customRange;
+
+  DateTime get _now => (widget.clock ?? DateTime.now)();
+  DateTime get _effectiveAnchor => _anchorDate ?? _now;
+
+  Future<void> _openAdvancedFilterSheet() async {
+    final now = _now;
+    final today = DateTime(now.year, now.month, now.day);
+    final tokens = AppThemeTokens.of(context);
+    final accent = Theme.of(context).colorScheme.primary;
+
+    await showModalBottomSheet<void>(
+      context: context,
+      builder: (sheetCtx) {
+        return SafeArea(
+          child: Padding(
+            padding: const EdgeInsets.fromLTRB(16, 12, 16, 20),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Row(
+                  children: [
+                    Icon(Icons.tune_rounded, size: 18, color: accent),
+                    const SizedBox(width: 8),
+                    const Expanded(
+                      child: Text(
+                        '高级时间筛选',
+                        style: TextStyle(
+                          fontSize: 16,
+                          fontWeight: FontWeight.w700,
+                        ),
+                      ),
+                    ),
+                    IconButton(
+                      visualDensity: VisualDensity.compact,
+                      onPressed: () => Navigator.of(sheetCtx).pop(),
+                      icon: const Icon(Icons.close_rounded),
+                    ),
+                  ],
+                ),
+                const SizedBox(height: 8),
+                Text(
+                  '快捷时间段',
+                  style: TextStyle(fontSize: 12, color: tokens.mutedText),
+                ),
+                const SizedBox(height: 8),
+                Wrap(
+                  spacing: 8,
+                  runSpacing: 8,
+                  children: [
+                    ActionChip(
+                      label: const Text('昨天'),
+                      onPressed: () {
+                        Navigator.of(sheetCtx).pop();
+                        setState(() {
+                          _period = StatsPeriod.day;
+                          _anchorDate = today.subtract(const Duration(days: 1));
+                          _customRange = null;
+                        });
+                      },
+                    ),
+                    ActionChip(
+                      label: const Text('近 7 天'),
+                      onPressed: () {
+                        Navigator.of(sheetCtx).pop();
+                        setState(() {
+                          _period = StatsPeriod.custom;
+                          _customRange = DateTimeRange(
+                            start: today.subtract(const Duration(days: 6)),
+                            end: today,
+                          );
+                        });
+                      },
+                    ),
+                    ActionChip(
+                      label: const Text('近 30 天'),
+                      onPressed: () {
+                        Navigator.of(sheetCtx).pop();
+                        setState(() {
+                          _period = StatsPeriod.custom;
+                          _customRange = DateTimeRange(
+                            start: today.subtract(const Duration(days: 29)),
+                            end: today,
+                          );
+                        });
+                      },
+                    ),
+                    ActionChip(
+                      label: const Text('上个月'),
+                      onPressed: () {
+                        Navigator.of(sheetCtx).pop();
+                        setState(() {
+                          _period = StatsPeriod.month;
+                          _anchorDate = DateTime(today.year, today.month - 1, 1);
+                          _customRange = null;
+                        });
+                      },
+                    ),
+                    ActionChip(
+                      label: const Text('去年'),
+                      onPressed: () {
+                        Navigator.of(sheetCtx).pop();
+                        setState(() {
+                          _period = StatsPeriod.year;
+                          _anchorDate = DateTime(today.year - 1, 1, 1);
+                          _customRange = null;
+                        });
+                      },
+                    ),
+                  ],
+                ),
+                const SizedBox(height: 16),
+                SizedBox(
+                  width: double.infinity,
+                  child: FilledButton.icon(
+                    key: const Key('stats_pick_custom_range'),
+                    onPressed: () async {
+                      Navigator.of(sheetCtx).pop();
+                      final initial = _customRange ??
+                          DateTimeRange(
+                            start: today.subtract(const Duration(days: 6)),
+                            end: today,
+                          );
+                      final picked = await showDateRangePicker(
+                        context: context,
+                        firstDate: DateTime(2020, 1, 1),
+                        lastDate: today.add(const Duration(days: 1)),
+                        initialDateRange: initial,
+                        helpText: '选择任意几天 / 几周 / 几个月',
+                      );
+                      if (picked != null && mounted) {
+                        setState(() {
+                          _period = StatsPeriod.custom;
+                          _customRange = picked;
+                        });
+                      }
+                    },
+                    icon: const Icon(Icons.date_range_rounded, size: 18),
+                    label: const Text('自定义日期范围（可跨日 / 周 / 月）'),
+                  ),
+                ),
+              ],
+            ),
+          ),
+        );
+      },
+    );
+  }
 
   @override
   void initState() {
@@ -81,7 +349,11 @@ class _ViewingStatsPageState extends ConsumerState<ViewingStatsPage> {
         items: queue,
         initialIndex: index.clamp(0, queue.length - 1),
         title: title,
-      ),
+      ).then((_) {
+        if (mounted) {
+          unawaited(_loadStats());
+        }
+      }),
     );
   }
 
@@ -91,27 +363,13 @@ class _ViewingStatsPageState extends ConsumerState<ViewingStatsPage> {
     final surfaceColor = Theme.of(context).colorScheme.surface;
     final accent = Theme.of(context).colorScheme.primary;
     final taxonomy = ref.watch(appPreferencesProvider).effectiveTagTaxonomy;
+    final now = _now;
 
-    final totalVideos = _items.length;
-    final totalPlays = _items.fold<int>(0, (s, e) => s + e.playCount);
-    final favCount = _items.where((e) => e.isFavorite).length;
-    final playedItems = _items.where((e) => e.playCount > 0).toList();
-    final avgCompletion = playedItems.isEmpty
-        ? 0.0
-        : playedItems.fold<double>(0.0, (s, e) => s + e.completionRate) /
-            playedItems.length;
-
-    var estimatedWatchMs = 0;
+    // Storage distribution reflects the entire library.
     var localCount = 0;
     var localBytes = 0;
     var networkCount = 0;
     var networkBytes = 0;
-
-    final tagScores = <String, double>{};
-    final tagVideoCounts = <String, int>{};
-    final categoryScores = <String, double>{};
-    final categoryColors = <String, Color>{};
-
     for (final item in _items) {
       if (item.sourceType == MediaSourceType.local) {
         localCount++;
@@ -120,7 +378,36 @@ class _ViewingStatsPageState extends ConsumerState<ViewingStatsPage> {
         networkCount++;
         networkBytes += item.sizeBytes;
       }
+    }
 
+    // Period-scoped viewing metrics.
+    final anchor = _effectiveAnchor;
+    final scopedItems = _period == StatsPeriod.all
+        ? _items
+        : _items
+            .where(
+              (e) =>
+                  e.playCount > 0 &&
+                  _period.matches(e.lastPlayedAt, anchor, customRange: _customRange),
+            )
+            .toList(growable: false);
+
+    final totalVideos = scopedItems.length;
+    final totalPlays = scopedItems.fold<int>(0, (s, e) => s + e.playCount);
+    final favCount = scopedItems.where((e) => e.isFavorite).length;
+    final playedItems = scopedItems.where((e) => e.playCount > 0).toList();
+    final avgCompletion = playedItems.isEmpty
+        ? 0.0
+        : playedItems.fold<double>(0.0, (s, e) => s + e.completionRate) /
+            playedItems.length;
+
+    var estimatedWatchMs = 0;
+    final tagScores = <String, double>{};
+    final tagVideoCounts = <String, int>{};
+    final categoryScores = <String, double>{};
+    final categoryColors = <String, Color>{};
+
+    for (final item in scopedItems) {
       estimatedWatchMs += _estimatedItemWatchMs(item);
 
       final affinity = item.playCount * (0.5 + item.completionRate) +
@@ -187,8 +474,163 @@ class _ViewingStatsPageState extends ConsumerState<ViewingStatsPage> {
           : RefreshIndicator(
               onRefresh: _loadStats,
               child: ListView(
-                padding: const EdgeInsets.fromLTRB(16, 12, 16, 36),
+                padding: const EdgeInsets.fromLTRB(16, 8, 16, 36),
                 children: [
+                  // Simple Preset Switcher + Advanced Filter Entry
+                  Row(
+                    children: [
+                      Expanded(
+                        child: SegmentedButton<StatsPeriod>(
+                          key: const Key('stats_period_switcher'),
+                          showSelectedIcon: false,
+                          segments: const [
+                            ButtonSegment<StatsPeriod>(
+                              value: StatsPeriod.all,
+                              label: Text('全部', key: Key('stats_period_all')),
+                            ),
+                            ButtonSegment<StatsPeriod>(
+                              value: StatsPeriod.day,
+                              label: Text('日', key: Key('stats_period_day')),
+                            ),
+                            ButtonSegment<StatsPeriod>(
+                              value: StatsPeriod.week,
+                              label: Text('周', key: Key('stats_period_week')),
+                            ),
+                            ButtonSegment<StatsPeriod>(
+                              value: StatsPeriod.month,
+                              label: Text('月', key: Key('stats_period_month')),
+                            ),
+                            ButtonSegment<StatsPeriod>(
+                              value: StatsPeriod.year,
+                              label: Text('年', key: Key('stats_period_year')),
+                            ),
+                          ],
+                          selected: {
+                            _period == StatsPeriod.custom
+                                ? StatsPeriod.all
+                                : _period,
+                          },
+                          onSelectionChanged: (next) {
+                            if (next.isNotEmpty) {
+                              setState(() {
+                                _period = next.first;
+                                _anchorDate = now;
+                                _customRange = null;
+                              });
+                            }
+                          },
+                        ),
+                      ),
+                      const SizedBox(width: 6),
+                      IconButton.outlined(
+                        key: const Key('stats_advanced_filter_button'),
+                        tooltip: '高级筛选（自定义日期范围）',
+                        visualDensity: VisualDensity.compact,
+                        onPressed: _openAdvancedFilterSheet,
+                        icon: Icon(
+                          Icons.tune_rounded,
+                          size: 18,
+                          color: _period == StatsPeriod.custom ? accent : null,
+                        ),
+                      ),
+                    ],
+                  ),
+                  if (_period != StatsPeriod.all) ...[
+                    const SizedBox(height: 8),
+                    Container(
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 8,
+                        vertical: 4,
+                      ),
+                      decoration: BoxDecoration(
+                        color: surfaceColor,
+                        borderRadius: BorderRadius.circular(12),
+                        border: Border.all(color: tokens.hairlineSeparator),
+                      ),
+                      child: Row(
+                        children: [
+                          if (_period != StatsPeriod.custom)
+                            IconButton(
+                              key: const Key('stats_period_prev'),
+                              visualDensity: VisualDensity.compact,
+                              constraints: const BoxConstraints.tightFor(
+                                width: 32,
+                                height: 32,
+                              ),
+                              padding: EdgeInsets.zero,
+                              onPressed: () => setState(() {
+                                _anchorDate =
+                                    _period.shiftAnchor(anchor, -1);
+                              }),
+                              icon: const Icon(
+                                Icons.chevron_left_rounded,
+                                size: 20,
+                              ),
+                            ),
+                          Expanded(
+                            child: InkWell(
+                              borderRadius: BorderRadius.circular(8),
+                              onTap: _openAdvancedFilterSheet,
+                              child: Padding(
+                                padding:
+                                    const EdgeInsets.symmetric(vertical: 4),
+                                child: Text(
+                                  _period.describeWindow(
+                                    anchor,
+                                    customRange: _customRange,
+                                  ),
+                                  key: const Key('stats_period_window_label'),
+                                  textAlign: TextAlign.center,
+                                  style: const TextStyle(
+                                    fontSize: 13,
+                                    fontWeight: FontWeight.w600,
+                                  ),
+                                ),
+                              ),
+                            ),
+                          ),
+                          if (_period != StatsPeriod.custom)
+                            IconButton(
+                              key: const Key('stats_period_next'),
+                              visualDensity: VisualDensity.compact,
+                              constraints: const BoxConstraints.tightFor(
+                                width: 32,
+                                height: 32,
+                              ),
+                              padding: EdgeInsets.zero,
+                              onPressed: () => setState(() {
+                                _anchorDate =
+                                    _period.shiftAnchor(anchor, 1);
+                              }),
+                              icon: const Icon(
+                                Icons.chevron_right_rounded,
+                                size: 20,
+                              ),
+                            )
+                          else
+                            TextButton(
+                              style: TextButton.styleFrom(
+                                visualDensity: VisualDensity.compact,
+                                padding:
+                                    const EdgeInsets.symmetric(horizontal: 8),
+                              ),
+                              onPressed: () => setState(() {
+                                _period = StatsPeriod.all;
+                                _customRange = null;
+                              }),
+                              child: const Text('清除'),
+                            ),
+                        ],
+                      ),
+                    ),
+                    const SizedBox(height: 4),
+                    Text(
+                      '按影片最近观看时间归入对应周期 · 点击日期可高级筛选',
+                      style: TextStyle(fontSize: 11, color: tokens.mutedText),
+                    ),
+                  ],
+                  const SizedBox(height: 12),
+
                   // Hero Summary Card
                   Container(
                     padding: const EdgeInsets.all(18),
@@ -218,7 +660,9 @@ class _ViewingStatsPageState extends ConsumerState<ViewingStatsPage> {
                             ),
                             const SizedBox(width: 6),
                             Text(
-                              '估算累计观影时长',
+                              _period == StatsPeriod.all
+                                  ? '估算累计观影时长'
+                                  : '${_period.shortLabel}内估算观影时长',
                               style: TextStyle(
                                 fontSize: 12.5,
                                 fontWeight: FontWeight.w600,
@@ -230,6 +674,7 @@ class _ViewingStatsPageState extends ConsumerState<ViewingStatsPage> {
                         const SizedBox(height: 6),
                         Text(
                           _formatDurationHours(estimatedWatchMs),
+                          key: const Key('stats_hero_duration'),
                           style: const TextStyle(
                             fontSize: 30,
                             fontWeight: FontWeight.w800,
@@ -318,7 +763,9 @@ class _ViewingStatsPageState extends ConsumerState<ViewingStatsPage> {
                             padding: const EdgeInsets.symmetric(vertical: 16),
                             child: Center(
                               child: Text(
-                                '暂无观影记录，去刷几条视频后再来看看吧',
+                                _period == StatsPeriod.all
+                                    ? '暂无观影记录，去刷几条视频后再来看看吧'
+                                    : '${_period.shortLabel}内暂无观影记录',
                                 style: TextStyle(
                                   fontSize: 12.5,
                                   color: tokens.mutedText,
