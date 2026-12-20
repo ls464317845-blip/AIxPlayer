@@ -1,5 +1,6 @@
-import 'dart:typed_data';
+import 'dart:async';
 
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:media_kit/media_kit.dart';
 import 'package:media_kit_video/media_kit_video.dart';
@@ -41,15 +42,50 @@ class MediaKitVideoEngine implements VideoEngine {
   }
 }
 
-class _MediaKitPlayerHandle implements VideoPlayerHandle {
-  _MediaKitPlayerHandle(this._player, this._controller);
+class _MediaKitPlayerHandle
+    implements VideoPlayerHandle, VideoPlayerDiagnostics {
+  _MediaKitPlayerHandle(this._player, this._controller) {
+    if (!kIsWeb) {
+      unawaited(_ensureMaxVolumeConfigured());
+    }
+  }
 
   final Player _player;
   final VideoController _controller;
   bool _disposed = false;
+  bool _maxVolumeConfigured = false;
+  double _volume = 100.0;
 
   @override
   bool get isDisposed => _disposed;
+
+  @override
+  double get currentVolume => _volume;
+
+  Future<void> _ensureMaxVolumeConfigured() async {
+    if (kIsWeb || _disposed || _maxVolumeConfigured) return;
+    try {
+      final platform = _player.platform;
+      if (platform != null) {
+        await (platform as dynamic).setProperty('volume-max', '200');
+        _maxVolumeConfigured = true;
+      }
+    } catch (_) {}
+  }
+
+  Future<String?> _getMpvProperty(String name) async {
+    if (kIsWeb || _disposed) return null;
+    try {
+      final platform = _player.platform;
+      if (platform == null) return null;
+      final dynamic raw = await (platform as dynamic).getProperty(name);
+      final text = raw?.toString().trim();
+      if (text == null || text.isEmpty) return null;
+      return text;
+    } catch (_) {
+      return null;
+    }
+  }
 
   @override
   Duration get currentPosition => _player.state.position;
@@ -159,7 +195,87 @@ class _MediaKitPlayerHandle implements VideoPlayerHandle {
   @override
   Future<void> setVolume(double volume) async {
     if (_disposed) return;
-    await _player.setVolume(volume.clamp(0.0, 100.0));
+    final clamped = kIsWeb ? volume.clamp(0.0, 100.0) : volume.clamp(0.0, 200.0);
+    _volume = clamped;
+    if (!kIsWeb && clamped > 100.0) {
+      await _ensureMaxVolumeConfigured();
+    }
+    await _player.setVolume(clamped);
+  }
+
+  @override
+  Future<VideoDetails> fetchVideoDetails() async {
+    if (_disposed) return const VideoDetails();
+    final oriented = _currentOrientedSize();
+    final state = _player.state;
+
+    VideoTrack? activeVideo = state.track.video;
+    if (activeVideo.id == 'auto' || activeVideo.id == 'no') {
+      activeVideo = state.tracks.video
+          .where((t) => t.id != 'auto' && t.id != 'no')
+          .firstOrNull;
+    }
+
+    AudioTrack? activeAudio = state.track.audio;
+    if (activeAudio.id == 'auto' || activeAudio.id == 'no') {
+      activeAudio = state.tracks.audio
+          .where((t) => t.id != 'auto' && t.id != 'no')
+          .firstOrNull;
+    }
+
+    final fileFormat = await _getMpvProperty('file-format');
+    final mpvVideoCodec = await _getMpvProperty('video-codec');
+    final mpvAudioCodec = await _getMpvProperty('audio-codec');
+    final mpvFpsRaw =
+        await _getMpvProperty('estimated-vf-fps') ??
+        await _getMpvProperty('container-fps');
+    final mpvVideoBitrateRaw = await _getMpvProperty('video-bitrate');
+    final mpvAudioBitrateRaw = await _getMpvProperty('audio-bitrate');
+
+    final fps = activeVideo?.fps ?? double.tryParse(mpvFpsRaw ?? '');
+    final videoBitrate =
+        activeVideo?.bitrate ?? double.tryParse(mpvVideoBitrateRaw ?? '')?.round();
+    final audioBitrate =
+        activeAudio?.bitrate ??
+        state.audioBitrate?.round() ??
+        double.tryParse(mpvAudioBitrateRaw ?? '')?.round();
+    final overallBitrate =
+        (videoBitrate != null || audioBitrate != null)
+            ? (videoBitrate ?? 0) + (audioBitrate ?? 0)
+            : null;
+
+    final audioParams = state.audioParams;
+    final audioChannels =
+        audioParams.hrChannels ??
+        audioParams.channels ??
+        activeAudio?.channels ??
+        (audioParams.channelCount != null
+            ? '${audioParams.channelCount}ch'
+            : (activeAudio?.channelscount != null
+                ? '${activeAudio!.channelscount}ch'
+                : null));
+
+    return VideoDetails(
+      containerFormat: fileFormat,
+      videoCodec: activeVideo?.codec ?? mpvVideoCodec,
+      audioCodec: activeAudio?.codec ?? mpvAudioCodec,
+      width: oriented.width > 0 ? oriented.width : (activeVideo?.w ?? 0),
+      height: oriented.height > 0 ? oriented.height : (activeVideo?.h ?? 0),
+      fps: fps != null && fps > 0 ? fps : null,
+      videoBitrateBps: videoBitrate != null && videoBitrate > 0
+          ? videoBitrate
+          : null,
+      audioBitrateBps: audioBitrate != null && audioBitrate > 0
+          ? audioBitrate
+          : null,
+      overallBitrateBps: overallBitrate != null && overallBitrate > 0
+          ? overallBitrate
+          : null,
+      audioSampleRate: audioParams.sampleRate ?? activeAudio?.samplerate,
+      audioChannels: audioChannels,
+      duration: state.duration,
+      pixelFormat: state.videoParams.pixelformat,
+    );
   }
 
   @override

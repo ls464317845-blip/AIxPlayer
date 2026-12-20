@@ -19,7 +19,7 @@ import '../../core/models/source_config.dart';
 import '../../core/providers/app_providers.dart';
 import '../../core/sources/media_source.dart';
 import '../../core/ui/quick_snackbar.dart';
-import '../feed/feed_controller.dart';
+import '../feed/standalone_player_page.dart';
 import '../library/cache_tasks_page.dart';
 
 /// Built-in sniffing browser with Via-style home shortcuts, bookmarks
@@ -50,6 +50,7 @@ class _InAppBrowserPageState extends ConsumerState<InAppBrowserPage> {
   late final TextEditingController _homeSearchCtrl;
   final AdblockFilter _adblock = AdblockFilter();
   late final VideoSniffer _sniffer = VideoSniffer(adblockFilter: _adblock);
+  final ValueNotifier<int> _snifferRevision = ValueNotifier<int>(0);
   final BrowserPersistence _persistence = BrowserPersistence();
 
   List<BrowserBookmark> _bookmarks = [];
@@ -84,6 +85,7 @@ class _InAppBrowserPageState extends ConsumerState<InAppBrowserPage> {
     }
     _urlCtrl.dispose();
     _homeSearchCtrl.dispose();
+    _snifferRevision.dispose();
     super.dispose();
   }
 
@@ -323,6 +325,37 @@ class _InAppBrowserPageState extends ConsumerState<InAppBrowserPage> {
     _persistLastUrl(url);
   }
 
+  void _clearSniffedVideos() {
+    _sniffer.clear();
+    _snifferRevision.value++;
+  }
+
+  void _handleSniffedRequest({
+    required Uri url,
+    String? mimeType,
+    bool autoDownload = false,
+  }) {
+    final hit = _sniffer.inspectRequest(
+      url: url,
+      mimeType: mimeType,
+      pageTitle: _pageTitle,
+      headers: _currentUrl.isNotEmpty ? {'Referer': _currentUrl} : const {},
+    );
+    if (hit == null) return;
+    _snifferRevision.value++;
+    if (mounted) setState(() {});
+    unawaited(_probeSniffedVideo(hit.url));
+    if (autoDownload && mounted) {
+      _downloadToLocalMovies(hit);
+    }
+  }
+
+  Future<void> _probeSniffedVideo(String itemUrl) async {
+    await _sniffer.probeItem(itemUrl);
+    _snifferRevision.value++;
+    if (mounted) setState(() {});
+  }
+
   void _navigateToInput(String raw) {
     final trimmed = raw.trim();
     if (trimmed.isEmpty) return;
@@ -334,7 +367,7 @@ class _InAppBrowserPageState extends ConsumerState<InAppBrowserPage> {
     } else {
       target = Uri.https('www.bing.com', '/search', {'q': trimmed});
     }
-    _sniffer.clear();
+    _clearSniffedVideos();
     final targetStr = target.toString();
     _recordHistory(targetStr, targetStr);
     setState(() {
@@ -348,7 +381,7 @@ class _InAppBrowserPageState extends ConsumerState<InAppBrowserPage> {
   }
 
   void _goHome() {
-    _sniffer.clear();
+    _clearSniffedVideos();
     _persistLastUrl('');
     _homeSearchCtrl.clear();
     setState(() {
@@ -378,27 +411,33 @@ class _InAppBrowserPageState extends ConsumerState<InAppBrowserPage> {
   }
 
   MediaItem _toMediaItem(SniffedVideo video) {
+    final streamUrl = video.effectiveUrl;
     return MediaItem(
-      id: computeMediaId(_browserSourceId, video.url),
+      id: computeMediaId(_browserSourceId, streamUrl),
       sourceId: _browserSourceId,
       sourceType: MediaSourceType.remoteFeed,
-      relativePath: video.url,
+      relativePath: streamUrl,
       title: video.title,
-      uri: video.url,
+      uri: streamUrl,
+      sizeBytes: video.estimatedSizeBytes ?? 0,
+      durationMs: video.durationSeconds != null
+          ? (video.durationSeconds! * 1000).round()
+          : 0,
       headersJson: video.headersJson,
-      tags: [video.isHls ? 'HLS' : 'MP4', '浏览器嗅探'],
+      tags: [video.displayFormat, '浏览器嗅探'],
       updatedAt: DateTime.now(),
     );
   }
 
   Future<void> _playVideo(SniffedVideo video) async {
-    final item = _toMediaItem(video);
-    ref.read(feedControllerProvider.notifier).setQueue(
-      [item],
-      initialIndex: 0,
-    );
     if (!mounted) return;
-    ref.read(navigationTabProvider.notifier).openFeedFromTab(2);
+    final item = _toMediaItem(video);
+    await StandaloneVideoPlayerPage.open(
+      context,
+      items: [item],
+      initialIndex: 0,
+      title: video.title,
+    );
   }
 
   Future<void> _saveToLibrary(
@@ -445,7 +484,7 @@ class _InAppBrowserPageState extends ConsumerState<InAppBrowserPage> {
 
     try {
       final res = await cache.enqueueLocalDownload(
-        url: video.url,
+        url: video.effectiveUrl,
         title: video.title,
         isHls: video.isHls,
         headers: video.headers,
@@ -457,6 +496,7 @@ class _InAppBrowserPageState extends ConsumerState<InAppBrowserPage> {
         action: SnackBarAction(
           label: '立即播放',
           onPressed: () {
+            if (!mounted) return;
             final relPath = 'Movies/AIxPlayer/${res.fileName}';
             final localItem = MediaItem(
               id: computeMediaId(kDefaultDeviceMediaSourceId, relPath),
@@ -469,11 +509,14 @@ class _InAppBrowserPageState extends ConsumerState<InAppBrowserPage> {
               tags: const ['浏览器下载'],
               updatedAt: DateTime.now(),
             );
-            ref.read(feedControllerProvider.notifier).setQueue(
-              [localItem],
-              initialIndex: 0,
+            unawaited(
+              StandaloneVideoPlayerPage.open(
+                context,
+                items: [localItem],
+                initialIndex: 0,
+                title: video.title,
+              ),
             );
-            ref.read(navigationTabProvider.notifier).selectTab(0);
           },
         ),
       );
@@ -541,61 +584,31 @@ class _InAppBrowserPageState extends ConsumerState<InAppBrowserPage> {
   }
 
   void _openSniffedSheet() {
-    final items = _sniffer.items;
     showModalBottomSheet<void>(
       context: context,
-      builder: (ctx) => SafeArea(
-        child: ListView(
-          shrinkWrap: true,
-          padding: const EdgeInsets.all(16),
-          children: [
-            Text(
-              '嗅探到 ${items.length} 个视频',
-              style: Theme.of(ctx).textTheme.titleMedium,
-            ),
-            const SizedBox(height: 8),
-            for (final video in items)
-              Card(
-                child: ListTile(
-                  title: Text(video.title, maxLines: 1),
-                  subtitle: Text(
-                    '${video.isHls ? 'HLS (.m3u8)' : 'MP4 直链'} · ${video.url}',
-                    maxLines: 2,
-                    overflow: TextOverflow.ellipsis,
-                  ),
-                  trailing: Wrap(
-                    spacing: 4,
-                    children: [
-                      IconButton(
-                        tooltip: '立即播放',
-                        icon: const Icon(Icons.play_arrow_rounded),
-                        onPressed: () {
-                          Navigator.pop(ctx);
-                          _playVideo(video);
-                        },
-                      ),
-                      IconButton(
-                        tooltip: '加入资源库',
-                        icon: const Icon(Icons.library_add_outlined),
-                        onPressed: () {
-                          Navigator.pop(ctx);
-                          _saveToLibrary(video);
-                        },
-                      ),
-                      IconButton(
-                        tooltip: '下载到本地',
-                        icon: const Icon(Icons.download_outlined),
-                        onPressed: () {
-                          Navigator.pop(ctx);
-                          _downloadToLocalMovies(video);
-                        },
-                      ),
-                    ],
-                  ),
-                ),
-              ),
-          ],
-        ),
+      isScrollControlled: true,
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
+      ),
+      builder: (ctx) => SniffedVideosSheet(
+        sniffer: _sniffer,
+        revision: _snifferRevision,
+        onPlay: (video) {
+          Navigator.pop(ctx);
+          _playVideo(video);
+        },
+        onSaveToLibrary: (video) {
+          Navigator.pop(ctx);
+          _saveToLibrary(video);
+        },
+        onDownload: (video) {
+          Navigator.pop(ctx);
+          _downloadToLocalMovies(video);
+        },
+        onMutated: () {
+          _snifferRevision.value++;
+          if (mounted) setState(() {});
+        },
       ),
     );
   }
@@ -1359,13 +1372,18 @@ class _InAppBrowserPageState extends ConsumerState<InAppBrowserPage> {
                 builder: (ctx, tasks, _) {
                   final active = tasks.where((t) => t.isActive).toList();
                   if (active.isEmpty) return const SizedBox.shrink();
+                  final cache = ref.read(networkVideoCacheProvider);
                   final current = active.first;
                   final pct = current.progress;
-                  final mb = (current.receivedBytes / (1024 * 1024))
-                      .toStringAsFixed(1);
+                  final sizePart = current.totalBytes > 0
+                      ? '${formatDownloadBytes(current.receivedBytes)} / ${formatDownloadBytes(current.totalBytes)}'
+                      : formatDownloadBytes(current.receivedBytes);
+                  final speedPart = current.speedBytesPerSec > 0
+                      ? formatDownloadSpeed(current.speedBytesPerSec)
+                      : '';
                   final label = pct != null
                       ? '正在下载 (${active.length})：${current.title} · ${(pct * 100).toStringAsFixed(0)}%'
-                      : '正在下载 (${active.length})：${current.title} · $mb MB';
+                      : '正在下载 (${active.length})：${current.title} · $sizePart';
                   return InkWell(
                     onTap: _openDownloadTasksPage,
                     child: Container(
@@ -1376,7 +1394,7 @@ class _InAppBrowserPageState extends ConsumerState<InAppBrowserPage> {
                           .withValues(alpha: 0.55),
                       padding: const EdgeInsets.symmetric(
                         horizontal: 12,
-                        vertical: 6,
+                        vertical: 7,
                       ),
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
@@ -1384,16 +1402,47 @@ class _InAppBrowserPageState extends ConsumerState<InAppBrowserPage> {
                         children: [
                           Row(
                             children: [
-                              const Icon(Icons.downloading_rounded, size: 16),
+                              const Icon(
+                                Icons.downloading_rounded,
+                                size: 16,
+                                color: Color(0xFF22C55E),
+                              ),
                               const SizedBox(width: 6),
                               Expanded(
                                 child: Text(
                                   label,
                                   maxLines: 1,
                                   overflow: TextOverflow.ellipsis,
-                                  style: const TextStyle(fontSize: 12),
+                                  style: const TextStyle(
+                                    fontSize: 12,
+                                    fontWeight: FontWeight.w500,
+                                  ),
                                 ),
                               ),
+                              if (speedPart.isNotEmpty) ...[
+                                const SizedBox(width: 6),
+                                Text(
+                                  speedPart,
+                                  style: const TextStyle(
+                                    fontSize: 11.5,
+                                    fontWeight: FontWeight.w600,
+                                    color: Color(0xFF22C55E),
+                                    fontFeatures: [
+                                      FontFeature.tabularFigures(),
+                                    ],
+                                  ),
+                                ),
+                              ],
+                              const SizedBox(width: 6),
+                              InkWell(
+                                onTap: () => cache.pauseTask(current.itemId),
+                                borderRadius: BorderRadius.circular(12),
+                                child: const Padding(
+                                  padding: EdgeInsets.all(2),
+                                  child: Icon(Icons.pause_rounded, size: 16),
+                                ),
+                              ),
+                              const SizedBox(width: 6),
                               const Text(
                                 '查看',
                                 style: TextStyle(
@@ -1403,8 +1452,13 @@ class _InAppBrowserPageState extends ConsumerState<InAppBrowserPage> {
                               ),
                             ],
                           ),
-                          const SizedBox(height: 4),
-                          LinearProgressIndicator(value: pct, minHeight: 2),
+                          const SizedBox(height: 5),
+                          SegmentedDownloadProgressBar(
+                            segments: current.segmentProgress,
+                            fallbackProgress: pct,
+                            activeColor: const Color(0xFF22C55E),
+                            height: 4,
+                          ),
                         ],
                       ),
                     ),
@@ -1459,12 +1513,7 @@ class _InAppBrowserPageState extends ConsumerState<InAppBrowserPage> {
                                   final rawUrl = args.first?.toString().trim() ?? '';
                                   final uri = Uri.tryParse(rawUrl);
                                   if (uri == null) return;
-                                  final hit = _sniffer.inspectRequest(
-                                    url: uri,
-                                    pageTitle: _pageTitle,
-                                    headers: {'Referer': _currentUrl},
-                                  );
-                                  if (hit != null && mounted) setState(() {});
+                                  _handleSniffedRequest(url: uri);
                                 },
                               );
                               ctrl.addJavaScriptHandler(
@@ -1537,7 +1586,7 @@ class _InAppBrowserPageState extends ConsumerState<InAppBrowserPage> {
                               if (url != null && mounted) {
                                 final urlStr = url.toString();
                                 if (urlStr != _currentUrl) {
-                                  _sniffer.clear();
+                                  _clearSniffedVideos();
                                 }
                                 _recordHistory(urlStr, _pageTitle);
                                 setState(() {
@@ -1552,7 +1601,7 @@ class _InAppBrowserPageState extends ConsumerState<InAppBrowserPage> {
                               if (url != null && mounted) {
                                 final urlStr = url.toString();
                                 if (urlStr != _currentUrl && isReload != true) {
-                                  _sniffer.clear();
+                                  _clearSniffedVideos();
                                   _recordHistory(urlStr, _pageTitle);
                                   setState(() {
                                     _currentUrl = urlStr;
@@ -1572,16 +1621,11 @@ class _InAppBrowserPageState extends ConsumerState<InAppBrowserPage> {
                             },
                             onDownloadStartRequest: (_, req) {
                               final uri = req.url.uriValue;
-                              final hit = _sniffer.inspectRequest(
+                              _handleSniffedRequest(
                                 url: uri,
                                 mimeType: req.mimeType,
-                                pageTitle: _pageTitle,
-                                headers: {'Referer': _currentUrl},
+                                autoDownload: true,
                               );
-                              if (hit != null && mounted) {
-                                setState(() {});
-                                _downloadToLocalMovies(hit);
-                              }
                             },
                             onReceivedError: (_, request, error) {
                               if (request.isForMainFrame ?? true) {
@@ -1595,12 +1639,7 @@ class _InAppBrowserPageState extends ConsumerState<InAppBrowserPage> {
                             onLoadResource: (_, resource) {
                               final uri = resource.url?.uriValue;
                               if (uri == null) return;
-                              final hit = _sniffer.inspectRequest(
-                                url: uri,
-                                pageTitle: _pageTitle,
-                                headers: {'Referer': _currentUrl},
-                              );
-                              if (hit != null && mounted) setState(() {});
+                              _handleSniffedRequest(url: uri);
                             },
                             onLoadStop: (ctrl, url) async {
                               if (url != null) {
@@ -1688,6 +1727,397 @@ class _InAppBrowserPageState extends ConsumerState<InAppBrowserPage> {
         ],
       ),
       ),
+    );
+  }
+}
+
+/// Rich bottom sheet displaying deduplicated sniffed video resources with
+/// probed duration, estimated file size, format/resolution badges, HLS variant
+/// selector, and pencil-icon filename customization before download.
+class SniffedVideosSheet extends StatelessWidget {
+  const SniffedVideosSheet({
+    super.key,
+    required this.sniffer,
+    required this.revision,
+    required this.onPlay,
+    required this.onSaveToLibrary,
+    required this.onDownload,
+    required this.onMutated,
+  });
+
+  final VideoSniffer sniffer;
+  final ValueListenable<int> revision;
+  final ValueChanged<SniffedVideo> onPlay;
+  final ValueChanged<SniffedVideo> onSaveToLibrary;
+  final ValueChanged<SniffedVideo> onDownload;
+  final VoidCallback onMutated;
+
+  Future<void> _renameVideo(BuildContext context, SniffedVideo video) async {
+    final renamed = await showDialog<String>(
+      context: context,
+      builder: (_) => _RenameSniffedVideoDialog(initialTitle: video.title),
+    );
+    if (renamed != null && renamed.trim().isNotEmpty) {
+      if (sniffer.renameItem(video.url, renamed)) {
+        onMutated();
+      }
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final colorScheme = Theme.of(context).colorScheme;
+    return ValueListenableBuilder<int>(
+      valueListenable: revision,
+      builder: (ctx, _, _) {
+        final items = sniffer.items;
+        final anyProbing = items.any((v) => v.isProbing);
+        return SafeArea(
+          child: ConstrainedBox(
+            constraints: BoxConstraints(
+              maxHeight: MediaQuery.sizeOf(ctx).height * 0.72,
+            ),
+            child: Padding(
+              padding: const EdgeInsets.fromLTRB(16, 12, 16, 16),
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  Center(
+                    child: Container(
+                      width: 36,
+                      height: 4,
+                      margin: const EdgeInsets.only(bottom: 12),
+                      decoration: BoxDecoration(
+                        color: colorScheme.outlineVariant,
+                        borderRadius: BorderRadius.circular(2),
+                      ),
+                    ),
+                  ),
+                  Row(
+                    children: [
+                      Text(
+                        '嗅探到 ${items.length} 个视频',
+                        style: Theme.of(ctx).textTheme.titleMedium?.copyWith(
+                              fontWeight: FontWeight.w600,
+                            ),
+                      ),
+                      if (anyProbing) ...[
+                        const SizedBox(width: 8),
+                        const SizedBox(
+                          width: 14,
+                          height: 14,
+                          child: CircularProgressIndicator(strokeWidth: 2),
+                        ),
+                        const SizedBox(width: 6),
+                        Text(
+                          '探测时长与大小…',
+                          style: TextStyle(
+                            fontSize: 12,
+                            color: colorScheme.onSurfaceVariant,
+                          ),
+                        ),
+                      ],
+                    ],
+                  ),
+                  const SizedBox(height: 10),
+                  if (items.isEmpty)
+                    const Padding(
+                      padding: EdgeInsets.symmetric(vertical: 28),
+                      child: Center(child: Text('暂未嗅探到可下载的视频资源')),
+                    )
+                  else
+                    Flexible(
+                      child: ListView.separated(
+                        shrinkWrap: true,
+                        itemCount: items.length,
+                        separatorBuilder: (_, _) => const SizedBox(height: 8),
+                        itemBuilder: (_, idx) {
+                          final video = items[idx];
+                          final activeVariantUrl = video.effectiveUrl;
+                          return Card(
+                            margin: EdgeInsets.zero,
+                            elevation: 0,
+                            color: colorScheme.surfaceContainerHighest
+                                .withValues(alpha: 0.45),
+                            shape: RoundedRectangleBorder(
+                              borderRadius: BorderRadius.circular(14),
+                            ),
+                            child: Padding(
+                              padding: const EdgeInsets.fromLTRB(12, 10, 12, 10),
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  Row(
+                                    children: [
+                                      Expanded(
+                                        child: Text(
+                                          video.title,
+                                          maxLines: 2,
+                                          overflow: TextOverflow.ellipsis,
+                                          style: const TextStyle(
+                                            fontSize: 14.5,
+                                            fontWeight: FontWeight.w600,
+                                          ),
+                                        ),
+                                      ),
+                                      IconButton(
+                                        key: Key('sniffed_rename_btn_$idx'),
+                                        tooltip: '修改文件名',
+                                        visualDensity: VisualDensity.compact,
+                                        icon: const Icon(
+                                          Icons.edit_outlined,
+                                          size: 18,
+                                        ),
+                                        onPressed: () =>
+                                            _renameVideo(ctx, video),
+                                      ),
+                                    ],
+                                  ),
+                                  const SizedBox(height: 4),
+                                  Wrap(
+                                    spacing: 6,
+                                    runSpacing: 4,
+                                    children: [
+                                      _SniffedMetaChip(
+                                        label: video.displayFormat,
+                                        highlight: true,
+                                      ),
+                                      if (video.resolution.isNotEmpty)
+                                        _SniffedMetaChip(
+                                          label: video.resolution,
+                                        ),
+                                      if (video.formattedDuration.isNotEmpty)
+                                        _SniffedMetaChip(
+                                          icon: Icons.schedule_rounded,
+                                          label: video.formattedDuration,
+                                        ),
+                                      if (video.formattedSize.isNotEmpty)
+                                        _SniffedMetaChip(
+                                          icon: Icons.data_usage_rounded,
+                                          label: video.formattedSize,
+                                        ),
+                                      if (video.isProbing)
+                                        const _SniffedMetaChip(
+                                          label: '探测中…',
+                                        ),
+                                    ],
+                                  ),
+                                  if (video.variants.length > 1) ...[
+                                    const SizedBox(height: 6),
+                                    SingleChildScrollView(
+                                      scrollDirection: Axis.horizontal,
+                                      child: Row(
+                                        children: [
+                                          for (var vIdx = 0;
+                                              vIdx < video.variants.length;
+                                              vIdx++)
+                                            Padding(
+                                              padding: const EdgeInsets.only(
+                                                right: 6,
+                                              ),
+                                              child: ChoiceChip(
+                                                visualDensity:
+                                                    VisualDensity.compact,
+                                                label: Text(
+                                                  vIdx == 0
+                                                      ? '${video.variants[vIdx].label} (最高清)'
+                                                      : video.variants[vIdx].label,
+                                                  style: const TextStyle(
+                                                    fontSize: 11.5,
+                                                  ),
+                                                ),
+                                                selected: activeVariantUrl ==
+                                                    video.variants[vIdx].url,
+                                                onSelected: (_) {
+                                                  if (sniffer.selectVariant(
+                                                    video.url,
+                                                    video.variants[vIdx].url,
+                                                  )) {
+                                                    onMutated();
+                                                  }
+                                                },
+                                              ),
+                                            ),
+                                        ],
+                                      ),
+                                    ),
+                                  ],
+                                  const SizedBox(height: 6),
+                                  Text(
+                                    activeVariantUrl,
+                                    maxLines: 1,
+                                    overflow: TextOverflow.ellipsis,
+                                    style: TextStyle(
+                                      fontSize: 11,
+                                      color: colorScheme.onSurfaceVariant,
+                                    ),
+                                  ),
+                                  const SizedBox(height: 8),
+                                  Row(
+                                    children: [
+                                      OutlinedButton.icon(
+                                        style: OutlinedButton.styleFrom(
+                                          visualDensity: VisualDensity.compact,
+                                          padding: const EdgeInsets.symmetric(
+                                            horizontal: 10,
+                                            vertical: 6,
+                                          ),
+                                        ),
+                                        icon: const Icon(
+                                          Icons.play_arrow_rounded,
+                                          size: 18,
+                                        ),
+                                        label: const Text('播放'),
+                                        onPressed: () => onPlay(video),
+                                      ),
+                                      const SizedBox(width: 8),
+                                      OutlinedButton.icon(
+                                        style: OutlinedButton.styleFrom(
+                                          visualDensity: VisualDensity.compact,
+                                          padding: const EdgeInsets.symmetric(
+                                            horizontal: 10,
+                                            vertical: 6,
+                                          ),
+                                        ),
+                                        icon: const Icon(
+                                          Icons.library_add_outlined,
+                                          size: 16,
+                                        ),
+                                        label: const Text('网络库'),
+                                        onPressed: () => onSaveToLibrary(video),
+                                      ),
+                                      const Spacer(),
+                                      FilledButton.icon(
+                                        key: Key('sniffed_download_btn_$idx'),
+                                        style: FilledButton.styleFrom(
+                                          visualDensity: VisualDensity.compact,
+                                          padding: const EdgeInsets.symmetric(
+                                            horizontal: 12,
+                                            vertical: 6,
+                                          ),
+                                        ),
+                                        icon: const Icon(
+                                          Icons.download_rounded,
+                                          size: 17,
+                                        ),
+                                        label: const Text('下载'),
+                                        onPressed: () => onDownload(video),
+                                      ),
+                                    ],
+                                  ),
+                                ],
+                              ),
+                            ),
+                          );
+                        },
+                      ),
+                    ),
+                ],
+              ),
+            ),
+          ),
+        );
+      },
+    );
+  }
+}
+
+class _SniffedMetaChip extends StatelessWidget {
+  const _SniffedMetaChip({
+    required this.label,
+    this.icon,
+    this.highlight = false,
+  });
+
+  final String label;
+  final IconData? icon;
+  final bool highlight;
+
+  @override
+  Widget build(BuildContext context) {
+    final colorScheme = Theme.of(context).colorScheme;
+    final bg = highlight
+        ? colorScheme.primary.withValues(alpha: 0.16)
+        : colorScheme.surface.withValues(alpha: 0.7);
+    final fg = highlight ? colorScheme.primary : colorScheme.onSurfaceVariant;
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 2.5),
+      decoration: BoxDecoration(
+        color: bg,
+        borderRadius: BorderRadius.circular(6),
+      ),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          if (icon != null) ...[
+            Icon(icon, size: 12, color: fg),
+            const SizedBox(width: 3),
+          ],
+          Text(
+            label,
+            style: TextStyle(
+              fontSize: 11,
+              fontWeight: highlight ? FontWeight.w600 : FontWeight.w500,
+              color: fg,
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _RenameSniffedVideoDialog extends StatefulWidget {
+  const _RenameSniffedVideoDialog({required this.initialTitle});
+
+  final String initialTitle;
+
+  @override
+  State<_RenameSniffedVideoDialog> createState() =>
+      _RenameSniffedVideoDialogState();
+}
+
+class _RenameSniffedVideoDialogState extends State<_RenameSniffedVideoDialog> {
+  late final TextEditingController _ctrl;
+
+  @override
+  void initState() {
+    super.initState();
+    _ctrl = TextEditingController(text: widget.initialTitle);
+  }
+
+  @override
+  void dispose() {
+    _ctrl.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return AlertDialog(
+      title: const Text('自定义文件名'),
+      content: TextField(
+        controller: _ctrl,
+        autofocus: true,
+        textInputAction: TextInputAction.done,
+        onSubmitted: (v) => Navigator.pop(context, v.trim()),
+        decoration: const InputDecoration(
+          labelText: '下载文件名（不含扩展名）',
+          border: OutlineInputBorder(),
+          isDense: true,
+        ),
+      ),
+      actions: [
+        TextButton(
+          onPressed: () => Navigator.pop(context),
+          child: const Text('取消'),
+        ),
+        FilledButton(
+          onPressed: () => Navigator.pop(context, _ctrl.text.trim()),
+          child: const Text('确定'),
+        ),
+      ],
     );
   }
 }

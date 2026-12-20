@@ -1,3 +1,5 @@
+import '../cache/network_cache_policy.dart';
+
 /// Web stub for [LocalVideoDownloader].
 class LocalVideoDownloader {
   const LocalVideoDownloader._();
@@ -10,8 +12,11 @@ class LocalVideoDownloader {
     String? taskId,
     Map<String, String> headers = const {},
     void Function(int receivedBytes, int totalBytes)? onProgress,
+    void Function(DownloadProgressSnapshot snapshot)? onDetailedProgress,
     bool Function()? isCancelled,
     bool Function()? isPaused,
+    int concurrency = 6,
+    int multiThreadMinBytes = 2 * 1024 * 1024,
   }) async {
     throw UnsupportedError('Web 预览不支持下载到本地公共目录');
   }

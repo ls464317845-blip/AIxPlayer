@@ -9,10 +9,16 @@ enum AppThemePreset {
   obsidianGold,
   auroraTeal,
   sakuraVelvet,
+  catppuccinMocha,
+  tokyoNight,
+  nordFrost,
+  rosePineDawn,
+  everforestDark,
 }
 
 extension AppThemePresetMeta on AppThemePreset {
-  bool get isLight => this == AppThemePreset.iosLight;
+  bool get isLight =>
+      this == AppThemePreset.iosLight || this == AppThemePreset.rosePineDawn;
 
   Color get backgroundColor => switch (this) {
         AppThemePreset.iosDark => const Color(0xFF000000),
@@ -20,6 +26,11 @@ extension AppThemePresetMeta on AppThemePreset {
         AppThemePreset.obsidianGold => const Color(0xFF0A0A0D),
         AppThemePreset.auroraTeal => const Color(0xFF070B10),
         AppThemePreset.sakuraVelvet => const Color(0xFF100C13),
+        AppThemePreset.catppuccinMocha => const Color(0xFF1E1E2E),
+        AppThemePreset.tokyoNight => const Color(0xFF1A1B26),
+        AppThemePreset.nordFrost => const Color(0xFF2E3440),
+        AppThemePreset.rosePineDawn => const Color(0xFFFAF4ED),
+        AppThemePreset.everforestDark => const Color(0xFF232A2E),
       };
 
   Color get cardColor => switch (this) {
@@ -28,6 +39,11 @@ extension AppThemePresetMeta on AppThemePreset {
         AppThemePreset.obsidianGold => const Color(0xFF16161C),
         AppThemePreset.auroraTeal => const Color(0xFF121923),
         AppThemePreset.sakuraVelvet => const Color(0xFF1C1622),
+        AppThemePreset.catppuccinMocha => const Color(0xFF28283D),
+        AppThemePreset.tokyoNight => const Color(0xFF24283B),
+        AppThemePreset.nordFrost => const Color(0xFF3B4252),
+        AppThemePreset.rosePineDawn => const Color(0xFFFFFAF3),
+        AppThemePreset.everforestDark => const Color(0xFF2D353B),
       };
 
   Color get secondarySurfaceColor => switch (this) {
@@ -36,6 +52,11 @@ extension AppThemePresetMeta on AppThemePreset {
         AppThemePreset.obsidianGold => const Color(0xFF23232C),
         AppThemePreset.auroraTeal => const Color(0xFF1B2534),
         AppThemePreset.sakuraVelvet => const Color(0xFF2A2133),
+        AppThemePreset.catppuccinMocha => const Color(0xFF313244),
+        AppThemePreset.tokyoNight => const Color(0xFF292E42),
+        AppThemePreset.nordFrost => const Color(0xFF434C5E),
+        AppThemePreset.rosePineDawn => const Color(0xFFF2E9E1),
+        AppThemePreset.everforestDark => const Color(0xFF343F44),
       };
 
   Color get accentColor => switch (this) {
@@ -44,6 +65,11 @@ extension AppThemePresetMeta on AppThemePreset {
         AppThemePreset.obsidianGold => const Color(0xFFE6B655),
         AppThemePreset.auroraTeal => const Color(0xFF00D1C1),
         AppThemePreset.sakuraVelvet => const Color(0xFFFF6B9D),
+        AppThemePreset.catppuccinMocha => const Color(0xFFCBA6F7),
+        AppThemePreset.tokyoNight => const Color(0xFF7AA2F7),
+        AppThemePreset.nordFrost => const Color(0xFF88C0D0),
+        AppThemePreset.rosePineDawn => const Color(0xFFB4637A),
+        AppThemePreset.everforestDark => const Color(0xFFA7C080),
       };
 
   Color get switchActiveColor => switch (this) {
@@ -52,6 +78,11 @@ extension AppThemePresetMeta on AppThemePreset {
         AppThemePreset.obsidianGold => const Color(0xFFE6B655),
         AppThemePreset.auroraTeal => const Color(0xFF00D1C1),
         AppThemePreset.sakuraVelvet => const Color(0xFFFF6B9D),
+        AppThemePreset.catppuccinMocha => const Color(0xFFA6E3A1),
+        AppThemePreset.tokyoNight => const Color(0xFF73DACA),
+        AppThemePreset.nordFrost => const Color(0xFFA3BE8C),
+        AppThemePreset.rosePineDawn => const Color(0xFF56949F),
+        AppThemePreset.everforestDark => const Color(0xFF83C092),
       };
 
   Color get separatorColor => switch (this) {
@@ -60,6 +91,31 @@ extension AppThemePresetMeta on AppThemePreset {
         AppThemePreset.obsidianGold => const Color(0xFF2B2B35),
         AppThemePreset.auroraTeal => const Color(0xFF243041),
         AppThemePreset.sakuraVelvet => const Color(0xFF34293D),
+        AppThemePreset.catppuccinMocha => const Color(0xFF45475A),
+        AppThemePreset.tokyoNight => const Color(0xFF3B4261),
+        AppThemePreset.nordFrost => const Color(0xFF4C566A),
+        AppThemePreset.rosePineDawn => const Color(0xFFDFDAD9),
+        AppThemePreset.everforestDark => const Color(0xFF475258),
+      };
+
+  Color get onSurfaceColor => switch (this) {
+        AppThemePreset.iosLight => const Color(0xFF1C1C1E),
+        AppThemePreset.catppuccinMocha => const Color(0xFFCDD6F4),
+        AppThemePreset.tokyoNight => const Color(0xFFC0CAF5),
+        AppThemePreset.nordFrost => const Color(0xFFECEFF4),
+        AppThemePreset.rosePineDawn => const Color(0xFF575279),
+        AppThemePreset.everforestDark => const Color(0xFFD3C6AA),
+        _ => Colors.white,
+      };
+
+  Color get mutedTextColor => switch (this) {
+        AppThemePreset.iosLight => const Color(0xFF6C6C70),
+        AppThemePreset.catppuccinMocha => const Color(0xFFA6ADC8),
+        AppThemePreset.tokyoNight => const Color(0xFF787C99),
+        AppThemePreset.nordFrost => const Color(0xFFA5B1C2),
+        AppThemePreset.rosePineDawn => const Color(0xFF797593),
+        AppThemePreset.everforestDark => const Color(0xFF9DA9A0),
+        _ => const Color(0xFF8E8E93),
       };
 
   Color get navBarTintColor => switch (this) {
@@ -68,6 +124,11 @@ extension AppThemePresetMeta on AppThemePreset {
         AppThemePreset.obsidianGold => const Color(0xFF121216).withValues(alpha: 0.86),
         AppThemePreset.auroraTeal => const Color(0xFF0E141D).withValues(alpha: 0.86),
         AppThemePreset.sakuraVelvet => const Color(0xFF16111B).withValues(alpha: 0.86),
+        AppThemePreset.catppuccinMocha => const Color(0xFF181825).withValues(alpha: 0.88),
+        AppThemePreset.tokyoNight => const Color(0xFF16161E).withValues(alpha: 0.88),
+        AppThemePreset.nordFrost => const Color(0xFF272C36).withValues(alpha: 0.88),
+        AppThemePreset.rosePineDawn => const Color(0xFFFFFAF3).withValues(alpha: 0.88),
+        AppThemePreset.everforestDark => const Color(0xFF1E2428).withValues(alpha: 0.88),
       };
 }
 
@@ -101,7 +162,6 @@ class AppThemeTokens extends ThemeExtension<AppThemeTokens> {
   }
 
   static AppThemeTokens fromPreset(AppThemePreset preset) {
-    final isLight = preset.isLight;
     return AppThemeTokens(
       preset: preset,
       groupedBackground: preset.backgroundColor,
@@ -109,7 +169,7 @@ class AppThemeTokens extends ThemeExtension<AppThemeTokens> {
       secondaryFill: preset.secondarySurfaceColor,
       hairlineSeparator: preset.separatorColor,
       navBarTint: preset.navBarTintColor,
-      mutedText: isLight ? const Color(0xFF6C6C70) : const Color(0xFF8E8E93),
+      mutedText: preset.mutedTextColor,
       switchActive: preset.switchActiveColor,
       useFrostedChrome: true,
     );
@@ -177,7 +237,7 @@ ThemeData buildAppTheme(AppThemePreset preset) {
 
   final onPrimary =
       accent.computeLuminance() > 0.5 ? Colors.black : Colors.white;
-  final onSurface = preset.isLight ? const Color(0xFF1C1C1E) : Colors.white;
+  final onSurface = preset.onSurfaceColor;
 
   final scheme = baseScheme.copyWith(
     primary: accent,

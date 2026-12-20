@@ -6,11 +6,13 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:http/http.dart' as http;
 import 'package:path/path.dart' as p;
 
+import '../../core/ai/local_llm_client.dart';
 import '../../core/browser/hls_downloader.dart';
 import '../../core/cache/network_cache_policy.dart';
 import '../../core/l10n/app_localizations.dart';
 import '../../core/models/media_item.dart';
 import '../../core/player/player_pool_controller.dart';
+import '../../core/player/screen_brightness_bridge.dart';
 import '../../core/player/video_engine.dart';
 import '../../core/providers/app_providers.dart';
 import '../../core/sources/media_source.dart';
@@ -24,6 +26,48 @@ import 'widgets/swipe_gesture_overlay.dart';
 import 'widgets/tag_editor_sheet.dart';
 
 export '../../core/ui/quick_snackbar.dart' show kQuickUndoDuration;
+
+/// Returns `true` only when the user has configured all required BYOK LLM
+/// fields (Base URL, API Key, and Model Name).
+bool isAiLlmConfigured(LocalLlmConfig config) {
+  return config.baseUrl.trim().isNotEmpty &&
+      config.apiKey.trim().isNotEmpty &&
+      config.modelName.trim().isNotEmpty;
+}
+
+/// Prompts the user that AI has not been configured yet and offers a shortcut
+/// button to jump directly to the Settings tab (index 3).
+Future<void> showAiNotConfiguredDialog(
+  BuildContext context,
+  WidgetRef ref, {
+  bool popCurrentRouteFirst = false,
+}) async {
+  final shouldJump = await showDialog<bool>(
+    context: context,
+    builder: (dialogContext) => AlertDialog(
+      key: const Key('ai_not_configured_dialog'),
+      title: const Text('尚未配置 AI'),
+      content: const Text('尚未配置 AI，请先前往设置配置'),
+      actions: [
+        TextButton(
+          onPressed: () => Navigator.of(dialogContext).pop(false),
+          child: const Text('取消'),
+        ),
+        FilledButton(
+          key: const Key('ai_go_to_settings_button'),
+          onPressed: () => Navigator.of(dialogContext).pop(true),
+          child: const Text('去配置'),
+        ),
+      ],
+    ),
+  );
+  if (shouldJump == true) {
+    if (popCurrentRouteFirst && context.mounted) {
+      Navigator.of(context).pop();
+    }
+    ref.read(navigationTabProvider.notifier).selectTab(3);
+  }
+}
 
 /// Fullscreen TikTok-style vertical swipe feed backed by [PlayerPoolController]
 /// (strictly <= 3 active player instances) and [SwipeGestureOverlay].
@@ -54,6 +98,9 @@ class _FeedPageState extends ConsumerState<FeedPage> {
   int _streamSpeedBps = 0;
 
   double _playbackRate = 1.0;
+  bool _isSpeedLocked = false;
+  double _volume = 100.0;
+  double? _customBrightness;
   bool _clearScreenMode = false;
   bool _autoOverlayHidden = false;
   bool _isLandscape = false;
@@ -416,6 +463,9 @@ class _FeedPageState extends ConsumerState<FeedPage> {
         if ((_playbackRate - 1.0).abs() > 0.01) {
           unawaited(activeHandle?.setRate(_playbackRate));
         }
+        if ((_volume - 100.0).abs() > 0.5) {
+          unawaited(activeHandle?.setVolume(_volume));
+        }
         _bindViewTracker(activeState.currentItem, activeHandle, reset: false);
         setState(() {});
       }),
@@ -575,6 +625,9 @@ class _FeedPageState extends ConsumerState<FeedPage> {
     if ((_playbackRate - 1.0).abs() > 0.01) {
       unawaited(activeHandle?.setRate(_playbackRate));
     }
+    if ((_volume - 100.0).abs() > 0.5) {
+      unawaited(activeHandle?.setVolume(_volume));
+    }
     _bindViewTracker(
       ref.read(feedControllerProvider).currentItem,
       activeHandle,
@@ -606,12 +659,20 @@ class _FeedPageState extends ConsumerState<FeedPage> {
       );
       isNetworkCached = cachedPath != null;
     }
+    final initialBrightness = _customBrightness ?? await getScreenBrightness();
+    final initialVolume =
+        handle != null ? handle.getVolume() : _volume;
     if (!mounted) return;
     await showPlaybackOptionsSheet(
       context: context,
       currentRate: _playbackRate,
       onSelectRate: (rate) {
-        setState(() => _playbackRate = rate);
+        setState(() {
+          _playbackRate = rate;
+          if ((rate - 1.0).abs() < 0.01) {
+            _isSpeedLocked = false;
+          }
+        });
         unawaited(handle?.setRate(rate));
       },
       currentFit: activeFit,
@@ -667,6 +728,22 @@ class _FeedPageState extends ConsumerState<FeedPage> {
                 currentlyCached: isNetworkCached ?? false,
               ),
       onAiEnrichTap: () => _handleAiEnrich(item, handle),
+      onShowVideoDetailsTap: () => showVideoDetailsDialog(
+        context: context,
+        item: item,
+        loadDetails: () =>
+            handle?.getVideoDetails() ?? Future.value(const VideoDetails()),
+      ),
+      initialBrightness: _customBrightness ?? initialBrightness,
+      onBrightnessChanged: (value) {
+        setState(() => _customBrightness = value < 0 ? null : value);
+        unawaited(setScreenBrightness(value));
+      },
+      currentVolume: (_volume - 100.0).abs() > 0.5 ? _volume : initialVolume,
+      onVolumeChanged: (value) {
+        setState(() => _volume = value);
+        unawaited(handle?.setVolume(value));
+      },
     );
   }
 
@@ -675,6 +752,10 @@ class _FeedPageState extends ConsumerState<FeedPage> {
     VideoPlayerHandle? handle,
   ) async {
     final prefs = ref.read(appPreferencesProvider);
+    if (!isAiLlmConfigured(prefs.llmConfig)) {
+      await showAiNotConfiguredDialog(context, ref);
+      return;
+    }
     _showFeedback('正在识别并生成标签…');
     try {
       final frame = await handle?.screenshot();
@@ -967,7 +1048,7 @@ class _FeedPageState extends ConsumerState<FeedPage> {
             PageView.builder(
               controller: _pageController,
               scrollDirection: Axis.vertical,
-              physics: _isScreenLocked
+              physics: (_isScreenLocked || _isLandscape)
                   ? const NeverScrollableScrollPhysics()
                   : null,
               itemCount: feedState.items.length,
@@ -975,11 +1056,12 @@ class _FeedPageState extends ConsumerState<FeedPage> {
               itemBuilder: (context, index) {
                 final item = feedState.items[index];
                 final handle = _pool.handleAt(index);
-                return _FeedItemSlide(
+                return FeedItemSlide(
                   key: ValueKey(item.id),
                   item: item,
                   handle: handle,
                   playbackRate: _playbackRate,
+                  isSpeedLocked: _isSpeedLocked,
                   isAudioOnly: isAudioOnly,
                   isClearScreen: _clearScreenMode,
                   isAutoOverlayHidden: _autoOverlayHidden,
@@ -1003,6 +1085,20 @@ class _FeedPageState extends ConsumerState<FeedPage> {
                     handle,
                     feedState.playbackMode,
                   ),
+                  onLockSpeed: (speed) {
+                    setState(() {
+                      _playbackRate = speed;
+                      _isSpeedLocked = true;
+                    });
+                    unawaited(handle?.setRate(speed));
+                  },
+                  onUnlockSpeed: () {
+                    setState(() {
+                      _playbackRate = 1.0;
+                      _isSpeedLocked = false;
+                    });
+                    unawaited(handle?.setRate(1.0));
+                  },
                   onExitClearScreen: () => _setClearScreen(false),
                   onExitAudioOnly: () => ref
                       .read(audioOnlyModeProvider.notifier)
@@ -1015,57 +1111,6 @@ class _FeedPageState extends ConsumerState<FeedPage> {
                 );
               },
             ),
-            if (returnTab != null &&
-                !_clearScreenMode &&
-                !_autoOverlayHidden &&
-                !_isScreenLocked &&
-                !_isLandscape)
-              Positioned(
-                top: MediaQuery.paddingOf(context).top + 10,
-                left: 12,
-                child: Material(
-                  color: Colors.black.withValues(alpha: 0.42),
-                  borderRadius: BorderRadius.circular(20),
-                  child: InkWell(
-                    key: const Key('feed_return_to_library_button'),
-                    borderRadius: BorderRadius.circular(20),
-                    onTap: () => ref
-                        .read(navigationTabProvider.notifier)
-                        .returnFromFeed(),
-                    child: Padding(
-                      padding: const EdgeInsets.symmetric(
-                        horizontal: 12,
-                        vertical: 6,
-                      ),
-                      child: Row(
-                        mainAxisSize: MainAxisSize.min,
-                        children: [
-                          const Icon(
-                            Icons.arrow_back_ios_new_rounded,
-                            size: 14,
-                            color: Colors.white,
-                          ),
-                          const SizedBox(width: 5),
-                          Text(
-                            returnTab == 2
-                                ? '浏览器'
-                                : (feedState.currentItem?.sourceType
-                                            .isNetworkSource ==
-                                        true
-                                    ? l10n.tabNetworkLibrary
-                                    : l10n.tabLocalLibrary),
-                            style: const TextStyle(
-                              color: Colors.white,
-                              fontSize: 13,
-                              fontWeight: FontWeight.w500,
-                            ),
-                          ),
-                        ],
-                      ),
-                    ),
-                  ),
-                ),
-              ),
           ],
         ),
       ),
@@ -1073,12 +1118,13 @@ class _FeedPageState extends ConsumerState<FeedPage> {
   }
 }
 
-class _FeedItemSlide extends StatefulWidget {
-  const _FeedItemSlide({
+class FeedItemSlide extends StatefulWidget {
+  const FeedItemSlide({
     super.key,
     required this.item,
     required this.handle,
     required this.playbackRate,
+    this.isSpeedLocked = false,
     required this.isAudioOnly,
     required this.isClearScreen,
     this.isAutoOverlayHidden = false,
@@ -1092,6 +1138,8 @@ class _FeedItemSlide extends StatefulWidget {
     required this.streamSpeedBps,
     required this.onToggleFavorite,
     required this.onOpenLongPressMenu,
+    this.onLockSpeed,
+    this.onUnlockSpeed,
     required this.onExitClearScreen,
     required this.onExitAudioOnly,
     required this.onToggleLandscape,
@@ -1104,6 +1152,7 @@ class _FeedItemSlide extends StatefulWidget {
   final MediaItem item;
   final VideoPlayerHandle? handle;
   final double playbackRate;
+  final bool isSpeedLocked;
   final bool isAudioOnly;
   final bool isClearScreen;
   final bool isAutoOverlayHidden;
@@ -1118,6 +1167,8 @@ class _FeedItemSlide extends StatefulWidget {
   final String? aiRecommendReason;
   final VoidCallback onToggleFavorite;
   final VoidCallback onOpenLongPressMenu;
+  final ValueChanged<double>? onLockSpeed;
+  final VoidCallback? onUnlockSpeed;
   final VoidCallback onExitClearScreen;
   final VoidCallback onExitAudioOnly;
   final VoidCallback onToggleLandscape;
@@ -1126,10 +1177,10 @@ class _FeedItemSlide extends StatefulWidget {
   final VoidCallback? onResetAutoClear;
 
   @override
-  State<_FeedItemSlide> createState() => _FeedItemSlideState();
+  State<FeedItemSlide> createState() => _FeedItemSlideState();
 }
 
-class _FeedItemSlideState extends State<_FeedItemSlide> {
+class _FeedItemSlideState extends State<FeedItemSlide> {
   bool _playing = true;
   bool _buffering = false;
   bool _controlsVisible = false;
@@ -1160,7 +1211,7 @@ class _FeedItemSlideState extends State<_FeedItemSlide> {
   }
 
   @override
-  void didUpdateWidget(covariant _FeedItemSlide oldWidget) {
+  void didUpdateWidget(covariant FeedItemSlide oldWidget) {
     super.didUpdateWidget(oldWidget);
     if (oldWidget.handle != widget.handle) {
       _detachHandleStreams();
@@ -1440,11 +1491,15 @@ class _FeedItemSlideState extends State<_FeedItemSlide> {
             gesturePreset: widget.gesturePreset,
             isLandscape: widget.isLandscape,
             longPressSpeed: widget.longPressSpeed,
+            isSpeedLocked: widget.isSpeedLocked,
+            lockedSpeed: widget.playbackRate,
             onToggleControls: _toggleControlsVisibility,
             onHoldSpeedStart: () =>
                 unawaited(handle?.setRate(widget.longPressSpeed)),
             onHoldSpeedEnd: () =>
                 unawaited(handle?.setRate(widget.playbackRate)),
+            onLockSpeed: widget.onLockSpeed,
+            onUnlockSpeed: widget.onUnlockSpeed,
             onTogglePlayPause: () {
               if (widget.isClearScreen) {
                 widget.onExitClearScreen();
@@ -1519,9 +1574,11 @@ class _FeedItemSlideState extends State<_FeedItemSlide> {
           ),
         if (!widget.isScreenLocked &&
             widget.isLandscape &&
-            widget.gesturePreset == GesturePreset.douyinSelected &&
-            _controlsVisible &&
-            !widget.isClearScreen) ...[
+            !widget.isClearScreen &&
+            ((widget.gesturePreset == GesturePreset.douyinSelected &&
+                    _controlsVisible) ||
+                (widget.gesturePreset == GesturePreset.classicSwipe &&
+                    !isPlaying))) ...[
           // Top Douyin-style landscape bar: back + title
           Positioned(
             top: 0,
@@ -1641,26 +1698,26 @@ class _FeedItemSlideState extends State<_FeedItemSlide> {
                           ),
                         ),
                         const Spacer(),
-                        FilledButton.tonalIcon(
-                          key: const Key('feed_landscape_button'),
-                          style: FilledButton.styleFrom(
-                            backgroundColor:
-                                Colors.black.withValues(alpha: 0.6),
-                            foregroundColor: Colors.white,
-                            padding: const EdgeInsets.symmetric(
-                              horizontal: 12,
-                              vertical: 8,
-                            ),
+                        Material(
+                          color: Colors.black.withValues(alpha: 0.56),
+                          shape: const CircleBorder(
+                            side: BorderSide(color: Colors.white24, width: 0.8),
+                          ),
+                          child: IconButton(
+                            key: const Key('feed_landscape_button'),
+                            tooltip: AppLocalizations.of(context).exitFullscreen,
                             visualDensity: VisualDensity.compact,
-                          ),
-                          onPressed: widget.onToggleLandscape,
-                          icon: const Icon(
-                            Icons.fullscreen_exit_rounded,
-                            size: 16,
-                          ),
-                          label: Text(
-                            AppLocalizations.of(context).exitFullscreen,
-                            style: const TextStyle(fontSize: 12),
+                            constraints: const BoxConstraints.tightFor(
+                              width: 40,
+                              height: 40,
+                            ),
+                            padding: EdgeInsets.zero,
+                            onPressed: widget.onToggleLandscape,
+                            icon: const Icon(
+                              Icons.fullscreen_exit_rounded,
+                              color: Colors.white,
+                              size: 22,
+                            ),
                           ),
                         ),
                       ],
@@ -1679,7 +1736,7 @@ class _FeedItemSlideState extends State<_FeedItemSlide> {
           Positioned(
             left: 16,
             right: 16,
-            bottom: 34,
+            bottom: 52,
             child: Row(
               crossAxisAlignment: CrossAxisAlignment.end,
               children: [
@@ -1894,22 +1951,26 @@ class _FeedItemSlideState extends State<_FeedItemSlide> {
             child: Opacity(
               opacity: 0.72,
               child: widget.isLandscape
-                  ? FilledButton.tonalIcon(
-                      key: const Key('feed_landscape_button'),
-                      style: FilledButton.styleFrom(
-                        backgroundColor: Colors.black.withValues(alpha: 0.6),
-                        foregroundColor: Colors.white,
-                        padding: const EdgeInsets.symmetric(
-                          horizontal: 12,
-                          vertical: 8,
-                        ),
-                        visualDensity: VisualDensity.compact,
+                  ? Material(
+                      color: Colors.black.withValues(alpha: 0.56),
+                      shape: const CircleBorder(
+                        side: BorderSide(color: Colors.white24, width: 0.8),
                       ),
-                      onPressed: widget.onToggleLandscape,
-                      icon: const Icon(Icons.fullscreen_exit_rounded, size: 16),
-                      label: Text(
-                        AppLocalizations.of(context).exitFullscreen,
-                        style: const TextStyle(fontSize: 12),
+                      child: IconButton(
+                        key: const Key('feed_landscape_button'),
+                        tooltip: AppLocalizations.of(context).exitFullscreen,
+                        visualDensity: VisualDensity.compact,
+                        constraints: const BoxConstraints.tightFor(
+                          width: 40,
+                          height: 40,
+                        ),
+                        padding: EdgeInsets.zero,
+                        onPressed: widget.onToggleLandscape,
+                        icon: const Icon(
+                          Icons.fullscreen_exit_rounded,
+                          color: Colors.white,
+                          size: 22,
+                        ),
                       ),
                     )
                   : FilledButton.tonalIcon(
@@ -2151,14 +2212,17 @@ class _FeedProgressScrubberState extends State<_FeedProgressScrubber> {
                   ),
                 ),
               SizedBox(
-                height: 24,
+                key: const Key('feed_progress_scrubber_hit_area'),
+                height: 52,
                 child: Row(
                   children: [
                     Expanded(
                       child: LayoutBuilder(
                         builder: (context, trackConstraints) {
                           final trackWidth = trackConstraints.maxWidth;
-                          final dotSize = _dragging ? 12.0 : 6.0;
+                          final trackHeight = _dragging ? 14.0 : 11.0;
+                          final trackRadius = BorderRadius.circular(trackHeight / 2);
+                          final dotSize = _dragging ? 24.0 : 20.0;
                           final dotLeft =
                               (effectiveRatio * trackWidth - dotSize / 2)
                                   .clamp(
@@ -2170,32 +2234,34 @@ class _FeedProgressScrubberState extends State<_FeedProgressScrubber> {
                             clipBehavior: Clip.none,
                             children: [
                               Container(
-                                height: _dragging ? 4.5 : 2.5,
+                                key: const Key('feed_progress_scrubber_track'),
+                                height: trackHeight,
                                 decoration: BoxDecoration(
-                                  color: Colors.white.withValues(alpha: 0.22),
-                                  borderRadius: BorderRadius.circular(3),
+                                  color: Colors.white.withValues(alpha: 0.24),
+                                  borderRadius: trackRadius,
                                 ),
                               ),
                               if (bufferedRatio > 0)
                                 FractionallySizedBox(
                                   widthFactor: bufferedRatio,
                                   child: Container(
-                                    height: _dragging ? 4.5 : 2.5,
+                                    height: trackHeight,
                                     decoration: BoxDecoration(
-                                      color: Colors.white.withValues(alpha: 0.48),
-                                      borderRadius: BorderRadius.circular(3),
+                                      color:
+                                          Colors.white.withValues(alpha: 0.50),
+                                      borderRadius: trackRadius,
                                     ),
                                   ),
                                 ),
                               FractionallySizedBox(
                                 widthFactor: effectiveRatio,
                                 child: Container(
-                                  height: _dragging ? 4.5 : 2.5,
+                                  height: trackHeight,
                                   decoration: BoxDecoration(
                                     color: _dragging
                                         ? accent
-                                        : Colors.white.withValues(alpha: 0.88),
-                                    borderRadius: BorderRadius.circular(3),
+                                        : Colors.white.withValues(alpha: 0.90),
+                                    borderRadius: trackRadius,
                                   ),
                                 ),
                               ),
@@ -2203,6 +2269,7 @@ class _FeedProgressScrubberState extends State<_FeedProgressScrubber> {
                                 Positioned(
                                   left: dotLeft,
                                   child: AnimatedContainer(
+                                    key: const Key('feed_progress_scrubber_dot'),
                                     duration: const Duration(milliseconds: 100),
                                     width: dotSize,
                                     height: dotSize,
@@ -2212,8 +2279,8 @@ class _FeedProgressScrubberState extends State<_FeedProgressScrubber> {
                                       boxShadow: [
                                         BoxShadow(
                                           color: Colors.black
-                                              .withValues(alpha: 0.5),
-                                          blurRadius: 4,
+                                              .withValues(alpha: 0.55),
+                                          blurRadius: 6,
                                         ),
                                       ],
                                     ),
@@ -2224,12 +2291,12 @@ class _FeedProgressScrubberState extends State<_FeedProgressScrubber> {
                         },
                       ),
                     ),
-                    const SizedBox(width: 8),
+                    const SizedBox(width: 10),
                     Text(
                       '${widget.formatClock(previewPos)}/${widget.formatClock(widget.duration)}',
                       style: TextStyle(
-                        color: Colors.white.withValues(alpha: 0.78),
-                        fontSize: 10,
+                        color: Colors.white.withValues(alpha: 0.84),
+                        fontSize: 11,
                         fontFeatures: const [FontFeature.tabularFigures()],
                         shadows: const [
                           Shadow(blurRadius: 4, color: Colors.black),

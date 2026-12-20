@@ -15,10 +15,17 @@ import 'local_media_bridge.dart';
 /// Combines Android `MediaStore` + runtime `READ_MEDIA_VIDEO` permission with
 /// resilient recursive directory walking, and skips hidden folders & `.swipe_trash`.
 class LocalFolderSource implements MediaSource {
-  LocalFolderSource(this.config);
+  LocalFolderSource(
+    this.config, {
+    this.hiddenFolderPaths = const [],
+  });
 
   @override
   final SourceConfig config;
+
+  /// Optional list of hidden folders (containing `.nomedia`) that should be
+  /// scanned directly and merged even if Android MediaStore omits them.
+  final List<String> hiddenFolderPaths;
 
   @override
   String get id => config.id;
@@ -94,6 +101,19 @@ class LocalFolderSource implements MediaSource {
     //    (covers desktop platforms, unit tests, and non-indexed files).
     if (!_isDeviceDefault && await _rootDir.exists()) {
       await _walkDirectory(_rootDir, results, seenUris);
+    }
+
+    // 3. Merge videos from hidden (`.nomedia`) folders that MediaStore omits.
+    for (final hiddenPath in hiddenFolderPaths) {
+      final hiddenItems = await LocalMediaBridge.scanHiddenFolderVideos(
+        sourceId: id,
+        folderPath: hiddenPath,
+      );
+      for (final item in hiddenItems) {
+        if (seenUris.add(item.uri)) {
+          results.add(item);
+        }
+      }
     }
 
     return results;

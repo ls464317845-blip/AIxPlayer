@@ -5,6 +5,7 @@ import android.content.ContentUris
 import android.content.ContentValues
 import android.content.Intent
 import android.content.pm.PackageManager
+import android.database.ContentObserver
 import android.graphics.Bitmap
 import android.media.MediaMetadataRetriever
 import android.media.MediaScannerConnection
@@ -13,6 +14,9 @@ import android.net.Uri
 import android.os.Build
 import android.os.Bundle
 import android.os.Environment
+import android.os.FileObserver
+import android.os.Handler
+import android.os.Looper
 import android.provider.MediaStore
 import android.provider.Settings
 import android.util.Size
@@ -21,6 +25,7 @@ import androidx.core.app.ActivityCompat
 import androidx.core.content.ContextCompat
 import io.flutter.embedding.android.FlutterFragmentActivity
 import io.flutter.embedding.engine.FlutterEngine
+import io.flutter.plugin.common.EventChannel
 import io.flutter.plugin.common.MethodChannel
 import java.io.File
 import java.io.FileOutputStream
@@ -28,14 +33,37 @@ import java.io.FileOutputStream
 class MainActivity : FlutterFragmentActivity() {
     private val privacyChannel = "dev.aixplayer.app/privacy"
     private val localMediaChannel = "dev.aixplayer.app/local_media"
+    private val localMediaEventsChannel = "dev.aixplayer.app/local_media_events"
     private val downloadServiceChannel = "dev.aixplayer.app/download_service"
     private val videoPermissionRequestCode = 4102
     private val notificationPermissionRequestCode = 4104
     private val trashRequestCode = 4103
+    private val allFilesAccessRequestCode = 4105
 
     private var pendingPermissionResult: MethodChannel.Result? = null
     private var pendingNotificationPermissionResult: MethodChannel.Result? = null
     private var pendingTrashResult: MethodChannel.Result? = null
+    private var pendingAllFilesAccessResult: MethodChannel.Result? = null
+
+    private val mediaWatchHandler = Handler(Looper.getMainLooper())
+    private var mediaEventSink: EventChannel.EventSink? = null
+    private var mediaStoreObserver: ContentObserver? = null
+    private val folderFileObservers = mutableListOf<FileObserver>()
+    private var watchedFolderPaths: List<String> = emptyList()
+    private var pendingMediaChangeReason: String = "mediastore"
+    private val emitMediaChangeRunnable = Runnable {
+        val sink = mediaEventSink ?: return@Runnable
+        try {
+            sink.success(
+                mapOf(
+                    "reason" to pendingMediaChangeReason,
+                    "timestampMs" to System.currentTimeMillis()
+                )
+            )
+        } catch (_: Exception) {
+            // Ignore transient sink errors when engine detaches.
+        }
+    }
 
     override fun configureFlutterEngine(flutterEngine: FlutterEngine) {
         super.configureFlutterEngine(flutterEngine)
@@ -139,6 +167,78 @@ class MainActivity : FlutterFragmentActivity() {
                         val opened = openSystemCastSettings()
                         result.success(opened)
                     }
+                    "openAppSettings" -> {
+                        val opened = openAppDetailsSettings()
+                        result.success(opened)
+                    }
+                    "hasAllFilesAccess" -> {
+                        result.success(hasAllFilesAccessPermission())
+                    }
+                    "requestAllFilesAccess" -> {
+                        handleRequestAllFilesAccess(result)
+                    }
+                    "getScreenBrightness" -> {
+                        runOnUiThread {
+                            try {
+                                val current = window.attributes.screenBrightness
+                                val brightness = if (current >= 0f) {
+                                    current.toDouble().coerceIn(0.0, 1.0)
+                                } else {
+                                    val sys = Settings.System.getInt(
+                                        contentResolver,
+                                        Settings.System.SCREEN_BRIGHTNESS,
+                                        128
+                                    )
+                                    (sys.toDouble() / 255.0).coerceIn(0.0, 1.0)
+                                }
+                                result.success(brightness)
+                            } catch (_: Exception) {
+                                result.success(0.5)
+                            }
+                        }
+                    }
+                    "setScreenBrightness" -> {
+                        val brightness = (call.argument<Any>("brightness") as? Number)?.toDouble()
+                        if (brightness == null) {
+                            result.error("invalid_args", "brightness is required", null)
+                        } else {
+                            runOnUiThread {
+                                try {
+                                    val lp = window.attributes
+                                    lp.screenBrightness = if (brightness < 0.0) {
+                                        WindowManager.LayoutParams.BRIGHTNESS_OVERRIDE_NONE
+                                    } else {
+                                        brightness.coerceIn(0.01, 1.0).toFloat()
+                                    }
+                                    window.attributes = lp
+                                    result.success(true)
+                                } catch (e: Exception) {
+                                    result.error("brightness_error", e.message, null)
+                                }
+                            }
+                        }
+                    }
+                    "setFolderHiddenFromGallery" -> {
+                        val folderPath = call.argument<String>("folderPath") ?: ""
+                        val hidden = call.argument<Boolean>("hidden") ?: true
+                        Thread {
+                            val response = setFolderHiddenFromGallery(folderPath, hidden)
+                            runOnUiThread { result.success(response) }
+                        }.start()
+                    }
+                    "scanHiddenFolderVideos" -> {
+                        val folderPath = call.argument<String>("folderPath") ?: ""
+                        Thread {
+                            try {
+                                val items = scanHiddenFolderVideos(folderPath)
+                                runOnUiThread { result.success(items) }
+                            } catch (e: Exception) {
+                                runOnUiThread {
+                                    result.error("scan_hidden_folder_error", e.message, null)
+                                }
+                            }
+                        }.start()
+                    }
                     "trashMediaItems" -> {
                         val paths = call.argument<List<String>>("paths") ?: emptyList()
                         val trash = call.argument<Boolean>("trash") ?: true
@@ -161,9 +261,166 @@ class MainActivity : FlutterFragmentActivity() {
                             }
                         }.start()
                     }
+                    "updateWatchedFolders" -> {
+                        val paths = call.argument<List<String>>("paths") ?: emptyList()
+                        runOnUiThread {
+                            watchedFolderPaths = paths
+                            if (mediaEventSink != null) {
+                                restartFolderObservers()
+                            }
+                            result.success(true)
+                        }
+                    }
                     else -> result.notImplemented()
                 }
             }
+
+        EventChannel(flutterEngine.dartExecutor.binaryMessenger, localMediaEventsChannel)
+            .setStreamHandler(object : EventChannel.StreamHandler {
+                override fun onListen(arguments: Any?, events: EventChannel.EventSink?) {
+                    mediaEventSink = events
+                    startMediaWatchers()
+                }
+
+                override fun onCancel(arguments: Any?) {
+                    stopMediaWatchers()
+                    mediaEventSink = null
+                }
+            })
+    }
+
+    override fun onDestroy() {
+        stopMediaWatchers()
+        mediaEventSink = null
+        super.onDestroy()
+    }
+
+    private fun scheduleMediaChangeEvent(reason: String) {
+        mediaWatchHandler.post {
+            pendingMediaChangeReason = reason
+            mediaWatchHandler.removeCallbacks(emitMediaChangeRunnable)
+            mediaWatchHandler.postDelayed(emitMediaChangeRunnable, 1500L)
+        }
+    }
+
+    private fun startMediaWatchers() {
+        stopMediaWatchers()
+        try {
+            val observer = object : ContentObserver(mediaWatchHandler) {
+                override fun onChange(selfChange: Boolean) {
+                    scheduleMediaChangeEvent("mediastore")
+                }
+
+                override fun onChange(selfChange: Boolean, uri: Uri?) {
+                    scheduleMediaChangeEvent("mediastore")
+                }
+            }
+            contentResolver.registerContentObserver(
+                MediaStore.Video.Media.EXTERNAL_CONTENT_URI,
+                true,
+                observer
+            )
+            mediaStoreObserver = observer
+        } catch (_: Exception) {
+            // Ignore if MediaStore observer cannot be registered.
+        }
+        restartFolderObservers()
+    }
+
+    private fun stopMediaWatchers() {
+        mediaWatchHandler.removeCallbacks(emitMediaChangeRunnable)
+        mediaStoreObserver?.let { observer ->
+            try {
+                contentResolver.unregisterContentObserver(observer)
+            } catch (_: Exception) {}
+        }
+        mediaStoreObserver = null
+        stopFolderObservers()
+    }
+
+    private fun stopFolderObservers() {
+        for (observer in folderFileObservers) {
+            try {
+                observer.stopWatching()
+            } catch (_: Exception) {}
+        }
+        folderFileObservers.clear()
+    }
+
+    private fun restartFolderObservers() {
+        stopFolderObservers()
+        val externalRoot = Environment.getExternalStorageDirectory().absolutePath.trimEnd('/')
+        val candidateDirs = LinkedHashSet<String>()
+        // Always include well-known Telegram download/video directories if present so
+        // new downloads appear immediately even before MediaStore indexes them.
+        val defaultTelegramDirs = listOf(
+            "$externalRoot/Movies/Telegram",
+            "$externalRoot/Download/Telegram",
+            "$externalRoot/Downloads/Telegram",
+            "$externalRoot/Telegram/Telegram Video",
+            "$externalRoot/Documents/Telegram"
+        )
+        for (path in defaultTelegramDirs) {
+            val dir = File(path)
+            if (dir.exists() && dir.isDirectory) {
+                candidateDirs.add(dir.absolutePath)
+            }
+        }
+        for (raw in watchedFolderPaths) {
+            val resolved = resolveLocalFolderPath(raw) ?: continue
+            val dir = File(resolved)
+            if (dir.exists() && dir.isDirectory) {
+                candidateDirs.add(dir.absolutePath)
+            }
+        }
+        val mask = FileObserver.CLOSE_WRITE or
+            FileObserver.MOVED_TO or
+            FileObserver.CREATE or
+            FileObserver.DELETE or
+            FileObserver.MOVED_FROM
+        for (dirPath in candidateDirs) {
+            try {
+                val dirFile = File(dirPath)
+                fun handleFolderEvent(event: Int, path: String?) {
+                    if (path == null || path == ".nomedia") return
+                    val cleanEvent = event and FileObserver.ALL_EVENTS
+                    if ((cleanEvent and (FileObserver.CLOSE_WRITE or FileObserver.MOVED_TO)) != 0 &&
+                        !File(dirFile, ".nomedia").exists()
+                    ) {
+                        val target = File(dirFile, path)
+                        if (target.isFile) {
+                            try {
+                                MediaScannerConnection.scanFile(
+                                    this@MainActivity,
+                                    arrayOf(target.absolutePath),
+                                    null,
+                                    null
+                                )
+                            } catch (_: Exception) {}
+                        }
+                    }
+                    scheduleMediaChangeEvent("folder")
+                }
+                val observer = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+                    object : FileObserver(dirFile, mask) {
+                        override fun onEvent(event: Int, path: String?) {
+                            handleFolderEvent(event, path)
+                        }
+                    }
+                } else {
+                    @Suppress("DEPRECATION")
+                    object : FileObserver(dirPath, mask) {
+                        override fun onEvent(event: Int, path: String?) {
+                            handleFolderEvent(event, path)
+                        }
+                    }
+                }
+                observer.startWatching()
+                folderFileObservers.add(observer)
+            } catch (_: Exception) {
+                // Skip unreadable directories without breaking other watchers.
+            }
+        }
     }
 
     /**
@@ -292,6 +549,47 @@ class MainActivity : FlutterFragmentActivity() {
             val pending = pendingTrashResult
             pendingTrashResult = null
             pending?.success(resultCode == android.app.Activity.RESULT_OK)
+        } else if (requestCode == allFilesAccessRequestCode) {
+            val pending = pendingAllFilesAccessResult
+            pendingAllFilesAccessResult = null
+            pending?.success(hasAllFilesAccessPermission())
+        }
+    }
+
+    private fun hasAllFilesAccessPermission(): Boolean {
+        return if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
+            Environment.isExternalStorageManager()
+        } else {
+            true
+        }
+    }
+
+    private fun handleRequestAllFilesAccess(result: MethodChannel.Result) {
+        if (hasAllFilesAccessPermission()) {
+            result.success(true)
+            return
+        }
+        if (pendingAllFilesAccessResult != null) {
+            result.success(false)
+            return
+        }
+        pendingAllFilesAccessResult = result
+        try {
+            val intent = Intent(
+                Settings.ACTION_MANAGE_APP_ALL_FILES_ACCESS_PERMISSION,
+                Uri.parse("package:$packageName")
+            )
+            @Suppress("DEPRECATION")
+            startActivityForResult(intent, allFilesAccessRequestCode)
+        } catch (_: Exception) {
+            try {
+                val fallback = Intent(Settings.ACTION_MANAGE_ALL_FILES_ACCESS_PERMISSION)
+                @Suppress("DEPRECATION")
+                startActivityForResult(fallback, allFilesAccessRequestCode)
+            } catch (_: Exception) {
+                pendingAllFilesAccessResult = null
+                result.success(false)
+            }
         }
     }
 
@@ -311,6 +609,215 @@ class MainActivity : FlutterFragmentActivity() {
             }
         }
         return false
+    }
+
+    private fun openAppDetailsSettings(): Boolean {
+        return try {
+            val intent = Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS).apply {
+                data = Uri.fromParts("package", packageName, null)
+                addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+            }
+            startActivity(intent)
+            true
+        } catch (_: Exception) {
+            false
+        }
+    }
+
+    private val supportedVideoExtensions = setOf(
+        "mp4", "mkv", "mov", "webm", "avi", "m4v", "flv", "ts", "wmv", "3gp", "mpg", "mpeg"
+    )
+
+    private fun resolveLocalFolderPath(raw: String?): String? {
+        val externalRoot = Environment.getExternalStorageDirectory().absolutePath.trimEnd('/')
+        val normalized = normalizeFolderFilter(raw, externalRoot) ?: return null
+        if (normalized.startsWith("/")) return normalized
+        return "$externalRoot/${normalized.trimStart('/')}"
+    }
+
+    private fun collectVideoFiles(dir: File, out: MutableList<File>, limit: Int = 2000) {
+        if (out.size >= limit) return
+        val children = try {
+            dir.listFiles()
+        } catch (_: Exception) {
+            null
+        } ?: return
+
+        for (child in children) {
+            if (out.size >= limit) break
+            val name = child.name
+            if (name.startsWith(".")) continue
+            if (child.isDirectory) {
+                if (name == ".swipe_trash") continue
+                collectVideoFiles(child, out, limit)
+            } else if (child.isFile) {
+                val ext = name.substringAfterLast('.', "").lowercase()
+                if (ext in supportedVideoExtensions) {
+                    out.add(child)
+                }
+            }
+        }
+    }
+
+    private fun setFolderHiddenFromGallery(folderPath: String, hidden: Boolean): Map<String, Any> {
+        val resolved = resolveLocalFolderPath(folderPath)
+            ?: return mapOf(
+                "ok" to false,
+                "errorCode" to "INVALID_PATH",
+                "needsPermission" to false,
+                "resolvedPath" to folderPath,
+                "message" to "无效的本地文件夹路径"
+            )
+        val dir = File(resolved)
+        if (!dir.exists() || !dir.isDirectory) {
+            return mapOf(
+                "ok" to false,
+                "errorCode" to "NOT_FOUND",
+                "needsPermission" to false,
+                "resolvedPath" to resolved,
+                "message" to "未找到本地文件夹：$resolved"
+            )
+        }
+
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R && !Environment.isExternalStorageManager()) {
+            return mapOf(
+                "ok" to false,
+                "errorCode" to "NEED_ALL_FILES_ACCESS",
+                "needsPermission" to true,
+                "resolvedPath" to dir.absolutePath,
+                "message" to "首次隐藏文件夹需要开启「所有文件访问权限」，仅需开启一次，之后即可一键自动隐藏/恢复任意文件夹。"
+            )
+        }
+
+        val nomedia = File(dir, ".nomedia")
+        return if (hidden) {
+            try {
+                if (!nomedia.exists()) {
+                    val created = nomedia.createNewFile()
+                    if (!created && !nomedia.exists()) {
+                        return mapOf(
+                            "ok" to false,
+                            "errorCode" to "NEED_ALL_FILES_ACCESS",
+                            "needsPermission" to true,
+                            "resolvedPath" to dir.absolutePath,
+                            "message" to "无法在该目录写入 .nomedia，请确认已开启「所有文件访问权限」。"
+                        )
+                    }
+                }
+            } catch (e: Exception) {
+                return mapOf(
+                    "ok" to false,
+                    "errorCode" to "NEED_ALL_FILES_ACCESS",
+                    "needsPermission" to true,
+                    "resolvedPath" to dir.absolutePath,
+                    "message" to "无法写入 .nomedia（${e.message ?: "权限不足"}），请确认已开启「所有文件访问权限」。"
+                )
+            }
+
+            // Never call contentResolver.delete() on MediaStore.Video.Media — on Android 11+
+            // with MANAGE_EXTERNAL_STORAGE that deletes the physical video files on disk!
+            // Scanning .nomedia + the directory tells ModernMediaScanner to hide MediaStore
+            // entries (demote to MEDIA_TYPE_NONE) while keeping every physical file intact.
+            val videos = ArrayList<File>()
+            collectVideoFiles(dir, videos, limit = 5000)
+            val toScan = ArrayList<String>(videos.size + 2)
+            toScan.add(nomedia.absolutePath)
+            toScan.add(dir.absolutePath)
+            for (v in videos) {
+                toScan.add(v.absolutePath)
+            }
+            try {
+                MediaScannerConnection.scanFile(this, toScan.toTypedArray(), null, null)
+            } catch (_: Exception) {
+                // Ignore scanner broadcast errors.
+            }
+
+            mapOf(
+                "ok" to true,
+                "errorCode" to "",
+                "needsPermission" to false,
+                "resolvedPath" to dir.absolutePath,
+                "message" to "已锁定隐藏：该文件夹将仅在 AIxPlayer 内可见"
+            )
+        } else {
+            if (nomedia.exists()) {
+                try {
+                    val deleted = nomedia.delete()
+                    if (!deleted && nomedia.exists()) {
+                        return mapOf(
+                            "ok" to false,
+                            "errorCode" to "NEED_ALL_FILES_ACCESS",
+                            "needsPermission" to true,
+                            "resolvedPath" to dir.absolutePath,
+                            "message" to "无法删除该目录下的 .nomedia，请确认已开启「所有文件访问权限」。"
+                        )
+                    }
+                } catch (e: Exception) {
+                    return mapOf(
+                        "ok" to false,
+                        "errorCode" to "NEED_ALL_FILES_ACCESS",
+                        "needsPermission" to true,
+                        "resolvedPath" to dir.absolutePath,
+                        "message" to "无法删除 .nomedia（${e.message ?: "权限不足"}），请确认已开启「所有文件访问权限」。"
+                    )
+                }
+            }
+
+            val videos = ArrayList<File>()
+            collectVideoFiles(dir, videos, limit = 5000)
+            val toScan = ArrayList<String>(videos.size + 1)
+            toScan.add(dir.absolutePath)
+            for (v in videos) {
+                toScan.add(v.absolutePath)
+            }
+            try {
+                MediaScannerConnection.scanFile(this, toScan.toTypedArray(), null, null)
+            } catch (_: Exception) {
+                // Ignore scanner broadcast errors.
+            }
+
+            mapOf(
+                "ok" to true,
+                "errorCode" to "",
+                "needsPermission" to false,
+                "resolvedPath" to dir.absolutePath,
+                "message" to "已取消隐藏并通知系统相册重新扫描"
+            )
+        }
+    }
+
+    private fun scanHiddenFolderVideos(folderPath: String): List<Map<String, Any>> {
+        val resolved = resolveLocalFolderPath(folderPath) ?: return emptyList()
+        val dir = File(resolved)
+        if (!dir.exists() || !dir.isDirectory) return emptyList()
+
+        val externalRoot = Environment.getExternalStorageDirectory().absolutePath.trimEnd('/')
+        val files = ArrayList<File>()
+        collectVideoFiles(dir, files, limit = 5000)
+
+        val items = ArrayList<Map<String, Any>>(files.size)
+        for (file in files) {
+            val absPath = file.absolutePath
+            val displayName = file.name
+            val relativePath = when {
+                absPath.startsWith("$externalRoot/") -> absPath.substring(externalRoot.length + 1)
+                absPath.startsWith("${dir.absolutePath}/") ->
+                    "${dir.name}/${absPath.substring(dir.absolutePath.length + 1)}"
+                else -> displayName
+            }
+            val stem = displayName.substringBeforeLast('.', displayName)
+            items.add(
+                mapOf(
+                    "title" to stem,
+                    "uri" to absPath,
+                    "relativePath" to relativePath.replace('\\', '/'),
+                    "sizeBytes" to file.length(),
+                    "durationMs" to 0L,
+                    "updatedAtMs" to file.lastModified()
+                )
+            )
+        }
+        return items
     }
 
     private fun extractLocalThumbnail(videoPath: String, outputPath: String): Boolean {

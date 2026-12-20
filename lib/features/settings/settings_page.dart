@@ -1,13 +1,18 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/ai/local_llm_client.dart';
 import '../../core/cache/network_cache_policy.dart';
 import '../../core/l10n/app_localizations.dart';
+import '../../core/models/media_item.dart';
+import '../../core/models/source_config.dart';
 import '../../core/models/tag_category.dart';
 import '../../core/providers/app_providers.dart';
 import '../../core/theme/app_themes.dart';
 import '../../core/ui/quick_snackbar.dart';
+import '../feed/feed_controller.dart';
 import '../library/tag_category_manager_page.dart';
 import 'favorite_icon_settings_page.dart';
 import 'gesture_settings_page.dart';
@@ -33,6 +38,7 @@ class _SettingsPageState extends ConsumerState<SettingsPage> {
 
   int _cacheBytes = 0;
   int _networkCacheBytes = 0;
+  List<SourceConfig> _knownSources = const [];
   bool _testingLlm = false;
   String? _llmStatus;
 
@@ -46,6 +52,16 @@ class _SettingsPageState extends ConsumerState<SettingsPage> {
     _apiKeyCtrl = TextEditingController(text: llm.apiKey);
     _tmdbKeyCtrl = TextEditingController(text: prefs.tmdbApiKey);
     _refreshCacheSize();
+    _refreshKnownSources();
+  }
+
+  Future<void> _refreshKnownSources() async {
+    try {
+      final sources = await ref.read(mediaStatsRepositoryProvider).getSources();
+      if (mounted) {
+        setState(() => _knownSources = sources);
+      }
+    } catch (_) {}
   }
 
   @override
@@ -334,6 +350,262 @@ class _SettingsPageState extends ConsumerState<SettingsPage> {
     }
   }
 
+  String _feedSourceSummary(AppPreferences prefs) {
+    switch (prefs.feedSourceMode) {
+      case FeedSourceMode.all:
+        return '全部视频（本地库 + 网络库）';
+      case FeedSourceMode.localOnly:
+        return '仅本地库';
+      case FeedSourceMode.networkOnly:
+        return '仅网络库';
+      case FeedSourceMode.customSources:
+        final ids = prefs.feedSelectedSourceIds;
+        if (ids.isEmpty) return '自定义数据源（尚未勾选）';
+        final names = _knownSources
+            .where((s) => ids.contains(s.id))
+            .map((s) => s.name)
+            .toList(growable: false);
+        if (names.isEmpty) return '自定义数据源（已选 ${ids.length} 个）';
+        if (names.length <= 2) {
+          return '自定义：${names.join('、')}';
+        }
+        return '自定义：${names.take(2).join('、')} 等 ${names.length} 个源';
+    }
+  }
+
+  Future<void> _openFeedSourcePicker(BuildContext context) async {
+    final sources = await ref.read(mediaStatsRepositoryProvider).getSources();
+    if (!context.mounted) return;
+    setState(() => _knownSources = sources);
+
+    await showModalBottomSheet<void>(
+      context: context,
+      isScrollControlled: true,
+      useSafeArea: true,
+      builder: (sheetCtx) {
+        return Consumer(
+          builder: (ctx, sheetRef, _) {
+            final prefs = sheetRef.watch(appPreferencesProvider);
+            final notifier = sheetRef.read(appPreferencesProvider.notifier);
+            final tokens = AppThemeTokens.of(ctx);
+            final accent = Theme.of(ctx).colorScheme.primary;
+            final selectedIds = prefs.feedSelectedSourceIds.toSet();
+
+            return ConstrainedBox(
+              constraints: BoxConstraints(
+                maxHeight: MediaQuery.sizeOf(ctx).height * 0.78,
+              ),
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  const SizedBox(height: 10),
+                  Container(
+                    width: 38,
+                    height: 4,
+                    decoration: BoxDecoration(
+                      color: tokens.hairlineSeparator,
+                      borderRadius: BorderRadius.circular(2),
+                    ),
+                  ),
+                  Padding(
+                    padding: const EdgeInsets.fromLTRB(20, 14, 12, 8),
+                    child: Row(
+                      children: [
+                        Icon(
+                          Icons.video_collection_outlined,
+                          size: 20,
+                          color: accent,
+                        ),
+                        const SizedBox(width: 10),
+                        const Expanded(
+                          child: Text(
+                            '刷片内容来源',
+                            style: TextStyle(
+                              fontSize: 17,
+                              fontWeight: FontWeight.w700,
+                            ),
+                          ),
+                        ),
+                        IconButton(
+                          visualDensity: VisualDensity.compact,
+                          onPressed: () => Navigator.of(sheetCtx).pop(),
+                          icon: const Icon(Icons.close_rounded),
+                        ),
+                      ],
+                    ),
+                  ),
+                  Flexible(
+                    child: ListView(
+                      shrinkWrap: true,
+                      padding: const EdgeInsets.fromLTRB(16, 4, 16, 20),
+                      children: [
+                        for (final mode in FeedSourceMode.values)
+                          ListTile(
+                            key: Key('feed_source_mode_${mode.name}'),
+                            shape: RoundedRectangleBorder(
+                              borderRadius: BorderRadius.circular(12),
+                            ),
+                            leading: Icon(
+                              switch (mode) {
+                                FeedSourceMode.all => Icons.all_inclusive_rounded,
+                                FeedSourceMode.localOnly =>
+                                  Icons.phone_android_rounded,
+                                FeedSourceMode.networkOnly =>
+                                  Icons.cloud_outlined,
+                                FeedSourceMode.customSources =>
+                                  Icons.checklist_rtl_rounded,
+                              },
+                              color: prefs.feedSourceMode == mode
+                                  ? accent
+                                  : tokens.mutedText,
+                            ),
+                            title: Text(
+                              mode.label,
+                              style: const TextStyle(
+                                fontSize: 15,
+                                fontWeight: FontWeight.w600,
+                              ),
+                            ),
+                            subtitle: Text(
+                              mode.description,
+                              style: TextStyle(
+                                fontSize: 12,
+                                color: tokens.mutedText,
+                              ),
+                            ),
+                            trailing: Icon(
+                              prefs.feedSourceMode == mode
+                                  ? Icons.check_circle_rounded
+                                  : Icons.radio_button_unchecked_rounded,
+                              color: prefs.feedSourceMode == mode
+                                  ? accent
+                                  : tokens.mutedText,
+                            ),
+                            onTap: () {
+                              notifier.setFeedSourceMode(mode);
+                              if (mode == FeedSourceMode.customSources &&
+                                  prefs.feedSelectedSourceIds.isEmpty &&
+                                  sources.isNotEmpty) {
+                                notifier.setFeedSelectedSourceIds(
+                                  sources.map((s) => s.id).toList(),
+                                );
+                              }
+                              unawaited(
+                                sheetRef
+                                    .read(feedControllerProvider.notifier)
+                                    .reloadFromRepository(),
+                              );
+                            },
+                          ),
+                        if (prefs.feedSourceMode ==
+                            FeedSourceMode.customSources) ...[
+                          const Divider(height: 20),
+                          Padding(
+                            padding: const EdgeInsets.fromLTRB(8, 0, 8, 8),
+                            child: Row(
+                              children: [
+                                Text(
+                                  '选择参与刷片的数据源（${selectedIds.length}/${sources.length}）',
+                                  style: TextStyle(
+                                    fontSize: 13,
+                                    fontWeight: FontWeight.w600,
+                                    color: tokens.mutedText,
+                                  ),
+                                ),
+                                const Spacer(),
+                                if (sources.isNotEmpty)
+                                  TextButton(
+                                    onPressed: () {
+                                      final allSelected =
+                                          selectedIds.length == sources.length;
+                                      notifier.setFeedSelectedSourceIds(
+                                        allSelected
+                                            ? const []
+                                            : sources
+                                                .map((s) => s.id)
+                                                .toList(),
+                                      );
+                                      unawaited(
+                                        sheetRef
+                                            .read(
+                                                feedControllerProvider.notifier)
+                                            .reloadFromRepository(),
+                                      );
+                                    },
+                                    child: Text(
+                                      selectedIds.length == sources.length
+                                          ? '全不选'
+                                          : '全选',
+                                    ),
+                                  ),
+                              ],
+                            ),
+                          ),
+                          if (sources.isEmpty)
+                            Padding(
+                              padding: const EdgeInsets.symmetric(
+                                horizontal: 12,
+                                vertical: 16,
+                              ),
+                              child: Text(
+                                '暂无已配置的数据源，请先前往「资源库」扫描本机或添加网络源。',
+                                style: TextStyle(
+                                  fontSize: 13,
+                                  color: tokens.mutedText,
+                                ),
+                              ),
+                            )
+                          else
+                            for (final src in sources)
+                              CheckboxListTile(
+                                key: Key('feed_custom_source_${src.id}'),
+                                value: selectedIds.contains(src.id),
+                                secondary: Icon(
+                                  src.type == MediaSourceType.local
+                                      ? Icons.folder_outlined
+                                      : Icons.dns_outlined,
+                                  size: 20,
+                                  color: selectedIds.contains(src.id)
+                                      ? accent
+                                      : tokens.mutedText,
+                                ),
+                                title: Text(
+                                  src.name,
+                                  style: const TextStyle(fontSize: 14.5),
+                                ),
+                                subtitle: Text(
+                                  src.type == MediaSourceType.local
+                                      ? src.rootPath
+                                      : '${src.type.name.toUpperCase()} · ${src.host.isNotEmpty ? src.host : src.rootPath}',
+                                  maxLines: 1,
+                                  overflow: TextOverflow.ellipsis,
+                                  style: TextStyle(
+                                    fontSize: 11.5,
+                                    color: tokens.mutedText,
+                                  ),
+                                ),
+                                onChanged: (_) {
+                                  notifier.toggleFeedSelectedSourceId(src.id);
+                                  unawaited(
+                                    sheetRef
+                                        .read(feedControllerProvider.notifier)
+                                        .reloadFromRepository(),
+                                  );
+                                },
+                              ),
+                        ],
+                      ],
+                    ),
+                  ),
+                ],
+              ),
+            );
+          },
+        );
+      },
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final prefs = ref.watch(appPreferencesProvider);
@@ -380,7 +652,7 @@ class _SettingsPageState extends ConsumerState<SettingsPage> {
                     ),
                     const SizedBox(height: 14),
                     SizedBox(
-                      height: 106,
+                      height: 112,
                       child: ListView.separated(
                         scrollDirection: Axis.horizontal,
                         itemCount: AppThemePreset.values.length,
@@ -571,6 +843,56 @@ class _SettingsPageState extends ConsumerState<SettingsPage> {
                 onChanged: (enabled) => ref
                     .read(appPreferencesProvider.notifier)
                     .setAutoPlayOnEnterFeed(enabled),
+              ),
+              const Divider(indent: 48),
+              InkWell(
+                key: const Key('settings_feed_source_entry'),
+                borderRadius: BorderRadius.circular(14),
+                onTap: () => _openFeedSourcePicker(context),
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 16,
+                    vertical: 14,
+                  ),
+                  child: Row(
+                    children: [
+                      Icon(
+                        Icons.video_collection_outlined,
+                        size: 20,
+                        color: tokens.mutedText,
+                      ),
+                      const SizedBox(width: 12),
+                      Expanded(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            const Text(
+                              '刷片内容来源',
+                              style: TextStyle(
+                                fontSize: 15,
+                                fontWeight: FontWeight.w500,
+                              ),
+                            ),
+                            const SizedBox(height: 2),
+                            Text(
+                              _feedSourceSummary(prefs),
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                              style: TextStyle(
+                                fontSize: 12,
+                                color: tokens.mutedText,
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                      Icon(
+                        Icons.chevron_right_rounded,
+                        color: tokens.mutedText,
+                      ),
+                    ],
+                  ),
+                ),
               ),
               const Divider(indent: 48),
               InkWell(
@@ -1173,14 +1495,15 @@ class _ThemePreviewTile extends StatelessWidget {
     final tokens = AppThemeTokens.of(context);
 
     return GestureDetector(
+      key: Key('theme_tile_${preset.name}'),
       onTap: onTap,
       child: SizedBox(
-        width: 84,
+        width: 92,
         child: Column(
           children: [
             AnimatedContainer(
               duration: const Duration(milliseconds: 160),
-              height: 74,
+              height: 78,
               decoration: BoxDecoration(
                 color: preset.backgroundColor,
                 borderRadius: BorderRadius.circular(12),
@@ -1196,10 +1519,19 @@ class _ThemePreviewTile extends StatelessWidget {
                   Row(
                     children: [
                       Container(
-                        width: 14,
-                        height: 14,
+                        width: 13,
+                        height: 13,
                         decoration: BoxDecoration(
                           color: preset.accentColor,
+                          shape: BoxShape.circle,
+                        ),
+                      ),
+                      const SizedBox(width: 4),
+                      Container(
+                        width: 10,
+                        height: 10,
+                        decoration: BoxDecoration(
+                          color: preset.switchActiveColor,
                           shape: BoxShape.circle,
                         ),
                       ),
@@ -1209,12 +1541,20 @@ class _ThemePreviewTile extends StatelessWidget {
                           Icons.check_circle_rounded,
                           size: 14,
                           color: accent,
+                        )
+                      else
+                        Icon(
+                          preset.isLight
+                              ? Icons.light_mode_rounded
+                              : Icons.dark_mode_rounded,
+                          size: 12,
+                          color: preset.mutedTextColor,
                         ),
                     ],
                   ),
                   const Spacer(),
                   Container(
-                    height: 18,
+                    height: 20,
                     decoration: BoxDecoration(
                       color: preset.cardColor,
                       borderRadius: BorderRadius.circular(6),
@@ -1222,7 +1562,7 @@ class _ThemePreviewTile extends StatelessWidget {
                     padding: const EdgeInsets.symmetric(horizontal: 5),
                     alignment: Alignment.centerLeft,
                     child: Container(
-                      width: 30,
+                      width: 34,
                       height: 4,
                       decoration: BoxDecoration(
                         color: preset.accentColor,
@@ -1247,7 +1587,7 @@ class _ThemePreviewTile extends StatelessWidget {
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
               style: TextStyle(
-                fontSize: 12,
+                fontSize: 11.5,
                 fontWeight: selected ? FontWeight.w600 : FontWeight.w400,
                 color: selected ? accent : tokens.mutedText,
               ),

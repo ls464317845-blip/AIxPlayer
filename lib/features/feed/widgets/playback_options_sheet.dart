@@ -1,8 +1,11 @@
 import 'dart:ui';
 
 import 'package:flutter/material.dart';
+import 'package:path/path.dart' as p;
 
 import '../../../core/l10n/app_localizations.dart';
+import '../../../core/models/media_item.dart';
+import '../../../core/player/video_engine.dart';
 import '../../../core/providers/app_providers.dart';
 import '../feed_controller.dart';
 
@@ -37,6 +40,11 @@ Future<void> showPlaybackOptionsSheet({
   bool isNetworkDownloading = false,
   VoidCallback? onDownloadToLocalTap,
   VoidCallback? onAiEnrichTap,
+  VoidCallback? onShowVideoDetailsTap,
+  double? initialBrightness,
+  ValueChanged<double>? onBrightnessChanged,
+  double? currentVolume,
+  ValueChanged<double>? onVolumeChanged,
 }) {
   return showModalBottomSheet<void>(
     context: context,
@@ -69,6 +77,11 @@ Future<void> showPlaybackOptionsSheet({
       isNetworkDownloading: isNetworkDownloading,
       onDownloadToLocalTap: onDownloadToLocalTap,
       onAiEnrichTap: onAiEnrichTap,
+      onShowVideoDetailsTap: onShowVideoDetailsTap,
+      initialBrightness: initialBrightness,
+      onBrightnessChanged: onBrightnessChanged,
+      currentVolume: currentVolume,
+      onVolumeChanged: onVolumeChanged,
     ),
   );
 }
@@ -191,6 +204,11 @@ class _PlaybackOptionsSheet extends StatefulWidget {
     this.isNetworkDownloading = false,
     this.onDownloadToLocalTap,
     this.onAiEnrichTap,
+    this.onShowVideoDetailsTap,
+    this.initialBrightness,
+    this.onBrightnessChanged,
+    this.currentVolume,
+    this.onVolumeChanged,
   });
 
   final BuildContext sheetContext;
@@ -218,6 +236,11 @@ class _PlaybackOptionsSheet extends StatefulWidget {
   final bool isNetworkDownloading;
   final VoidCallback? onDownloadToLocalTap;
   final VoidCallback? onAiEnrichTap;
+  final VoidCallback? onShowVideoDetailsTap;
+  final double? initialBrightness;
+  final ValueChanged<double>? onBrightnessChanged;
+  final double? currentVolume;
+  final ValueChanged<double>? onVolumeChanged;
 
   @override
   State<_PlaybackOptionsSheet> createState() => _PlaybackOptionsSheetState();
@@ -231,11 +254,15 @@ class _PlaybackOptionsSheetState extends State<_PlaybackOptionsSheet>
   late bool _clearScreen;
   late bool _autoPlay;
   VideoFitMode? _selectedFit;
+  late double _brightness;
+  late bool _isCustomBrightness;
+  late double _volume;
   final ScrollController _scrollCtrl = ScrollController();
   late final AnimationController _snapBackCtrl;
   Animation<double>? _snapBackAnim;
 
   double _dragOffset = 0;
+  double? _lastPointerX;
   double? _lastPointerY;
   DateTime? _lastPointerTime;
   double _lastVelocityY = 0;
@@ -251,6 +278,9 @@ class _PlaybackOptionsSheetState extends State<_PlaybackOptionsSheet>
     _clearScreen = widget.isClearScreen;
     _autoPlay = widget.isAutoPlayNext;
     _selectedFit = widget.currentFit;
+    _isCustomBrightness = widget.initialBrightness != null;
+    _brightness = (widget.initialBrightness ?? 0.5).clamp(0.05, 1.0);
+    _volume = (widget.currentVolume ?? 100.0).clamp(0.0, 200.0);
     _snapBackCtrl = AnimationController(
       vsync: this,
       duration: const Duration(milliseconds: 220),
@@ -281,6 +311,7 @@ class _PlaybackOptionsSheetState extends State<_PlaybackOptionsSheet>
     final shouldDismiss =
         _dragOffset > sheetHeight * 0.24 || _lastVelocityY > 650;
     _pullingSheet = false;
+    _lastPointerX = null;
     _lastPointerY = null;
     _lastPointerTime = null;
     _lastVelocityY = 0;
@@ -309,6 +340,7 @@ class _PlaybackOptionsSheetState extends State<_PlaybackOptionsSheet>
       child: Listener(
         onPointerDown: (event) {
           _snapBackCtrl.stop();
+          _lastPointerX = event.position.dx;
           _lastPointerY = event.position.dy;
           _lastPointerTime = DateTime.now();
           _lastVelocityY = 0;
@@ -317,12 +349,15 @@ class _PlaybackOptionsSheetState extends State<_PlaybackOptionsSheet>
         },
         onPointerMove: (event) {
           if (_dismissTriggered) return;
+          final prevX = _lastPointerX;
           final prevY = _lastPointerY;
           final prevTime = _lastPointerTime;
           final now = DateTime.now();
+          _lastPointerX = event.position.dx;
           _lastPointerY = event.position.dy;
           _lastPointerTime = now;
           if (prevY == null) return;
+          final dx = prevX != null ? event.position.dx - prevX : 0.0;
           final dy = event.position.dy - prevY;
           if (prevTime != null) {
             final dtMs = now.difference(prevTime).inMilliseconds;
@@ -332,7 +367,7 @@ class _PlaybackOptionsSheetState extends State<_PlaybackOptionsSheet>
           }
           final atTop = !_scrollCtrl.hasClients || _scrollCtrl.offset <= 0.5;
           if (!_pullingSheet) {
-            if (atTop && dy > 0) {
+            if (atTop && dy > 0 && dy.abs() > dx.abs() * 1.2) {
               _pullingSheet = true;
             } else {
               return;
@@ -507,6 +542,19 @@ class _PlaybackOptionsSheetState extends State<_PlaybackOptionsSheet>
                       },
                     ),
                   ],
+                  if (widget.onShowVideoDetailsTap != null) ...[
+                    Divider(height: 1, color: palette.dividerColor),
+                    _SheetActionRow(
+                      key: const Key('playback_options_video_details'),
+                      icon: Icons.info_outline_rounded,
+                      title: '视频详情',
+                      trailingText: '编码 / 分辨率 / 码率',
+                      onTap: () {
+                        Navigator.of(widget.sheetContext).pop();
+                        widget.onShowVideoDetailsTap!();
+                      },
+                    ),
+                  ],
                   Divider(height: 1, color: palette.dividerColor),
                   _SheetActionRow(
                     icon: Icons.delete_outline_rounded,
@@ -597,6 +645,194 @@ class _PlaybackOptionsSheetState extends State<_PlaybackOptionsSheet>
                     ),
                   ),
                   Divider(height: 1, color: palette.dividerColor),
+                  if (widget.onBrightnessChanged != null) ...[
+                    Padding(
+                      key: const Key('playback_options_brightness_row'),
+                      padding: const EdgeInsets.fromLTRB(16, 10, 12, 6),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Row(
+                            children: [
+                              Icon(
+                                Icons.brightness_6_rounded,
+                                color: _isCustomBrightness
+                                    ? palette.accent
+                                    : palette.primaryText,
+                                size: 20,
+                              ),
+                              const SizedBox(width: 10),
+                              Text(
+                                '提高亮度',
+                                style: TextStyle(
+                                  color: palette.primaryText,
+                                  fontSize: 15,
+                                  fontWeight: FontWeight.w500,
+                                ),
+                              ),
+                              const SizedBox(width: 8),
+                              Text(
+                                _isCustomBrightness
+                                    ? '${(_brightness * 100).round()}%'
+                                    : '跟随系统',
+                                style: TextStyle(
+                                  color: _isCustomBrightness
+                                      ? palette.accent
+                                      : palette.secondaryText,
+                                  fontSize: 12.5,
+                                  fontWeight: FontWeight.w600,
+                                ),
+                              ),
+                              const Spacer(),
+                              if (_isCustomBrightness)
+                                TextButton(
+                                  key: const Key(
+                                    'playback_options_brightness_reset',
+                                  ),
+                                  style: TextButton.styleFrom(
+                                    visualDensity: VisualDensity.compact,
+                                    padding: const EdgeInsets.symmetric(
+                                      horizontal: 8,
+                                      vertical: 2,
+                                    ),
+                                  ),
+                                  onPressed: () {
+                                    setState(() => _isCustomBrightness = false);
+                                    widget.onBrightnessChanged!(-1.0);
+                                  },
+                                  child: const Text(
+                                    '恢复默认',
+                                    style: TextStyle(fontSize: 12),
+                                  ),
+                                ),
+                            ],
+                          ),
+                          SliderTheme(
+                            data: SliderTheme.of(context).copyWith(
+                              trackHeight: 4,
+                              thumbShape: const RoundSliderThumbShape(
+                                enabledThumbRadius: 7,
+                              ),
+                              overlayShape: const RoundSliderOverlayShape(
+                                overlayRadius: 16,
+                              ),
+                            ),
+                            child: Slider(
+                              key: const Key(
+                                'playback_options_brightness_slider',
+                              ),
+                              value: _brightness.clamp(0.05, 1.0),
+                              min: 0.05,
+                              max: 1.0,
+                              activeColor: palette.accent,
+                              inactiveColor: palette.pillBg,
+                              onChanged: (value) {
+                                setState(() {
+                                  _brightness = value;
+                                  _isCustomBrightness = true;
+                                });
+                                widget.onBrightnessChanged!(value);
+                              },
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                    Divider(height: 1, color: palette.dividerColor),
+                  ],
+                  if (widget.onVolumeChanged != null) ...[
+                    Padding(
+                      key: const Key('playback_options_volume_row'),
+                      padding: const EdgeInsets.fromLTRB(16, 10, 12, 6),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Row(
+                            children: [
+                              Icon(
+                                _volume <= 0.5
+                                    ? Icons.volume_off_rounded
+                                    : Icons.volume_up_rounded,
+                                color: _volume > 100.5
+                                    ? palette.accent
+                                    : palette.primaryText,
+                                size: 20,
+                              ),
+                              const SizedBox(width: 10),
+                              Text(
+                                '提高音量',
+                                style: TextStyle(
+                                  color: palette.primaryText,
+                                  fontSize: 15,
+                                  fontWeight: FontWeight.w500,
+                                ),
+                              ),
+                              const SizedBox(width: 8),
+                              Text(
+                                _volume > 100.5
+                                    ? '${_volume.round()}%（增益）'
+                                    : '${_volume.round()}%',
+                                style: TextStyle(
+                                  color: _volume > 100.5
+                                      ? palette.accent
+                                      : palette.secondaryText,
+                                  fontSize: 12.5,
+                                  fontWeight: FontWeight.w600,
+                                ),
+                              ),
+                              const Spacer(),
+                              if ((_volume - 100.0).abs() > 1.0)
+                                TextButton(
+                                  key: const Key(
+                                    'playback_options_volume_reset',
+                                  ),
+                                  style: TextButton.styleFrom(
+                                    visualDensity: VisualDensity.compact,
+                                    padding: const EdgeInsets.symmetric(
+                                      horizontal: 8,
+                                      vertical: 2,
+                                    ),
+                                  ),
+                                  onPressed: () {
+                                    setState(() => _volume = 100.0);
+                                    widget.onVolumeChanged!(100.0);
+                                  },
+                                  child: const Text(
+                                    '100%',
+                                    style: TextStyle(fontSize: 12),
+                                  ),
+                                ),
+                            ],
+                          ),
+                          SliderTheme(
+                            data: SliderTheme.of(context).copyWith(
+                              trackHeight: 4,
+                              thumbShape: const RoundSliderThumbShape(
+                                enabledThumbRadius: 7,
+                              ),
+                              overlayShape: const RoundSliderOverlayShape(
+                                overlayRadius: 16,
+                              ),
+                            ),
+                            child: Slider(
+                              key: const Key('playback_options_volume_slider'),
+                              value: _volume.clamp(0.0, 200.0),
+                              min: 0.0,
+                              max: 200.0,
+                              divisions: 40,
+                              activeColor: palette.accent,
+                              inactiveColor: palette.pillBg,
+                              onChanged: (value) {
+                                setState(() => _volume = value);
+                                widget.onVolumeChanged!(value);
+                              },
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                    Divider(height: 1, color: palette.dividerColor),
+                  ],
                   if (widget.onSelectFit != null && _selectedFit != null) ...[
                     Padding(
                       padding: const EdgeInsets.fromLTRB(16, 12, 16, 12),
@@ -929,6 +1165,218 @@ class _SheetActionRow extends StatelessWidget {
           ],
         ),
       ),
+    );
+  }
+}
+
+/// Displays a structured media telemetry dialog combining live `libmpv`
+/// [VideoDetails] with persisted [MediaItem] metadata fallbacks.
+Future<void> showVideoDetailsDialog({
+  required BuildContext context,
+  required MediaItem item,
+  required Future<VideoDetails> Function() loadDetails,
+}) {
+  return showDialog<void>(
+    context: context,
+    builder: (dialogContext) => _VideoDetailsDialog(
+      item: item,
+      detailsFuture: loadDetails(),
+    ),
+  );
+}
+
+class _VideoDetailsDialog extends StatelessWidget {
+  const _VideoDetailsDialog({
+    required this.item,
+    required this.detailsFuture,
+  });
+
+  final MediaItem item;
+  final Future<VideoDetails> detailsFuture;
+
+  String _inferContainerFormat(VideoDetails details) {
+    final fromEngine = details.containerFormat?.trim();
+    if (fromEngine != null && fromEngine.isNotEmpty) {
+      return fromEngine.toUpperCase();
+    }
+    final rawPath =
+        item.relativePath.isNotEmpty ? item.relativePath : item.uri;
+    final clean = rawPath.split('?').first;
+    final ext = p.extension(clean).replaceFirst('.', '').trim().toUpperCase();
+    if (ext.isNotEmpty) return ext;
+    return '未知';
+  }
+
+  String _formatDuration(Duration d) {
+    final total = d.inSeconds;
+    if (total <= 0) return '未知';
+    final h = total ~/ 3600;
+    final m = (total % 3600) ~/ 60;
+    final s = total % 60;
+    if (h > 0) {
+      return '${h.toString().padLeft(2, '0')}:'
+          '${m.toString().padLeft(2, '0')}:'
+          '${s.toString().padLeft(2, '0')}';
+    }
+    return '${m.toString().padLeft(2, '0')}:${s.toString().padLeft(2, '0')}';
+  }
+
+  String _formatFileSize(int bytes) {
+    if (bytes <= 0) return '未知';
+    if (bytes >= 1024 * 1024 * 1024) {
+      return '${(bytes / (1024 * 1024 * 1024)).toStringAsFixed(2)} GB';
+    }
+    if (bytes >= 1024 * 1024) {
+      return '${(bytes / (1024 * 1024)).toStringAsFixed(2)} MB';
+    }
+    if (bytes >= 1024) {
+      return '${(bytes / 1024).toStringAsFixed(1)} KB';
+    }
+    return '$bytes B';
+  }
+
+  String _formatBitrate(int? bps) {
+    if (bps == null || bps <= 0) return '未知';
+    if (bps >= 1000 * 1000) {
+      return '${(bps / (1000 * 1000)).toStringAsFixed(2)} Mbps';
+    }
+    return '${(bps / 1000).toStringAsFixed(0)} kbps';
+  }
+
+  String _formatSourceType(MediaSourceType type) => switch (type) {
+        MediaSourceType.local => '本地媒体库',
+        MediaSourceType.smb => 'SMB 局域网共享',
+        MediaSourceType.webdav => 'WebDAV 远程库',
+        MediaSourceType.remoteFeed => '网络订阅 / 嗅探流',
+        MediaSourceType.script => '扩展源',
+      };
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final scheme = theme.colorScheme;
+    return AlertDialog(
+      key: const Key('video_details_dialog'),
+      title: const Row(
+        children: [
+          Icon(Icons.info_outline_rounded, size: 22),
+          SizedBox(width: 8),
+          Text('视频详情'),
+        ],
+      ),
+      content: SizedBox(
+        width: 360,
+        child: FutureBuilder<VideoDetails>(
+          future: detailsFuture,
+          builder: (context, snapshot) {
+            final details = snapshot.data ?? const VideoDetails();
+            final effectiveDuration = details.duration > Duration.zero
+                ? details.duration
+                : Duration(milliseconds: item.durationMs);
+            final resolution = details.width > 0 && details.height > 0
+                ? '${details.width} × ${details.height}'
+                : '未知';
+            final videoCodec =
+                (details.videoCodec?.trim().isNotEmpty == true
+                        ? details.videoCodec!.trim()
+                        : item.codec.trim())
+                    .toUpperCase();
+            final audioParts = <String>[
+              if (details.audioCodec?.trim().isNotEmpty == true)
+                details.audioCodec!.trim().toUpperCase(),
+              if (details.audioSampleRate != null &&
+                  details.audioSampleRate! > 0)
+                '${(details.audioSampleRate! / 1000).toStringAsFixed(1)} kHz',
+              if (details.audioChannels?.trim().isNotEmpty == true)
+                details.audioChannels!.trim(),
+            ];
+            final fpsLabel = details.fps != null && details.fps! > 0
+                ? '${details.fps!.toStringAsFixed(2)} fps'
+                : '未知';
+            int? overallBitrate = details.overallBitrateBps;
+            if ((overallBitrate == null || overallBitrate <= 0) &&
+                item.sizeBytes > 0 &&
+                effectiveDuration.inMilliseconds > 0) {
+              overallBitrate =
+                  ((item.sizeBytes * 8) / (effectiveDuration.inMilliseconds / 1000.0))
+                      .round();
+            }
+            final bitrateParts = <String>[
+              if (overallBitrate != null && overallBitrate > 0)
+                _formatBitrate(overallBitrate),
+              if (details.videoBitrateBps != null &&
+                  details.videoBitrateBps! > 0)
+                '视频 ${_formatBitrate(details.videoBitrateBps)}',
+              if (details.audioBitrateBps != null &&
+                  details.audioBitrateBps! > 0)
+                '音频 ${_formatBitrate(details.audioBitrateBps)}',
+            ];
+            final pathValue = item.uri.isNotEmpty ? item.uri : item.relativePath;
+
+            final rows = <(String, String)>[
+              ('标题', item.title),
+              ('封装格式', _inferContainerFormat(details)),
+              ('视频编码', videoCodec.isEmpty ? '未知' : videoCodec),
+              ('音频编码', audioParts.isEmpty ? '未知' : audioParts.join(' · ')),
+              ('分辨率', resolution),
+              ('帧率', fpsLabel),
+              ('码率', bitrateParts.isEmpty ? '未知' : bitrateParts.join(' / ')),
+              ('时长', _formatDuration(effectiveDuration)),
+              ('文件大小', _formatFileSize(item.sizeBytes)),
+              ('来源', _formatSourceType(item.sourceType)),
+              ('路径 / 地址', pathValue.isEmpty ? '未知' : pathValue),
+            ];
+
+            return SingleChildScrollView(
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  if (snapshot.connectionState == ConnectionState.waiting)
+                    const Padding(
+                      padding: EdgeInsets.only(bottom: 12),
+                      child: LinearProgressIndicator(minHeight: 2),
+                    ),
+                  for (final entry in rows)
+                    Padding(
+                      padding: const EdgeInsets.symmetric(vertical: 5),
+                      child: Row(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          SizedBox(
+                            width: 82,
+                            child: Text(
+                              entry.$1,
+                              style: TextStyle(
+                                color: scheme.onSurface.withValues(alpha: 0.62),
+                                fontSize: 13,
+                              ),
+                            ),
+                          ),
+                          Expanded(
+                            child: SelectableText(
+                              entry.$2,
+                              style: TextStyle(
+                                color: scheme.onSurface,
+                                fontSize: 13,
+                                fontWeight: FontWeight.w500,
+                              ),
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                ],
+              ),
+            );
+          },
+        ),
+      ),
+      actions: [
+        TextButton(
+          onPressed: () => Navigator.of(context).pop(),
+          child: const Text('关闭'),
+        ),
+      ],
     );
   }
 }

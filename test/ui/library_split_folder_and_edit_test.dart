@@ -11,6 +11,8 @@ import 'package:aix_player/core/providers/app_providers.dart';
 import 'package:aix_player/core/storage/in_memory_media_stats_repository.dart';
 import 'package:aix_player/core/theme/app_themes.dart';
 import 'package:aix_player/core/thumbnails/thumbnail_service.dart';
+import 'package:aix_player/features/feed/feed_controller.dart';
+import 'package:aix_player/features/feed/standalone_player_page.dart';
 import 'package:aix_player/features/library/library_page.dart';
 import 'package:aix_player/features/library/widgets/add_source_dialog.dart';
 import 'package:aix_player/features/library/widgets/folder_browser_view.dart';
@@ -319,7 +321,7 @@ void main() {
   );
 
   testWidgets(
-    'Opening video from Library into Feed returns to originating Library tab & folder on Back',
+    'Opening video from Library plays inside StandaloneVideoPlayerPage without switching to Feed tab or overwriting Feed queue',
     (WidgetTester tester) async {
       tester.view.physicalSize = const Size(400, 800);
       tester.view.devicePixelRatio = 1.0;
@@ -356,6 +358,18 @@ void main() {
       );
       addTearDown(container.dispose);
 
+      // Seed Feed queue with a distinct sentinel item to confirm Library playback doesn't overwrite it.
+      container.read(feedControllerProvider.notifier).setQueue(const [
+        MediaItem(
+          id: 'feed_sentinel',
+          sourceId: 'smb_1',
+          sourceType: MediaSourceType.smb,
+          relativePath: 'nas/sentinel.mp4',
+          title: '刷片哨兵视频',
+          uri: 'smb://nas/sentinel.mp4',
+        ),
+      ]);
+
       await tester.pumpWidget(
         UncontrolledProviderScope(
           container: container,
@@ -364,24 +378,27 @@ void main() {
       );
       await tester.pumpAndSettle();
 
-      // Starts on Local Library (tab 1), enter WeiXin folder, tap video -> Feed (tab 0)
+      // Starts on Local Library (tab 1), enter WeiXin folder, tap video -> pushes StandaloneVideoPlayerPage
       expect(container.read(navigationTabProvider), 1);
       await tester.tap(find.text('WeiXin'));
       await tester.pumpAndSettle();
       await tester.tap(find.text('微信视频1'));
       await tester.pump();
-      await tester.pump(const Duration(milliseconds: 200));
+      await tester.pump(const Duration(milliseconds: 300));
 
-      expect(container.read(navigationTabProvider), 0);
-      expect(container.read(feedReturnTabProvider), 1);
-      expect(find.byKey(const Key('feed_return_to_library_button')), findsOneWidget);
+      expect(find.byType(StandaloneVideoPlayerPage), findsOneWidget);
+      expect(container.read(navigationTabProvider), 1);
+      expect(
+        container.read(feedControllerProvider).items.map((e) => e.id).toList(),
+        ['feed_sentinel'],
+      );
 
-      // System back returns to Local Library (tab 1) and preserves WeiXin folder
+      // System back pops StandaloneVideoPlayerPage and preserves WeiXin folder in Library tab 1
       await tester.binding.handlePopRoute();
       await tester.pumpAndSettle();
 
+      expect(find.byType(StandaloneVideoPlayerPage), findsNothing);
       expect(container.read(navigationTabProvider), 1);
-      expect(container.read(feedReturnTabProvider), isNull);
       expect(find.text('微信视频1'), findsOneWidget);
     },
   );

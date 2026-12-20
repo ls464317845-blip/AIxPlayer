@@ -1,12 +1,19 @@
+import 'dart:async';
+
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'core/l10n/app_localizations.dart';
 import 'core/layout/responsive_layout.dart';
+import 'core/models/media_item.dart';
 import 'core/privacy/privacy_curtain.dart';
 import 'core/providers/app_providers.dart';
+import 'core/sources/local_media_watcher.dart';
+import 'core/sources/media_source.dart';
 import 'core/theme/app_themes.dart';
 import 'features/browser/in_app_browser_page.dart';
+import 'features/feed/feed_controller.dart';
 import 'features/feed/feed_page.dart';
 import 'features/library/resource_hub_page.dart';
 import 'features/settings/settings_page.dart';
@@ -59,8 +66,10 @@ class _AdaptiveShell extends ConsumerStatefulWidget {
   ConsumerState<_AdaptiveShell> createState() => _AdaptiveShellState();
 }
 
-class _AdaptiveShellState extends ConsumerState<_AdaptiveShell> {
+class _AdaptiveShellState extends ConsumerState<_AdaptiveShell>
+    with WidgetsBindingObserver {
   final Set<int> _visitedTabs = <int>{};
+  StreamSubscription<String>? _localMediaWatchSub;
 
   static const _pages = <Widget>[
     FeedPage(),
@@ -70,7 +79,78 @@ class _AdaptiveShellState extends ConsumerState<_AdaptiveShell> {
   ];
 
   @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addObserver(this);
+    if (!kIsWeb) {
+      _localMediaWatchSub = LocalMediaWatcher.watchChanges().listen((_) {
+        if (!mounted) return;
+        unawaited(
+          ref.read(feedControllerProvider.notifier).syncLocalMediaIncremental(
+                minInterval: const Duration(seconds: 2),
+              ),
+        );
+      });
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (!mounted) return;
+        unawaited(_syncWatchedFoldersToNative());
+        unawaited(
+          ref.read(feedControllerProvider.notifier).syncLocalMediaIncremental(
+                minInterval: Duration.zero,
+              ),
+        );
+      });
+    }
+  }
+
+  @override
+  void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
+    unawaited(_localMediaWatchSub?.cancel());
+    super.dispose();
+  }
+
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (state == AppLifecycleState.resumed && !kIsWeb && mounted) {
+      unawaited(_syncWatchedFoldersToNative());
+      unawaited(
+        ref.read(feedControllerProvider.notifier).syncLocalMediaIncremental(
+              minInterval: const Duration(seconds: 3),
+            ),
+      );
+    }
+  }
+
+  Future<void> _syncWatchedFoldersToNative() async {
+    try {
+      final hidden = ref.read(appPreferencesProvider).hiddenFolderPaths;
+      final sources = await ref.read(mediaStatsRepositoryProvider).getSources();
+      final customLocalPaths = sources
+          .where(
+            (s) =>
+                s.type == MediaSourceType.local &&
+                s.rootPath.isNotEmpty &&
+                s.rootPath != kDefaultDeviceMediaRoot,
+          )
+          .map((s) => s.rootPath);
+      final merged = <String>{...hidden, ...customLocalPaths}.toList();
+      await LocalMediaWatcher.updateWatchedFolders(merged);
+    } catch (_) {
+      // Non-fatal in headless tests or non-Android platforms.
+    }
+  }
+
+  @override
   Widget build(BuildContext context) {
+    ref.listen<List<String>>(
+      appPreferencesProvider.select((p) => p.hiddenFolderPaths),
+      (_, _) {
+        if (!kIsWeb) {
+          unawaited(_syncWatchedFoldersToNative());
+        }
+      },
+    );
     final selectedIndex = ref.watch(navigationTabProvider);
     _visitedTabs.add(selectedIndex);
     final onSelect = ref.read(navigationTabProvider.notifier).selectTab;

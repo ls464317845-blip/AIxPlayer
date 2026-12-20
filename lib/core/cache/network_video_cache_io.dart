@@ -25,6 +25,7 @@ class NetworkVideoCache {
   final Set<String> _pausedIds = {};
   final ListQueue<_QueuedCacheJob> _pendingQueue = ListQueue<_QueuedCacheJob>();
   final Map<String, _QueuedCacheJob> _jobsByItemId = {};
+  Future<void> _enqueueChain = Future<void>.value();
   final Map<String, _PersistedDownloadSpec> _persistedDownloads = {};
   final Map<String, String> _downloadedLocalUriByOriginId = {};
   final Set<String> _activeDownloadOriginIds = {};
@@ -123,6 +124,7 @@ class NetworkVideoCache {
       _upsertTask(
         existing.copyWith(
           status: CacheTaskStatus.paused,
+          speedBytesPerSec: 0,
           updatedAt: DateTime.now(),
         ),
       );
@@ -137,6 +139,7 @@ class NetworkVideoCache {
       _upsertTask(
         existing.copyWith(
           status: CacheTaskStatus.paused,
+          speedBytesPerSec: 0,
           updatedAt: DateTime.now(),
         ),
       );
@@ -219,6 +222,7 @@ class NetworkVideoCache {
           'status': task.status.name,
           'receivedBytes': task.receivedBytes,
           'totalBytes': task.totalBytes,
+          'segmentProgress': task.segmentProgress,
           'localUri': task.localUri,
           'createdAt': task.createdAt?.toIso8601String(),
           'updatedAt': task.updatedAt?.toIso8601String(),
@@ -288,6 +292,13 @@ class NetworkVideoCache {
               _downloadedLocalUriByOriginId[spec.originItemId!] =
                   restoredLocalUri;
             }
+            final rawSegProgress = map['segmentProgress'];
+            final restoredSegProgress = rawSegProgress is List
+                ? rawSegProgress
+                    .whereType<num>()
+                    .map((n) => n.toDouble().clamp(0.0, 1.0))
+                    .toList(growable: false)
+                : const <double>[];
             _tasks[spec.taskId] = NetworkCacheTaskInfo(
               itemId: spec.taskId,
               title: spec.title,
@@ -295,6 +306,7 @@ class NetworkVideoCache {
               triggerSource: CacheTriggerSource.manual,
               receivedBytes: (map['receivedBytes'] as num?)?.toInt() ?? 0,
               totalBytes: (map['totalBytes'] as num?)?.toInt() ?? 0,
+              segmentProgress: restoredSegProgress,
               localUri: restoredLocalUri,
               errorMessage: map['errorMessage']?.toString(),
               isLocalDownload: true,
@@ -435,6 +447,7 @@ class NetworkVideoCache {
         triggerSource: CacheTriggerSource.manual,
         receivedBytes: prev?.receivedBytes ?? 0,
         totalBytes: prev?.totalBytes ?? 0,
+        segmentProgress: prev?.segmentProgress ?? const [],
         isLocalDownload: true,
         updatedAt: DateTime.now(),
       ),
@@ -453,21 +466,24 @@ class NetworkVideoCache {
         headers: headers,
         isCancelled: () => isExternalTaskCancelled(taskId),
         isPaused: () => isExternalTaskPaused(taskId),
-        onProgress: (receivedBytes, totalBytes) {
+        onDetailedProgress: (snapshot) {
           final nowMs = DateTime.now().millisecondsSinceEpoch;
-          if (nowMs - lastReportMs < 300 && totalBytes == lastTotalBytes) {
+          if (nowMs - lastReportMs < 200 &&
+              snapshot.totalBytes == lastTotalBytes) {
             return;
           }
           lastReportMs = nowMs;
-          lastTotalBytes = totalBytes;
+          lastTotalBytes = snapshot.totalBytes;
           upsertExternalTask(
             NetworkCacheTaskInfo(
               itemId: taskId,
               title: title,
               status: CacheTaskStatus.downloading,
               triggerSource: CacheTriggerSource.manual,
-              receivedBytes: receivedBytes,
-              totalBytes: totalBytes,
+              receivedBytes: snapshot.receivedBytes,
+              totalBytes: snapshot.totalBytes,
+              speedBytesPerSec: snapshot.speedBytesPerSec,
+              segmentProgress: snapshot.segmentProgress,
               isLocalDownload: true,
               updatedAt: DateTime.now(),
             ),
@@ -482,6 +498,8 @@ class NetworkVideoCache {
           triggerSource: CacheTriggerSource.manual,
           receivedBytes: res.sizeBytes,
           totalBytes: res.sizeBytes,
+          speedBytesPerSec: 0,
+          segmentProgress: const [1.0],
           localUri: res.uri,
           isLocalDownload: true,
           updatedAt: DateTime.now(),
@@ -505,6 +523,8 @@ class NetworkVideoCache {
           triggerSource: CacheTriggerSource.manual,
           receivedBytes: cur?.receivedBytes ?? 0,
           totalBytes: cur?.totalBytes ?? 0,
+          speedBytesPerSec: 0,
+          segmentProgress: cur?.segmentProgress ?? const [],
           isLocalDownload: true,
           updatedAt: DateTime.now(),
         ),
@@ -535,6 +555,8 @@ class NetworkVideoCache {
           triggerSource: CacheTriggerSource.manual,
           receivedBytes: cur?.receivedBytes ?? 0,
           totalBytes: cur?.totalBytes ?? 0,
+          speedBytesPerSec: 0,
+          segmentProgress: cur?.segmentProgress ?? const [],
           errorMessage: '$e',
           isLocalDownload: true,
           updatedAt: DateTime.now(),
@@ -765,6 +787,7 @@ class NetworkVideoCache {
       sink = activeSink;
       var written = 0;
       var lastEmit = 0;
+      final speedTracker = DownloadSpeedTracker();
       await for (final chunk in stream) {
         if (_cancelledIds.contains(taskId)) {
           await activeSink.close();
@@ -788,8 +811,10 @@ class NetworkVideoCache {
         }
         activeSink.add(chunk);
         written += chunk.length;
+        final speed = speedTracker.record(chunk.length);
         if (written - lastEmit >= 256 * 1024) {
           lastEmit = written;
+          final total = item.sizeBytes > 0 ? item.sizeBytes : written;
           _upsertTask(
             NetworkCacheTaskInfo(
               itemId: taskId,
@@ -797,7 +822,9 @@ class NetworkVideoCache {
               status: CacheTaskStatus.downloading,
               triggerSource: CacheTriggerSource.manual,
               receivedBytes: written,
-              totalBytes: item.sizeBytes > 0 ? item.sizeBytes : written,
+              totalBytes: total,
+              speedBytesPerSec: speed,
+              segmentProgress: total > 0 ? [(written / total).clamp(0.0, 1.0)] : const [],
               isLocalDownload: true,
               createdAt: now,
               updatedAt: DateTime.now(),
@@ -965,43 +992,69 @@ class NetworkVideoCache {
         _activeDownloadOriginIds.contains(itemId)) {
       return;
     }
-    if (await getDownloadedFileUri(itemId) != null) return;
-    final existing = await getCachedFilePath(itemId, maxAge: maxAge);
-    if (existing != null) return;
 
-    _inFlight.add(itemId);
-    _cancelledIds.remove(itemId);
-    final displayTitle = title.isEmpty ? itemId : title;
-    final now = DateTime.now();
-    _upsertTask(
-      NetworkCacheTaskInfo(
-        itemId: itemId,
-        title: displayTitle,
-        status: CacheTaskStatus.queued,
-        triggerSource: triggerSource,
-        totalBytes: expectedTotalBytes,
-        createdAt: now,
-        updatedAt: now,
-      ),
-    );
+    // Serialize the async disk-existence check so back-to-back calls preserve
+    // strict FIFO enqueue ordering regardless of filesystem list() timing.
+    final gate = Completer<_QueuedCacheJob?>();
+    _enqueueChain = _enqueueChain.then((_) async {
+      try {
+        if (_inFlight.contains(itemId) ||
+            _activeDownloadOriginIds.contains(itemId)) {
+          gate.complete(null);
+          return;
+        }
+        if (await getDownloadedFileUri(itemId) != null) {
+          gate.complete(null);
+          return;
+        }
+        final existing = await getCachedFilePath(itemId, maxAge: maxAge);
+        if (existing != null) {
+          gate.complete(null);
+          return;
+        }
 
-    final job = _QueuedCacheJob(
-      itemId: itemId,
-      displayTitle: displayTitle,
-      expectedTotalBytes: expectedTotalBytes,
-      extensionHint: extensionHint,
-      triggerSource: triggerSource,
-      openStream: openStream,
-      maxAge: maxAge,
-      maxBytes: maxBytes,
-      completer: Completer<void>(),
-    );
-    _jobsByItemId[itemId] = job;
-    if (overrideDirectory == null && triggerSource == CacheTriggerSource.manual) {
-      unawaited(DownloadForegroundBridge.ensureNotificationPermission());
-    }
-    _pendingQueue.addLast(job);
-    unawaited(_pumpQueue());
+        _inFlight.add(itemId);
+        _cancelledIds.remove(itemId);
+        final displayTitle = title.isEmpty ? itemId : title;
+        final now = DateTime.now();
+        _upsertTask(
+          NetworkCacheTaskInfo(
+            itemId: itemId,
+            title: displayTitle,
+            status: CacheTaskStatus.queued,
+            triggerSource: triggerSource,
+            totalBytes: expectedTotalBytes,
+            createdAt: now,
+            updatedAt: now,
+          ),
+        );
+
+        final job = _QueuedCacheJob(
+          itemId: itemId,
+          displayTitle: displayTitle,
+          expectedTotalBytes: expectedTotalBytes,
+          extensionHint: extensionHint,
+          triggerSource: triggerSource,
+          openStream: openStream,
+          maxAge: maxAge,
+          maxBytes: maxBytes,
+          completer: Completer<void>(),
+        );
+        _jobsByItemId[itemId] = job;
+        if (overrideDirectory == null &&
+            triggerSource == CacheTriggerSource.manual) {
+          unawaited(DownloadForegroundBridge.ensureNotificationPermission());
+        }
+        _pendingQueue.addLast(job);
+        unawaited(_pumpQueue());
+        gate.complete(job);
+      } catch (e, st) {
+        if (!gate.isCompleted) gate.completeError(e, st);
+      }
+    });
+
+    final job = await gate.future;
+    if (job == null) return;
     return job.completer.future;
   }
 
@@ -1086,6 +1139,7 @@ class NetworkVideoCache {
       sink = activeSink;
       var writtenBytes = 0;
       var lastEmitBytes = 0;
+      final speedTracker = DownloadSpeedTracker();
       await for (final chunk in stream) {
         if (_cancelledIds.contains(itemId)) {
           await activeSink.close();
@@ -1126,6 +1180,7 @@ class NetworkVideoCache {
         if (chunk.isEmpty) continue;
         activeSink.add(chunk);
         writtenBytes += chunk.length;
+        final speed = speedTracker.record(chunk.length);
         if (writtenBytes - lastEmitBytes >= 128 * 1024) {
           lastEmitBytes = writtenBytes;
           _upsertTask(
@@ -1136,6 +1191,7 @@ class NetworkVideoCache {
               triggerSource: triggerSource,
               receivedBytes: writtenBytes,
               totalBytes: expectedTotalBytes,
+              speedBytesPerSec: speed,
               updatedAt: DateTime.now(),
             ),
           );

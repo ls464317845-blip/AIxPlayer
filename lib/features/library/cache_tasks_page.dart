@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -7,7 +9,7 @@ import '../../core/providers/app_providers.dart';
 import '../../core/sources/media_source.dart';
 import '../../core/theme/app_themes.dart';
 import '../../core/ui/quick_snackbar.dart';
-import '../feed/feed_controller.dart';
+import '../feed/standalone_player_page.dart';
 
 enum _CacheTaskFilter { all, active, completed }
 
@@ -100,9 +102,12 @@ class _CacheTasksPageState extends ConsumerState<CacheTasksPage>
       );
     }
     if (!mounted) return;
-    ref.read(feedControllerProvider.notifier).setQueue([item], initialIndex: 0);
-    ref.read(navigationTabProvider.notifier).selectTab(0);
-    if (mounted) Navigator.of(context).pop();
+    await StandaloneVideoPlayerPage.open(
+      context,
+      items: [item],
+      initialIndex: 0,
+      title: task.title,
+    );
   }
 
   @override
@@ -337,31 +342,31 @@ class _CacheTaskCard extends StatelessWidget {
   final VoidCallback? onPromoteToDownload;
   final VoidCallback? onPlay;
 
-  String _formatBytes(int bytes) {
-    if (bytes >= 1024 * 1024 * 1024) {
-      return '${(bytes / (1024 * 1024 * 1024)).toStringAsFixed(2)} GB';
-    }
-    return '${(bytes / (1024 * 1024)).toStringAsFixed(1)} MB';
-  }
-
   @override
   Widget build(BuildContext context) {
     final tokens = AppThemeTokens.of(context);
     final accent = Theme.of(context).colorScheme.primary;
     final pct = task.progress;
+    final speedText = (task.status == CacheTaskStatus.downloading &&
+            task.speedBytesPerSec > 0)
+        ? formatDownloadSpeed(task.speedBytesPerSec)
+        : '';
     final statusLabel = switch (task.status) {
       CacheTaskStatus.queued => '排队等待中…',
       CacheTaskStatus.downloading => pct != null
-          ? '${_formatBytes(task.receivedBytes)} / ${_formatBytes(task.totalBytes)} · ${(pct * 100).toStringAsFixed(0)}%'
-          : '已下载 ${_formatBytes(task.receivedBytes)}…',
+          ? '${formatDownloadBytes(task.receivedBytes)} / ${formatDownloadBytes(task.totalBytes)} · ${(pct * 100).toStringAsFixed(0)}%'
+          : '已下载 ${formatDownloadBytes(task.receivedBytes)}…',
       CacheTaskStatus.paused => pct != null
-          ? '已暂停 · ${_formatBytes(task.receivedBytes)} / ${_formatBytes(task.totalBytes)} · ${(pct * 100).toStringAsFixed(0)}%'
-          : '已暂停 · 已下载 ${_formatBytes(task.receivedBytes)}',
+          ? '已暂停 · ${formatDownloadBytes(task.receivedBytes)} / ${formatDownloadBytes(task.totalBytes)} · ${(pct * 100).toStringAsFixed(0)}%'
+          : '已暂停 · 已下载 ${formatDownloadBytes(task.receivedBytes)}',
       CacheTaskStatus.completed =>
-        '已完成 · ${_formatBytes(task.receivedBytes)}',
+        '已完成 · ${formatDownloadBytes(task.receivedBytes)}',
       CacheTaskStatus.cancelled => '已取消',
       CacheTaskStatus.failed => '失败：${task.errorMessage ?? "未知错误"}',
     };
+    final barColor = task.status == CacheTaskStatus.paused
+        ? Colors.amber
+        : const Color(0xFF22C55E);
 
     return Material(
       color: tokens.cardBackground,
@@ -371,126 +376,294 @@ class _CacheTaskCard extends StatelessWidget {
         onTap: onPlay,
         child: Padding(
           padding: const EdgeInsets.fromLTRB(14, 12, 12, 12),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Row(
-              children: [
-                Icon(
-                  switch (task.status) {
-                    CacheTaskStatus.queued => Icons.hourglass_top_rounded,
-                    CacheTaskStatus.downloading => Icons.downloading_rounded,
-                    CacheTaskStatus.paused => Icons.pause_circle_outline_rounded,
-                    CacheTaskStatus.completed => Icons.check_circle_rounded,
-                    CacheTaskStatus.cancelled => Icons.cancel_outlined,
-                    CacheTaskStatus.failed => Icons.error_outline_rounded,
-                  },
-                  size: 19,
-                  color: switch (task.status) {
-                    CacheTaskStatus.queued => tokens.mutedText,
-                    CacheTaskStatus.downloading => accent,
-                    CacheTaskStatus.paused => Colors.amber,
-                    CacheTaskStatus.completed => Colors.green,
-                    CacheTaskStatus.cancelled => tokens.mutedText,
-                    CacheTaskStatus.failed =>
-                      Theme.of(context).colorScheme.error,
-                  },
-                ),
-                const SizedBox(width: 8),
-                Expanded(
-                  child: Text(
-                    task.title,
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    style: const TextStyle(
-                      fontSize: 14.5,
-                      fontWeight: FontWeight.w600,
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Row(
+                children: [
+                  Icon(
+                    switch (task.status) {
+                      CacheTaskStatus.queued => Icons.hourglass_top_rounded,
+                      CacheTaskStatus.downloading => Icons.downloading_rounded,
+                      CacheTaskStatus.paused =>
+                        Icons.pause_circle_outline_rounded,
+                      CacheTaskStatus.completed => Icons.check_circle_rounded,
+                      CacheTaskStatus.cancelled => Icons.cancel_outlined,
+                      CacheTaskStatus.failed => Icons.error_outline_rounded,
+                    },
+                    size: 19,
+                    color: switch (task.status) {
+                      CacheTaskStatus.queued => tokens.mutedText,
+                      CacheTaskStatus.downloading => barColor,
+                      CacheTaskStatus.paused => Colors.amber,
+                      CacheTaskStatus.completed => const Color(0xFF22C55E),
+                      CacheTaskStatus.cancelled => tokens.mutedText,
+                      CacheTaskStatus.failed =>
+                        Theme.of(context).colorScheme.error,
+                    },
+                  ),
+                  const SizedBox(width: 8),
+                  Expanded(
+                    child: Text(
+                      task.title,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: const TextStyle(
+                        fontSize: 14.5,
+                        fontWeight: FontWeight.w600,
+                      ),
                     ),
                   ),
-                ),
-                const SizedBox(width: 8),
-                Container(
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: 7,
-                    vertical: 2,
-                  ),
-                  decoration: BoxDecoration(
-                    color: task.triggerSource == CacheTriggerSource.manual
-                        ? accent.withValues(alpha: 0.16)
-                        : tokens.secondaryFill,
-                    borderRadius: BorderRadius.circular(8),
-                  ),
-                  child: Text(
-                    task.triggerSource.label,
-                    style: TextStyle(
-                      fontSize: 10.5,
-                      fontWeight: FontWeight.w600,
+                  const SizedBox(width: 8),
+                  Container(
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 7,
+                      vertical: 2,
+                    ),
+                    decoration: BoxDecoration(
                       color: task.triggerSource == CacheTriggerSource.manual
-                          ? accent
-                          : tokens.mutedText,
+                          ? accent.withValues(alpha: 0.16)
+                          : tokens.secondaryFill,
+                      borderRadius: BorderRadius.circular(8),
+                    ),
+                    child: Text(
+                      task.triggerSource.label,
+                      style: TextStyle(
+                        fontSize: 10.5,
+                        fontWeight: FontWeight.w600,
+                        color: task.triggerSource == CacheTriggerSource.manual
+                            ? accent
+                            : tokens.mutedText,
+                      ),
                     ),
                   ),
-                ),
-                if (onPause != null)
-                  IconButton(
-                    tooltip: '暂停下载',
-                    visualDensity: VisualDensity.compact,
-                    onPressed: onPause,
-                    icon: const Icon(Icons.pause_rounded, size: 19),
-                  ),
-                if (onResume != null)
-                  IconButton(
-                    tooltip: '继续下载',
-                    visualDensity: VisualDensity.compact,
-                    onPressed: onResume,
-                    icon: const Icon(Icons.play_arrow_rounded, size: 20),
-                  ),
-                if (onCancel != null)
-                  IconButton(
-                    tooltip: task.isActive ? '取消下载' : '删除任务',
-                    visualDensity: VisualDensity.compact,
-                    onPressed: onCancel,
-                    icon: const Icon(Icons.close_rounded, size: 18),
-                  ),
-                if (onPromoteToDownload != null)
-                  IconButton(
-                    key: Key('cache_task_promote_${task.itemId}'),
-                    tooltip: '转为永久下载',
-                    visualDensity: VisualDensity.compact,
-                    onPressed: onPromoteToDownload,
-                    icon: const Icon(Icons.save_alt_rounded, size: 19),
-                  ),
-                if (onPlay != null)
-                  IconButton(
-                    tooltip: task.isLocalDownload ? '播放下载视频' : '播放缓存视频',
-                    visualDensity: VisualDensity.compact,
-                    onPressed: onPlay,
-                    icon: const Icon(Icons.play_circle_outline_rounded, size: 22),
-                  ),
-              ],
-            ),
-            const SizedBox(height: 8),
-            if (task.isActive || task.status == CacheTaskStatus.paused) ...[
-              ClipRRect(
-                borderRadius: BorderRadius.circular(4),
-                child: LinearProgressIndicator(
-                  value: pct,
-                  minHeight: 5,
-                  backgroundColor: tokens.secondaryFill,
-                ),
+                  if (onPause != null)
+                    IconButton(
+                      tooltip: '暂停下载',
+                      visualDensity: VisualDensity.compact,
+                      onPressed: onPause,
+                      icon: const Icon(Icons.pause_rounded, size: 19),
+                    ),
+                  if (onResume != null)
+                    IconButton(
+                      tooltip: '继续下载',
+                      visualDensity: VisualDensity.compact,
+                      onPressed: onResume,
+                      icon: const Icon(Icons.play_arrow_rounded, size: 20),
+                    ),
+                  if (onCancel != null)
+                    IconButton(
+                      tooltip: task.isActive ? '取消下载' : '删除任务',
+                      visualDensity: VisualDensity.compact,
+                      onPressed: onCancel,
+                      icon: const Icon(Icons.close_rounded, size: 18),
+                    ),
+                  if (onPromoteToDownload != null)
+                    IconButton(
+                      key: Key('cache_task_promote_${task.itemId}'),
+                      tooltip: '转为永久下载',
+                      visualDensity: VisualDensity.compact,
+                      onPressed: onPromoteToDownload,
+                      icon: const Icon(Icons.save_alt_rounded, size: 19),
+                    ),
+                  if (onPlay != null)
+                    IconButton(
+                      tooltip: task.isLocalDownload ? '播放下载视频' : '播放缓存视频',
+                      visualDensity: VisualDensity.compact,
+                      onPressed: onPlay,
+                      icon: const Icon(
+                        Icons.play_circle_outline_rounded,
+                        size: 22,
+                      ),
+                    ),
+                ],
               ),
-              const SizedBox(height: 6),
+              const SizedBox(height: 8),
+              if (task.isActive || task.status == CacheTaskStatus.paused) ...[
+                SegmentedDownloadProgressBar(
+                  key: Key('segmented_progress_${task.itemId}'),
+                  segments: task.segmentProgress,
+                  fallbackProgress: pct,
+                  activeColor: barColor,
+                  trackColor: tokens.secondaryFill,
+                  height: 7,
+                ),
+                const SizedBox(height: 6),
+              ],
+              Row(
+                children: [
+                  Expanded(
+                    child: Text(
+                      statusLabel,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: TextStyle(fontSize: 12, color: tokens.mutedText),
+                    ),
+                  ),
+                  if (speedText.isNotEmpty) ...[
+                    const SizedBox(width: 8),
+                    Text(
+                      speedText,
+                      style: TextStyle(
+                        fontSize: 12,
+                        fontWeight: FontWeight.w600,
+                        color: barColor,
+                        fontFeatures: const [FontFeature.tabularFigures()],
+                      ),
+                    ),
+                  ],
+                ],
+              ),
             ],
-            Text(
-              statusLabel,
-              maxLines: 1,
-              overflow: TextOverflow.ellipsis,
-              style: TextStyle(fontSize: 12, color: tokens.mutedText),
-            ),
-          ],
+          ),
         ),
       ),
+    );
+  }
+}
+
+/// Formats a byte count into human-readable `KB` / `MB` / `GB`.
+String formatDownloadBytes(int bytes) {
+  if (bytes >= 1024 * 1024 * 1024) {
+    return '${(bytes / (1024 * 1024 * 1024)).toStringAsFixed(2)} GB';
+  }
+  if (bytes >= 1024 * 1024) {
+    return '${(bytes / (1024 * 1024)).toStringAsFixed(1)} MB';
+  }
+  if (bytes >= 1024) {
+    return '${(bytes / 1024).toStringAsFixed(0)} KB';
+  }
+  return '$bytes B';
+}
+
+/// Formats throughput (`bytes/sec`) into `1.44 MB/s` or `620 KB/s`.
+String formatDownloadSpeed(double bytesPerSec) {
+  if (bytesPerSec <= 0) return '0 KB/s';
+  if (bytesPerSec >= 1024 * 1024) {
+    return '${(bytesPerSec / (1024 * 1024)).toStringAsFixed(2)} MB/s';
+  }
+  if (bytesPerSec >= 1024) {
+    return '${(bytesPerSec / 1024).toStringAsFixed(0)} KB/s';
+  }
+  return '${bytesPerSec.toStringAsFixed(0)} B/s';
+}
+
+/// Multi-segment visual progress bar showing per-thread / per-bucket
+/// completion in parallel (with gray gaps for unfinished ranges).
+class SegmentedDownloadProgressBar extends StatelessWidget {
+  const SegmentedDownloadProgressBar({
+    super.key,
+    required this.segments,
+    this.fallbackProgress,
+    this.activeColor = const Color(0xFF22C55E),
+    this.trackColor,
+    this.height = 6,
+    this.gap = 1.5,
+  });
+
+  final List<double> segments;
+  final double? fallbackProgress;
+  final Color activeColor;
+  final Color? trackColor;
+  final double height;
+  final double gap;
+
+  @override
+  Widget build(BuildContext context) {
+    final bg = trackColor ??
+        Theme.of(context).colorScheme.surfaceContainerHighest;
+
+    if (segments.length <= 1) {
+      final value = segments.isNotEmpty
+          ? segments.first.clamp(0.0, 1.0)
+          : fallbackProgress;
+      return ClipRRect(
+        borderRadius: BorderRadius.circular(height / 2),
+        child: LinearProgressIndicator(
+          value: value,
+          minHeight: height,
+          color: activeColor,
+          backgroundColor: bg,
+        ),
+      );
+    }
+
+    return SizedBox(
+      height: height,
+      width: double.infinity,
+      child: CustomPaint(
+        painter: _SegmentedDownloadBarPainter(
+          segments: segments,
+          activeColor: activeColor,
+          trackColor: bg,
+          gap: gap,
+        ),
       ),
     );
+  }
+}
+
+class _SegmentedDownloadBarPainter extends CustomPainter {
+  const _SegmentedDownloadBarPainter({
+    required this.segments,
+    required this.activeColor,
+    required this.trackColor,
+    required this.gap,
+  });
+
+  final List<double> segments;
+  final Color activeColor;
+  final Color trackColor;
+  final double gap;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final count = segments.length;
+    if (count == 0 || size.width <= 0 || size.height <= 0) return;
+
+    final effectiveGap =
+        count > 1 ? math.min(gap, (size.width / count) * 0.25) : 0.0;
+    final totalGap = effectiveGap * (count - 1);
+    final slotWidth = (size.width - totalGap) / count;
+    if (slotWidth <= 0) return;
+
+    final radius = Radius.circular(math.min(size.height / 2, 2.5));
+    final trackPaint = Paint()..color = trackColor;
+    final activePaint = Paint()..color = activeColor;
+
+    for (var i = 0; i < count; i++) {
+      final left = i * (slotWidth + effectiveGap);
+      final trackRect = RRect.fromRectAndRadius(
+        Rect.fromLTWH(left, 0, slotWidth, size.height),
+        radius,
+      );
+      canvas.drawRRect(trackRect, trackPaint);
+
+      final fillRatio = segments[i].clamp(0.0, 1.0);
+      if (fillRatio > 0) {
+        final fillW = slotWidth * fillRatio;
+        final fillRect = RRect.fromRectAndRadius(
+          Rect.fromLTWH(left, 0, fillW, size.height),
+          radius,
+        );
+        canvas.drawRRect(fillRect, activePaint);
+      }
+    }
+  }
+
+  @override
+  bool shouldRepaint(covariant _SegmentedDownloadBarPainter oldDelegate) {
+    if (oldDelegate.activeColor != activeColor ||
+        oldDelegate.trackColor != trackColor ||
+        oldDelegate.gap != gap ||
+        oldDelegate.segments.length != segments.length) {
+      return true;
+    }
+    for (var i = 0; i < segments.length; i++) {
+      if ((oldDelegate.segments[i] - segments[i]).abs() > 0.005) {
+        return true;
+      }
+    }
+    return false;
   }
 }

@@ -1,5 +1,6 @@
 import 'dart:convert';
 
+import 'package:flutter/foundation.dart';
 import 'package:http/http.dart' as http;
 import 'package:path/path.dart' as p;
 
@@ -14,8 +15,8 @@ class WebDavMediaSource with SequentialBatchTrash implements MediaSource {
     this.config, {
     this.password = '',
     http.Client? httpClient,
-    this.maxDepth = 4,
-    this.maxItems = 2000,
+    this.maxDepth = 16,
+    this.maxItems = 20000,
   }) : _http = httpClient ?? http.Client();
 
   @override
@@ -24,6 +25,10 @@ class WebDavMediaSource with SequentialBatchTrash implements MediaSource {
   final http.Client _http;
   final int maxDepth;
   final int maxItems;
+
+  /// Non-fatal subdirectory scan errors encountered during the most recent
+  /// [scanMedia] call (e.g. HTTP 403/404 or timeout on a nested folder).
+  final List<String> lastScanErrors = <String>[];
 
   @override
   String get id => config.id;
@@ -86,6 +91,7 @@ class WebDavMediaSource with SequentialBatchTrash implements MediaSource {
 
   @override
   Future<List<MediaItem>> scanMedia() async {
+    lastScanErrors.clear();
     final root = _buildRootUri();
     final results = <MediaItem>[];
     final visited = <String>{};
@@ -107,24 +113,42 @@ class WebDavMediaSource with SequentialBatchTrash implements MediaSource {
     required List<MediaItem> out,
   }) async {
     if (depth > maxDepth || out.length >= maxItems) return;
-    final key = dirUri.toString();
+    final key = _normalizedDirKey(dirUri);
     if (!visited.add(key)) return;
 
-    final req = http.Request('PROPFIND', dirUri)
-      ..headers.addAll({
-        ..._authHeaders,
-        'Depth': '1',
-        'Content-Type': 'application/xml; charset=utf-8',
-      })
-      ..body = _propfindBody;
-    final streamed = await _http.send(req).timeout(const Duration(seconds: 15));
-    final resp = await http.Response.fromStream(streamed);
-    if (resp.statusCode >= 400) {
-      throw StateError('WebDAV PROPFIND 失败 (HTTP ${resp.statusCode})');
+    late final http.Response resp;
+    try {
+      final req = http.Request('PROPFIND', dirUri)
+        ..headers.addAll({
+          ..._authHeaders,
+          'Depth': '1',
+          'Content-Type': 'application/xml; charset=utf-8',
+        })
+        ..body = _propfindBody;
+      final streamed = await _http.send(req).timeout(const Duration(seconds: 15));
+      resp = await http.Response.fromStream(streamed);
+      if (resp.statusCode >= 400) {
+        throw StateError('WebDAV PROPFIND 失败 (HTTP ${resp.statusCode})');
+      }
+    } catch (e) {
+      if (depth == 0) rethrow;
+      final msg = 'WebDAV 跳过子目录 ${dirUri.path}: $e';
+      lastScanErrors.add(msg);
+      debugPrint(msg);
+      return;
     }
 
-    final body = utf8.decode(resp.bodyBytes);
-    final entries = parseWebDavPropfindXml(body, baseUri: dirUri);
+    final List<WebDavEntry> entries;
+    try {
+      final body = utf8.decode(resp.bodyBytes, allowMalformed: true);
+      entries = parseWebDavPropfindXml(body, baseUri: dirUri);
+    } catch (e) {
+      if (depth == 0) rethrow;
+      final msg = 'WebDAV 解析子目录 XML 失败 ${dirUri.path}: $e';
+      lastScanErrors.add(msg);
+      debugPrint(msg);
+      return;
+    }
 
     for (final entry in entries) {
       if (out.length >= maxItems) break;
@@ -135,16 +159,27 @@ class WebDavMediaSource with SequentialBatchTrash implements MediaSource {
       if (entryPath.contains('/$kSwipeTrashFolderName')) continue;
 
       if (entry.isDirectory) {
-        final subUri = entry.uri.toString().endsWith('/')
+        final subUri = entry.uri.path.endsWith('/')
             ? entry.uri
-            : Uri.parse('${entry.uri}/');
-        await _walkDirectory(
-          dirUri: subUri,
-          rootUri: rootUri,
-          depth: depth + 1,
-          visited: visited,
-          out: out,
-        );
+            : entry.uri.replace(
+                pathSegments: [
+                  ...entry.uri.pathSegments.where((s) => s.isNotEmpty),
+                  '',
+                ],
+              );
+        try {
+          await _walkDirectory(
+            dirUri: subUri,
+            rootUri: rootUri,
+            depth: depth + 1,
+            visited: visited,
+            out: out,
+          );
+        } catch (e) {
+          final msg = 'WebDAV 跳过子目录 ${subUri.path}: $e';
+          lastScanErrors.add(msg);
+          debugPrint(msg);
+        }
         continue;
       }
 
@@ -152,7 +187,8 @@ class WebDavMediaSource with SequentialBatchTrash implements MediaSource {
       if (!kSupportedVideoExtensions.contains(ext)) continue;
 
       final rel = _relativePathFrom(rootUri.path, entry.uri.path);
-      final title = Uri.decodeComponent(p.basenameWithoutExtension(entry.uri.path));
+      final title =
+          _safeDecodeComponent(p.basenameWithoutExtension(entry.uri.path));
       out.add(
         MediaItem(
           id: computeMediaId(config.id, rel),
@@ -267,13 +303,26 @@ class WebDavMediaSource with SequentialBatchTrash implements MediaSource {
   static String _normalizeDirPath(String path) =>
       path.endsWith('/') ? path : '$path/';
 
+  static String _normalizedDirKey(Uri uri) {
+    final normPath = _normalizeDirPath(uri.path);
+    return '${uri.scheme.toLowerCase()}://${uri.host.toLowerCase()}${uri.hasPort ? ':${uri.port}' : ''}$normPath';
+  }
+
   static String _relativePathFrom(String rootPath, String fullPath) {
-    final normRoot = _normalizeDirPath(Uri.decodeComponent(rootPath));
-    final decodedFull = Uri.decodeComponent(fullPath);
+    final normRoot = _normalizeDirPath(_safeDecodeComponent(rootPath));
+    final decodedFull = _safeDecodeComponent(fullPath);
     if (decodedFull.startsWith(normRoot)) {
       return decodedFull.substring(normRoot.length);
     }
     return decodedFull.startsWith('/') ? decodedFull.substring(1) : decodedFull;
+  }
+
+  static String _safeDecodeComponent(String raw) {
+    try {
+      return Uri.decodeComponent(raw);
+    } catch (_) {
+      return raw;
+    }
   }
 }
 
@@ -297,6 +346,39 @@ const String _propfindBody = '''<?xml version="1.0" encoding="utf-8" ?>
     <D:getcontentlength/>
   </D:prop>
 </D:propfind>''';
+
+/// Decodes standard XML named entities (`&amp;`, `&lt;`, `&gt;`, `&quot;`,
+/// `&apos;`) and numeric character references (`&#39;`, `&#x26;`, etc.) in a
+/// single pass so double-escaped strings are never over-decoded.
+String decodeXmlEntities(String input) {
+  if (!input.contains('&')) return input;
+  final entityRegex = RegExp(
+    r'&(amp|lt|gt|quot|apos|#\d+|#x[0-9a-fA-F]+);',
+  );
+  return input.replaceAllMapped(entityRegex, (m) {
+    final token = m.group(1)!;
+    switch (token) {
+      case 'amp':
+        return '&';
+      case 'lt':
+        return '<';
+      case 'gt':
+        return '>';
+      case 'quot':
+        return '"';
+      case 'apos':
+        return "'";
+      default:
+        final code = token.startsWith('#x') || token.startsWith('#X')
+            ? int.tryParse(token.substring(2), radix: 16)
+            : int.tryParse(token.substring(1));
+        if (code != null && code > 0 && code <= 0x10FFFF) {
+          return String.fromCharCode(code);
+        }
+        return m.group(0)!;
+    }
+  });
+}
 
 /// Parses standard WebDAV `<D:multistatus>` XML responses without external XML deps.
 List<WebDavEntry> parseWebDavPropfindXml(
@@ -326,8 +408,9 @@ List<WebDavEntry> parseWebDavPropfindXml(
     final hrefMatch = hrefRegex.firstMatch(block);
     final rawHref = hrefMatch?.group(1)?.trim();
     if (rawHref == null || rawHref.isEmpty) continue;
-    final resolved = baseUri.resolve(rawHref);
-    final isDir = collectionRegex.hasMatch(block) || rawHref.endsWith('/');
+    final decodedHref = decodeXmlEntities(rawHref);
+    final resolved = baseUri.resolve(decodedHref);
+    final isDir = collectionRegex.hasMatch(block) || decodedHref.endsWith('/');
     final sizeMatch = sizeRegex.firstMatch(block);
     final sizeBytes = int.tryParse(sizeMatch?.group(1) ?? '') ?? 0;
     entries.add(

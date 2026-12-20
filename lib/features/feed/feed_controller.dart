@@ -65,6 +65,50 @@ class FeedState {
   }
 }
 
+/// Filters repository [items] according to the user's Feed content source
+/// configuration (`FeedSourceMode` + `feedSelectedSourceIds`).
+List<MediaItem> filterItemsForFeedSource(
+  List<MediaItem> items, {
+  required FeedSourceMode mode,
+  required List<String> selectedSourceIds,
+}) {
+  switch (mode) {
+    case FeedSourceMode.all:
+      return items;
+    case FeedSourceMode.localOnly:
+      return items
+          .where((e) => e.sourceType == MediaSourceType.local)
+          .toList(growable: false);
+    case FeedSourceMode.networkOnly:
+      return items
+          .where((e) => e.sourceType.isNetworkSource)
+          .toList(growable: false);
+    case FeedSourceMode.customSources:
+      if (selectedSourceIds.isEmpty) return const [];
+      final allowed = selectedSourceIds.toSet();
+      return items
+          .where((e) => allowed.contains(e.sourceId))
+          .toList(growable: false);
+  }
+}
+
+/// Result of a lightweight incremental local-media synchronization pass.
+class LocalSyncResult {
+  const LocalSyncResult({
+    this.discoveredCount = 0,
+    this.addedCount = 0,
+    this.updatedCount = 0,
+    this.skipped = false,
+  });
+
+  final int discoveredCount;
+  final int addedCount;
+  final int updatedCount;
+  final bool skipped;
+
+  bool get hasChanges => addedCount > 0 || updatedCount > 0;
+}
+
 /// Manages the swipe feed queue, non-repeating shuffle / local weighted
 /// recommendation ordering, favorite toggling, and playback stats persistence.
 class FeedController extends Notifier<FeedState> {
@@ -72,6 +116,8 @@ class FeedController extends Notifier<FeedState> {
   List<MediaItem> _rawItems = const [];
   CachedAiRecommendations? _aiCache;
   bool _hasAttemptedBootstrap = false;
+  bool _isSyncingLocal = false;
+  DateTime? _lastLocalSyncAt;
 
   @override
   FeedState build() => const FeedState();
@@ -102,11 +148,193 @@ class FeedController extends Notifier<FeedState> {
     final source = await ref
         .read(mediaSourceRegistryProvider)
         .getOrCreate(defaultConfig);
-    final discovered = await source.scanMedia();
+    final discovered = <MediaItem>[...await source.scanMedia()];
+    final seenUris = <String>{for (final item in discovered) item.uri};
+    final hiddenFolders = ref.read(appPreferencesProvider).hiddenFolderPaths;
+    if (hiddenFolders.isNotEmpty) {
+      final visibilityService = ref.read(folderVisibilityServiceProvider);
+      for (final hiddenPath in hiddenFolders) {
+        final hiddenItems = await visibilityService.scanHiddenFolderVideos(
+          sourceId: defaultConfig.id,
+          folderPath: hiddenPath,
+        );
+        for (final item in hiddenItems) {
+          if (seenUris.add(item.uri)) {
+            discovered.add(item);
+          }
+        }
+      }
+    }
     if (discovered.isNotEmpty) {
       await repo.upsertDiscoveredItems(discovered);
+      ref.read(localLibraryRevisionProvider.notifier).bump();
     }
     return discovered.length;
+  }
+
+  /// Lightweight incremental local scan invoked on app launch, foreground
+  /// resume (`AppLifecycleState.resumed`), pull-to-refresh, or native
+  /// `MediaStore` / `FileObserver` change notifications.
+  ///
+  /// Scans all configured local sources (plus any `.nomedia` locked folders)
+  /// and only upserts newly discovered or updated videos without resetting
+  /// active playback or wiping user tags/favorites.
+  Future<LocalSyncResult> syncLocalMediaIncremental({
+    bool force = false,
+    Duration minInterval = const Duration(seconds: 3),
+  }) async {
+    if (kIsWeb) return const LocalSyncResult(skipped: true);
+    if (_isSyncingLocal) return const LocalSyncResult(skipped: true);
+    final now = DateTime.now();
+    if (!force &&
+        _lastLocalSyncAt != null &&
+        now.difference(_lastLocalSyncAt!) < minInterval) {
+      return const LocalSyncResult(skipped: true);
+    }
+
+    _isSyncingLocal = true;
+    try {
+      final repo = ref.read(mediaStatsRepositoryProvider);
+      final registry = ref.read(mediaSourceRegistryProvider);
+      final sources = await repo.getSources();
+      var localSources = sources
+          .where((s) => s.type == MediaSourceType.local)
+          .toList(growable: false);
+
+      if (localSources.isEmpty) {
+        final defaultConfig = SourceConfig(
+          id: kDefaultDeviceMediaSourceId,
+          name: '本机媒体库 (默认)',
+          type: MediaSourceType.local,
+          rootPath: kDefaultDeviceMediaRoot,
+          createdAt: now,
+        );
+        await repo.upsertSource(defaultConfig);
+        localSources = [defaultConfig];
+      }
+
+      final discovered = <MediaItem>[];
+      final seenUris = <String>{};
+      for (final config in localSources) {
+        try {
+          final source = await registry.getOrCreate(config);
+          final scanned = await source.scanMedia();
+          for (final item in scanned) {
+            if (seenUris.add(item.uri)) {
+              discovered.add(item);
+            }
+          }
+        } catch (_) {
+          // One failing local source should not block the rest.
+        }
+      }
+
+      final hiddenFolders = ref.read(appPreferencesProvider).hiddenFolderPaths;
+      if (hiddenFolders.isNotEmpty) {
+        final targetSourceId = localSources
+                .where((s) => s.id == kDefaultDeviceMediaSourceId)
+                .firstOrNull
+                ?.id ??
+            localSources.first.id;
+        final visibilityService = ref.read(folderVisibilityServiceProvider);
+        for (final hiddenPath in hiddenFolders) {
+          try {
+            final hiddenItems = await visibilityService.scanHiddenFolderVideos(
+              sourceId: targetSourceId,
+              folderPath: hiddenPath,
+            );
+            for (final item in hiddenItems) {
+              if (seenUris.add(item.uri)) {
+                discovered.add(item);
+              }
+            }
+          } catch (_) {
+            // Skip unreadable hidden directory gracefully.
+          }
+        }
+      }
+
+      final existingLocal = await repo.queryLibrary(
+        sourceType: MediaSourceType.local,
+        trashedOnly: false,
+        excludeDisliked: false,
+      );
+      final existingTrashed = await repo.queryLibrary(
+        sourceType: MediaSourceType.local,
+        trashedOnly: true,
+        excludeDisliked: false,
+      );
+      final existingById = <String, MediaItem>{
+        for (final item in existingLocal) item.id: item,
+        for (final item in existingTrashed) item.id: item,
+      };
+      final existingUris = <String>{
+        for (final item in existingLocal) item.uri,
+        for (final item in existingTrashed) item.uri,
+      };
+
+      final toUpsert = <MediaItem>[];
+      var addedCount = 0;
+      var updatedCount = 0;
+
+      for (final item in discovered) {
+        final existing = existingById[item.id];
+        if (existing == null) {
+          if (existingUris.contains(item.uri)) continue;
+          addedCount++;
+          toUpsert.add(item);
+        } else if (!existing.isTrashed &&
+            ((item.sizeBytes > 0 && item.sizeBytes != existing.sizeBytes) ||
+                (item.durationMs > 0 && existing.durationMs == 0))) {
+          updatedCount++;
+          toUpsert.add(item);
+        }
+      }
+
+      if (toUpsert.isNotEmpty) {
+        await repo.upsertDiscoveredItems(toUpsert);
+        ref.read(localLibraryRevisionProvider.notifier).bump();
+        if (state.items.isEmpty) {
+          await reloadFromRepository();
+        } else {
+          final currentId = state.currentItem?.id;
+          final rawAll = await repo.queryLibrary(
+            sort: LibrarySort.newestAdded,
+            trashedOnly: false,
+            excludeDisliked: true,
+          );
+          final prefs = ref.read(appPreferencesProvider);
+          final filtered = filterItemsForFeedSource(
+            deduplicateLocalMediaItems(rawAll),
+            mode: prefs.feedSourceMode,
+            selectedSourceIds: prefs.feedSelectedSourceIds,
+          );
+          _rawItems = filtered;
+          if (filtered.length != state.items.length) {
+            var nextIdx = state.currentIndex;
+            if (currentId != null) {
+              final foundIdx = filtered.indexWhere((e) => e.id == currentId);
+              if (foundIdx != -1) nextIdx = foundIdx;
+            }
+            state = state.copyWith(
+              items: filtered,
+              currentIndex: filtered.isEmpty
+                  ? 0
+                  : nextIdx.clamp(0, filtered.length - 1),
+            );
+          }
+        }
+      }
+
+      _lastLocalSyncAt = DateTime.now();
+      return LocalSyncResult(
+        discoveredCount: discovered.length,
+        addedCount: addedCount,
+        updatedCount: updatedCount,
+      );
+    } finally {
+      _isSyncingLocal = false;
+    }
   }
 
   /// Loads non-trashed media items from [MediaStatsRepository].
@@ -126,7 +354,13 @@ class FeedController extends Notifier<FeedState> {
       trashedOnly: false,
       excludeDisliked: true,
     );
-    final discovered = deduplicateLocalMediaItems(rawDiscovered);
+    final deduped = deduplicateLocalMediaItems(rawDiscovered);
+    final prefs = ref.read(appPreferencesProvider);
+    final discovered = filterItemsForFeedSource(
+      deduped,
+      mode: prefs.feedSourceMode,
+      selectedSourceIds: prefs.feedSelectedSourceIds,
+    );
     _rawItems = discovered;
     _aiCache ??= await ref.read(hybridRecommendServiceProvider).readCache();
     final ordered = _applyOrder(discovered, state.playbackMode);

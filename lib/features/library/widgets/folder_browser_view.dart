@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 
 import '../../../core/models/media_item.dart';
+import '../../../core/models/source_config.dart';
+import '../../../core/sources/media_source.dart';
 import '../../../core/theme/app_themes.dart';
 
 /// Represents a direct child folder inside the current directory view.
@@ -113,6 +115,58 @@ String _normalizeFolderPath(String raw) {
       .replaceAll('\\', '/')
       .trim()
       .replaceAll(RegExp(r'^/+|/+$'), '');
+}
+
+/// Resolves the physical local directory path for [folder] using its items'
+/// URIs and configured [sources], suitable for `.nomedia` hiding and rescanning.
+String resolveLocalFolderAbsolutePath(
+  FolderNodeEntry folder,
+  List<SourceConfig> sources,
+) {
+  final folderRel = _normalizeFolderPath(folder.path);
+  for (final item in folder.recursiveItems) {
+    final rawUri = item.uri.trim();
+    if (rawUri.isEmpty || rawUri.startsWith('content://')) continue;
+    var fsPath = rawUri;
+    if (rawUri.startsWith('file://')) {
+      final parsed = Uri.tryParse(rawUri);
+      if (parsed != null) {
+        fsPath = Uri.decodeComponent(parsed.path);
+      }
+    }
+    fsPath = fsPath.replaceAll('\\', '/');
+    final itemRel = _normalizeFolderPath(item.relativePath);
+    if (itemRel.isNotEmpty) {
+      if (fsPath.endsWith('/$itemRel')) {
+        final rootPrefix = fsPath.substring(0, fsPath.length - itemRel.length - 1);
+        return rootPrefix.isEmpty ? '/$folderRel' : '$rootPrefix/$folderRel';
+      }
+      if (fsPath.endsWith(itemRel) && fsPath.length >= itemRel.length) {
+        final rootPrefix = fsPath
+            .substring(0, fsPath.length - itemRel.length)
+            .replaceAll(RegExp(r'/+$'), '');
+        return rootPrefix.isEmpty ? '/$folderRel' : '$rootPrefix/$folderRel';
+      }
+    }
+  }
+
+  final firstSourceId = folder.recursiveItems.firstOrNull?.sourceId;
+  final cfg = firstSourceId == null
+      ? null
+      : sources.where((s) => s.id == firstSourceId).firstOrNull;
+  if (cfg != null &&
+      cfg.rootPath.trim().isNotEmpty &&
+      cfg.rootPath != kDefaultDeviceMediaRoot) {
+    final cleanRoot = cfg.rootPath
+        .replaceAll('\\', '/')
+        .trim()
+        .replaceAll(RegExp(r'/+$'), '');
+    if (cleanRoot.isNotEmpty && !cleanRoot.startsWith('content://')) {
+      return '$cleanRoot/$folderRel';
+    }
+  }
+
+  return '/storage/emulated/0/$folderRel';
 }
 
 /// Apple-inspired theme-adaptive folder icon with soft Morandi-slate blending,
@@ -352,7 +406,7 @@ class _BreadcrumbChip extends StatelessWidget {
 }
 
 /// List tile rendering a folder with [IosFolderIcon], video/subfolder counts,
-/// and a `⋮` context menu.
+/// optional gallery-hide lock badge, and a `⋮` context menu.
 class FolderListTile extends StatelessWidget {
   const FolderListTile({
     super.key,
@@ -361,6 +415,8 @@ class FolderListTile extends StatelessWidget {
     required this.onOpen,
     required this.onPlayAll,
     required this.onBatchSelect,
+    this.isHiddenFromGallery = false,
+    this.onToggleHideFromGallery,
   });
 
   final FolderNodeEntry folder;
@@ -368,10 +424,13 @@ class FolderListTile extends StatelessWidget {
   final VoidCallback onOpen;
   final VoidCallback onPlayAll;
   final VoidCallback onBatchSelect;
+  final bool isHiddenFromGallery;
+  final VoidCallback? onToggleHideFromGallery;
 
   @override
   Widget build(BuildContext context) {
     final tokens = AppThemeTokens.of(context);
+    final accent = Theme.of(context).colorScheme.primary;
     final subInfo = folder.subfolderCount > 0
         ? '${folder.videoCount} 个视频 · ${folder.subfolderCount} 个子文件夹 · $sizeText'
         : '${folder.videoCount} 个视频 · $sizeText';
@@ -382,20 +441,85 @@ class FolderListTile extends StatelessWidget {
         padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
         child: Row(
           children: [
-            const IosFolderIcon(size: 42),
+            Stack(
+              clipBehavior: Clip.none,
+              children: [
+                const IosFolderIcon(size: 42),
+                if (isHiddenFromGallery)
+                  Positioned(
+                    right: -4,
+                    bottom: -4,
+                    child: Container(
+                      key: ValueKey('folder_lock_badge_${folder.path}'),
+                      padding: const EdgeInsets.all(3),
+                      decoration: BoxDecoration(
+                        color: accent,
+                        shape: BoxShape.circle,
+                        border: Border.all(
+                          color: tokens.groupedBackground,
+                          width: 1.5,
+                        ),
+                      ),
+                      child: Icon(
+                        Icons.lock_rounded,
+                        size: 11,
+                        color: Theme.of(context).colorScheme.onPrimary,
+                      ),
+                    ),
+                  ),
+              ],
+            ),
             const SizedBox(width: 14),
             Expanded(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text(
-                    folder.name,
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    style: const TextStyle(
-                      fontSize: 15.5,
-                      fontWeight: FontWeight.w600,
-                    ),
+                  Row(
+                    children: [
+                      Flexible(
+                        child: Text(
+                          folder.name,
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: const TextStyle(
+                            fontSize: 15.5,
+                            fontWeight: FontWeight.w600,
+                          ),
+                        ),
+                      ),
+                      if (isHiddenFromGallery) ...[
+                        const SizedBox(width: 6),
+                        Container(
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: 6,
+                            vertical: 1.5,
+                          ),
+                          decoration: BoxDecoration(
+                            color: accent.withValues(alpha: 0.16),
+                            borderRadius: BorderRadius.circular(8),
+                          ),
+                          child: Row(
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              Icon(
+                                Icons.visibility_off_outlined,
+                                size: 11,
+                                color: accent,
+                              ),
+                              const SizedBox(width: 3),
+                              Text(
+                                '仅本App可见',
+                                style: TextStyle(
+                                  fontSize: 10.5,
+                                  fontWeight: FontWeight.w600,
+                                  color: accent,
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                      ],
+                    ],
                   ),
                   const SizedBox(height: 2),
                   Text(
@@ -411,6 +535,7 @@ class FolderListTile extends StatelessWidget {
               ),
             ),
             PopupMenuButton<String>(
+              key: ValueKey('folder_menu_${folder.path}'),
               tooltip: '文件夹操作',
               color: tokens.cardBackground,
               shape: RoundedRectangleBorder(
@@ -429,10 +554,12 @@ class FolderListTile extends StatelessWidget {
                     onPlayAll();
                   case 'select':
                     onBatchSelect();
+                  case 'toggle_hide':
+                    onToggleHideFromGallery?.call();
                 }
               },
-              itemBuilder: (_) => const [
-                PopupMenuItem(
+              itemBuilder: (_) => [
+                const PopupMenuItem(
                   value: 'open',
                   child: Row(
                     children: [
@@ -442,7 +569,7 @@ class FolderListTile extends StatelessWidget {
                     ],
                   ),
                 ),
-                PopupMenuItem(
+                const PopupMenuItem(
                   value: 'play',
                   child: Row(
                     children: [
@@ -452,7 +579,7 @@ class FolderListTile extends StatelessWidget {
                     ],
                   ),
                 ),
-                PopupMenuItem(
+                const PopupMenuItem(
                   value: 'select',
                   child: Row(
                     children: [
@@ -462,6 +589,27 @@ class FolderListTile extends StatelessWidget {
                     ],
                   ),
                 ),
+                if (onToggleHideFromGallery != null)
+                  PopupMenuItem(
+                    value: 'toggle_hide',
+                    child: Row(
+                      children: [
+                        Icon(
+                          isHiddenFromGallery
+                              ? Icons.visibility_outlined
+                              : Icons.visibility_off_outlined,
+                          size: 18,
+                          color: accent,
+                        ),
+                        const SizedBox(width: 10),
+                        Text(
+                          isHiddenFromGallery
+                              ? '取消隐藏（恢复相册可见）'
+                              : '锁定隐藏（仅本 App 可见）',
+                        ),
+                      ],
+                    ),
+                  ),
               ],
             ),
           ],

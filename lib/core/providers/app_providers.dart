@@ -1,6 +1,8 @@
 import 'dart:async';
 import 'dart:convert';
 
+import 'package:flutter/foundation.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -131,6 +133,216 @@ extension LibraryBrowseModeX on LibraryBrowseMode {
       };
 }
 
+/// Content source filtering mode for the vertical swipe Feed tab.
+enum FeedSourceMode {
+  all,
+  localOnly,
+  networkOnly,
+  customSources,
+}
+
+extension FeedSourceModeX on FeedSourceMode {
+  String get label => switch (this) {
+        FeedSourceMode.all => '全部视频',
+        FeedSourceMode.localOnly => '仅本地库',
+        FeedSourceMode.networkOnly => '仅网络库',
+        FeedSourceMode.customSources => '自定义数据源',
+      };
+
+  String get description => switch (this) {
+        FeedSourceMode.all => '混合刷取本地库与网络库的全部视频',
+        FeedSourceMode.localOnly => '仅刷取本机与本地目录中的视频',
+        FeedSourceMode.networkOnly => '仅刷取 SMB / WebDAV / 网络订阅源中的视频',
+        FeedSourceMode.customSources => '仅刷取已勾选的具体数据源',
+      };
+}
+
+/// Normalizes a local folder path for consistent hidden-folder comparisons.
+String normalizeHiddenFolderPath(String raw) {
+  final slash = raw.replaceAll('\\', '/').trim();
+  if (slash == '/') return '/';
+  return slash.replaceAll(RegExp(r'/+$'), '');
+}
+
+/// Error code returned when Android 11+ `MANAGE_EXTERNAL_STORAGE` is required
+/// to automatically create/delete `.nomedia` files in shared storage folders.
+const String kNeedAllFilesAccessErrorCode = 'NEED_ALL_FILES_ACCESS';
+
+/// Result returned when hiding or revealing a local folder from the system gallery.
+class FolderVisibilityStatus {
+  const FolderVisibilityStatus({
+    required this.ok,
+    this.errorCode = '',
+    this.message = '',
+    this.resolvedPath = '',
+    this.needsPermission = false,
+  });
+
+  final bool ok;
+  final String errorCode;
+  final String message;
+  final String resolvedPath;
+  final bool needsPermission;
+
+  bool get requiresAllFilesAccess =>
+      errorCode == kNeedAllFilesAccessErrorCode || needsPermission;
+}
+
+/// Web-safe service bridging `.nomedia` folder hiding and hidden-folder scanning
+/// to Android's `dev.aixplayer.app/local_media` MethodChannel.
+class FolderVisibilityService {
+  const FolderVisibilityService();
+
+  static const MethodChannel _channel =
+      MethodChannel('dev.aixplayer.app/local_media');
+
+  bool get _isAndroid =>
+      !kIsWeb && defaultTargetPlatform == TargetPlatform.android;
+
+  Future<bool> hasAllFilesAccess() async {
+    if (kIsWeb) return false;
+    if (!_isAndroid) return true;
+    try {
+      final granted = await _channel.invokeMethod<bool>('hasAllFilesAccess');
+      return granted ?? true;
+    } on MissingPluginException {
+      return true;
+    } on PlatformException {
+      return false;
+    }
+  }
+
+  Future<bool> requestAllFilesAccess() async {
+    if (kIsWeb) return false;
+    if (!_isAndroid) return true;
+    try {
+      final granted =
+          await _channel.invokeMethod<bool>('requestAllFilesAccess');
+      return granted ?? false;
+    } on MissingPluginException {
+      return true;
+    } on PlatformException {
+      return false;
+    }
+  }
+
+  Future<FolderVisibilityStatus> setFolderHiddenFromGallery({
+    required String folderPath,
+    required bool hidden,
+  }) async {
+    final normalized = normalizeHiddenFolderPath(folderPath);
+    if (normalized.isEmpty) {
+      return const FolderVisibilityStatus(
+        ok: false,
+        errorCode: 'INVALID_PATH',
+        message: '无效的文件夹路径',
+      );
+    }
+    if (kIsWeb) {
+      return FolderVisibilityStatus(
+        ok: false,
+        resolvedPath: normalized,
+        message: 'Web 预览模式不支持操作本机系统相册可见性',
+      );
+    }
+    if (!_isAndroid) {
+      return FolderVisibilityStatus(
+        ok: true,
+        resolvedPath: normalized,
+        message: hidden ? '已标记为隐藏（非 Android 平台模拟成功）' : '已取消隐藏',
+      );
+    }
+    try {
+      final raw = await _channel.invokeMapMethod<String, dynamic>(
+        'setFolderHiddenFromGallery',
+        {'folderPath': normalized, 'hidden': hidden},
+      );
+      if (raw == null) {
+        return FolderVisibilityStatus(
+          ok: false,
+          resolvedPath: normalized,
+          message: '原生通道未返回结果',
+        );
+      }
+      return FolderVisibilityStatus(
+        ok: raw['ok'] == true,
+        errorCode: (raw['errorCode'] ?? '').toString(),
+        message: (raw['message'] ?? '').toString(),
+        resolvedPath: normalizeHiddenFolderPath(
+          (raw['resolvedPath'] ?? normalized).toString(),
+        ),
+        needsPermission: raw['needsPermission'] == true,
+      );
+    } on MissingPluginException {
+      return FolderVisibilityStatus(
+        ok: true,
+        resolvedPath: normalized,
+        message: hidden ? '已记录隐藏目录' : '已取消隐藏目录',
+      );
+    } on PlatformException catch (e) {
+      return FolderVisibilityStatus(
+        ok: false,
+        errorCode: e.code,
+        resolvedPath: normalized,
+        needsPermission: true,
+        message: e.message ?? '无法修改文件夹隐藏状态',
+      );
+    }
+  }
+
+  Future<List<MediaItem>> scanHiddenFolderVideos({
+    required String sourceId,
+    required String folderPath,
+  }) async {
+    final normalized = normalizeHiddenFolderPath(folderPath);
+    if (normalized.isEmpty || !_isAndroid) return const [];
+    try {
+      final rawList = await _channel.invokeListMethod<Map<dynamic, dynamic>>(
+        'scanHiddenFolderVideos',
+        {'folderPath': normalized},
+      );
+      if (rawList == null || rawList.isEmpty) return const [];
+      return rawList.map((entry) {
+        final rel = (entry['relativePath'] ?? '').toString();
+        final uri = (entry['uri'] ?? '').toString();
+        final title = (entry['title'] ?? 'Video').toString();
+        final sizeBytes = (entry['sizeBytes'] as num?)?.toInt() ?? 0;
+        final durationMs = (entry['durationMs'] as num?)?.toInt() ?? 0;
+        final updatedAtMs = (entry['updatedAtMs'] as num?)?.toInt() ?? 0;
+        return MediaItem(
+          id: computeMediaId(sourceId, rel.isNotEmpty ? rel : uri),
+          sourceId: sourceId,
+          sourceType: MediaSourceType.local,
+          relativePath: rel,
+          title: title,
+          uri: uri,
+          sizeBytes: sizeBytes,
+          durationMs: durationMs,
+          updatedAt: updatedAtMs > 0
+              ? DateTime.fromMillisecondsSinceEpoch(updatedAtMs)
+              : null,
+        );
+      }).toList(growable: false);
+    } on MissingPluginException {
+      return const [];
+    } on PlatformException {
+      return const [];
+    }
+  }
+
+  Future<bool> openAppSettings() async {
+    if (!_isAndroid) return false;
+    try {
+      final ok = await _channel.invokeMethod<bool>('openAppSettings');
+      return ok ?? false;
+    } on MissingPluginException {
+      return false;
+    } on PlatformException {
+      return false;
+    }
+  }
+}
+
 /// Global settings for WebDAV & M3U/JSON remote feed subscriptions.
 class NetworkFeedSettings {
   const NetworkFeedSettings({
@@ -220,6 +432,9 @@ class AppPreferences {
     this.localBrowseMode = LibraryBrowseMode.folder,
     this.networkBrowseMode = LibraryBrowseMode.grid2,
     this.networkFeedSettings = const NetworkFeedSettings(),
+    this.hiddenFolderPaths = const [],
+    this.feedSourceMode = FeedSourceMode.all,
+    this.feedSelectedSourceIds = const [],
   });
 
   final DeleteBehavior deleteBehavior;
@@ -256,9 +471,23 @@ class AppPreferences {
   final LibraryBrowseMode localBrowseMode;
   final LibraryBrowseMode networkBrowseMode;
   final NetworkFeedSettings networkFeedSettings;
+  final List<String> hiddenFolderPaths;
+  final FeedSourceMode feedSourceMode;
+  final List<String> feedSelectedSourceIds;
 
   TagTaxonomy get effectiveTagTaxonomy =>
       tagTaxonomy ?? TagTaxonomy.defaultPreset();
+
+  bool isFolderHidden(String folderPath) {
+    final target = normalizeHiddenFolderPath(folderPath).toLowerCase();
+    if (target.isEmpty) return false;
+    for (final path in hiddenFolderPaths) {
+      if (normalizeHiddenFolderPath(path).toLowerCase() == target) {
+        return true;
+      }
+    }
+    return false;
+  }
 
   AppPreferences copyWith({
     DeleteBehavior? deleteBehavior,
@@ -290,6 +519,9 @@ class AppPreferences {
     LibraryBrowseMode? localBrowseMode,
     LibraryBrowseMode? networkBrowseMode,
     NetworkFeedSettings? networkFeedSettings,
+    List<String>? hiddenFolderPaths,
+    FeedSourceMode? feedSourceMode,
+    List<String>? feedSelectedSourceIds,
   }) {
     return AppPreferences(
       deleteBehavior: deleteBehavior ?? this.deleteBehavior,
@@ -328,6 +560,10 @@ class AppPreferences {
       localBrowseMode: localBrowseMode ?? this.localBrowseMode,
       networkBrowseMode: networkBrowseMode ?? this.networkBrowseMode,
       networkFeedSettings: networkFeedSettings ?? this.networkFeedSettings,
+      hiddenFolderPaths: hiddenFolderPaths ?? this.hiddenFolderPaths,
+      feedSourceMode: feedSourceMode ?? this.feedSourceMode,
+      feedSelectedSourceIds:
+          feedSelectedSourceIds ?? this.feedSelectedSourceIds,
     );
   }
 }
@@ -376,7 +612,26 @@ Future<AppPreferences> loadPersistedAppPreferences(
     final savedLocalBrowse = await vault.readAppPref('local_browse_mode');
     final savedNetworkBrowse = await vault.readAppPref('network_browse_mode');
     final savedFeedSettings = await vault.readAppPref('network_feed_settings');
+    final savedHiddenFolders = await vault.readAppPref('hidden_folder_paths');
+    final savedFeedSourceMode = await vault.readAppPref('feed_source_mode');
+    final savedFeedSourceIds =
+        await vault.readAppPref('feed_selected_source_ids');
     final hasPin = await vault.hasPin();
+
+    List<String> parseStringList(String? raw) {
+      if (raw == null || raw.trim().isEmpty) return const [];
+      try {
+        final decoded = jsonDecode(raw);
+        if (decoded is! List) return const [];
+        return List<String>.unmodifiable(
+          decoded
+              .map((e) => e.toString().trim())
+              .where((e) => e.isNotEmpty),
+        );
+      } catch (_) {
+        return const [];
+      }
+    }
 
     AppThemePreset? parsedTheme;
     if (savedTheme != null) {
@@ -489,6 +744,12 @@ Future<AppPreferences> loadPersistedAppPreferences(
           prefs.networkBrowseMode,
       networkFeedSettings:
           NetworkFeedSettings.fromJsonString(savedFeedSettings),
+      hiddenFolderPaths: parseStringList(savedHiddenFolders),
+      feedSourceMode: FeedSourceMode.values
+              .where((e) => e.name == savedFeedSourceMode)
+              .firstOrNull ??
+          prefs.feedSourceMode,
+      feedSelectedSourceIds: parseStringList(savedFeedSourceIds),
     );
   } catch (_) {
     // Safe no-op in headless widget tests without keystore channels.
@@ -819,6 +1080,59 @@ class AppPreferencesNotifier extends Notifier<AppPreferences> {
       _savePref('network_feed_settings', settings.toJsonString()),
     );
   }
+
+  void setHiddenFolderPaths(List<String> paths) {
+    final seen = <String>{};
+    final cleaned = <String>[];
+    for (final raw in paths) {
+      final norm = normalizeHiddenFolderPath(raw);
+      if (norm.isEmpty) continue;
+      if (seen.add(norm.toLowerCase())) {
+        cleaned.add(norm);
+      }
+    }
+    final next = List<String>.unmodifiable(cleaned);
+    state = state.copyWith(hiddenFolderPaths: next);
+    unawaited(_savePref('hidden_folder_paths', jsonEncode(next)));
+  }
+
+  void setFolderHidden(String folderPath, {required bool hidden}) {
+    final norm = normalizeHiddenFolderPath(folderPath);
+    if (norm.isEmpty) return;
+    final lower = norm.toLowerCase();
+    final current = state.hiddenFolderPaths
+        .where((p) => normalizeHiddenFolderPath(p).toLowerCase() != lower)
+        .toList();
+    if (hidden) {
+      current.add(norm);
+    }
+    setHiddenFolderPaths(current);
+  }
+
+  void setFeedSourceMode(FeedSourceMode mode) {
+    state = state.copyWith(feedSourceMode: mode);
+    unawaited(_savePref('feed_source_mode', mode.name));
+  }
+
+  void setFeedSelectedSourceIds(List<String> sourceIds) {
+    final cleaned = List<String>.unmodifiable(
+      sourceIds.map((e) => e.trim()).where((e) => e.isNotEmpty).toSet(),
+    );
+    state = state.copyWith(feedSelectedSourceIds: cleaned);
+    unawaited(_savePref('feed_selected_source_ids', jsonEncode(cleaned)));
+  }
+
+  void toggleFeedSelectedSourceId(String sourceId) {
+    final id = sourceId.trim();
+    if (id.isEmpty) return;
+    final next = state.feedSelectedSourceIds.toList();
+    if (next.contains(id)) {
+      next.remove(id);
+    } else {
+      next.add(id);
+    }
+    setFeedSelectedSourceIds(next);
+  }
 }
 
 /// Tracks which library tab (`1` = Local, `2` = Network) opened the feed so
@@ -899,6 +1213,10 @@ final privacyGuardProvider = Provider<PrivacyGuard>((ref) {
   return PrivacyGuard();
 });
 
+final folderVisibilityServiceProvider = Provider<FolderVisibilityService>((ref) {
+  return const FolderVisibilityService();
+});
+
 final videoEngineProvider = Provider<VideoEngine>((ref) {
   return const MediaKitVideoEngine();
 });
@@ -966,6 +1284,7 @@ final networkVideoCacheProvider = Provider<NetworkVideoCache>((ref) {
       updatedAt: DateTime.now(),
     );
     await repo.upsertDiscoveredItems([localItem]);
+    ref.read(localLibraryRevisionProvider.notifier).bump();
   };
   unawaited(
     cache.restorePersistedDownloads(
@@ -1038,4 +1357,20 @@ final appPreferencesProvider =
 
 final navigationTabProvider = NotifierProvider<NavigationTabNotifier, int>(
   NavigationTabNotifier.new,
+);
+
+/// Monotonic revision counter bumped whenever local media items change
+/// (e.g. foreground resume incremental scan, native MediaStore/FileObserver
+/// update, or completed browser download) so open local library views refresh
+/// silently without flashing a loading spinner.
+class LocalLibraryRevisionNotifier extends Notifier<int> {
+  @override
+  int build() => 0;
+
+  void bump() => state = state + 1;
+}
+
+final localLibraryRevisionProvider =
+    NotifierProvider<LocalLibraryRevisionNotifier, int>(
+  LocalLibraryRevisionNotifier.new,
 );

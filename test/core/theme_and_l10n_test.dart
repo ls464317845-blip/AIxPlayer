@@ -7,10 +7,15 @@ import 'package:aix_player/core/theme/app_themes.dart';
 
 void main() {
   group('AppThemePreset & buildAppTheme', () {
-    test('provides at least 4 themes including iOS presets and compact bottom bar', () {
-      expect(AppThemePreset.values.length, greaterThanOrEqualTo(4));
+    test('provides 10 curated themes including iOS and GitHub presets with compact bottom bar', () {
+      expect(AppThemePreset.values.length, 10);
       expect(AppThemePreset.values, contains(AppThemePreset.iosDark));
       expect(AppThemePreset.values, contains(AppThemePreset.iosLight));
+      expect(AppThemePreset.values, contains(AppThemePreset.catppuccinMocha));
+      expect(AppThemePreset.values, contains(AppThemePreset.tokyoNight));
+      expect(AppThemePreset.values, contains(AppThemePreset.nordFrost));
+      expect(AppThemePreset.values, contains(AppThemePreset.rosePineDawn));
+      expect(AppThemePreset.values, contains(AppThemePreset.everforestDark));
 
       for (final preset in AppThemePreset.values) {
         final theme = buildAppTheme(preset);
@@ -18,6 +23,7 @@ void main() {
         expect(theme.extension<AppThemeTokens>(), isNotNull);
       }
       expect(buildAppTheme(AppThemePreset.iosLight).brightness, Brightness.light);
+      expect(buildAppTheme(AppThemePreset.rosePineDawn).brightness, Brightness.light);
       expect(buildAppTheme(AppThemePreset.iosDark).brightness, Brightness.dark);
     });
   });

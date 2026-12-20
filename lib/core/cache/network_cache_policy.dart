@@ -1,3 +1,6 @@
+import 'dart:collection';
+import 'dart:math' as math;
+
 /// Strategy controlling when a streaming network (SMB) video is persisted to
 /// local `.nomedia` disk cache.
 enum NetworkCacheStrategy {
@@ -151,6 +154,8 @@ class NetworkCacheTaskInfo {
     this.triggerSource = CacheTriggerSource.auto,
     this.receivedBytes = 0,
     this.totalBytes = 0,
+    this.speedBytesPerSec = 0,
+    this.segmentProgress = const [],
     this.errorMessage,
     this.createdAt,
     this.updatedAt,
@@ -164,6 +169,8 @@ class NetworkCacheTaskInfo {
   final CacheTriggerSource triggerSource;
   final int receivedBytes;
   final int totalBytes;
+  final double speedBytesPerSec;
+  final List<double> segmentProgress;
   final String? errorMessage;
   final DateTime? createdAt;
   final DateTime? updatedAt;
@@ -184,6 +191,8 @@ class NetworkCacheTaskInfo {
     CacheTriggerSource? triggerSource,
     int? receivedBytes,
     int? totalBytes,
+    double? speedBytesPerSec,
+    List<double>? segmentProgress,
     String? errorMessage,
     DateTime? createdAt,
     DateTime? updatedAt,
@@ -197,6 +206,8 @@ class NetworkCacheTaskInfo {
       triggerSource: triggerSource ?? this.triggerSource,
       receivedBytes: receivedBytes ?? this.receivedBytes,
       totalBytes: totalBytes ?? this.totalBytes,
+      speedBytesPerSec: speedBytesPerSec ?? this.speedBytesPerSec,
+      segmentProgress: segmentProgress ?? this.segmentProgress,
       errorMessage: errorMessage ?? this.errorMessage,
       createdAt: createdAt ?? this.createdAt,
       updatedAt: updatedAt ?? this.updatedAt,
@@ -204,4 +215,83 @@ class NetworkCacheTaskInfo {
       isLocalDownload: isLocalDownload ?? this.isLocalDownload,
     );
   }
+}
+
+/// Real-time progress snapshot emitted by multi-threaded downloaders.
+class DownloadProgressSnapshot {
+  const DownloadProgressSnapshot({
+    required this.receivedBytes,
+    required this.totalBytes,
+    this.speedBytesPerSec = 0,
+    this.segmentProgress = const [],
+  });
+
+  final int receivedBytes;
+  final int totalBytes;
+  final double speedBytesPerSec;
+  final List<double> segmentProgress;
+}
+
+/// Sliding-window throughput estimator (bytes/sec) with light EMA smoothing.
+class DownloadSpeedTracker {
+  DownloadSpeedTracker({this.windowMs = 2000});
+
+  final int windowMs;
+  final Queue<({int timeMs, int bytes})> _samples =
+      Queue<({int timeMs, int bytes})>();
+  int _windowBytes = 0;
+  double _smoothedBps = 0;
+
+  double record(int deltaBytes, {int? nowMs}) {
+    final ts = nowMs ?? DateTime.now().millisecondsSinceEpoch;
+    if (deltaBytes > 0) {
+      _samples.addLast((timeMs: ts, bytes: deltaBytes));
+      _windowBytes += deltaBytes;
+    }
+    final cutoff = ts - windowMs;
+    while (_samples.isNotEmpty && _samples.first.timeMs < cutoff) {
+      _windowBytes -= _samples.removeFirst().bytes;
+    }
+    if (_samples.isEmpty || _windowBytes <= 0) {
+      _smoothedBps = 0;
+      return 0;
+    }
+    final spanMs = math.max(250, ts - _samples.first.timeMs);
+    final instant = _windowBytes * 1000.0 / spanMs;
+    _smoothedBps = _smoothedBps <= 0
+        ? instant
+        : (_smoothedBps * 0.65 + instant * 0.35);
+    return _smoothedBps;
+  }
+
+  double currentSpeed({int? nowMs}) => record(0, nowMs: nowMs);
+
+  void reset() {
+    _samples.clear();
+    _windowBytes = 0;
+    _smoothedBps = 0;
+  }
+}
+
+/// Maps discrete segment completion ([completedIndices] out of [totalSegments])
+/// into a fixed-size visual progress array (`0.0..1.0` per bucket).
+List<double> buildBucketedSegmentProgress({
+  required Set<int> completedIndices,
+  required int totalSegments,
+  int maxBuckets = 20,
+}) {
+  if (totalSegments <= 0) return const [];
+  final bucketCount = math.min(totalSegments, maxBuckets);
+  final out = List<double>.filled(bucketCount, 0.0, growable: false);
+  for (var b = 0; b < bucketCount; b++) {
+    final start = (b * totalSegments) ~/ bucketCount;
+    final end = math.max(start + 1, ((b + 1) * totalSegments) ~/ bucketCount);
+    var done = 0;
+    for (var i = start; i < end && i < totalSegments; i++) {
+      if (completedIndices.contains(i)) done++;
+    }
+    final span = math.max(1, math.min(end, totalSegments) - start);
+    out[b] = (done / span).clamp(0.0, 1.0);
+  }
+  return out;
 }

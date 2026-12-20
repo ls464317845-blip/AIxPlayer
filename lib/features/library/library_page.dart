@@ -6,6 +6,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:path/path.dart' as p;
 
 import '../../core/cache/network_cache_policy.dart';
+import '../../core/config/pro_features.dart';
 import '../../core/l10n/app_localizations.dart';
 import '../../core/layout/responsive_layout.dart';
 import '../../core/models/media_item.dart';
@@ -18,6 +19,7 @@ import '../../core/thumbnails/local_thumbnail_image.dart';
 import '../../core/thumbnails/thumbnail_service.dart';
 import '../../core/ui/quick_snackbar.dart';
 import '../feed/feed_controller.dart';
+import '../feed/standalone_player_page.dart';
 import 'ai_search_sheet.dart';
 import 'cache_tasks_page.dart';
 import 'tag_category_manager_page.dart';
@@ -109,8 +111,10 @@ class _LibraryPageState extends ConsumerState<LibraryPage> {
       _items.isNotEmpty &&
       _items.every((item) => _selectedItemIds.contains(item.id));
 
-  Future<void> _loadData() async {
-    setState(() => _loading = true);
+  Future<void> _loadData({bool silent = false}) async {
+    if (!silent) {
+      setState(() => _loading = true);
+    }
     final repo = ref.read(mediaStatsRepositoryProvider);
     var allSources = await repo.getSources();
 
@@ -704,7 +708,25 @@ class _LibraryPageState extends ConsumerState<LibraryPage> {
     try {
       final source =
           await ref.read(mediaSourceRegistryProvider).getOrCreate(config);
-      final discovered = await source.scanMedia();
+      final discovered = <MediaItem>[...await source.scanMedia()];
+      if (config.type == MediaSourceType.local) {
+        final hiddenPaths = ref.read(appPreferencesProvider).hiddenFolderPaths;
+        if (hiddenPaths.isNotEmpty) {
+          final seenUris = <String>{for (final item in discovered) item.uri};
+          final visibilityService = ref.read(folderVisibilityServiceProvider);
+          for (final hiddenPath in hiddenPaths) {
+            final hiddenItems = await visibilityService.scanHiddenFolderVideos(
+              sourceId: config.id,
+              folderPath: hiddenPath,
+            );
+            for (final item in hiddenItems) {
+              if (seenUris.add(item.uri)) {
+                discovered.add(item);
+              }
+            }
+          }
+        }
+      }
       await ref
           .read(mediaStatsRepositoryProvider)
           .upsertDiscoveredItems(discovered);
@@ -714,6 +736,147 @@ class _LibraryPageState extends ConsumerState<LibraryPage> {
       _showSnack('扫描失败：$e');
     } finally {
       await _loadData();
+    }
+  }
+
+  Future<bool> _ensureAllFilesAccessWithPrompt(
+    FolderVisibilityService service,
+  ) async {
+    final goGrant = await showDialog<bool>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        title: const Text('开启「所有文件访问权限」'),
+        content: const Text(
+          '首次隐藏文件夹需要开启「所有文件访问权限」，仅需开启一次，之后即可一键自动隐藏/恢复任意文件夹。',
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.of(ctx).pop(false),
+            child: const Text('取消'),
+          ),
+          FilledButton(
+            onPressed: () => Navigator.of(ctx).pop(true),
+            child: const Text('去开启'),
+          ),
+        ],
+      ),
+    );
+    if (goGrant != true || !mounted) return false;
+    final granted = await service.requestAllFilesAccess();
+    if (!mounted) return false;
+    if (!granted) {
+      _showSnack('未开启「所有文件访问权限」，已取消隐藏');
+    }
+    return granted;
+  }
+
+  Future<void> _toggleFolderHideFromGallery(
+    FolderNodeEntry folder,
+    String folderAbsPath,
+    bool currentlyHidden,
+  ) async {
+    final service = ref.read(folderVisibilityServiceProvider);
+    final nextHidden = !currentlyHidden;
+
+    if (!await service.hasAllFilesAccess()) {
+      if (!mounted) return;
+      final granted = await _ensureAllFilesAccessWithPrompt(service);
+      if (!granted || !mounted) return;
+    }
+
+    var res = await service.setFolderHiddenFromGallery(
+      folderPath: folderAbsPath,
+      hidden: nextHidden,
+    );
+    if (!mounted) return;
+
+    if (!res.ok && res.errorCode == kNeedAllFilesAccessErrorCode) {
+      final granted = await _ensureAllFilesAccessWithPrompt(service);
+      if (!granted || !mounted) return;
+      res = await service.setFolderHiddenFromGallery(
+        folderPath: folderAbsPath,
+        hidden: nextHidden,
+      );
+      if (!mounted) return;
+    }
+
+    if (!res.ok) {
+      _showSnack(res.message.isNotEmpty ? res.message : '切换文件夹可见性失败');
+      return;
+    }
+
+    final targetPath =
+        res.resolvedPath.isNotEmpty ? res.resolvedPath : folderAbsPath;
+    ref
+        .read(appPreferencesProvider.notifier)
+        .setFolderHidden(targetPath, hidden: nextHidden);
+
+    if (nextHidden) {
+      final sourceId = folder.recursiveItems.firstOrNull?.sourceId ??
+          kDefaultDeviceMediaSourceId;
+      final hiddenItems = await service.scanHiddenFolderVideos(
+        sourceId: sourceId,
+        folderPath: targetPath,
+      );
+      if (hiddenItems.isNotEmpty) {
+        await ref
+            .read(mediaStatsRepositoryProvider)
+            .upsertDiscoveredItems(hiddenItems);
+      }
+      _showSnack('已锁定隐藏「${folder.name}」（仅本 App 可见）');
+    } else {
+      _showSnack('已取消隐藏「${folder.name}」（已通知系统相册重新扫描）');
+    }
+    await _loadData(silent: true);
+  }
+
+  Future<void> _handlePullToRefresh() async {
+    if (widget.scope == LibraryScope.local) {
+      if (_selectedSourceId != null) {
+        final selected = _sources
+            .where((s) => s.id == _selectedSourceId)
+            .firstOrNull;
+        if (selected != null) {
+          await _scanSource(selected);
+          return;
+        }
+      }
+      final result = await ref
+          .read(feedControllerProvider.notifier)
+          .syncLocalMediaIncremental(force: true);
+      await _loadData(silent: true);
+      if (!mounted) return;
+      if (result.addedCount > 0) {
+        _showSnack('已刷新，新发现 ${result.addedCount} 个本地视频');
+      } else {
+        _showSnack('本地媒体库已是最新（共 ${result.discoveredCount} 个视频）');
+      }
+      return;
+    }
+
+    final targets = _selectedSourceId != null
+        ? _sources.where((s) => s.id == _selectedSourceId).toList()
+        : _sources;
+    if (targets.isEmpty) {
+      await _loadData(silent: true);
+      return;
+    }
+    var totalDiscovered = 0;
+    for (final config in targets) {
+      try {
+        final source =
+            await ref.read(mediaSourceRegistryProvider).getOrCreate(config);
+        final discovered = await source.scanMedia();
+        totalDiscovered += discovered.length;
+        await ref
+            .read(mediaStatsRepositoryProvider)
+            .upsertDiscoveredItems(discovered);
+      } catch (_) {}
+    }
+    await ref.read(feedControllerProvider.notifier).reloadFromRepository();
+    await _loadData(silent: true);
+    if (mounted) {
+      _showSnack('网络库已刷新（共 $totalDiscovered 个视频）');
     }
   }
 
@@ -891,12 +1054,13 @@ class _LibraryPageState extends ConsumerState<LibraryPage> {
 
   void _openQueueInFeed(List<MediaItem> queue, int index) {
     if (_filter == _LibraryFilter.trashed || queue.isEmpty) return;
-    ref
-        .read(feedControllerProvider.notifier)
-        .setQueue(queue, initialIndex: index.clamp(0, queue.length - 1));
-    ref
-        .read(navigationTabProvider.notifier)
-        .openFeedFromTab(1);
+    unawaited(
+      StandaloneVideoPlayerPage.open(
+        context,
+        items: queue,
+        initialIndex: index.clamp(0, queue.length - 1),
+      ),
+    );
   }
 
   void _navigateUpFolder() {
@@ -1613,6 +1777,13 @@ class _LibraryPageState extends ConsumerState<LibraryPage> {
 
   @override
   Widget build(BuildContext context) {
+    if (widget.scope == LibraryScope.local) {
+      ref.listen<int>(localLibraryRevisionProvider, (_, _) {
+        if (mounted) {
+          unawaited(_loadData(silent: true));
+        }
+      });
+    }
     final l10n = AppLocalizations.of(context);
     final tokens = AppThemeTokens.of(context);
     final accent = Theme.of(context).colorScheme.primary;
@@ -1624,6 +1795,8 @@ class _LibraryPageState extends ConsumerState<LibraryPage> {
         (hasTagsBar ? 38.0 : 0.0);
 
     final prefs = ref.watch(appPreferencesProvider);
+    final canUseFolderLock =
+        ref.watch(proEntitlementProvider).canUseFolderLock;
     final browseMode = widget.scope == LibraryScope.local
         ? prefs.localBrowseMode
         : prefs.networkBrowseMode;
@@ -1656,8 +1829,12 @@ class _LibraryPageState extends ConsumerState<LibraryPage> {
       body: LayoutBuilder(
         builder: (context, constraints) {
           final cols = _columnsForWidth(constraints.maxWidth);
-          return CustomScrollView(
-            slivers: [
+          return RefreshIndicator(
+            key: const Key('library_refresh_indicator'),
+            onRefresh: _handlePullToRefresh,
+            child: CustomScrollView(
+              physics: const AlwaysScrollableScrollPhysics(),
+              slivers: [
               SliverAppBar(
                 floating: true,
                 snap: true,
@@ -2189,6 +2366,14 @@ class _LibraryPageState extends ConsumerState<LibraryPage> {
                       ),
                       itemBuilder: (context, index) {
                         final folder = slice.folders[index];
+                        final allowFolderLock =
+                            widget.scope == LibraryScope.local &&
+                                canUseFolderLock;
+                        final folderAbsPath = allowFolderLock
+                            ? resolveLocalFolderAbsolutePath(folder, _sources)
+                            : '';
+                        final isHidden = allowFolderLock &&
+                            prefs.isFolderHidden(folderAbsPath);
                         return FolderListTile(
                           key: ValueKey('folder_${folder.path}'),
                           folder: folder,
@@ -2206,6 +2391,14 @@ class _LibraryPageState extends ConsumerState<LibraryPage> {
                                 );
                             });
                           },
+                          isHiddenFromGallery: isHidden,
+                          onToggleHideFromGallery: allowFolderLock
+                              ? () => _toggleFolderHideFromGallery(
+                                    folder,
+                                    folderAbsPath,
+                                    isHidden,
+                                  )
+                              : null,
                         );
                       },
                     ),
@@ -2318,6 +2511,7 @@ class _LibraryPageState extends ConsumerState<LibraryPage> {
                   ),
                 ),
             ],
+          ),
           );
         },
       ),
