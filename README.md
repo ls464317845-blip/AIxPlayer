@@ -186,7 +186,7 @@
 ## 下载安装与自动发版
 
 - GitHub Releases：[最新版本下载](https://github.com/youppos/AIxPlayer/releases/latest)（`AIxPlayer-v*-arm64-v8a.apk`，Android 7.0+）
-- 国内直连（蓝奏云）：[v0.1.2 APK](https://wwauh.lanzouu.com/iap6B4k188na)（提取码：`1wmp`）
+- 国内直连：如需网盘分流，请加入上方 QQ 群（`1080525648`）获取群文件最新版。
 - 自动发版：推送 `v*` 标签后由 [.github/workflows/build-apk.yml](.github/workflows/build-apk.yml) 自动执行代码生成、静态分析、单元测试、正式签名构建与 SHA-256 发布。
 
 ## Star 与下载量趋势

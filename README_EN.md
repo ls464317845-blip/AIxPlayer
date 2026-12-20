@@ -166,7 +166,7 @@
 ## Download & Releases
 
 - GitHub Releases: [Latest version](https://github.com/youppos/AIxPlayer/releases/latest) (`AIxPlayer-v*-arm64-v8a.apk`, Android 7.0+)
-- China mirror (Lanzou Cloud): [v0.1.2 APK](https://wwauh.lanzouu.com/iap6B4k188na) (access code: `1wmp`)
+- China mirror: Join the QQ group (`1080525648`) above for the latest APK in group files.
 - Automated builds: pushing a `v*` tag triggers [.github/workflows/build-apk.yml](.github/workflows/build-apk.yml) for code generation, analysis, tests, signed Release build, and SHA-256 checksums.
 
 ## Local Development
