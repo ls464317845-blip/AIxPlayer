@@ -54,3 +54,6 @@ app.*.map.json
 /android/keystore/
 *.jks
 *.keystore
+
+# Local Ed25519 license signing private key (never commit)
+/.keys/

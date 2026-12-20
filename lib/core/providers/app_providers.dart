@@ -12,6 +12,7 @@ import '../ai/local_llm_client.dart';
 import '../cache/network_cache_policy.dart';
 import '../cache/network_video_cache.dart';
 import '../config/pro_features.dart';
+import '../config/pro_license.dart';
 import '../database/database_factory.dart';
 import '../metadata/hybrid_metadata_service.dart';
 import '../metadata/tmdb_scraper_client.dart';
@@ -438,6 +439,7 @@ class AppPreferences {
     this.feedSelectedSourceIds = const [],
     this.dailyDownloadDate = '',
     this.dailyDownloadCount = 0,
+    this.verifiedProLicense,
   });
 
   final DeleteBehavior deleteBehavior;
@@ -479,6 +481,7 @@ class AppPreferences {
   final List<String> feedSelectedSourceIds;
   final String dailyDownloadDate;
   final int dailyDownloadCount;
+  final VerifiedProLicense? verifiedProLicense;
 
   /// Number of browser/stream downloads already started on [date] (defaults to today).
   int downloadsUsedOn([DateTime? date]) {
@@ -535,6 +538,8 @@ class AppPreferences {
     List<String>? feedSelectedSourceIds,
     String? dailyDownloadDate,
     int? dailyDownloadCount,
+    VerifiedProLicense? verifiedProLicense,
+    bool clearVerifiedProLicense = false,
   }) {
     return AppPreferences(
       deleteBehavior: deleteBehavior ?? this.deleteBehavior,
@@ -579,6 +584,9 @@ class AppPreferences {
           feedSelectedSourceIds ?? this.feedSelectedSourceIds,
       dailyDownloadDate: dailyDownloadDate ?? this.dailyDownloadDate,
       dailyDownloadCount: dailyDownloadCount ?? this.dailyDownloadCount,
+      verifiedProLicense: clearVerifiedProLicense
+          ? null
+          : (verifiedProLicense ?? this.verifiedProLicense),
     );
   }
 }
@@ -635,6 +643,11 @@ Future<AppPreferences> loadPersistedAppPreferences(
         await vault.readAppPref('daily_download_date');
     final savedDailyDownloadCount =
         await vault.readAppPref('daily_download_count');
+    final savedLicenseKey = await vault.readAppPref('pro_license_key');
+    final verifiedLicense = (savedLicenseKey != null &&
+            savedLicenseKey.trim().isNotEmpty)
+        ? await ProLicenseVerifier.verify(savedLicenseKey)
+        : null;
     final hasPin = await vault.hasPin();
 
     List<String> parseStringList(String? raw) {
@@ -771,6 +784,7 @@ Future<AppPreferences> loadPersistedAppPreferences(
       feedSelectedSourceIds: parseStringList(savedFeedSourceIds),
       dailyDownloadDate: savedDailyDownloadDate ?? '',
       dailyDownloadCount: int.tryParse(savedDailyDownloadCount ?? '') ?? 0,
+      verifiedProLicense: verifiedLicense,
     );
   } catch (_) {
     // Safe no-op in headless widget tests without keystore channels.
@@ -1141,6 +1155,21 @@ class AppPreferencesNotifier extends Notifier<AppPreferences> {
     );
     unawaited(_savePref('daily_download_date', todayKey));
     unawaited(_savePref('daily_download_count', nextCount.toString()));
+  }
+
+  /// Verifies [rawLicenseKey] offline using Ed25519 and persists it on success.
+  Future<VerifiedProLicense?> activateProLicense(String rawLicenseKey) async {
+    final verified = await ProLicenseVerifier.verify(rawLicenseKey);
+    if (verified == null) return null;
+    state = state.copyWith(verifiedProLicense: verified);
+    await _savePref('pro_license_key', verified.rawKey);
+    return verified;
+  }
+
+  /// Removes any saved offline Pro license key.
+  Future<void> clearProLicense() async {
+    state = state.copyWith(clearVerifiedProLicense: true);
+    await _savePref('pro_license_key', '');
   }
 
   void setFeedSourceMode(FeedSourceMode mode) {

@@ -180,7 +180,7 @@ class _ViewingStatsPageState extends ConsumerState<ViewingStatsPage> {
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text('观影偏好与时长报告'),
+        title: const Text('观影偏好与统计报告'),
       ),
       body: _loading
           ? const Center(child: CircularProgressIndicator())

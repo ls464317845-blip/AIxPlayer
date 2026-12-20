@@ -3,8 +3,10 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../providers/app_providers.dart';
 import '../theme/app_themes.dart';
 import '../ui/quick_snackbar.dart';
+import 'pro_license.dart';
 
 /// Master compile-time flag to enable Pro-only features in release builds
 /// (`--dart-define=ENABLE_PRO_FEATURES=true` or via `.env.local`).
@@ -144,9 +146,20 @@ class ProEntitlement {
 }
 
 /// Global provider for checking Pro feature access across the UI.
-final proEntitlementProvider = Provider<ProEntitlement>(
-  (ref) => ProEntitlement.fromBuildConfig(),
-);
+///
+/// Automatically unlocks full Pro features when:
+/// - running in Debug mode (`kDebugMode`),
+/// - opted in via `--dart-define=ENABLE_PRO_FEATURES=true`, OR
+/// - the user has activated a valid offline Ed25519 Pro license key.
+final proEntitlementProvider = Provider<ProEntitlement>((ref) {
+  final license = ref.watch(
+    appPreferencesProvider.select((p) => p.verifiedProLicense),
+  );
+  if (license != null) {
+    return const ProEntitlement.pro();
+  }
+  return ProEntitlement.fromBuildConfig();
+});
 
 /// Standard compact badge marking a Pro-only entry inside Settings / Menus.
 class ProBadge extends StatelessWidget {
@@ -226,6 +239,13 @@ Future<void> showProFeatureDialog(
       actions: [
         TextButton(
           onPressed: () {
+            Navigator.of(ctx).pop();
+            showProActivationDialog(context);
+          },
+          child: const Text('输入激活码'),
+        ),
+        TextButton(
+          onPressed: () {
             Clipboard.setData(const ClipboardData(text: kCommunityQqGroup));
             Navigator.of(ctx).pop();
             if (messenger != null) {
@@ -244,4 +264,137 @@ Future<void> showProFeatureDialog(
       ],
     ),
   );
+}
+
+/// Opens a standalone dialog where users can enter and verify an offline
+/// Ed25519 Pro license key (`AIX-...`).
+Future<VerifiedProLicense?> showProActivationDialog(BuildContext context) {
+  return showDialog<VerifiedProLicense>(
+    context: context,
+    builder: (_) => const _ProActivationDialog(),
+  );
+}
+
+class _ProActivationDialog extends ConsumerStatefulWidget {
+  const _ProActivationDialog();
+
+  @override
+  ConsumerState<_ProActivationDialog> createState() =>
+      _ProActivationDialogState();
+}
+
+class _ProActivationDialogState extends ConsumerState<_ProActivationDialog> {
+  final TextEditingController _ctrl = TextEditingController();
+  bool _verifying = false;
+  String? _error;
+
+  @override
+  void dispose() {
+    _ctrl.dispose();
+    super.dispose();
+  }
+
+  Future<void> _submit() async {
+    final raw = _ctrl.text.trim();
+    if (raw.isEmpty) {
+      setState(() => _error = '请输入激活码（以 AIX- 开头）');
+      return;
+    }
+    setState(() {
+      _verifying = true;
+      _error = null;
+    });
+    final verified = await ref
+        .read(appPreferencesProvider.notifier)
+        .activateProLicense(raw);
+    if (!mounted) return;
+    if (verified == null) {
+      setState(() {
+        _verifying = false;
+        _error = '激活码无效、已过期或格式不正确，请核对后重试';
+      });
+      return;
+    }
+    final messenger = ScaffoldMessenger.maybeOf(context);
+    Navigator.of(context).pop(verified);
+    if (messenger != null) {
+      showQuickFeedbackSnackBar(
+        messenger,
+        message: '已激活 ${verified.tierDisplayName}（编号 ${verified.id}）',
+      );
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final existing = ref.watch(appPreferencesProvider).verifiedProLicense;
+    return AlertDialog(
+      title: const Text('激活 AIxPlayer Pro'),
+      content: Column(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          if (existing != null)
+            Padding(
+              padding: const EdgeInsets.only(bottom: 10),
+              child: Text(
+                '当前已激活：${existing.tierDisplayName}（编号 ${existing.id}）',
+                style: TextStyle(
+                  fontSize: 13,
+                  fontWeight: FontWeight.w600,
+                  color: Theme.of(context).colorScheme.primary,
+                ),
+              ),
+            ),
+          const Text(
+            '粘贴以 AIX- 开头的离线激活码，无需联网即可验证解锁全部 Pro 功能。',
+            style: TextStyle(fontSize: 12.5),
+          ),
+          const SizedBox(height: 12),
+          TextField(
+            key: const Key('pro_license_input'),
+            controller: _ctrl,
+            minLines: 2,
+            maxLines: 4,
+            decoration: InputDecoration(
+              hintText: 'AIX-...',
+              errorText: _error,
+              border: const OutlineInputBorder(),
+            ),
+          ),
+        ],
+      ),
+      actions: [
+        if (existing != null)
+          TextButton(
+            onPressed: _verifying
+                ? null
+                : () async {
+                    await ref
+                        .read(appPreferencesProvider.notifier)
+                        .clearProLicense();
+                    if (mounted && context.mounted) {
+                      Navigator.of(context).pop();
+                    }
+                  },
+            child: const Text('清除授权'),
+          ),
+        TextButton(
+          onPressed: _verifying ? null : () => Navigator.of(context).pop(),
+          child: const Text('取消'),
+        ),
+        FilledButton(
+          key: const Key('pro_license_submit'),
+          onPressed: _verifying ? null : _submit,
+          child: _verifying
+              ? const SizedBox(
+                  width: 16,
+                  height: 16,
+                  child: CircularProgressIndicator(strokeWidth: 2),
+                )
+              : const Text('立即激活'),
+        ),
+      ],
+    );
+  }
 }

@@ -6,7 +6,7 @@
 
 ## 1. 项目概览 (Project Overview)
 
-- **项目名称 / 品牌**：**AIxPlayer**（Dart 包名 `aix_player`，Android `applicationId` / iOS `Bundle Identifier` 为 `dev.aixplayer.app`，当前版本 `0.2.0+4`）—— 跨平台 Flutter 本地与局域网 NAS（SMB / WebDAV / 订阅）短视频刷片播放器（支持 Android、iOS/iPadOS、Desktop 及 Web 预览）。
+- **项目名称 / 品牌**：**AIxPlayer**（Dart 包名 `aix_player`，Android `applicationId` / iOS `Bundle Identifier` 为 `dev.aixplayer.app`，当前版本 `0.2.1+5`）—— 跨平台 Flutter 本地与局域网 NAS（SMB / WebDAV / 订阅）短视频刷片播放器（支持 Android、iOS/iPadOS、Desktop 及 Web 预览）。
 - **本地路径**：仓库根目录（`<repo_root>`）
 - **GitHub 远端**：`https://github.com/youppos/AIxPlayer.git`（主分支 `main`，自动发版 Tag `v*`）
 - **真机调试设备**：Android 真机（如 Android 16 / SDK 36，运行 `adb devices` 获取 `<device_id>`）
@@ -18,7 +18,7 @@
 
 ### 2.1 应用入口、全局状态与 Pro 能力门控 (`lib/main.dart`, `lib/app.dart`, `lib/core/providers/`, `lib/core/config/`)
 - `lib/main.dart` / `lib/app.dart`：启动预加载 `AppPreferences`、响应式根布局与主题/多语言注入；`_AdaptiveShell` 采用纯按需懒加载 `IndexedStack`（`_visitedTabs` 初始为空，未访问「刷片」Tab 时不提前实例化 `FeedPage`），切标签时保留浏览器页面状态，并在离开「刷片」Tab 时自动暂停播放（非听视频模式下）；同时混入 `WidgetsBindingObserver`，在冷启动、切回前台（`AppLifecycleState.resumed`）及收到原生 `LocalMediaWatcher` 变动事件时触发轻量防抖静默增量本地扫描。
-- `lib/core/config/pro_features.dart`：统一 Pro 能力门控 `ProEntitlement` / `proEntitlementProvider`（Debug 调试包自动开放 `canUseFolderLock`，公开 Release 默认关闭，可通过 `--dart-define=ENABLE_PRO_FEATURES=true` 或 `ENABLE_FOLDER_LOCK=true` 开启，便于后续平滑接入激活码/内购）。
+- `lib/core/config/pro_features.dart` & `lib/core/config/pro_license.dart`：统一 Pro 能力门控 `ProEntitlement` / `proEntitlementProvider`（Debug 包、编译期 `--dart-define=ENABLE_PRO_FEATURES=true` 或激活有效 **Ed25519 离线签名激活码** `AIX-...` 后自动解锁全部 Pro 功能，公开 Release 免费版默认关闭锁定文件夹/AI 套件/7 套精选主题/自定义收藏图标/瘦身查重/统计报告并限制每日 3 次嗅探下载）；本机发码脚本 `tool/generate_license_key.dart` 私钥位于已 `.gitignore` 隔离的 `/.keys/`，严禁提交。
 - `lib/core/providers/app_providers.dart`：基于 Riverpod 管理全局状态，持久化主题（10 套）、语言、**默认启动页面（`defaultStartupTab`）**、**刷片内容来源（`FeedSourceMode` + `feedSelectedSourceIds`）**、**隐藏文件夹列表（`hiddenFolderPaths`）**、**进入刷片自动播放开关（`autoPlayOnEnterFeed`，默认关闭防公共场合社死）**、播放手势预设、竖屏自动隐藏延时、画面适配模式、网络缓存策略/保留时长/上限、收藏图标样式与自定义图标、分库视图布局（`localBrowseMode` / `networkBrowseMode`）、`AiClassificationMode`、`TagTaxonomy`（JSON）、SMB 凭据、PIN 哈希、TMDB API Key 及 BYOK LLM 配置；并通过 `localLibraryRevisionProvider` 驱动本地资源库无闪烁静默刷新。
 - `lib/core/layout/responsive_layout.dart`：自适应布局（手机端 4 Tab 底部导航栏：`刷片` / `资源库` / `浏览器` / `设置`；平板/桌面端侧边 `NavigationRail`）。
 - `NavigationTabNotifier` + `feedReturnTabProvider` + `libraryFolderPathsProvider`：记录从资源库（Tab 1，本地库/网络库）或浏览器（Tab 2）跳转进刷片流，系统返回键与左上角返回按钮准确回到原 Tab 与原目录，不直接退出桌面。

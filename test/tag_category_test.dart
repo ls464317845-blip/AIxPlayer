@@ -239,6 +239,12 @@ void main() {
       expect(find.text('观影偏好与时长报告'), findsNothing);
       expect(find.text('观影偏好与统计报告'), findsOneWidget);
       expect(find.text('3 次'), findsOneWidget);
+      await tester.scrollUntilVisible(
+        find.text('#科幻 (1 部)'),
+        300,
+        scrollable: find.byType(Scrollable).first,
+      );
+      await tester.pumpAndSettle();
       expect(find.text('#科幻 (1 部)'), findsOneWidget);
     });
   });

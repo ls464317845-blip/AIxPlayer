@@ -1471,6 +1471,31 @@ class _SettingsPageState extends ConsumerState<SettingsPage> {
           _GroupedInsetCard(
             children: [
               ListTile(
+                key: const Key('settings_pro_license_tile'),
+                leading: Icon(
+                  prefs.verifiedProLicense != null
+                      ? Icons.verified_rounded
+                      : Icons.workspace_premium_outlined,
+                  color: prefs.verifiedProLicense != null
+                      ? Theme.of(context).colorScheme.primary
+                      : Colors.amber,
+                ),
+                title: Text(
+                  prefs.verifiedProLicense != null
+                      ? 'AIxPlayer Pro · 已激活'
+                      : '激活 AIxPlayer Pro',
+                ),
+                subtitle: Text(
+                  prefs.verifiedProLicense != null
+                      ? '${prefs.verifiedProLicense!.tierDisplayName}（编号 ${prefs.verifiedProLicense!.id}）'
+                      : '输入离线激活码（AIX-...），解锁全部高级功能',
+                  style: TextStyle(fontSize: 12, color: tokens.mutedText),
+                ),
+                trailing: const Icon(Icons.chevron_right_rounded),
+                onTap: () => showProActivationDialog(context),
+              ),
+              const Divider(indent: 56),
+              ListTile(
                 key: const Key('settings_copy_qq_group'),
                 leading: const Icon(Icons.forum_outlined),
                 title: const Text('AIxPlayer 官方 QQ 群'),
