@@ -99,6 +99,23 @@ flutter test --no-pub --concurrency=1
 flutter run -d chrome
 ```
 
+## 交流群与 Pro 早鸟授权
+
+欢迎加入 **AIxPlayer 官方交流群** 反馈问题、交流玩法、优先提出新功能建议，或联系群主获取 Pro 永久会员激活码：
+
+- **QQ 交流群**：`1080525648`
+- **备用联系邮箱**：`3222792823@qq.com`
+- **Pro 早鸟永久买断（限前 500 名，满额即涨，永久免补差价）**：
+  - 第 1 ~ 50 名：**¥5.9**（首发特惠）
+  - 第 51 ~ 100 名：**¥9.9**（创世早鸟）
+  - 第 101 ~ 300 名：**¥14.9**（早鸟价）
+  - 第 301 ~ 500 名：**¥19.9**（抢先价）
+  - 第 501 名起：**¥24.9**（正式价）
+
+<p align="center">
+  <img src="docs/media/qq_group_qr.jpg" alt="AIxPlayer 官方 QQ 交流群二维码" width="240" />
+</p>
+
 ## 参与反馈
 
 非常欢迎提交 Bug 报告、体验反馈、多语言校对或新功能建议！请先阅读 [CONTRIBUTING.md](CONTRIBUTING.md) 并在 [Issues](https://github.com/youppos/AIxPlayer/issues) 中留言。
