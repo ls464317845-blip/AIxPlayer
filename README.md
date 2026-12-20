@@ -20,6 +20,12 @@
 | :---: | :---: | :---: | :---: |
 | <img src="docs/media/feed_swipe.gif" width="200"/> | <img src="docs/media/library.gif" width="200"/> | <img src="docs/media/browser.gif" width="200"/> | <img src="docs/media/settings.gif" width="200"/> |
 
+### 交流群与反馈
+
+| 二维码 | 联系方式 |
+| :---: | :--- |
+| <img src="docs/media/qq_group_qr.jpg" width="140" alt="AIxPlayer 官方 QQ 交流群二维码" /> | 欢迎加入官方群交流体验、反馈 Bug 或提出新功能建议：<br><br>**QQ 交流群**：`1080525648`<br>**备用邮箱**：`3222792823@qq.com`<br>**版本下载**：[GitHub Releases](https://github.com/youppos/AIxPlayer/releases/latest) |
+
 ## 核心特性全景
 
 <p align="center">
@@ -98,17 +104,6 @@ flutter test --no-pub --concurrency=1
 # Windows 本机快速预览 UI（加载内置演示数据源）
 flutter run -d chrome
 ```
-
-## 交流群与反馈
-
-欢迎加入 **AIxPlayer 官方交流群** 反馈问题、交流使用体验或提出新功能建议：
-
-- **QQ 交流群**：`1080525648`
-- **备用联系邮箱**：`3222792823@qq.com`
-
-<p align="center">
-  <img src="docs/media/qq_group_qr.jpg" alt="AIxPlayer 官方 QQ 交流群二维码" width="240" />
-</p>
 
 ## 参与反馈
 
