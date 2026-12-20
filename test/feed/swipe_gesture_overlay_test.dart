@@ -68,7 +68,6 @@ void main() {
     (WidgetTester tester) async {
       var menuOpenCount = 0;
       var holdSpeedStartCount = 0;
-      var holdSpeedEndCount = 0;
 
       await tester.pumpWidget(
         MaterialApp(
@@ -85,7 +84,6 @@ void main() {
                 onSeek: (_) {},
                 onLongPressMenu: () => menuOpenCount++,
                 onHoldSpeedStart: () => holdSpeedStartCount++,
-                onHoldSpeedEnd: () => holdSpeedEndCount++,
                 onLockSpeed: (_) {},
                 child: const ColoredBox(color: Colors.black),
               ),
@@ -101,7 +99,6 @@ void main() {
       expect(find.byKey(const Key('hold_speed_lock_zone')), findsOneWidget);
       await leftGesture.up();
       await tester.pump();
-      expect(holdSpeedEndCount, 1);
       expect(find.byKey(const Key('hold_speed_lock_zone')), findsNothing);
       expect(menuOpenCount, 0);
 
@@ -111,7 +108,6 @@ void main() {
       expect(holdSpeedStartCount, 2);
       await rightGesture.up();
       await tester.pump();
-      expect(holdSpeedEndCount, 2);
       expect(menuOpenCount, 0);
 
       // Center (x=180) -> open menu

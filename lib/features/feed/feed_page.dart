@@ -102,6 +102,7 @@ class _FeedPageState extends ConsumerState<FeedPage> {
 
   double _playbackRate = 1.0;
   bool _isSpeedLocked = false;
+  bool _isHoldSpeeding = false;
   double _volume = 100.0;
   double? _customBrightness;
   bool _clearScreenMode = false;
@@ -206,7 +207,7 @@ class _FeedPageState extends ConsumerState<FeedPage> {
   void _syncImmersiveProvider() {
     ref
         .read(immersiveFeedProvider.notifier)
-        .setImmersive(_clearScreenMode || _isLandscape);
+        .setImmersive(_clearScreenMode || _isLandscape || _isHoldSpeeding);
   }
 
   void _cancelAutoClearTimer() {
@@ -1153,6 +1154,7 @@ class _FeedPageState extends ConsumerState<FeedPage> {
                   gesturePreset: gesturePreset,
                   videoFitMode: videoFitMode,
                   longPressSpeed: prefs.longPressSpeed,
+                  speedBarStyle: prefs.edgeSpeedBarStyle,
                   favoriteIconStyle: prefs.favoriteIconStyle,
                   customFavoriteIconPath: prefs.customFavoriteIconPath,
                   streamSpeedBps: _streamSpeedBps,
@@ -1181,6 +1183,11 @@ class _FeedPageState extends ConsumerState<FeedPage> {
                       _isSpeedLocked = false;
                     });
                     unawaited(handle?.setRate(1.0));
+                  },
+                  onHoldSpeedActiveChanged: (active) {
+                    if (_isHoldSpeeding == active) return;
+                    setState(() => _isHoldSpeeding = active);
+                    _syncImmersiveProvider();
                   },
                   onExitClearScreen: () => _setClearScreen(false),
                   onExitAudioOnly: () => ref
@@ -1216,6 +1223,7 @@ class FeedItemSlide extends StatefulWidget {
     required this.gesturePreset,
     required this.videoFitMode,
     required this.longPressSpeed,
+    this.speedBarStyle = EdgeSpeedBarStyle.tiered,
     required this.favoriteIconStyle,
     this.customFavoriteIconPath,
     required this.streamSpeedBps,
@@ -1223,6 +1231,7 @@ class FeedItemSlide extends StatefulWidget {
     required this.onOpenLongPressMenu,
     this.onLockSpeed,
     this.onUnlockSpeed,
+    this.onHoldSpeedActiveChanged,
     required this.onExitClearScreen,
     required this.onExitAudioOnly,
     required this.onToggleLandscape,
@@ -1244,6 +1253,7 @@ class FeedItemSlide extends StatefulWidget {
   final GesturePreset gesturePreset;
   final VideoFitMode videoFitMode;
   final double longPressSpeed;
+  final EdgeSpeedBarStyle speedBarStyle;
   final FavoriteIconStyle favoriteIconStyle;
   final String? customFavoriteIconPath;
   final int streamSpeedBps;
@@ -1252,6 +1262,7 @@ class FeedItemSlide extends StatefulWidget {
   final VoidCallback onOpenLongPressMenu;
   final ValueChanged<double>? onLockSpeed;
   final VoidCallback? onUnlockSpeed;
+  final ValueChanged<bool>? onHoldSpeedActiveChanged;
   final VoidCallback onExitClearScreen;
   final VoidCallback onExitAudioOnly;
   final VoidCallback onToggleLandscape;
@@ -1268,6 +1279,7 @@ class _FeedItemSlideState extends State<FeedItemSlide> {
   bool _buffering = false;
   bool _controlsVisible = false;
   bool _lockHintVisible = false;
+  bool _isHoldSpeeding = false;
   Timer? _controlsHideTimer;
   Timer? _lockHintTimer;
   Timer? _stallHintTimer;
@@ -1574,15 +1586,23 @@ class _FeedItemSlideState extends State<FeedItemSlide> {
             gesturePreset: widget.gesturePreset,
             isLandscape: widget.isLandscape,
             longPressSpeed: widget.longPressSpeed,
+            speedBarStyle: widget.speedBarStyle,
             isSpeedLocked: widget.isSpeedLocked,
             lockedSpeed: widget.playbackRate,
             onToggleControls: _toggleControlsVisibility,
             onHoldSpeedStart: () =>
                 unawaited(handle?.setRate(widget.longPressSpeed)),
+            onHoldSpeedChange: (speed) => unawaited(handle?.setRate(speed)),
             onHoldSpeedEnd: () =>
                 unawaited(handle?.setRate(widget.playbackRate)),
             onLockSpeed: widget.onLockSpeed,
             onUnlockSpeed: widget.onUnlockSpeed,
+            onHoldSpeedActiveChanged: (active) {
+              if (_isHoldSpeeding != active && mounted) {
+                setState(() => _isHoldSpeeding = active);
+              }
+              widget.onHoldSpeedActiveChanged?.call(active);
+            },
             onTogglePlayPause: () {
               if (widget.isClearScreen) {
                 widget.onExitClearScreen();
@@ -1811,6 +1831,7 @@ class _FeedItemSlideState extends State<FeedItemSlide> {
             ),
           ),
         ] else if (!widget.isClearScreen &&
+            !_isHoldSpeeding &&
             !widget.isAutoOverlayHidden &&
             !widget.isLandscape &&
             (widget.gesturePreset == GesturePreset.classicSwipe ||

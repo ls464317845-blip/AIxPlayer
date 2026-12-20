@@ -74,34 +74,58 @@ class GestureSettingsPage extends ConsumerWidget {
             onSelect: notifier.setLandscapeGesturePreset,
           ),
           const SizedBox(height: 20),
-          _SectionLabel(label: '长按倍速档位（抖音精选模式）', color: tokens.mutedText),
+          _SectionLabel(label: '长按侧边倍速条样式', color: tokens.mutedText),
           Container(
-            padding: const EdgeInsets.all(14),
             decoration: BoxDecoration(
-              color: tokens.cardBackground,
               borderRadius: BorderRadius.circular(14),
               border: Border.all(color: tokens.hairlineSeparator, width: 0.7),
             ),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                const Text(
-                  '按住屏幕期间临时倍速播放，松手恢复原速',
-                  style: TextStyle(fontSize: 13),
-                ),
-                const SizedBox(height: 12),
-                Wrap(
-                  spacing: 10,
-                  children: [1.5, 2.0, 3.0].map((speed) {
-                    final active = (prefs.longPressSpeed - speed).abs() < 0.05;
-                    return ChoiceChip(
-                      label: Text('${speed}x'),
-                      selected: active,
-                      onSelected: (_) => notifier.setLongPressSpeed(speed),
-                    );
-                  }).toList(growable: false),
-                ),
-              ],
+            child: Material(
+              color: tokens.cardBackground,
+              borderRadius: BorderRadius.circular(14),
+              clipBehavior: Clip.antiAlias,
+              child: Column(
+                children: [
+                  for (var i = 0; i < EdgeSpeedBarStyle.values.length; i++) ...[
+                    if (i > 0)
+                      Divider(
+                        height: 1,
+                        indent: 14,
+                        endIndent: 14,
+                        color: tokens.hairlineSeparator,
+                      ),
+                    Builder(
+                      builder: (_) {
+                        final style = EdgeSpeedBarStyle.values[i];
+                        final active = prefs.edgeSpeedBarStyle == style;
+                        return ListTile(
+                          key: Key('gesture_speed_bar_style_${style.name}'),
+                          dense: true,
+                          title: Text(
+                            style.label,
+                            style: TextStyle(
+                              fontSize: 14,
+                              fontWeight: active ? FontWeight.w600 : FontWeight.w500,
+                            ),
+                          ),
+                          subtitle: Text(
+                            style.description,
+                            style: TextStyle(fontSize: 12, color: tokens.mutedText),
+                          ),
+                          trailing: Icon(
+                            active
+                                ? Icons.check_circle_rounded
+                                : Icons.radio_button_unchecked_rounded,
+                            color: active ? accent : tokens.mutedText,
+                            size: 20,
+                          ),
+                          onTap: () => notifier.setEdgeSpeedBarStyle(style),
+                        );
+                      },
+                    ),
+                  ],
+                ],
+              ),
             ),
           ),
         ],

@@ -6,7 +6,7 @@
 
 ## 1. 项目概览 (Project Overview)
 
-- **项目名称 / 品牌**：**AIxPlayer**（Dart 包名 `aix_player`，Android `applicationId` / iOS `Bundle Identifier` 为 `dev.aixplayer.app`，当前版本 `0.2.2+6`）—— 跨平台 Flutter 本地与局域网 NAS（SMB / WebDAV / 订阅）短视频刷片播放器（支持 Android、iOS/iPadOS、Desktop 及 Web 预览）。
+- **项目名称 / 品牌**：**AIxPlayer**（Dart 包名 `aix_player`，Android `applicationId` / iOS `Bundle Identifier` 为 `dev.aixplayer.app`，当前版本 `0.2.3+7`）—— 跨平台 Flutter 本地与局域网 NAS（SMB / WebDAV / 订阅）短视频刷片播放器（支持 Android、iOS/iPadOS、Desktop 及 Web 预览）。
 - **本地路径**：仓库根目录（`<repo_root>`）
 - **GitHub 远端**：`https://github.com/youppos/AIxPlayer.git`（主分支 `main`，自动发版 Tag `v*`）
 - **真机调试设备**：Android 真机（如 Android 16 / SDK 36，运行 `adb devices` 获取 `<device_id>`）
@@ -63,7 +63,7 @@
    - 首次进入刷片弹出来源提示（`确认` / `不再提示`，持久化 `feedIntroDismissed`）；测试中构造 `AppPreferences` 需传 `feedIntroDismissed: true` 避免弹窗遮挡。
    - `standalone_player_page.dart`：独立全屏页内播放器，供资源库、浏览器、下载任务页直接 `Navigator.push` 播放并留在当前 Tab，不切回 Tab 0、不覆盖刷片队列。
    - `feed_page.dart`：竖屏经典模式定时自动隐藏控件（默认 3s，已移除竖屏左上角库返回胶囊）；横屏模式禁用上下滑切视频、退出全屏精简为纯图标、单击暂停模式下暂停自动展示进度条与控制栏；全模式底部进度条 `_FeedProgressScrubber` 采用**苹果风格无圆点粗胶囊条**（`12px` 轨道 / 拖动 `16px` / `52px` 触控热区）；长按弹窗点击 AI 打标前校验配置并在未配置时弹出直达设置页引导。
-   - `widgets/swipe_gesture_overlay.dart`：完全参考抖音**长按倍速交互**——长按边缘加速时仅在底部显示简洁提示（`下滑松手锁定 X 倍速`），松手后底部提示立刻消失并在顶部弹出 **1.8 秒自动消失**的半透明提示（`已锁定，长按边缘可恢复 1 倍速`），不再常驻锁标遮挡画面；已锁定状态下再次长按边缘直接恢复 1x 并短暂提示；暂停时中央 `▶` 按钮在任意手势模式下单击直接恢复播放。
+   - `widgets/swipe_gesture_overlay.dart`：长按左/右边缘自动清屏（隐藏标题、元信息、收藏、粗进度条与底部 4 Tab 导航栏），同侧弹出 **5 档竖向倍速条**（`2x / 1.5x / 1.25x / 1x / 0.75x`，支持在「设置 → 手势设置」中切换 `EdgeSpeedBarStyle.tiered` 分档竖条[默认] / `EdgeSpeedBarStyle.capsule` 苹果粗胶囊条），底部纯黑区域显示抖音风 `2px` 细进度条 + 无边框提示（`上下滑选档 · 松手生效 Xx`）；**松手直接保持当前选中档位**（无下滑锁定手势冲突，每次长按从当前倍速起步，原地不滑松手保持不变，滑到 `1x` 松手恢复原速）；松手后倍速条保留 **1 秒自动消失**，速度变化时顶部短暂提示 `1.8 秒` 后自动消失；暂停时中央 `▶` 按钮在任意手势模式下单击直接恢复播放。
    - `widgets/playback_options_sheet.dart`：支持**顶部往下长滑收起**、**刷片内容来源入口（位于「管理标签」上方，仅 `FeedPage` 传入回调）**、**视频详情弹窗**、**苹果风格 `AppleCapsuleSlider` 无圆点粗胶囊亮度滑块（36px 高）**、**0%~200% 软件音量增益粗胶囊滑块（含 100% 刻度线）**、倍速、画面比例、播放模式、自动连播、标签管理、AI 识片/刮削、**临时缓存与永久下载到相册**、投屏、后台听视频与清屏。
    - `widgets/tag_editor_sheet.dart` / `widgets/favorite_icon_widget.dart`。
 2. **资源库 (`lib/features/library/`, `resource_hub_page.dart`, `LibraryScope.local` / `LibraryScope.network`)**：
@@ -76,7 +76,7 @@
    - `settings_page.dart`：**10 套精选主题**（原 5 套 + Catppuccin Mocha / Tokyo Night / Nord Frost / Rosé Pine Dawn / Everforest Dark）、100 国语言、高级功能（**刷片内容来源**、**默认启动页面**、**进入刷片自动播放**、删除策略、网络缓存设置、网络订阅源、手势与竖屏自动隐藏延时、画面比例、收藏图标样式）、观影统计报告与 AI 配置。
    - `viewing_stats_page.dart`（AppBar 标题须保持 `观影偏好与统计报告`，测试依赖）：Hero 卡、双色容量占比条、`最常重温 / 耗时最长 / 近期观看` 可点击排行（点开 `StandaloneVideoPlayerPage`）；支持 `全部 / 日 / 周 / 月 / 年` `SegmentedButton<StatsPeriod>` + `< 时间窗 >` 前后翻页 + `高级筛选`（昨天 / 近 7 天 / 近 30 天 / 上个月 / 去年 + `showDateRangePicker` 自定义区间）。
    - `pro_purchase_page.dart`：Pro 购买说明页（6 项 Pro 权益、5 档早鸟价格、QQ 群复制引导）；`pro_features.dart` 中 `_ProActivationDialog` 含琥珀色提示框与**通栏 `OutlinedButton` 引导按钮**（`购买激活码 · 查看 Pro 权益与价格`，带皇冠图标与右侧箭头），`showProFeatureDialog` 含 `购买激活码` 按钮。
-   - `network_cache_settings_page.dart` / `gesture_settings_page.dart` / `video_fit_settings_page.dart` / `favorite_icon_settings_page.dart`。
+   - `network_cache_settings_page.dart` / `gesture_settings_page.dart`（含 `EdgeSpeedBarStyle` 长按侧边倍速条样式选择，已移除冗余的固定「长按倍速档位」配置）/ `video_fit_settings_page.dart` / `favorite_icon_settings_page.dart`。
 
 ---
 

@@ -27,14 +27,26 @@ class SwipeGestureOverlay extends StatefulWidget {
     this.gesturePreset = GesturePreset.classicSwipe,
     this.isLandscape = false,
     this.longPressSpeed = 2.0,
+    this.speedBarStyle = EdgeSpeedBarStyle.tiered,
     this.isSpeedLocked = false,
     this.lockedSpeed,
     this.onToggleControls,
     this.onHoldSpeedStart,
     this.onHoldSpeedEnd,
+    this.onHoldSpeedChange,
     this.onLockSpeed,
     this.onUnlockSpeed,
+    this.onHoldSpeedActiveChanged,
   });
+
+  /// 5-tier speeds displayed on the vertical edge speed bar (top = fastest).
+  static const List<double> edgeSpeedTiers = <double>[
+    2.0,
+    1.5,
+    1.25,
+    1.0,
+    0.75,
+  ];
 
   final Widget child;
   final bool isPlaying;
@@ -47,13 +59,16 @@ class SwipeGestureOverlay extends StatefulWidget {
   final GesturePreset gesturePreset;
   final bool isLandscape;
   final double longPressSpeed;
+  final EdgeSpeedBarStyle speedBarStyle;
   final bool isSpeedLocked;
   final double? lockedSpeed;
   final VoidCallback? onToggleControls;
   final VoidCallback? onHoldSpeedStart;
   final VoidCallback? onHoldSpeedEnd;
+  final ValueChanged<double>? onHoldSpeedChange;
   final ValueChanged<double>? onLockSpeed;
   final VoidCallback? onUnlockSpeed;
+  final ValueChanged<bool>? onHoldSpeedActiveChanged;
 
   @override
   State<SwipeGestureOverlay> createState() => _SwipeGestureOverlayState();
@@ -66,14 +81,25 @@ class _SwipeGestureOverlayState extends State<SwipeGestureOverlay> {
 
   bool _showHeartBurst = false;
   bool _isHoldSpeeding = false;
-  bool _inLockTargetZone = false;
+  bool _showSpeedBarAfterRelease = false;
+  bool _holdOnLeftSide = false;
+  double _activeHoldSpeed = 2.0;
+  double _initialHoldSpeed = 2.0;
   String? _speedToastMessage;
   Timer? _speedToastTimer;
+  Timer? _speedBarHideTimer;
 
   @override
   void dispose() {
     _speedToastTimer?.cancel();
+    _speedBarHideTimer?.cancel();
     super.dispose();
+  }
+
+  void _setHoldSpeeding(bool active) {
+    if (_isHoldSpeeding == active) return;
+    _isHoldSpeeding = active;
+    widget.onHoldSpeedActiveChanged?.call(active);
   }
 
   void _showTransientSpeedToast(String message) {
@@ -135,56 +161,85 @@ class _SwipeGestureOverlayState extends State<SwipeGestureOverlay> {
     return '$minutes:$seconds';
   }
 
-  String _formatSpeedLabel(double speed) {
-    return speed == speed.roundToDouble()
-        ? speed.toInt().toString()
-        : speed.toString();
-  }
-
   bool get _canLock => widget.onLockSpeed != null;
 
-  void _beginHoldSpeed() {
-    HapticFeedback.mediumImpact();
-    // Douyin behavior: when already speed-locked, long-pressing the edge
-    // immediately restores 1x normal speed and displays a brief toast.
-    if (widget.isSpeedLocked && widget.onUnlockSpeed != null) {
-      widget.onUnlockSpeed!();
-      _showTransientSpeedToast('已恢复 1 倍速');
-      return;
+  double _clampEdgeSpeed(double raw) {
+    var best = SwipeGestureOverlay.edgeSpeedTiers.first;
+    var bestDiff = (raw - best).abs();
+    for (final s in SwipeGestureOverlay.edgeSpeedTiers) {
+      final diff = (raw - s).abs();
+      if (diff < bestDiff) {
+        best = s;
+        bestDiff = diff;
+      }
     }
+    return best;
+  }
+
+  String _formatEdgeSpeed(double speed) {
+    if (speed == speed.roundToDouble()) return '${speed.toInt()}x';
+    final s = speed.toStringAsFixed(2);
+    return s.endsWith('0') ? '${s.substring(0, s.length - 1)}x' : '${s}x';
+  }
+
+  void _beginHoldSpeed({required bool onLeftSide}) {
+    HapticFeedback.mediumImpact();
+    _speedBarHideTimer?.cancel();
+    // Start from the currently locked speed (so 1.5x -> 2x or 1.5x -> 1x is
+    // one single gesture), or the default longPressSpeed when at normal speed.
+    final startSpeed = widget.isSpeedLocked
+        ? _clampEdgeSpeed(widget.lockedSpeed ?? widget.longPressSpeed)
+        : _clampEdgeSpeed(widget.longPressSpeed);
     setState(() {
-      _isHoldSpeeding = true;
-      _inLockTargetZone = false;
+      _setHoldSpeeding(true);
+      _showSpeedBarAfterRelease = false;
+      _holdOnLeftSide = onLeftSide;
+      _activeHoldSpeed = startSpeed;
+      _initialHoldSpeed = startSpeed;
     });
-    widget.onHoldSpeedStart?.call();
+    if (widget.onHoldSpeedChange != null) {
+      widget.onHoldSpeedChange!(startSpeed);
+    } else {
+      widget.onHoldSpeedStart?.call();
+    }
   }
 
   void _handleLongPressMoveUpdate(
     LongPressMoveUpdateDetails details,
     double viewportHeight,
   ) {
-    if (!_isHoldSpeeding || !_canLock || viewportHeight <= 0) return;
-    final dy = details.offsetFromOrigin.dy;
+    if (!_isHoldSpeeding || viewportHeight <= 0) return;
     final localY = details.localPosition.dy;
-    final inZone = dy >= 36.0 &&
-        (localY >= viewportHeight * 0.68 ||
-            dy >= math.min(120.0, viewportHeight * 0.24));
-    if (inZone != _inLockTargetZone) {
-      if (inZone) {
-        HapticFeedback.heavyImpact();
-      } else {
-        HapticFeedback.selectionClick();
-      }
-      setState(() => _inLockTargetZone = inZone);
+    const barHeight = 200.0; // 5 tiers * 40px
+    final barTop = (viewportHeight - barHeight) / 2;
+    final normalized = ((localY - barTop) / barHeight).clamp(0.0, 0.9999);
+    final idx = (normalized * SwipeGestureOverlay.edgeSpeedTiers.length)
+        .floor()
+        .clamp(0, SwipeGestureOverlay.edgeSpeedTiers.length - 1);
+    final nextSpeed = SwipeGestureOverlay.edgeSpeedTiers[idx];
+    if ((nextSpeed - _activeHoldSpeed).abs() >= 0.05) {
+      HapticFeedback.selectionClick();
+      setState(() => _activeHoldSpeed = nextSpeed);
+      widget.onHoldSpeedChange?.call(nextSpeed);
     }
+  }
+
+  void _scheduleSpeedBarHide() {
+    _speedBarHideTimer?.cancel();
+    _speedBarHideTimer = Timer(const Duration(seconds: 1), () {
+      if (mounted) {
+        setState(() => _showSpeedBarAfterRelease = false);
+      }
+    });
   }
 
   void _finishHoldSpeed({required bool cancelled}) {
     if (!_isHoldSpeeding) return;
-    final inZone = _inLockTargetZone;
+    final selectedSpeed = _activeHoldSpeed;
+    final prevSpeed = _initialHoldSpeed;
     setState(() {
-      _isHoldSpeeding = false;
-      _inLockTargetZone = false;
+      _setHoldSpeeding(false);
+      _showSpeedBarAfterRelease = !cancelled;
     });
 
     if (cancelled) {
@@ -192,19 +247,141 @@ class _SwipeGestureOverlayState extends State<SwipeGestureOverlay> {
       return;
     }
 
-    if (inZone && widget.onLockSpeed != null) {
-      HapticFeedback.mediumImpact();
-      widget.onLockSpeed!(widget.longPressSpeed);
-      _showTransientSpeedToast('已锁定，长按边缘可恢复 1 倍速');
+    _scheduleSpeedBarHide();
+
+    // Direct release-to-apply: releasing keeps the selected speed immediately.
+    if (widget.onLockSpeed != null) {
+      if ((selectedSpeed - 1.0).abs() < 0.01 && widget.onUnlockSpeed != null) {
+        widget.onUnlockSpeed!();
+        if ((prevSpeed - selectedSpeed).abs() >= 0.05) {
+          _showTransientSpeedToast('已恢复 1 倍速');
+        }
+      } else {
+        widget.onLockSpeed!(selectedSpeed);
+        if ((prevSpeed - selectedSpeed).abs() >= 0.05 || !widget.isSpeedLocked) {
+          _showTransientSpeedToast(
+            '已切换为 ${_formatEdgeSpeed(selectedSpeed)}',
+          );
+        }
+      }
     } else {
       widget.onHoldSpeedEnd?.call();
     }
   }
 
+  Widget _buildTieredSpeedBar() {
+    return Container(
+      key: const Key('hold_speed_tier_bar'),
+      width: 50,
+      height: 200,
+      padding: const EdgeInsets.symmetric(vertical: 4),
+      decoration: BoxDecoration(
+        color: Colors.black.withValues(alpha: 0.56),
+        borderRadius: BorderRadius.circular(25),
+        border: Border.all(
+          color: Colors.white.withValues(alpha: 0.16),
+          width: 0.8,
+        ),
+      ),
+      child: Column(
+        mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+        children: [
+          for (final tier in SwipeGestureOverlay.edgeSpeedTiers)
+            AnimatedContainer(
+              duration: const Duration(milliseconds: 100),
+              width: 42,
+              height: 34,
+              decoration: BoxDecoration(
+                color: (tier - _activeHoldSpeed).abs() < 0.01
+                    ? Colors.white.withValues(alpha: 0.90)
+                    : Colors.transparent,
+                borderRadius: BorderRadius.circular(17),
+              ),
+              alignment: Alignment.center,
+              child: Text(
+                _formatEdgeSpeed(tier),
+                style: TextStyle(
+                  color: (tier - _activeHoldSpeed).abs() < 0.01
+                      ? Colors.black
+                      : Colors.white.withValues(alpha: 0.78),
+                  fontSize: (tier - _activeHoldSpeed).abs() < 0.01 ? 12.5 : 11.5,
+                  fontWeight: (tier - _activeHoldSpeed).abs() < 0.01
+                      ? FontWeight.w700
+                      : FontWeight.w500,
+                  fontFeatures: const [FontFeature.tabularFigures()],
+                ),
+              ),
+            ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildCapsuleSpeedBar() {
+    const minSpeed = 0.75;
+    const maxSpeed = 2.0;
+    final fillFraction =
+        ((_activeHoldSpeed - minSpeed) / (maxSpeed - minSpeed)).clamp(0.0, 1.0);
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        Container(
+          margin: const EdgeInsets.only(bottom: 6),
+          padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
+          decoration: BoxDecoration(
+            color: Colors.black.withValues(alpha: 0.48),
+            borderRadius: BorderRadius.circular(8),
+          ),
+          child: Text(
+            _formatEdgeSpeed(_activeHoldSpeed),
+            style: const TextStyle(
+              color: Colors.white,
+              fontSize: 11,
+              fontWeight: FontWeight.w700,
+              fontFeatures: [FontFeature.tabularFigures()],
+            ),
+          ),
+        ),
+        Container(
+          key: const Key('hold_speed_tier_bar'),
+          width: 32,
+          height: 180,
+          decoration: BoxDecoration(
+            color: Colors.black.withValues(alpha: 0.36),
+            borderRadius: BorderRadius.circular(16),
+            border: Border.all(
+              color: Colors.white.withValues(alpha: 0.16),
+              width: 0.8,
+            ),
+          ),
+          child: ClipRRect(
+            borderRadius: BorderRadius.circular(16),
+            child: Stack(
+              alignment: Alignment.bottomCenter,
+              children: [
+                FractionallySizedBox(
+                  alignment: Alignment.bottomCenter,
+                  heightFactor: fillFraction,
+                  child: Container(
+                    decoration: BoxDecoration(
+                      color: Colors.white.withValues(
+                        alpha: _isHoldSpeeding ? 0.84 : 0.64,
+                      ),
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ),
+      ],
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final isDouyin = widget.gesturePreset == GesturePreset.douyinSelected;
-    final speedLabel = _formatSpeedLabel(widget.longPressSpeed);
+    final speedLabel = _formatEdgeSpeed(_activeHoldSpeed);
 
     return LayoutBuilder(
       builder: (context, constraints) {
@@ -220,16 +397,19 @@ class _SwipeGestureOverlayState extends State<SwipeGestureOverlay> {
           onHorizontalDragUpdate: (d) => _handleHorizontalDragUpdate(d, width),
           onHorizontalDragEnd: _handleHorizontalDragEnd,
           onLongPressStart: (details) {
+            final x = details.localPosition.dx;
+            final onLeft = x <= width / 2;
             if (isDouyin) {
-              _beginHoldSpeed();
+              _beginHoldSpeed(onLeftSide: onLeft);
               return;
             }
-            final x = details.localPosition.dx;
             final inSideZone = !widget.isLandscape &&
                 (x <= sideZoneWidth || x >= width - sideZoneWidth);
             if (inSideZone &&
-                (widget.onHoldSpeedStart != null || widget.isSpeedLocked)) {
-              _beginHoldSpeed();
+                (widget.onHoldSpeedStart != null ||
+                    widget.onHoldSpeedChange != null ||
+                    widget.isSpeedLocked)) {
+              _beginHoldSpeed(onLeftSide: onLeft);
             } else {
               widget.onLongPressMenu?.call();
             }
@@ -247,51 +427,119 @@ class _SwipeGestureOverlayState extends State<SwipeGestureOverlay> {
                 panEnabled: true,
                 child: widget.child,
               ),
+              if (_isHoldSpeeding || _showSpeedBarAfterRelease)
+                Positioned(
+                  left: _holdOnLeftSide ? 12 : null,
+                  right: _holdOnLeftSide ? null : 12,
+                  top: (height -
+                          (widget.speedBarStyle == EdgeSpeedBarStyle.capsule
+                              ? 180.0
+                              : 200.0)) /
+                      2,
+                  child: IgnorePointer(
+                    child: widget.speedBarStyle == EdgeSpeedBarStyle.capsule
+                        ? _buildCapsuleSpeedBar()
+                        : _buildTieredSpeedBar(),
+                  ),
+                ),
               if (_isHoldSpeeding && _canLock)
                 Positioned(
-                  bottom: 24,
-                  left: 24,
-                  right: 24,
+                  bottom: 0,
+                  left: 0,
+                  right: 0,
                   child: IgnorePointer(
-                    child: Center(
-                      child: AnimatedContainer(
-                        key: const Key('hold_speed_lock_zone'),
-                        duration: const Duration(milliseconds: 140),
-                        curve: Curves.easeOutCubic,
-                        padding: const EdgeInsets.symmetric(
-                          horizontal: 18,
-                          vertical: 10,
-                        ),
-                        decoration: BoxDecoration(
-                          color: Colors.black.withValues(
-                            alpha: _inLockTargetZone ? 0.80 : 0.62,
-                          ),
-                          borderRadius: BorderRadius.circular(24),
-                        ),
-                        child: Row(
-                          mainAxisSize: MainAxisSize.min,
-                          children: [
-                            Icon(
-                              _inLockTargetZone
-                                  ? Icons.lock_rounded
-                                  : Icons.keyboard_arrow_down_rounded,
-                              color: Colors.white,
-                              size: _inLockTargetZone ? 17 : 20,
-                            ),
-                            const SizedBox(width: 6),
-                            Text(
-                              _inLockTargetZone
-                                  ? '松手锁定 $speedLabel 倍速'
-                                  : '下滑松手锁定 $speedLabel 倍速',
-                              style: const TextStyle(
-                                color: Colors.white,
-                                fontSize: 14.5,
-                                fontWeight: FontWeight.w600,
+                    child: Builder(
+                      builder: (context) {
+                        final bottomInset =
+                            MediaQuery.paddingOf(context).bottom;
+                        final totalMs = widget.totalDuration.inMilliseconds;
+                        final progress = totalMs > 0
+                            ? (widget.currentPosition.inMilliseconds / totalMs)
+                                .clamp(0.0, 1.0)
+                            : 0.0;
+                        return Container(
+                          color: Colors.black,
+                          padding: EdgeInsets.only(bottom: bottomInset),
+                          child: Column(
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              // Sleek Douyin-style thin progress line during hold-to-speed.
+                              SizedBox(
+                                key: const Key('hold_speed_thin_progress'),
+                                height: 6,
+                                child: LayoutBuilder(
+                                  builder: (context, barConstraints) {
+                                    final barWidth = barConstraints.maxWidth;
+                                    final dotSize = 5.0;
+                                    final dotLeft =
+                                        (progress * barWidth - dotSize / 2)
+                                            .clamp(
+                                      0.0,
+                                      (barWidth - dotSize).clamp(0.0, barWidth),
+                                    );
+                                    return Stack(
+                                      alignment: Alignment.centerLeft,
+                                      children: [
+                                        Container(
+                                          height: 2,
+                                          color: Colors.white
+                                              .withValues(alpha: 0.26),
+                                        ),
+                                        FractionallySizedBox(
+                                          alignment: Alignment.centerLeft,
+                                          widthFactor: progress,
+                                          child: Container(
+                                            height: 2,
+                                            color: Colors.white
+                                                .withValues(alpha: 0.92),
+                                          ),
+                                        ),
+                                        if (totalMs > 0)
+                                          Positioned(
+                                            left: dotLeft,
+                                            child: Container(
+                                              width: dotSize,
+                                              height: dotSize,
+                                              decoration: const BoxDecoration(
+                                                color: Colors.white,
+                                                shape: BoxShape.circle,
+                                              ),
+                                            ),
+                                          ),
+                                      ],
+                                    );
+                                  },
+                                ),
                               ),
-                            ),
-                          ],
-                        ),
-                      ),
+                              SizedBox(
+                                key: const Key('hold_speed_lock_zone'),
+                                height: 68,
+                                child: Center(
+                                  child: Row(
+                                    mainAxisSize: MainAxisSize.min,
+                                    children: [
+                                      const Icon(
+                                        Icons.swap_vert_rounded,
+                                        color: Colors.white70,
+                                        size: 20,
+                                      ),
+                                      const SizedBox(width: 6),
+                                      Text(
+                                        '上下滑选档 · 松手生效 $speedLabel',
+                                        style: const TextStyle(
+                                          color: Colors.white,
+                                          fontSize: 15,
+                                          fontWeight: FontWeight.w500,
+                                        ),
+                                      ),
+                                    ],
+                                  ),
+                                ),
+                              ),
+                            ],
+                          ),
+                        );
+                      },
                     ),
                   ),
                 ),

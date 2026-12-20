@@ -92,6 +92,28 @@ extension FavoriteIconStyleX on FavoriteIconStyle {
       };
 }
 
+/// Visual style of the vertical speed control bar shown while long-pressing
+/// the left/right screen edge.
+enum EdgeSpeedBarStyle {
+  /// Scheme A (default): 5 distinct pills (`2x / 1.5x / 1.25x / 1x / 0.75x`).
+  tiered,
+
+  /// Scheme B: Apple Control Center–style translucent capsule slider bar.
+  capsule,
+}
+
+extension EdgeSpeedBarStyleX on EdgeSpeedBarStyle {
+  String get label => switch (this) {
+        EdgeSpeedBarStyle.tiered => '分档竖条（推荐）',
+        EdgeSpeedBarStyle.capsule => '苹果粗胶囊条',
+      };
+
+  String get description => switch (this) {
+        EdgeSpeedBarStyle.tiered => '清晰显示 2x / 1.5x / 1.25x / 1x / 0.75x 五档，盲操最直观',
+        EdgeSpeedBarStyle.capsule => '半透明窄胶囊填充条，更少遮挡画面，调完 1 秒自动消失',
+      };
+}
+
 /// Video scaling / aspect-ratio fill mode.
 enum VideoFitMode {
   /// Preserve full frame within bounds (may show letterbox/pillarbox bars).
@@ -420,6 +442,7 @@ class AppPreferences {
     this.landscapeGesturePreset = GesturePreset.douyinSelected,
     this.portraitAutoClearDelay = PortraitAutoClearDelay.sec3,
     this.longPressSpeed = 2.0,
+    this.edgeSpeedBarStyle = EdgeSpeedBarStyle.tiered,
     this.portraitVideoFit = VideoFitMode.contain,
     this.landscapeVideoFit = VideoFitMode.cover,
     this.networkCacheStrategy = NetworkCacheStrategy.deepWatch,
@@ -464,6 +487,7 @@ class AppPreferences {
   final GesturePreset landscapeGesturePreset;
   final PortraitAutoClearDelay portraitAutoClearDelay;
   final double longPressSpeed;
+  final EdgeSpeedBarStyle edgeSpeedBarStyle;
   final VideoFitMode portraitVideoFit;
   final VideoFitMode landscapeVideoFit;
   final NetworkCacheStrategy networkCacheStrategy;
@@ -529,6 +553,7 @@ class AppPreferences {
     GesturePreset? landscapeGesturePreset,
     PortraitAutoClearDelay? portraitAutoClearDelay,
     double? longPressSpeed,
+    EdgeSpeedBarStyle? edgeSpeedBarStyle,
     VideoFitMode? portraitVideoFit,
     VideoFitMode? landscapeVideoFit,
     NetworkCacheStrategy? networkCacheStrategy,
@@ -573,6 +598,7 @@ class AppPreferences {
       portraitAutoClearDelay:
           portraitAutoClearDelay ?? this.portraitAutoClearDelay,
       longPressSpeed: longPressSpeed ?? this.longPressSpeed,
+      edgeSpeedBarStyle: edgeSpeedBarStyle ?? this.edgeSpeedBarStyle,
       portraitVideoFit: portraitVideoFit ?? this.portraitVideoFit,
       landscapeVideoFit: landscapeVideoFit ?? this.landscapeVideoFit,
       networkCacheStrategy:
@@ -632,6 +658,8 @@ Future<AppPreferences> loadPersistedAppPreferences(
     final savedAutoClearDelay =
         await vault.readAppPref('portrait_auto_clear_delay');
     final savedLongPressSpeed = await vault.readAppPref('long_press_speed');
+    final savedEdgeSpeedBarStyle =
+        await vault.readAppPref('edge_speed_bar_style');
     final savedPortraitFit = await vault.readAppPref('portrait_video_fit');
     final savedLandscapeFit = await vault.readAppPref('landscape_video_fit');
     final savedCacheStrategy =
@@ -748,6 +776,10 @@ Future<AppPreferences> loadPersistedAppPreferences(
           (parsedLongPressSpeed != null && parsedLongPressSpeed >= 1.25)
               ? parsedLongPressSpeed
               : prefs.longPressSpeed,
+      edgeSpeedBarStyle: EdgeSpeedBarStyle.values
+              .where((e) => e.name == savedEdgeSpeedBarStyle)
+              .firstOrNull ??
+          prefs.edgeSpeedBarStyle,
       portraitVideoFit: parseFit(savedPortraitFit) ?? prefs.portraitVideoFit,
       landscapeVideoFit:
           parseFit(savedLandscapeFit) ?? prefs.landscapeVideoFit,
@@ -914,6 +946,11 @@ class AppPreferencesNotifier extends Notifier<AppPreferences> {
   void setLongPressSpeed(double speed) {
     state = state.copyWith(longPressSpeed: speed);
     unawaited(_savePref('long_press_speed', speed.toString()));
+  }
+
+  void setEdgeSpeedBarStyle(EdgeSpeedBarStyle style) {
+    state = state.copyWith(edgeSpeedBarStyle: style);
+    unawaited(_savePref('edge_speed_bar_style', style.name));
   }
 
   void setPortraitVideoFit(VideoFitMode mode) {

@@ -223,37 +223,54 @@ void main() {
 
       await tester.pumpWidget(buildOverlay());
 
-      // Long-press on left edge (x=30, y=320) -> enters hold speed + shows Douyin bottom lock zone
+      // Long-press on left edge -> enters hold speed + shows 5-tier bar & bottom hint
       final gesture1 = await tester.startGesture(const Offset(30, 320));
       await tester.pump(kLongPressTimeout + const Duration(milliseconds: 50));
       expect(holdStartCount, 1);
+      expect(find.byKey(const Key('hold_speed_tier_bar')), findsOneWidget);
       expect(find.byKey(const Key('hold_speed_lock_zone')), findsOneWidget);
-      expect(find.text('下滑松手锁定 2 倍速'), findsOneWidget);
+      expect(find.text('上下滑选档 · 松手生效 2x'), findsOneWidget);
 
-      // Slide down into bottom lock zone -> switches prompt to release-to-lock
-      await gesture1.moveTo(const Offset(30, 520));
+      // Slide down slightly to 1.5x -> updates live prompt
+      await gesture1.moveTo(const Offset(30, 255));
       await tester.pump();
-      expect(find.text('松手锁定 2 倍速'), findsOneWidget);
+      expect(find.text('上下滑选档 · 松手生效 1.5x'), findsOneWidget);
 
-      // Release inside lock zone -> locks speed, hides bottom zone, shows transient toast
+      // Release directly -> keeps 1.5x immediately (no slide-down lock conflict),
+      // hides bottom hint immediately, keeps bar for 1s then auto-hides it.
       await gesture1.up();
       await tester.pump();
-      expect(lockedValue, 2.0);
+      expect(lockedValue, 1.5);
       expect(isLocked, isTrue);
       expect(holdEndCount, 0);
+      expect(find.byKey(const Key('hold_speed_tier_bar')), findsOneWidget);
       expect(find.byKey(const Key('hold_speed_lock_zone')), findsNothing);
-      expect(find.byKey(const Key('speed_locked_badge')), findsOneWidget);
-      expect(find.text('已锁定，长按边缘可恢复 1 倍速'), findsOneWidget);
+      expect(find.text('已切换为 1.5x'), findsOneWidget);
 
-      // Rebuild with locked state -> transient toast auto-disappears after 1.8s
+      // After 1.1s, vertical bar auto-disappears
+      await tester.pump(const Duration(milliseconds: 1100));
+      expect(find.byKey(const Key('hold_speed_tier_bar')), findsNothing);
+
+      // Rebuild with locked 1.5x state -> transient toast auto-disappears
       await tester.pumpWidget(buildOverlay());
-      await tester.pump(const Duration(milliseconds: 1900));
+      await tester.pump(const Duration(milliseconds: 800));
       expect(find.byKey(const Key('speed_locked_badge')), findsNothing);
 
-      // Long-press edge again while locked -> immediately restores 1x + brief toast
+      // Long-press again while locked at 1.5x WITHOUT moving -> stays 1.5x
       final gesture2 = await tester.startGesture(const Offset(330, 320));
       await tester.pump(kLongPressTimeout + const Duration(milliseconds: 50));
       await gesture2.up();
+      await tester.pump();
+      expect(lockedValue, 1.5);
+      expect(unlockCount, 0);
+
+      // Long-press again while locked at 1.5x and slide to 1x -> unlocks to 1.0x
+      final gesture3 = await tester.startGesture(const Offset(330, 320));
+      await tester.pump(kLongPressTimeout + const Duration(milliseconds: 50));
+      await gesture3.moveTo(const Offset(330, 340));
+      await tester.pump();
+      expect(find.text('上下滑选档 · 松手生效 1x'), findsOneWidget);
+      await gesture3.up();
       await tester.pump();
       expect(unlockCount, 1);
       expect(isLocked, isFalse);
