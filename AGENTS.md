@@ -6,7 +6,7 @@
 
 ## 1. 项目概览 (Project Overview)
 
-- **项目名称 / 品牌**：**AIxPlayer**（Dart 包名 `aix_player`，Android `applicationId` / iOS `Bundle Identifier` 为 `dev.aixplayer.app`，当前版本 `0.2.1+5`）—— 跨平台 Flutter 本地与局域网 NAS（SMB / WebDAV / 订阅）短视频刷片播放器（支持 Android、iOS/iPadOS、Desktop 及 Web 预览）。
+- **项目名称 / 品牌**：**AIxPlayer**（Dart 包名 `aix_player`，Android `applicationId` / iOS `Bundle Identifier` 为 `dev.aixplayer.app`，当前版本 `0.2.2+6`）—— 跨平台 Flutter 本地与局域网 NAS（SMB / WebDAV / 订阅）短视频刷片播放器（支持 Android、iOS/iPadOS、Desktop 及 Web 预览）。
 - **本地路径**：仓库根目录（`<repo_root>`）
 - **GitHub 远端**：`https://github.com/youppos/AIxPlayer.git`（主分支 `main`，自动发版 Tag `v*`）
 - **真机调试设备**：Android 真机（如 Android 16 / SDK 36，运行 `adb devices` 获取 `<device_id>`）
@@ -18,7 +18,7 @@
 
 ### 2.1 应用入口、全局状态与 Pro 能力门控 (`lib/main.dart`, `lib/app.dart`, `lib/core/providers/`, `lib/core/config/`)
 - `lib/main.dart` / `lib/app.dart`：启动预加载 `AppPreferences`、响应式根布局与主题/多语言注入；`_AdaptiveShell` 采用纯按需懒加载 `IndexedStack`（`_visitedTabs` 初始为空，未访问「刷片」Tab 时不提前实例化 `FeedPage`），切标签时保留浏览器页面状态，并在离开「刷片」Tab 时自动暂停播放（非听视频模式下）；同时混入 `WidgetsBindingObserver`，在冷启动、切回前台（`AppLifecycleState.resumed`）及收到原生 `LocalMediaWatcher` 变动事件时触发轻量防抖静默增量本地扫描。
-- `lib/core/config/pro_features.dart` & `lib/core/config/pro_license.dart`：统一 Pro 能力门控 `ProEntitlement` / `proEntitlementProvider`（Debug 包、编译期 `--dart-define=ENABLE_PRO_FEATURES=true` 或激活有效 **Ed25519 离线签名激活码** `AIX-...` 后自动解锁全部 Pro 功能，公开 Release 免费版默认关闭锁定文件夹/AI 套件/7 套精选主题/自定义收藏图标/瘦身查重/统计报告并限制每日 3 次嗅探下载）；本机发码脚本 `tool/generate_license_key.dart` 私钥位于已 `.gitignore` 隔离的 `/.keys/`，严禁提交。
+- `lib/core/config/pro_features.dart` & `lib/core/config/pro_license.dart`：统一 Pro 能力门控 `ProEntitlement` / `proEntitlementProvider`（Debug 包默认全开，可通过 `--dart-define=FORCE_FREE_TIER=true` 在 Debug 包模拟公开免费版以测试激活流程；Release 包需 `--dart-define=ENABLE_PRO_FEATURES=true` 或激活有效 **Ed25519 离线签名激活码** `AIX-...` 后解锁，公开免费版关闭锁定文件夹/AI 套件/7 套精选主题/自定义收藏图标/瘦身查重/统计报告并限制每日 3 次嗅探下载）；本机发码脚本 `tool/generate_license_key.dart` 私钥位于已 `.gitignore` 隔离的 `/.keys/`，严禁提交。
 - `lib/core/providers/app_providers.dart`：基于 Riverpod 管理全局状态，持久化主题（10 套）、语言、**默认启动页面（`defaultStartupTab`）**、**刷片内容来源（`FeedSourceMode` + `feedSelectedSourceIds`）**、**隐藏文件夹列表（`hiddenFolderPaths`）**、**进入刷片自动播放开关（`autoPlayOnEnterFeed`，默认关闭防公共场合社死）**、播放手势预设、竖屏自动隐藏延时、画面适配模式、网络缓存策略/保留时长/上限、收藏图标样式与自定义图标、分库视图布局（`localBrowseMode` / `networkBrowseMode`）、`AiClassificationMode`、`TagTaxonomy`（JSON）、SMB 凭据、PIN 哈希、TMDB API Key 及 BYOK LLM 配置；并通过 `localLibraryRevisionProvider` 驱动本地资源库无闪烁静默刷新。
 - `lib/core/layout/responsive_layout.dart`：自适应布局（手机端 4 Tab 底部导航栏：`刷片` / `资源库` / `浏览器` / `设置`；平板/桌面端侧边 `NavigationRail`）。
 - `NavigationTabNotifier` + `feedReturnTabProvider` + `libraryFolderPathsProvider`：记录从资源库（Tab 1，本地库/网络库）或浏览器（Tab 2）跳转进刷片流，系统返回键与左上角返回按钮准确回到原 Tab 与原目录，不直接退出桌面。
@@ -62,20 +62,20 @@
    - `widgets/feed_source_picker_sheet.dart`：设置页与刷片长按弹窗共用的「刷片内容来源」底部弹窗；`buildFolderTree` 将扁平路径构建为**可折叠多级树**（自动补全中间目录、汇总子树视频数），`resolveFolderCheckState` / `toggleFolderNodeSelection` 实现**三态多选**（勾父覆盖子并合并冗余键、部分子选父显示半选、勾父后取消某子自动保留兄弟分支），支持全部展开/收起与恢复全部文件夹。
    - 首次进入刷片弹出来源提示（`确认` / `不再提示`，持久化 `feedIntroDismissed`）；测试中构造 `AppPreferences` 需传 `feedIntroDismissed: true` 避免弹窗遮挡。
    - `standalone_player_page.dart`：独立全屏页内播放器，供资源库、浏览器、下载任务页直接 `Navigator.push` 播放并留在当前 Tab，不切回 Tab 0、不覆盖刷片队列。
-   - `feed_page.dart`：竖屏经典模式定时自动隐藏控件（默认 3s，已移除竖屏左上角库返回胶囊）；横屏模式禁用上下滑切视频、退出全屏精简为纯图标、单击暂停模式下暂停自动展示进度条与控制栏；全模式底部进度条 `_FeedProgressScrubber` 加粗至 `11px` 轨道 / `20px` 圆点 / `52px` 触控热区；长按弹窗点击 AI 打标前校验配置并在未配置时弹出直达设置页引导。
-   - `widgets/swipe_gesture_overlay.dart`：支持抖音风格**长按加速下滑至底部锁区锁定/重复下滑解锁原速**，以及暂停时中央 `▶` 按钮在任意手势模式下单击直接恢复播放。
-   - `widgets/playback_options_sheet.dart`：支持**顶部往下长滑收起**、**刷片内容来源入口（位于「管理标签」上方，仅 `FeedPage` 传入回调）**、**视频详情弹窗**、**应用内亮度滑块**、**0%~200% 软件音量增益滑块**、倍速、画面比例、播放模式、自动连播、标签管理、AI 识片/刮削、**临时缓存与永久下载到相册**、投屏、后台听视频与清屏。
+   - `feed_page.dart`：竖屏经典模式定时自动隐藏控件（默认 3s，已移除竖屏左上角库返回胶囊）；横屏模式禁用上下滑切视频、退出全屏精简为纯图标、单击暂停模式下暂停自动展示进度条与控制栏；全模式底部进度条 `_FeedProgressScrubber` 采用**苹果风格无圆点粗胶囊条**（`12px` 轨道 / 拖动 `16px` / `52px` 触控热区）；长按弹窗点击 AI 打标前校验配置并在未配置时弹出直达设置页引导。
+   - `widgets/swipe_gesture_overlay.dart`：完全参考抖音**长按倍速交互**——长按边缘加速时仅在底部显示简洁提示（`下滑松手锁定 X 倍速`），松手后底部提示立刻消失并在顶部弹出 **1.8 秒自动消失**的半透明提示（`已锁定，长按边缘可恢复 1 倍速`），不再常驻锁标遮挡画面；已锁定状态下再次长按边缘直接恢复 1x 并短暂提示；暂停时中央 `▶` 按钮在任意手势模式下单击直接恢复播放。
+   - `widgets/playback_options_sheet.dart`：支持**顶部往下长滑收起**、**刷片内容来源入口（位于「管理标签」上方，仅 `FeedPage` 传入回调）**、**视频详情弹窗**、**苹果风格 `AppleCapsuleSlider` 无圆点粗胶囊亮度滑块（36px 高）**、**0%~200% 软件音量增益粗胶囊滑块（含 100% 刻度线）**、倍速、画面比例、播放模式、自动连播、标签管理、AI 识片/刮削、**临时缓存与永久下载到相册**、投屏、后台听视频与清屏。
    - `widgets/tag_editor_sheet.dart` / `widgets/favorite_icon_widget.dart`。
 2. **资源库 (`lib/features/library/`, `resource_hub_page.dart`, `LibraryScope.local` / `LibraryScope.network`)**：
    - `resource_hub_page.dart`：将「本地库」与「网络库」合并为统一的「资源库」Tab，内部分库切换展示，并通过 `MediaQuery.removePadding(removeTop: true)` 消除与内层 `SliverAppBar` 的重复状态栏留白。
-   - `library_page.dart`：支持 **下拉刷新（`RefreshIndicator`）** 与静默实时更新、顶部**居中胶囊搜索栏**、4 种视图布局、两级分组筛选、批量多选（返回键先退出多选）、点击视频留在当前 Tab 页内播放，以及受 `proEntitlementProvider` 门控的本地文件夹 `.nomedia` 锁定隐藏功能。
+   - `library_page.dart`：支持 **下拉刷新（`RefreshIndicator`）** 与静默实时更新、顶部**居中胶囊搜索栏**、4 种视图布局、两级分组筛选、批量多选（返回键先退出多选）、点击视频留在当前 Tab 页内播放；本地文件夹菜单**始终保留「锁定隐藏（仅本 App 可见）」入口**，未激活 Pro 时右侧显示 `PRO` 徽章并点击弹出 Pro 引导弹窗（已隐藏的文件夹在免费版仍允许「取消隐藏」防锁死）。
    - `ai_search_sheet.dart` / `tag_category_manager_page.dart` / `cache_tasks_page.dart`（含分段并发下载进度条 `SegmentedDownloadProgressBar` 与实时网速）/ `widgets/cold_cleanup_sheet.dart` / `widgets/folder_browser_view.dart` / `widgets/poster_placeholder_cover.dart` / `widgets/add_source_dialog.dart`。
 3. **内置嗅探浏览器 (`lib/features/browser/in_app_browser_page.dart`)**：
-   - Via 风格布局与菜单、书签分组、网页视频自适应横竖屏全屏、HLS 主/子 m3u8 智能去重与时长/大小探测、下载前重命名、分段并发下载进度条与页内独立播放。
+   - Via 风格布局与菜单、书签分组、网页视频自适应横竖屏全屏、HLS 主/子 m3u8 智能去重与时长/大小探测、下载前重命名、分段并发下载进度条与页内独立播放；免费版触发「今日下载次数已用完」弹窗提供 `输入激活码` 与 `查看 Pro 权益` 引导按钮。
 4. **设置、统计与体验配置 (`lib/features/settings/`, `lib/core/theme/`, `lib/core/l10n/`, `lib/core/privacy/`)**：
    - `settings_page.dart`：**10 套精选主题**（原 5 套 + Catppuccin Mocha / Tokyo Night / Nord Frost / Rosé Pine Dawn / Everforest Dark）、100 国语言、高级功能（**刷片内容来源**、**默认启动页面**、**进入刷片自动播放**、删除策略、网络缓存设置、网络订阅源、手势与竖屏自动隐藏延时、画面比例、收藏图标样式）、观影统计报告与 AI 配置。
    - `viewing_stats_page.dart`（AppBar 标题须保持 `观影偏好与统计报告`，测试依赖）：Hero 卡、双色容量占比条、`最常重温 / 耗时最长 / 近期观看` 可点击排行（点开 `StandaloneVideoPlayerPage`）；支持 `全部 / 日 / 周 / 月 / 年` `SegmentedButton<StatsPeriod>` + `< 时间窗 >` 前后翻页 + `高级筛选`（昨天 / 近 7 天 / 近 30 天 / 上个月 / 去年 + `showDateRangePicker` 自定义区间）。
-   - `pro_purchase_page.dart`：Pro 购买说明页（6 项 Pro 权益、5 档早鸟价格、QQ 群复制引导）；`pro_features.dart` 中 `_ProActivationDialog` 含琥珀色提示框与 `购买激活码 · 查看 Pro 权益与价格` 按钮，`showProFeatureDialog` 含 `购买激活码` 按钮。
+   - `pro_purchase_page.dart`：Pro 购买说明页（6 项 Pro 权益、5 档早鸟价格、QQ 群复制引导）；`pro_features.dart` 中 `_ProActivationDialog` 含琥珀色提示框与**通栏 `OutlinedButton` 引导按钮**（`购买激活码 · 查看 Pro 权益与价格`，带皇冠图标与右侧箭头），`showProFeatureDialog` 含 `购买激活码` 按钮。
    - `network_cache_settings_page.dart` / `gesture_settings_page.dart` / `video_fit_settings_page.dart` / `favorite_icon_settings_page.dart`。
 
 ---

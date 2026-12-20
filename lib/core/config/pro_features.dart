@@ -15,6 +15,14 @@ const bool kEnableProFeatures = bool.fromEnvironment(
   defaultValue: false,
 );
 
+/// Compile-time flag to disable automatic Debug-mode Pro unlocking so
+/// developers can test the exact Free -> Pro license activation flow on a
+/// debug build (`--dart-define=FORCE_FREE_TIER=true`).
+const bool kForceFreeTier = bool.fromEnvironment(
+  'FORCE_FREE_TIER',
+  defaultValue: false,
+);
+
 /// Fine-grained compile-time flag for the `.nomedia` hidden folder lock feature.
 /// Falls back to [kEnableProFeatures] when omitted.
 const bool kEnableFolderLockFlag = bool.fromEnvironment(
@@ -76,8 +84,9 @@ class ProEntitlement {
   /// Default runtime entitlement: enabled in Debug builds or when explicitly
   /// opted in via `--dart-define`, disabled in public Release builds.
   factory ProEntitlement.fromBuildConfig() {
-    final unlockedPro = kDebugMode || kEnableProFeatures;
-    final unlockedFolderLock = kDebugMode || kEnableFolderLockFlag;
+    final debugPro = kDebugMode && !kForceFreeTier;
+    final unlockedPro = debugPro || kEnableProFeatures;
+    final unlockedFolderLock = debugPro || kEnableFolderLockFlag;
     return ProEntitlement(
       isPro: unlockedPro,
       canUseFolderLock: unlockedFolderLock,
@@ -375,15 +384,29 @@ class _ProActivationDialogState extends ConsumerState<_ProActivationDialog> {
               border: const OutlineInputBorder(),
             ),
           ),
-          const SizedBox(height: 8),
-          Align(
-            alignment: Alignment.centerLeft,
-            child: TextButton.icon(
+          const SizedBox(height: 12),
+          SizedBox(
+            width: double.infinity,
+            child: OutlinedButton(
               key: const Key('pro_activation_buy_button'),
-              style: TextButton.styleFrom(
-                padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 4),
-                minimumSize: Size.zero,
-                tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+              style: OutlinedButton.styleFrom(
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 14,
+                  vertical: 12,
+                ),
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(12),
+                ),
+                side: BorderSide(
+                  color: Theme.of(context)
+                      .colorScheme
+                      .primary
+                      .withValues(alpha: 0.45),
+                ),
+                backgroundColor: Theme.of(context)
+                    .colorScheme
+                    .primary
+                    .withValues(alpha: 0.08),
               ),
               onPressed: () {
                 final navigator = Navigator.of(context);
@@ -394,8 +417,28 @@ class _ProActivationDialogState extends ConsumerState<_ProActivationDialog> {
                   ),
                 );
               },
-              icon: const Icon(Icons.workspace_premium_rounded, size: 16),
-              label: const Text('购买激活码 · 查看 Pro 权益与价格'),
+              child: const Row(
+                children: [
+                  Icon(
+                    Icons.workspace_premium_rounded,
+                    size: 18,
+                    color: Colors.amber,
+                  ),
+                  SizedBox(width: 8),
+                  Expanded(
+                    child: Text(
+                      '购买激活码 · 查看 Pro 权益与价格',
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: TextStyle(
+                        fontSize: 13,
+                        fontWeight: FontWeight.w600,
+                      ),
+                    ),
+                  ),
+                  Icon(Icons.chevron_right_rounded, size: 18),
+                ],
+              ),
             ),
           ),
         ],

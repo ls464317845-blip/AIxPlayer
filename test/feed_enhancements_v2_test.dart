@@ -16,6 +16,7 @@ import 'package:aix_player/core/storage/in_memory_media_stats_repository.dart';
 import 'package:aix_player/features/feed/feed_controller.dart';
 import 'package:aix_player/features/feed/feed_page.dart';
 import 'package:aix_player/features/feed/standalone_player_page.dart';
+import 'package:aix_player/features/feed/widgets/playback_options_sheet.dart';
 import 'package:aix_player/features/feed/widgets/swipe_gesture_overlay.dart';
 
 class _RichFakePlayerHandle
@@ -222,43 +223,44 @@ void main() {
 
       await tester.pumpWidget(buildOverlay());
 
-      // Long-press on left edge (x=30, y=320) -> enters hold speed + shows bottom lock zone
+      // Long-press on left edge (x=30, y=320) -> enters hold speed + shows Douyin bottom lock zone
       final gesture1 = await tester.startGesture(const Offset(30, 320));
       await tester.pump(kLongPressTimeout + const Duration(milliseconds: 50));
       expect(holdStartCount, 1);
       expect(find.byKey(const Key('hold_speed_lock_zone')), findsOneWidget);
-      expect(find.text('下滑锁定倍速'), findsOneWidget);
+      expect(find.text('下滑松手锁定 2 倍速'), findsOneWidget);
 
       // Slide down into bottom lock zone -> switches prompt to release-to-lock
       await gesture1.moveTo(const Offset(30, 520));
       await tester.pump();
-      expect(find.text('松手锁定倍速'), findsOneWidget);
+      expect(find.text('松手锁定 2 倍速'), findsOneWidget);
 
-      // Release inside lock zone -> locks speed without calling onHoldSpeedEnd
+      // Release inside lock zone -> locks speed, hides bottom zone, shows transient toast
       await gesture1.up();
       await tester.pump();
       expect(lockedValue, 2.0);
       expect(isLocked, isTrue);
       expect(holdEndCount, 0);
-
-      // Rebuild with locked state -> lightweight badge is shown
-      await tester.pumpWidget(buildOverlay());
-      await tester.pump();
+      expect(find.byKey(const Key('hold_speed_lock_zone')), findsNothing);
       expect(find.byKey(const Key('speed_locked_badge')), findsOneWidget);
+      expect(find.text('已锁定，长按边缘可恢复 1 倍速'), findsOneWidget);
 
-      // Repeat long-press + slide down -> unlock prompt -> release restores 1.0x
+      // Rebuild with locked state -> transient toast auto-disappears after 1.8s
+      await tester.pumpWidget(buildOverlay());
+      await tester.pump(const Duration(milliseconds: 1900));
+      expect(find.byKey(const Key('speed_locked_badge')), findsNothing);
+
+      // Long-press edge again while locked -> immediately restores 1x + brief toast
       final gesture2 = await tester.startGesture(const Offset(330, 320));
       await tester.pump(kLongPressTimeout + const Duration(milliseconds: 50));
-      expect(find.text('下滑解锁原速'), findsOneWidget);
-
-      await gesture2.moveTo(const Offset(330, 520));
-      await tester.pump();
-      expect(find.text('松手恢复 1.0x'), findsOneWidget);
-
       await gesture2.up();
       await tester.pump();
       expect(unlockCount, 1);
       expect(isLocked, isFalse);
+      expect(find.text('已恢复 1 倍速'), findsOneWidget);
+
+      await tester.pump(const Duration(milliseconds: 1900));
+      expect(find.byKey(const Key('speed_locked_badge')), findsNothing);
     },
   );
 
@@ -316,16 +318,14 @@ void main() {
         findsNothing,
       );
 
-      // Req #5: widened 52px scrubber hit area + 2.5x thickened track (11px) & dot (20px)
+      // Req #5: widened 52px scrubber hit area + Apple-style thick capsule track (12px), no circular dot
       final hitArea = find.byKey(const Key('feed_progress_scrubber_hit_area'));
       expect(hitArea, findsOneWidget);
       expect(tester.getSize(hitArea).height, greaterThanOrEqualTo(52.0));
 
       final track = find.byKey(const Key('feed_progress_scrubber_track'));
-      expect(tester.getSize(track).height, closeTo(11.0, 0.1));
-
-      final dot = find.byKey(const Key('feed_progress_scrubber_dot'));
-      expect(tester.getSize(dot).width, closeTo(20.0, 0.1));
+      expect(tester.getSize(track).height, closeTo(12.0, 0.1));
+      expect(find.byKey(const Key('feed_progress_scrubber_dot')), findsNothing);
 
       // Enter landscape mode via fullscreen button
       final enterLandscape = find.byKey(const Key('feed_landscape_button'));
@@ -468,9 +468,9 @@ void main() {
         scrollable: sheetScrollable,
       );
       await tester.pumpAndSettle();
-      final sliderWidget = tester.widget<Slider>(volumeSlider);
+      final sliderWidget = tester.widget<AppleCapsuleSlider>(volumeSlider);
       expect(sliderWidget.max, 200.0);
-      sliderWidget.onChanged?.call(175.0);
+      sliderWidget.onChanged(175.0);
       await tester.pumpAndSettle();
       expect(engine.created.first.getVolume(), closeTo(175.0, 0.1));
 
@@ -706,7 +706,7 @@ void main() {
       final scrubber = find.byKey(const Key('feed_progress_scrubber'));
       expect(scrubber, findsOneWidget);
       final track = find.byKey(const Key('feed_progress_scrubber_track'));
-      expect(tester.getSize(track).height, closeTo(11.0, 0.1));
+      expect(tester.getSize(track).height, closeTo(12.0, 0.1));
 
       // Tapping center play button resumes playback and hides classic landscape scrubber
       await tester.tap(find.byKey(const Key('center_play_button')));

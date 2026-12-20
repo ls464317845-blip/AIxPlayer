@@ -86,6 +86,7 @@ void main() {
                 onLongPressMenu: () => menuOpenCount++,
                 onHoldSpeedStart: () => holdSpeedStartCount++,
                 onHoldSpeedEnd: () => holdSpeedEndCount++,
+                onLockSpeed: (_) {},
                 child: const ColoredBox(color: Colors.black),
               ),
             ),
@@ -97,11 +98,11 @@ void main() {
       final leftGesture = await tester.startGesture(const Offset(30, 320));
       await tester.pump(kLongPressTimeout + const Duration(milliseconds: 50));
       expect(holdSpeedStartCount, 1);
-      expect(find.byKey(const Key('hold_speed_hud')), findsOneWidget);
+      expect(find.byKey(const Key('hold_speed_lock_zone')), findsOneWidget);
       await leftGesture.up();
       await tester.pump();
       expect(holdSpeedEndCount, 1);
-      expect(find.byKey(const Key('hold_speed_hud')), findsNothing);
+      expect(find.byKey(const Key('hold_speed_lock_zone')), findsNothing);
       expect(menuOpenCount, 0);
 
       // Right edge (x=330 >= 288) -> hold speed

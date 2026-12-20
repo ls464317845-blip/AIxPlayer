@@ -458,8 +458,13 @@ void main() {
         await tester.pumpAndSettle();
 
         expect(find.text('打开文件夹'), findsOneWidget);
-        expect(find.text('锁定隐藏（仅本 App 可见）'), findsNothing);
-        expect(find.text('取消隐藏（恢复相册可见）'), findsNothing);
+        expect(find.text('锁定隐藏（仅本 App 可见）'), findsOneWidget);
+        expect(find.text('PRO'), findsOneWidget);
+
+        await tester.tap(find.text('锁定隐藏（仅本 App 可见）'));
+        await tester.pumpAndSettle();
+
+        expect(find.text('锁定隐藏文件夹（Pro 功能）'), findsOneWidget);
         expect(
           find.byKey(const ValueKey('folder_lock_badge_Private')),
           findsNothing,

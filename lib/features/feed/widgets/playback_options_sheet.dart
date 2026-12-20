@@ -728,34 +728,29 @@ class _PlaybackOptionsSheetState extends State<_PlaybackOptionsSheet>
                                 ),
                             ],
                           ),
-                          SliderTheme(
-                            data: SliderTheme.of(context).copyWith(
-                              trackHeight: 4,
-                              thumbShape: const RoundSliderThumbShape(
-                                enabledThumbRadius: 7,
-                              ),
-                              overlayShape: const RoundSliderOverlayShape(
-                                overlayRadius: 16,
-                              ),
+                          const SizedBox(height: 8),
+                          AppleCapsuleSlider(
+                            key: const Key(
+                              'playback_options_brightness_slider',
                             ),
-                            child: Slider(
-                              key: const Key(
-                                'playback_options_brightness_slider',
-                              ),
-                              value: _brightness.clamp(0.05, 1.0),
-                              min: 0.05,
-                              max: 1.0,
-                              activeColor: palette.accent,
-                              inactiveColor: palette.pillBg,
-                              onChanged: (value) {
-                                setState(() {
-                                  _brightness = value;
-                                  _isCustomBrightness = true;
-                                });
-                                widget.onBrightnessChanged!(value);
-                              },
-                            ),
+                            value: _brightness.clamp(0.05, 1.0),
+                            min: 0.05,
+                            max: 1.0,
+                            activeColor: palette.accent,
+                            trackColor: palette.pillBg,
+                            icon: Icons.brightness_6_rounded,
+                            label: _isCustomBrightness
+                                ? '${(_brightness * 100).round()}%'
+                                : '跟随系统',
+                            onChanged: (value) {
+                              setState(() {
+                                _brightness = value;
+                                _isCustomBrightness = true;
+                              });
+                              widget.onBrightnessChanged!(value);
+                            },
                           ),
+                          const SizedBox(height: 4),
                         ],
                       ),
                     ),
@@ -825,30 +820,28 @@ class _PlaybackOptionsSheetState extends State<_PlaybackOptionsSheet>
                                 ),
                             ],
                           ),
-                          SliderTheme(
-                            data: SliderTheme.of(context).copyWith(
-                              trackHeight: 4,
-                              thumbShape: const RoundSliderThumbShape(
-                                enabledThumbRadius: 7,
-                              ),
-                              overlayShape: const RoundSliderOverlayShape(
-                                overlayRadius: 16,
-                              ),
-                            ),
-                            child: Slider(
-                              key: const Key('playback_options_volume_slider'),
-                              value: _volume.clamp(0.0, 200.0),
-                              min: 0.0,
-                              max: 200.0,
-                              divisions: 40,
-                              activeColor: palette.accent,
-                              inactiveColor: palette.pillBg,
-                              onChanged: (value) {
-                                setState(() => _volume = value);
-                                widget.onVolumeChanged!(value);
-                              },
-                            ),
+                          const SizedBox(height: 8),
+                          AppleCapsuleSlider(
+                            key: const Key('playback_options_volume_slider'),
+                            value: _volume.clamp(0.0, 200.0),
+                            min: 0.0,
+                            max: 200.0,
+                            divisions: 40,
+                            markerFraction: 0.5,
+                            activeColor: palette.accent,
+                            trackColor: palette.pillBg,
+                            icon: _volume <= 0.5
+                                ? Icons.volume_off_rounded
+                                : Icons.volume_up_rounded,
+                            label: _volume > 100.5
+                                ? '${_volume.round()}% 增益'
+                                : '${_volume.round()}%',
+                            onChanged: (value) {
+                              setState(() => _volume = value);
+                              widget.onVolumeChanged!(value);
+                            },
                           ),
+                          const SizedBox(height: 4),
                         ],
                       ),
                     ),
@@ -1398,6 +1391,159 @@ class _VideoDetailsDialog extends StatelessWidget {
           child: const Text('关闭'),
         ),
       ],
+    );
+  }
+}
+
+
+/// Apple iOS Control Center–style thick capsule slider without a circular thumb.
+/// Supports tapping or dragging horizontally anywhere along the bar.
+class AppleCapsuleSlider extends StatefulWidget {
+  const AppleCapsuleSlider({
+    super.key,
+    required this.value,
+    required this.min,
+    required this.max,
+    required this.activeColor,
+    required this.trackColor,
+    required this.onChanged,
+    this.divisions,
+    this.markerFraction,
+    this.icon,
+    this.label,
+    this.height = 36.0,
+  });
+
+  final double value;
+  final double min;
+  final double max;
+  final Color activeColor;
+  final Color trackColor;
+  final ValueChanged<double> onChanged;
+  final int? divisions;
+  final double? markerFraction;
+  final IconData? icon;
+  final String? label;
+  final double height;
+
+  @override
+  State<AppleCapsuleSlider> createState() => _AppleCapsuleSliderState();
+}
+
+class _AppleCapsuleSliderState extends State<AppleCapsuleSlider> {
+  bool _dragging = false;
+
+  void _updateFromDx(double dx, double width) {
+    if (width <= 0 || widget.max <= widget.min) return;
+    final ratio = (dx / width).clamp(0.0, 1.0);
+    var next = widget.min + ratio * (widget.max - widget.min);
+    if (widget.divisions != null && widget.divisions! > 0) {
+      final step = (widget.max - widget.min) / widget.divisions!;
+      next = (widget.min + ((next - widget.min) / step).round() * step)
+          .clamp(widget.min, widget.max);
+    }
+    widget.onChanged(next);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final span = widget.max - widget.min;
+    final fraction =
+        span > 0 ? ((widget.value - widget.min) / span).clamp(0.0, 1.0) : 0.0;
+    final radius = BorderRadius.circular(13);
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+    final fgColor = isDark ? Colors.white : Colors.black87;
+
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        final width = constraints.maxWidth;
+        return GestureDetector(
+          behavior: HitTestBehavior.opaque,
+          onTapDown: (details) =>
+              _updateFromDx(details.localPosition.dx, width),
+          onHorizontalDragStart: (details) {
+            setState(() => _dragging = true);
+            _updateFromDx(details.localPosition.dx, width);
+          },
+          onHorizontalDragUpdate: (details) =>
+              _updateFromDx(details.localPosition.dx, width),
+          onHorizontalDragEnd: (_) => setState(() => _dragging = false),
+          onHorizontalDragCancel: () => setState(() => _dragging = false),
+          child: AnimatedContainer(
+            duration: const Duration(milliseconds: 110),
+            height: _dragging ? widget.height + 2 : widget.height,
+            decoration: BoxDecoration(
+              color: widget.trackColor,
+              borderRadius: radius,
+              border: Border.all(
+                color: _dragging
+                    ? widget.activeColor.withValues(alpha: 0.65)
+                    : Colors.white.withValues(alpha: isDark ? 0.10 : 0.16),
+                width: _dragging ? 1.2 : 0.8,
+              ),
+            ),
+            child: ClipRRect(
+              borderRadius: radius,
+              child: Stack(
+                fit: StackFit.expand,
+                children: [
+                  FractionallySizedBox(
+                    alignment: Alignment.centerLeft,
+                    widthFactor: fraction,
+                    child: Container(
+                      color: widget.activeColor.withValues(
+                        alpha: _dragging ? 0.92 : 0.82,
+                      ),
+                    ),
+                  ),
+                  if (widget.markerFraction != null)
+                    Align(
+                      alignment: Alignment(widget.markerFraction! * 2 - 1, 0),
+                      child: Container(
+                        width: 1.5,
+                        height: widget.height * 0.44,
+                        decoration: BoxDecoration(
+                          color: Colors.white.withValues(alpha: 0.50),
+                          borderRadius: BorderRadius.circular(1),
+                        ),
+                      ),
+                    ),
+                  Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: 12),
+                    child: Row(
+                      children: [
+                        if (widget.icon != null)
+                          Icon(
+                            widget.icon,
+                            size: 17,
+                            color: fraction > 0.12
+                                ? Colors.white
+                                : fgColor.withValues(alpha: 0.78),
+                          ),
+                        const Spacer(),
+                        if (widget.label != null)
+                          Text(
+                            widget.label!,
+                            style: TextStyle(
+                              fontSize: 12,
+                              fontWeight: FontWeight.w600,
+                              color: fraction > 0.82
+                                  ? Colors.white
+                                  : fgColor.withValues(alpha: 0.84),
+                              fontFeatures: const [
+                                FontFeature.tabularFigures(),
+                              ],
+                            ),
+                          ),
+                      ],
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ),
+        );
+      },
     );
   }
 }

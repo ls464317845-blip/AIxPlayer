@@ -2418,13 +2418,12 @@ class _LibraryPageState extends ConsumerState<LibraryPage> {
                       ),
                       itemBuilder: (context, index) {
                         final folder = slice.folders[index];
-                        final allowFolderLock =
-                            widget.scope == LibraryScope.local &&
-                                canUseFolderLock;
-                        final folderAbsPath = allowFolderLock
+                        final isLocalScope =
+                            widget.scope == LibraryScope.local;
+                        final folderAbsPath = isLocalScope
                             ? resolveLocalFolderAbsolutePath(folder, _sources)
                             : '';
-                        final isHidden = allowFolderLock &&
+                        final isHidden = isLocalScope &&
                             prefs.isFolderHidden(folderAbsPath);
                         return FolderListTile(
                           key: ValueKey('folder_${folder.path}'),
@@ -2444,12 +2443,25 @@ class _LibraryPageState extends ConsumerState<LibraryPage> {
                             });
                           },
                           isHiddenFromGallery: isHidden,
-                          onToggleHideFromGallery: allowFolderLock
-                              ? () => _toggleFolderHideFromGallery(
+                          showFolderLockProBadge:
+                              isLocalScope && !canUseFolderLock,
+                          onToggleHideFromGallery: isLocalScope
+                              ? () {
+                                  if (!canUseFolderLock && !isHidden) {
+                                    showProFeatureDialog(
+                                      context,
+                                      featureName: '锁定隐藏文件夹',
+                                      description:
+                                          '锁定后该文件夹内的视频仅在 AIxPlayer 内可见，不会出现在手机系统相册中。激活 Pro 即可解锁使用。',
+                                    );
+                                    return;
+                                  }
+                                  _toggleFolderHideFromGallery(
                                     folder,
                                     folderAbsPath,
                                     isHidden,
-                                  )
+                                  );
+                                }
                               : null,
                         );
                       },

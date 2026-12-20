@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../../core/config/pro_features.dart';
 import '../../../core/models/media_item.dart';
 import '../../../core/models/source_config.dart';
 import '../../../core/sources/media_source.dart';
@@ -416,6 +417,7 @@ class FolderListTile extends StatelessWidget {
     required this.onPlayAll,
     required this.onBatchSelect,
     this.isHiddenFromGallery = false,
+    this.showFolderLockProBadge = false,
     this.onToggleHideFromGallery,
   });
 
@@ -425,6 +427,7 @@ class FolderListTile extends StatelessWidget {
   final VoidCallback onPlayAll;
   final VoidCallback onBatchSelect;
   final bool isHiddenFromGallery;
+  final bool showFolderLockProBadge;
   final VoidCallback? onToggleHideFromGallery;
 
   @override
@@ -602,11 +605,19 @@ class FolderListTile extends StatelessWidget {
                           color: accent,
                         ),
                         const SizedBox(width: 10),
-                        Text(
-                          isHiddenFromGallery
-                              ? '取消隐藏（恢复相册可见）'
-                              : '锁定隐藏（仅本 App 可见）',
+                        Flexible(
+                          child: Text(
+                            isHiddenFromGallery
+                                ? '取消隐藏（恢复相册可见）'
+                                : '锁定隐藏（仅本 App 可见）',
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                          ),
                         ),
+                        if (showFolderLockProBadge && !isHiddenFromGallery) ...[
+                          const SizedBox(width: 6),
+                          const ProBadge(),
+                        ],
                       ],
                     ),
                   ),

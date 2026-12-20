@@ -2302,74 +2302,47 @@ class _FeedProgressScrubberState extends State<_FeedProgressScrubber> {
                     Expanded(
                       child: LayoutBuilder(
                         builder: (context, trackConstraints) {
-                          final trackWidth = trackConstraints.maxWidth;
-                          final trackHeight = _dragging ? 14.0 : 11.0;
-                          final trackRadius = BorderRadius.circular(trackHeight / 2);
-                          final dotSize = _dragging ? 24.0 : 20.0;
-                          final dotLeft =
-                              (effectiveRatio * trackWidth - dotSize / 2)
-                                  .clamp(
-                            0.0,
-                            (trackWidth - dotSize).clamp(0.0, trackWidth),
-                          );
-                          return Stack(
-                            alignment: Alignment.centerLeft,
-                            clipBehavior: Clip.none,
-                            children: [
-                              Container(
-                                key: const Key('feed_progress_scrubber_track'),
-                                height: trackHeight,
-                                decoration: BoxDecoration(
-                                  color: Colors.white.withValues(alpha: 0.24),
-                                  borderRadius: trackRadius,
-                                ),
-                              ),
-                              if (bufferedRatio > 0)
-                                FractionallySizedBox(
-                                  widthFactor: bufferedRatio,
-                                  child: Container(
-                                    height: trackHeight,
-                                    decoration: BoxDecoration(
-                                      color:
-                                          Colors.white.withValues(alpha: 0.50),
-                                      borderRadius: trackRadius,
+                          final trackHeight = _dragging ? 16.0 : 12.0;
+                          final trackRadius = BorderRadius.circular(999);
+                          return AnimatedContainer(
+                            key: const Key('feed_progress_scrubber_track'),
+                            duration: const Duration(milliseconds: 120),
+                            curve: Curves.easeOutCubic,
+                            height: trackHeight,
+                            decoration: BoxDecoration(
+                              color: Colors.white.withValues(alpha: 0.22),
+                              borderRadius: trackRadius,
+                            ),
+                            child: ClipRRect(
+                              borderRadius: trackRadius,
+                              child: Stack(
+                                fit: StackFit.expand,
+                                alignment: Alignment.centerLeft,
+                                children: [
+                                  if (bufferedRatio > 0)
+                                    FractionallySizedBox(
+                                      alignment: Alignment.centerLeft,
+                                      widthFactor: bufferedRatio,
+                                      child: Container(
+                                        color:
+                                            Colors.white.withValues(alpha: 0.32),
+                                      ),
+                                    ),
+                                  FractionallySizedBox(
+                                    alignment: Alignment.centerLeft,
+                                    widthFactor: effectiveRatio,
+                                    child: Container(
+                                      decoration: BoxDecoration(
+                                        color: _dragging
+                                            ? accent
+                                            : Colors.white
+                                                .withValues(alpha: 0.92),
+                                      ),
                                     ),
                                   ),
-                                ),
-                              FractionallySizedBox(
-                                widthFactor: effectiveRatio,
-                                child: Container(
-                                  height: trackHeight,
-                                  decoration: BoxDecoration(
-                                    color: _dragging
-                                        ? accent
-                                        : Colors.white.withValues(alpha: 0.90),
-                                    borderRadius: trackRadius,
-                                  ),
-                                ),
+                                ],
                               ),
-                              if (totalMs > 0)
-                                Positioned(
-                                  left: dotLeft,
-                                  child: AnimatedContainer(
-                                    key: const Key('feed_progress_scrubber_dot'),
-                                    duration: const Duration(milliseconds: 100),
-                                    width: dotSize,
-                                    height: dotSize,
-                                    decoration: BoxDecoration(
-                                      color: Colors.white,
-                                      shape: BoxShape.circle,
-                                      boxShadow: [
-                                        BoxShadow(
-                                          color: Colors.black
-                                              .withValues(alpha: 0.55),
-                                          blurRadius: 6,
-                                        ),
-                                      ],
-                                    ),
-                                  ),
-                                ),
-                            ],
+                            ),
                           );
                         },
                       ),

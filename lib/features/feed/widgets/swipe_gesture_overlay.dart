@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
@@ -66,7 +67,24 @@ class _SwipeGestureOverlayState extends State<SwipeGestureOverlay> {
   bool _showHeartBurst = false;
   bool _isHoldSpeeding = false;
   bool _inLockTargetZone = false;
-  bool _holdStartedWhileLocked = false;
+  String? _speedToastMessage;
+  Timer? _speedToastTimer;
+
+  @override
+  void dispose() {
+    _speedToastTimer?.cancel();
+    super.dispose();
+  }
+
+  void _showTransientSpeedToast(String message) {
+    _speedToastTimer?.cancel();
+    setState(() => _speedToastMessage = message);
+    _speedToastTimer = Timer(const Duration(milliseconds: 1800), () {
+      if (mounted) {
+        setState(() => _speedToastMessage = null);
+      }
+    });
+  }
 
   void _handleHorizontalDragStart(DragStartDetails details) {
     setState(() {
@@ -117,34 +135,35 @@ class _SwipeGestureOverlayState extends State<SwipeGestureOverlay> {
     return '$minutes:$seconds';
   }
 
-  String _formatSpeed(double speed) {
+  String _formatSpeedLabel(double speed) {
     return speed == speed.roundToDouble()
-        ? speed.toStringAsFixed(1)
+        ? speed.toInt().toString()
         : speed.toString();
   }
 
-  bool get _canToggleLock => _holdStartedWhileLocked
-      ? widget.onUnlockSpeed != null
-      : widget.onLockSpeed != null;
+  bool get _canLock => widget.onLockSpeed != null;
 
   void _beginHoldSpeed() {
     HapticFeedback.mediumImpact();
-    final wasLocked = widget.isSpeedLocked;
+    // Douyin behavior: when already speed-locked, long-pressing the edge
+    // immediately restores 1x normal speed and displays a brief toast.
+    if (widget.isSpeedLocked && widget.onUnlockSpeed != null) {
+      widget.onUnlockSpeed!();
+      _showTransientSpeedToast('已恢复 1 倍速');
+      return;
+    }
     setState(() {
       _isHoldSpeeding = true;
       _inLockTargetZone = false;
-      _holdStartedWhileLocked = wasLocked;
     });
-    if (!wasLocked) {
-      widget.onHoldSpeedStart?.call();
-    }
+    widget.onHoldSpeedStart?.call();
   }
 
   void _handleLongPressMoveUpdate(
     LongPressMoveUpdateDetails details,
     double viewportHeight,
   ) {
-    if (!_isHoldSpeeding || !_canToggleLock || viewportHeight <= 0) return;
+    if (!_isHoldSpeeding || !_canLock || viewportHeight <= 0) return;
     final dy = details.offsetFromOrigin.dy;
     final localY = details.localPosition.dy;
     final inZone = dy >= 36.0 &&
@@ -163,31 +182,20 @@ class _SwipeGestureOverlayState extends State<SwipeGestureOverlay> {
   void _finishHoldSpeed({required bool cancelled}) {
     if (!_isHoldSpeeding) return;
     final inZone = _inLockTargetZone;
-    final startedLocked = _holdStartedWhileLocked;
     setState(() {
       _isHoldSpeeding = false;
       _inLockTargetZone = false;
-      _holdStartedWhileLocked = false;
     });
 
     if (cancelled) {
-      if (!startedLocked) {
-        widget.onHoldSpeedEnd?.call();
-      }
-      return;
-    }
-
-    if (startedLocked) {
-      if (inZone && widget.onUnlockSpeed != null) {
-        HapticFeedback.mediumImpact();
-        widget.onUnlockSpeed!();
-      }
+      widget.onHoldSpeedEnd?.call();
       return;
     }
 
     if (inZone && widget.onLockSpeed != null) {
       HapticFeedback.mediumImpact();
       widget.onLockSpeed!(widget.longPressSpeed);
+      _showTransientSpeedToast('已锁定，长按边缘可恢复 1 倍速');
     } else {
       widget.onHoldSpeedEnd?.call();
     }
@@ -196,8 +204,7 @@ class _SwipeGestureOverlayState extends State<SwipeGestureOverlay> {
   @override
   Widget build(BuildContext context) {
     final isDouyin = widget.gesturePreset == GesturePreset.douyinSelected;
-    final effectiveLockedSpeed = widget.lockedSpeed ?? widget.longPressSpeed;
-    final accent = Theme.of(context).colorScheme.primary;
+    final speedLabel = _formatSpeedLabel(widget.longPressSpeed);
 
     return LayoutBuilder(
       builder: (context, constraints) {
@@ -240,40 +247,9 @@ class _SwipeGestureOverlayState extends State<SwipeGestureOverlay> {
                 panEnabled: true,
                 child: widget.child,
               ),
-              if (_isHoldSpeeding)
+              if (_isHoldSpeeding && _canLock)
                 Positioned(
-                  top: MediaQuery.paddingOf(context).top + 20,
-                  left: 0,
-                  right: 0,
-                  child: IgnorePointer(
-                    child: Center(
-                      child: Container(
-                        key: const Key('hold_speed_hud'),
-                        padding: const EdgeInsets.symmetric(
-                          horizontal: 14,
-                          vertical: 6,
-                        ),
-                        decoration: BoxDecoration(
-                          color: Colors.black.withValues(alpha: 0.72),
-                          borderRadius: BorderRadius.circular(20),
-                        ),
-                        child: Text(
-                          _holdStartedWhileLocked
-                              ? '🔒 ${_formatSpeed(effectiveLockedSpeed)}x 倍速已锁定'
-                              : '⚡ ${_formatSpeed(widget.longPressSpeed)}x 倍速播放中',
-                          style: const TextStyle(
-                            color: Colors.white,
-                            fontSize: 13,
-                            fontWeight: FontWeight.w600,
-                          ),
-                        ),
-                      ),
-                    ),
-                  ),
-                ),
-              if (_isHoldSpeeding && _canToggleLock)
-                Positioned(
-                  bottom: 76,
+                  bottom: 24,
                   left: 24,
                   right: 24,
                   child: IgnorePointer(
@@ -282,111 +258,67 @@ class _SwipeGestureOverlayState extends State<SwipeGestureOverlay> {
                         key: const Key('hold_speed_lock_zone'),
                         duration: const Duration(milliseconds: 140),
                         curve: Curves.easeOutCubic,
-                        padding: EdgeInsets.symmetric(
-                          horizontal: _inLockTargetZone ? 22 : 18,
-                          vertical: _inLockTargetZone ? 14 : 11,
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 18,
+                          vertical: 10,
                         ),
                         decoration: BoxDecoration(
-                          color: _inLockTargetZone
-                              ? accent.withValues(alpha: 0.90)
-                              : Colors.black.withValues(alpha: 0.74),
-                          borderRadius: BorderRadius.circular(28),
-                          border: Border.all(
-                            color: _inLockTargetZone
-                                ? Colors.white.withValues(alpha: 0.85)
-                                : Colors.white.withValues(alpha: 0.24),
-                            width: _inLockTargetZone ? 1.5 : 1.0,
+                          color: Colors.black.withValues(
+                            alpha: _inLockTargetZone ? 0.80 : 0.62,
                           ),
-                          boxShadow: [
-                            BoxShadow(
-                              color: (_inLockTargetZone ? accent : Colors.black)
-                                  .withValues(alpha: 0.42),
-                              blurRadius: _inLockTargetZone ? 18 : 10,
-                            ),
-                          ],
+                          borderRadius: BorderRadius.circular(24),
                         ),
                         child: Row(
                           mainAxisSize: MainAxisSize.min,
                           children: [
                             Icon(
-                              _holdStartedWhileLocked
-                                  ? (_inLockTargetZone
-                                      ? Icons.lock_open_rounded
-                                      : Icons.lock_rounded)
-                                  : (_inLockTargetZone
-                                      ? Icons.lock_rounded
-                                      : Icons.lock_open_rounded),
+                              _inLockTargetZone
+                                  ? Icons.lock_rounded
+                                  : Icons.keyboard_arrow_down_rounded,
                               color: Colors.white,
-                              size: _inLockTargetZone ? 22 : 19,
+                              size: _inLockTargetZone ? 17 : 20,
                             ),
-                            const SizedBox(width: 8),
+                            const SizedBox(width: 6),
                             Text(
-                              _holdStartedWhileLocked
-                                  ? (_inLockTargetZone
-                                      ? '松手恢复 1.0x'
-                                      : '下滑解锁原速')
-                                  : (_inLockTargetZone
-                                      ? '松手锁定倍速'
-                                      : '下滑锁定倍速'),
+                              _inLockTargetZone
+                                  ? '松手锁定 $speedLabel 倍速'
+                                  : '下滑松手锁定 $speedLabel 倍速',
                               style: const TextStyle(
                                 color: Colors.white,
-                                fontSize: 14,
+                                fontSize: 14.5,
                                 fontWeight: FontWeight.w600,
                               ),
                             ),
-                            if (!_inLockTargetZone) ...[
-                              const SizedBox(width: 4),
-                              const Icon(
-                                Icons.keyboard_arrow_down_rounded,
-                                color: Colors.white70,
-                                size: 18,
-                              ),
-                            ],
                           ],
                         ),
                       ),
                     ),
                   ),
                 ),
-              if (!_isHoldSpeeding && widget.isSpeedLocked)
+              if (!_isHoldSpeeding && _speedToastMessage != null)
                 Positioned(
-                  top: MediaQuery.paddingOf(context).top + 14,
-                  left: 0,
-                  right: 0,
+                  top: MediaQuery.paddingOf(context).top + 54,
+                  left: 24,
+                  right: 24,
                   child: IgnorePointer(
                     child: Center(
                       child: Container(
                         key: const Key('speed_locked_badge'),
                         padding: const EdgeInsets.symmetric(
-                          horizontal: 12,
-                          vertical: 5,
+                          horizontal: 18,
+                          vertical: 10,
                         ),
                         decoration: BoxDecoration(
-                          color: Colors.black.withValues(alpha: 0.56),
-                          borderRadius: BorderRadius.circular(18),
-                          border: Border.all(
-                            color: accent.withValues(alpha: 0.55),
-                            width: 0.8,
-                          ),
+                          color: const Color(0xCC2C2C30),
+                          borderRadius: BorderRadius.circular(22),
                         ),
-                        child: Row(
-                          mainAxisSize: MainAxisSize.min,
-                          children: [
-                            Icon(
-                              Icons.lock_rounded,
-                              size: 13,
-                              color: accent,
-                            ),
-                            const SizedBox(width: 5),
-                            Text(
-                              '${_formatSpeed(effectiveLockedSpeed)}x 已锁定 · 长按下滑解锁',
-                              style: const TextStyle(
-                                color: Colors.white,
-                                fontSize: 11.5,
-                                fontWeight: FontWeight.w600,
-                              ),
-                            ),
-                          ],
+                        child: Text(
+                          _speedToastMessage!,
+                          style: const TextStyle(
+                            color: Colors.white,
+                            fontSize: 13.5,
+                            fontWeight: FontWeight.w500,
+                          ),
                         ),
                       ),
                     ),

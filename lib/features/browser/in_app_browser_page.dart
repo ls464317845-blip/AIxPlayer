@@ -22,6 +22,7 @@ import '../../core/sources/media_source.dart';
 import '../../core/ui/quick_snackbar.dart';
 import '../feed/standalone_player_page.dart';
 import '../library/cache_tasks_page.dart';
+import '../settings/pro_purchase_page.dart';
 
 /// Built-in sniffing browser with Via-style home shortcuts, bookmarks
 /// (Chrome HTML import/export), history, userscripts, ad-blocking, and
@@ -481,15 +482,40 @@ class _InAppBrowserPageState extends ConsumerState<InAppBrowserPage> {
       await showDialog<void>(
         context: context,
         builder: (ctx) => AlertDialog(
-          title: const Text('今日下载次数已用完'),
+          title: const Row(
+            children: [
+              Icon(Icons.workspace_premium_rounded, color: Colors.amber),
+              SizedBox(width: 8),
+              Expanded(child: Text('今日下载次数已用完')),
+            ],
+          ),
           content: Text(
             '免费版每日可下载 $limit 次（今日已用 $usedToday/$limit 次），明日 0:00 自动重置。'
-            '嗅探在线播放与收藏到网络库不受次数限制，后续升级 Pro 可解锁无限下载。',
+            '嗅探在线播放与收藏到网络库不受次数限制，升级 Pro 即可解锁无限次下载。',
           ),
           actions: [
-            FilledButton(
+            TextButton(
               onPressed: () => Navigator.of(ctx).pop(),
               child: const Text('知道了'),
+            ),
+            TextButton(
+              onPressed: () {
+                Navigator.of(ctx).pop();
+                showProActivationDialog(context);
+              },
+              child: const Text('输入激活码'),
+            ),
+            FilledButton.icon(
+              onPressed: () {
+                Navigator.of(ctx).pop();
+                Navigator.of(context).push(
+                  MaterialPageRoute<void>(
+                    builder: (_) => const ProPurchasePage(),
+                  ),
+                );
+              },
+              icon: const Icon(Icons.workspace_premium_rounded, size: 16),
+              label: const Text('查看 Pro 权益'),
             ),
           ],
         ),
