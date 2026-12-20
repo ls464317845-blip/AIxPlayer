@@ -11,6 +11,7 @@ import 'package:path_provider/path_provider.dart';
 
 import '../cache/network_cache_policy.dart';
 import 'hls_downloader.dart';
+import 'ts_timestamp_normalizer.dart';
 
 /// Downloads a remote `.mp4` or `.m3u8` (AES-128 & fMP4 supported) video into
 /// the user's public `Movies/AIxPlayer` folder with:
@@ -447,6 +448,7 @@ class LocalVideoDownloader {
     final mergedFile = File(p.join(workDir.path, '$key.part'));
     final headBytes = <int>[];
     var written = 0;
+    final tsNormalizer = result.hasInitMap ? null : TsTimestampNormalizer();
     final sink = mergedFile.openWrite(mode: FileMode.write);
     try {
       String? lastMapKey;
@@ -469,13 +471,25 @@ class LocalVideoDownloader {
         }
         final segFile = File(p.join(segsDir.path, segFileName(idx)));
         if (await segFile.exists()) {
-          await for (final chunk in segFile.openRead()) {
-            if (headBytes.length < 16) {
-              headBytes.addAll(chunk.take(16 - headBytes.length));
-            }
-            sink.add(chunk);
-            written += chunk.length;
+          if (tsNormalizer != null && seg.isDiscontinuity) {
+            tsNormalizer.beginDiscontinuity();
           }
+          await for (final chunk in segFile.openRead()) {
+            final data = tsNormalizer == null ? chunk : tsNormalizer.process(chunk);
+            if (data.isEmpty) continue;
+            if (headBytes.length < 16) {
+              headBytes.addAll(data.take(16 - headBytes.length));
+            }
+            sink.add(data);
+            written += data.length;
+          }
+        }
+      }
+      if (tsNormalizer != null) {
+        final tail = tsNormalizer.flush();
+        if (tail.isNotEmpty) {
+          sink.add(tail);
+          written += tail.length;
         }
       }
       await sink.flush();
@@ -1008,9 +1022,37 @@ class LocalVideoDownloader {
     final rawExt = (extensionHint ?? p.extension(sourceFile.path))
         .trim()
         .toLowerCase();
-    final ext = rawExt.isEmpty
+    var ext = rawExt.isEmpty
         ? '.mp4'
         : (rawExt.startsWith('.') ? rawExt : '.$rawExt');
+
+    File effectiveSource = sourceFile;
+    File? tempRemuxedFile;
+    if (Platform.isAndroid && ext == '.ts') {
+      final candidate = File('${sourceFile.path}.remux.mp4');
+      try {
+        final ok = await _localMediaChannel.invokeMethod<bool>(
+          'remuxTsToMp4',
+          {
+            'inputPath': sourceFile.path,
+            'outputPath': candidate.path,
+          },
+        );
+        if (ok == true && await candidate.exists() && await candidate.length() > 0) {
+          effectiveSource = candidate;
+          tempRemuxedFile = candidate;
+          ext = '.mp4';
+        } else if (await candidate.exists()) {
+          await candidate.delete();
+        }
+      } catch (_) {
+        try {
+          if (await candidate.exists()) await candidate.delete();
+        } catch (_) {}
+      }
+    }
+
+    final finalSizeBytes = await effectiveSource.length();
     final mimeType = switch (ext) {
       '.ts' => 'video/mp2t',
       '.mkv' => 'video/x-matroska',
@@ -1020,30 +1062,40 @@ class LocalVideoDownloader {
     };
     final fileName = '${safeBase}_$stamp$ext';
 
-    if (Platform.isAndroid) {
-      final savedPath = await _localMediaChannel.invokeMethod<String>(
-        'saveVideoToMovies',
-        {
-          'tempPath': sourceFile.path,
-          'displayName': fileName,
-          'mimeType': mimeType,
-        },
-      );
-      if (savedPath == null || savedPath.isEmpty) {
-        throw StateError('写入系统 Movies/AIxPlayer 目录失败');
+    try {
+      if (Platform.isAndroid) {
+        final savedPath = await _localMediaChannel.invokeMethod<String>(
+          'saveVideoToMovies',
+          {
+            'tempPath': effectiveSource.path,
+            'displayName': fileName,
+            'mimeType': mimeType,
+          },
+        );
+        if (savedPath == null || savedPath.isEmpty) {
+          throw StateError('写入系统 Movies/AIxPlayer 目录失败');
+        }
+        return (uri: savedPath, fileName: fileName, sizeBytes: finalSizeBytes);
       }
-      return (uri: savedPath, fileName: fileName, sizeBytes: sizeBytes);
-    }
 
-    final baseDir =
-        await getDownloadsDirectory() ?? await getApplicationDocumentsDirectory();
-    final outDir = Directory(p.join(baseDir.path, 'AIxPlayer'));
-    if (!await outDir.exists()) {
-      await outDir.create(recursive: true);
+      final baseDir =
+          await getDownloadsDirectory() ?? await getApplicationDocumentsDirectory();
+      final outDir = Directory(p.join(baseDir.path, 'AIxPlayer'));
+      if (!await outDir.exists()) {
+        await outDir.create(recursive: true);
+      }
+      final destFile = File(p.join(outDir.path, fileName));
+      await effectiveSource.copy(destFile.path);
+      return (uri: destFile.path, fileName: fileName, sizeBytes: finalSizeBytes);
+    } finally {
+      if (tempRemuxedFile != null) {
+        try {
+          if (await tempRemuxedFile.exists()) {
+            await tempRemuxedFile.delete();
+          }
+        } catch (_) {}
+      }
     }
-    final destFile = File(p.join(outDir.path, fileName));
-    await sourceFile.copy(destFile.path);
-    return (uri: destFile.path, fileName: fileName, sizeBytes: sizeBytes);
   }
 
   static int _parseTotalBytes(

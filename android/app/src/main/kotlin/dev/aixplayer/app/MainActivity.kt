@@ -7,7 +7,11 @@ import android.content.Intent
 import android.content.pm.PackageManager
 import android.database.ContentObserver
 import android.graphics.Bitmap
+import android.media.MediaCodec
+import android.media.MediaExtractor
+import android.media.MediaFormat
 import android.media.MediaMetadataRetriever
+import android.media.MediaMuxer
 import android.media.MediaScannerConnection
 import android.media.ThumbnailUtils
 import android.net.Uri
@@ -29,6 +33,7 @@ import io.flutter.plugin.common.EventChannel
 import io.flutter.plugin.common.MethodChannel
 import java.io.File
 import java.io.FileOutputStream
+import java.nio.ByteBuffer
 
 class MainActivity : FlutterFragmentActivity() {
     private val privacyChannel = "dev.aixplayer.app/privacy"
@@ -259,6 +264,14 @@ class MainActivity : FlutterFragmentActivity() {
                             } catch (e: Exception) {
                                 runOnUiThread { result.error("save_video_error", e.message, null) }
                             }
+                        }.start()
+                    }
+                    "remuxTsToMp4" -> {
+                        val inputPath = call.argument<String>("inputPath") ?: ""
+                        val outputPath = call.argument<String>("outputPath") ?: ""
+                        Thread {
+                            val ok = remuxTsToMp4(inputPath, outputPath)
+                            runOnUiThread { result.success(ok) }
                         }.start()
                     }
                     "updateWatchedFolders" -> {
@@ -1133,6 +1146,130 @@ class MainActivity : FlutterFragmentActivity() {
                 null
             )
             return destFile.absolutePath
+        }
+    }
+
+    /**
+     * Losslessly remuxes an MPEG-TS file (typically H.264/HEVC + AAC) into an
+     * MP4 container with a complete seek index (`moov`) using Android's
+     * built-in MediaExtractor and MediaMuxer. Returns false if the input
+     * cannot be remuxed cleanly, allowing the caller to fall back to `.ts`.
+     */
+    private fun remuxTsToMp4(inputPath: String, outputPath: String): Boolean {
+        val srcFile = File(inputPath)
+        val outFile = File(outputPath)
+        if (!srcFile.exists() || srcFile.length() == 0L) return false
+        if (outFile.exists()) outFile.delete()
+
+        var extractor: MediaExtractor? = null
+        var muxer: MediaMuxer? = null
+        var muxerStarted = false
+
+        try {
+            extractor = MediaExtractor().apply { setDataSource(srcFile.absolutePath) }
+            muxer = MediaMuxer(outFile.absolutePath, MediaMuxer.OutputFormat.MUXER_OUTPUT_MPEG_4)
+
+            val trackMap = HashMap<Int, Int>()
+            var hasVideoTrack = false
+            var maxBufferSize = 1024 * 1024 // 1 MB initial buffer
+
+            for (i in 0 until extractor.trackCount) {
+                val format = extractor.getTrackFormat(i)
+                val mime = format.getString(MediaFormat.KEY_MIME) ?: continue
+                val isVideo = mime.startsWith("video/")
+                val isAudio = mime.startsWith("audio/")
+                if (!isVideo && !isAudio) continue
+
+                try {
+                    val outTrack = muxer.addTrack(format)
+                    trackMap[i] = outTrack
+                    extractor.selectTrack(i)
+                    if (isVideo) hasVideoTrack = true
+                    if (format.containsKey(MediaFormat.KEY_MAX_INPUT_SIZE)) {
+                        val trackMax = format.getInteger(MediaFormat.KEY_MAX_INPUT_SIZE)
+                        if (trackMax > maxBufferSize) maxBufferSize = trackMax
+                    }
+                } catch (_: Exception) {
+                    // Skip tracks not supported by MediaMuxer MP4 format.
+                }
+            }
+
+            if (!hasVideoTrack || trackMap.isEmpty()) {
+                return false
+            }
+
+            muxer.start()
+            muxerStarted = true
+
+            var buffer = ByteBuffer.allocateDirect(maxBufferSize)
+            val bufferInfo = MediaCodec.BufferInfo()
+            val lastTrackTimeUs = HashMap<Int, Long>()
+            var samplesWritten = 0
+
+            while (true) {
+                val sampleTrack = extractor.sampleTrackIndex
+                if (sampleTrack < 0) break
+
+                val outTrack = trackMap[sampleTrack]
+                if (outTrack == null) {
+                    extractor.advance()
+                    continue
+                }
+
+                val sampleSize = extractor.sampleSize
+                if (sampleSize > buffer.capacity()) {
+                    val newCap = maxOf(sampleSize.toInt(), buffer.capacity() * 2)
+                    buffer = ByteBuffer.allocateDirect(newCap)
+                }
+
+                buffer.clear()
+                val readSize = extractor.readSampleData(buffer, 0)
+                if (readSize < 0) break
+
+                val rawTimeUs = extractor.sampleTime
+                val prevTimeUs = lastTrackTimeUs[outTrack]
+                val safeTimeUs = when {
+                    rawTimeUs < 0L -> prevTimeUs ?: 0L
+                    prevTimeUs != null && rawTimeUs < prevTimeUs -> prevTimeUs
+                    else -> rawTimeUs
+                }
+                lastTrackTimeUs[outTrack] = safeTimeUs
+
+                bufferInfo.offset = 0
+                bufferInfo.size = readSize
+                bufferInfo.presentationTimeUs = safeTimeUs
+                val flags = extractor.sampleFlags
+                bufferInfo.flags = if ((flags and MediaExtractor.SAMPLE_FLAG_SYNC) != 0) {
+                    MediaCodec.BUFFER_FLAG_KEY_FRAME
+                } else {
+                    0
+                }
+
+                muxer.writeSampleData(outTrack, buffer, bufferInfo)
+                samplesWritten++
+                extractor.advance()
+            }
+
+            if (samplesWritten == 0) return false
+            muxer.stop()
+            muxerStarted = false
+            return outFile.exists() && outFile.length() > 0L
+        } catch (_: Exception) {
+            if (outFile.exists()) outFile.delete()
+            return false
+        } finally {
+            try {
+                if (muxerStarted) muxer?.stop()
+            } catch (_: Exception) {}
+            try {
+                muxer?.release()
+            } catch (_: Exception) {}
+            try {
+                extractor?.release()
+            } catch (_: Exception) {}
+            if (!muxerStarted && (!outFile.exists() || outFile.length() == 0L)) {
+                outFile.delete()
+            }
         }
     }
 }

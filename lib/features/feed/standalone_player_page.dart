@@ -1024,6 +1024,7 @@ class _StandaloneVideoPlayerPageState
                   key: ValueKey(item.id),
                   item: item,
                   handle: handle,
+                  isStandalone: true,
                   playbackRate: _playbackRate,
                   isSpeedLocked: _isSpeedLocked,
                   isAudioOnly: isAudioOnly,

@@ -1239,6 +1239,7 @@ class FeedItemSlide extends StatefulWidget {
     this.aiRecommendReason,
     this.onWakeAutoOverlay,
     this.onResetAutoClear,
+    this.isStandalone = false,
   });
 
   final MediaItem item;
@@ -1269,6 +1270,7 @@ class FeedItemSlide extends StatefulWidget {
   final VoidCallback onToggleScreenLock;
   final VoidCallback? onWakeAutoOverlay;
   final VoidCallback? onResetAutoClear;
+  final bool isStandalone;
 
   @override
   State<FeedItemSlide> createState() => _FeedItemSlideState();
@@ -1840,7 +1842,9 @@ class _FeedItemSlideState extends State<FeedItemSlide> {
           Positioned(
             left: 16,
             right: 16,
-            bottom: 52,
+            bottom: widget.isStandalone
+                ? MediaQuery.paddingOf(context).bottom + 62
+                : 34,
             child: Row(
               crossAxisAlignment: CrossAxisAlignment.end,
               children: [
@@ -1978,8 +1982,11 @@ class _FeedItemSlideState extends State<FeedItemSlide> {
                         ? viewportW / videoAspect
                         : viewportH;
                     final videoBottomY = (viewportH + renderedH) / 2;
-                    final maxTop =
-                        (viewportH - 148.0).clamp(64.0, viewportH);
+                    final bottomSafe = widget.isStandalone
+                        ? MediaQuery.paddingOf(context).bottom + 10.0
+                        : 0.0;
+                    final maxTop = (viewportH - (148.0 + bottomSafe))
+                        .clamp(64.0, viewportH);
                     buttonTop = (videoBottomY + 14.0).clamp(64.0, maxTop);
                   }
 
@@ -2033,12 +2040,15 @@ class _FeedItemSlideState extends State<FeedItemSlide> {
             Positioned(
               left: 14,
               right: 14,
-              bottom: 4,
+              bottom: widget.isStandalone
+                  ? MediaQuery.paddingOf(context).bottom + 14
+                  : 0,
               child: _FeedProgressScrubber(
                 key: const Key('feed_progress_scrubber'),
                 position: currentPos,
                 duration: totalDur,
                 bufferedPosition: currentBuf,
+                alignBottom: !widget.isStandalone,
                 formatClock: _formatClock,
                 onSeek: (target) {
                   unawaited(handle?.seek(target));
@@ -2216,6 +2226,7 @@ class _FeedProgressScrubber extends StatefulWidget {
     required this.position,
     required this.duration,
     this.bufferedPosition = Duration.zero,
+    this.alignBottom = false,
     required this.formatClock,
     required this.onSeek,
   });
@@ -2223,6 +2234,7 @@ class _FeedProgressScrubber extends StatefulWidget {
   final Duration position;
   final Duration duration;
   final Duration bufferedPosition;
+  final bool alignBottom;
   final String Function(Duration) formatClock;
   final ValueChanged<Duration> onSeek;
 
@@ -2254,139 +2266,166 @@ class _FeedProgressScrubberState extends State<_FeedProgressScrubber> {
         : Duration.zero;
     final accent = Theme.of(context).colorScheme.primary;
 
-    return LayoutBuilder(
-      builder: (context, constraints) {
-        final width = constraints.maxWidth;
-        return GestureDetector(
-          behavior: HitTestBehavior.opaque,
-          onTapDown: totalMs > 0
-              ? (details) {
-                  final next = _ratioFromDx(details.localPosition.dx, width);
-                  widget.onSeek(
-                    Duration(milliseconds: (next * totalMs).round()),
-                  );
-                }
-              : null,
-          onHorizontalDragStart: totalMs > 0
-              ? (details) {
-                  setState(() {
-                    _dragging = true;
-                    _dragRatio = _ratioFromDx(details.localPosition.dx, width);
-                  });
-                }
-              : null,
-          onHorizontalDragUpdate: totalMs > 0
-              ? (details) {
-                  setState(() {
-                    _dragRatio = _ratioFromDx(details.localPosition.dx, width);
-                  });
-                }
-              : null,
-          onHorizontalDragEnd: totalMs > 0
-              ? (_) {
-                  final target =
-                      Duration(milliseconds: (_dragRatio * totalMs).round());
-                  setState(() => _dragging = false);
-                  widget.onSeek(target);
-                }
-              : null,
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              if (_dragging)
-                Padding(
-                  padding: const EdgeInsets.only(bottom: 8),
-                  child: Container(
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: 10,
-                      vertical: 4,
-                    ),
-                    decoration: BoxDecoration(
-                      color: Colors.black.withValues(alpha: 0.72),
-                      borderRadius: BorderRadius.circular(10),
-                    ),
-                    child: Text(
-                      '${widget.formatClock(previewPos)} / ${widget.formatClock(widget.duration)}',
-                      style: const TextStyle(
-                        color: Colors.white,
-                        fontSize: 12,
-                        fontWeight: FontWeight.w600,
-                      ),
-                    ),
-                  ),
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        if (_dragging)
+          Padding(
+            padding: const EdgeInsets.only(bottom: 8),
+            child: Container(
+              padding: const EdgeInsets.symmetric(
+                horizontal: 10,
+                vertical: 4,
+              ),
+              decoration: BoxDecoration(
+                color: Colors.black.withValues(alpha: 0.72),
+                borderRadius: BorderRadius.circular(10),
+              ),
+              child: Text(
+                '${widget.formatClock(previewPos)} / ${widget.formatClock(widget.duration)}',
+                style: const TextStyle(
+                  color: Colors.white,
+                  fontSize: 12,
+                  fontWeight: FontWeight.w600,
                 ),
-              SizedBox(
-                key: const Key('feed_progress_scrubber_hit_area'),
-                height: 52,
-                child: Row(
-                  children: [
-                    Expanded(
-                      child: LayoutBuilder(
-                        builder: (context, trackConstraints) {
-                          final trackHeight = _dragging ? 16.0 : 12.0;
-                          final trackRadius = BorderRadius.circular(999);
-                          return AnimatedContainer(
-                            key: const Key('feed_progress_scrubber_track'),
-                            duration: const Duration(milliseconds: 120),
-                            curve: Curves.easeOutCubic,
-                            height: trackHeight,
-                            decoration: BoxDecoration(
-                              color: Colors.white.withValues(alpha: 0.22),
-                              borderRadius: trackRadius,
-                            ),
-                            child: ClipRRect(
-                              borderRadius: trackRadius,
-                              child: Stack(
-                                fit: StackFit.expand,
+              ),
+            ),
+          ),
+        SizedBox(
+          key: const Key('feed_progress_scrubber_hit_area'),
+          height: 52,
+          child: Row(
+            crossAxisAlignment: widget.alignBottom
+                ? CrossAxisAlignment.end
+                : CrossAxisAlignment.center,
+            children: [
+              Expanded(
+                child: LayoutBuilder(
+                  builder: (context, trackConstraints) {
+                    final trackWidth = trackConstraints.maxWidth;
+                    final trackHeight = _dragging ? 16.0 : 12.0;
+                    final trackRadius = BorderRadius.circular(999);
+                    final trackWidget = AnimatedContainer(
+                      key: const Key('feed_progress_scrubber_track'),
+                      duration: const Duration(milliseconds: 120),
+                      curve: Curves.easeOutCubic,
+                      height: trackHeight,
+                      decoration: BoxDecoration(
+                        color: Colors.white.withValues(alpha: 0.22),
+                        borderRadius: trackRadius,
+                      ),
+                      child: ClipRRect(
+                        borderRadius: trackRadius,
+                        child: Stack(
+                          fit: StackFit.expand,
+                          alignment: Alignment.centerLeft,
+                          children: [
+                            if (bufferedRatio > 0)
+                              FractionallySizedBox(
                                 alignment: Alignment.centerLeft,
-                                children: [
-                                  if (bufferedRatio > 0)
-                                    FractionallySizedBox(
-                                      alignment: Alignment.centerLeft,
-                                      widthFactor: bufferedRatio,
-                                      child: Container(
-                                        color:
-                                            Colors.white.withValues(alpha: 0.32),
-                                      ),
-                                    ),
-                                  FractionallySizedBox(
-                                    alignment: Alignment.centerLeft,
-                                    widthFactor: effectiveRatio,
-                                    child: Container(
-                                      decoration: BoxDecoration(
-                                        color: _dragging
-                                            ? accent
-                                            : Colors.white
-                                                .withValues(alpha: 0.92),
-                                      ),
-                                    ),
-                                  ),
-                                ],
+                                widthFactor: bufferedRatio,
+                                child: Container(
+                                  color: Colors.white.withValues(alpha: 0.32),
+                                ),
+                              ),
+                            FractionallySizedBox(
+                              alignment: Alignment.centerLeft,
+                              widthFactor: effectiveRatio,
+                              child: Container(
+                                decoration: BoxDecoration(
+                                  color: _dragging
+                                      ? accent
+                                      : Colors.white.withValues(alpha: 0.92),
+                                ),
                               ),
                             ),
-                          );
-                        },
+                          ],
+                        ),
                       ),
-                    ),
-                    const SizedBox(width: 10),
-                    Text(
-                      '${widget.formatClock(previewPos)}/${widget.formatClock(widget.duration)}',
-                      style: TextStyle(
-                        color: Colors.white.withValues(alpha: 0.84),
-                        fontSize: 11,
-                        fontFeatures: const [FontFeature.tabularFigures()],
-                        shadows: const [
-                          Shadow(blurRadius: 4, color: Colors.black),
-                        ],
+                    );
+                    return GestureDetector(
+                      behavior: HitTestBehavior.opaque,
+                      onTapDown: totalMs > 0
+                          ? (details) {
+                              final next = _ratioFromDx(
+                                details.localPosition.dx,
+                                trackWidth,
+                              );
+                              widget.onSeek(
+                                Duration(milliseconds: (next * totalMs).round()),
+                              );
+                            }
+                          : null,
+                      onHorizontalDragStart: totalMs > 0
+                          ? (details) {
+                              setState(() {
+                                _dragging = true;
+                                _dragRatio = _ratioFromDx(
+                                  details.localPosition.dx,
+                                  trackWidth,
+                                );
+                              });
+                            }
+                          : null,
+                      onHorizontalDragUpdate: totalMs > 0
+                          ? (details) {
+                              setState(() {
+                                _dragRatio = _ratioFromDx(
+                                  details.localPosition.dx,
+                                  trackWidth,
+                                );
+                              });
+                            }
+                          : null,
+                      onHorizontalDragEnd: totalMs > 0
+                          ? (_) {
+                              final target = Duration(
+                                milliseconds: (_dragRatio * totalMs).round(),
+                              );
+                              setState(() => _dragging = false);
+                              widget.onSeek(target);
+                            }
+                          : null,
+                      onHorizontalDragCancel: () {
+                        if (_dragging) {
+                          setState(() => _dragging = false);
+                        }
+                      },
+                      child: SizedBox(
+                        height: 52,
+                        child: widget.alignBottom
+                            ? Align(
+                                alignment: Alignment.bottomCenter,
+                                child: Padding(
+                                  padding: const EdgeInsets.only(bottom: 6),
+                                  child: trackWidget,
+                                ),
+                              )
+                            : Center(child: trackWidget),
                       ),
-                    ),
-                  ],
+                    );
+                  },
+                ),
+              ),
+              const SizedBox(width: 10),
+              Padding(
+                padding: EdgeInsets.only(bottom: widget.alignBottom ? 5 : 0),
+                child: Text(
+                  '${widget.formatClock(previewPos)}/${widget.formatClock(widget.duration)}',
+                  style: TextStyle(
+                    color: Colors.white.withValues(alpha: 0.84),
+                    fontSize: 11,
+                    fontFeatures: const [FontFeature.tabularFigures()],
+                    shadows: const [
+                      Shadow(blurRadius: 4, color: Colors.black),
+                    ],
+                  ),
                 ),
               ),
             ],
           ),
-        );
-      },
+        ),
+      ],
     );
   }
 }

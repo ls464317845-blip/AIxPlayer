@@ -53,6 +53,7 @@ class HlsSegmentEntry {
     this.mapUri,
     this.mapByteRange,
     this.durationSeconds = 0,
+    this.isDiscontinuity = false,
   });
 
   final Uri uri;
@@ -61,6 +62,7 @@ class HlsSegmentEntry {
   final Uri? mapUri;
   final String? mapByteRange;
   final double durationSeconds;
+  final bool isDiscontinuity;
 
   String? get mapKey =>
       mapUri == null ? null : '$mapUri|${mapByteRange ?? ''}';
@@ -486,12 +488,18 @@ class HlsSegmentStream {
     Uri? activeMapUri;
     String? activeMapByteRange;
     var pendingDuration = 0.0;
+    var pendingDiscontinuity = false;
     var mediaSequence = 0;
     var segIndex = 0;
 
     for (final raw in const LineSplitter().convert(m3u8Body)) {
       final line = raw.trim();
       if (line.isEmpty) continue;
+
+      if (line == '#EXT-X-DISCONTINUITY') {
+        pendingDiscontinuity = true;
+        continue;
+      }
 
       if (line.startsWith('#EXT-X-MEDIA-SEQUENCE:')) {
         mediaSequence = int.tryParse(
@@ -550,9 +558,11 @@ class HlsSegmentStream {
           mapUri: activeMapUri,
           mapByteRange: activeMapByteRange,
           durationSeconds: pendingDuration,
+          isDiscontinuity: pendingDiscontinuity,
         ),
       );
       pendingDuration = 0.0;
+      pendingDiscontinuity = false;
       segIndex++;
     }
     return entries;
