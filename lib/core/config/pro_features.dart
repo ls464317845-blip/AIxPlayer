@@ -229,10 +229,9 @@ Future<void> showProFeatureDialog(
             ),
             const SizedBox(height: 12),
             const Text(
-              '早鸟永久买断（限前 500 名）：\n'
-              '· 1~50 名 ¥4.9 ｜ 51~100 名 ¥9.9\n'
-              '· 101~300 名 ¥14.9 ｜ 301~500 名 ¥19.9\n'
-              '· 500 名后恢复 ¥24.9',
+              '推广期永久买断优惠：\n'
+              '· 优惠价 ¥4.9（原价 ¥24.9）\n'
+              '· 活动 3 个月后结束，恢复原价',
               style: TextStyle(fontSize: 12.5, height: 1.45),
             ),
             const SizedBox(height: 10),
@@ -368,7 +367,7 @@ class _ProActivationDialogState extends ConsumerState<_ProActivationDialog> {
               ),
             ),
             child: const Text(
-              '还没有激活码？早鸟永久买断 ¥4.9 起，加入官方 QQ 群 $kCommunityQqGroup 联系群主即可获取。',
+              '还没有激活码？推广期永久买断优惠 ¥4.9（原价 ¥24.9，活动 3 个月后结束），加入官方 QQ 群 $kCommunityQqGroup 联系群主即可获取。',
               style: TextStyle(fontSize: 12, height: 1.4),
             ),
           ),

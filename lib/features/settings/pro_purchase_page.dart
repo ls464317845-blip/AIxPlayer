@@ -7,8 +7,9 @@ import '../../core/providers/app_providers.dart';
 import '../../core/theme/app_themes.dart';
 import '../../core/ui/quick_snackbar.dart';
 
-/// Dedicated overview page showing AIxPlayer Pro advantages, 5-tier early-bird
-/// pricing, and how to purchase an offline license key via the official QQ group.
+/// Dedicated overview page showing AIxPlayer Pro advantages, current
+/// promotional pricing, and how to purchase an offline license key via the
+/// official QQ group.
 class ProPurchasePage extends ConsumerWidget {
   const ProPurchasePage({super.key});
 
@@ -87,7 +88,7 @@ class ProPurchasePage extends ConsumerWidget {
                 Text(
                   license != null
                       ? '当前已激活：${license.tierDisplayName}（编号 ${license.id}）'
-                      : '早鸟限时特惠：最低 ¥4.9 起，满额即涨，永久有效。',
+                      : '推广期限时优惠 ¥4.9（原价 ¥24.9），活动 3 个月后结束，永久有效。',
                   style: TextStyle(
                     fontSize: 13.5,
                     fontWeight: FontWeight.w600,
@@ -155,7 +156,7 @@ class ProPurchasePage extends ConsumerWidget {
           ),
           const SizedBox(height: 16),
 
-          // 5-tier early-bird pricing
+          // Promotional pricing
           Container(
             padding: const EdgeInsets.all(16),
             decoration: BoxDecoration(
@@ -167,44 +168,89 @@ class ProPurchasePage extends ConsumerWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 const Text(
-                  '早鸟阶梯买断价（限前 500 名）',
+                  '推广期买断优惠',
                   style: TextStyle(fontSize: 15.5, fontWeight: FontWeight.w700),
                 ),
                 const SizedBox(height: 4),
                 Text(
-                  '每档售罄即上调，已购用户后续永久免补差价',
+                  '现处于推广阶段，活动 3 个月后结束，已购用户永久有效、免补差价',
                   style: TextStyle(fontSize: 12, color: tokens.mutedText),
                 ),
                 const SizedBox(height: 12),
-                const _TierRow(
-                  badge: '首发特惠',
-                  quota: '第 1 ~ 50 名',
-                  price: '¥4.9',
-                  highlight: true,
-                ),
-                const SizedBox(height: 8),
-                const _TierRow(
-                  badge: '创世早鸟',
-                  quota: '第 51 ~ 100 名',
-                  price: '¥9.9',
-                ),
-                const SizedBox(height: 8),
-                const _TierRow(
-                  badge: '早鸟价',
-                  quota: '第 101 ~ 300 名',
-                  price: '¥14.9',
-                ),
-                const SizedBox(height: 8),
-                const _TierRow(
-                  badge: '抢先价',
-                  quota: '第 301 ~ 500 名',
-                  price: '¥19.9',
-                ),
-                const SizedBox(height: 8),
-                const _TierRow(
-                  badge: '正式价',
-                  quota: '第 501 名起',
-                  price: '¥24.9',
+                Container(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 14,
+                    vertical: 14,
+                  ),
+                  decoration: BoxDecoration(
+                    color: Colors.amber.withValues(alpha: 0.12),
+                    borderRadius: BorderRadius.circular(14),
+                    border: Border.all(
+                      color: Colors.amber.withValues(alpha: 0.55),
+                    ),
+                  ),
+                  child: Row(
+                    children: [
+                      Expanded(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Container(
+                              padding: const EdgeInsets.symmetric(
+                                horizontal: 7,
+                                vertical: 2,
+                              ),
+                              decoration: BoxDecoration(
+                                color: Colors.amber.withValues(alpha: 0.24),
+                                borderRadius: BorderRadius.circular(6),
+                              ),
+                              child: const Text(
+                                '推广优惠',
+                                style: TextStyle(
+                                  fontSize: 11,
+                                  fontWeight: FontWeight.w700,
+                                  color: Colors.amber,
+                                ),
+                              ),
+                            ),
+                            const SizedBox(height: 6),
+                            Text(
+                              '永久买断 · 活动 3 个月后恢复原价 ¥24.9',
+                              style: TextStyle(
+                                fontSize: 12,
+                                color: tokens.mutedText,
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                      const SizedBox(width: 12),
+                      Column(
+                        crossAxisAlignment: CrossAxisAlignment.end,
+                        children: [
+                          const Text(
+                            '¥4.9',
+                            style: TextStyle(
+                              fontSize: 24,
+                              fontWeight: FontWeight.w800,
+                              color: Colors.amber,
+                              height: 1.1,
+                            ),
+                          ),
+                          const SizedBox(height: 2),
+                          Text(
+                            '原价 ¥24.9',
+                            style: TextStyle(
+                              fontSize: 12,
+                              color: tokens.mutedText,
+                              decoration: TextDecoration.lineThrough,
+                              decorationColor: tokens.mutedText,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ],
+                  ),
                 ),
               ],
             ),
@@ -238,7 +284,7 @@ class ProPurchasePage extends ConsumerWidget {
                 const SizedBox(height: 10),
                 Text(
                   '1. 复制下方官方 QQ 群号并申请入群\n'
-                  '2. 联系群主核对当前早鸟档位并获取专属激活码（AIX-...）\n'
+                  '2. 联系群主获取专属激活码（AIX-...）\n'
                   '3. 返回 App 粘贴激活码，离线秒解锁全部 Pro 功能',
                   style: TextStyle(
                     fontSize: 13,
@@ -366,79 +412,6 @@ class _BenefitRow extends StatelessWidget {
           ),
         ),
       ],
-    );
-  }
-}
-
-class _TierRow extends StatelessWidget {
-  const _TierRow({
-    required this.badge,
-    required this.quota,
-    required this.price,
-    this.highlight = false,
-  });
-
-  final String badge;
-  final String quota;
-  final String price;
-  final bool highlight;
-
-  @override
-  Widget build(BuildContext context) {
-    final tokens = AppThemeTokens.of(context);
-    final accent = Theme.of(context).colorScheme.primary;
-    return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
-      decoration: BoxDecoration(
-        color: highlight
-            ? Colors.amber.withValues(alpha: 0.12)
-            : tokens.secondaryFill.withValues(alpha: 0.5),
-        borderRadius: BorderRadius.circular(12),
-        border: Border.all(
-          color: highlight
-              ? Colors.amber.withValues(alpha: 0.55)
-              : Colors.transparent,
-        ),
-      ),
-      child: Row(
-        children: [
-          Container(
-            padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 2),
-            decoration: BoxDecoration(
-              color: highlight
-                  ? Colors.amber.withValues(alpha: 0.24)
-                  : accent.withValues(alpha: 0.14),
-              borderRadius: BorderRadius.circular(6),
-            ),
-            child: Text(
-              badge,
-              style: TextStyle(
-                fontSize: 11,
-                fontWeight: FontWeight.w700,
-                color: highlight ? Colors.amber : accent,
-              ),
-            ),
-          ),
-          const SizedBox(width: 10),
-          Expanded(
-            child: Text(
-              quota,
-              style: const TextStyle(
-                fontSize: 13.5,
-                fontWeight: FontWeight.w600,
-              ),
-            ),
-          ),
-          Text(
-            price,
-            style: TextStyle(
-              fontSize: 16,
-              fontWeight: FontWeight.w800,
-              color: highlight ? Colors.amber : null,
-            ),
-          ),
-        ],
-      ),
     );
   }
 }
