@@ -1,0 +1,76 @@
+name: Build iOS Unsigned IPA
+
+# 在 fork 仓库 (ls464317845-blip/AIxPlayer) 的 Actions 里手动触发：
+# Actions -> Build iOS Unsigned IPA -> Run workflow
+# 完成后在 Artifacts 下载 AIxPlayer-unsigned.ipa
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build-ipa:
+    runs-on: macos-15-intel
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          flutter-version: '3.44.2'
+          channel: stable
+          cache: true
+
+      - name: Show versions
+        run: |
+          flutter --version
+          xcodebuild -version
+
+      - name: Install dependencies
+        run: flutter pub get
+
+      - name: Run build_runner
+        run: dart run build_runner build --delete-conflicting-outputs
+
+      - name: Enable iOS framework build
+        run: flutter config --enable-ios
+
+      - name: Build unsigned iOS app
+        run: |
+          flutter build ipa --no-codesign --release \
+            --build-name="$(grep -m1 '^version:' pubspec.yaml | sed -E 's/version: *([0-9.]+).*/\1/')" \
+            --build-number="$(grep -m1 '^version:' pubspec.yaml | sed -E 's/.*\+([0-9]+).*/\1/')"
+
+      - name: Package unsigned IPA
+        run: |
+          set -e
+          echo "=== build/ios tree ==="
+          find build/ios -maxdepth 4 -type d -name '*.app' 2>/dev/null || true
+          APP="$(find build/ios -type d -name 'Runner.app' | grep -v '/Payload/' | head -1)"
+          if [ -z "$APP" ]; then
+            APP="$(find build/ios -type d -name '*.app' | grep -v '/Payload/' | head -1)"
+          fi
+          if [ -z "$APP" ]; then
+            echo "No .app found under build/ios" >&2
+            exit 1
+          fi
+          echo "APP=$APP"
+          STAGE="$(pwd)/ipa_stage"
+          rm -rf "$STAGE"
+          mkdir -p "$STAGE/Payload"
+          cp -R "$APP" "$STAGE/Payload/AIxPlayer.app"
+          rm -rf "$STAGE/Payload/AIxPlayer.app/_CodeSignature" \
+                 "$STAGE/Payload/AIxPlayer.app/embedded.mobileprovision"
+          OUT="$(pwd)/AIxPlayer-unsigned.ipa"
+          ( cd "$STAGE" && zip -qry "$OUT" Payload )
+          ls -lh "$OUT"
+          echo "IPA_PATH=$OUT" >> "$GITHUB_ENV"
+
+      - name: Upload unsigned IPA
+        uses: actions/upload-artifact@v4
+        with:
+          name: AIxPlayer-unsigned
+          path: AIxPlayer-unsigned.ipa
+          if-no-files-found: error
