@@ -4553,6 +4553,84 @@ class AppStringsZh extends AppStrings {
   String proActivateSupportQqLine(String group) {
     return 'QQ 群 $group（售后/定制 · 点复制）';
   }
+
+  @override
+  String proActivateSupportQqBuyLine(String group) {
+    return 'QQ 群 $group（购买/售后/定制 · 点复制）';
+  }
+
+  @override
+  String get proHowToBuyStepsQqZh =>
+      '1. 复制下方官方 QQ 群号并申请入群\n2. 联系群主获取专属离线激活码（AIX-...）\n3. 返回 App 粘贴激活码，秒解锁全部 Pro';
+
+  @override
+  String proCopyQqGroupBuyBtn(String group) {
+    return '复制 QQ 群号 $group 联系购买';
+  }
+
+  @override
+  String get setNetCachePlaybackSection => '播放缓冲与预加载';
+
+  @override
+  String get setNetCacheBufferCapTitle => '播放器缓冲上限';
+
+  @override
+  String get setNetCacheBufferCapSheetTitle => '选择播放器缓冲上限';
+
+  @override
+  String get setNetCachePreloadModeTitle => '相邻视频预加载';
+
+  @override
+  String get setNetCachePreloadModeSheetTitle => '选择相邻视频预加载策略';
+
+  @override
+  String get playerBufferAdaptiveAuto => '智能自适应（推荐）';
+
+  @override
+  String get playerBufferAdaptiveAutoDesc =>
+      '根据实时网速、延迟与视频码率动态调节缓冲上限、拉流窗口与预加载预算';
+
+  @override
+  String get playerBufferLight8Mb => '8 MB（极速省流）';
+
+  @override
+  String get playerBufferLight8MbDesc => '最低内存占用、起播零负担，适合低内存设备或远程低速网络';
+
+  @override
+  String get playerBufferBalanced32Mb => '32 MB（均衡推荐）';
+
+  @override
+  String get playerBufferBalanced32MbDesc => '兼顾秒开速度与拖拽回看体验（相邻预加载自动保持轻量 4 MB）';
+
+  @override
+  String get playerBufferLarge64Mb => '64 MB（大缓存）';
+
+  @override
+  String get playerBufferLarge64MbDesc => '更大的前后向预读内存，适合高码率 4K NAS 视频频繁拖拽回看';
+
+  @override
+  String get playerBufferUltra128Mb => '128 MB（超大缓存）';
+
+  @override
+  String get playerBufferUltra128MbDesc => '最大缓冲上限，适合高速局域网与大内存旗舰机型';
+
+  @override
+  String get feedPreloadOff => '关闭';
+
+  @override
+  String get feedPreloadOffDesc => '仅加载当前正在播放的视频，零额外 NAS 并发与后台带宽占用';
+
+  @override
+  String get feedPreloadLight => '轻量预加载（推荐）';
+
+  @override
+  String get feedPreloadLightDesc => '等当前视频稳定出帧后再预读下一条 4 MB / 2 秒，兼顾切集秒开与带宽';
+
+  @override
+  String get feedPreloadAggressive => '积极预加载';
+
+  @override
+  String get feedPreloadAggressiveDesc => '当前视频起播后双向预读相邻视频，适合高速局域网快速来回切换';
 }
 
 /// The translations for Chinese, as used in Taiwan (`zh_TW`).
@@ -8822,4 +8900,68 @@ class AppStringsZhTw extends AppStringsZh {
   String libListPlaysCount(String count) {
     return '$count 次播放';
   }
+
+  @override
+  String get setNetCachePlaybackSection => '播放緩衝與預載入';
+
+  @override
+  String get setNetCacheBufferCapTitle => '播放器緩衝上限';
+
+  @override
+  String get setNetCacheBufferCapSheetTitle => '選擇播放器緩衝上限';
+
+  @override
+  String get setNetCachePreloadModeTitle => '相鄰影片預載入';
+
+  @override
+  String get setNetCachePreloadModeSheetTitle => '選擇相鄰影片預載入策略';
+
+  @override
+  String get playerBufferAdaptiveAuto => '智慧自適應（推薦）';
+
+  @override
+  String get playerBufferAdaptiveAutoDesc =>
+      '依據即時網速、延遲與影片碼率動態調整緩衝上限、拉流視窗與預載入預算';
+
+  @override
+  String get playerBufferLight8Mb => '8 MB（極速省流）';
+
+  @override
+  String get playerBufferLight8MbDesc => '最低記憶體佔用、起播零負擔，適合低記憶體裝置或遠端低速網路';
+
+  @override
+  String get playerBufferBalanced32Mb => '32 MB（均衡推薦）';
+
+  @override
+  String get playerBufferBalanced32MbDesc => '兼顧秒開速度與拖曳回看體驗（相鄰預載入自動保持輕量 4 MB）';
+
+  @override
+  String get playerBufferLarge64Mb => '64 MB（大快取）';
+
+  @override
+  String get playerBufferLarge64MbDesc => '更大的前後向預讀記憶體，適合高碼率 4K NAS 影片頻繁拖曳回看';
+
+  @override
+  String get playerBufferUltra128Mb => '128 MB（超大快取）';
+
+  @override
+  String get playerBufferUltra128MbDesc => '最大緩衝上限，適合高速區域網路與大記憶體旗艦機型';
+
+  @override
+  String get feedPreloadOff => '關閉';
+
+  @override
+  String get feedPreloadOffDesc => '僅載入目前正在播放的影片，零額外 NAS 並行與背景頻寬佔用';
+
+  @override
+  String get feedPreloadLight => '輕量預載入（推薦）';
+
+  @override
+  String get feedPreloadLightDesc => '等目前影片穩定出幀後再預讀下一部 4 MB / 2 秒，兼顧切集秒開與頻寬';
+
+  @override
+  String get feedPreloadAggressive => '積極預載入';
+
+  @override
+  String get feedPreloadAggressiveDesc => '目前影片起播後雙向預讀相鄰影片，適合高速區域網路快速來回切換';
 }

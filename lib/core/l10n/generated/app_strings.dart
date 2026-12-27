@@ -8056,6 +8056,150 @@ abstract class AppStrings {
   /// In en, this message translates to:
   /// **'QQ Group {group} (support/custom · tap to copy)'**
   String proActivateSupportQqLine(String group);
+
+  /// No description provided for @proActivateSupportQqBuyLine.
+  ///
+  /// In en, this message translates to:
+  /// **'QQ Group {group} (buy/support/custom · tap to copy)'**
+  String proActivateSupportQqBuyLine(String group);
+
+  /// No description provided for @proHowToBuyStepsQqZh.
+  ///
+  /// In en, this message translates to:
+  /// **'1. Copy the official QQ group number below and join\n2. Contact the admin to get your offline key (AIX-...)\n3. Paste it back in the app to unlock all Pro features'**
+  String get proHowToBuyStepsQqZh;
+
+  /// No description provided for @proCopyQqGroupBuyBtn.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy QQ Group {group} to Buy'**
+  String proCopyQqGroupBuyBtn(String group);
+
+  /// No description provided for @setNetCachePlaybackSection.
+  ///
+  /// In en, this message translates to:
+  /// **'Playback Buffer & Preload'**
+  String get setNetCachePlaybackSection;
+
+  /// No description provided for @setNetCacheBufferCapTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Player Buffer Limit'**
+  String get setNetCacheBufferCapTitle;
+
+  /// No description provided for @setNetCacheBufferCapSheetTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Select Player Buffer Limit'**
+  String get setNetCacheBufferCapSheetTitle;
+
+  /// No description provided for @setNetCachePreloadModeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Adjacent Video Preload'**
+  String get setNetCachePreloadModeTitle;
+
+  /// No description provided for @setNetCachePreloadModeSheetTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Select Preload Mode'**
+  String get setNetCachePreloadModeSheetTitle;
+
+  /// No description provided for @playerBufferAdaptiveAuto.
+  ///
+  /// In en, this message translates to:
+  /// **'Smart Adaptive (Recommended)'**
+  String get playerBufferAdaptiveAuto;
+
+  /// No description provided for @playerBufferAdaptiveAutoDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Dynamically tunes buffer ceiling, HTTP window, and preload budget from live throughput, TTFB, and video bitrate'**
+  String get playerBufferAdaptiveAutoDesc;
+
+  /// No description provided for @playerBufferLight8Mb.
+  ///
+  /// In en, this message translates to:
+  /// **'8 MB (Fast Start)'**
+  String get playerBufferLight8Mb;
+
+  /// No description provided for @playerBufferLight8MbDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Minimal memory & instant start, ideal for low-RAM phones or cellular networks'**
+  String get playerBufferLight8MbDesc;
+
+  /// No description provided for @playerBufferBalanced32Mb.
+  ///
+  /// In en, this message translates to:
+  /// **'32 MB (Balanced · Recommended)'**
+  String get playerBufferBalanced32Mb;
+
+  /// No description provided for @playerBufferBalanced32MbDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Balanced first-frame speed and smooth seek-back caching (neighbor preloads stay 4 MB)'**
+  String get playerBufferBalanced32MbDesc;
+
+  /// No description provided for @playerBufferLarge64Mb.
+  ///
+  /// In en, this message translates to:
+  /// **'64 MB (Large)'**
+  String get playerBufferLarge64Mb;
+
+  /// No description provided for @playerBufferLarge64MbDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Larger read-ahead & seek-back window for high-bitrate 4K NAS streams'**
+  String get playerBufferLarge64MbDesc;
+
+  /// No description provided for @playerBufferUltra128Mb.
+  ///
+  /// In en, this message translates to:
+  /// **'128 MB (Ultra)'**
+  String get playerBufferUltra128Mb;
+
+  /// No description provided for @playerBufferUltra128MbDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Maximum demuxer cache for high-RAM devices on fast wired/Wi-Fi LANs'**
+  String get playerBufferUltra128MbDesc;
+
+  /// No description provided for @feedPreloadOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Off'**
+  String get feedPreloadOff;
+
+  /// No description provided for @feedPreloadOffDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Load only the active video; zero background bandwidth or NAS concurrency'**
+  String get feedPreloadOffDesc;
+
+  /// No description provided for @feedPreloadLight.
+  ///
+  /// In en, this message translates to:
+  /// **'Light (Recommended)'**
+  String get feedPreloadLight;
+
+  /// No description provided for @feedPreloadLightDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Preloads 4 MB / 2 s of the next video only after the current video starts rendering'**
+  String get feedPreloadLightDesc;
+
+  /// No description provided for @feedPreloadAggressive.
+  ///
+  /// In en, this message translates to:
+  /// **'Aggressive'**
+  String get feedPreloadAggressive;
+
+  /// No description provided for @feedPreloadAggressiveDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Preloads both adjacent directions after playback starts for instant back-and-forth swiping'**
+  String get feedPreloadAggressiveDesc;
 }
 
 class _AppStringsDelegate extends LocalizationsDelegate<AppStrings> {

@@ -90,7 +90,7 @@ void main() {
     expect(find.byKey(const Key('settings_check_update_tile')), findsOneWidget);
   });
 
-  testWidgets('ProPurchasePage shows 3-tier pricing and store link', (tester) async {
+  testWidgets('ProPurchasePage shows 3-tier pricing and QQ group purchase by default', (tester) async {
     await tester.pumpWidget(
       ProviderScope(
         overrides: [
@@ -118,11 +118,12 @@ void main() {
     expect(find.text('¥9.9'), findsOneWidget);
     expect(find.text('¥19.9'), findsOneWidget);
     await tester.scrollUntilVisible(
-      find.byKey(const Key('pro_purchase_open_mall_button')),
+      find.byKey(const Key('pro_purchase_copy_qq_button')),
       300,
       scrollable: find.byType(Scrollable).first,
     );
-    expect(find.text('前往官方授权商城购买'), findsOneWidget);
+    expect(find.text('复制 QQ 群号 1080525648 联系购买'), findsOneWidget);
+    expect(find.byKey(const Key('pro_purchase_open_mall_button')), findsNothing);
     expect(find.text('https://luhalu.cn/shop/product/30'), findsNothing);
   });
 }

@@ -3380,5 +3380,39 @@
     "placeholders": {
       "group": { "type": "String" }
     }
-  }
+  },
+  "proActivateSupportQqBuyLine": "QQ 群 {group}（购买/售后/定制 · 点复制）",
+  "@proActivateSupportQqBuyLine": {
+    "placeholders": {
+      "group": { "type": "String" }
+    }
+  },
+  "proHowToBuyStepsQqZh": "1. 复制下方官方 QQ 群号并申请入群\n2. 联系群主获取专属离线激活码（AIX-...）\n3. 返回 App 粘贴激活码，秒解锁全部 Pro",
+  "proCopyQqGroupBuyBtn": "复制 QQ 群号 {group} 联系购买",
+  "@proCopyQqGroupBuyBtn": {
+    "placeholders": {
+      "group": { "type": "String" }
+    }
+  },
+  "setNetCachePlaybackSection": "播放缓冲与预加载",
+  "setNetCacheBufferCapTitle": "播放器缓冲上限",
+  "setNetCacheBufferCapSheetTitle": "选择播放器缓冲上限",
+  "setNetCachePreloadModeTitle": "相邻视频预加载",
+  "setNetCachePreloadModeSheetTitle": "选择相邻视频预加载策略",
+  "playerBufferAdaptiveAuto": "智能自适应（推荐）",
+  "playerBufferAdaptiveAutoDesc": "根据实时网速、延迟与视频码率动态调节缓冲上限、拉流窗口与预加载预算",
+  "playerBufferLight8Mb": "8 MB（极速省流）",
+  "playerBufferLight8MbDesc": "最低内存占用、起播零负担，适合低内存设备或远程低速网络",
+  "playerBufferBalanced32Mb": "32 MB（均衡推荐）",
+  "playerBufferBalanced32MbDesc": "兼顾秒开速度与拖拽回看体验（相邻预加载自动保持轻量 4 MB）",
+  "playerBufferLarge64Mb": "64 MB（大缓存）",
+  "playerBufferLarge64MbDesc": "更大的前后向预读内存，适合高码率 4K NAS 视频频繁拖拽回看",
+  "playerBufferUltra128Mb": "128 MB（超大缓存）",
+  "playerBufferUltra128MbDesc": "最大缓冲上限，适合高速局域网与大内存旗舰机型",
+  "feedPreloadOff": "关闭",
+  "feedPreloadOffDesc": "仅加载当前正在播放的视频，零额外 NAS 并发与后台带宽占用",
+  "feedPreloadLight": "轻量预加载（推荐）",
+  "feedPreloadLightDesc": "等当前视频稳定出帧后再预读下一条 4 MB / 2 秒，兼顾切集秒开与带宽",
+  "feedPreloadAggressive": "积极预加载",
+  "feedPreloadAggressiveDesc": "当前视频起播后双向预读相邻视频，适合高速局域网快速来回切换"
 }

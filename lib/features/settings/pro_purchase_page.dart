@@ -257,7 +257,9 @@ class ProPurchasePage extends ConsumerWidget {
                   children: [
                     Icon(
                       isChinese
-                          ? Icons.storefront_outlined
+                          ? (hasStorePurchaseLink
+                              ? Icons.storefront_outlined
+                              : Icons.forum_outlined)
                           : Icons.code_rounded,
                       size: 18,
                       color: accent,
@@ -276,7 +278,11 @@ class ProPurchasePage extends ConsumerWidget {
                 ),
                 const SizedBox(height: 10),
                 Text(
-                  isChinese ? s.proHowToBuyStepsZh : s.proHowToBuyStepsIntl,
+                  isChinese
+                      ? (hasStorePurchaseLink
+                          ? s.proHowToBuyStepsZh
+                          : s.proHowToBuyStepsQqZh)
+                      : s.proHowToBuyStepsIntl,
                   style: TextStyle(
                     fontSize: 13,
                     height: 1.55,
@@ -284,31 +290,52 @@ class ProPurchasePage extends ConsumerWidget {
                   ),
                 ),
                 const SizedBox(height: 14),
-                SizedBox(
-                  width: double.infinity,
-                  child: FilledButton.icon(
-                    key: const Key('pro_purchase_open_mall_button'),
-                    onPressed: () async {
-                      final url = isChinese
-                          ? kMallProductUrl
-                          : kGithubLicenseContactUrl;
-                      final opened = await openExternalUpdateUrl(url);
-                      if (opened || !context.mounted) return;
-                      await Clipboard.setData(ClipboardData(text: url));
-                      if (!context.mounted) return;
-                      showQuickFeedbackSnackBar(
-                        ScaffoldMessenger.of(context),
-                        message: isChinese
-                            ? s.proCopiedMallUrlGuide
-                            : s.proCopiedGithubGuide(kGithubLicenseContactUrl),
-                      );
-                    },
-                    icon: const Icon(Icons.open_in_new_rounded, size: 18),
-                    label: Text(
-                      isChinese ? s.proOpenMallBuyBtn : s.proOpenGithubBtn,
+                if (isChinese && !hasStorePurchaseLink)
+                  SizedBox(
+                    width: double.infinity,
+                    child: FilledButton.icon(
+                      key: const Key('pro_purchase_copy_qq_button'),
+                      onPressed: () {
+                        Clipboard.setData(
+                          const ClipboardData(text: kCommunityQqGroup),
+                        );
+                        showQuickFeedbackSnackBar(
+                          ScaffoldMessenger.of(context),
+                          message: s.proCopiedQqGroupGuide(kCommunityQqGroup),
+                        );
+                      },
+                      icon: const Icon(Icons.copy_rounded, size: 18),
+                      label: Text(s.proCopyQqGroupBuyBtn(kCommunityQqGroup)),
+                    ),
+                  )
+                else
+                  SizedBox(
+                    width: double.infinity,
+                    child: FilledButton.icon(
+                      key: const Key('pro_purchase_open_mall_button'),
+                      onPressed: () async {
+                        final url = isChinese
+                            ? kMallProductUrl.trim()
+                            : kGithubLicenseContactUrl;
+                        final opened = await openExternalUpdateUrl(url);
+                        if (opened || !context.mounted) return;
+                        await Clipboard.setData(ClipboardData(text: url));
+                        if (!context.mounted) return;
+                        showQuickFeedbackSnackBar(
+                          ScaffoldMessenger.of(context),
+                          message: isChinese
+                              ? s.proCopiedMallUrlGuide
+                              : s.proCopiedGithubGuide(
+                                  kGithubLicenseContactUrl,
+                                ),
+                        );
+                      },
+                      icon: const Icon(Icons.open_in_new_rounded, size: 18),
+                      label: Text(
+                        isChinese ? s.proOpenMallBuyBtn : s.proOpenGithubBtn,
+                      ),
                     ),
                   ),
-                ),
                 const SizedBox(height: 8),
                 SizedBox(
                   width: double.infinity,
@@ -319,7 +346,7 @@ class ProPurchasePage extends ConsumerWidget {
                     label: Text(s.proEnterExistingKeyBtn),
                   ),
                 ),
-                if (isChinese) ...[
+                if (isChinese && hasStorePurchaseLink) ...[
                   const SizedBox(height: 10),
                   InkWell(
                     borderRadius: BorderRadius.circular(10),

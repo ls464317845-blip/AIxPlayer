@@ -3244,5 +3244,26 @@
         "type": "String"
       }
     }
-  }
+  },
+  "setNetCachePlaybackSection": "播放緩衝與預載入",
+  "setNetCacheBufferCapTitle": "播放器緩衝上限",
+  "setNetCacheBufferCapSheetTitle": "選擇播放器緩衝上限",
+  "setNetCachePreloadModeTitle": "相鄰影片預載入",
+  "setNetCachePreloadModeSheetTitle": "選擇相鄰影片預載入策略",
+  "playerBufferAdaptiveAuto": "智慧自適應（推薦）",
+  "playerBufferAdaptiveAutoDesc": "依據即時網速、延遲與影片碼率動態調整緩衝上限、拉流視窗與預載入預算",
+  "playerBufferLight8Mb": "8 MB（極速省流）",
+  "playerBufferLight8MbDesc": "最低記憶體佔用、起播零負擔，適合低記憶體裝置或遠端低速網路",
+  "playerBufferBalanced32Mb": "32 MB（均衡推薦）",
+  "playerBufferBalanced32MbDesc": "兼顧秒開速度與拖曳回看體驗（相鄰預載入自動保持輕量 4 MB）",
+  "playerBufferLarge64Mb": "64 MB（大快取）",
+  "playerBufferLarge64MbDesc": "更大的前後向預讀記憶體，適合高碼率 4K NAS 影片頻繁拖曳回看",
+  "playerBufferUltra128Mb": "128 MB（超大快取）",
+  "playerBufferUltra128MbDesc": "最大緩衝上限，適合高速區域網路與大記憶體旗艦機型",
+  "feedPreloadOff": "關閉",
+  "feedPreloadOffDesc": "僅載入目前正在播放的影片，零額外 NAS 並行與背景頻寬佔用",
+  "feedPreloadLight": "輕量預載入（推薦）",
+  "feedPreloadLightDesc": "等目前影片穩定出幀後再預讀下一部 4 MB / 2 秒，兼顧切集秒開與頻寬",
+  "feedPreloadAggressive": "積極預載入",
+  "feedPreloadAggressiveDesc": "目前影片起播後雙向預讀相鄰影片，適合高速區域網路快速來回切換"
 }

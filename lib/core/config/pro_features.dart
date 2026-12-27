@@ -47,11 +47,25 @@ const String kCommunityQqGroup = String.fromEnvironment(
   defaultValue: '1080525648',
 );
 
-/// Official authorized storefront URL for automated offline Pro key delivery.
+/// Master compile-time switch for showing an external storefront purchase
+/// button. Defaults to `false` (official QQ group flow) until a reliable
+/// storefront URL is supplied via `--dart-define=ENABLE_MALL_PURCHASE=true`
+/// and `--dart-define=MALL_PRODUCT_URL=<url>`.
+const bool kEnableMallPurchase = bool.fromEnvironment(
+  'ENABLE_MALL_PURCHASE',
+  defaultValue: false,
+);
+
+/// Optional external storefront URL for automated offline Pro key delivery.
 const String kMallProductUrl = String.fromEnvironment(
   'MALL_PRODUCT_URL',
-  defaultValue: 'https://luhalu.cn/shop/product/30',
+  defaultValue: '',
 );
+
+/// Returns `true` when external storefront purchase links are enabled and
+/// configured.
+bool get hasStorePurchaseLink =>
+    kEnableMallPurchase && kMallProductUrl.trim().isNotEmpty;
 
 /// Built-in themes always available in the Free release (4 presets).
 const Set<AppThemePreset> kFreeThemePresets = {
@@ -588,48 +602,50 @@ class _ProActivationDialogState extends ConsumerState<_ProActivationDialog> {
                   ),
                 ),
               ),
-              const SizedBox(height: 10),
-              SizedBox(
-                width: double.infinity,
-                child: OutlinedButton.icon(
-                  key: const Key('pro_activation_open_mall_button'),
-                  style: OutlinedButton.styleFrom(
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: 14,
-                      vertical: 11,
+              if (!l10n.isChinese || hasStorePurchaseLink) ...[
+                const SizedBox(height: 10),
+                SizedBox(
+                  width: double.infinity,
+                  child: OutlinedButton.icon(
+                    key: const Key('pro_activation_open_mall_button'),
+                    style: OutlinedButton.styleFrom(
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 14,
+                        vertical: 11,
+                      ),
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(12),
+                      ),
+                      side: BorderSide(
+                        color: colorScheme.primary.withValues(alpha: 0.45),
+                      ),
                     ),
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(12),
-                    ),
-                    side: BorderSide(
-                      color: colorScheme.primary.withValues(alpha: 0.45),
-                    ),
-                  ),
-                  onPressed: () async {
-                    final url = l10n.isChinese
-                        ? kMallProductUrl
-                        : kGithubLicenseContactUrl;
-                    final opened = await openExternalUpdateUrl(url);
-                    if (opened || !context.mounted) return;
-                    await Clipboard.setData(ClipboardData(text: url));
-                    if (!context.mounted) return;
-                    showQuickFeedbackSnackBar(
-                      ScaffoldMessenger.of(context),
-                      message: l10n.isChinese
-                          ? s.proCopiedMallUrlGuide
-                          : s.proCopiedGithubGuide(kGithubLicenseContactUrl),
-                    );
-                  },
-                  icon: const Icon(Icons.open_in_new_rounded, size: 17),
-                  label: Text(
-                    l10n.isChinese ? s.proOpenMallBuyBtn : s.proOpenGithubBtn,
-                    style: const TextStyle(
-                      fontSize: 13.5,
-                      fontWeight: FontWeight.w600,
+                    onPressed: () async {
+                      final url = l10n.isChinese
+                          ? kMallProductUrl.trim()
+                          : kGithubLicenseContactUrl;
+                      final opened = await openExternalUpdateUrl(url);
+                      if (opened || !context.mounted) return;
+                      await Clipboard.setData(ClipboardData(text: url));
+                      if (!context.mounted) return;
+                      showQuickFeedbackSnackBar(
+                        ScaffoldMessenger.of(context),
+                        message: l10n.isChinese
+                            ? s.proCopiedMallUrlGuide
+                            : s.proCopiedGithubGuide(kGithubLicenseContactUrl),
+                      );
+                    },
+                    icon: const Icon(Icons.open_in_new_rounded, size: 17),
+                    label: Text(
+                      l10n.isChinese ? s.proOpenMallBuyBtn : s.proOpenGithubBtn,
+                      style: const TextStyle(
+                        fontSize: 13.5,
+                        fontWeight: FontWeight.w600,
+                      ),
                     ),
                   ),
                 ),
-              ),
+              ],
               if (l10n.isChinese) ...[
                 const SizedBox(height: 10),
                 InkWell(
@@ -659,7 +675,11 @@ class _ProActivationDialogState extends ConsumerState<_ProActivationDialog> {
                         const SizedBox(width: 5),
                         Flexible(
                           child: Text(
-                            s.proActivateSupportQqLine(kCommunityQqGroup),
+                            hasStorePurchaseLink
+                                ? s.proActivateSupportQqLine(kCommunityQqGroup)
+                                : s.proActivateSupportQqBuyLine(
+                                    kCommunityQqGroup,
+                                  ),
                             style: TextStyle(
                               fontSize: 11.5,
                               color: tokens.mutedText,

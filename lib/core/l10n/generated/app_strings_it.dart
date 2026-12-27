@@ -4709,4 +4709,89 @@ class AppStringsIt extends AppStrings {
   String proActivateSupportQqLine(String group) {
     return 'QQ Group $group (support/custom · tap to copy)';
   }
+
+  @override
+  String proActivateSupportQqBuyLine(String group) {
+    return 'QQ Group $group (buy/support/custom · tap to copy)';
+  }
+
+  @override
+  String get proHowToBuyStepsQqZh =>
+      '1. Copy the official QQ group number below and join\n2. Contact the admin to get your offline key (AIX-...)\n3. Paste it back in the app to unlock all Pro features';
+
+  @override
+  String proCopyQqGroupBuyBtn(String group) {
+    return 'Copy QQ Group $group to Buy';
+  }
+
+  @override
+  String get setNetCachePlaybackSection => 'Playback Buffer & Preload';
+
+  @override
+  String get setNetCacheBufferCapTitle => 'Player Buffer Limit';
+
+  @override
+  String get setNetCacheBufferCapSheetTitle => 'Select Player Buffer Limit';
+
+  @override
+  String get setNetCachePreloadModeTitle => 'Adjacent Video Preload';
+
+  @override
+  String get setNetCachePreloadModeSheetTitle => 'Select Preload Mode';
+
+  @override
+  String get playerBufferAdaptiveAuto => 'Smart Adaptive (Recommended)';
+
+  @override
+  String get playerBufferAdaptiveAutoDesc =>
+      'Dynamically tunes buffer ceiling, HTTP window, and preload budget from live throughput, TTFB, and video bitrate';
+
+  @override
+  String get playerBufferLight8Mb => '8 MB (Fast Start)';
+
+  @override
+  String get playerBufferLight8MbDesc =>
+      'Minimal memory & instant start, ideal for low-RAM phones or cellular networks';
+
+  @override
+  String get playerBufferBalanced32Mb => '32 MB (Balanced · Recommended)';
+
+  @override
+  String get playerBufferBalanced32MbDesc =>
+      'Balanced first-frame speed and smooth seek-back caching (neighbor preloads stay 4 MB)';
+
+  @override
+  String get playerBufferLarge64Mb => '64 MB (Large)';
+
+  @override
+  String get playerBufferLarge64MbDesc =>
+      'Larger read-ahead & seek-back window for high-bitrate 4K NAS streams';
+
+  @override
+  String get playerBufferUltra128Mb => '128 MB (Ultra)';
+
+  @override
+  String get playerBufferUltra128MbDesc =>
+      'Maximum demuxer cache for high-RAM devices on fast wired/Wi-Fi LANs';
+
+  @override
+  String get feedPreloadOff => 'Off';
+
+  @override
+  String get feedPreloadOffDesc =>
+      'Load only the active video; zero background bandwidth or NAS concurrency';
+
+  @override
+  String get feedPreloadLight => 'Light (Recommended)';
+
+  @override
+  String get feedPreloadLightDesc =>
+      'Preloads 4 MB / 2 s of the next video only after the current video starts rendering';
+
+  @override
+  String get feedPreloadAggressive => 'Aggressive';
+
+  @override
+  String get feedPreloadAggressiveDesc =>
+      'Preloads both adjacent directions after playback starts for instant back-and-forth swiping';
 }
