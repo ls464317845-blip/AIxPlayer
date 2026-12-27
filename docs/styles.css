@@ -196,6 +196,17 @@ img {
   color: #fff;
 }
 
+.btn-outline-primary {
+  background: rgba(56, 189, 248, 0.1);
+  border-color: rgba(56, 189, 248, 0.45);
+  color: #e0f2fe;
+}
+
+.btn-outline-primary:hover {
+  background: rgba(56, 189, 248, 0.18);
+  border-color: rgba(56, 189, 248, 0.72);
+}
+
 .btn-secondary {
   background: var(--bg-card);
   color: var(--text);
