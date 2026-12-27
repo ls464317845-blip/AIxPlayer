@@ -1,6 +1,21 @@
 User-agent: *
 Allow: /
 
+User-agent: Bytespider
+Allow: /
+
+User-agent: Baiduspider
+Allow: /
+
+User-agent: Sogou web spider
+Allow: /
+
+User-agent: 360Spider
+Allow: /
+
+User-agent: YisouSpider
+Allow: /
+
 User-agent: Googlebot
 Allow: /
 
@@ -13,7 +28,13 @@ Allow: /
 User-agent: GPTBot
 Allow: /
 
+User-agent: ClaudeBot
+Allow: /
+
 User-agent: PerplexityBot
+Allow: /
+
+User-agent: DeepSeekBot
 Allow: /
 
 Sitemap: https://youppos.github.io/AIxPlayer/sitemap.xml

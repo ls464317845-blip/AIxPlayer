@@ -6,7 +6,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>AIxPlayer — 开源本地短视频播放器 | 私人版抖音 | NAS 视频播放器</title>
   <meta name="description" content="AIxPlayer 是一款免费、开源、无广告、离线优先的抖音式本地与局域网 NAS 短视频播放器。无需搭建媒体服务器，支持上下滑动秒开播放手机相册、自定义文件夹、SMB / WebDAV NAS 及 M3U 订阅源，内置隐私锁、视频嗅探下载、重复视频查重与本地 AI 识片搜片。" />
-  <meta name="keywords" content="AIxPlayer, 本地版抖音, 仿抖音本地视频播放器, NAS短视频播放器, 上下滑动切换本地视频, 开源短视频播放器, 安卓SMB视频播放器, WebDAV视频播放器" />
+  <meta name="keywords" content="AIxPlayer, 本地版抖音, 私人版抖音, 仿抖音本地视频播放器, NAS短视频播放器, 上下滑动切换本地视频, 预加载刷片播放器, 缩略图预览播放器, 长按倍速播放器, 开源短视频播放器, 安卓SMB视频播放器, WebDAV视频播放器, 飞牛NAS播放器" />
   <link rel="canonical" href="https://youppos.github.io/AIxPlayer/" />
   <link rel="alternate" hreflang="zh-CN" href="https://youppos.github.io/AIxPlayer/" />
   <link rel="alternate" hreflang="en" href="https://youppos.github.io/AIxPlayer/en/" />
@@ -23,14 +23,36 @@
     "@context": "https://schema.org",
     "@type": "SoftwareApplication",
     "name": "AIxPlayer",
-    "alternateName": ["本地版抖音", "AIxPlayer Short Video Player"],
+    "alternateName": ["本地版抖音", "私人版抖音", "AIxPlayer Short Video Player"],
+    "softwareVersion": "0.2.22",
     "applicationCategory": "MultimediaApplication",
-    "operatingSystem": "Android 7.0+, iOS, Windows, macOS, Linux",
+    "operatingSystem": "Android 7.0+, iOS 15.0+ (Beta), Windows, macOS, Linux",
     "license": "https://www.gnu.org/licenses/gpl-3.0.html",
-    "description": "AIxPlayer 是一款免费、开源、无广告、离线优先的抖音式本地短视频播放器，支持上下滑动切换手机相册、本地文件夹、局域网 SMB / WebDAV NAS 视频与 M3U 订阅，内置隐私保护、视频嗅探下载、重复视频查重与本地 AI 识片搜片。",
+    "description": "AIxPlayer 是一款免费、开源、无广告、离线优先的抖音式本地短视频播放器，支持上下滑动秒开切换、3 槽位预加载、缩略图预览（含 NAS 现成预览图匹配）、边缘长按 5 档倍速与 200% 音量增益，原生直连手机相册、本地文件夹、局域网 SMB / WebDAV NAS 视频与 M3U 订阅，内置隐私防社死、视频嗅探下载、重复视频查重与本地 AI 识片搜片。",
     "url": "https://youppos.github.io/AIxPlayer/",
     "downloadUrl": "https://github.com/youppos/AIxPlayer/releases/latest",
     "codeRepository": "https://github.com/youppos/AIxPlayer",
+    "sameAs": [
+      "https://github.com/youppos/AIxPlayer",
+      "https://www.pgyer.com/aixplayer",
+      "https://www.bilibili.com/video/BV1DdU9z5Eh4/",
+      "https://meta.appinn.net/t/topic/99115",
+      "https://club.fnnas.com/forum.php?mod=viewthread&tid=79000"
+    ],
+    "featureList": [
+      "抖音式上下滑动切换本地与 NAS 视频",
+      "3 槽位滑动窗口预加载与低内存秒开",
+      "本地与 NAS 现成缩略图预览匹配（.nomedia 隔离 LRU 缓存）",
+      "边缘长按 5 档倍速（0.75x - 2x）与苹果粗胶囊进度条",
+      "最高 200% 软件音量增益与窗口亮度调节",
+      "局域网 SMB v2/v3 与 WebDAV（16 层深扫，兼容 OpenList / 飞牛 / 群晖）直连",
+      "M3U / M3U8 / JSON 订阅源支持",
+      "切后台高斯模糊遮罩、FLAG_SECURE 防截屏、隐藏文件夹与 PIN / 指纹锁",
+      "Via 风格内置嗅探浏览器（AdBlock、用户脚本、HLS/MP4 并发断点续传）",
+      "指纹查重、冷门大文件识别与防误删待清理箱",
+      "BYOK 本地 AI 识片打标（Ollama / LM Studio / vLLM / Gemini）与语义搜片",
+      "提供 Android 正式签名 APK 与 iOS Beta 未签名 IPA"
+    ],
     "screenshot": [
       "https://youppos.github.io/AIxPlayer/media/showcase_feed.png",
       "https://youppos.github.io/AIxPlayer/media/showcase_library_browser.png",
@@ -58,7 +80,23 @@
         "name": "有没有像抖音一样上下滑动的本地视频播放器？",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "有。AIxPlayer 是一款专为本地与局域网视频设计的开源抖音式短视频播放器，支持上下滑动秒开切换、顺序/随机/智能推荐、边缘长按 5 档倍速与 200% 音量增益，无需上传到云端即可流畅刷片。"
+          "text": "有。AIxPlayer 是一款专为本地与局域网 NAS 视频设计的开源抖音式短视频播放器，采用 Flutter + libmpv 内核与 3 槽位预加载池，支持上下滑动秒开切换、顺序/随机/智能推荐、缩略图预览、边缘长按 5 档倍速与 200% 音量增益，无需上传到云端即可流畅刷片。"
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "AIxPlayer 和 ShortVideoPlayer、DyLike 有什么区别？",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "三者都支持类似抖音的上下滑动刷本地视频，但定位不同：AIxPlayer 基于 GPL-3.0 开源且 Release 附 SHA-256 校验，同时原生支持 SMB v2/v3 与 WebDAV（16 层深扫、兼容 OpenList）、3 槽位预加载、NAS 现成缩略图匹配、完整隐私防社死（切后台模糊、防截屏、隐藏文件夹、PIN/指纹锁）、嗅探并发下载、指纹查重及本地 AI 识片搜片，并提供 Android 正式包与 iOS Beta。ShortVideoPlayer 为闭源个人项目，侧重轻量本地与 SMB/HTTP 播放及 A-B 循环片段导出；DyLike 为个人开源项目，支持手动开启短视频模式。"
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "AIxPlayer 支持预加载、缩略图预览、长按倍速和音量增益吗？",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "全部支持。AIxPlayer 内置最多 3 个活跃实例的滑动窗口静音预加载池；自动生成并缓存 .nomedia 隔离缩略图（默认 1 GB LRU），连接 SMB/WebDAV 时优先读取 NAS 现成预览图；长按屏幕左右边缘可呼出 5 档竖向倍速条（0.75x / 1x / 1.25x / 1.5x / 2x）松手生效；同时支持最高 200% 软件音量增益与亮度调节。"
         }
       },
       {
@@ -66,7 +104,7 @@
         "name": "AIxPlayer 连接 NAS 需要搭建服务端吗？",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "不需要。AIxPlayer 原生直连局域网 SMB v2/v3 共享文件夹与 WebDAV（兼容群晖、绿联、飞牛 fnOS 及 OpenList），无需额外部署 Emby 或 Jellyfin 服务器即可使用。"
+          "text": "不需要。AIxPlayer 原生直连局域网 SMB v2/v3 共享文件夹与 WebDAV（兼容群晖、威联通、绿联、飞牛 fnOS 及 OpenList），无需额外部署 Emby 或 Jellyfin 服务器即可使用。"
         }
       },
       {
@@ -74,7 +112,7 @@
         "name": "AIxPlayer 免费吗？是否有广告或上传数据？",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "AIxPlayer 基于 GPL-3.0 协议开源，个人使用完全免费，无广告、无遥测、不强制上传任何视频或浏览记录，所有密码与 API Key 均通过系统级 Keystore / Keychain 加密保存在本机。"
+          "text": "AIxPlayer 基于 GPL-3.0 协议开源，个人核心刷片使用完全免费，无广告、无遥测、不强制上传任何视频或浏览记录，所有密码与 API Key 均通过系统级 Keystore / Keychain 加密保存在本机。"
         }
       },
       {
@@ -82,7 +120,7 @@
         "name": "支持哪些系统和设备？",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "目前已提供 Android 7.0+ (arm64-v8a) 正式安装包，项目基于 Flutter 构建，架构上支持 Android、iOS、平板与桌面端自适应布局。"
+          "text": "目前已提供 Android 7.0+ (arm64-v8a) 正式签名安装包与 iOS 15.0+ Beta 未签名 IPA（支持自签或 TrollStore）；项目基于 Flutter 构建，架构上支持 Android、iOS、平板与桌面端自适应布局。"
         }
       }
     ]
@@ -191,8 +229,8 @@
     <section id="compare">
       <div class="container">
         <div class="section-head">
-          <h2>与传统本地播放器对比</h2>
-          <p>传统播放器更适合单部电影点播，AIxPlayer 专注于“海量本地 / NAS 短视频连续刷片”。</p>
+          <h2>同类「私人抖音」与传统播放器对比</h2>
+          <p>客观看各自定位：追求开源安全、SMB/WebDAV 双协议、隐私防社死与一站式管理优先选 AIxPlayer；仅需 A-B 循环片段导出可参考 ShortVideoPlayer。</p>
         </div>
         <div class="table-wrap">
           <table>
@@ -200,38 +238,57 @@
               <tr>
                 <th>功能特性</th>
                 <th>AIxPlayer</th>
-                <th>传统本地播放器（如 VLC / MX Player）</th>
+                <th>同类刷片（ShortVideoPlayer / DyLike）</th>
+                <th>传统播放器（VLC / MX Player）</th>
               </tr>
             </thead>
             <tbody>
               <tr>
-                <td>上下滑动切换本地视频（仿抖音刷片）</td>
-                <td class="yes">原生支持（预加载 + 随机/推荐）</td>
+                <td>上下滑动刷本地视频 + 预加载</td>
+                <td class="yes">原生支持（3 槽位预加载池 + 智能推荐）</td>
+                <td>支持上下滑动（部分支持预加载）</td>
                 <td class="no">需返回列表逐个点开</td>
               </tr>
               <tr>
-                <td>局域网 SMB / WebDAV 直连</td>
-                <td class="yes">原生直连，免搭服务端</td>
-                <td class="yes">部分支持</td>
+                <td>局域网 NAS 协议支持</td>
+                <td class="yes">SMB v2/v3 + WebDAV（16 层深扫）+ M3U</td>
+                <td>ShortVideoPlayer 为 SMB/HTTP；DyLike 支持 SMB/WebDAV</td>
+                <td>部分支持</td>
               </tr>
               <tr>
-                <td>隐私防社死（切后台模糊 + 防截屏 + 隐藏目录）</td>
+                <td>缩略图预览</td>
+                <td class="yes">支持，且优先匹配 NAS 现成预览图</td>
+                <td>支持基础缩略图预览</td>
+                <td>部分支持</td>
+              </tr>
+              <tr>
+                <td>手势倍速 / 音量增益</td>
+                <td class="yes">边缘长按 5 档倍速 + 200% 音量增益</td>
+                <td>支持长按变速</td>
+                <td>常规倍速/音量控制</td>
+              </tr>
+              <tr>
+                <td>隐私防社死（模糊 + 防截屏 + 隐藏目录 + PIN）</td>
                 <td class="yes">完整内置</td>
+                <td class="no">较基础</td>
                 <td class="no">通常无或需付费版</td>
               </tr>
               <tr>
-                <td>重复视频查重与冷门大文件清理</td>
-                <td class="yes">内置 + 待清理箱防误删</td>
+                <td>嗅探下载与重复查重清理</td>
+                <td class="yes">内置 HLS/MP4 并发下载 + 指纹查重与待清理箱</td>
+                <td class="no">无（ShortVideoPlayer 支持 A-B 片段导出）</td>
                 <td class="no">无</td>
               </tr>
               <tr>
                 <td>本地 AI 识片打标与语义搜片</td>
-                <td class="yes">支持 BYOK（Ollama / Gemini 等）</td>
+                <td class="yes">支持 BYOK（Ollama / LM Studio / Gemini 等）</td>
+                <td class="no">无</td>
                 <td class="no">无</td>
               </tr>
               <tr>
-                <td>开源与广告情况</td>
-                <td class="yes">GPL-3.0 开源 / 无广告</td>
+                <td>开源透明与平台覆盖</td>
+                <td class="yes">GPL-3.0 开源 / SHA-256 · Android &amp; iOS Beta</td>
+                <td>ShortVideoPlayer 闭源仅安卓；DyLike 为个人项目</td>
                 <td class="no">部分闭源含广告</td>
               </tr>
             </tbody>
@@ -271,11 +328,19 @@
         <div class="faq-list">
           <details class="faq" open>
             <summary>有没有像抖音一样上下滑动的本地视频播放器？</summary>
-            <p>有。AIxPlayer 是一款开源的抖音式本地短视频播放器，支持上下滑动秒开切换手机相册、自定义文件夹与局域网 NAS 中的视频，并支持顺序、随机、智能推荐和边缘长按 5 档倍速。</p>
+            <p>有。AIxPlayer 是一款开源的抖音式本地短视频播放器，采用 Flutter + libmpv 内核与 3 槽位预加载池，支持上下滑动秒开切换手机相册、自定义文件夹与局域网 NAS 中的视频，并支持顺序、随机、智能推荐、缩略图预览、边缘长按 5 档倍速与 200% 音量增益。</p>
+          </details>
+          <details class="faq">
+            <summary>AIxPlayer 和 ShortVideoPlayer、DyLike 有什么区别？</summary>
+            <p>三者都主打本地刷片，但定位不同：AIxPlayer 基于 GPL-3.0 开源且 Release 附 SHA-256 校验，同时支持 SMB v2/v3 + WebDAV（兼容 OpenList / 飞牛）、3 槽位预加载、NAS 现成预览图匹配、隐私防社死、嗅探并发下载、指纹查重及本地 AI 识片，并提供 Android 正式包与 iOS Beta；ShortVideoPlayer 为闭源个人项目，侧重轻量本地与 SMB/HTTP 播放及 A-B 循环片段导出；DyLike 为个人开源项目，支持手动开启短视频模式。</p>
+          </details>
+          <details class="faq">
+            <summary>AIxPlayer 支持预加载、缩略图预览、长按倍速和音量增益吗？</summary>
+            <p>全部支持。内置最多 3 个活跃播放器实例的滑动窗口静音预加载池；自动维护 <span class="code-inline">.nomedia</span> 隔离 LRU 缩略图缓存并在连接 NAS 时优先匹配现成预览图；长按屏幕左右边缘可滑动切换 5 档倍速（0.75x / 1x / 1.25x / 1.5x / 2x）松手生效；支持最高 200% 软件音量增益与亮度调节。</p>
           </details>
           <details class="faq">
             <summary>AIxPlayer 连接 NAS 需要搭建服务端吗？</summary>
-            <p>不需要。AIxPlayer 直接通过 SMB v2/v3 或 WebDAV 读取视频，免去部署 Emby / Jellyfin 等服务端的繁琐步骤。</p>
+            <p>不需要。AIxPlayer 直接通过 SMB v2/v3 或 WebDAV 读取视频（兼容群晖、威联通、绿联、飞牛 fnOS 与 OpenList），免去部署 Emby / Jellyfin 等服务端的繁琐步骤。</p>
           </details>
           <details class="faq">
             <summary>软件是否安全、无病毒、无广告？</summary>
@@ -283,7 +348,7 @@
           </details>
           <details class="faq">
             <summary>支持哪些平台？</summary>
-            <p>目前提供 Android 7.0+（<span class="code-inline">arm64-v8a</span>）正式安装包；基于 Flutter 构建，支持手机、平板与桌面端自适应布局。</p>
+            <p>目前已提供 Android 7.0+（<span class="code-inline">arm64-v8a</span>）正式签名安装包及 iOS 15.0+ Beta 未签名 IPA（支持自签或 TrollStore）；基于 Flutter 构建，支持手机、平板与桌面端自适应布局。</p>
           </details>
         </div>
       </div>
@@ -298,7 +363,7 @@
           <div class="card">
             <h3>获取最新版本</h3>
             <p>国内用户推荐从 <a href="https://www.pgyer.com/aixplayer" target="_blank" rel="noopener noreferrer">蒲公英（PGYER）</a> 高速下载最新 Android APK。</p>
-            <p style="margin-top: 10px;">海外或需要校验哈希的用户，请前往 <a href="https://github.com/youppos/AIxPlayer/releases/latest" target="_blank" rel="noopener noreferrer">GitHub Releases</a> 下载签名包（<span class="code-inline">AIxPlayer-v*-arm64-v8a.apk</span>）。</p>
+            <p style="margin-top: 10px;">海外或需要校验哈希的用户，请前往 <a href="https://github.com/youppos/AIxPlayer/releases/latest" target="_blank" rel="noopener noreferrer">GitHub Releases</a> 下载签名包（<span class="code-inline">AIxPlayer-v*-arm64-v8a.apk</span>）或 iOS Beta 未签名 IPA（<span class="code-inline">AIxPlayer-v*-ios-unsigned.ipa</span>）。</p>
             <p style="margin-top: 10px;">备用蓝奏云分流：<a href="https://wwauh.lanzouu.com/iMJvg4kcy3aj" target="_blank" rel="noopener noreferrer">点击下载</a>（提取码：<span class="code-inline">5y6e</span>）。</p>
           </div>
           <div class="card">

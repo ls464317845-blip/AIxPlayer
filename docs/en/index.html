@@ -23,13 +23,35 @@
     "@context": "https://schema.org",
     "@type": "SoftwareApplication",
     "name": "AIxPlayer",
+    "softwareVersion": "0.2.22",
     "applicationCategory": "MultimediaApplication",
-    "operatingSystem": "Android 7.0+, iOS, Windows, macOS, Linux",
+    "operatingSystem": "Android 7.0+, iOS 15.0+ (Beta), Windows, macOS, Linux",
     "license": "https://www.gnu.org/licenses/gpl-3.0.html",
-    "description": "Free, open-source, ad-free, offline-first TikTok-style local video player with vertical swipe playback, local folder scanning, SMB/WebDAV NAS streaming, privacy lock, and local AI media organization.",
+    "description": "Free, open-source, ad-free, offline-first TikTok-style local video player with vertical swipe playback, 3-slot preloading, local & NAS thumbnail preview matching, 5-level hold-to-speed, 200% volume boost, SMB/WebDAV NAS streaming, privacy lock, video sniffing downloads, duplicate cleanup, and local AI media organization.",
     "url": "https://youppos.github.io/AIxPlayer/en/",
     "downloadUrl": "https://github.com/youppos/AIxPlayer/releases/latest",
     "codeRepository": "https://github.com/youppos/AIxPlayer",
+    "sameAs": [
+      "https://github.com/youppos/AIxPlayer",
+      "https://www.pgyer.com/aixplayer",
+      "https://www.bilibili.com/video/BV1DdU9z5Eh4/",
+      "https://meta.appinn.net/t/topic/99115",
+      "https://club.fnnas.com/forum.php?mod=viewthread&tid=79000"
+    ],
+    "featureList": [
+      "Vertical swipe local and NAS short video playback (TikTok-style)",
+      "3-slot sliding window preloading pool for instant switching",
+      "Local LRU thumbnail cache and NAS existing preview image matching",
+      "5-level edge hold-to-speed (0.75x - 2x) and capsule progress scrubber",
+      "Up to 200% software volume boost and brightness gesture",
+      "Direct LAN SMB v2/v3 and WebDAV (16-level deep scan, OpenList compatible)",
+      "M3U / M3U8 / JSON playlist feeds",
+      "Background blur mask, FLAG_SECURE screenshot blocking, hidden folders, PIN/biometric lock",
+      "Built-in ad-blocking video sniffing browser with concurrent resumable HLS/MP4 downloads",
+      "Fingerprint duplicate detection, cold large file finder, safe trash bin",
+      "BYOK local AI tagging (Ollama / LM Studio / vLLM / Gemini) and semantic search",
+      "Signed Android APK and unsigned iOS Beta IPA"
+    ],
     "screenshot": [
       "https://youppos.github.io/AIxPlayer/media/showcase_feed.png",
       "https://youppos.github.io/AIxPlayer/media/showcase_library_browser.png",
@@ -183,7 +205,7 @@
       <div class="container">
         <div class="section-head">
           <h2>Comparison</h2>
-          <p>Traditional players are built for single movies. AIxPlayer is designed for swiping through thousands of local and NAS short clips.</p>
+          <p>See how AIxPlayer compares with similar vertical local players and traditional movie players.</p>
         </div>
         <div class="table-wrap">
           <table>
@@ -191,38 +213,57 @@
               <tr>
                 <th>Feature</th>
                 <th>AIxPlayer</th>
-                <th>Traditional Players (e.g. VLC / MX Player)</th>
+                <th>Similar (ShortVideoPlayer / DyLike)</th>
+                <th>Traditional Players (VLC / MX Player)</th>
               </tr>
             </thead>
             <tbody>
               <tr>
-                <td>Vertical swipe navigation (TikTok-style)</td>
-                <td class="yes">Built-in (preloaded + shuffle/smart)</td>
+                <td>Vertical swipe + preloading</td>
+                <td class="yes">Built-in (3-slot preload pool + smart shuffle)</td>
+                <td>Vertical swipe (partial preload)</td>
                 <td class="no">Requires returning to list</td>
               </tr>
               <tr>
-                <td>Direct SMB / WebDAV NAS streaming</td>
-                <td class="yes">Built-in, no server needed</td>
-                <td class="yes">Partial support</td>
+                <td>Direct NAS protocols</td>
+                <td class="yes">SMB v2/v3 + WebDAV (16-level) + M3U</td>
+                <td>ShortVideoPlayer: SMB/HTTP; DyLike: SMB/WebDAV</td>
+                <td>Partial support</td>
               </tr>
               <tr>
-                <td>Privacy lock (blur, anti-screenshot, hidden folders)</td>
+                <td>Thumbnail preview</td>
+                <td class="yes">Built-in + NAS existing preview matching</td>
+                <td>Basic thumbnail preview</td>
+                <td>Partial support</td>
+              </tr>
+              <tr>
+                <td>Speed gesture / volume boost</td>
+                <td class="yes">5-level edge hold-to-speed + 200% boost</td>
+                <td>Hold-to-speed</td>
+                <td>Standard controls</td>
+              </tr>
+              <tr>
+                <td>Privacy lock (blur, anti-screenshot, hidden folders, PIN)</td>
                 <td class="yes">Built-in</td>
+                <td class="no">Basic</td>
                 <td class="no">Rare or paid</td>
               </tr>
               <tr>
-                <td>Duplicate &amp; cold large file cleanup</td>
-                <td class="yes">Built-in with safe trash bin</td>
+                <td>Sniffing downloads &amp; duplicate cleanup</td>
+                <td class="yes">HLS/MP4 concurrent downloads + fingerprint dedup</td>
+                <td class="no">None (ShortVideoPlayer has A-B clip export)</td>
                 <td class="no">No</td>
               </tr>
               <tr>
                 <td>Local AI tagging &amp; semantic search</td>
-                <td class="yes">BYOK (Ollama / Gemini / vLLM)</td>
+                <td class="yes">BYOK (Ollama / LM Studio / Gemini / vLLM)</td>
+                <td class="no">No</td>
                 <td class="no">No</td>
               </tr>
               <tr>
-                <td>License &amp; Ads</td>
-                <td class="yes">GPL-3.0 / Ad-free</td>
+                <td>License &amp; Platforms</td>
+                <td class="yes">GPL-3.0 / SHA-256 · Android &amp; iOS Beta</td>
+                <td>Closed-source / indie Android-only</td>
                 <td class="no">Mixed / some include ads</td>
               </tr>
             </tbody>
