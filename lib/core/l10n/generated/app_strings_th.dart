@@ -1714,6 +1714,9 @@ class AppStringsTh extends AppStrings {
   String get feedOptVideoFitTitle => 'สัดส่วนภาพ';
 
   @override
+  String get feedOptVideoZoomTitle => 'ซูมหน้าจอ';
+
+  @override
   String get feedOptPlaybackOrderTitle => 'ลำดับการเล่น';
 
   @override
@@ -1733,6 +1736,9 @@ class AppStringsTh extends AppStrings {
 
   @override
   String get feedOptClearScreenTitle => 'หน้าจอโล่ง';
+
+  @override
+  String get feedOptRotateScreenTitle => 'หมุนหน้าจอ';
 
   @override
   String get feedOptClearScreenOffTrailing => 'ซ่อนปุ่มและข้อความ';

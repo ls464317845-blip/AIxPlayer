@@ -1026,6 +1026,7 @@
     }
   },
   "feedOptVideoFitTitle": "Dopasowanie obrazu",
+  "feedOptVideoZoomTitle": "Powiększenie obrazu",
   "feedOptPlaybackOrderTitle": "Kolejność",
   "feedOptCastTitle": "Przesyłanie",
   "feedOptCastTrailing": "Ekran bezprzewodowy",
@@ -1033,6 +1034,7 @@
   "feedOptAudioOnlyOnTrailing": "Wł. (dotknij, aby wył.)",
   "feedOptAudioOnlyOffTrailing": "Odtwarzanie w tle",
   "feedOptClearScreenTitle": "Czysty ekran",
+  "feedOptRotateScreenTitle": "Obróć ekran",
   "feedOptClearScreenOffTrailing": "Ukryj przyciski i tekst",
   "feedDetailsSourceLocal": "Biblioteka lokalna",
   "feedDetailsSourceSmb": "SMB (sieć lokalna)",

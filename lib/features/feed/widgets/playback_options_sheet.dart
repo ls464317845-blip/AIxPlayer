@@ -37,6 +37,8 @@ Future<void> showPlaybackOptionsSheet({
   required VoidCallback onEditTagsTap,
   VideoFitMode? currentFit,
   ValueChanged<VideoFitMode>? onSelectFit,
+  double? currentZoomScale,
+  ValueChanged<double>? onZoomScaleChanged,
   bool? isNetworkCached,
   VoidCallback? onToggleNetworkCacheTap,
   bool? isNetworkDownloaded,
@@ -52,6 +54,7 @@ Future<void> showPlaybackOptionsSheet({
   ValueChanged<double>? onVolumeChanged,
   String? currentFeedSourceLabel,
   VoidCallback? onSelectFeedSourceTap,
+  VoidCallback? onToggleLandscapeTap,
 }) {
   Widget buildContent(BuildContext sheetContext, {required bool isDrawer}) {
     return _PlaybackOptionsSheet(
@@ -77,6 +80,8 @@ Future<void> showPlaybackOptionsSheet({
       onEditTagsTap: onEditTagsTap,
       currentFit: currentFit,
       onSelectFit: onSelectFit,
+      currentZoomScale: currentZoomScale,
+      onZoomScaleChanged: onZoomScaleChanged,
       isNetworkCached: isNetworkCached,
       onToggleNetworkCacheTap: onToggleNetworkCacheTap,
       isNetworkDownloaded: isNetworkDownloaded,
@@ -92,6 +97,7 @@ Future<void> showPlaybackOptionsSheet({
       onVolumeChanged: onVolumeChanged,
       currentFeedSourceLabel: currentFeedSourceLabel,
       onSelectFeedSourceTap: onSelectFeedSourceTap,
+      onToggleLandscapeTap: onToggleLandscapeTap,
     );
   }
 
@@ -307,6 +313,8 @@ class _PlaybackOptionsSheet extends StatefulWidget {
     required this.onEditTagsTap,
     this.currentFit,
     this.onSelectFit,
+    this.currentZoomScale,
+    this.onZoomScaleChanged,
     this.isNetworkCached,
     this.onToggleNetworkCacheTap,
     this.isNetworkDownloaded,
@@ -322,6 +330,7 @@ class _PlaybackOptionsSheet extends StatefulWidget {
     this.onVolumeChanged,
     this.currentFeedSourceLabel,
     this.onSelectFeedSourceTap,
+    this.onToggleLandscapeTap,
   });
 
   final BuildContext sheetContext;
@@ -346,6 +355,8 @@ class _PlaybackOptionsSheet extends StatefulWidget {
   final VoidCallback onEditTagsTap;
   final VideoFitMode? currentFit;
   final ValueChanged<VideoFitMode>? onSelectFit;
+  final double? currentZoomScale;
+  final ValueChanged<double>? onZoomScaleChanged;
   final bool? isNetworkCached;
   final VoidCallback? onToggleNetworkCacheTap;
   final bool? isNetworkDownloaded;
@@ -361,6 +372,7 @@ class _PlaybackOptionsSheet extends StatefulWidget {
   final ValueChanged<double>? onVolumeChanged;
   final String? currentFeedSourceLabel;
   final VoidCallback? onSelectFeedSourceTap;
+  final VoidCallback? onToggleLandscapeTap;
 
   @override
   State<_PlaybackOptionsSheet> createState() => _PlaybackOptionsSheetState();
@@ -377,6 +389,7 @@ class _PlaybackOptionsSheetState extends State<_PlaybackOptionsSheet>
   late double _brightness;
   late bool _isCustomBrightness;
   late double _volume;
+  late double _zoomScale;
   final ScrollController _scrollCtrl = ScrollController();
   late final AnimationController _snapBackCtrl;
   Animation<double>? _snapBackAnim;
@@ -401,6 +414,7 @@ class _PlaybackOptionsSheetState extends State<_PlaybackOptionsSheet>
     _isCustomBrightness = widget.initialBrightness != null;
     _brightness = (widget.initialBrightness ?? 0.5).clamp(0.05, 1.0);
     _volume = (widget.currentVolume ?? 100.0).clamp(0.0, 200.0);
+    _zoomScale = (widget.currentZoomScale ?? 1.0).clamp(0.5, 4.0);
     _snapBackCtrl = AnimationController(
       vsync: this,
       duration: const Duration(milliseconds: 220),
@@ -956,6 +970,86 @@ class _PlaybackOptionsSheetState extends State<_PlaybackOptionsSheet>
                     ),
                     Divider(height: 1, color: palette.dividerColor),
                   ],
+                  if (widget.onZoomScaleChanged != null) ...[
+                    Padding(
+                      key: const Key('playback_options_zoom_row'),
+                      padding: const EdgeInsets.fromLTRB(16, 10, 12, 8),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Row(
+                            children: [
+                              Icon(
+                                Icons.zoom_in_rounded,
+                                color: (_zoomScale - 1.0).abs() > 0.015
+                                    ? palette.accent
+                                    : palette.primaryText,
+                                size: 20,
+                              ),
+                              const SizedBox(width: 10),
+                              Text(
+                                l10n.s.feedOptVideoZoomTitle,
+                                style: TextStyle(
+                                  color: palette.primaryText,
+                                  fontSize: 15,
+                                  fontWeight: FontWeight.w500,
+                                ),
+                              ),
+                              const SizedBox(width: 8),
+                              Text(
+                                '${(_zoomScale * 100).round()}%',
+                                style: TextStyle(
+                                  color: (_zoomScale - 1.0).abs() > 0.015
+                                      ? palette.accent
+                                      : palette.secondaryText,
+                                  fontSize: 12.5,
+                                  fontWeight: FontWeight.w600,
+                                ),
+                              ),
+                              const Spacer(),
+                              if ((_zoomScale - 1.0).abs() > 0.015)
+                                TextButton(
+                                  key: const Key('playback_options_zoom_reset'),
+                                  style: TextButton.styleFrom(
+                                    visualDensity: VisualDensity.compact,
+                                    padding: const EdgeInsets.symmetric(
+                                      horizontal: 8,
+                                      vertical: 2,
+                                    ),
+                                  ),
+                                  onPressed: () {
+                                    setState(() => _zoomScale = 1.0);
+                                    widget.onZoomScaleChanged!(1.0);
+                                  },
+                                  child: const Text(
+                                    '100%',
+                                    style: TextStyle(fontSize: 12),
+                                  ),
+                                ),
+                            ],
+                          ),
+                          const SizedBox(height: 8),
+                          AppleCapsuleSlider(
+                            key: const Key('playback_options_zoom_slider'),
+                            value: _zoomScale.clamp(0.5, 4.0),
+                            min: 0.5,
+                            max: 4.0,
+                            divisions: 70,
+                            markerFraction: (1.0 - 0.5) / (4.0 - 0.5),
+                            activeColor: palette.accent,
+                            trackColor: palette.pillBg,
+                            icon: Icons.pinch_rounded,
+                            label: '${(_zoomScale * 100).round()}%',
+                            onChanged: (value) {
+                              setState(() => _zoomScale = value);
+                              widget.onZoomScaleChanged!(value);
+                            },
+                          ),
+                        ],
+                      ),
+                    ),
+                    Divider(height: 1, color: palette.dividerColor),
+                  ],
                   // Playback mode selector row
                   Padding(
                     padding: const EdgeInsets.fromLTRB(16, 12, 16, 12),
@@ -1038,6 +1132,24 @@ class _PlaybackOptionsSheetState extends State<_PlaybackOptionsSheet>
                       widget.onToggleAudioOnly(next);
                     },
                   ),
+                  if (widget.onToggleLandscapeTap != null) ...[
+                    Divider(height: 1, color: palette.dividerColor),
+                    _SheetActionRow(
+                      key: const Key('playback_options_rotate_screen'),
+                      icon: widget.isLandscapeDrawer
+                          ? Icons.screen_lock_portrait_rounded
+                          : Icons.screen_rotation_rounded,
+                      title: l10n.s.feedOptRotateScreenTitle,
+                      trailingText: widget.isLandscapeDrawer
+                          ? l10n.exitFullscreen
+                          : l10n.enterFullscreen,
+                      highlighted: widget.isLandscapeDrawer,
+                      onTap: () {
+                        Navigator.of(widget.sheetContext).pop();
+                        widget.onToggleLandscapeTap!();
+                      },
+                    ),
+                  ],
                   Divider(height: 1, color: palette.dividerColor),
                   // Clear screen mode
                   _SheetActionRow(

@@ -1026,6 +1026,7 @@
     }
   },
   "feedOptVideoFitTitle": "Beeldverhouding",
+  "feedOptVideoZoomTitle": "Beeldzoom",
   "feedOptPlaybackOrderTitle": "Volgorde",
   "feedOptCastTitle": "Casten",
   "feedOptCastTrailing": "Draadloos scherm",
@@ -1033,6 +1034,7 @@
   "feedOptAudioOnlyOnTrailing": "Aan (tik om te stoppen)",
   "feedOptAudioOnlyOffTrailing": "Achtergrondaudio",
   "feedOptClearScreenTitle": "Schone weergave",
+  "feedOptRotateScreenTitle": "Scherm draaien",
   "feedOptClearScreenOffTrailing": "Verberg knoppen en tekst",
   "feedDetailsSourceLocal": "Lokale bibliotheek",
   "feedDetailsSourceSmb": "SMB-share",

@@ -1736,6 +1736,9 @@ class AppStringsTr extends AppStrings {
   String get feedOptVideoFitTitle => 'En-Boy Oranı';
 
   @override
+  String get feedOptVideoZoomTitle => 'Ekran Yakınlaştırma';
+
+  @override
   String get feedOptPlaybackOrderTitle => 'Oynatma Sırası';
 
   @override
@@ -1755,6 +1758,9 @@ class AppStringsTr extends AppStrings {
 
   @override
   String get feedOptClearScreenTitle => 'Temiz Görünüm';
+
+  @override
+  String get feedOptRotateScreenTitle => 'Ekranı Döndür';
 
   @override
   String get feedOptClearScreenOffTrailing => 'Düğme ve metni gizle';

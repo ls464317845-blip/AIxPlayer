@@ -15,6 +15,7 @@ import '../../core/cache/network_video_cache.dart';
 import '../../core/config/pro_features.dart';
 import '../../core/l10n/app_localizations.dart';
 import '../../core/models/media_item.dart';
+import '../../core/player/letterbox_detector.dart';
 import '../../core/player/player_pool_controller.dart';
 import '../../core/player/screen_brightness_bridge.dart';
 import '../../core/player/video_engine.dart';
@@ -25,6 +26,7 @@ import '../../core/sources/source_factory.dart';
 import '../../core/sources/system_cast_bridge.dart';
 import '../../core/storage/media_stats_repository.dart';
 import '../../core/thumbnails/local_thumbnail_image.dart';
+import '../../core/thumbnails/remote_thumbnail_matcher.dart';
 import '../../core/ui/ios_download_destination_dialog.dart';
 import '../../core/ui/quick_snackbar.dart';
 import '../../core/ui/system_ui_helper.dart';
@@ -136,6 +138,25 @@ class _FeedPageState extends ConsumerState<FeedPage> {
   bool _isLandscape = false;
   bool _isScreenLocked = false;
   bool _isMultiTouchZooming = false;
+  String? _zoomItemId;
+  double _zoomScale = 1.0;
+  final LetterboxLandscapeFitTracker<VideoFitMode> _letterboxFitTracker =
+      LetterboxLandscapeFitTracker<VideoFitMode>();
+
+  double _zoomScaleFor(String itemId) =>
+      _zoomItemId == itemId ? _zoomScale : 1.0;
+
+  void _setZoomScale(String itemId, double scale) {
+    final clamped = scale.clamp(0.5, 4.0);
+    final normalized = (clamped - 1.0).abs() <= 0.015 ? 1.0 : clamped;
+    if (_zoomItemId == itemId && (_zoomScale - normalized).abs() <= 0.005) {
+      return;
+    }
+    setState(() {
+      _zoomItemId = itemId;
+      _zoomScale = normalized;
+    });
+  }
   String? _playbackErrorMessage;
   String? _playbackErrorItemId;
 
@@ -370,6 +391,8 @@ class _FeedPageState extends ConsumerState<FeedPage> {
   void _setLandscape(bool landscape) {
     setState(() {
       _isLandscape = landscape;
+      _zoomItemId = null;
+      _zoomScale = 1.0;
       if (!landscape) _isScreenLocked = false;
     });
     _syncImmersiveProvider();
@@ -910,6 +933,12 @@ class _FeedPageState extends ConsumerState<FeedPage> {
 
   Future<void> _onPageChanged(int index) async {
     _hasSwipedInFeed = true;
+    if (_zoomItemId != null || (_zoomScale - 1.0).abs() > 0.005) {
+      setState(() {
+        _zoomItemId = null;
+        _zoomScale = 1.0;
+      });
+    }
     if (_autoOverlayHidden) {
       setState(() => _autoOverlayHidden = false);
     }
@@ -962,8 +991,13 @@ class _FeedPageState extends ConsumerState<FeedPage> {
   ) async {
     final audioOnly = ref.read(audioOnlyModeProvider);
     final prefs = ref.read(appPreferencesProvider);
-    final activeFit =
-        _isLandscape ? prefs.landscapeVideoFit : prefs.portraitVideoFit;
+    final activeFit = _isLandscape
+        ? _letterboxFitTracker.resolveLandscapeFit(
+            item.id,
+            globalFit: prefs.landscapeVideoFit,
+            autoDetectedFit: VideoFitMode.contain,
+          )
+        : prefs.portraitVideoFit;
     bool? isNetworkCached;
     bool? isNetworkDownloaded;
     bool isNetworkDownloading = false;
@@ -997,6 +1031,16 @@ class _FeedPageState extends ConsumerState<FeedPage> {
       },
       currentFit: activeFit,
       onSelectFit: (fit) {
+        if (_isLandscape &&
+            _letterboxFitTracker.handleLandscapeFitSelected(item.id, fit)) {
+          setState(() {
+            if (fit != VideoFitMode.contain) {
+              _zoomItemId = item.id;
+              _zoomScale = 1.0;
+            }
+          });
+          return;
+        }
         final notifier = ref.read(appPreferencesProvider.notifier);
         if (_isLandscape) {
           notifier.setLandscapeVideoFit(fit);
@@ -1004,6 +1048,8 @@ class _FeedPageState extends ConsumerState<FeedPage> {
           notifier.setPortraitVideoFit(fit);
         }
       },
+      currentZoomScale: _zoomScaleFor(item.id),
+      onZoomScaleChanged: (scale) => _setZoomScale(item.id, scale),
       currentMode: currentMode,
       onSelectMode: (mode) {
         if (mode == FeedPlaybackMode.smartRecommend &&
@@ -1058,6 +1104,7 @@ class _FeedPageState extends ConsumerState<FeedPage> {
         context: context,
         ref: ref,
       ),
+      onToggleLandscapeTap: () => _setLandscape(!_isLandscape),
       onEditTagsTap: () => _handleEditTags(item),
       isNetworkCached: isNetworkCached,
       onToggleNetworkCacheTap: isNetworkCached == null
@@ -1479,6 +1526,13 @@ class _FeedPageState extends ConsumerState<FeedPage> {
               itemBuilder: (context, index) {
                 final item = feedState.items[index];
                 final handle = _pool.handleAt(index);
+                final slideVideoFit = _isLandscape
+                    ? _letterboxFitTracker.resolveLandscapeFit(
+                        item.id,
+                        globalFit: prefs.landscapeVideoFit,
+                        autoDetectedFit: VideoFitMode.contain,
+                      )
+                    : videoFitMode;
                 return FeedItemSlide(
                   key: ValueKey(item.id),
                   item: item,
@@ -1490,6 +1544,13 @@ class _FeedPageState extends ConsumerState<FeedPage> {
                       index != feedState.currentIndex,
                   resolveCachedThumbnail:
                       ref.read(thumbnailServiceProvider).getCachedPath,
+                  onLetterboxDetected: () {
+                    if (!_letterboxFitTracker.isDetected(item.id)) {
+                      setState(() => _letterboxFitTracker.markDetected(item.id));
+                    }
+                  },
+                  zoomScale: _zoomScaleFor(item.id),
+                  onZoomScaleChanged: (scale) => _setZoomScale(item.id, scale),
                   externalError: _playbackErrorItemId == item.id
                       ? _playbackErrorMessage
                       : null,
@@ -1502,7 +1563,7 @@ class _FeedPageState extends ConsumerState<FeedPage> {
                   isScreenLocked: _isScreenLocked,
                   isBottomBarHidden: hideBottomBarNow,
                   gesturePreset: gesturePreset,
-                  videoFitMode: videoFitMode,
+                  videoFitMode: slideVideoFit,
                   longPressSpeed: prefs.longPressSpeed,
                   speedBarStyle: prefs.edgeSpeedBarStyle,
                   leftEdgeAction: prefs.leftEdgeLongPressAction,
@@ -1688,6 +1749,9 @@ class FeedItemSlide extends StatefulWidget {
     this.isActive = true,
     this.expectAutoPlay = false,
     this.resolveCachedThumbnail,
+    this.onLetterboxDetected,
+    this.zoomScale = 1.0,
+    this.onZoomScaleChanged,
   });
 
   final MediaItem item;
@@ -1695,6 +1759,9 @@ class FeedItemSlide extends StatefulWidget {
   final bool isActive;
   final bool expectAutoPlay;
   final Future<String?> Function(String itemId)? resolveCachedThumbnail;
+  final VoidCallback? onLetterboxDetected;
+  final double zoomScale;
+  final ValueChanged<double>? onZoomScaleChanged;
   final double playbackRate;
   final bool isSpeedLocked;
   final bool isAudioOnly;
@@ -1775,6 +1842,15 @@ class _FeedItemSlideState extends State<FeedItemSlide> {
   Duration _buffer = Duration.zero;
   int _videoWidth = 0;
   int _videoHeight = 0;
+  bool _detectedLetterbox = false;
+  double _detectedTopBarFrac = 0.0;
+  double _detectedBottomBarFrac = 0.0;
+  bool _appliedAutoLandscapeZoom = false;
+  bool _letterboxCheckFinished = false;
+  bool _letterboxCheckInFlight = false;
+  int _letterboxAttemptCount = 0;
+  int _letterboxEpoch = 0;
+  Timer? _letterboxProbeTimer;
 
   StreamSubscription<Duration>? _posSub;
   StreamSubscription<Duration>? _durSub;
@@ -1807,9 +1883,152 @@ class _FeedItemSlideState extends State<FeedItemSlide> {
         final trimmed = path?.trim();
         if (trimmed != null && trimmed.isNotEmpty && trimmed != _resolvedThumbPath) {
           setState(() => _resolvedThumbPath = trimmed);
+          _scheduleLetterboxProbe();
         }
       }).catchError((_) {}),
     );
+  }
+
+  void _resetLetterboxState() {
+    _letterboxEpoch++;
+    _letterboxProbeTimer?.cancel();
+    _letterboxProbeTimer = null;
+    _detectedLetterbox = false;
+    _detectedTopBarFrac = 0.0;
+    _detectedBottomBarFrac = 0.0;
+    _appliedAutoLandscapeZoom = false;
+    _letterboxCheckFinished = false;
+    _letterboxCheckInFlight = false;
+    _letterboxAttemptCount = 0;
+  }
+
+  void _scheduleLetterboxProbe() {
+    if (!mounted ||
+        _detectedLetterbox ||
+        _letterboxCheckFinished ||
+        _letterboxCheckInFlight ||
+        !widget.isActive ||
+        widget.isAudioOnly ||
+        _videoWidth <= 0 ||
+        _videoHeight <= 0 ||
+        _videoWidth >= _videoHeight) {
+      return;
+    }
+
+    final itemId = widget.item.id;
+    final videoW = _videoWidth;
+    final videoH = _videoHeight;
+    final thumbPath = (widget.item.thumbnailPath?.trim().isNotEmpty == true)
+        ? widget.item.thumbnailPath!.trim()
+        : _resolvedThumbPath;
+    final canReadLocalThumb = thumbPath != null &&
+        thumbPath.isNotEmpty &&
+        !isRemoteSidecarThumbPath(thumbPath);
+
+    if (canReadLocalThumb && _letterboxAttemptCount == 0) {
+      _letterboxProbeTimer?.cancel();
+      unawaited(
+        _runLetterboxProbe(
+          epoch: _letterboxEpoch,
+          itemId: itemId,
+          videoW: videoW,
+          videoH: videoH,
+          localThumbPath: thumbPath,
+        ),
+      );
+      return;
+    }
+
+    final handle = widget.handle;
+    if (handle == null || !_playing || _buffering || !_sawPlaybackOnce) {
+      return;
+    }
+    if (_letterboxProbeTimer?.isActive == true || _letterboxAttemptCount >= 2) {
+      return;
+    }
+    final delay = _letterboxAttemptCount == 0
+        ? const Duration(milliseconds: 800)
+        : const Duration(milliseconds: 2200);
+    final epoch = _letterboxEpoch;
+    _letterboxProbeTimer = Timer(delay, () {
+      if (!mounted || epoch != _letterboxEpoch) return;
+      unawaited(
+        _runLetterboxProbe(
+          epoch: epoch,
+          itemId: itemId,
+          videoW: videoW,
+          videoH: videoH,
+        ),
+      );
+    });
+  }
+
+  Future<void> _runLetterboxProbe({
+    required int epoch,
+    required String itemId,
+    required int videoW,
+    required int videoH,
+    String? localThumbPath,
+  }) async {
+    if (!mounted ||
+        epoch != _letterboxEpoch ||
+        _letterboxCheckFinished ||
+        _letterboxCheckInFlight) {
+      return;
+    }
+    _letterboxCheckInFlight = true;
+    _letterboxAttemptCount++;
+    try {
+      Uint8List? bytes;
+      final fromLocalThumb = localThumbPath != null;
+      if (fromLocalThumb) {
+        bytes = await readLocalThumbnailBytes(localThumbPath);
+      } else {
+        final handle = widget.handle;
+        if (handle == null || handle.isDisposed) return;
+        bytes = await handle.screenshot().timeout(const Duration(seconds: 2));
+      }
+
+      if (!mounted || epoch != _letterboxEpoch || widget.item.id != itemId) {
+        return;
+      }
+      if (bytes == null || bytes.isEmpty) {
+        if (!fromLocalThumb && _letterboxAttemptCount >= 2) {
+          _letterboxCheckFinished = true;
+        } else {
+          _scheduleLetterboxProbe();
+        }
+        return;
+      }
+
+      final result = await detectHorizontalLetterboxFromImageBytes(
+        bytes,
+        sourceVideoWidth: videoW,
+        sourceVideoHeight: videoH,
+      );
+      if (!mounted || epoch != _letterboxEpoch || widget.item.id != itemId) {
+        return;
+      }
+      if (result.isHorizontalContentInPortrait) {
+        setState(() {
+          _detectedLetterbox = true;
+          _detectedTopBarFrac = result.topBarFraction;
+          _detectedBottomBarFrac = result.bottomBarFraction;
+          _letterboxCheckFinished = true;
+        });
+        widget.onLetterboxDetected?.call();
+      } else if (result.isAllDarkFrame && _letterboxAttemptCount < 2) {
+        _scheduleLetterboxProbe();
+      } else {
+        _letterboxCheckFinished = true;
+      }
+    } catch (_) {
+      if (mounted && epoch == _letterboxEpoch && _letterboxAttemptCount >= 2) {
+        _letterboxCheckFinished = true;
+      }
+    } finally {
+      _letterboxCheckInFlight = false;
+    }
   }
 
   @override
@@ -1827,8 +2046,10 @@ class _FeedItemSlideState extends State<FeedItemSlide> {
         _topStallHintHideTimer?.cancel();
         _topStallHintText = null;
         _topStallHintVisible = false;
+        _resetLetterboxState();
       }
       _resolveFallbackThumbnail();
+      _scheduleLetterboxProbe();
     }
     if (oldWidget.handle != widget.handle) {
       _detachHandleStreams();
@@ -1838,10 +2059,12 @@ class _FeedItemSlideState extends State<FeedItemSlide> {
       if (widget.isActive) {
         _resolutionTagArmed = true;
         _maybeShowResolutionTag();
+        _scheduleLetterboxProbe();
       } else {
         _userPaused = false;
         _stallHintTimer?.cancel();
         _topStallHintHideTimer?.cancel();
+        _letterboxProbeTimer?.cancel();
         _topStallHintVisible = false;
         _hideResolutionTag();
       }
@@ -1859,6 +2082,7 @@ class _FeedItemSlideState extends State<FeedItemSlide> {
       _lockHintTimer?.cancel();
       _controlsVisible = false;
       _lockHintVisible = false;
+      _appliedAutoLandscapeZoom = false;
     }
     if (oldWidget.isScreenLocked != widget.isScreenLocked &&
         widget.isScreenLocked) {
@@ -1876,6 +2100,7 @@ class _FeedItemSlideState extends State<FeedItemSlide> {
     _topStallHintHideTimer?.cancel();
     _resolutionTagTimer?.cancel();
     _favoriteFeedbackTimer?.cancel();
+    _letterboxProbeTimer?.cancel();
     _detachHandleStreams();
     super.dispose();
   }
@@ -2081,6 +2306,9 @@ class _FeedItemSlideState extends State<FeedItemSlide> {
       return;
     }
     _playing = handle.isPlaying;
+    if (_playing) {
+      _sawPlaybackOnce = true;
+    }
     _buffering = handle.isBuffering;
     _position = handle.currentPosition;
     _duration = handle.currentDuration;
@@ -2088,6 +2316,7 @@ class _FeedItemSlideState extends State<FeedItemSlide> {
     _videoWidth = handle.videoWidth;
     _videoHeight = handle.videoHeight;
     _maybeShowResolutionTag();
+    _scheduleLetterboxProbe();
 
     _posSub = handle.positionStream.listen((pos) {
       if (mounted) setState(() => _position = pos);
@@ -2108,6 +2337,7 @@ class _FeedItemSlideState extends State<FeedItemSlide> {
       if (mounted) setState(() => _playing = playing);
       if (playing) {
         _maybeShowResolutionTag();
+        _scheduleLetterboxProbe();
       } else {
         _hideResolutionTag();
       }
@@ -2117,6 +2347,9 @@ class _FeedItemSlideState extends State<FeedItemSlide> {
         setState(() => _buffering = buffering);
       }
       _handleBufferingTelemetry(buffering);
+      if (!buffering) {
+        _scheduleLetterboxProbe();
+      }
     });
     _errSub = handle.errorStream.listen((err) {
       final msg = err.trim();
@@ -2153,6 +2386,7 @@ class _FeedItemSlideState extends State<FeedItemSlide> {
           _videoHeight = size.height;
         });
         _maybeShowResolutionTag();
+        _scheduleLetterboxProbe();
       }
     });
   }
@@ -2160,6 +2394,8 @@ class _FeedItemSlideState extends State<FeedItemSlide> {
   void _detachHandleStreams() {
     _stallHintTimer?.cancel();
     _stallHintTimer = null;
+    _letterboxProbeTimer?.cancel();
+    _letterboxProbeTimer = null;
     _bufferingStallCount = 0;
     _sawPlaybackOnce = false;
     unawaited(_posSub?.cancel());
@@ -2207,7 +2443,9 @@ class _FeedItemSlideState extends State<FeedItemSlide> {
                 : Duration.zero));
     final isPlaying = handle?.isPlaying ?? _playing;
     final isLandscapeVideo =
-        _videoWidth > 0 && _videoHeight > 0 && _videoWidth > _videoHeight;
+        _videoWidth > 0 &&
+        _videoHeight > 0 &&
+        (_videoWidth > _videoHeight || _detectedLetterbox);
 
     final thumbPath = (widget.item.thumbnailPath?.trim().isNotEmpty == true)
         ? widget.item.thumbnailPath!.trim()
@@ -2261,7 +2499,41 @@ class _FeedItemSlideState extends State<FeedItemSlide> {
                 _controlsVisible) ||
             (widget.gesturePreset == GesturePreset.classicSwipe && !isPlaying));
 
-    return Stack(
+    return LayoutBuilder(
+      builder: (context, rootConstraints) {
+        final viewportW = rootConstraints.maxWidth;
+        final viewportH = rootConstraints.maxHeight;
+        if (widget.isActive &&
+            widget.isLandscape &&
+            _detectedLetterbox &&
+            !_appliedAutoLandscapeZoom &&
+            _videoWidth > 0 &&
+            _videoHeight > 0 &&
+            viewportW > viewportH) {
+          _appliedAutoLandscapeZoom = true;
+          if ((widget.zoomScale - 1.0).abs() <= 0.02) {
+            final ideal = computeIdealLandscapeZoomScale(
+              videoWidth: _videoWidth,
+              videoHeight: _videoHeight,
+              viewportWidth: viewportW,
+              viewportHeight: viewportH,
+              topBarFraction: _detectedTopBarFrac,
+              bottomBarFraction: _detectedBottomBarFrac,
+            );
+            if ((ideal - 1.0).abs() > 0.02) {
+              WidgetsBinding.instance.addPostFrameCallback((_) {
+                if (mounted &&
+                    widget.isActive &&
+                    widget.isLandscape &&
+                    _detectedLetterbox &&
+                    (widget.zoomScale - 1.0).abs() <= 0.02) {
+                  widget.onZoomScaleChanged?.call(ideal);
+                }
+              });
+            }
+          }
+        }
+        return Stack(
       fit: StackFit.expand,
       children: [
         if (widget.isScreenLocked)
@@ -2271,7 +2543,13 @@ class _FeedItemSlideState extends State<FeedItemSlide> {
             onTap: _flashLockHint,
             onDoubleTap: _flashLockHint,
             onLongPress: _flashLockHint,
-            child: mediaContent,
+            child: (widget.zoomScale - 1.0).abs() > 0.015
+                ? Transform.scale(
+                    scale: widget.zoomScale,
+                    alignment: Alignment.center,
+                    child: mediaContent,
+                  )
+                : mediaContent,
           )
         else
           SwipeGestureOverlay(
@@ -2310,6 +2588,8 @@ class _FeedItemSlideState extends State<FeedItemSlide> {
             onMultiTouchChanged: widget.onMultiTouchChanged,
             showZoomResetButton: widget.showZoomResetButton,
             showCenterPlayButton: showCenterPlayButton,
+            zoomScale: widget.zoomScale,
+            onZoomScaleChanged: widget.onZoomScaleChanged,
             onTogglePlayPause: () {
               if (widget.isClearScreen) {
                 widget.onExitClearScreen();
@@ -2935,7 +3215,12 @@ class _FeedItemSlideState extends State<FeedItemSlide> {
                     final renderedH = videoAspect > viewportAspect
                         ? viewportW / videoAspect
                         : viewportH;
-                    final videoBottomY = (viewportH + renderedH) / 2;
+                    final containerBottomY = (viewportH + renderedH) / 2;
+                    final videoBottomY = _detectedLetterbox &&
+                            _detectedBottomBarFrac > 0
+                        ? containerBottomY -
+                            renderedH * _detectedBottomBarFrac
+                        : containerBottomY;
                     final bottomSafe =
                         (widget.isStandalone || widget.isBottomBarHidden)
                             ? MediaQuery.paddingOf(context).bottom + 10.0
@@ -3046,6 +3331,8 @@ class _FeedItemSlideState extends State<FeedItemSlide> {
             ),
           ),
       ],
+        );
+      },
     );
   }
 }

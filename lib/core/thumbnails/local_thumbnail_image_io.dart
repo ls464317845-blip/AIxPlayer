@@ -1,4 +1,5 @@
 import 'dart:io';
+import 'dart:typed_data';
 
 import 'package:flutter/widgets.dart';
 
@@ -10,4 +11,17 @@ Widget buildLocalThumbnailImage(String path, {BoxFit fit = BoxFit.cover}) {
     cacheWidth: 480,
     errorBuilder: (_, _, _) => const SizedBox.shrink(),
   );
+}
+
+/// Reads a local cached thumbnail file as bytes, or returns `null` if missing.
+Future<Uint8List?> readLocalThumbnailBytes(String path) async {
+  try {
+    final file = File(path);
+    if (!await file.exists()) return null;
+    final len = await file.length();
+    if (len <= 0) return null;
+    return await file.readAsBytes();
+  } catch (_) {
+    return null;
+  }
 }

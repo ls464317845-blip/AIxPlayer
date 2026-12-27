@@ -1026,6 +1026,7 @@
     }
   },
   "feedOptVideoFitTitle": "Format image",
+  "feedOptVideoZoomTitle": "Zoom vidéo",
   "feedOptPlaybackOrderTitle": "Ordre de lecture",
   "feedOptCastTitle": "Caster",
   "feedOptCastTrailing": "Diffusion sans fil",
@@ -1033,6 +1034,7 @@
   "feedOptAudioOnlyOnTrailing": "Activé (toucher couper)",
   "feedOptAudioOnlyOffTrailing": "Écran éteint / arrière-plan",
   "feedOptClearScreenTitle": "Mode épuré",
+  "feedOptRotateScreenTitle": "Pivoter l'écran",
   "feedOptClearScreenOffTrailing": "Masquer boutons et textes",
   "feedDetailsSourceLocal": "Biblio locale",
   "feedDetailsSourceSmb": "Partage réseau SMB",

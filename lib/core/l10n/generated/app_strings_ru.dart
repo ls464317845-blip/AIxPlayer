@@ -1723,6 +1723,9 @@ class AppStringsRu extends AppStrings {
   String get feedOptVideoFitTitle => 'Масштаб кадра';
 
   @override
+  String get feedOptVideoZoomTitle => 'Масштаб видео';
+
+  @override
   String get feedOptPlaybackOrderTitle => 'Порядок';
 
   @override
@@ -1742,6 +1745,9 @@ class AppStringsRu extends AppStrings {
 
   @override
   String get feedOptClearScreenTitle => 'Чистый экран';
+
+  @override
+  String get feedOptRotateScreenTitle => 'Повернуть экран';
 
   @override
   String get feedOptClearScreenOffTrailing => 'Скрыть кнопки и текст';

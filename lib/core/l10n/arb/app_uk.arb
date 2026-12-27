@@ -1026,6 +1026,7 @@
     }
   },
   "feedOptVideoFitTitle": "Масштаб кадру",
+  "feedOptVideoZoomTitle": "Масштаб відео",
   "feedOptPlaybackOrderTitle": "Порядок",
   "feedOptCastTitle": "Трансляція",
   "feedOptCastTrailing": "Налаштування екрана",
@@ -1033,6 +1034,7 @@
   "feedOptAudioOnlyOnTrailing": "Увімк. (натисніть щоб вимк.)",
   "feedOptAudioOnlyOffTrailing": "Фоновий звук / економія",
   "feedOptClearScreenTitle": "Чистий екран",
+  "feedOptRotateScreenTitle": "Повернути екран",
   "feedOptClearScreenOffTrailing": "Сховати кнопки й текст",
   "feedDetailsSourceLocal": "Локальна медіатека",
   "feedDetailsSourceSmb": "SMB (локальна мережа)",

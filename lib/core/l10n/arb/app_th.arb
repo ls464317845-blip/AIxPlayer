@@ -1026,6 +1026,7 @@
     }
   },
   "feedOptVideoFitTitle": "สัดส่วนภาพ",
+  "feedOptVideoZoomTitle": "ซูมหน้าจอ",
   "feedOptPlaybackOrderTitle": "ลำดับการเล่น",
   "feedOptCastTitle": "ส่งหน้าจอ",
   "feedOptCastTrailing": "ตั้งค่าส่งหน้าจอไร้สาย",
@@ -1033,6 +1034,7 @@
   "feedOptAudioOnlyOnTrailing": "เปิดอยู่ (แตะเพื่อปิด)",
   "feedOptAudioOnlyOffTrailing": "ฟังพื้นหลัง / ประหยัดแบต",
   "feedOptClearScreenTitle": "หน้าจอโล่ง",
+  "feedOptRotateScreenTitle": "หมุนหน้าจอ",
   "feedOptClearScreenOffTrailing": "ซ่อนปุ่มและข้อความ",
   "feedDetailsSourceLocal": "คลังในเครื่อง",
   "feedDetailsSourceSmb": "แชร์ SMB ในวง LAN",

@@ -1026,6 +1026,7 @@
     }
   },
   "feedOptVideoFitTitle": "Tỉ lệ khung hình",
+  "feedOptVideoZoomTitle": "Thu phóng màn hình",
   "feedOptPlaybackOrderTitle": "Thứ tự phát",
   "feedOptCastTitle": "Truyền hình",
   "feedOptCastTrailing": "Màn hình không dây",
@@ -1033,6 +1034,7 @@
   "feedOptAudioOnlyOnTrailing": "Bật (nhấn để tắt)",
   "feedOptAudioOnlyOffTrailing": "Âm thanh nền",
   "feedOptClearScreenTitle": "Giao diện sạch",
+  "feedOptRotateScreenTitle": "Xoay màn hình",
   "feedOptClearScreenOffTrailing": "Ẩn nút & chữ",
   "feedDetailsSourceLocal": "Thư viện cục bộ",
   "feedDetailsSourceSmb": "Chia sẻ SMB",

@@ -1026,6 +1026,7 @@
     }
   },
   "feedOptVideoFitTitle": "Proporzioni",
+  "feedOptVideoZoomTitle": "Zoom video",
   "feedOptPlaybackOrderTitle": "Ordine",
   "feedOptCastTitle": "Trasmetti",
   "feedOptCastTrailing": "Schermo wireless",
@@ -1033,6 +1034,7 @@
   "feedOptAudioOnlyOnTrailing": "Attiva (tocca per uscire)",
   "feedOptAudioOnlyOffTrailing": "Audio in background",
   "feedOptClearScreenTitle": "Vista pulita",
+  "feedOptRotateScreenTitle": "Ruota schermo",
   "feedOptClearScreenOffTrailing": "Nascondi pulsanti e testi",
   "feedDetailsSourceLocal": "Libreria locale",
   "feedDetailsSourceSmb": "Condivisione SMB",

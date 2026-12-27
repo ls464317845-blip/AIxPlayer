@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:ui' as ui;
 
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
@@ -888,4 +889,421 @@ void main() {
       await tester.pump(const Duration(milliseconds: 1200));
     },
   );
+
+  testWidgets(
+    'Playback options sheet exposes rotate screen action in portrait and landscape drawer',
+    (WidgetTester tester) async {
+      var toggleCount = 0;
+
+      Future<void> openSheet({required bool isLandscape}) async {
+        await tester.pumpWidget(
+          MaterialApp(
+            locale: const Locale('zh', 'CN'),
+            localizationsDelegates: AppLocalizations.localizationsDelegates,
+            supportedLocales: AppLocalizations.supportedLocales,
+            home: Builder(
+              builder: (context) => Scaffold(
+                body: Center(
+                  child: ElevatedButton(
+                    onPressed: () {
+                      showPlaybackOptionsSheet(
+                        context: context,
+                        isLandscape: isLandscape,
+                        currentRate: 1.0,
+                        onSelectRate: (_) {},
+                        currentMode: FeedPlaybackMode.sequential,
+                        onSelectMode: (_) {},
+                        isAudioOnly: false,
+                        onToggleAudioOnly: (_) {},
+                        isClearScreen: false,
+                        onToggleClearScreen: (_) {},
+                        isAutoPlayNext: true,
+                        onToggleAutoPlayNext: (_) {},
+                        onCastTap: () {},
+                        onDeleteTap: () {},
+                        isDisliked: false,
+                        onToggleDislikeTap: () {},
+                        currentTags: const [],
+                        onEditTagsTap: () {},
+                        onToggleLandscapeTap: () => toggleCount++,
+                      );
+                    },
+                    child: const Text('Open'),
+                  ),
+                ),
+              ),
+            ),
+          ),
+        );
+        await tester.pumpAndSettle();
+        await tester.tap(find.text('Open'));
+        await tester.pumpAndSettle();
+      }
+
+      await openSheet(isLandscape: false);
+      final portraitRow = find.byKey(const Key('playback_options_rotate_screen'));
+      await tester.ensureVisible(portraitRow);
+      expect(portraitRow, findsOneWidget);
+      expect(find.text('旋转屏幕'), findsOneWidget);
+      expect(find.text('全屏观看'), findsOneWidget);
+      await tester.tap(portraitRow);
+      await tester.pumpAndSettle();
+      expect(toggleCount, 1);
+
+      await openSheet(isLandscape: true);
+      final landscapeRow = find.byKey(const Key('playback_options_rotate_screen'));
+      await tester.ensureVisible(landscapeRow);
+      expect(landscapeRow, findsOneWidget);
+      expect(find.text('退出全屏'), findsOneWidget);
+      await tester.tap(landscapeRow);
+      await tester.pumpAndSettle();
+      expect(toggleCount, 2);
+    },
+  );
+
+  testWidgets(
+    'FeedItemSlide auto-detects letterboxed portrait video and reveals fullscreen button',
+    (WidgetTester tester) async {
+      final letterboxPng = await tester.runAsync(() async {
+        final recorder = ui.PictureRecorder();
+        final canvas = ui.Canvas(recorder);
+        canvas.drawRect(
+          const Rect.fromLTWH(0, 0, 180, 320),
+          Paint()..color = const Color(0xFF000000),
+        );
+        canvas.drawRect(
+          const Rect.fromLTWH(0, 108, 180, 104),
+          Paint()..color = const Color(0xFF44AAEE),
+        );
+        final picture = recorder.endRecording();
+        final image = await picture.toImage(180, 320);
+        final byteData = await image.toByteData(format: ui.ImageByteFormat.png);
+        image.dispose();
+        picture.dispose();
+        return byteData!.buffer.asUint8List();
+      });
+
+      final handle = _PortraitPlayableFakeHandle(
+        width: 720,
+        height: 1280,
+        screenshotBytes: letterboxPng,
+      );
+      final item = MediaItem(
+        id: 'lb_vid_1',
+        sourceId: 'local_1',
+        sourceType: MediaSourceType.local,
+        title: 'Letterboxed Clip',
+        uri: 'file:///tmp/lb.ts',
+        relativePath: 'lb.ts',
+        durationMs: 60000,
+        sizeBytes: 1024 * 1024,
+        updatedAt: DateTime(2026, 1, 1),
+      );
+
+      var detectedNotified = 0;
+      await tester.pumpWidget(
+        MaterialApp(
+          locale: const Locale('zh'),
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
+          home: Scaffold(
+            body: FeedItemSlide(
+              item: item,
+              handle: handle,
+              isActive: true,
+              expectAutoPlay: true,
+              playbackRate: 1.0,
+              isAudioOnly: false,
+              isClearScreen: false,
+              isLandscape: false,
+              isScreenLocked: false,
+              gesturePreset: GesturePreset.classicSwipe,
+              videoFitMode: VideoFitMode.contain,
+              longPressSpeed: 2.0,
+              favoriteIconStyle: FavoriteIconStyle.heart,
+              streamSpeedBps: 0,
+              onToggleFavorite: () {},
+              onOpenLongPressMenu: () {},
+              onExitClearScreen: () {},
+              onExitAudioOnly: () {},
+              onToggleLandscape: () {},
+              onToggleScreenLock: () {},
+              onLetterboxDetected: () => detectedNotified++,
+            ),
+          ),
+        ),
+      );
+
+      await tester.pumpAndSettle();
+      await handle.play();
+      await tester.pump();
+      expect(find.byKey(const Key('feed_landscape_button')), findsNothing);
+
+      // Wait past the 800ms probe delay and let async image decoding settle.
+      await tester.pump(const Duration(milliseconds: 900));
+      await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 120)));
+      await tester.pumpAndSettle();
+
+      expect(detectedNotified, 1);
+      expect(find.byKey(const Key('feed_landscape_button')), findsOneWidget);
+    },
+  );
+
+  testWidgets(
+    'Playback options sheet exposes video zoom slider (50%~400%) and reset action',
+    (WidgetTester tester) async {
+      double latestZoom = 1.5;
+
+      await tester.pumpWidget(
+        MaterialApp(
+          locale: const Locale('zh', 'CN'),
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
+          home: Builder(
+            builder: (context) => Scaffold(
+              body: Center(
+                child: ElevatedButton(
+                  onPressed: () {
+                    showPlaybackOptionsSheet(
+                      context: context,
+                      isLandscape: false,
+                      currentRate: 1.0,
+                      onSelectRate: (_) {},
+                      currentMode: FeedPlaybackMode.sequential,
+                      onSelectMode: (_) {},
+                      isAudioOnly: false,
+                      onToggleAudioOnly: (_) {},
+                      isClearScreen: false,
+                      onToggleClearScreen: (_) {},
+                      isAutoPlayNext: true,
+                      onToggleAutoPlayNext: (_) {},
+                      onCastTap: () {},
+                      onDeleteTap: () {},
+                      isDisliked: false,
+                      onToggleDislikeTap: () {},
+                      currentTags: const [],
+                      onEditTagsTap: () {},
+                      currentZoomScale: latestZoom,
+                      onZoomScaleChanged: (v) => latestZoom = v,
+                    );
+                  },
+                  child: const Text('OpenZoom'),
+                ),
+              ),
+            ),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('OpenZoom'));
+      await tester.pumpAndSettle();
+
+      final zoomRow = find.byKey(const Key('playback_options_zoom_row'));
+      await tester.ensureVisible(zoomRow);
+      expect(zoomRow, findsOneWidget);
+      expect(find.text('画面缩放'), findsOneWidget);
+      expect(find.text('150%'), findsNWidgets(2));
+
+      final slider = find.byKey(const Key('playback_options_zoom_slider'));
+      // Drag right to zoom in above 150%.
+      await tester.drag(slider, const Offset(80, 0));
+      await tester.pumpAndSettle();
+      expect(latestZoom, greaterThan(1.5));
+
+      // Tap reset button -> restores 1.0.
+      final resetBtn = find.byKey(const Key('playback_options_zoom_reset'));
+      expect(resetBtn, findsOneWidget);
+      await tester.tap(resetBtn);
+      await tester.pumpAndSettle();
+      expect(latestZoom, 1.0);
+    },
+  );
+
+  testWidgets(
+    'SwipeGestureOverlay supports <100% zoom-out and external zoom reset sync',
+    (WidgetTester tester) async {
+      double reportedScale = 0.6;
+
+      await tester.pumpWidget(
+        MaterialApp(
+          locale: const Locale('zh', 'CN'),
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
+          home: Scaffold(
+            body: SizedBox(
+              width: 800,
+              height: 400,
+              child: SwipeGestureOverlay(
+                isPlaying: true,
+                isLandscape: true,
+                zoomScale: 0.6,
+                onZoomScaleChanged: (s) => reportedScale = s,
+                currentPosition: Duration.zero,
+                totalDuration: const Duration(seconds: 60),
+                onTogglePlayPause: () {},
+                onDoubleTapFavorite: () {},
+                onSeek: (_) {},
+                child: const ColoredBox(color: Colors.blue),
+              ),
+            ),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      final resetBtn = find.byKey(const Key('zoom_reset_button'));
+      expect(resetBtn, findsOneWidget);
+      await tester.tap(resetBtn);
+      await tester.pump(const Duration(milliseconds: 350));
+      await tester.pumpAndSettle();
+      expect(reportedScale, 1.0);
+      expect(find.byKey(const Key('zoom_reset_button')), findsNothing);
+    },
+  );
+
+  testWidgets(
+    'SwipeGestureOverlay allows two-finger pinch-shrink below 100% from 1.0x',
+    (WidgetTester tester) async {
+      double reportedScale = 1.0;
+
+      await tester.pumpWidget(
+        MaterialApp(
+          locale: const Locale('zh', 'CN'),
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
+          home: Scaffold(
+            body: SizedBox(
+              width: 800,
+              height: 400,
+              child: StatefulBuilder(
+                builder: (context, setState) => SwipeGestureOverlay(
+                  isPlaying: true,
+                  isLandscape: true,
+                  zoomScale: reportedScale,
+                  onZoomScaleChanged: (s) => setState(() => reportedScale = s),
+                  currentPosition: Duration.zero,
+                  totalDuration: const Duration(seconds: 60),
+                  onTogglePlayPause: () {},
+                  onDoubleTapFavorite: () {},
+                  onSeek: (_) {},
+                  child: const ColoredBox(color: Colors.blue),
+                ),
+              ),
+            ),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      // Pinch two fingers inward from 260px apart to 130px apart (~0.5x).
+      final f1 = await tester.startGesture(const Offset(270, 200));
+      final f2 = await tester.startGesture(const Offset(530, 200));
+      await tester.pump();
+      await f1.moveBy(const Offset(65, 0));
+      await f2.moveBy(const Offset(-65, 0));
+      await tester.pump();
+      await f1.up();
+      await f2.up();
+      await tester.pumpAndSettle();
+
+      expect(reportedScale, lessThan(0.75));
+      expect(reportedScale, greaterThanOrEqualTo(0.5));
+      expect(find.byKey(const Key('zoom_reset_button')), findsOneWidget);
+    },
+  );
+}
+
+class _PortraitPlayableFakeHandle implements VideoPlayerHandle {
+  _PortraitPlayableFakeHandle({
+    required this.width,
+    required this.height,
+    this.screenshotBytes,
+  });
+
+  final int width;
+  final int height;
+  final Uint8List? screenshotBytes;
+  bool _playing = false;
+  bool _disposed = false;
+  final _playingController = StreamController<bool>.broadcast();
+
+  @override
+  Duration get currentPosition => const Duration(seconds: 2);
+  @override
+  Duration get currentDuration => const Duration(seconds: 60);
+  @override
+  Duration get currentBuffer => Duration.zero;
+  @override
+  int get videoWidth => width;
+  @override
+  int get videoHeight => height;
+  @override
+  bool get isPlaying => _playing;
+  @override
+  bool get isDisposed => _disposed;
+
+  @override
+  Stream<Duration> get positionStream => const Stream.empty();
+  @override
+  Stream<Duration> get durationStream => const Stream.empty();
+  @override
+  Stream<Duration> get bufferStream => const Stream.empty();
+  @override
+  Stream<({int width, int height})> get videoSizeStream => const Stream.empty();
+  @override
+  Stream<bool> get playingStream => _playingController.stream;
+  @override
+  Stream<bool> get bufferingStream => const Stream.empty();
+  @override
+  Stream<bool> get completedStream => const Stream.empty();
+
+  @override
+  Future<void> open(
+    Uri uri, {
+    bool play = false,
+    Map<String, String> httpHeaders = const {},
+  }) async {
+    _playing = play;
+    _playingController.add(_playing);
+  }
+
+  @override
+  Future<void> play() async {
+    _playing = true;
+    _playingController.add(true);
+  }
+
+  @override
+  Future<void> pause() async {
+    _playing = false;
+    _playingController.add(false);
+  }
+
+  @override
+  Future<void> stop() async {
+    _playing = false;
+    _playingController.add(false);
+  }
+
+  @override
+  Future<void> seek(Duration position) async {}
+
+  @override
+  Future<void> setRate(double rate) async {}
+
+  @override
+  Future<void> setVolume(double volume) async {}
+
+  @override
+  Future<Uint8List?> screenshot() async => screenshotBytes;
+
+  @override
+  Widget buildVideoWidget({BoxFit fit = BoxFit.contain}) =>
+      const ColoredBox(color: Colors.black);
+
+  @override
+  Future<void> dispose() async {
+    _disposed = true;
+    await _playingController.close();
+  }
 }

@@ -1724,6 +1724,9 @@ class AppStringsDe extends AppStrings {
   String get feedOptVideoFitTitle => 'Bildformat';
 
   @override
+  String get feedOptVideoZoomTitle => 'Bildzoom';
+
+  @override
   String get feedOptPlaybackOrderTitle => 'Reihenfolge';
 
   @override
@@ -1743,6 +1746,9 @@ class AppStringsDe extends AppStrings {
 
   @override
   String get feedOptClearScreenTitle => 'Klarsicht';
+
+  @override
+  String get feedOptRotateScreenTitle => 'Bildschirm drehen';
 
   @override
   String get feedOptClearScreenOffTrailing => 'Buttons & Text ausblenden';

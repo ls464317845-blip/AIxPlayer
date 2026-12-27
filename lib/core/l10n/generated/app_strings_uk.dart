@@ -1723,6 +1723,9 @@ class AppStringsUk extends AppStrings {
   String get feedOptVideoFitTitle => 'Масштаб кадру';
 
   @override
+  String get feedOptVideoZoomTitle => 'Масштаб відео';
+
+  @override
   String get feedOptPlaybackOrderTitle => 'Порядок';
 
   @override
@@ -1742,6 +1745,9 @@ class AppStringsUk extends AppStrings {
 
   @override
   String get feedOptClearScreenTitle => 'Чистий екран';
+
+  @override
+  String get feedOptRotateScreenTitle => 'Повернути екран';
 
   @override
   String get feedOptClearScreenOffTrailing => 'Сховати кнопки й текст';

@@ -1026,6 +1026,7 @@
     }
   },
   "feedOptVideoFitTitle": "स्क्रीन अनुपात",
+  "feedOptVideoZoomTitle": "वीडियो ज़ूम",
   "feedOptPlaybackOrderTitle": "प्लेबैक क्रम",
   "feedOptCastTitle": "कास्ट",
   "feedOptCastTrailing": "वायरलेस डिस्प्ले सेटिंग्स",
@@ -1033,6 +1034,7 @@
   "feedOptAudioOnlyOnTrailing": "चालू (बंद करने हेतु टैप करें)",
   "feedOptAudioOnlyOffTrailing": "बैकग्राउंड में सुनें / बैटरी बचाएँ",
   "feedOptClearScreenTitle": "साफ़ स्क्रीन",
+  "feedOptRotateScreenTitle": "स्क्रीन घुमाएँ",
   "feedOptClearScreenOffTrailing": "बटन और टेक्स्ट छुपाएँ",
   "feedDetailsSourceLocal": "लोकल लाइब्रेरी",
   "feedDetailsSourceSmb": "SMB लोकल शेयर",

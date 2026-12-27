@@ -1659,6 +1659,9 @@ class AppStringsJa extends AppStrings {
   String get feedOptVideoFitTitle => '画面比率';
 
   @override
+  String get feedOptVideoZoomTitle => '画面ズーム';
+
+  @override
   String get feedOptPlaybackOrderTitle => '再生順';
 
   @override
@@ -1678,6 +1681,9 @@ class AppStringsJa extends AppStrings {
 
   @override
   String get feedOptClearScreenTitle => 'クリア表示';
+
+  @override
+  String get feedOptRotateScreenTitle => '画面を回転';
 
   @override
   String get feedOptClearScreenOffTrailing => 'ボタンと文字を隠す';

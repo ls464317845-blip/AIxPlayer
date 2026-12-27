@@ -14,6 +14,7 @@ import '../../core/cache/network_video_cache.dart';
 import '../../core/config/pro_features.dart';
 import '../../core/l10n/app_localizations.dart';
 import '../../core/models/media_item.dart';
+import '../../core/player/letterbox_detector.dart';
 import '../../core/player/player_pool_controller.dart';
 import '../../core/player/screen_brightness_bridge.dart';
 import '../../core/player/video_engine.dart';
@@ -117,6 +118,25 @@ class _StandaloneVideoPlayerPageState
   bool _isLandscape = false;
   bool _isScreenLocked = false;
   bool _isMultiTouchZooming = false;
+  String? _zoomItemId;
+  double _zoomScale = 1.0;
+  final LetterboxLandscapeFitTracker<VideoFitMode> _letterboxFitTracker =
+      LetterboxLandscapeFitTracker<VideoFitMode>();
+
+  double _zoomScaleFor(String itemId) =>
+      _zoomItemId == itemId ? _zoomScale : 1.0;
+
+  void _setZoomScale(String itemId, double scale) {
+    final clamped = scale.clamp(0.5, 4.0);
+    final normalized = (clamped - 1.0).abs() <= 0.015 ? 1.0 : clamped;
+    if (_zoomItemId == itemId && (_zoomScale - normalized).abs() <= 0.005) {
+      return;
+    }
+    setState(() {
+      _zoomItemId = itemId;
+      _zoomScale = normalized;
+    });
+  }
 
   MediaItem? get _currentItem {
     if (_items.isEmpty || _currentIndex < 0 || _currentIndex >= _items.length) {
@@ -298,6 +318,8 @@ class _StandaloneVideoPlayerPageState
   void _setLandscape(bool landscape) {
     setState(() {
       _isLandscape = landscape;
+      _zoomItemId = null;
+      _zoomScale = 1.0;
       if (!landscape) _isScreenLocked = false;
     });
     _syncSystemUiMode();
@@ -896,6 +918,8 @@ class _StandaloneVideoPlayerPageState
     }
     setState(() {
       _currentIndex = index;
+      _zoomItemId = null;
+      _zoomScale = 1.0;
       if (_playbackErrorItemId != itemId) {
         _playbackErrorMessage = null;
         _playbackErrorItemId = null;
@@ -1177,8 +1201,13 @@ class _StandaloneVideoPlayerPageState
   ) async {
     final audioOnly = ref.read(audioOnlyModeProvider);
     final prefs = ref.read(appPreferencesProvider);
-    final activeFit =
-        _isLandscape ? prefs.landscapeVideoFit : prefs.portraitVideoFit;
+    final activeFit = _isLandscape
+        ? _letterboxFitTracker.resolveLandscapeFit(
+            item.id,
+            globalFit: prefs.landscapeVideoFit,
+            autoDetectedFit: VideoFitMode.contain,
+          )
+        : prefs.portraitVideoFit;
     bool? isNetworkCached;
     bool? isNetworkDownloaded;
     bool isNetworkDownloading = false;
@@ -1211,6 +1240,16 @@ class _StandaloneVideoPlayerPageState
       },
       currentFit: activeFit,
       onSelectFit: (fit) {
+        if (_isLandscape &&
+            _letterboxFitTracker.handleLandscapeFitSelected(item.id, fit)) {
+          setState(() {
+            if (fit != VideoFitMode.contain) {
+              _zoomItemId = item.id;
+              _zoomScale = 1.0;
+            }
+          });
+          return;
+        }
         final notifier = ref.read(appPreferencesProvider.notifier);
         if (_isLandscape) {
           notifier.setLandscapeVideoFit(fit);
@@ -1218,6 +1257,8 @@ class _StandaloneVideoPlayerPageState
           notifier.setPortraitVideoFit(fit);
         }
       },
+      currentZoomScale: _zoomScaleFor(item.id),
+      onZoomScaleChanged: (scale) => _setZoomScale(item.id, scale),
       currentMode: _playbackMode,
       onSelectMode: (mode) {
         if (mode == FeedPlaybackMode.smartRecommend &&
@@ -1325,6 +1366,7 @@ class _StandaloneVideoPlayerPageState
         setState(() => _volume = value);
         unawaited(handle?.setVolume(value));
       },
+      onToggleLandscapeTap: () => _setLandscape(!_isLandscape),
     );
   }
 
@@ -1409,6 +1451,13 @@ class _StandaloneVideoPlayerPageState
               itemBuilder: (context, index) {
                 final item = _items[index];
                 final handle = _pool.handleAt(index);
+                final slideVideoFit = _isLandscape
+                    ? _letterboxFitTracker.resolveLandscapeFit(
+                        item.id,
+                        globalFit: prefs.landscapeVideoFit,
+                        autoDetectedFit: VideoFitMode.contain,
+                      )
+                    : videoFitMode;
                 return FeedItemSlide(
                   key: ValueKey(item.id),
                   item: item,
@@ -1416,6 +1465,13 @@ class _StandaloneVideoPlayerPageState
                   isActive: index == _currentIndex,
                   resolveCachedThumbnail:
                       ref.read(thumbnailServiceProvider).getCachedPath,
+                  onLetterboxDetected: () {
+                    if (!_letterboxFitTracker.isDetected(item.id)) {
+                      setState(() => _letterboxFitTracker.markDetected(item.id));
+                    }
+                  },
+                  zoomScale: _zoomScaleFor(item.id),
+                  onZoomScaleChanged: (scale) => _setZoomScale(item.id, scale),
                   externalError: _playbackErrorItemId == item.id
                       ? _playbackErrorMessage
                       : null,
@@ -1428,7 +1484,7 @@ class _StandaloneVideoPlayerPageState
                   isLandscape: _isLandscape,
                   isScreenLocked: _isScreenLocked,
                   gesturePreset: gesturePreset,
-                  videoFitMode: videoFitMode,
+                  videoFitMode: slideVideoFit,
                   longPressSpeed: prefs.longPressSpeed,
                   speedBarStyle: prefs.edgeSpeedBarStyle,
                   leftEdgeAction: prefs.leftEdgeLongPressAction,

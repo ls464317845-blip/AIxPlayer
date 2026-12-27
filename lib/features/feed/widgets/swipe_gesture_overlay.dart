@@ -51,6 +51,8 @@ class SwipeGestureOverlay extends StatefulWidget {
     this.onMultiTouchChanged,
     this.showZoomResetButton = true,
     this.showCenterPlayButton = true,
+    this.zoomScale = 1.0,
+    this.onZoomScaleChanged,
   });
 
   /// 5-tier speeds displayed on the vertical edge speed bar (top = fastest).
@@ -98,6 +100,8 @@ class SwipeGestureOverlay extends StatefulWidget {
   final ValueChanged<bool>? onMultiTouchChanged;
   final bool showZoomResetButton;
   final bool showCenterPlayButton;
+  final double zoomScale;
+  final ValueChanged<double>? onZoomScaleChanged;
 
   @override
   State<SwipeGestureOverlay> createState() => _SwipeGestureOverlayState();
@@ -137,6 +141,7 @@ class _SwipeGestureOverlayState extends State<SwipeGestureOverlay>
   final TransformationController _transformCtrl = TransformationController();
   late final AnimationController _zoomResetAnim;
   Animation<Matrix4>? _zoomResetTween;
+  Size _viewportSize = Size.zero;
   bool _isZoomed = false;
   int _lastZoomPct = 100;
   String? _zoomToastText;
@@ -160,17 +165,33 @@ class _SwipeGestureOverlayState extends State<SwipeGestureOverlay>
           _transformCtrl.value = anim.value;
         }
       });
+    if ((widget.zoomScale - 1.0).abs() > 0.015) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted) _applyExternalZoomScale(widget.zoomScale);
+      });
+    }
   }
 
   @override
   void didUpdateWidget(covariant SwipeGestureOverlay oldWidget) {
     super.didUpdateWidget(oldWidget);
-    if (oldWidget.isLandscape != widget.isLandscape && _isZoomed) {
-      _zoomResetAnim.stop();
-      _transformCtrl.value = Matrix4.identity();
-      _isZoomed = false;
-      _lastZoomPct = 100;
-      _zoomToastText = null;
+    if (oldWidget.isLandscape != widget.isLandscape) {
+      if ((widget.zoomScale - 1.0).abs() > 0.015) {
+        WidgetsBinding.instance.addPostFrameCallback((_) {
+          if (mounted) _applyExternalZoomScale(widget.zoomScale);
+        });
+      } else if (_isZoomed) {
+        _zoomResetAnim.stop();
+        _transformCtrl.value = Matrix4.identity();
+        _isZoomed = false;
+        _lastZoomPct = 100;
+        _zoomToastText = null;
+      }
+    } else if ((oldWidget.zoomScale - widget.zoomScale).abs() > 0.005) {
+      final currentScale = _transformCtrl.value.getMaxScaleOnAxis();
+      if ((widget.zoomScale - currentScale).abs() > 0.01) {
+        _applyExternalZoomScale(widget.zoomScale, syncBuild: true);
+      }
     }
     if (oldWidget.leftEdgeAction != widget.leftEdgeAction ||
         oldWidget.rightEdgeAction != widget.rightEdgeAction) {
@@ -235,6 +256,44 @@ class _SwipeGestureOverlayState extends State<SwipeGestureOverlay>
     }
   }
 
+  Matrix4 _centeredScaleMatrix(double scale, Size size) {
+    final clamped = scale.clamp(0.5, 4.0);
+    if ((clamped - 1.0).abs() <= 0.015 || size.isEmpty) {
+      return Matrix4.identity();
+    }
+    final dx = size.width * (1.0 - clamped) / 2.0;
+    final dy = size.height * (1.0 - clamped) / 2.0;
+    return Matrix4.identity()
+      ..translateByDouble(dx, dy, 0.0, 1.0)
+      ..scaleByDouble(clamped, clamped, 1.0, 1.0);
+  }
+
+  void _applyExternalZoomScale(double targetScale, {bool syncBuild = false}) {
+    final clamped = targetScale.clamp(0.5, 4.0);
+    final isNormalized = (clamped - 1.0).abs() <= 0.015;
+    final nextScale = isNormalized ? 1.0 : clamped;
+    _zoomResetAnim.stop();
+    if (_viewportSize.isEmpty) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (!mounted || _viewportSize.isEmpty) return;
+        _applyExternalZoomScale(nextScale);
+      });
+      return;
+    }
+    _transformCtrl.value = _centeredScaleMatrix(nextScale, _viewportSize);
+    final nextZoomed = !isNormalized;
+    final nextPct = (nextScale * 100).round().clamp(50, 400);
+    if (syncBuild) {
+      _isZoomed = nextZoomed;
+      _lastZoomPct = nextPct;
+    } else if (_isZoomed != nextZoomed || _lastZoomPct != nextPct) {
+      setState(() {
+        _isZoomed = nextZoomed;
+        _lastZoomPct = nextPct;
+      });
+    }
+  }
+
   void _resetZoom({bool showToast = true}) {
     if (!_isZoomed && _transformCtrl.value.isIdentity()) return;
     _zoomResetAnim.stop();
@@ -249,6 +308,7 @@ class _SwipeGestureOverlayState extends State<SwipeGestureOverlay>
       _isZoomed = false;
       _lastZoomPct = 100;
     });
+    widget.onZoomScaleChanged?.call(1.0);
     if (showToast) {
       _showZoomToast(
         AppLocalizations.of(context).s.feedZoomRestoredToast,
@@ -258,9 +318,9 @@ class _SwipeGestureOverlayState extends State<SwipeGestureOverlay>
   }
 
   void _handleZoomInteractionUpdate(ScaleUpdateDetails details) {
-    final scale = _transformCtrl.value.getMaxScaleOnAxis();
-    final zoomed = scale > 1.01;
-    final pct = ((scale * 10).round() * 10).clamp(100, 400);
+    final scale = _transformCtrl.value.getMaxScaleOnAxis().clamp(0.5, 4.0);
+    final zoomed = (scale - 1.0).abs() > 0.015;
+    final pct = ((scale * 20).round() * 5).clamp(50, 400);
     if (zoomed != _isZoomed) {
       setState(() => _isZoomed = zoomed);
     }
@@ -274,16 +334,39 @@ class _SwipeGestureOverlayState extends State<SwipeGestureOverlay>
   }
 
   void _handleZoomInteractionEnd(ScaleEndDetails details) {
-    final scale = _transformCtrl.value.getMaxScaleOnAxis();
-    if (scale <= 1.01) {
+    final scale = _transformCtrl.value.getMaxScaleOnAxis().clamp(0.5, 4.0);
+    final double reportedScale;
+    if ((scale - 1.0).abs() <= 0.02) {
       _transformCtrl.value = Matrix4.identity();
+      reportedScale = 1.0;
       if (_isZoomed) {
         setState(() {
           _isZoomed = false;
           _lastZoomPct = 100;
         });
       }
+    } else {
+      reportedScale = scale;
+      if (scale < 1.0 && !_viewportSize.isEmpty) {
+        // Keep zoomed-out video centered instead of pinned to top-left.
+        _transformCtrl.value = _centeredScaleMatrix(scale, _viewportSize);
+      } else if (scale > 1.02 && !_viewportSize.isEmpty) {
+        final minX = _viewportSize.width * (1.0 - scale);
+        final minY = _viewportSize.height * (1.0 - scale);
+        final m = _transformCtrl.value.clone();
+        final t = m.getTranslation();
+        final clampedX = t.x.clamp(minX, 0.0);
+        final clampedY = t.y.clamp(minY, 0.0);
+        if ((clampedX - t.x).abs() > 0.5 || (clampedY - t.y).abs() > 0.5) {
+          m.setTranslationRaw(clampedX, clampedY, t.z);
+          _transformCtrl.value = m;
+        }
+      }
+      if (!_isZoomed) {
+        setState(() => _isZoomed = true);
+      }
     }
+    widget.onZoomScaleChanged?.call(reportedScale);
     if (_zoomToastText != null && _isLiveZoomToast) {
       _zoomToastTimer?.cancel();
       _zoomToastTimer = Timer(const Duration(milliseconds: 350), () {
@@ -945,6 +1028,15 @@ class _SwipeGestureOverlayState extends State<SwipeGestureOverlay>
       builder: (context, constraints) {
         final width = constraints.maxWidth;
         final height = constraints.maxHeight;
+        final nextSize = Size(width, height);
+        if (_viewportSize != nextSize) {
+          _viewportSize = nextSize;
+          if ((widget.zoomScale - 1.0).abs() > 0.015 && !_isMultiTouch) {
+            WidgetsBinding.instance.addPostFrameCallback((_) {
+              if (mounted) _applyExternalZoomScale(widget.zoomScale);
+            });
+          }
+        }
         final sideZoneWidth = width * 0.25;
         return Listener(
           behavior: HitTestBehavior.translucent,
@@ -1008,9 +1100,18 @@ class _SwipeGestureOverlayState extends State<SwipeGestureOverlay>
               children: [
                 InteractiveViewer(
                   transformationController: _transformCtrl,
-                  minScale: 1.0,
+                  minScale: 0.5,
                   maxScale: 4.0,
-                  panEnabled: _isMultiTouch,
+                  // Expand boundaryRect to 2x viewport so InteractiveViewer._matrixScale
+                  // permits two-finger pinch-out down to minScale (0.5) instead of
+                  // clamping at viewport / boundaryRect == 1.0.
+                  boundaryMargin: width > 0 && height > 0
+                      ? EdgeInsets.symmetric(
+                          horizontal: width * 0.5,
+                          vertical: height * 0.5,
+                        )
+                      : EdgeInsets.zero,
+                  panEnabled: _isMultiTouch && _transformCtrl.value.getMaxScaleOnAxis() > 1.01,
                   scaleEnabled: true,
                   onInteractionUpdate: _handleZoomInteractionUpdate,
                   onInteractionEnd: _handleZoomInteractionEnd,

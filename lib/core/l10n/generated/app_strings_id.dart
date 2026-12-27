@@ -1732,6 +1732,9 @@ class AppStringsId extends AppStrings {
   String get feedOptVideoFitTitle => 'Rasio Aspek';
 
   @override
+  String get feedOptVideoZoomTitle => 'Zoom Layar';
+
+  @override
   String get feedOptPlaybackOrderTitle => 'Urutan Putar';
 
   @override
@@ -1751,6 +1754,9 @@ class AppStringsId extends AppStrings {
 
   @override
   String get feedOptClearScreenTitle => 'Tampilan Bersih';
+
+  @override
+  String get feedOptRotateScreenTitle => 'Putar Layar';
 
   @override
   String get feedOptClearScreenOffTrailing => 'Sembunyikan tombol & teks';

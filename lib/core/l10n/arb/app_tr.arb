@@ -1026,6 +1026,7 @@
     }
   },
   "feedOptVideoFitTitle": "En-Boy Oranı",
+  "feedOptVideoZoomTitle": "Ekran Yakınlaştırma",
   "feedOptPlaybackOrderTitle": "Oynatma Sırası",
   "feedOptCastTitle": "Yansıt",
   "feedOptCastTrailing": "Kablosuz Ekran",
@@ -1033,6 +1034,7 @@
   "feedOptAudioOnlyOnTrailing": "Açık (kapatmak için dokun)",
   "feedOptAudioOnlyOffTrailing": "Arka plan sesi",
   "feedOptClearScreenTitle": "Temiz Görünüm",
+  "feedOptRotateScreenTitle": "Ekranı Döndür",
   "feedOptClearScreenOffTrailing": "Düğme ve metni gizle",
   "feedDetailsSourceLocal": "Yerel Kitaplık",
   "feedDetailsSourceSmb": "SMB Paylaşımı",

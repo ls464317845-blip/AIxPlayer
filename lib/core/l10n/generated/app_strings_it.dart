@@ -1738,6 +1738,9 @@ class AppStringsIt extends AppStrings {
   String get feedOptVideoFitTitle => 'Proporzioni';
 
   @override
+  String get feedOptVideoZoomTitle => 'Zoom video';
+
+  @override
   String get feedOptPlaybackOrderTitle => 'Ordine';
 
   @override
@@ -1757,6 +1760,9 @@ class AppStringsIt extends AppStrings {
 
   @override
   String get feedOptClearScreenTitle => 'Vista pulita';
+
+  @override
+  String get feedOptRotateScreenTitle => 'Ruota schermo';
 
   @override
   String get feedOptClearScreenOffTrailing => 'Nascondi pulsanti e testi';

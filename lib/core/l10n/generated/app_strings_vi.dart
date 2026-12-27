@@ -1733,6 +1733,9 @@ class AppStringsVi extends AppStrings {
   String get feedOptVideoFitTitle => 'Tỉ lệ khung hình';
 
   @override
+  String get feedOptVideoZoomTitle => 'Thu phóng màn hình';
+
+  @override
   String get feedOptPlaybackOrderTitle => 'Thứ tự phát';
 
   @override
@@ -1752,6 +1755,9 @@ class AppStringsVi extends AppStrings {
 
   @override
   String get feedOptClearScreenTitle => 'Giao diện sạch';
+
+  @override
+  String get feedOptRotateScreenTitle => 'Xoay màn hình';
 
   @override
   String get feedOptClearScreenOffTrailing => 'Ẩn nút & chữ';

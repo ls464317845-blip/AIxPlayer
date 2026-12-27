@@ -1731,6 +1731,9 @@ class AppStringsHi extends AppStrings {
   String get feedOptVideoFitTitle => 'स्क्रीन अनुपात';
 
   @override
+  String get feedOptVideoZoomTitle => 'वीडियो ज़ूम';
+
+  @override
   String get feedOptPlaybackOrderTitle => 'प्लेबैक क्रम';
 
   @override
@@ -1751,6 +1754,9 @@ class AppStringsHi extends AppStrings {
 
   @override
   String get feedOptClearScreenTitle => 'साफ़ स्क्रीन';
+
+  @override
+  String get feedOptRotateScreenTitle => 'स्क्रीन घुमाएँ';
 
   @override
   String get feedOptClearScreenOffTrailing => 'बटन और टेक्स्ट छुपाएँ';

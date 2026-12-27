@@ -1026,6 +1026,7 @@
     }
   },
   "feedOptVideoFitTitle": "畫面比例",
+  "feedOptVideoZoomTitle": "畫面縮放",
   "feedOptPlaybackOrderTitle": "播放順序",
   "feedOptCastTitle": "投影",
   "feedOptCastTrailing": "無線投影設定",
@@ -1033,6 +1034,7 @@
   "feedOptAudioOnlyOnTrailing": "已開啟（點選關閉）",
   "feedOptAudioOnlyOffTrailing": "省電熄屏/背景聽音",
   "feedOptClearScreenTitle": "清屏播放",
+  "feedOptRotateScreenTitle": "旋轉螢幕",
   "feedOptClearScreenOffTrailing": "隱藏按鈕與文字",
   "feedDetailsSourceLocal": "本機媒體庫",
   "feedDetailsSourceSmb": "SMB 區域網路共用",

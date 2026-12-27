@@ -1026,6 +1026,7 @@
     }
   },
   "feedOptVideoFitTitle": "Ajuste de pantalla",
+  "feedOptVideoZoomTitle": "Zoom de pantalla",
   "feedOptPlaybackOrderTitle": "Orden",
   "feedOptCastTitle": "Transmitir",
   "feedOptCastTrailing": "Pantalla inalámbrica",
@@ -1033,6 +1034,7 @@
   "feedOptAudioOnlyOnTrailing": "Activo (pulsa para salir)",
   "feedOptAudioOnlyOffTrailing": "Apagar pantalla / fondo",
   "feedOptClearScreenTitle": "Modo limpio",
+  "feedOptRotateScreenTitle": "Girar pantalla",
   "feedOptClearScreenOffTrailing": "Ocultar botones y texto",
   "feedDetailsSourceLocal": "Biblioteca local",
   "feedDetailsSourceSmb": "Compartición SMB",

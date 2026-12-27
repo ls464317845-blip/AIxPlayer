@@ -1729,6 +1729,9 @@ class AppStringsAr extends AppStrings {
   String get feedOptVideoFitTitle => 'نسبة العرض';
 
   @override
+  String get feedOptVideoZoomTitle => 'تكبير الشاشة';
+
+  @override
   String get feedOptPlaybackOrderTitle => 'ترتيب التشغيل';
 
   @override
@@ -1748,6 +1751,9 @@ class AppStringsAr extends AppStrings {
 
   @override
   String get feedOptClearScreenTitle => 'شاشة صافية';
+
+  @override
+  String get feedOptRotateScreenTitle => 'تدوير الشاشة';
 
   @override
   String get feedOptClearScreenOffTrailing => 'إخفاء الأزرار والنصوص';

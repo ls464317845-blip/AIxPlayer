@@ -1026,6 +1026,7 @@
     }
   },
   "feedOptVideoFitTitle": "画面比率",
+  "feedOptVideoZoomTitle": "画面ズーム",
   "feedOptPlaybackOrderTitle": "再生順",
   "feedOptCastTitle": "キャスト",
   "feedOptCastTrailing": "ワイヤレス表示設定",
@@ -1033,6 +1034,7 @@
   "feedOptAudioOnlyOnTrailing": "オン（タップで終了）",
   "feedOptAudioOnlyOffTrailing": "画面オフ／バックグラウンド再生",
   "feedOptClearScreenTitle": "クリア表示",
+  "feedOptRotateScreenTitle": "画面を回転",
   "feedOptClearScreenOffTrailing": "ボタンと文字を隠す",
   "feedDetailsSourceLocal": "ローカルライブラリ",
   "feedDetailsSourceSmb": "SMB 共有",

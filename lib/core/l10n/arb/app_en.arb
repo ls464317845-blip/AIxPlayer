@@ -1026,6 +1026,7 @@
     }
   },
   "feedOptVideoFitTitle": "Aspect Ratio",
+  "feedOptVideoZoomTitle": "Video Zoom",
   "feedOptPlaybackOrderTitle": "Playback Order",
   "feedOptCastTitle": "Cast",
   "feedOptCastTrailing": "Wireless Display",
@@ -1033,6 +1034,7 @@
   "feedOptAudioOnlyOnTrailing": "On (tap to turn off)",
   "feedOptAudioOnlyOffTrailing": "Background audio",
   "feedOptClearScreenTitle": "Clean View",
+  "feedOptRotateScreenTitle": "Rotate Screen",
   "feedOptClearScreenOffTrailing": "Hide buttons & text",
   "feedDetailsSourceLocal": "Local Library",
   "feedDetailsSourceSmb": "SMB Share",

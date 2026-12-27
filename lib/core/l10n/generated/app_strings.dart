@@ -3139,6 +3139,12 @@ abstract class AppStrings {
   /// **'Aspect Ratio'**
   String get feedOptVideoFitTitle;
 
+  /// No description provided for @feedOptVideoZoomTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Video Zoom'**
+  String get feedOptVideoZoomTitle;
+
   /// No description provided for @feedOptPlaybackOrderTitle.
   ///
   /// In en, this message translates to:
@@ -3180,6 +3186,12 @@ abstract class AppStrings {
   /// In en, this message translates to:
   /// **'Clean View'**
   String get feedOptClearScreenTitle;
+
+  /// No description provided for @feedOptRotateScreenTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Rotate Screen'**
+  String get feedOptRotateScreenTitle;
 
   /// No description provided for @feedOptClearScreenOffTrailing.
   ///

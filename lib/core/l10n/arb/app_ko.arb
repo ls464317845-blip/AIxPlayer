@@ -1026,6 +1026,7 @@
     }
   },
   "feedOptVideoFitTitle": "화면 비율",
+  "feedOptVideoZoomTitle": "화면 확대/축소",
   "feedOptPlaybackOrderTitle": "재생 순서",
   "feedOptCastTitle": "전송(캐스트)",
   "feedOptCastTrailing": "무선 미러링 설정",
@@ -1033,6 +1034,7 @@
   "feedOptAudioOnlyOnTrailing": "켜짐 (눌러서 끄기)",
   "feedOptAudioOnlyOffTrailing": "화면 끄기/백그라운드 청취",
   "feedOptClearScreenTitle": "클린 화면",
+  "feedOptRotateScreenTitle": "화면 회전",
   "feedOptClearScreenOffTrailing": "버튼과 텍스트 숨기기",
   "feedDetailsSourceLocal": "로컬 라이브러리",
   "feedDetailsSourceSmb": "SMB 네트워크 공유",

@@ -1026,6 +1026,7 @@
     }
   },
   "feedOptVideoFitTitle": "نسبة العرض",
+  "feedOptVideoZoomTitle": "تكبير الشاشة",
   "feedOptPlaybackOrderTitle": "ترتيب التشغيل",
   "feedOptCastTitle": "البث",
   "feedOptCastTrailing": "إعدادات البث اللاسلكي",
@@ -1033,6 +1034,7 @@
   "feedOptAudioOnlyOnTrailing": "مفعّل (اضغط للإيقاف)",
   "feedOptAudioOnlyOffTrailing": "استماع في الخلفية وتوفير البطارية",
   "feedOptClearScreenTitle": "شاشة صافية",
+  "feedOptRotateScreenTitle": "تدوير الشاشة",
   "feedOptClearScreenOffTrailing": "إخفاء الأزرار والنصوص",
   "feedDetailsSourceLocal": "مكتبة محلية",
   "feedDetailsSourceSmb": "مشاركة SMB محلية",

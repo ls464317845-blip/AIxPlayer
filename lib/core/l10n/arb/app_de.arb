@@ -1026,6 +1026,7 @@
     }
   },
   "feedOptVideoFitTitle": "Bildformat",
+  "feedOptVideoZoomTitle": "Bildzoom",
   "feedOptPlaybackOrderTitle": "Reihenfolge",
   "feedOptCastTitle": "Casten",
   "feedOptCastTrailing": "Drahtlose Übertragung",
@@ -1033,6 +1034,7 @@
   "feedOptAudioOnlyOnTrailing": "An (tippen aus)",
   "feedOptAudioOnlyOffTrailing": "Display aus / Hintergrund",
   "feedOptClearScreenTitle": "Klarsicht",
+  "feedOptRotateScreenTitle": "Bildschirm drehen",
   "feedOptClearScreenOffTrailing": "Buttons & Text ausblenden",
   "feedDetailsSourceLocal": "Lokale Mediathek",
   "feedDetailsSourceSmb": "SMB-Netzwerkfreigabe",

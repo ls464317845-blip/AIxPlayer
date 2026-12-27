@@ -1026,6 +1026,7 @@
     }
   },
   "feedOptVideoFitTitle": "Rasio Aspek",
+  "feedOptVideoZoomTitle": "Zoom Layar",
   "feedOptPlaybackOrderTitle": "Urutan Putar",
   "feedOptCastTitle": "Transmisi",
   "feedOptCastTrailing": "Layar Nirkabel",
@@ -1033,6 +1034,7 @@
   "feedOptAudioOnlyOnTrailing": "Aktif (ketuk untuk matikan)",
   "feedOptAudioOnlyOffTrailing": "Audio latar belakang",
   "feedOptClearScreenTitle": "Tampilan Bersih",
+  "feedOptRotateScreenTitle": "Putar Layar",
   "feedOptClearScreenOffTrailing": "Sembunyikan tombol & teks",
   "feedDetailsSourceLocal": "Pustaka Lokal",
   "feedDetailsSourceSmb": "Share SMB",

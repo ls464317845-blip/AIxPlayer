@@ -1026,6 +1026,7 @@
     }
   },
   "feedOptVideoFitTitle": "画面比例",
+  "feedOptVideoZoomTitle": "画面缩放",
   "feedOptPlaybackOrderTitle": "播放顺序",
   "feedOptCastTitle": "投屏",
   "feedOptCastTrailing": "无线投屏设置",
@@ -1033,6 +1034,7 @@
   "feedOptAudioOnlyOnTrailing": "已开启 (点击关闭)",
   "feedOptAudioOnlyOffTrailing": "省电熄屏/后台听音",
   "feedOptClearScreenTitle": "清屏播放",
+  "feedOptRotateScreenTitle": "旋转屏幕",
   "feedOptClearScreenOffTrailing": "隐藏按钮与文字",
   "feedDetailsSourceLocal": "本地媒体库",
   "feedDetailsSourceSmb": "SMB 局域网共享",

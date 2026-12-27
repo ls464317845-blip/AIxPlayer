@@ -1026,6 +1026,7 @@
     }
   },
   "feedOptVideoFitTitle": "Proporção",
+  "feedOptVideoZoomTitle": "Zoom da tela",
   "feedOptPlaybackOrderTitle": "Ordem",
   "feedOptCastTitle": "Transmitir",
   "feedOptCastTrailing": "Tela sem fio",
@@ -1033,6 +1034,7 @@
   "feedOptAudioOnlyOnTrailing": "Ativo (toque p/ sair)",
   "feedOptAudioOnlyOffTrailing": "Áudio em segundo plano",
   "feedOptClearScreenTitle": "Tela limpa",
+  "feedOptRotateScreenTitle": "Girar tela",
   "feedOptClearScreenOffTrailing": "Ocultar botões e texto",
   "feedDetailsSourceLocal": "Biblioteca local",
   "feedDetailsSourceSmb": "Compartilhamento SMB",

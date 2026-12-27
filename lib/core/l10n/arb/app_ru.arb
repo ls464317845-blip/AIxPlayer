@@ -1026,6 +1026,7 @@
     }
   },
   "feedOptVideoFitTitle": "Масштаб кадра",
+  "feedOptVideoZoomTitle": "Масштаб видео",
   "feedOptPlaybackOrderTitle": "Порядок",
   "feedOptCastTitle": "Трансляция",
   "feedOptCastTrailing": "Настройки экрана",
@@ -1033,6 +1034,7 @@
   "feedOptAudioOnlyOnTrailing": "Вкл. (нажмите чтобы выкл.)",
   "feedOptAudioOnlyOffTrailing": "Фоновый звук / экономия",
   "feedOptClearScreenTitle": "Чистый экран",
+  "feedOptRotateScreenTitle": "Повернуть экран",
   "feedOptClearScreenOffTrailing": "Скрыть кнопки и текст",
   "feedDetailsSourceLocal": "Локальная медиатека",
   "feedDetailsSourceSmb": "SMB (локальная сеть)",

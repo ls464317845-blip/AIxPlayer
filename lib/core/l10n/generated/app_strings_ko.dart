@@ -1670,6 +1670,9 @@ class AppStringsKo extends AppStrings {
   String get feedOptVideoFitTitle => '화면 비율';
 
   @override
+  String get feedOptVideoZoomTitle => '화면 확대/축소';
+
+  @override
   String get feedOptPlaybackOrderTitle => '재생 순서';
 
   @override
@@ -1689,6 +1692,9 @@ class AppStringsKo extends AppStrings {
 
   @override
   String get feedOptClearScreenTitle => '클린 화면';
+
+  @override
+  String get feedOptRotateScreenTitle => '화면 회전';
 
   @override
   String get feedOptClearScreenOffTrailing => '버튼과 텍스트 숨기기';

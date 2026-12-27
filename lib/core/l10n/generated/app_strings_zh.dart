@@ -1661,6 +1661,9 @@ class AppStringsZh extends AppStrings {
   String get feedOptVideoFitTitle => '画面比例';
 
   @override
+  String get feedOptVideoZoomTitle => '画面缩放';
+
+  @override
   String get feedOptPlaybackOrderTitle => '播放顺序';
 
   @override
@@ -1680,6 +1683,9 @@ class AppStringsZh extends AppStrings {
 
   @override
   String get feedOptClearScreenTitle => '清屏播放';
+
+  @override
+  String get feedOptRotateScreenTitle => '旋转屏幕';
 
   @override
   String get feedOptClearScreenOffTrailing => '隐藏按钮与文字';
@@ -6205,6 +6211,9 @@ class AppStringsZhTw extends AppStringsZh {
   String get feedOptVideoFitTitle => '畫面比例';
 
   @override
+  String get feedOptVideoZoomTitle => '畫面縮放';
+
+  @override
   String get feedOptPlaybackOrderTitle => '播放順序';
 
   @override
@@ -6224,6 +6233,9 @@ class AppStringsZhTw extends AppStringsZh {
 
   @override
   String get feedOptClearScreenTitle => '清屏播放';
+
+  @override
+  String get feedOptRotateScreenTitle => '旋轉螢幕';
 
   @override
   String get feedOptClearScreenOffTrailing => '隱藏按鈕與文字';
