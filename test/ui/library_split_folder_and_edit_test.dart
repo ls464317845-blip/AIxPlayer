@@ -19,6 +19,9 @@ import 'package:aix_player/features/library/widgets/folder_browser_view.dart';
 
 class _NoopThumbnailService extends Fake implements ThumbnailService {
   @override
+  String? peekCachedPathSync(String itemId) => null;
+
+  @override
   Future<String?> getCachedPath(String itemId) async => null;
 
   @override
@@ -351,6 +354,9 @@ void main() {
 
       final container = ProviderContainer(
         overrides: [
+          initialAppPreferencesProvider.overrideWithValue(
+            const AppPreferences(welcomeTrustDismissed: true),
+          ),
           mediaStatsRepositoryProvider.overrideWithValue(repo),
           thumbnailServiceProvider.overrideWithValue(_NoopThumbnailService()),
           videoEngineProvider.overrideWithValue(_NoopVideoEngine()),
@@ -452,17 +458,18 @@ void main() {
       await tester.pumpAndSettle();
       await tester.tap(toggle); // list
       await tester.pumpAndSettle();
-      expect(find.byKey(const ValueKey('list_vid_1')), findsOneWidget);
+      final listItem = find.text('测试视频A');
+      expect(listItem, findsOneWidget);
 
       // Enter multi-select mode, then press Back -> exits selection mode
-      await tester.longPress(find.byKey(const ValueKey('list_vid_1')));
+      await tester.longPress(listItem);
       await tester.pumpAndSettle();
       expect(find.byType(Checkbox), findsOneWidget);
 
       await tester.binding.handlePopRoute();
       await tester.pumpAndSettle();
       expect(find.byType(Checkbox), findsNothing);
-      expect(find.byKey(const ValueKey('list_vid_1')), findsOneWidget);
+      expect(listItem, findsOneWidget);
     },
   );
 

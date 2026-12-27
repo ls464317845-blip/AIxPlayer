@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'dart:math' as math;
 
 import 'package:file_picker/file_picker.dart';
 import 'package:flutter/foundation.dart';
@@ -1382,8 +1383,8 @@ class _SmbShareMultiSelectDialogState extends State<_SmbShareMultiSelectDialog> 
         l10n.s.libSrcPickSmbSharesTitle(widget.host),
         style: const TextStyle(fontSize: 18),
       ),
-      content: ConstrainedBox(
-        constraints: const BoxConstraints(maxWidth: 360),
+      content: SizedBox(
+        width: math.min(360.0, MediaQuery.sizeOf(context).width - 88),
         child: Column(
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.stretch,

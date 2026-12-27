@@ -54,6 +54,7 @@ class PlayerPoolController {
   final List<VideoPlayerHandle> _recycled = [];
   final Map<int, Future<VideoPlayerHandle?>> _loads = {};
   final Set<VideoPlayerHandle> _inFlightHandles = {};
+  final Set<void Function()> _activeWaitCancelers = {};
   final Set<String> _warmedLookaheadIds = {};
   List<MediaItem> _items = const [];
   int _activeIndex = -1;
@@ -370,12 +371,14 @@ class PlayerPoolController {
 
     void finish() {
       if (completer.isCompleted) return;
+      _activeWaitCancelers.remove(finish);
       timer?.cancel();
       unawaited(bufSub?.cancel());
       unawaited(sizeSub?.cancel());
       completer.complete();
     }
 
+    _activeWaitCancelers.add(finish);
     timer = Timer(maxWait, finish);
     bufSub = handle.bufferingStream.listen((buffering) {
       if (!buffering && handle.videoWidth > 0) {
@@ -597,8 +600,16 @@ class PlayerPoolController {
     );
   }
 
+  void _cancelPendingWaits() {
+    for (final cancel in _activeWaitCancelers.toList(growable: false)) {
+      cancel();
+    }
+    _activeWaitCancelers.clear();
+  }
+
   /// Disposes every player handle in the pool while keeping controller reusable.
   Future<void> disposeAllHandles() async {
+    _cancelPendingWaits();
     final all = <VideoPlayerHandle>[
       ..._slots.values,
       ..._recycled,
@@ -628,6 +639,7 @@ class PlayerPoolController {
   Future<void> dispose() async {
     _disposed = true;
     _playlistEpoch++;
+    _cancelPendingWaits();
     await disposeAllHandles();
   }
 }

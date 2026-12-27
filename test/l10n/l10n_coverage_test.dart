@@ -137,7 +137,12 @@ void main() {
         ),
       );
       await tester.pumpAndSettle();
-      expect(find.textContaining(kGithubLicenseContactUrl), findsWidgets);
+      await tester.scrollUntilVisible(
+        find.textContaining('Open GitHub Repository'),
+        300,
+        scrollable: find.byType(Scrollable).first,
+      );
+      expect(find.textContaining('Open GitHub Repository'), findsWidgets);
     });
   });
 }
