@@ -94,6 +94,14 @@ abstract interface class VideoPlayerBufferConfigurable
   });
 }
 
+/// Optional capability interface implemented by native video player handles
+/// that can completely disable audio output (e.g. `ao=null` + `aid=no`) for
+/// headless frame extraction without touching the OS shared audio session.
+abstract interface class VideoPlayerAudioConfigurable
+    implements VideoPlayerHandle {
+  Future<void> disableAudioOutput();
+}
+
 /// Optional capability interface implemented by concrete player handles
 /// (e.g. `MediaKitVideoEngine`) that expose live software volume state and
 /// container/track diagnostics without breaking lightweight test mocks that

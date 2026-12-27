@@ -569,4 +569,73 @@ void main() {
       expect(warmedLookaheads, contains('net_3'));
     },
   );
+
+  test(
+    'serializeEvictionBeforePlay waits for evicted stop before playing next slot',
+    () async {
+      final events = <String>[];
+      final engine = _OrderedEvictionFakeEngine(events);
+      final pool = PlayerPoolController(
+        engine: engine,
+        uriResolver: (item) async => Uri.parse(item.uri),
+        serializeEvictionBeforePlay: true,
+        enablePreload: true,
+        bidirectionalPreload: true,
+      );
+      addTearDown(pool.dispose);
+
+      final items = List.generate(
+        5,
+        (i) => MediaItem(
+          id: 'ios_$i',
+          sourceId: 'smb1',
+          sourceType: MediaSourceType.smb,
+          relativePath: 'v$i.mp4',
+          title: 'Video $i',
+          uri: 'smb://host/share/v$i.mp4',
+        ),
+      );
+
+      await pool.setPlaylist(items, initialIndex: 0);
+      await pool.activateIndex(1);
+      events.clear();
+
+      // Moving from 1 -> 2 evicts slot 0; stop(0) must finish before play(2).
+      await pool.activateIndex(2);
+      final stopIdx = events.indexOf('stop_done:v0.mp4');
+      final playIdx = events.indexOf('play:v2.mp4');
+      expect(stopIdx, greaterThanOrEqualTo(0));
+      expect(playIdx, greaterThan(stopIdx));
+    },
+  );
+}
+
+class _OrderedEvictionFakeEngine implements VideoEngine {
+  _OrderedEvictionFakeEngine(this.events);
+  final List<String> events;
+
+  @override
+  Future<VideoPlayerHandle> createPlayer() async =>
+      _OrderedEvictionHandle(events);
+}
+
+class _OrderedEvictionHandle extends FakePlayerHandle {
+  _OrderedEvictionHandle(this.events);
+  final List<String> events;
+
+  String get _tag => openedUri?.pathSegments.lastOrNull ?? 'none';
+
+  @override
+  Future<void> play() async {
+    events.add('play:$_tag');
+    await super.play();
+  }
+
+  @override
+  Future<void> stop() async {
+    final tag = _tag;
+    await Future<void>.delayed(const Duration(milliseconds: 25));
+    events.add('stop_done:$tag');
+    await super.stop();
+  }
 }

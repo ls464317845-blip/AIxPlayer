@@ -579,7 +579,13 @@ class ThumbnailService {
       return null;
     }
 
-    _workerPlayer ??= await engine.createPlayer();
+    if (_workerPlayer == null) {
+      final created = await engine.createPlayer();
+      if (Platform.isIOS && created is VideoPlayerAudioConfigurable) {
+        await created.disableAudioOutput();
+      }
+      _workerPlayer = created;
+    }
     final player = _workerPlayer!;
     try {
       await player.applyBufferTuning(

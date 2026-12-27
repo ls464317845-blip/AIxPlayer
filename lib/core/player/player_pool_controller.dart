@@ -1,6 +1,7 @@
 import 'dart:async';
 
-import 'package:flutter/foundation.dart' show debugPrint, kDebugMode;
+import 'package:flutter/foundation.dart'
+    show TargetPlatform, debugPrint, defaultTargetPlatform, kDebugMode, kIsWeb;
 
 import '../models/media_item.dart';
 import 'adaptive_stream_policy.dart';
@@ -32,9 +33,11 @@ class PlayerPoolController {
     this.enablePreload = true,
     this.bidirectionalPreload = true,
     this.gateNetworkPreloadOnActiveReady = false,
+    bool? serializeEvictionBeforePlay,
     this.decisionProvider,
     this.lookaheadResolver,
-  });
+  }) : serializeEvictionBeforePlay = serializeEvictionBeforePlay ??
+            (!kIsWeb && defaultTargetPlatform == TargetPlatform.iOS);
 
   final VideoEngine engine;
   final PlayableUriResolver uriResolver;
@@ -47,6 +50,11 @@ class PlayerPoolController {
   bool enablePreload;
   bool bidirectionalPreload;
   final bool gateNetworkPreloadOnActiveReady;
+  /// When `true` (default on iOS), waits for evicted/paused sibling slots to
+  /// finish `stop()` before calling `play()` on the newly active slot so
+  /// `libmpv`'s `AURemoteIO` teardown cannot deactivate the shared
+  /// `AVAudioSession` after the new video has already started playing.
+  final bool serializeEvictionBeforePlay;
   final AdaptiveStreamDecision Function(MediaItem item)? decisionProvider;
   final Future<void> Function(MediaItem item)? lookaheadResolver;
 
@@ -256,6 +264,16 @@ class PlayerPoolController {
           startupTuning: targetStartup,
           steadyTuning: targetSteady,
         );
+      }
+      if (serializeEvictionBeforePlay) {
+        await neighborPauseFuture;
+        if (evictFuture != null) {
+          await evictFuture;
+          evictFuture = null;
+        }
+        if (_disposed || epoch != _playlistEpoch || _activeIndex != index) {
+          return;
+        }
       }
       if (autoPlay) {
         await currentHandle.play();

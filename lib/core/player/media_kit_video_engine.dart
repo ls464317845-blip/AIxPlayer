@@ -48,6 +48,7 @@ class _MediaKitPlayerHandle
         VideoPlayerHandle,
         VideoPlayerDiagnostics,
         VideoPlayerBufferConfigurable,
+        VideoPlayerAudioConfigurable,
         VideoPlayerRenderableState {
   _MediaKitPlayerHandle(this._player, this._controller) {
     _controller.notifier.addListener(_onControllerSurfaceChanged);
@@ -74,12 +75,27 @@ class _MediaKitPlayerHandle
   bool _basePropertiesConfigured = false;
   bool _awaitingFreshVideoParams = false;
   bool _lastEmittedSurfaceReady = false;
+  bool _audioDisabledForPreload = false;
+  bool _audioPermanentlyDisabled = false;
   double _volume = 100.0;
   int? _lastMaxBytes;
   int? _lastMaxBackBytes;
   int? _lastReadaheadSeconds;
   bool? _lastCacheOnDisk;
   int _openTraceSeq = 0;
+
+  static bool get _isIos =>
+      !kIsWeb && defaultTargetPlatform == TargetPlatform.iOS;
+
+  @override
+  Future<void> disableAudioOutput() async {
+    if (kIsWeb || _disposed || _audioPermanentlyDisabled) return;
+    _audioPermanentlyDisabled = true;
+    await Future.wait([
+      _setMpvProperty('ao', 'null'),
+      _setMpvProperty('aid', 'no'),
+    ]);
+  }
 
   @override
   bool get isDisposed => _disposed;
@@ -299,6 +315,17 @@ class _MediaKitPlayerHandle
       _lastCacheOnDisk = wantDiskCache;
       await _setMpvProperty('cache-on-disk', wantDiskCache ? 'yes' : 'no');
     }
+    if (_isIos && !_audioPermanentlyDisabled) {
+      if (!play && !_audioDisabledForPreload) {
+        // Prevent preloaded neighbor slots on iOS from opening AURemoteIO and
+        // deactivating the shared AVAudioSession when paused/recycled.
+        _audioDisabledForPreload = true;
+        await _setMpvProperty('aid', 'no');
+      } else if (play && _audioDisabledForPreload) {
+        _audioDisabledForPreload = false;
+        await _setMpvProperty('aid', 'auto');
+      }
+    }
     if (kDebugMode && sw != null) {
       final label = uri.queryParameters['path'] ?? uri.pathSegments.lastOrNull ?? uri.toString();
       StreamSubscription<VideoParams>? sizeSub;
@@ -335,6 +362,10 @@ class _MediaKitPlayerHandle
   @override
   Future<void> play() async {
     if (_disposed) return;
+    if (_isIos && _audioDisabledForPreload && !_audioPermanentlyDisabled) {
+      _audioDisabledForPreload = false;
+      await _setMpvProperty('aid', 'auto');
+    }
     await _player.play();
   }
 
