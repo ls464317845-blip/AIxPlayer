@@ -84,6 +84,9 @@ class SmbMediaSource
     required this.password,
     required this.proxy,
     this.onNetworkBytes,
+    this.onTtfbSample,
+    this.onBurstTransfer,
+    this.maxReadSocketsProvider,
   });
 
   @override
@@ -92,6 +95,9 @@ class SmbMediaSource
   final String password;
   final SmbStreamProxy proxy;
   final void Function(int bytes)? onNetworkBytes;
+  final void Function(int ttfbMs)? onTtfbSample;
+  final void Function(int bytes, int elapsedMicroseconds)? onBurstTransfer;
+  final int Function()? maxReadSocketsProvider;
 
   @override
   final List<String> lastScanErrors = <String>[];
@@ -107,7 +113,11 @@ class SmbMediaSource
   final List<SmbConnect> _readWorkers = [];
   Future<void>? _warmingWorkersFuture;
   final Map<String, SmbFile> _fileCache = {};
-  final _SmbBlockCache _blockCache = _SmbBlockCache(maxBlocks: 24);
+  final Map<String, DateTime> _warmedFileAt = {};
+  // 192 x 128 KB pages = 24 MB in-memory LRU cache so MP4 headers, tail moov
+  // atoms, and non-interleaved audio/video regions stay resident across seeks.
+  final _SmbBlockCache _blockCache = _SmbBlockCache(maxBlocks: 192);
+  final _SmbOpenHandlePool _handlePool = _SmbOpenHandlePool();
 
   static const int _maxReadSockets = 3;
 
@@ -197,6 +207,7 @@ class SmbMediaSource
       final session = created.initSession();
       await session.setup();
       transport.onDisconnect = (_) {
+        _handlePool.dropConnection(created);
         if (identical(_connection, created)) {
           _connection = null;
         }
@@ -748,14 +759,56 @@ class SmbMediaSource
         lower.contains('cannot find the path');
   }
 
+  bool _isFreshlyWarmed(String smbPath) {
+    final ts = _warmedFileAt[smbPath];
+    if (ts == null) return false;
+    return DateTime.now().difference(ts) < const Duration(seconds: 20);
+  }
+
+  /// Pre-resolves and caches SMB file metadata (`SmbFile`) in the background
+  /// so an upcoming swipe opens the stream without a cold directory stat RTT.
+  Future<void> warmUpFileMetadata(String relativeOrFullPath) async {
+    final smbPath = relativeOrFullPath.startsWith('/')
+        ? relativeOrFullPath
+        : _fullSmbPath(relativeOrFullPath);
+    if (_fileCache.containsKey(smbPath) && _isFreshlyWarmed(smbPath)) {
+      return;
+    }
+    try {
+      await _withReconnectRetry((conn) async {
+        final smbFile = await conn.file(smbPath);
+        if (smbFile.isExists && smbFile.isFile()) {
+          _fileCache[smbPath] = smbFile;
+          _warmedFileAt[smbPath] = DateTime.now();
+        }
+      });
+    } catch (_) {}
+  }
+
   @override
   Future<Uri> resolvePlayableUri(MediaItem item) async {
     final relOrUri = item.isTrashed ? item.uri : item.relativePath;
     final smbPath =
         relOrUri.startsWith('/') ? relOrUri : _fullSmbPath(relOrUri);
-    // Drop any cached metadata for this file once on open so deleted NAS files
-    // return a clean HTTP 404 before streaming headers are sent.
-    _fileCache.remove(smbPath);
+    // Seed `_fileCache` directly from persisted `item.sizeBytes` when not yet
+    // cached (e.g. cold app start) so the initial HTTP Range request skips a
+    // blocking `conn.file()` stat round-trip. Deleted files are still detected
+    // immediately on `openFile` (`NT_STATUS_OBJECT_NAME_NOT_FOUND`).
+    if (!_fileCache.containsKey(smbPath) && item.sizeBytes > 0) {
+      final share = SmbConnect.getShare(smbPath);
+      final uncPath = SmbConnect.getUncPath(smbPath);
+      _fileCache[smbPath] = SmbFile(
+        smbPath,
+        uncPath,
+        share,
+        0,
+        item.fileModifiedAt?.millisecondsSinceEpoch ?? 0,
+        0,
+        SmbConstants.ATTR_NORMAL,
+        item.sizeBytes,
+        true,
+      );
+    }
     await proxy.start();
     return proxy.buildStreamUri(
       sourceId: id,
@@ -800,10 +853,18 @@ class SmbMediaSource
         file: smbFile,
         contentType: SmbStreamProxy.mimeTypeForPath(smbFile.name),
         blockCache: useCache ? _blockCache : null,
+        handlePool: useCache ? _handlePool : null,
         onNetworkBytes: onNetworkBytes,
-        onNotFound: (path) => _fileCache.remove(path),
+        onTtfbSample: onTtfbSample,
+        onBurstTransfer: onBurstTransfer,
+        maxReadSocketsProvider: maxReadSocketsProvider,
+        onNotFound: (path) {
+          _fileCache.remove(path);
+          _warmedFileAt.remove(path);
+        },
         onConnectionError: (failedConn, error) {
           if (!_isStaleSessionError(error)) return;
+          _handlePool.dropConnection(failedConn);
           if (identical(_connection, failedConn)) {
             _connection = null;
           }
@@ -816,13 +877,15 @@ class SmbMediaSource
 
   @override
   Future<String> moveToTrash(MediaItem item) async {
+    final srcPath =
+        item.uri.startsWith('/') ? item.uri : _fullSmbPath(item.relativePath);
+    await _handlePool.closeForPath(srcPath);
     final conn = await _ensureConnected();
     final trashPath = _trashSmbPathForItem(item);
     final trashFolder = await conn.file(trashPath);
     if (!trashFolder.isExists) {
       await conn.createFolder(trashPath);
     }
-    final srcPath = item.uri.startsWith('/') ? item.uri : _fullSmbPath(item.relativePath);
     final srcFile = await conn.file(srcPath);
     if (!srcFile.isExists) return srcPath;
 
@@ -837,6 +900,7 @@ class SmbMediaSource
 
   @override
   Future<String> restoreFromTrash(MediaItem item) async {
+    await _handlePool.closeForPath(item.uri);
     final conn = await _ensureConnected();
     final trashedFile = await conn.file(item.uri);
     final dstPath = _fullSmbPath(item.relativePath);
@@ -847,6 +911,7 @@ class SmbMediaSource
   }
 
   Future<void> _deleteWithReconnectRetry(SmbConnect conn, SmbFile file) async {
+    await _handlePool.closeForPath(file.path);
     try {
       await conn.delete(file);
     } catch (_) {
@@ -1187,7 +1252,9 @@ class SmbMediaSource
 
   @override
   Future<void> dispose() async {
+    await _handlePool.closeAll();
     _fileCache.clear();
+    _warmedFileAt.clear();
     _blockCache.clear();
     _connectingFuture = null;
     _warmingWorkersFuture = null;
@@ -1233,6 +1300,216 @@ class _SmbBlockCache {
   void clear() => _blocks.clear();
 }
 
+class _SmbLeasedHandle {
+  _SmbLeasedHandle({
+    required this.conn,
+    required this.tree,
+    required this.fileId,
+    required this.filePath,
+    required this.uncPath,
+  });
+
+  final _FastSmb2Connect conn;
+  final SmbTree tree;
+  final Uint8List fileId;
+  final String filePath;
+  final String uncPath;
+  int inUseCount = 0;
+  bool invalidated = false;
+  Timer? idleTimer;
+}
+
+/// Short-lived LRU lease pool for read-only SMB2 `fileId` handles so consecutive
+/// HTTP Range seeks (`ftyp` -> tail `moov` -> `mdat`) reuse the already-open
+/// handle in 0 RTT instead of paying `SMB2_CREATE` + `SMB2_CLOSE` per seek.
+class _SmbOpenHandlePool {
+  static const int maxIdleEntries = 9;
+  static const Duration idleTtl = Duration(seconds: 12);
+  final LinkedHashMap<String, List<_SmbLeasedHandle>> _byKey =
+      LinkedHashMap<String, List<_SmbLeasedHandle>>();
+
+  static String _key(_FastSmb2Connect conn, String path) =>
+      '${identityHashCode(conn)}::$path';
+
+  _SmbLeasedHandle? takeIdle(_FastSmb2Connect conn, String filePath) {
+    final key = _key(conn, filePath);
+    final bucket = _byKey[key];
+    if (bucket == null || bucket.isEmpty) return null;
+    for (final entry in bucket) {
+      if (!entry.invalidated && entry.inUseCount == 0) {
+        entry.idleTimer?.cancel();
+        entry.idleTimer = null;
+        entry.inUseCount = 1;
+        // Refresh LRU position.
+        _byKey.remove(key);
+        _byKey[key] = bucket;
+        return entry;
+      }
+    }
+    return null;
+  }
+
+  _SmbLeasedHandle registerOpened({
+    required _FastSmb2Connect conn,
+    required SmbTree tree,
+    required Uint8List fileId,
+    required String filePath,
+    required String uncPath,
+  }) {
+    final entry = _SmbLeasedHandle(
+      conn: conn,
+      tree: tree,
+      fileId: fileId,
+      filePath: filePath,
+      uncPath: uncPath,
+    )..inUseCount = 1;
+    final key = _key(conn, filePath);
+    final bucket = _byKey.remove(key) ?? <_SmbLeasedHandle>[];
+    bucket.add(entry);
+    _byKey[key] = bucket;
+    _evictExcessIdle();
+    return entry;
+  }
+
+  void release(_SmbLeasedHandle entry, {bool invalidate = false}) {
+    if (entry.inUseCount > 0) {
+      entry.inUseCount--;
+    }
+    if (invalidate) {
+      entry.invalidated = true;
+    }
+    if (entry.inUseCount > 0) return;
+    if (entry.invalidated) {
+      _removeEntry(entry);
+      unawaited(_sendClose(entry));
+      return;
+    }
+    entry.idleTimer?.cancel();
+    entry.idleTimer = Timer(idleTtl, () {
+      if (entry.inUseCount == 0) {
+        _removeEntry(entry);
+        unawaited(_sendClose(entry));
+      }
+    });
+    _evictExcessIdle();
+  }
+
+  void _evictExcessIdle() {
+    var idleTotal = 0;
+    for (final bucket in _byKey.values) {
+      for (final e in bucket) {
+        if (e.inUseCount == 0 && !e.invalidated) idleTotal++;
+      }
+    }
+    if (idleTotal <= maxIdleEntries) return;
+
+    final keys = _byKey.keys.toList(growable: false);
+    for (final k in keys) {
+      if (idleTotal <= maxIdleEntries) break;
+      final bucket = _byKey[k];
+      if (bucket == null) continue;
+      final idleInBucket = bucket
+          .where((e) => e.inUseCount == 0 && !e.invalidated)
+          .toList(growable: false);
+      for (final victim in idleInBucket) {
+        if (idleTotal <= maxIdleEntries) break;
+        idleTotal--;
+        victim.idleTimer?.cancel();
+        bucket.remove(victim);
+        unawaited(_sendClose(victim));
+      }
+      if (bucket.isEmpty) {
+        _byKey.remove(k);
+      }
+    }
+  }
+
+  void _removeEntry(_SmbLeasedHandle entry) {
+    entry.idleTimer?.cancel();
+    entry.idleTimer = null;
+    final key = _key(entry.conn, entry.filePath);
+    final bucket = _byKey[key];
+    if (bucket != null) {
+      bucket.remove(entry);
+      if (bucket.isEmpty) {
+        _byKey.remove(key);
+      }
+    }
+  }
+
+  void dropConnection(SmbConnect conn) {
+    if (conn is! _FastSmb2Connect) return;
+    final prefix = '${identityHashCode(conn)}::';
+    final keys =
+        _byKey.keys.where((k) => k.startsWith(prefix)).toList(growable: false);
+    for (final k in keys) {
+      final bucket = _byKey.remove(k);
+      if (bucket != null) {
+        for (final e in bucket) {
+          e.invalidated = true;
+          e.idleTimer?.cancel();
+          e.idleTimer = null;
+        }
+      }
+    }
+  }
+
+  Future<void> closeForPath(String filePath) async {
+    final toClose = <_SmbLeasedHandle>[];
+    final suffix = '::$filePath';
+    final keys =
+        _byKey.keys.where((k) => k.endsWith(suffix)).toList(growable: false);
+    for (final k in keys) {
+      final bucket = _byKey.remove(k);
+      if (bucket != null) {
+        for (final e in bucket) {
+          e.invalidated = true;
+          e.idleTimer?.cancel();
+          e.idleTimer = null;
+          toClose.add(e);
+        }
+      }
+    }
+    if (toClose.isNotEmpty) {
+      await Future.wait(toClose.map(_sendClose));
+    }
+  }
+
+  Future<void> closeAll() async {
+    final toClose = <_SmbLeasedHandle>[];
+    for (final bucket in _byKey.values) {
+      for (final e in bucket) {
+        e.invalidated = true;
+        e.idleTimer?.cancel();
+        e.idleTimer = null;
+        toClose.add(e);
+      }
+    }
+    _byKey.clear();
+    if (toClose.isNotEmpty) {
+      await Future.wait(toClose.map(_sendClose));
+    }
+  }
+
+  static Future<void> _sendClose(_SmbLeasedHandle h) async {
+    try {
+      final closeReq = Smb2CloseRequest(
+        h.tree.config,
+        fileId: h.fileId,
+        fileName: h.uncPath,
+      );
+      closeReq.setCloseFlags(
+        Smb2CloseResponse.SMB2_CLOSE_FLAG_POSTQUERY_ATTRIB,
+      );
+      h.tree.prepare(closeReq);
+      await h.tree.transport.sendrecv(
+        closeReq,
+        params: const {RequestParam.NO_RETRY},
+      );
+    } catch (_) {}
+  }
+}
+
 class _SmbRandomAccessByteSource implements RandomAccessByteSource {
   _SmbRandomAccessByteSource({
     required this.primaryConn,
@@ -1240,7 +1517,11 @@ class _SmbRandomAccessByteSource implements RandomAccessByteSource {
     required this.file,
     required this.contentType,
     required this.blockCache,
+    this.handlePool,
     this.onNetworkBytes,
+    this.onTtfbSample,
+    this.onBurstTransfer,
+    this.maxReadSocketsProvider,
     this.onNotFound,
     this.onConnectionError,
   });
@@ -1249,7 +1530,11 @@ class _SmbRandomAccessByteSource implements RandomAccessByteSource {
   final Future<List<SmbConnect>> Function(int desiredTotal) getSocketPool;
   final SmbFile file;
   final _SmbBlockCache? blockCache;
+  final _SmbOpenHandlePool? handlePool;
   final void Function(int bytes)? onNetworkBytes;
+  final void Function(int ttfbMs)? onTtfbSample;
+  final void Function(int bytes, int elapsedMicroseconds)? onBurstTransfer;
+  final int Function()? maxReadSocketsProvider;
   final void Function(String smbPath)? onNotFound;
   final void Function(SmbConnect conn, Object error)? onConnectionError;
 
@@ -1274,37 +1559,63 @@ class _SmbRandomAccessByteSource implements RandomAccessByteSource {
     final nego = primaryConn.transport.getNegotiatedResponse();
     final negoMaxRead =
         nego is Smb2NegotiateResponse ? nego.maxReadSize : 65535;
-    final blockSize = negoMaxRead >= 524288
-        ? 524288
+    // Fixed 128 KB cache page granularity; multi-page bursts scale dynamically
+    // from 1 page (128 KB initial probe) -> 2 pages (256 KB) -> 4 pages (512 KB)
+    // so short header/moov probes never trigger 3 MB of wasted read-ahead.
+    final pageSize = negoMaxRead >= 131072
+        ? 131072
         : (negoMaxRead >= 64936 ? 64936 : max(4096, negoMaxRead & ~0x7));
+    final maxBurstPages =
+        (pageSize == 131072 && negoMaxRead >= 524288) ? 4 : 1;
 
     var yieldOffset = start;
 
-    // Fast path: serve any already-cached 512 KB blocks from RAM with zero
-    // SMB round-trips. This eliminates severe seek thrashing on MP4 files
-    // whose audio/video chunks are non-interleaved (e.g. 200+ tiny backward
-    // HTTP Range seeks within the same 512 KB region).
+    void putPagesInCache(int alignedStart, Uint8List data) {
+      final cache = blockCache;
+      if (cache == null || data.isEmpty) return;
+      var off = 0;
+      while (off < data.length) {
+        final take = min(pageSize, data.length - off);
+        // Copy or slice cleanly into page-sized chunks for O(1) page lookup.
+        final slice = (off == 0 && take == data.length)
+            ? data
+            : Uint8List.fromList(Uint8List.sublistView(data, off, off + take));
+        cache.put(file.path, alignedStart + off, slice);
+        off += take;
+      }
+    }
+
+    // Fast path: serve any already-cached 128 KB pages from RAM with zero SMB
+    // round-trips.
     while (yieldOffset < end) {
-      final blockStart = (yieldOffset ~/ blockSize) * blockSize;
-      final cached = blockCache?.get(file.path, blockStart);
+      final pageStart = (yieldOffset ~/ pageSize) * pageSize;
+      final cached = blockCache?.get(file.path, pageStart);
       if (cached == null) break;
-      final inBlock = yieldOffset - blockStart;
-      if (inBlock >= cached.length) break;
-      final take = min(end - yieldOffset, cached.length - inBlock);
-      yield Uint8List.sublistView(cached, inBlock, inBlock + take);
+      final inPage = yieldOffset - pageStart;
+      if (inPage >= cached.length) break;
+      final take = min(end - yieldOffset, cached.length - inPage);
+      yield Uint8List.sublistView(cached, inPage, inPage + take);
       yieldOffset += take;
     }
     if (yieldOffset >= end) return;
 
-    final handles = <({_FastSmb2Connect conn, SmbTree tree, Uint8List fileId})>[];
+    final leasedHandles = <_SmbLeasedHandle>[];
+    final ephemeralHandles =
+        <({_FastSmb2Connect conn, SmbTree tree, Uint8List fileId})>[];
     final inFlightFutures = <Future<void>>{};
     var closed = false;
+    var hadHandleError = false;
 
-    Future<({_FastSmb2Connect conn, SmbTree tree, Uint8List fileId})?> openOne(
-      _FastSmb2Connect conn,
-    ) async {
+    Future<({_FastSmb2Connect conn, SmbTree tree, Uint8List fileId})?>
+        acquireOne(_FastSmb2Connect conn, {bool reportTtfb = false}) async {
+      final reused = handlePool?.takeIdle(conn, file.path);
+      if (reused != null) {
+        leasedHandles.add(reused);
+        return (conn: reused.conn, tree: reused.tree, fileId: reused.fileId);
+      }
       try {
         final tree = await conn.getShareTree(file.share);
+        final createSw = Stopwatch()..start();
         final createResp = await conn.openFile(
           file,
           access: SmbConstants.O_RDONLY,
@@ -1312,6 +1623,10 @@ class _SmbRandomAccessByteSource implements RandomAccessByteSource {
           sharing: SmbConstants.DEFAULT_SHARING,
           attrs: SmbConstants.ATTR_NORMAL,
         );
+        createSw.stop();
+        if (reportTtfb && createResp.status == NtStatus.NT_STATUS_OK) {
+          onTtfbSample?.call(createSw.elapsedMilliseconds);
+        }
         if (createResp.status != NtStatus.NT_STATUS_OK) {
           final err =
               SmbException(SmbException.getMessageByCode(createResp.status));
@@ -1322,6 +1637,21 @@ class _SmbRandomAccessByteSource implements RandomAccessByteSource {
           }
           throw err;
         }
+        final pool = handlePool;
+        if (pool != null) {
+          final leased = pool.registerOpened(
+            conn: conn,
+            tree: tree,
+            fileId: createResp.fileId,
+            filePath: file.path,
+            uncPath: file.uncPath,
+          );
+          leasedHandles.add(leased);
+        } else {
+          ephemeralHandles.add(
+            (conn: conn, tree: tree, fileId: createResp.fileId),
+          );
+        }
         return (conn: conn, tree: tree, fileId: createResp.fileId);
       } catch (e) {
         onConnectionError?.call(conn, e);
@@ -1329,17 +1659,18 @@ class _SmbRandomAccessByteSource implements RandomAccessByteSource {
       }
     }
 
-    Future<Uint8List> readBlockOnHandle(
+    Future<Uint8List> readSpanOnHandle(
       ({_FastSmb2Connect conn, SmbTree tree, Uint8List fileId}) slot,
-      int blockStart,
-      int blockLen,
+      int spanStart,
+      int spanLen,
     ) async {
+      final readSw = Stopwatch()..start();
       var got = 0;
       Uint8List? firstPiece;
       BytesBuilder? assembled;
-      while (got < blockLen && !closed) {
-        final curOff = blockStart + got;
-        final curLen = blockLen - got;
+      while (got < spanLen && !closed) {
+        final curOff = spanStart + got;
+        final curLen = spanLen - got;
         final req = _Smb2FastReadRequest(
           slot.tree.config,
           slot.fileId,
@@ -1362,9 +1693,9 @@ class _SmbRandomAccessByteSource implements RandomAccessByteSource {
         final piece = resp.payloadChunk;
         if (piece == null || piece.isEmpty) break;
         onNetworkBytes?.call(piece.length);
-        if (got == 0 && piece.length == blockLen) {
+        if (got == 0 && piece.length == spanLen) {
           firstPiece = piece;
-          got = blockLen;
+          got = spanLen;
           break;
         }
         assembled ??= BytesBuilder(copy: false);
@@ -1375,65 +1706,126 @@ class _SmbRandomAccessByteSource implements RandomAccessByteSource {
         assembled.add(piece);
         got += piece.length;
       }
-      return firstPiece ??
+      readSw.stop();
+      final result = firstPiece ??
           (assembled != null ? assembled.takeBytes() : Uint8List(0));
+      if (result.length >= 64 * 1024) {
+        onBurstTransfer?.call(result.length, readSw.elapsedMicroseconds);
+      }
+      return result;
     }
 
     try {
-      // Progressive ramp-up: open just 1 handle and fetch the first missed
-      // 512 KB block. If mpv only needed a header/moov/tiny seek and cancels
-      // immediately after, we avoid opening 3 handles and pulling 3 MB.
       final primary = primaryConn as _FastSmb2Connect;
-      final firstHandle = await openOne(primary);
+      var firstHandle = await acquireOne(primary, reportTtfb: true);
       if (firstHandle == null) {
         throw SmbIOException('Failed to open SMB file ${file.path}');
       }
-      handles.add(firstHandle);
 
-      final firstBlockStart = (yieldOffset ~/ blockSize) * blockSize;
-      final firstBlockLen = min(blockSize, file.size - firstBlockStart);
-      if (firstBlockLen <= 0) return;
-      final firstBlock =
-          await readBlockOnHandle(firstHandle, firstBlockStart, firstBlockLen);
-      if (firstBlock.isEmpty) return;
-      blockCache?.put(file.path, firstBlockStart, firstBlock);
-      final firstInBlock = yieldOffset - firstBlockStart;
-      if (firstInBlock < firstBlock.length) {
-        final take = min(end - yieldOffset, firstBlock.length - firstInBlock);
+      // Stage 1: Nimble 1-page (128 KB) probe read. If `mpv` only needed the
+      // 32-byte `ftyp` header before jumping to EOF for `moov`, it closes the
+      // loopback socket right after this yield and `SmbStreamProxy` cancels us
+      // immediately with zero wasted multi-megabyte read-ahead!
+      final firstPageStart = (yieldOffset ~/ pageSize) * pageSize;
+      final firstPageLen = min(pageSize, file.size - firstPageStart);
+      if (firstPageLen <= 0) return;
+
+      Uint8List firstPage;
+      try {
+        firstPage =
+            await readSpanOnHandle(firstHandle, firstPageStart, firstPageLen);
+      } catch (_) {
+        // A leased fileId may have expired server-side; invalidate and retry once.
+        hadHandleError = true;
+        for (final l in leasedHandles) {
+          handlePool?.release(l, invalidate: true);
+        }
+        leasedHandles.clear();
+        firstHandle = await acquireOne(primary, reportTtfb: true);
+        if (firstHandle == null) rethrow;
+        hadHandleError = false;
+        firstPage =
+            await readSpanOnHandle(firstHandle, firstPageStart, firstPageLen);
+      }
+
+      if (firstPage.isEmpty) return;
+      putPagesInCache(firstPageStart, firstPage);
+      final firstInPage = yieldOffset - firstPageStart;
+      if (firstInPage < firstPage.length) {
+        final take = min(end - yieldOffset, firstPage.length - firstInPage);
         yield Uint8List.sublistView(
-          firstBlock,
-          firstInBlock,
-          firstInBlock + take,
+          firstPage,
+          firstInPage,
+          firstInPage + take,
         );
         yieldOffset += take;
       }
 
-      // Drain any subsequent blocks already present in cache.
+      // Drain any subsequent cached 128 KB pages.
       while (yieldOffset < end) {
-        final bStart = (yieldOffset ~/ blockSize) * blockSize;
-        final cached = blockCache?.get(file.path, bStart);
+        final pStart = (yieldOffset ~/ pageSize) * pageSize;
+        final cached = blockCache?.get(file.path, pStart);
         if (cached == null) break;
-        final inBlock = yieldOffset - bStart;
-        if (inBlock >= cached.length) break;
-        final take = min(end - yieldOffset, cached.length - inBlock);
-        yield Uint8List.sublistView(cached, inBlock, inBlock + take);
+        final inPage = yieldOffset - pStart;
+        if (inPage >= cached.length) break;
+        final take = min(end - yieldOffset, cached.length - inPage);
+        yield Uint8List.sublistView(cached, inPage, inPage + take);
         yieldOffset += take;
       }
-      if (yieldOffset >= end) return;
+      if (yieldOffset >= end || closed) return;
 
-      // Consumer is continuing sequentially: expand to the multi-socket
-      // pipelined pool for full LAN throughput.
-      final remainingAfterFirst = end - yieldOffset;
-      final desiredSockets = remainingAfterFirst <= blockSize
+      // Stage 2: 2-page (256 KB) intermediate ramp read on the primary handle
+      // to deliver initial video keyframes fast while confirming sequential play.
+      if (maxBurstPages >= 2) {
+        final secondStart = (yieldOffset ~/ pageSize) * pageSize;
+        final secondSpan = pageSize * 2;
+        final secondLen = min(secondSpan, file.size - secondStart);
+        if (secondLen > 0) {
+          final secondData =
+              await readSpanOnHandle(firstHandle, secondStart, secondLen);
+          if (secondData.isEmpty) return;
+          putPagesInCache(secondStart, secondData);
+          final inSpan = yieldOffset - secondStart;
+          if (inSpan < secondData.length) {
+            final take = min(end - yieldOffset, secondData.length - inSpan);
+            yield Uint8List.sublistView(secondData, inSpan, inSpan + take);
+            yieldOffset += take;
+          }
+          while (yieldOffset < end) {
+            final pStart = (yieldOffset ~/ pageSize) * pageSize;
+            final cached = blockCache?.get(file.path, pStart);
+            if (cached == null) break;
+            final inPage = yieldOffset - pStart;
+            if (inPage >= cached.length) break;
+            final take = min(end - yieldOffset, cached.length - inPage);
+            yield Uint8List.sublistView(cached, inPage, inPage + take);
+            yieldOffset += take;
+          }
+        }
+      }
+      if (yieldOffset >= end || closed) return;
+
+      // Stage 3: Confirmed sequential stream — expand to multi-socket 512 KB
+      // pipelined bursts for full 16+ MB/s throughput.
+      final burstSize = pageSize * maxBurstPages;
+      final remainingAfterRamp = end - yieldOffset;
+      final handles =
+          <({_FastSmb2Connect conn, SmbTree tree, Uint8List fileId})>[
+        firstHandle,
+      ];
+      final maxAllowedSockets =
+          (maxReadSocketsProvider?.call() ?? 3).clamp(1, 3);
+      final rawDesired = remainingAfterRamp <= burstSize
           ? 1
-          : (remainingAfterFirst <= blockSize * 2 ? 2 : 3);
+          : (remainingAfterRamp <= burstSize * 2 ? 2 : 3);
+      final desiredSockets = min(rawDesired, maxAllowedSockets);
       if (desiredSockets > 1) {
         final sockets = await getSocketPool(desiredSockets);
         final extraResults = await Future.wait(
           sockets
               .whereType<_FastSmb2Connect>()
               .where((c) => !identical(c, primary))
-              .map(openOne),
+              .map((c) => acquireOne(c)),
         );
         for (final r in extraResults) {
           if (r != null) handles.add(r);
@@ -1442,12 +1834,12 @@ class _SmbRandomAccessByteSource implements RandomAccessByteSource {
 
       final slots = <({_FastSmb2Connect conn, SmbTree tree, Uint8List fileId})>[
         ...handles,
-        if (remainingAfterFirst > blockSize * handles.length) ...handles,
+        if (remainingAfterRamp > burstSize * handles.length) ...handles,
       ];
-      final maxWindowBlocks = max(handles.length + 1, 4);
+      final maxWindowBursts = max(handles.length + 1, 4);
       final freeSlots = List.of(slots);
-      final readyBlocks = <int, Uint8List>{};
-      var nextBlockStart = (yieldOffset ~/ blockSize) * blockSize;
+      final readyPages = <int, Uint8List>{};
+      var nextPageStart = (yieldOffset ~/ pageSize) * pageSize;
       Object? fatalError;
       Completer<void>? notify;
 
@@ -1462,30 +1854,52 @@ class _SmbRandomAccessByteSource implements RandomAccessByteSource {
       void scheduleMore() {
         if (closed || fatalError != null) return;
         final windowLimit =
-            ((yieldOffset ~/ blockSize) + maxWindowBlocks) * blockSize;
+            ((yieldOffset ~/ pageSize) + maxWindowBursts * maxBurstPages) *
+                pageSize;
         while (freeSlots.isNotEmpty &&
-            nextBlockStart < end &&
-            nextBlockStart < windowLimit) {
-          final bStart = nextBlockStart;
-          nextBlockStart += blockSize;
-          final cached = blockCache?.get(file.path, bStart);
-          if (cached != null) {
-            readyBlocks[bStart] = cached;
+            nextPageStart < end &&
+            nextPageStart < windowLimit) {
+          // Skip any leading pages already present in RAM cache.
+          final cachedLead = blockCache?.get(file.path, nextPageStart);
+          if (cachedLead != null) {
+            readyPages[nextPageStart] = cachedLead;
+            nextPageStart += pageSize;
             continue;
           }
-          final bLen = min(blockSize, file.size - bStart);
+          final bStart = nextPageStart;
+          var pagesToFetch = 1;
+          while (pagesToFetch < maxBurstPages &&
+              (bStart + pagesToFetch * pageSize) < end &&
+              blockCache?.get(file.path, bStart + pagesToFetch * pageSize) ==
+                  null) {
+            pagesToFetch++;
+          }
+          nextPageStart += pagesToFetch * pageSize;
+          final bLen = min(pagesToFetch * pageSize, file.size - bStart);
           if (bLen <= 0) break;
           final slot = freeSlots.removeLast();
 
           late final Future<void> job;
           job = () async {
             try {
-              final data = await readBlockOnHandle(slot, bStart, bLen);
+              final data = await readSpanOnHandle(slot, bStart, bLen);
               if (data.isNotEmpty) {
-                blockCache?.put(file.path, bStart, data);
+                putPagesInCache(bStart, data);
+                var off = 0;
+                while (off < data.length) {
+                  final take = min(pageSize, data.length - off);
+                  readyPages[bStart + off] = Uint8List.sublistView(
+                    data,
+                    off,
+                    off + take,
+                  );
+                  off += take;
+                }
+              } else {
+                readyPages[bStart] = data;
               }
-              readyBlocks[bStart] = data;
             } catch (e) {
+              hadHandleError = true;
               onConnectionError?.call(slot.conn, e);
               fatalError ??= e;
             } finally {
@@ -1504,47 +1918,62 @@ class _SmbRandomAccessByteSource implements RandomAccessByteSource {
       scheduleMore();
       while (yieldOffset < end) {
         if (fatalError != null) throw fatalError!;
-        final bStart = (yieldOffset ~/ blockSize) * blockSize;
-        final block = readyBlocks.remove(bStart);
-        if (block != null) {
-          if (block.isEmpty) break;
-          final inBlock = yieldOffset - bStart;
-          if (inBlock >= block.length) break;
-          final take = min(end - yieldOffset, block.length - inBlock);
-          yield Uint8List.sublistView(block, inBlock, inBlock + take);
+        final pStart = (yieldOffset ~/ pageSize) * pageSize;
+        final page =
+            readyPages.remove(pStart) ?? blockCache?.get(file.path, pStart);
+        if (page != null) {
+          if (page.isEmpty) break;
+          final inPage = yieldOffset - pStart;
+          if (inPage >= page.length) break;
+          final take = min(end - yieldOffset, page.length - inPage);
+          yield Uint8List.sublistView(page, inPage, inPage + take);
           yieldOffset += take;
           scheduleMore();
           continue;
         }
-        if (inFlightFutures.isEmpty && nextBlockStart >= end) break;
+        if (inFlightFutures.isEmpty && nextPageStart >= end) break;
         final c = Completer<void>();
         notify = c;
         await c.future;
       }
     } finally {
       closed = true;
-      if (inFlightFutures.isNotEmpty) {
-        await Future.wait(inFlightFutures.toList()).catchError((_) => <void>[]);
-      }
-      await Future.wait(
-        handles.map((h) async {
-          try {
-            final closeReq = Smb2CloseRequest(
-              h.tree.config,
-              fileId: h.fileId,
-              fileName: file.uncPath,
-            );
-            closeReq.setCloseFlags(
-              Smb2CloseResponse.SMB2_CLOSE_FLAG_POSTQUERY_ATTRIB,
-            );
-            h.tree.prepare(closeReq);
-            await h.tree.transport.sendrecv(
-              closeReq,
-              params: const {RequestParam.NO_RETRY},
-            );
-          } catch (_) {}
-        }),
-      );
+      // Release leased handles back to the short-lived pool (or close ephemeral
+      // handles) asynchronously after any in-flight reads settle, so cancelling
+      // an HTTP Range probe returns immediately without blocking the next seek!
+      final inflightSnapshot = inFlightFutures.toList(growable: false);
+      final leasedSnapshot = List<_SmbLeasedHandle>.of(leasedHandles);
+      final ephemeralSnapshot = List.of(ephemeralHandles);
+      final invalidateOnRelease = hadHandleError;
+      unawaited(() async {
+        if (inflightSnapshot.isNotEmpty) {
+          await Future.wait(inflightSnapshot).catchError((_) => <void>[]);
+        }
+        for (final l in leasedSnapshot) {
+          handlePool?.release(l, invalidate: invalidateOnRelease);
+        }
+        if (ephemeralSnapshot.isNotEmpty) {
+          await Future.wait(
+            ephemeralSnapshot.map((h) async {
+              try {
+                final closeReq = Smb2CloseRequest(
+                  h.tree.config,
+                  fileId: h.fileId,
+                  fileName: file.uncPath,
+                );
+                closeReq.setCloseFlags(
+                  Smb2CloseResponse.SMB2_CLOSE_FLAG_POSTQUERY_ATTRIB,
+                );
+                h.tree.prepare(closeReq);
+                await h.tree.transport.sendrecv(
+                  closeReq,
+                  params: const {RequestParam.NO_RETRY},
+                );
+              } catch (_) {}
+            }),
+          );
+        }
+      }());
     }
   }
 

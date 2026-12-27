@@ -1,5 +1,6 @@
 import '../models/media_item.dart';
 import '../models/source_config.dart';
+import '../player/adaptive_stream_policy.dart';
 import '../privacy/credential_vault.dart';
 import 'media_source.dart';
 import 'remote/remote_feed_source.dart';
@@ -12,12 +13,21 @@ class MediaSourceRegistry {
     this.feedHeadersProvider,
     this.rangeCacheBasePathResolver,
     this.isRangeCacheEnabled,
-  });
+    AdaptiveStreamPolicyEngine? streamPolicyEngine,
+  }) : streamPolicyEngine = streamPolicyEngine ?? AdaptiveStreamPolicyEngine();
 
   final Map<String, String> Function()? feedHeadersProvider;
   final Future<String?> Function(String itemId)? rangeCacheBasePathResolver;
   final bool Function()? isRangeCacheEnabled;
+  final AdaptiveStreamPolicyEngine streamPolicyEngine;
   final Map<String, MediaSource> _instances = {};
+
+  void updateStreamBudget({
+    required int httpWindowBytes,
+    required int smbMaxSockets,
+  }) {}
+
+  Future<void> warmUpLookahead(MediaItem item, SourceConfig config) async {}
 
   /// Web preview does not use the SMB stream proxy.
   Stream<int> get streamSpeedBytesPerSecond => const Stream<int>.empty();

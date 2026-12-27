@@ -23,6 +23,7 @@ import 'package:aix_player/features/library/widgets/add_source_dialog.dart';
 import 'package:aix_player/features/library/widgets/poster_placeholder_cover.dart';
 import 'package:aix_player/features/settings/favorite_icon_settings_page.dart';
 import 'package:aix_player/features/settings/gesture_settings_page.dart';
+import 'package:aix_player/features/settings/network_cache_settings_page.dart';
 import 'package:aix_player/features/settings/playback_display_settings_page.dart';
 import 'package:aix_player/features/settings/settings_page.dart';
 
@@ -906,6 +907,61 @@ void main() {
       await tester.pumpAndSettle();
 
       expect(find.text('连接成功，共享目录可访问'), findsOneWidget);
+    },
+  );
+
+  testWidgets(
+    'NetworkCacheSettingsPage configures PlayerBufferPreset and FeedPreloadMode',
+    (WidgetTester tester) async {
+      tester.view.physicalSize = const Size(420, 900);
+      tester.view.devicePixelRatio = 1.0;
+      addTearDown(tester.view.reset);
+
+      final cache = _FakeNetworkVideoCache();
+      await tester.pumpWidget(
+        ProviderScope(
+          overrides: [
+            thumbnailServiceProvider.overrideWithValue(_NoopThumbnailService()),
+            networkVideoCacheProvider.overrideWithValue(cache),
+          ],
+          child: MaterialApp(
+            theme: buildAppTheme(AppThemePreset.iosDark),
+            locale: const Locale('zh'),
+            supportedLocales: AppLocalizations.supportedLocales,
+            localizationsDelegates: AppLocalizations.localizationsDelegates,
+            home: const NetworkCacheSettingsPage(),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      await tester.scrollUntilVisible(
+        find.byKey(const Key('settings_player_buffer_preset')),
+        200,
+        scrollable: find.byType(Scrollable).first,
+      );
+      await tester.pumpAndSettle();
+      expect(find.text('智能自适应（推荐）'), findsOneWidget);
+
+      await tester.tap(find.byKey(const Key('settings_player_buffer_preset')));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('64 MB（大缓存）'));
+      await tester.pumpAndSettle();
+      expect(find.text('64 MB（大缓存）'), findsOneWidget);
+
+      await tester.scrollUntilVisible(
+        find.byKey(const Key('settings_feed_preload_mode')),
+        200,
+        scrollable: find.byType(Scrollable).first,
+      );
+      await tester.pumpAndSettle();
+      expect(find.text('轻量预加载（推荐）'), findsOneWidget);
+
+      await tester.tap(find.byKey(const Key('settings_feed_preload_mode')));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('关闭'));
+      await tester.pumpAndSettle();
+      expect(find.text('关闭'), findsOneWidget);
     },
   );
 }

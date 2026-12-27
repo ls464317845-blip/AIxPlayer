@@ -1,5 +1,6 @@
 import 'dart:async';
 import 'dart:math' as math;
+import 'dart:ui' show ImageFilter;
 
 import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
@@ -15,6 +16,7 @@ import '../../core/cache/network_video_cache.dart';
 import '../../core/config/pro_features.dart';
 import '../../core/l10n/app_localizations.dart';
 import '../../core/models/media_item.dart';
+import '../../core/player/adaptive_stream_policy.dart';
 import '../../core/player/letterbox_detector.dart';
 import '../../core/player/player_pool_controller.dart';
 import '../../core/player/screen_brightness_bridge.dart';
@@ -84,6 +86,38 @@ Future<void> showAiNotConfiguredDialog(
     }
     ref.read(navigationTabProvider.notifier).selectTab(3);
   }
+}
+
+/// Evaluates adaptive streaming policy for [item], updates upstream HTTP window
+/// and SMB socket concurrency budgets, and returns the resulting decision.
+AdaptiveStreamDecision evaluateAndApplyStreamPolicy(
+  WidgetRef ref,
+  MediaItem item,
+) {
+  final prefs = ref.read(appPreferencesProvider);
+  final registry = ref.read(mediaSourceRegistryProvider);
+  final decision = registry.streamPolicyEngine.evaluate(
+    item: item,
+    autoBufferEnabled: prefs.playerBufferPreset.isAdaptive,
+    manualActiveTuning: prefs.playerBufferPreset.toBufferTuning(),
+    preloadEnabled: prefs.feedPreloadMode.isEnabled,
+  );
+  registry.updateStreamBudget(
+    httpWindowBytes: decision.httpWindowBytes,
+    smbMaxSockets: decision.smbMaxSockets,
+  );
+  return decision;
+}
+
+/// Pre-resolves lookahead metadata/302 redirects for an upcoming [item].
+Future<void> warmUpLookaheadItem(WidgetRef ref, MediaItem item) async {
+  if (!item.sourceType.isNetworkSource) return;
+  try {
+    final sources = await ref.read(mediaStatsRepositoryProvider).getSources();
+    final config = sources.where((s) => s.id == item.sourceId).firstOrNull;
+    if (config == null) return;
+    await ref.read(mediaSourceRegistryProvider).warmUpLookahead(item, config);
+  } catch (_) {}
 }
 
 /// Fullscreen TikTok-style vertical swipe feed backed by [PlayerPoolController]
@@ -159,6 +193,20 @@ class _FeedPageState extends ConsumerState<FeedPage> {
   }
   String? _playbackErrorMessage;
   String? _playbackErrorItemId;
+  late final _thumbnailService = ref.read(thumbnailServiceProvider);
+  bool _holdsThumbPriority = false;
+
+  void _setThumbPlaybackPriority(bool active) {
+    if (_holdsThumbPriority == active) return;
+    _holdsThumbPriority = active;
+    try {
+      if (active) {
+        _thumbnailService.acquirePlaybackPriority();
+      } else {
+        _thumbnailService.releasePlaybackPriority();
+      }
+    } catch (_) {}
+  }
 
   @override
   void initState() {
@@ -166,18 +214,29 @@ class _FeedPageState extends ConsumerState<FeedPage> {
     _statsRepo = ref.read(mediaStatsRepositoryProvider);
     _networkVideoCache = ref.read(networkVideoCacheProvider);
     final initialIndex = ref.read(feedControllerProvider).currentIndex;
+    final initialPrefs = ref.read(appPreferencesProvider);
     _pageController = PageController(initialPage: initialIndex);
+    _pageController.addListener(_handlePageScrollHint);
     _pool = PlayerPoolController(
       engine: ref.read(videoEngineProvider),
       uriResolver: _resolvePlayableUri,
       streamResolver: _resolvePlayableStream,
-      preloadDelay: const Duration(milliseconds: 900),
+      preloadDelay: const Duration(milliseconds: 120),
+      activeBufferTuning: initialPrefs.playerBufferPreset.toBufferTuning(),
+      enablePreload: initialPrefs.feedPreloadMode.isEnabled,
+      bidirectionalPreload: initialPrefs.feedPreloadMode.isBidirectional,
+      gateNetworkPreloadOnActiveReady: true,
+      decisionProvider: (item) => evaluateAndApplyStreamPolicy(ref, item),
+      lookaheadResolver: (item) => warmUpLookaheadItem(ref, item),
       onSlotChanged: (_) {
         if (!_disposing && mounted) {
           setState(() {});
         }
       },
     );
+    if (ref.read(navigationTabProvider) == 0) {
+      _setThumbPlaybackPriority(true);
+    }
     _speedSub = ref
         .read(mediaSourceRegistryProvider)
         .streamSpeedBytesPerSecond
@@ -245,9 +304,22 @@ class _FeedPageState extends ConsumerState<FeedPage> {
     );
   }
 
+  void _handlePageScrollHint() {
+    if (_disposing || !mounted || !_pageController.hasClients) return;
+    final page = _pageController.page;
+    if (page == null) return;
+    final current = ref.read(feedControllerProvider).currentIndex;
+    final delta = page - current;
+    if (delta.abs() >= 0.15 && delta.abs() < 0.95) {
+      _pool.hintSwipeDirection(delta > 0 ? current + 1 : current - 1);
+    }
+  }
+
   @override
   void dispose() {
     _disposing = true;
+    _setThumbPlaybackPriority(false);
+    _pageController.removeListener(_handlePageScrollHint);
     try {
       final trackedId = _trackedItemId;
       final activeHandle = _pool.handleAt(_pool.activeIndex);
@@ -948,6 +1020,9 @@ class _FeedPageState extends ConsumerState<FeedPage> {
     final feedNotifier = ref.read(feedControllerProvider.notifier);
     feedNotifier.setCurrentIndex(index);
     final activeItem = ref.read(feedControllerProvider).currentItem;
+    if (activeItem != null && activeItem.sourceType.isNetworkSource) {
+      ref.read(adaptiveStreamPolicyProvider).recordSwipeTransition();
+    }
     if (activeItem != null && _playbackErrorItemId != activeItem.id) {
       _playbackErrorMessage = null;
       _playbackErrorItemId = null;
@@ -1383,11 +1458,32 @@ class _FeedPageState extends ConsumerState<FeedPage> {
 
   @override
   Widget build(BuildContext context) {
+    ref.listen<PlayerBufferPreset>(
+      appPreferencesProvider.select((p) => p.playerBufferPreset),
+      (_, next) {
+        final item = ref.read(feedControllerProvider).currentItem;
+        final tuning = item != null
+            ? evaluateAndApplyStreamPolicy(ref, item).steadyTuning
+            : next.toBufferTuning();
+        unawaited(_pool.updateActiveBufferTuning(tuning));
+      },
+    );
+    ref.listen<FeedPreloadMode>(
+      appPreferencesProvider.select((p) => p.feedPreloadMode),
+      (_, next) => _pool.updatePreloadPolicy(
+        enabled: next.isEnabled,
+        bidirectional: next.isBidirectional,
+      ),
+    );
     ref.listen<int>(navigationTabProvider, (prev, next) {
-      if (prev == 0 && next != 0 && !ref.read(audioOnlyModeProvider)) {
-        unawaited(_pool.pauseActive());
-        _networkVideoCache.pauseAutoCacheTasks();
+      if (prev == 0 && next != 0) {
+        _setThumbPlaybackPriority(false);
+        if (!ref.read(audioOnlyModeProvider)) {
+          unawaited(_pool.pauseActive());
+          _networkVideoCache.pauseAutoCacheTasks();
+        }
       } else if (prev != 0 && next == 0) {
+        _setThumbPlaybackPriority(true);
         _feedBottomBarRevealed = false;
         _syncImmersiveProvider();
         final hasReturnTab = ref.read(feedReturnTabProvider) != null;
@@ -1544,6 +1640,8 @@ class _FeedPageState extends ConsumerState<FeedPage> {
                       index != feedState.currentIndex,
                   resolveCachedThumbnail:
                       ref.read(thumbnailServiceProvider).getCachedPath,
+                  peekCachedThumbnail:
+                      ref.read(thumbnailServiceProvider).peekCachedPathSync,
                   onLetterboxDetected: () {
                     if (!_letterboxFitTracker.isDetected(item.id)) {
                       setState(() => _letterboxFitTracker.markDetected(item.id));
@@ -1639,6 +1737,9 @@ class _FeedPageState extends ConsumerState<FeedPage> {
                     }
                     _setFeedBottomBarRevealed(revealed);
                   },
+                  onRebufferStall: () => ref
+                      .read(adaptiveStreamPolicyProvider)
+                      .recordRebufferEvent(),
                   onRetry: () {
                     if (handle == null) return;
                     unawaited(() async {
@@ -1740,6 +1841,7 @@ class FeedItemSlide extends StatefulWidget {
     this.onWakeAutoOverlay,
     this.onResetAutoClear,
     this.onBottomBarRevealChanged,
+    this.onRebufferStall,
     this.onRetry,
     this.externalError,
     this.showResolutionBadge = false,
@@ -1749,6 +1851,7 @@ class FeedItemSlide extends StatefulWidget {
     this.isActive = true,
     this.expectAutoPlay = false,
     this.resolveCachedThumbnail,
+    this.peekCachedThumbnail,
     this.onLetterboxDetected,
     this.zoomScale = 1.0,
     this.onZoomScaleChanged,
@@ -1759,6 +1862,7 @@ class FeedItemSlide extends StatefulWidget {
   final bool isActive;
   final bool expectAutoPlay;
   final Future<String?> Function(String itemId)? resolveCachedThumbnail;
+  final String? Function(String itemId)? peekCachedThumbnail;
   final VoidCallback? onLetterboxDetected;
   final double zoomScale;
   final ValueChanged<double>? onZoomScaleChanged;
@@ -1799,6 +1903,7 @@ class FeedItemSlide extends StatefulWidget {
   final VoidCallback? onWakeAutoOverlay;
   final VoidCallback? onResetAutoClear;
   final ValueChanged<bool>? onBottomBarRevealChanged;
+  final VoidCallback? onRebufferStall;
   final VoidCallback? onRetry;
   final String? externalError;
   final bool showResolutionBadge;
@@ -1834,6 +1939,10 @@ class _FeedItemSlideState extends State<FeedItemSlide> {
   bool _favoriteFeedbackVisible = false;
   Timer? _favoriteFeedbackTimer;
   bool _sawPlaybackOnce = false;
+  bool _hasProgressedPlayback = false;
+  bool _surfaceReady = false;
+  bool _surfaceSettled = false;
+  Timer? _surfaceSettleTimer;
   bool _autoRetriedLoopbackError = false;
   String? _playbackError;
   String? _resolvedThumbPath;
@@ -1859,6 +1968,7 @@ class _FeedItemSlideState extends State<FeedItemSlide> {
   StreamSubscription<bool>? _bufSub;
   StreamSubscription<String>? _errSub;
   StreamSubscription<({int width, int height})>? _sizeSub;
+  StreamSubscription<bool>? _surfaceSub;
 
   @override
   void initState() {
@@ -1871,6 +1981,11 @@ class _FeedItemSlideState extends State<FeedItemSlide> {
     final inlineThumb = widget.item.thumbnailPath?.trim();
     if (inlineThumb != null && inlineThumb.isNotEmpty) {
       _resolvedThumbPath = inlineThumb;
+      return;
+    }
+    final syncedThumb = widget.peekCachedThumbnail?.call(widget.item.id)?.trim();
+    if (syncedThumb != null && syncedThumb.isNotEmpty) {
+      _resolvedThumbPath = syncedThumb;
       return;
     }
     _resolvedThumbPath = null;
@@ -2042,6 +2157,7 @@ class _FeedItemSlideState extends State<FeedItemSlide> {
         _stallHintCount = 0;
         _lastStallHintAt = null;
         _sawPlaybackOnce = false;
+        _hasProgressedPlayback = false;
         _stallHintTimer?.cancel();
         _topStallHintHideTimer?.cancel();
         _topStallHintText = null;
@@ -2311,6 +2427,20 @@ class _FeedItemSlideState extends State<FeedItemSlide> {
     }
     _buffering = handle.isBuffering;
     _position = handle.currentPosition;
+    final hasRenderableSurface = handle is VideoPlayerRenderableState;
+    _surfaceReady = handle.isRenderSurfaceReady;
+    if (!hasRenderableSurface) {
+      _surfaceSettled = _surfaceReady;
+    } else if (_surfaceReady && !_buffering) {
+      _surfaceSettled = true;
+    } else {
+      _surfaceSettled = false;
+    }
+    if (_playing &&
+        !_buffering &&
+        _position >= const Duration(milliseconds: 500)) {
+      _hasProgressedPlayback = true;
+    }
     _duration = handle.currentDuration;
     _buffer = handle.currentBuffer;
     _videoWidth = handle.videoWidth;
@@ -2319,7 +2449,49 @@ class _FeedItemSlideState extends State<FeedItemSlide> {
     _scheduleLetterboxProbe();
 
     _posSub = handle.positionStream.listen((pos) {
+      if (_playing &&
+          !_buffering &&
+          pos >= const Duration(milliseconds: 500)) {
+        _hasProgressedPlayback = true;
+      }
+      if (_playing &&
+          !_buffering &&
+          _surfaceReady &&
+          !_surfaceSettled &&
+          pos >= const Duration(milliseconds: 25)) {
+        _surfaceSettleTimer?.cancel();
+        if (mounted) {
+          setState(() => _surfaceSettled = true);
+        } else {
+          _surfaceSettled = true;
+        }
+      }
       if (mounted) setState(() => _position = pos);
+    });
+    _surfaceSub = handle.renderSurfaceReadyStream.listen((ready) {
+      if (!mounted) return;
+      if (_surfaceReady == ready && (ready || !_surfaceSettled)) return;
+      _surfaceSettleTimer?.cancel();
+      if (!ready) {
+        setState(() {
+          _surfaceReady = false;
+          _surfaceSettled = false;
+        });
+        return;
+      }
+      if (!hasRenderableSurface ||
+          (_playing && !_buffering && _position >= const Duration(milliseconds: 25))) {
+        setState(() {
+          _surfaceReady = true;
+          _surfaceSettled = true;
+        });
+        return;
+      }
+      setState(() => _surfaceReady = true);
+      _surfaceSettleTimer = Timer(const Duration(milliseconds: 95), () {
+        if (!mounted || !_surfaceReady) return;
+        setState(() => _surfaceSettled = true);
+      });
     });
     _durSub = handle.durationStream.listen((dur) {
       if (mounted) setState(() => _duration = dur);
@@ -2343,8 +2515,14 @@ class _FeedItemSlideState extends State<FeedItemSlide> {
       }
     });
     _bufSub = handle.bufferingStream.listen((buffering) {
+      final becameBuffering = buffering && !_buffering;
       if (mounted && _buffering != buffering) {
         setState(() => _buffering = buffering);
+      }
+      if (becameBuffering &&
+          _hasProgressedPlayback &&
+          widget.item.sourceType.isNetworkSource) {
+        widget.onRebufferStall?.call();
       }
       _handleBufferingTelemetry(buffering);
       if (!buffering) {
@@ -2396,8 +2574,13 @@ class _FeedItemSlideState extends State<FeedItemSlide> {
     _stallHintTimer = null;
     _letterboxProbeTimer?.cancel();
     _letterboxProbeTimer = null;
+    _surfaceSettleTimer?.cancel();
+    _surfaceSettleTimer = null;
     _bufferingStallCount = 0;
     _sawPlaybackOnce = false;
+    _hasProgressedPlayback = false;
+    _surfaceReady = false;
+    _surfaceSettled = false;
     unawaited(_posSub?.cancel());
     unawaited(_durSub?.cancel());
     unawaited(_bufPosSub?.cancel());
@@ -2405,6 +2588,7 @@ class _FeedItemSlideState extends State<FeedItemSlide> {
     unawaited(_bufSub?.cancel());
     unawaited(_errSub?.cancel());
     unawaited(_sizeSub?.cancel());
+    unawaited(_surfaceSub?.cancel());
     _posSub = null;
     _durSub = null;
     _bufPosSub = null;
@@ -2412,6 +2596,7 @@ class _FeedItemSlideState extends State<FeedItemSlide> {
     _bufSub = null;
     _errSub = null;
     _sizeSub = null;
+    _surfaceSub = null;
   }
 
   String _formatSize(int bytes) {
@@ -2447,14 +2632,19 @@ class _FeedItemSlideState extends State<FeedItemSlide> {
         _videoHeight > 0 &&
         (_videoWidth > _videoHeight || _detectedLetterbox);
 
+    final effectiveError = _playbackError ?? widget.externalError;
     final thumbPath = (widget.item.thumbnailPath?.trim().isNotEmpty == true)
         ? widget.item.thumbnailPath!.trim()
         : _resolvedThumbPath;
     final hasThumbnail = thumbPath != null && thumbPath.isNotEmpty;
-    final showCoverOverlay = hasThumbnail &&
-        (handle == null ||
-            (!_sawPlaybackOnce &&
-                (_videoWidth <= 0 || _videoHeight <= 0 || _buffering)));
+    final isWaitingFirstFrame = handle == null ||
+        !_surfaceReady ||
+        (!_surfaceSettled && (_playing || !_buffering)) ||
+        (!_sawPlaybackOnce &&
+            (_videoWidth <= 0 || _videoHeight <= 0 || _buffering));
+    final showCoverOverlay = hasThumbnail && isWaitingFirstFrame;
+    final showFrostedPlaceholder =
+        !hasThumbnail && isWaitingFirstFrame && effectiveError == null;
     final mediaContent = widget.isAudioOnly
         ? _AudioOnlyStage(
             title: widget.item.title,
@@ -2471,21 +2661,32 @@ class _FeedItemSlideState extends State<FeedItemSlide> {
                 handle.buildVideoWidget(fit: widget.videoFitMode.boxFit)
               else
                 const ColoredBox(color: Colors.black),
-              if (showCoverOverlay)
-                IgnorePointer(
-                  child: ColoredBox(
-                    color: Colors.black,
-                    child: SizedBox.expand(
-                      child: buildLocalThumbnailImage(
-                        thumbPath,
-                        fit: widget.videoFitMode.boxFit,
-                      ),
-                    ),
-                  ),
-                ),
+              AnimatedSwitcher(
+                duration: const Duration(milliseconds: 140),
+                switchInCurve: Curves.easeOut,
+                switchOutCurve: Curves.easeOut,
+                child: showCoverOverlay
+                    ? IgnorePointer(
+                        key: ValueKey('cover_${widget.item.id}'),
+                        child: ColoredBox(
+                          color: Colors.black,
+                          child: SizedBox.expand(
+                            child: buildLocalThumbnailImage(
+                              thumbPath,
+                              fit: widget.videoFitMode.boxFit,
+                            ),
+                          ),
+                        ),
+                      )
+                    : (showFrostedPlaceholder
+                        ? const IgnorePointer(
+                            key: ValueKey('frosted_loading_stage'),
+                            child: _FrostedVideoLoadingStage(),
+                          )
+                        : const SizedBox.shrink()),
+              ),
             ],
           );
-    final effectiveError = _playbackError ?? widget.externalError;
 
     final showCenterPlayButton = widget.isActive &&
         !_buffering &&
@@ -3695,6 +3896,46 @@ class _BufferingSpeedOverlay extends StatelessWidget {
           key: const Key('feed_buffering_hud'),
           speedBytesPerSec: speedBytesPerSec,
           showSpeed: isSmb,
+        ),
+      ),
+    );
+  }
+}
+
+class _FrostedVideoLoadingStage extends StatelessWidget {
+  const _FrostedVideoLoadingStage();
+
+  @override
+  Widget build(BuildContext context) {
+    return DecoratedBox(
+      decoration: const BoxDecoration(
+        gradient: RadialGradient(
+          center: Alignment.center,
+          radius: 0.9,
+          colors: [
+            Color(0xFF151A26),
+            Colors.black,
+          ],
+        ),
+      ),
+      child: Center(
+        child: ClipRRect(
+          borderRadius: BorderRadius.circular(24),
+          child: BackdropFilter(
+            filter: ImageFilter.blur(sigmaX: 14, sigmaY: 14),
+            child: Container(
+              width: 108,
+              height: 88,
+              decoration: BoxDecoration(
+                color: Colors.white.withValues(alpha: 0.06),
+                borderRadius: BorderRadius.circular(24),
+                border: Border.all(
+                  color: Colors.white.withValues(alpha: 0.10),
+                  width: 0.9,
+                ),
+              ),
+            ),
+          ),
         ),
       ),
     );

@@ -168,6 +168,44 @@ class RangeDiskCache {
   List<ByteRange> _ranges = const [];
   int _bytesSinceFlush = 0;
   Future<void> _ioChain = Future<void>.value();
+  RandomAccessFile? _appendRaf;
+  Timer? _idleRafTimer;
+  Timer? _debouncedFlushTimer;
+
+  Future<void> _closeAppendRafLocked() async {
+    _idleRafTimer?.cancel();
+    _idleRafTimer = null;
+    final raf = _appendRaf;
+    _appendRaf = null;
+    if (raf != null) {
+      try {
+        await raf.close();
+      } catch (_) {}
+    }
+  }
+
+  void _scheduleAppendRafIdleClose() {
+    _idleRafTimer?.cancel();
+    _idleRafTimer = Timer(const Duration(milliseconds: 1500), () {
+      unawaited(_synchronized(() async {
+        await _closeAppendRafLocked();
+        if (_loaded && _bytesSinceFlush > 0) {
+          await _writeIndexLocked();
+        }
+      }));
+    });
+  }
+
+  /// Schedules an asynchronous index flush after active range seeks settle,
+  /// avoiding synchronous flash `fsync` stalls between `ftyp` and `moov` reads.
+  void scheduleIndexFlush([Duration delay = const Duration(milliseconds: 900)]) {
+    if (_bytesSinceFlush <= 0) return;
+    _debouncedFlushTimer?.cancel();
+    _debouncedFlushTimer = Timer(delay, () {
+      _debouncedFlushTimer = null;
+      unawaited(flushIndex().catchError((_) {}));
+    });
+  }
 
   Future<T> _synchronized<T>(Future<T> Function() action) {
     final completer = Completer<T>();
@@ -182,6 +220,9 @@ class RangeDiskCache {
   }
 
   Future<void> _deleteFilesLocked() async {
+    _debouncedFlushTimer?.cancel();
+    _debouncedFlushTimer = null;
+    await _closeAppendRafLocked();
     _extents = const [];
     _ranges = const [];
     _totalLength = 0;
@@ -241,20 +282,33 @@ class RangeDiskCache {
     }
   }
 
-  Future<int> getTotalLength() => _synchronized(() async {
-        await _ensureLoaded();
-        return _totalLength;
-      });
+  Future<int> getTotalLength() {
+    if (_loaded) return Future<int>.value(_totalLength);
+    return _synchronized(() async {
+      await _ensureLoaded();
+      return _totalLength;
+    });
+  }
 
-  Future<String?> getContentType() => _synchronized(() async {
-        await _ensureLoaded();
-        return _contentType;
-      });
+  Future<String?> getContentType() {
+    if (_loaded) return Future<String?>.value(_contentType);
+    return _synchronized(() async {
+      await _ensureLoaded();
+      return _contentType;
+    });
+  }
 
-  Future<List<ByteRange>> getCoveredRanges() => _synchronized(() async {
-        await _ensureLoaded();
-        return List<ByteRange>.unmodifiable(_ranges);
-      });
+  Future<List<ByteRange>> getCoveredRanges() {
+    if (_loaded) {
+      return Future<List<ByteRange>>.value(
+        List<ByteRange>.unmodifiable(_ranges),
+      );
+    }
+    return _synchronized(() async {
+      await _ensureLoaded();
+      return List<ByteRange>.unmodifiable(_ranges);
+    });
+  }
 
   Future<bool> isComplete() => _synchronized(() async {
         await _ensureLoaded();
@@ -291,11 +345,13 @@ class RangeDiskCache {
     return _synchronized(() async {
       await _ensureLoaded();
       final dataFile = File(dataPath);
-      if (!await dataFile.exists() &&
+      final dataExists = await dataFile.exists();
+      if (!dataExists &&
           (_extents.isNotEmpty || _ranges.isNotEmpty || _dataFileLength != 0)) {
         _extents = const [];
         _ranges = const [];
         _dataFileLength = 0;
+        await _closeAppendRafLocked();
       }
       final uncovered = planByteSegments(
         offset,
@@ -304,18 +360,24 @@ class RangeDiskCache {
       ).where((s) => !s.isCached).toList(growable: false);
       if (uncovered.isEmpty) return;
 
-      if (!await dataFile.parent.exists()) {
-        await dataFile.parent.create(recursive: true);
-      }
-      final existingLen =
-          await dataFile.exists() ? await dataFile.length() : 0;
-      if (_dataFileLength != existingLen) {
-        _dataFileLength = existingLen;
+      if (!dataExists) {
+        if (!await dataFile.parent.exists()) {
+          await dataFile.parent.create(recursive: true);
+        }
+        _dataFileLength = 0;
+      } else if (_appendRaf == null) {
+        _dataFileLength = await dataFile.length();
       }
 
       final nextExtents = List<_CacheExtent>.of(_extents);
       var writtenBytes = 0;
-      final raf = await dataFile.open(mode: FileMode.append);
+      _idleRafTimer?.cancel();
+      var raf = _appendRaf;
+      if (raf == null || !dataExists) {
+        await _closeAppendRafLocked();
+        raf = await dataFile.open(mode: FileMode.append);
+        _appendRaf = raf;
+      }
       try {
         for (final seg in uncovered) {
           final sliceStart = seg.start - offset;
@@ -348,8 +410,14 @@ class RangeDiskCache {
             );
           }
         }
-      } finally {
-        await raf.close();
+        if (Platform.isWindows) {
+          await _closeAppendRafLocked();
+        } else {
+          _scheduleAppendRafIdleClose();
+        }
+      } catch (_) {
+        await _closeAppendRafLocked();
+        rethrow;
       }
 
       _extents = nextExtents;
@@ -413,10 +481,15 @@ class RangeDiskCache {
       });
 
   /// Persists any pending interval index changes to disk.
-  Future<void> flushIndex() => _synchronized(() async {
-        if (!_loaded || _bytesSinceFlush == 0) return;
-        await _writeIndexLocked();
-      });
+  Future<void> flushIndex() {
+    _debouncedFlushTimer?.cancel();
+    _debouncedFlushTimer = null;
+    return _synchronized(() async {
+      await _closeAppendRafLocked();
+      if (!_loaded || _bytesSinceFlush == 0) return;
+      await _writeIndexLocked();
+    });
+  }
 
   Future<void> _writeIndexLocked() async {
     final idxFile = File(indexPath);
@@ -485,6 +558,8 @@ class CachingRandomAccessByteSource implements RandomAccessByteSource {
 
     final covered = await diskCache.getCoveredRanges();
     final segments = planByteSegments(start, end, covered);
+    final pendingWrites = <Future<void>>[];
+    var pendingQueuedBytes = 0;
 
     try {
       for (final seg in segments) {
@@ -498,7 +573,19 @@ class CachingRandomAccessByteSource implements RandomAccessByteSource {
               await for (final chunk in inner.openRange(cursor, seg.end)) {
                 if (chunk.isEmpty) continue;
                 yield chunk;
-                await diskCache.writeBytes(cursor, chunk);
+                if (_cacheOn) {
+                  final writeCursor = cursor;
+                  pendingQueuedBytes += chunk.length;
+                  pendingWrites.add(
+                    diskCache.writeBytes(writeCursor, chunk).whenComplete(() {
+                      pendingQueuedBytes -= chunk.length;
+                    }),
+                  );
+                  if (pendingQueuedBytes >= 4 * 1024 * 1024) {
+                    await Future.wait(pendingWrites.toList(growable: false));
+                    pendingWrites.clear();
+                  }
+                }
                 cursor += chunk.length;
               }
               break;
@@ -510,16 +597,31 @@ class CachingRandomAccessByteSource implements RandomAccessByteSource {
           var cursor = seg.start;
           await for (final chunk in inner.openRange(seg.start, seg.end)) {
             if (chunk.isEmpty) continue;
+            // Yield immediately to the loopback proxy so disk I/O never stalls
+            // libmpv streaming; apply light backpressure only above 4 MB backlog.
             yield chunk;
             if (_cacheOn) {
-              await diskCache.writeBytes(cursor, chunk);
+              final writeCursor = cursor;
+              pendingQueuedBytes += chunk.length;
+              pendingWrites.add(
+                diskCache.writeBytes(writeCursor, chunk).whenComplete(() {
+                  pendingQueuedBytes -= chunk.length;
+                }),
+              );
+              if (pendingQueuedBytes >= 4 * 1024 * 1024) {
+                await Future.wait(pendingWrites.toList(growable: false));
+                pendingWrites.clear();
+              }
             }
             cursor += chunk.length;
           }
         }
       }
     } finally {
-      unawaited(diskCache.flushIndex());
+      if (pendingWrites.isNotEmpty) {
+        await Future.wait(pendingWrites).catchError((_) => <void>[]);
+      }
+      diskCache.scheduleIndexFlush();
     }
   }
 }

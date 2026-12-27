@@ -311,5 +311,86 @@ void main() {
         isFalse,
       );
     });
+
+    test('windows openRange requests to maxWindowBytes without gaps', () async {
+      final requestedRanges = <String>[];
+      final windowedServer = await HttpServer.bind(InternetAddress.loopbackIPv4, 0);
+      addTearDown(() => windowedServer.close(force: true));
+      windowedServer.listen((req) async {
+        final range = req.headers.value(HttpHeaders.rangeHeader)!;
+        requestedRanges.add(range);
+        final parts = range.substring(6).split('-');
+        final s = int.parse(parts[0]);
+        final e = int.parse(parts[1]);
+        req.response.statusCode = HttpStatus.partialContent;
+        req.response.headers.set(HttpHeaders.acceptRangesHeader, 'bytes');
+        req.response.headers.set(
+          HttpHeaders.contentRangeHeader,
+          'bytes $s-$e/${payload.length}',
+        );
+        req.response.headers.contentLength = e - s + 1;
+        req.response.add(payload.sublist(s, e + 1));
+        await req.response.close();
+      });
+
+      final source = HttpRangeByteSource(
+        uri: Uri.parse('http://127.0.0.1:${windowedServer.port}/video.mp4'),
+        maxWindowBytes: 256,
+      );
+      addTearDown(source.dispose);
+
+      final out = await _collect(source.openRange(0, payload.length));
+      expect(out, payload);
+      expect(requestedRanges, const [
+        'bytes=0-255',
+        'bytes=256-511',
+        'bytes=512-767',
+        'bytes=768-1023',
+      ]);
+    });
+
+    test('supports dynamic windowBytesProvider and reports TTFB samples', () async {
+      final requestedRanges = <String>[];
+      final ttfbSamples = <int>[];
+      final dynServer = await HttpServer.bind(InternetAddress.loopbackIPv4, 0);
+      addTearDown(() => dynServer.close(force: true));
+      dynServer.listen((req) async {
+        final range = req.headers.value(HttpHeaders.rangeHeader)!;
+        requestedRanges.add(range);
+        final parts = range.substring(6).split('-');
+        final s = int.parse(parts[0]);
+        final e = int.parse(parts[1]);
+        req.response.statusCode = HttpStatus.partialContent;
+        req.response.headers.set(HttpHeaders.acceptRangesHeader, 'bytes');
+        req.response.headers.set(
+          HttpHeaders.contentRangeHeader,
+          'bytes $s-$e/${payload.length}',
+        );
+        req.response.headers.contentLength = e - s + 1;
+        req.response.add(payload.sublist(s, e + 1));
+        await req.response.close();
+      });
+
+      var dynamicWindow = 256;
+      final source = HttpRangeByteSource(
+        uri: Uri.parse('http://127.0.0.1:${dynServer.port}/video.mp4'),
+        windowBytesProvider: () {
+          final current = dynamicWindow;
+          dynamicWindow = 512; // Widen after first window
+          return current;
+        },
+        onTtfbSample: ttfbSamples.add,
+      );
+      addTearDown(source.dispose);
+
+      final out = await _collect(source.openRange(0, payload.length));
+      expect(out, payload);
+      expect(requestedRanges, const [
+        'bytes=0-255',
+        'bytes=256-767',
+        'bytes=768-1023',
+      ]);
+      expect(ttfbSamples.length, 3);
+    });
   });
 }

@@ -5,15 +5,32 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import 'package:aix_player/core/models/media_item.dart';
+import 'package:aix_player/core/player/adaptive_stream_policy.dart';
 import 'package:aix_player/core/player/player_pool_controller.dart';
 import 'package:aix_player/core/player/video_engine.dart';
 
-class FakePlayerHandle implements VideoPlayerHandle {
+class FakePlayerHandle implements VideoPlayerBufferConfigurable {
   Uri? openedUri;
   bool _playing = false;
   bool _disposed = false;
   double volume = 100;
   double rate = 1.0;
+  final List<({int maxBytes, int maxBackBytes, int? readaheadSeconds})>
+      bufferHistory = [];
+
+  @override
+  Future<void> configureBuffer({
+    required int maxBytes,
+    required int maxBackBytes,
+    int? readaheadSeconds,
+    bool? cacheOnDisk,
+  }) async {
+    bufferHistory.add((
+      maxBytes: maxBytes,
+      maxBackBytes: maxBackBytes,
+      readaheadSeconds: readaheadSeconds,
+    ));
+  }
 
   @override
   Duration currentPosition = Duration.zero;
@@ -394,6 +411,162 @@ void main() {
       expect(pool.handleAt(0), isNotNull);
       expect(pool.handleAt(0)?.isPlaying, isFalse);
       expect(notified, contains(0));
+    },
+  );
+
+  test(
+    'applies lightweight preload buffer (4MB/2s) to neighbors and escalates active slots',
+    () async {
+      final engine = FakeVideoEngine();
+      const targetActive = PlayerBufferTuning(
+        maxBytes: 64 * 1024 * 1024,
+        maxBackBytes: 64 * 1024 * 1024,
+        readaheadSeconds: 45,
+      );
+      final pool = PlayerPoolController(
+        engine: engine,
+        uriResolver: (item) async => Uri.parse('file://${item.uri}'),
+        activeBufferTuning: targetActive,
+      );
+      addTearDown(pool.dispose);
+
+      final items = List.generate(
+        3,
+        (i) => MediaItem(
+          id: 'vid_$i',
+          sourceId: 's1',
+          sourceType: MediaSourceType.local,
+          relativePath: 'v$i.mp4',
+          title: 'Video $i',
+          uri: '/v$i.mp4',
+        ),
+      );
+
+      await pool.setPlaylist(items, initialIndex: 0);
+      final active0 = pool.handleAt(0)! as FakePlayerHandle;
+      final preload1 = pool.handleAt(1)! as FakePlayerHandle;
+
+      // Cold open starts with startup tuning (8 MB) before escalation.
+      expect(active0.bufferHistory.first.maxBytes, PlayerBufferTuning.startup.maxBytes);
+      // Preloaded neighbor strictly uses preload tuning (4 MB / 2s).
+      expect(preload1.bufferHistory.last.maxBytes, PlayerBufferTuning.preload.maxBytes);
+      expect(
+        preload1.bufferHistory.last.readaheadSeconds,
+        PlayerBufferTuning.preload.readaheadSeconds,
+      );
+
+      // Swiping to preloaded index 1 promotes its buffer ceiling immediately.
+      await pool.activateIndex(1);
+      expect(preload1.bufferHistory.last.maxBytes, targetActive.maxBytes);
+      expect(
+        preload1.bufferHistory.last.readaheadSeconds,
+        targetActive.readaheadSeconds,
+      );
+
+      // Runtime buffer preset update reflects immediately on active slot.
+      await pool.updateActiveBufferTuning(PlayerBufferTuning.startup);
+      expect(preload1.bufferHistory.last.maxBytes, PlayerBufferTuning.startup.maxBytes);
+    },
+  );
+
+  test(
+    'respects enablePreload=false and bidirectionalPreload=false policies',
+    () async {
+      final engine = FakeVideoEngine();
+      final pool = PlayerPoolController(
+        engine: engine,
+        uriResolver: (item) async => Uri.parse('file://${item.uri}'),
+        enablePreload: false,
+        bidirectionalPreload: false,
+      );
+      addTearDown(pool.dispose);
+
+      final items = List.generate(
+        4,
+        (i) => MediaItem(
+          id: 'vid_$i',
+          sourceId: 's1',
+          sourceType: MediaSourceType.local,
+          relativePath: 'v$i.mp4',
+          title: 'Video $i',
+          uri: '/v$i.mp4',
+        ),
+      );
+
+      await pool.setPlaylist(items, initialIndex: 1);
+      expect(pool.handleAt(1)?.isPlaying, isTrue);
+      expect(pool.handleAt(0), isNull);
+      expect(pool.handleAt(2), isNull);
+
+      // Enable unidirectional preload only: moving forward to 2 warms 3, not 1.
+      pool.updatePreloadPolicy(enabled: true, bidirectional: false);
+      await pool.activateIndex(2);
+      expect(pool.handleAt(3), isNotNull);
+      expect(pool.handleAt(0), isNull);
+    },
+  );
+
+  test(
+    'hintSwipeDirection preloads target before activateIndex and decisionProvider gates lookahead',
+    () async {
+      final engine = FakeVideoEngine();
+      final warmedLookaheads = <String>[];
+      var allowPreloadDecision = true;
+      final pool = PlayerPoolController(
+        engine: engine,
+        uriResolver: (item) async => Uri.parse(item.uri),
+        preloadDelay: const Duration(milliseconds: 25),
+        gateNetworkPreloadOnActiveReady: true,
+        decisionProvider: (item) => AdaptiveStreamDecision(
+          tier: allowPreloadDecision
+              ? NetworkLinkTier.fastLan
+              : NetworkLinkTier.constrained,
+          startupTuning: PlayerBufferTuning.startup,
+          steadyTuning: PlayerBufferTuning.defaultActive,
+          preloadTuning: PlayerBufferTuning.preload,
+          httpWindowBytes: 8 * 1024 * 1024,
+          smbMaxSockets: 2,
+          allowNeighborPreload: allowPreloadDecision,
+          allowMetadataLookahead: allowPreloadDecision,
+          isRapidSwiping: false,
+        ),
+        lookaheadResolver: (item) async {
+          warmedLookaheads.add(item.id);
+        },
+      );
+      addTearDown(pool.dispose);
+
+      final items = List.generate(
+        5,
+        (i) => MediaItem(
+          id: 'net_$i',
+          sourceId: 'smb1',
+          sourceType: MediaSourceType.smb,
+          relativePath: 'n$i.mp4',
+          title: 'SMB $i',
+          uri: 'smb://host/share/n$i.mp4',
+        ),
+      );
+
+      // With constrained decision, neighbor preload & lookahead are suppressed.
+      allowPreloadDecision = false;
+      await pool.setPlaylist(items, initialIndex: 0);
+      await Future<void>.delayed(const Duration(milliseconds: 60));
+      expect(pool.handleAt(1), isNull);
+      expect(warmedLookaheads, isEmpty);
+
+      // Switch to fastLan decision: drag hint immediately starts preloading 1.
+      allowPreloadDecision = true;
+      pool.hintSwipeDirection(1);
+      await Future<void>.delayed(const Duration(milliseconds: 10));
+      expect(pool.handleAt(1), isNotNull);
+      expect(pool.handleAt(1)?.isPlaying, isFalse);
+
+      // Activating 1 warms 2 as neighbor and triggers lookahead for 3.
+      await pool.activateIndex(1);
+      await Future<void>.delayed(const Duration(milliseconds: 240));
+      expect(pool.handleAt(2), isNotNull);
+      expect(warmedLookaheads, contains('net_3'));
     },
   );
 }

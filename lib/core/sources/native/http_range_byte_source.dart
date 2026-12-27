@@ -18,19 +18,52 @@ class HttpRangeByteSource implements RandomAccessByteSource {
     String? contentType,
     this.connectionTimeout = const Duration(seconds: 10),
     this.maxRedirects = 5,
+    this.maxWindowBytes = 8 * 1024 * 1024,
+    this.windowBytesProvider,
+    HttpClient? httpClient,
     this.onNetworkBytes,
-  }) : _contentType = contentType ?? SmbStreamProxy.mimeTypeForPath(uri.path);
+    this.onTtfbSample,
+    this.onBurstTransfer,
+  })  : _contentType = contentType ?? SmbStreamProxy.mimeTypeForPath(uri.path),
+        _externalClient = httpClient;
 
   final Uri uri;
   final Map<String, String> headers;
   final Duration connectionTimeout;
   final int maxRedirects;
-  final void Function(int bytes)? onNetworkBytes;
 
+  /// Caps each upstream HTTP `Range` request to a bounded window (default 8 MB)
+  /// while yielding a seamless stream to the local proxy consumer. Prevents
+  /// open-ended `bytes=N-` requests from keeping huge cloud-CDN transfers open
+  /// when `mpv` only probes headers or the user swipes away.
+  final int maxWindowBytes;
+  final int Function()? windowBytesProvider;
+  final HttpClient? _externalClient;
+  final void Function(int bytes)? onNetworkBytes;
+  final void Function(int ttfbMs)? onTtfbSample;
+  final void Function(int bytes, int elapsedMicroseconds)? onBurstTransfer;
+
+  HttpClient? _ownedClient;
   String _contentType;
   int _cachedLength = -1;
   bool? _supportsRange;
   Uri? _resolvedUri;
+
+  HttpClient _getClient() {
+    final external = _externalClient;
+    if (external != null) return external;
+    return _ownedClient ??= (HttpClient()
+      ..connectionTimeout = connectionTimeout
+      ..idleTimeout = const Duration(seconds: 4)
+      ..maxConnectionsPerHost = 4
+      ..autoUncompress = false);
+  }
+
+  /// Releases the internal [HttpClient] if this instance created its own.
+  void dispose() {
+    _ownedClient?.close(force: true);
+    _ownedClient = null;
+  }
 
   @override
   String get contentType => _contentType;
@@ -59,16 +92,19 @@ class HttpRangeByteSource implements RandomAccessByteSource {
       return (length: _cachedLength, supportsRange: _supportsRange!);
     }
 
-    final client = HttpClient()..connectionTimeout = connectionTimeout;
+    final client = _getClient();
     try {
       // First try a lightweight 1-byte Range GET — reliably tests both real
       // Range support and total length even when servers disable/strip HEAD.
+      final probeSw = Stopwatch()..start();
       final rangeResp = await _sendFollowingRedirects(
         client: client,
         method: 'GET',
         target: _resolvedUri ?? uri,
         extraHeaders: const {HttpHeaders.rangeHeader: 'bytes=0-0'},
       );
+      probeSw.stop();
+      onTtfbSample?.call(probeSw.elapsedMilliseconds);
 
       final mime = rangeResp.headers.contentType?.mimeType;
       if (mime != null && mime.isNotEmpty && mime != 'application/octet-stream') {
@@ -106,13 +142,12 @@ class HttpRangeByteSource implements RandomAccessByteSource {
         );
       }
 
+      await rangeResp.drain<void>();
       _supportsRange = false;
       return (length: 0, supportsRange: false);
     } catch (_) {
       _supportsRange = false;
       return (length: 0, supportsRange: false);
-    } finally {
-      client.close(force: true);
     }
   }
 
@@ -126,44 +161,81 @@ class HttpRangeByteSource implements RandomAccessByteSource {
   @override
   Stream<Uint8List> openRange(int start, int end) async* {
     if (end <= start) return;
-    final client = HttpClient()..connectionTimeout = connectionTimeout;
-    try {
-      final response = await _sendFollowingRedirects(
+    final client = _getClient();
+    var cursor = start;
+
+    while (cursor < end) {
+      final rawWin = windowBytesProvider?.call() ?? maxWindowBytes;
+      final windowSize = rawWin > 0 ? rawWin : (end - cursor);
+      final winEnd = (cursor + windowSize) < end ? (cursor + windowSize) : end;
+      final sw = Stopwatch()..start();
+      var response = await _sendFollowingRedirects(
         client: client,
         method: 'GET',
         target: _resolvedUri ?? uri,
         extraHeaders: {
-          HttpHeaders.rangeHeader: 'bytes=$start-${end - 1}',
+          HttpHeaders.rangeHeader: 'bytes=$cursor-${winEnd - 1}',
         },
       );
+      sw.stop();
+      onTtfbSample?.call(sw.elapsedMilliseconds);
+      if ((response.statusCode == HttpStatus.forbidden ||
+              response.statusCode == HttpStatus.gone) &&
+          _resolvedUri != null &&
+          _resolvedUri != uri) {
+        // Signed 302 CDN URL may have expired; re-resolve from the origin URI.
+        await response.drain<void>();
+        _resolvedUri = null;
+        response = await _sendFollowingRedirects(
+          client: client,
+          method: 'GET',
+          target: uri,
+          extraHeaders: {
+            HttpHeaders.rangeHeader: 'bytes=$cursor-${winEnd - 1}',
+          },
+        );
+      }
       if (response.statusCode != HttpStatus.partialContent &&
           response.statusCode != HttpStatus.ok) {
         await response.drain<void>();
         throw HttpException(
-          'HTTP ${response.statusCode} while reading bytes $start-${end - 1}',
+          'HTTP ${response.statusCode} while reading bytes $cursor-${winEnd - 1}',
           uri: _resolvedUri ?? uri,
         );
       }
 
-      final expected = end - start;
+      final expected = winEnd - cursor;
       var remaining = expected;
+      var receivedInWindow = 0;
+      final bodySw = Stopwatch()..start();
       await for (final chunk in response) {
         if (chunk.isEmpty) continue;
-        final bytes =
-            chunk is Uint8List ? chunk : Uint8List.fromList(chunk);
+        final bytes = chunk is Uint8List ? chunk : Uint8List.fromList(chunk);
         if (bytes.length > remaining) {
           final slice = Uint8List.sublistView(bytes, 0, remaining);
           onNetworkBytes?.call(slice.length);
           yield slice;
+          receivedInWindow += slice.length;
+          remaining = 0;
           break;
         }
         onNetworkBytes?.call(bytes.length);
         yield bytes;
+        receivedInWindow += bytes.length;
         remaining -= bytes.length;
         if (remaining <= 0) break;
       }
-    } finally {
-      client.close(force: true);
+      bodySw.stop();
+      if (receivedInWindow >= 48 * 1024) {
+        onBurstTransfer?.call(receivedInWindow, bodySw.elapsedMicroseconds);
+      }
+
+      if (receivedInWindow <= 0) break;
+      cursor += receivedInWindow;
+      if (response.statusCode == HttpStatus.ok) {
+        // Server ignored Range and returned from offset 0; stop after first pass.
+        break;
+      }
     }
   }
 

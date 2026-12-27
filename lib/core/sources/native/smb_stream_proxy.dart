@@ -347,29 +347,100 @@ class SmbStreamProxy {
     _ensureSpeedTimer();
     response.bufferOutput = false;
     var clientClosed = false;
+    final doneCompleter = Completer<void>();
+    StreamSubscription<List<int>>? sub;
+    var unflushedBytes = 0;
+    var sentFirstChunk = false;
+
+    void finish([Object? error, StackTrace? st]) {
+      if (doneCompleter.isCompleted) return;
+      if (error != null && !clientClosed) {
+        doneCompleter.completeError(error, st);
+      } else {
+        doneCompleter.complete();
+      }
+    }
+
     unawaited(
       response.done.then<void>(
         (_) {
           clientClosed = true;
+          final activeSub = sub;
+          sub = null;
+          if (activeSub != null) {
+            unawaited(activeSub.cancel().catchError((_) {}));
+          }
+          finish();
         },
         onError: (_) {
           clientClosed = true;
+          final activeSub = sub;
+          sub = null;
+          if (activeSub != null) {
+            unawaited(activeSub.cancel().catchError((_) {}));
+          }
+          finish();
         },
       ),
     );
+
     try {
-      // Use `addStream` instead of `source.listen(response.add)` so dart:io
-      // applies real TCP backpressure and pauses the upstream SMB reader when
-      // mpv's demuxer cache is full, preventing unbounded RAM growth and SMB
-      // socket starvation across preloaded/seeked streams.
-      await response.addStream(
-        useExternalUpstreamMeter
-            ? source
-            : source.map((chunk) {
-                _speedTracker.record(chunk.length);
-                return chunk;
-              }),
+      sub = source.listen(
+        (chunk) {
+          if (clientClosed || chunk.isEmpty) return;
+          if (!useExternalUpstreamMeter) {
+            _speedTracker.record(chunk.length);
+          }
+          try {
+            response.add(chunk);
+          } catch (_) {
+            clientClosed = true;
+            final activeSub = sub;
+            sub = null;
+            if (activeSub != null) {
+              unawaited(activeSub.cancel().catchError((_) {}));
+            }
+            finish();
+            return;
+          }
+          unflushedBytes += chunk.length;
+          // Flush immediately on the very first chunk for instant TTFB, then
+          // every 256 KB to enforce real TCP backpressure when mpv's demuxer
+          // buffer fills up.
+          if (!sentFirstChunk || unflushedBytes >= 256 * 1024) {
+            sentFirstChunk = true;
+            unflushedBytes = 0;
+            final activeSub = sub;
+            activeSub?.pause();
+            response.flush().then<void>(
+              (_) {
+                if (!clientClosed) {
+                  activeSub?.resume();
+                }
+              },
+              onError: (_) {
+                clientClosed = true;
+                if (activeSub != null) {
+                  unawaited(activeSub.cancel().catchError((_) {}));
+                }
+                finish();
+              },
+            );
+          }
+        },
+        onError: (Object e, StackTrace st) {
+          finish(e, st);
+        },
+        onDone: finish,
+        cancelOnError: true,
       );
+
+      await doneCompleter.future;
+      final activeSub = sub;
+      sub = null;
+      if (activeSub != null) {
+        await activeSub.cancel().catchError((_) {});
+      }
       if (!clientClosed) {
         await response.flush();
         await response.close();
@@ -381,6 +452,11 @@ class SmbStreamProxy {
     } catch (_) {
       if (!clientClosed) rethrow;
     } finally {
+      final leftover = sub;
+      sub = null;
+      if (leftover != null) {
+        unawaited(leftover.cancel().catchError((_) {}));
+      }
       _activeStreams = (_activeStreams - 1).clamp(0, 1 << 20);
     }
   }

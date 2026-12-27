@@ -1,6 +1,9 @@
 import 'dart:async';
 
+import 'package:flutter/foundation.dart' show debugPrint, kDebugMode;
+
 import '../models/media_item.dart';
+import 'adaptive_stream_policy.dart';
 import 'video_engine.dart';
 
 /// Resolves a playable [Uri] for a [MediaItem] when loading into the pool.
@@ -23,6 +26,14 @@ class PlayerPoolController {
     this.streamResolver,
     this.preloadDelay = Duration.zero,
     this.onSlotChanged,
+    this.activeBufferTuning = PlayerBufferTuning.defaultActive,
+    this.preloadBufferTuning = PlayerBufferTuning.preload,
+    this.startupBufferTuning = PlayerBufferTuning.startup,
+    this.enablePreload = true,
+    this.bidirectionalPreload = true,
+    this.gateNetworkPreloadOnActiveReady = false,
+    this.decisionProvider,
+    this.lookaheadResolver,
   });
 
   final VideoEngine engine;
@@ -30,15 +41,77 @@ class PlayerPoolController {
   final PlayableStreamResolver? streamResolver;
   final Duration preloadDelay;
   final void Function(int index)? onSlotChanged;
+  PlayerBufferTuning activeBufferTuning;
+  final PlayerBufferTuning preloadBufferTuning;
+  final PlayerBufferTuning startupBufferTuning;
+  bool enablePreload;
+  bool bidirectionalPreload;
+  final bool gateNetworkPreloadOnActiveReady;
+  final AdaptiveStreamDecision Function(MediaItem item)? decisionProvider;
+  final Future<void> Function(MediaItem item)? lookaheadResolver;
 
   final Map<int, VideoPlayerHandle> _slots = {};
   final List<VideoPlayerHandle> _recycled = [];
   final Map<int, Future<VideoPlayerHandle?>> _loads = {};
   final Set<VideoPlayerHandle> _inFlightHandles = {};
+  final Set<String> _warmedLookaheadIds = {};
   List<MediaItem> _items = const [];
   int _activeIndex = -1;
   int _playlistEpoch = 0;
   bool _disposed = false;
+
+  AdaptiveStreamDecision? _decisionFor(int index) {
+    if (decisionProvider == null || index < 0 || index >= _items.length) {
+      return null;
+    }
+    return decisionProvider!(_items[index]);
+  }
+
+  /// Hints that the user has begun dragging toward [targetIndex] so an
+  /// uncached adjacent slot can begin resolving and preloading immediately
+  /// before `onPageChanged` settles.
+  void hintSwipeDirection(int targetIndex) {
+    if (_disposed || !enablePreload) return;
+    if (targetIndex < 0 || targetIndex >= _items.length) return;
+    if ((targetIndex - _activeIndex).abs() != 1) return;
+    if (_slots.containsKey(targetIndex) || _loads.containsKey(targetIndex)) {
+      return;
+    }
+    final activeItem =
+        (_activeIndex >= 0 && _activeIndex < _items.length) ? _items[_activeIndex] : null;
+    final decision = activeItem != null ? decisionProvider?.call(activeItem) : null;
+    if (decision != null &&
+        (!decision.allowNeighborPreload || decision.isRapidSwiping)) {
+      return;
+    }
+    final epoch = _playlistEpoch;
+    unawaited(
+      _ensureLoaded(targetIndex, autoPlay: false).then((loaded) {
+        if (loaded != null && !_disposed && epoch == _playlistEpoch) {
+          onSlotChanged?.call(targetIndex);
+        }
+      }),
+    );
+  }
+
+  /// Updates the active playback demuxer buffer ceiling and applies it to the
+  /// currently active slot immediately when loaded.
+  Future<void> updateActiveBufferTuning(PlayerBufferTuning tuning) async {
+    activeBufferTuning = tuning;
+    final active = _slots[_activeIndex];
+    if (active != null && !active.isDisposed && !_disposed) {
+      await active.applyBufferTuning(tuning);
+    }
+  }
+
+  /// Updates neighbor preload behavior dynamically without recreating the pool.
+  void updatePreloadPolicy({
+    required bool enabled,
+    required bool bidirectional,
+  }) {
+    enablePreload = enabled;
+    bidirectionalPreload = bidirectional;
+  }
 
   /// Number of currently bound feed slots in the sliding window (always <= 3).
   int get activeCount => _slots.length;
@@ -56,6 +129,7 @@ class PlayerPoolController {
     bool autoPlay = true,
   }) async {
     final epoch = ++_playlistEpoch;
+    _warmedLookaheadIds.clear();
     _items = List<MediaItem>.unmodifiable(items);
     if (_items.isEmpty) {
       _activeIndex = -1;
@@ -92,33 +166,65 @@ class PlayerPoolController {
     final keepRangeStart = index - 1;
     final keepRangeEnd = index + 1;
 
-    // 1. Recycle handles outside the 3-slot window without tearing down libmpv.
+    // 1. Detach handles outside the 3-slot window and mute neighbors immediately
+    // so audio never leaks while transitioning.
+    final evictHandles = <VideoPlayerHandle>[];
     final evictKeys = _slots.keys
         .where((k) => k < keepRangeStart || k > keepRangeEnd)
         .toList(growable: false);
     for (final key in evictKeys) {
       final handle = _slots.remove(key);
       if (handle != null && !handle.isDisposed) {
-        await handle.pause();
-        await handle.stop();
-        _recycled.add(handle);
+        evictHandles.add(handle);
       }
     }
 
-    // 2. Pause neighbors inside the window.
-    for (final entry in _slots.entries.toList()) {
-      if (_disposed || epoch != _playlistEpoch || _activeIndex != index) return;
-      if (entry.key != index) {
-        await entry.value.pause();
-        await entry.value.setVolume(0);
-      }
+    Future<void> recycleEvicted() async {
+      if (evictHandles.isEmpty) return;
+      await Future.wait(
+        evictHandles.map((handle) async {
+          await handle.setVolume(0).catchError((_) {});
+          await handle.pause().catchError((_) {});
+          await handle.stop().catchError((_) {});
+          if (!_disposed && !handle.isDisposed) {
+            _recycled.add(handle);
+          }
+        }),
+      );
     }
 
-    // 3. Ensure active index is loaded and playing/paused per [autoPlay].
-    if (_disposed || epoch != _playlistEpoch || _activeIndex != index) return;
+    final neighborPauseFuture = Future.wait(
+      _slots.entries
+          .where((entry) => entry.key != index && !entry.value.isDisposed)
+          .map((entry) async {
+            await entry.value.setVolume(0).catchError((_) {});
+            await entry.value.pause().catchError((_) {});
+          }),
+    );
+
     final wasCached = _slots.containsKey(index);
+    Future<void>? evictFuture;
+    if (!wasCached && _recycled.isEmpty && evictHandles.isNotEmpty) {
+      // Must finish recycling an evicted handle before creating/opening a new
+      // slot so active decoder count stays strictly <= 3.
+      await recycleEvicted();
+    } else if (evictHandles.isNotEmpty) {
+      evictFuture = recycleEvicted();
+    }
+
+    // 2. Activate & start playing the target index FIRST (especially instant
+    // when preloaded), rather than blocking behind evicted stop() commands.
+    if (_disposed || epoch != _playlistEpoch || _activeIndex != index) {
+      await neighborPauseFuture;
+      if (evictFuture != null) await evictFuture;
+      return;
+    }
     final currentHandle = await _ensureLoaded(index, autoPlay: autoPlay);
-    if (_disposed || epoch != _playlistEpoch || _activeIndex != index) return;
+    if (_disposed || epoch != _playlistEpoch || _activeIndex != index) {
+      await neighborPauseFuture;
+      if (evictFuture != null) await evictFuture;
+      return;
+    }
     if (currentHandle != null && _activeIndex == index && !_disposed) {
       if (wasCached &&
           restartIfCached &&
@@ -126,6 +232,30 @@ class PlayerPoolController {
         await currentHandle.seek(Duration.zero);
       }
       await currentHandle.setVolume(100);
+      final decision = _decisionFor(index);
+      final targetSteady = decision?.steadyTuning ?? activeBufferTuning;
+      final targetStartup = decision?.startupTuning ?? startupBufferTuning;
+      if (kDebugMode) {
+        debugPrint(
+          '[PerfTrace] activate idx=$index preloaded=$wasCached '
+          'tier=${decision?.tier.name ?? "fixed"} '
+          'bps=${((decision?.estimatedThroughputBps ?? 0) / (1024 * 1024)).toStringAsFixed(1)}MB/s '
+          'ttfb=${decision?.lastTtfbMs ?? -1}ms '
+          'title=${_items[index].title}',
+        );
+      }
+      // Promote preloaded slot (or cold-opened slot) to the active buffer ceiling.
+      if (wasCached) {
+        unawaited(currentHandle.applyBufferTuning(targetSteady));
+      } else {
+        _scheduleActiveBufferEscalation(
+          currentHandle,
+          index,
+          epoch,
+          startupTuning: targetStartup,
+          steadyTuning: targetSteady,
+        );
+      }
       if (autoPlay) {
         await currentHandle.play();
       } else {
@@ -133,17 +263,29 @@ class PlayerPoolController {
       }
     }
 
-    // 4. Silently preload adjacent items inside `[index - 1, index + 1]`
-    // paused & muted, prioritizing the current swipe direction so swiping
-    // back up (e.g. 2 -> 1 -> 0) warms `index - 1` before the next swipe.
-    // Network/SMB sources are limited to 1 delayed preload per activation to
-    // avoid competing for bandwidth with the active stream.
-    final preloadOrder = movingBackward
+    await neighborPauseFuture;
+    if (evictFuture != null) {
+      await evictFuture;
+    }
+
+    final activeDecision = _decisionFor(index);
+    final allowPreloadNow =
+        activeDecision?.allowNeighborPreload ?? enablePreload;
+    if (!allowPreloadNow) return;
+
+    // 3. Silently preload adjacent items inside `[index - 1, index + 1]`
+    // paused & muted with lightweight preload buffer limits (4 MB / 2s),
+    // prioritizing the current swipe direction.
+    final rawOrder = movingBackward
         ? <int>[index - 1, index + 1]
         : <int>[index + 1, index - 1];
+    final preloadOrder =
+        bidirectionalPreload ? rawOrder : <int>[rawOrder.first];
+
+    final immediateTargets = <int>[];
+    final deferredTargets = <int>[];
     var scheduledNetworkPreload = false;
     for (final targetIndex in preloadOrder) {
-      if (_disposed || epoch != _playlistEpoch || _activeIndex != index) return;
       if (targetIndex < 0 ||
           targetIndex >= _items.length ||
           _slots.containsKey(targetIndex)) {
@@ -154,23 +296,149 @@ class PlayerPoolController {
         if (scheduledNetworkPreload) continue;
         scheduledNetworkPreload = true;
       }
-      final shouldDelay = preloadDelay > Duration.zero && isNetwork;
-      if (shouldDelay) {
-        unawaited(
-          Future<void>.delayed(preloadDelay, () async {
-            if (_disposed || epoch != _playlistEpoch || _activeIndex != index) {
-              return;
-            }
-            final loaded = await _ensureLoaded(targetIndex, autoPlay: false);
-            if (loaded != null && !_disposed && epoch == _playlistEpoch) {
-              onSlotChanged?.call(targetIndex);
-            }
-          }),
-        );
+      final shouldDeferItem = isNetwork &&
+          (gateNetworkPreloadOnActiveReady || preloadDelay > Duration.zero);
+      if (shouldDeferItem) {
+        deferredTargets.add(targetIndex);
       } else {
-        final loaded = await _ensureLoaded(targetIndex, autoPlay: false);
-        if (loaded != null && !_disposed && epoch == _playlistEpoch) {
-          onSlotChanged?.call(targetIndex);
+        immediateTargets.add(targetIndex);
+      }
+    }
+
+    for (final targetIndex in immediateTargets) {
+      if (_disposed || epoch != _playlistEpoch || _activeIndex != index) {
+        return;
+      }
+      final loaded = await _ensureLoaded(targetIndex, autoPlay: false);
+      if (loaded != null && !_disposed && epoch == _playlistEpoch) {
+        onSlotChanged?.call(targetIndex);
+      }
+    }
+
+    if (deferredTargets.isNotEmpty) {
+      unawaited(
+        _runDeferredPreloads(
+          targets: deferredTargets,
+          activeIndexSnapshot: index,
+          activeHandle: currentHandle,
+          autoPlay: autoPlay,
+          movingBackward: movingBackward,
+          allowLookahead: activeDecision?.allowMetadataLookahead ?? false,
+          epoch: epoch,
+        ),
+      );
+    }
+  }
+
+  void _scheduleActiveBufferEscalation(
+    VideoPlayerHandle handle,
+    int index,
+    int epoch, {
+    required PlayerBufferTuning startupTuning,
+    required PlayerBufferTuning steadyTuning,
+  }) {
+    if (steadyTuning.maxBytes <= startupTuning.maxBytes) {
+      return;
+    }
+    unawaited(() async {
+      await _waitUntilHandleReady(
+        handle,
+        maxWait: const Duration(milliseconds: 1200),
+      );
+      if (_disposed ||
+          handle.isDisposed ||
+          epoch != _playlistEpoch ||
+          _activeIndex != index) {
+        return;
+      }
+      await handle.applyBufferTuning(steadyTuning);
+    }());
+  }
+
+  Future<void> _waitUntilHandleReady(
+    VideoPlayerHandle handle, {
+    required Duration maxWait,
+  }) async {
+    if (handle.isDisposed ||
+        (handle.isRenderSurfaceReady && !handle.isBuffering)) {
+      return;
+    }
+    final completer = Completer<void>();
+    StreamSubscription<bool>? bufSub;
+    StreamSubscription<({int width, int height})>? sizeSub;
+    Timer? timer;
+
+    void finish() {
+      if (completer.isCompleted) return;
+      timer?.cancel();
+      unawaited(bufSub?.cancel());
+      unawaited(sizeSub?.cancel());
+      completer.complete();
+    }
+
+    timer = Timer(maxWait, finish);
+    bufSub = handle.bufferingStream.listen((buffering) {
+      if (!buffering && handle.videoWidth > 0) {
+        finish();
+      }
+    });
+    sizeSub = handle.videoSizeStream.listen((size) {
+      if (size.width > 0 && size.height > 0 && !handle.isBuffering) {
+        finish();
+      }
+    });
+
+    await completer.future;
+  }
+
+  Future<void> _runDeferredPreloads({
+    required List<int> targets,
+    required int activeIndexSnapshot,
+    required VideoPlayerHandle? activeHandle,
+    required bool autoPlay,
+    required bool movingBackward,
+    required bool allowLookahead,
+    required int epoch,
+  }) async {
+    if (gateNetworkPreloadOnActiveReady &&
+        autoPlay &&
+        activeHandle != null &&
+        !activeHandle.isDisposed) {
+      await _waitUntilHandleReady(
+        activeHandle,
+        maxWait: const Duration(milliseconds: 1100),
+      );
+    } else if (preloadDelay > Duration.zero) {
+      await Future<void>.delayed(preloadDelay);
+    }
+
+    for (final targetIndex in targets) {
+      if (_disposed ||
+          epoch != _playlistEpoch ||
+          _activeIndex != activeIndexSnapshot) {
+        return;
+      }
+      final loaded = await _ensureLoaded(targetIndex, autoPlay: false);
+      if (loaded != null && !_disposed && epoch == _playlistEpoch) {
+        onSlotChanged?.call(targetIndex);
+      }
+    }
+
+    if (allowLookahead &&
+        lookaheadResolver != null &&
+        !_disposed &&
+        epoch == _playlistEpoch &&
+        _activeIndex == activeIndexSnapshot) {
+      final lookaheadIdx =
+          movingBackward ? activeIndexSnapshot - 2 : activeIndexSnapshot + 2;
+      if (lookaheadIdx >= 0 && lookaheadIdx < _items.length) {
+        final lookaheadItem = _items[lookaheadIdx];
+        if (lookaheadItem.sourceType.isNetworkSource &&
+            _warmedLookaheadIds.add(lookaheadItem.id)) {
+          if (_warmedLookaheadIds.length > 128) {
+            _warmedLookaheadIds.remove(_warmedLookaheadIds.first);
+          }
+          unawaited(lookaheadResolver!(lookaheadItem).catchError((_) {}));
         }
       }
     }
@@ -182,6 +450,21 @@ class PlayerPoolController {
     if (handle != null) {
       await handle.pause();
     }
+  }
+
+  /// Mutes and pauses all active/recycled slots without calling `stop()`,
+  /// allowing outgoing route transitions to keep the last frame visible.
+  Future<void> muteAndPauseAll() async {
+    final handles = <VideoPlayerHandle>[
+      ..._slots.values,
+      ..._inFlightHandles,
+    ];
+    await Future.wait(
+      handles.where((h) => !h.isDisposed).map((handle) async {
+        await handle.setVolume(0).catchError((_) {});
+        await handle.pause().catchError((_) {});
+      }),
+    );
   }
 
   /// Resumes the currently active player (e.g. when returning to Feed tab).
@@ -244,6 +527,23 @@ class PlayerPoolController {
 
     _inFlightHandles.add(handle);
     try {
+      final decision = _decisionFor(index);
+      final targetSteady = decision?.steadyTuning ?? activeBufferTuning;
+      final targetStartup = decision?.startupTuning ?? startupBufferTuning;
+      final targetPreload = decision?.preloadTuning ?? preloadBufferTuning;
+      final initialTuning = autoPlay
+          ? (targetSteady.maxBytes <= targetStartup.maxBytes
+              ? targetSteady
+              : targetStartup)
+          : targetPreload;
+      if (kDebugMode) {
+        debugPrint(
+          '[PerfTrace] open_slot idx=$index autoPlay=$autoPlay '
+          'buf=${(initialTuning.maxBytes / (1024 * 1024)).toStringAsFixed(0)}MB '
+          'title=${_items[index].title}',
+        );
+      }
+      await handle.applyBufferTuning(initialTuning);
       await handle.setVolume(autoPlay ? 100 : 0);
       await handle.open(
         resolved.uri,

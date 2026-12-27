@@ -23,7 +23,15 @@ class ThumbnailService {
     if (bytes > 0) maxCacheBytes = bytes;
   }
 
+  bool get isPlaybackPriorityActive => false;
+
+  void acquirePlaybackPriority() {}
+
+  void releasePlaybackPriority() {}
+
   void clearFailureCache() {}
+
+  String? peekCachedPathSync(String itemId) => null;
 
   Future<String?> getCachedPath(String itemId) async => null;
 

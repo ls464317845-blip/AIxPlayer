@@ -119,6 +119,15 @@ String _normalizeFolderPath(String raw) {
       .replaceAll(RegExp(r'^/+|/+$'), '');
 }
 
+/// Extracts the normalized directory path containing [item], or `''` at root.
+String extractItemFolderPath(MediaItem item) {
+  final rel = _normalizeFolderPath(item.relativePath);
+  if (rel.isEmpty) return '';
+  final segments = rel.split('/').where((s) => s.isNotEmpty).toList();
+  if (segments.length <= 1) return '';
+  return segments.sublist(0, segments.length - 1).join('/');
+}
+
 /// Resolves the physical local directory path for [folder] using its items'
 /// URIs and configured [sources], suitable for `.nomedia` hiding and rescanning.
 String resolveLocalFolderAbsolutePath(

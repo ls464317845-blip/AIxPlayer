@@ -32,9 +32,10 @@ class MediaKitVideoEngine implements VideoEngine {
   Future<VideoPlayerHandle> createPlayer() async {
     final player = Player(
       configuration: const PlayerConfiguration(
-        // 64 MB forward & back demuxer cache so scrubbing back on NAS streams
-        // stays in memory longer without re-requesting SMB ranges.
-        bufferSize: 64 * 1024 * 1024,
+        // Start with a moderate 16 MB baseline; PlayerPoolController dynamically
+        // tunes demuxer-max-bytes down to 4 MB for preloading neighbors and up to
+        // the user's configured active ceiling (8-128 MB) once active.
+        bufferSize: 16 * 1024 * 1024,
       ),
     );
     final controller = VideoController(player);
@@ -43,18 +44,42 @@ class MediaKitVideoEngine implements VideoEngine {
 }
 
 class _MediaKitPlayerHandle
-    implements VideoPlayerHandle, VideoPlayerDiagnostics {
+    implements
+        VideoPlayerHandle,
+        VideoPlayerDiagnostics,
+        VideoPlayerBufferConfigurable,
+        VideoPlayerRenderableState {
   _MediaKitPlayerHandle(this._player, this._controller) {
+    _controller.notifier.addListener(_onControllerSurfaceChanged);
+    _controller.id.addListener(_onControllerSurfaceChanged);
+    _controller.rect.addListener(_onControllerSurfaceChanged);
+    _surfaceParamsSub = _player.stream.videoParams.listen((p) {
+      final oriented = _currentOrientedSize(p);
+      if (oriented.width > 0 && oriented.height > 0) {
+        _awaitingFreshVideoParams = false;
+      }
+      _onControllerSurfaceChanged();
+    });
     if (!kIsWeb) {
-      unawaited(_ensureMaxVolumeConfigured());
+      unawaited(_ensureBasePropertiesConfigured());
     }
   }
 
   final Player _player;
   final VideoController _controller;
+  final StreamController<bool> _surfaceReadyController =
+      StreamController<bool>.broadcast();
+  StreamSubscription<VideoParams>? _surfaceParamsSub;
   bool _disposed = false;
-  bool _maxVolumeConfigured = false;
+  bool _basePropertiesConfigured = false;
+  bool _awaitingFreshVideoParams = false;
+  bool _lastEmittedSurfaceReady = false;
   double _volume = 100.0;
+  int? _lastMaxBytes;
+  int? _lastMaxBackBytes;
+  int? _lastReadaheadSeconds;
+  bool? _lastCacheOnDisk;
+  int _openTraceSeq = 0;
 
   @override
   bool get isDisposed => _disposed;
@@ -62,15 +87,104 @@ class _MediaKitPlayerHandle
   @override
   double get currentVolume => _volume;
 
-  Future<void> _ensureMaxVolumeConfigured() async {
-    if (kIsWeb || _disposed || _maxVolumeConfigured) return;
+  @override
+  bool get isRenderSurfaceReady {
+    if (_disposed || _awaitingFreshVideoParams) return false;
+    final oriented = _currentOrientedSize();
+    if (oriented.width <= 0 || oriented.height <= 0) return false;
+    if (kIsWeb) return true;
+    final rect = _controller.rect.value;
+    return _controller.platform.isCompleted &&
+        _controller.id.value != null &&
+        rect != null &&
+        rect.width > 1.0 &&
+        rect.height > 1.0;
+  }
+
+  @override
+  Stream<bool> get renderSurfaceReadyStream => _surfaceReadyController.stream;
+
+  void _onControllerSurfaceChanged() {
+    if (_disposed) return;
+    final ready = isRenderSurfaceReady;
+    if (ready != _lastEmittedSurfaceReady) {
+      _lastEmittedSurfaceReady = ready;
+      if (!_surfaceReadyController.isClosed) {
+        _surfaceReadyController.add(ready);
+      }
+    }
+  }
+
+  Future<void> _ensureControllerReady() async {
+    if (_disposed) return;
+    if (!_controller.platform.isCompleted) {
+      try {
+        await _controller.platform.future
+            .timeout(const Duration(milliseconds: 500));
+      } catch (_) {}
+    }
+    if (!kIsWeb && !_basePropertiesConfigured) {
+      await _ensureBasePropertiesConfigured();
+    }
+  }
+
+  Future<void> _setMpvProperty(String name, String value) async {
+    if (kIsWeb || _disposed) return;
     try {
       final platform = _player.platform;
       if (platform != null) {
-        await (platform as dynamic).setProperty('volume-max', '200');
-        _maxVolumeConfigured = true;
+        await (platform as dynamic).setProperty(name, value);
       }
     } catch (_) {}
+  }
+
+  Future<void> _ensureBasePropertiesConfigured() async {
+    if (kIsWeb || _disposed || _basePropertiesConfigured) return;
+    _basePropertiesConfigured = true;
+    await Future.wait([
+      _setMpvProperty('volume-max', '200'),
+      // Render and resume as soon as 0.15s is buffered instead of mpv's 1.0s
+      // default, cutting ~800ms of post-moov black screen on NAS streams.
+      _setMpvProperty('cache-pause-wait', '0.15'),
+      _setMpvProperty('demuxer-lavf-probesize', '1048576'),
+      _setMpvProperty('demuxer-lavf-analyzeduration', '1'),
+    ]);
+  }
+
+  @override
+  Future<void> configureBuffer({
+    required int maxBytes,
+    required int maxBackBytes,
+    int? readaheadSeconds,
+    bool? cacheOnDisk,
+  }) async {
+    if (kIsWeb || _disposed) return;
+    final clampedMax = maxBytes.clamp(1024 * 1024, 512 * 1024 * 1024);
+    final clampedBack = maxBackBytes.clamp(512 * 1024, clampedMax);
+    final futures = <Future<void>>[];
+    if (_lastMaxBytes != clampedMax) {
+      _lastMaxBytes = clampedMax;
+      futures.add(_setMpvProperty('demuxer-max-bytes', '$clampedMax'));
+    }
+    if (_lastMaxBackBytes != clampedBack) {
+      _lastMaxBackBytes = clampedBack;
+      futures.add(_setMpvProperty('demuxer-max-back-bytes', '$clampedBack'));
+    }
+    if (readaheadSeconds != null && _lastReadaheadSeconds != readaheadSeconds) {
+      _lastReadaheadSeconds = readaheadSeconds;
+      futures.add(
+        _setMpvProperty('demuxer-readahead-secs', '$readaheadSeconds'),
+      );
+    }
+    if (cacheOnDisk != null && _lastCacheOnDisk != cacheOnDisk) {
+      _lastCacheOnDisk = cacheOnDisk;
+      futures.add(
+        _setMpvProperty('cache-on-disk', cacheOnDisk ? 'yes' : 'no'),
+      );
+    }
+    if (futures.isNotEmpty) {
+      await Future.wait(futures);
+    }
   }
 
   Future<String?> _getMpvProperty(String name) async {
@@ -152,6 +266,21 @@ class _MediaKitPlayerHandle
   @override
   Stream<bool> get completedStream => _player.stream.completed;
 
+  static bool _shouldUseMpvDiskCache(Uri uri) {
+    if (uri.isScheme('file') ||
+        uri.isScheme('content') ||
+        uri.isScheme('fd')) {
+      return false;
+    }
+    // Loopback proxy URLs are already backed by RangeDiskCache; avoid writing
+    // duplicate mpv-cache temp files to app cache storage.
+    if ((uri.isScheme('http') || uri.isScheme('https')) &&
+        (uri.host == '127.0.0.1' || uri.host == 'localhost')) {
+      return false;
+    }
+    return true;
+  }
+
   @override
   Future<void> open(
     Uri uri, {
@@ -159,6 +288,35 @@ class _MediaKitPlayerHandle
     Map<String, String> httpHeaders = const {},
   }) async {
     if (_disposed) return;
+    final seq = ++_openTraceSeq;
+    _awaitingFreshVideoParams = true;
+    _onControllerSurfaceChanged();
+    final sw = kDebugMode ? (Stopwatch()..start()) : null;
+    await _ensureControllerReady();
+    if (_disposed || seq != _openTraceSeq) return;
+    final wantDiskCache = _shouldUseMpvDiskCache(uri);
+    if (!kIsWeb && _lastCacheOnDisk != wantDiskCache) {
+      _lastCacheOnDisk = wantDiskCache;
+      await _setMpvProperty('cache-on-disk', wantDiskCache ? 'yes' : 'no');
+    }
+    if (kDebugMode && sw != null) {
+      final label = uri.queryParameters['path'] ?? uri.pathSegments.lastOrNull ?? uri.toString();
+      StreamSubscription<VideoParams>? sizeSub;
+      sizeSub = _player.stream.videoParams.listen((p) {
+        if (seq != _openTraceSeq || _disposed) {
+          unawaited(sizeSub?.cancel());
+          return;
+        }
+        final w = p.dw ?? p.w ?? 0;
+        final h = p.dh ?? p.h ?? 0;
+        if (w > 0 && h > 0) {
+          debugPrint(
+            '[PerfTrace] firstVideoParams play=$play ${w}x$h in ${sw.elapsedMilliseconds}ms ($label)',
+          );
+          unawaited(sizeSub?.cancel());
+        }
+      });
+    }
     await _player.open(
       Media(
         uri.toString(),
@@ -166,6 +324,12 @@ class _MediaKitPlayerHandle
       ),
       play: play,
     );
+    if (kDebugMode && sw != null) {
+      final label = uri.queryParameters['path'] ?? uri.pathSegments.lastOrNull ?? uri.toString();
+      debugPrint(
+        '[PerfTrace] open_cmd_done play=$play in ${sw.elapsedMilliseconds}ms ($label)',
+      );
+    }
   }
 
   @override
@@ -183,6 +347,8 @@ class _MediaKitPlayerHandle
   @override
   Future<void> stop() async {
     if (_disposed) return;
+    _awaitingFreshVideoParams = true;
+    _onControllerSurfaceChanged();
     await _player.stop();
   }
 
@@ -204,7 +370,7 @@ class _MediaKitPlayerHandle
     final clamped = kIsWeb ? volume.clamp(0.0, 100.0) : volume.clamp(0.0, 200.0);
     _volume = clamped;
     if (!kIsWeb && clamped > 100.0) {
-      await _ensureMaxVolumeConfigured();
+      await _ensureBasePropertiesConfigured();
     }
     await _player.setVolume(clamped);
   }
@@ -304,6 +470,11 @@ class _MediaKitPlayerHandle
   Future<void> dispose() async {
     if (_disposed) return;
     _disposed = true;
+    _controller.notifier.removeListener(_onControllerSurfaceChanged);
+    _controller.id.removeListener(_onControllerSurfaceChanged);
+    _controller.rect.removeListener(_onControllerSurfaceChanged);
+    unawaited(_surfaceParamsSub?.cancel());
+    unawaited(_surfaceReadyController.close());
     try {
       await _player.setVolume(0);
     } catch (_) {}

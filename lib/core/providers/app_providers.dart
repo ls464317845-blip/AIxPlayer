@@ -20,6 +20,7 @@ import '../metadata/tmdb_scraper_client.dart';
 import '../models/media_item.dart';
 import '../models/source_config.dart';
 import '../models/tag_category.dart';
+import '../player/adaptive_stream_policy.dart';
 import '../player/media_kit_video_engine.dart';
 import '../player/video_engine.dart';
 import '../privacy/credential_vault.dart';
@@ -683,6 +684,75 @@ extension NetworkThumbnailPolicyX on NetworkThumbnailPolicy {
       };
 }
 
+/// Active playback `libmpv` demuxer buffer cap presets.
+///
+/// Preloaded neighbor slots are always kept lightweight (4 MB / 2 s) so they
+/// do not contend with the active video; once active, the player escalates
+/// to the selected ceiling.
+enum PlayerBufferPreset {
+  adaptiveAuto(32 * 1024 * 1024, 32 * 1024 * 1024, 25),
+  light8Mb(8 * 1024 * 1024, 4 * 1024 * 1024, 8),
+  balanced32Mb(32 * 1024 * 1024, 32 * 1024 * 1024, 25),
+  large64Mb(64 * 1024 * 1024, 64 * 1024 * 1024, 45),
+  ultra128Mb(128 * 1024 * 1024, 64 * 1024 * 1024, 60);
+
+  const PlayerBufferPreset(
+    this.maxBytes,
+    this.maxBackBytes,
+    this.readaheadSeconds,
+  );
+
+  final int maxBytes;
+  final int maxBackBytes;
+  final int readaheadSeconds;
+
+  bool get isAdaptive => this == PlayerBufferPreset.adaptiveAuto;
+
+  PlayerBufferTuning toBufferTuning() => PlayerBufferTuning(
+        maxBytes: maxBytes,
+        maxBackBytes: maxBackBytes,
+        readaheadSeconds: readaheadSeconds,
+      );
+
+  String localizedLabel(AppLocalizations l10n) => switch (this) {
+        PlayerBufferPreset.adaptiveAuto => l10n.s.playerBufferAdaptiveAuto,
+        PlayerBufferPreset.light8Mb => l10n.s.playerBufferLight8Mb,
+        PlayerBufferPreset.balanced32Mb => l10n.s.playerBufferBalanced32Mb,
+        PlayerBufferPreset.large64Mb => l10n.s.playerBufferLarge64Mb,
+        PlayerBufferPreset.ultra128Mb => l10n.s.playerBufferUltra128Mb,
+      };
+
+  String localizedDescription(AppLocalizations l10n) => switch (this) {
+        PlayerBufferPreset.adaptiveAuto => l10n.s.playerBufferAdaptiveAutoDesc,
+        PlayerBufferPreset.light8Mb => l10n.s.playerBufferLight8MbDesc,
+        PlayerBufferPreset.balanced32Mb => l10n.s.playerBufferBalanced32MbDesc,
+        PlayerBufferPreset.large64Mb => l10n.s.playerBufferLarge64MbDesc,
+        PlayerBufferPreset.ultra128Mb => l10n.s.playerBufferUltra128MbDesc,
+      };
+}
+
+/// Strategy controlling adjacent video preloading inside Feed / Standalone players.
+enum FeedPreloadMode {
+  off,
+  light,
+  aggressive;
+
+  bool get isEnabled => this != FeedPreloadMode.off;
+  bool get isBidirectional => this == FeedPreloadMode.aggressive;
+
+  String localizedLabel(AppLocalizations l10n) => switch (this) {
+        FeedPreloadMode.off => l10n.s.feedPreloadOff,
+        FeedPreloadMode.light => l10n.s.feedPreloadLight,
+        FeedPreloadMode.aggressive => l10n.s.feedPreloadAggressive,
+      };
+
+  String localizedDescription(AppLocalizations l10n) => switch (this) {
+        FeedPreloadMode.off => l10n.s.feedPreloadOffDesc,
+        FeedPreloadMode.light => l10n.s.feedPreloadLightDesc,
+        FeedPreloadMode.aggressive => l10n.s.feedPreloadAggressiveDesc,
+      };
+}
+
 /// Disk LRU cap for cached video thumbnails under `thumbnails/`.
 enum ThumbnailCacheMaxSize {
   mb500(500 * 1024 * 1024, '500 MB'),
@@ -743,6 +813,8 @@ class AppPreferences {
     this.preferRemoteSidecarThumbnails = true,
     this.remoteThumbnailFolderNames = kDefaultRemoteThumbnailFolders,
     this.thumbnailCacheMaxSize = ThumbnailCacheMaxSize.gb1,
+    this.playerBufferPreset = PlayerBufferPreset.adaptiveAuto,
+    this.feedPreloadMode = FeedPreloadMode.light,
     this.favoriteIconStyle = FavoriteIconStyle.heart,
     this.customFavoriteIconPath,
     this.tmdbApiKey = '',
@@ -847,6 +919,8 @@ class AppPreferences {
   final bool preferRemoteSidecarThumbnails;
   final String remoteThumbnailFolderNames;
   final ThumbnailCacheMaxSize thumbnailCacheMaxSize;
+  final PlayerBufferPreset playerBufferPreset;
+  final FeedPreloadMode feedPreloadMode;
   final FavoriteIconStyle favoriteIconStyle;
   final String? customFavoriteIconPath;
   final String tmdbApiKey;
@@ -971,6 +1045,8 @@ class AppPreferences {
     bool? preferRemoteSidecarThumbnails,
     String? remoteThumbnailFolderNames,
     ThumbnailCacheMaxSize? thumbnailCacheMaxSize,
+    PlayerBufferPreset? playerBufferPreset,
+    FeedPreloadMode? feedPreloadMode,
     FavoriteIconStyle? favoriteIconStyle,
     String? customFavoriteIconPath,
     bool clearCustomFavoriteIcon = false,
@@ -1063,6 +1139,8 @@ class AppPreferences {
           remoteThumbnailFolderNames ?? this.remoteThumbnailFolderNames,
       thumbnailCacheMaxSize:
           thumbnailCacheMaxSize ?? this.thumbnailCacheMaxSize,
+      playerBufferPreset: playerBufferPreset ?? this.playerBufferPreset,
+      feedPreloadMode: feedPreloadMode ?? this.feedPreloadMode,
       favoriteIconStyle: favoriteIconStyle ?? this.favoriteIconStyle,
       customFavoriteIconPath: clearCustomFavoriteIcon
           ? null
@@ -1177,6 +1255,10 @@ Future<AppPreferences> loadPersistedAppPreferences(
         await vault.readAppPref('remote_thumbnail_folder_names');
     final savedThumbCacheMaxSize =
         await vault.readAppPref('thumbnail_cache_max_size');
+    final savedPlayerBufferPreset =
+        await vault.readAppPref('player_buffer_preset');
+    final savedFeedPreloadMode =
+        await vault.readAppPref('feed_preload_mode');
     final savedFavStyle = await vault.readAppPref('favorite_icon_style');
     final savedCustomFavPath =
         await vault.readAppPref('custom_favorite_icon_path');
@@ -1426,6 +1508,14 @@ Future<AppPreferences> loadPersistedAppPreferences(
               .where((e) => e.name == savedThumbCacheMaxSize)
               .firstOrNull ??
           prefs.thumbnailCacheMaxSize,
+      playerBufferPreset: PlayerBufferPreset.values
+              .where((e) => e.name == savedPlayerBufferPreset)
+              .firstOrNull ??
+          prefs.playerBufferPreset,
+      feedPreloadMode: FeedPreloadMode.values
+              .where((e) => e.name == savedFeedPreloadMode)
+              .firstOrNull ??
+          prefs.feedPreloadMode,
       iosDownloadSaveLocation: IosDownloadSaveLocation.values
               .where((e) => e.name == savedIosDownloadLocation)
               .firstOrNull ??
@@ -1745,6 +1835,16 @@ class AppPreferencesNotifier extends Notifier<AppPreferences> {
   void setThumbnailCacheMaxSize(ThumbnailCacheMaxSize maxSize) {
     state = state.copyWith(thumbnailCacheMaxSize: maxSize);
     unawaited(_savePref('thumbnail_cache_max_size', maxSize.name));
+  }
+
+  void setPlayerBufferPreset(PlayerBufferPreset preset) {
+    state = state.copyWith(playerBufferPreset: preset);
+    unawaited(_savePref('player_buffer_preset', preset.name));
+  }
+
+  void setFeedPreloadMode(FeedPreloadMode mode) {
+    state = state.copyWith(feedPreloadMode: mode);
+    unawaited(_savePref('feed_preload_mode', mode.name));
   }
 
   void setIosDownloadSaveLocation(IosDownloadSaveLocation location) {
@@ -2381,6 +2481,10 @@ final mediaSourceRegistryProvider = Provider<MediaSourceRegistry>((ref) {
   );
   ref.onDispose(registry.dispose);
   return registry;
+});
+
+final adaptiveStreamPolicyProvider = Provider<AdaptiveStreamPolicyEngine>((ref) {
+  return ref.watch(mediaSourceRegistryProvider).streamPolicyEngine;
 });
 
 /// Optional callback invoked by [PrivacyCurtainWrapper] when the app enters

@@ -46,27 +46,35 @@ class StandaloneVideoPlayerPage extends ConsumerStatefulWidget {
     required this.items,
     this.initialIndex = 0,
     this.title,
+    this.onLastViewedChanged,
   });
 
   final List<MediaItem> items;
   final int initialIndex;
   final String? title;
+  final ValueChanged<MediaItem?>? onLastViewedChanged;
 
-  static Future<void> open(
+  static Future<MediaItem?> open(
     BuildContext context, {
     required List<MediaItem> items,
     int initialIndex = 0,
     String? title,
-  }) =>
-      Navigator.of(context).push(
-        MaterialPageRoute(
-          builder: (_) => StandaloneVideoPlayerPage(
-            items: items,
-            initialIndex: initialIndex,
-            title: title,
-          ),
+  }) async {
+    MediaItem? lastViewed = items.isNotEmpty
+        ? items[initialIndex.clamp(0, items.length - 1)]
+        : null;
+    final popped = await Navigator.of(context).push<MediaItem?>(
+      MaterialPageRoute<MediaItem?>(
+        builder: (_) => StandaloneVideoPlayerPage(
+          items: items,
+          initialIndex: initialIndex,
+          title: title,
+          onLastViewedChanged: (item) => lastViewed = item,
         ),
-      );
+      ),
+    );
+    return popped ?? lastViewed;
+  }
 
   @override
   ConsumerState<StandaloneVideoPlayerPage> createState() =>
@@ -103,6 +111,20 @@ class _StandaloneVideoPlayerPageState
   bool _wasPlayingForAutoClear = false;
   String? _playbackErrorMessage;
   String? _playbackErrorItemId;
+  late final _thumbnailService = ref.read(thumbnailServiceProvider);
+  bool _holdsThumbPriority = false;
+
+  void _setThumbPlaybackPriority(bool active) {
+    if (_holdsThumbPriority == active) return;
+    _holdsThumbPriority = active;
+    try {
+      if (active) {
+        _thumbnailService.acquirePlaybackPriority();
+      } else {
+        _thumbnailService.releasePlaybackPriority();
+      }
+    } catch (_) {}
+  }
   StreamSubscription<bool>? _completedSub;
   StreamSubscription<bool>? _trackingBufferingSub;
   StreamSubscription<int>? _speedSub;
@@ -145,6 +167,10 @@ class _StandaloneVideoPlayerPageState
     return _items[_currentIndex];
   }
 
+  void _notifyLastViewedChanged() {
+    widget.onLastViewedChanged?.call(_currentItem);
+  }
+
   @override
   void initState() {
     super.initState();
@@ -155,12 +181,22 @@ class _StandaloneVideoPlayerPageState
     _currentIndex = _items.isEmpty
         ? 0
         : widget.initialIndex.clamp(0, _items.length - 1);
+    _notifyLastViewedChanged();
+    final initialPrefs = ref.read(appPreferencesProvider);
     _pageController = PageController(initialPage: _currentIndex);
+    _pageController.addListener(_handlePageScrollHint);
+    _setThumbPlaybackPriority(true);
     _pool = PlayerPoolController(
       engine: ref.read(videoEngineProvider),
       uriResolver: _resolvePlayableUri,
       streamResolver: _resolvePlayableStream,
-      preloadDelay: const Duration(milliseconds: 900),
+      preloadDelay: const Duration(milliseconds: 120),
+      activeBufferTuning: initialPrefs.playerBufferPreset.toBufferTuning(),
+      enablePreload: initialPrefs.feedPreloadMode.isEnabled,
+      bidirectionalPreload: initialPrefs.feedPreloadMode.isBidirectional,
+      gateNetworkPreloadOnActiveReady: true,
+      decisionProvider: (item) => evaluateAndApplyStreamPolicy(ref, item),
+      lookaheadResolver: (item) => warmUpLookaheadItem(ref, item),
       onSlotChanged: (_) {
         if (!_disposing && mounted) {
           setState(() {});
@@ -176,8 +212,8 @@ class _StandaloneVideoPlayerPageState
       }
     });
 
-    WidgetsBinding.instance.addPostFrameCallback((_) {
-      if (!mounted) return;
+    Future.microtask(() {
+      if (!mounted || _disposing) return;
       _syncSystemUiMode();
       // Ensure any active background feed player stops before standalone playback.
       ref.read(activePauseHookProvider)?.call();
@@ -194,7 +230,7 @@ class _StandaloneVideoPlayerPageState
               autoPlay: true,
             )
             .then((_) {
-          if (!mounted) return;
+          if (!mounted || _disposing) return;
           final handle = _pool.handleAt(_currentIndex);
           if ((_playbackRate - 1.0).abs() > 0.01) {
             unawaited(handle?.setRate(_playbackRate));
@@ -205,7 +241,7 @@ class _StandaloneVideoPlayerPageState
           _bindViewTracker(_currentItem, handle, reset: true);
           setState(() {});
         }).catchError((Object error) {
-          if (!mounted || initialItem == null) return;
+          if (!mounted || _disposing || initialItem == null) return;
           _handlePlaybackOpenError(initialItem, error);
         }),
       );
@@ -241,9 +277,21 @@ class _StandaloneVideoPlayerPageState
     }
   }
 
+  void _handlePageScrollHint() {
+    if (_disposing || !mounted || !_pageController.hasClients) return;
+    final page = _pageController.page;
+    if (page == null) return;
+    final delta = page - _currentIndex;
+    if (delta.abs() >= 0.15 && delta.abs() < 0.95) {
+      _pool.hintSwipeDirection(delta > 0 ? _currentIndex + 1 : _currentIndex - 1);
+    }
+  }
+
   @override
   void dispose() {
     _disposing = true;
+    _setThumbPlaybackPriority(false);
+    _pageController.removeListener(_handlePageScrollHint);
     WidgetsBinding.instance.removeObserver(this);
     try {
       _persistCurrentPositionNow();
@@ -912,6 +960,9 @@ class _StandaloneVideoPlayerPageState
   Future<void> _onPageChanged(int index) async {
     if (!mounted || index < 0 || index >= _items.length) return;
     final item = _items[index];
+    if (item.sourceType.isNetworkSource) {
+      ref.read(adaptiveStreamPolicyProvider).recordSwipeTransition();
+    }
     final itemId = item.id;
     if (_autoOverlayHidden) {
       setState(() => _autoOverlayHidden = false);
@@ -925,6 +976,7 @@ class _StandaloneVideoPlayerPageState
         _playbackErrorItemId = null;
       }
     });
+    _notifyLastViewedChanged();
     _scheduleNetworkStallCheck(item);
     final restartIfCached =
         !ref.read(appPreferencesProvider).autoResumeEnabled;
@@ -955,6 +1007,9 @@ class _StandaloneVideoPlayerPageState
     setState(() {
       _items[idx] = updated;
     });
+    if (idx == _currentIndex) {
+      _notifyLastViewedChanged();
+    }
   }
 
   void _removeItemLocally(String itemId) {
@@ -970,8 +1025,9 @@ class _StandaloneVideoPlayerPageState
         _currentIndex = keptIndex >= 0 ? keptIndex : idx.clamp(0, _items.length - 1);
       }
     });
+    _notifyLastViewedChanged();
     if (_items.isEmpty) {
-      Navigator.of(context).pop();
+      Navigator.of(context).pop(_currentItem);
       return;
     }
     unawaited(
@@ -1386,6 +1442,23 @@ class _StandaloneVideoPlayerPageState
 
   @override
   Widget build(BuildContext context) {
+    ref.listen<PlayerBufferPreset>(
+      appPreferencesProvider.select((p) => p.playerBufferPreset),
+      (_, next) {
+        final item = _currentItem;
+        final tuning = item != null
+            ? evaluateAndApplyStreamPolicy(ref, item).steadyTuning
+            : next.toBufferTuning();
+        unawaited(_pool.updateActiveBufferTuning(tuning));
+      },
+    );
+    ref.listen<FeedPreloadMode>(
+      appPreferencesProvider.select((p) => p.feedPreloadMode),
+      (_, next) => _pool.updatePreloadPolicy(
+        enabled: next.isEnabled,
+        bidirectional: next.isBidirectional,
+      ),
+    );
     final isAudioOnly = ref.watch(audioOnlyModeProvider);
     final prefs = ref.watch(appPreferencesProvider);
     final gesturePreset = _isLandscape
@@ -1416,14 +1489,18 @@ class _StandaloneVideoPlayerPageState
       canPop: !_isLandscape && !_clearScreenMode && !_isScreenLocked,
       onPopInvokedWithResult: (didPop, _) {
         if (didPop) {
+          _notifyLastViewedChanged();
           _disposing = true;
+          _setThumbPlaybackPriority(false);
           try {
             _persistCurrentPositionNow();
           } catch (_) {}
           _networkStallCheckTimer?.cancel();
           _networkVideoCache.pauseAutoCacheTasks();
           _restoreSystemUiOnExit();
-          unawaited(_pool.dispose());
+          // Keep the frozen last frame visible during the route exit animation;
+          // State.dispose() calls _pool.dispose() once popped.
+          unawaited(_pool.muteAndPauseAll());
           return;
         }
         if (_isScreenLocked) return;
@@ -1463,8 +1540,11 @@ class _StandaloneVideoPlayerPageState
                   item: item,
                   handle: handle,
                   isActive: index == _currentIndex,
+                  expectAutoPlay: true,
                   resolveCachedThumbnail:
                       ref.read(thumbnailServiceProvider).getCachedPath,
+                  peekCachedThumbnail:
+                      ref.read(thumbnailServiceProvider).peekCachedPathSync,
                   onLetterboxDetected: () {
                     if (!_letterboxFitTracker.isDetected(item.id)) {
                       setState(() => _letterboxFitTracker.markDetected(item.id));
@@ -1538,6 +1618,9 @@ class _StandaloneVideoPlayerPageState
                       setState(() => _isScreenLocked = !_isScreenLocked),
                   onWakeAutoOverlay: _wakeAutoOverlay,
                   onResetAutoClear: _scheduleAutoClearTimer,
+                  onRebufferStall: () => ref
+                      .read(adaptiveStreamPolicyProvider)
+                      .recordRebufferEvent(),
                   onRetry: () {
                     if (handle == null) return;
                     unawaited(() async {
@@ -1591,7 +1674,7 @@ class _StandaloneVideoPlayerPageState
                             height: 38,
                           ),
                           padding: EdgeInsets.zero,
-                          onPressed: () => Navigator.of(context).pop(),
+                          onPressed: () => Navigator.of(context).pop(_currentItem),
                           icon: const Icon(
                             Icons.arrow_back_ios_new_rounded,
                             size: 18,
@@ -1664,7 +1747,7 @@ class _StandaloneVideoPlayerPageState
                         mainAxisSize: MainAxisSize.min,
                         children: [
                           OutlinedButton(
-                            onPressed: () => Navigator.of(context).pop(),
+                            onPressed: () => Navigator.of(context).pop(_currentItem),
                             style: OutlinedButton.styleFrom(
                               foregroundColor: Colors.white,
                               side: const BorderSide(color: Colors.white30),

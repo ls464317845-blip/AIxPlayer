@@ -56,12 +56,46 @@ class ThumbnailService {
   final Map<String, Timer> _sidecarDebounceTimers = {};
   final Map<String, int> _cancelGenById = {};
   final Set<String> _sidecarFailedIds = <String>{};
+  final Map<String, String> _knownPaths = <String, String>{};
   int _activeSidecarWorkers = 0;
 
   Directory? _cacheDir;
   VideoPlayerHandle? _workerPlayer;
   bool _processing = false;
   bool _disposed = false;
+  int _playbackPriorityDepth = 0;
+
+  /// Whether active video playback currently holds network/decoder priority.
+  bool get isPlaybackPriorityActive => _playbackPriorityDepth > 0;
+
+  /// Suspends background network thumbnail extraction (and aborts any in-flight
+  /// network `_workerPlayer` stream) while foreground video playback is active.
+  void acquirePlaybackPriority() {
+    _playbackPriorityDepth++;
+    if (_playbackPriorityDepth == 1 && !_disposed) {
+      final active = _activeJob;
+      if (active != null && active.item.sourceType.isNetworkSource) {
+        unawaited(
+          _workerPlayer
+              ?.stop()
+              .timeout(const Duration(seconds: 1), onTimeout: () {})
+              .catchError((_) {}),
+        );
+      }
+    }
+  }
+
+  /// Releases foreground playback priority and resumes any queued thumbnails.
+  void releasePlaybackPriority() {
+    if (_playbackPriorityDepth <= 0) return;
+    _playbackPriorityDepth--;
+    if (_playbackPriorityDepth == 0 && !_disposed) {
+      _pumpSidecarWorkers();
+      if (_queue.isNotEmpty) {
+        unawaited(_drainQueue());
+      }
+    }
+  }
 
   /// Updates the disk LRU cache size cap at runtime and trims excess files.
   void setMaxCacheBytes(int bytes) {
@@ -99,13 +133,19 @@ class ThumbnailService {
     _sidecarFailedIds.clear();
   }
 
+  /// Synchronously peeks the in-memory thumbnail path cache so player slides
+  /// can render an already-loaded cover on Frame 0 without async black flash.
+  String? peekCachedPathSync(String itemId) => _knownPaths[itemId];
+
   /// Returns cached thumbnail file path immediately if present on disk.
   Future<String?> getCachedPath(String itemId) async {
     final dir = await _ensureCacheDir();
     final file = File(p.join(dir.path, '${_cacheKey(itemId)}.jpg'));
     if (await file.exists() && (await file.length()) > 0) {
+      _knownPaths[itemId] = file.path;
       return file.path;
     }
+    _knownPaths.remove(itemId);
     return null;
   }
 
@@ -117,6 +157,7 @@ class ThumbnailService {
     final outFile = File(outPath);
     await outFile.writeAsBytes(bytes, flush: true);
     _failedIds.remove(itemId);
+    _knownPaths[itemId] = outFile.path;
     await _enforceLruLimit(dir);
     return outFile.path;
   }
@@ -229,7 +270,9 @@ class ThumbnailService {
   }
 
   void _pumpSidecarWorkers() {
+    if (isPlaybackPriorityActive) return;
     while (!_disposed &&
+        !isPlaybackPriorityActive &&
         _activeSidecarWorkers < maxSidecarConcurrency &&
         _sidecarQueue.isNotEmpty) {
       final job = _sidecarQueue.removeFirst();
@@ -288,6 +331,7 @@ class ThumbnailService {
 
       _sidecarFailedIds.remove(job.item.id);
       _failedIds.remove(job.item.id);
+      _knownPaths[job.item.id] = outPath;
       await _enforceLruLimit(dir);
       if (!job.completer.isCompleted) {
         job.completer.complete(outPath);
@@ -334,17 +378,51 @@ class ThumbnailService {
     try {
       final dir = await _ensureCacheDir();
       while (_queue.isNotEmpty && !_disposed) {
-        final job = _queue.removeFirst();
+        if (isPlaybackPriorityActive) {
+          // Allow instant local native extractions, but pause network jobs so
+          // foreground SMB/WebDAV video playback gets 100% of link & decoder.
+          final localIdx = _queue
+              .toList(growable: false)
+              .indexWhere((j) => !j.item.sourceType.isNetworkSource);
+          if (localIdx < 0) {
+            break;
+          }
+        }
+        final job = isPlaybackPriorityActive
+            ? () {
+                final localJob = _queue.firstWhere(
+                  (j) => !j.item.sourceType.isNetworkSource,
+                );
+                _queue.remove(localJob);
+                return localJob;
+              }()
+            : _queue.removeFirst();
         _pendingById.remove(job.item.id);
         _activeJob = job;
         try {
           String? resultPath;
+          var yieldedToPlayback = false;
           for (var attempt = 0; attempt < 2; attempt++) {
             if (_disposed || job.deleted) break;
+            if (isPlaybackPriorityActive &&
+                job.item.sourceType.isNetworkSource) {
+              yieldedToPlayback = true;
+              break;
+            }
             try {
               resultPath = await _extractSingle(job, dir);
               if (resultPath != null) break;
+              if (isPlaybackPriorityActive &&
+                  job.item.sourceType.isNetworkSource) {
+                yieldedToPlayback = true;
+                break;
+              }
             } catch (e) {
+              if (isPlaybackPriorityActive &&
+                  job.item.sourceType.isNetworkSource) {
+                yieldedToPlayback = true;
+                break;
+              }
               debugPrint(
                 '[Thumb] attempt ${attempt + 1} failed for "${job.item.title}": $e',
               );
@@ -357,6 +435,13 @@ class ThumbnailService {
               await Future<void>.delayed(const Duration(milliseconds: 200));
             }
           }
+          if (yieldedToPlayback && !_disposed && !job.deleted) {
+            // Re-queue cleanly so Library cards still get their cover once
+            // the user exits fullscreen playback.
+            _pendingById[job.item.id] = job;
+            _queue.addFirst(job);
+            continue;
+          }
           if (job.deleted) {
             if (resultPath != null) {
               try {
@@ -368,8 +453,10 @@ class ThumbnailService {
           }
           if (resultPath == null) {
             _failedIds.add(job.item.id);
+            _knownPaths.remove(job.item.id);
           } else {
             _failedIds.remove(job.item.id);
+            _knownPaths[job.item.id] = resultPath;
             await _enforceLruLimit(dir);
           }
           if (!job.completer.isCompleted) {
@@ -495,6 +582,14 @@ class ThumbnailService {
     _workerPlayer ??= await engine.createPlayer();
     final player = _workerPlayer!;
     try {
+      await player.applyBufferTuning(
+        const PlayerBufferTuning(
+          maxBytes: 2 * 1024 * 1024,
+          maxBackBytes: 512 * 1024,
+          readaheadSeconds: 1,
+        ),
+        cacheOnDisk: false,
+      );
       await player.setVolume(0);
       final isLocalFile = uri.isScheme('file') ||
           job.item.sourceType == MediaSourceType.local;
@@ -506,7 +601,11 @@ class ThumbnailService {
         httpHeaders: job.item.httpHeaders,
         timeout: waitTimeout,
       );
-      if (_disposed || job.deleted) return null;
+      if (_disposed ||
+          job.deleted ||
+          (isPlaybackPriorityActive && job.item.sourceType.isNetworkSource)) {
+        return null;
+      }
 
       if (!frameReady && (player.videoWidth <= 0 || player.videoHeight <= 0)) {
         debugPrint(
@@ -516,19 +615,22 @@ class ThumbnailService {
         return null;
       }
 
-      // Give the decoder a settle window and capture an immediate fallback
-      // frame before attempting a seek (large remote MKV/MP4 files can stall
-      // on seek within short windows).
-      await Future<void>.delayed(const Duration(milliseconds: 180));
+      // Give the decoder a settle window and capture an immediate frame.
+      // For network videos, avoid the expensive 10% seek + 600ms extra wait
+      // whenever the initial keyframe screenshot already succeeds.
+      await Future<void>.delayed(const Duration(milliseconds: 120));
       Uint8List? fallbackBytes;
       try {
         fallbackBytes =
-            await player.screenshot().timeout(const Duration(seconds: 4));
+            await player.screenshot().timeout(const Duration(seconds: 3));
       } catch (_) {}
 
       final duration = player.currentDuration;
       Uint8List? bytes;
-      if (duration >= const Duration(seconds: 3)) {
+      final shouldSeekForBetterFrame = isLocalFile ||
+          fallbackBytes == null ||
+          fallbackBytes.length < 2048;
+      if (shouldSeekForBetterFrame && duration >= const Duration(seconds: 3)) {
         final targetMs = (duration.inMilliseconds * 0.1).round().clamp(500, 3000);
         try {
           await player
@@ -595,6 +697,7 @@ class ThumbnailService {
       if (totalBytes <= maxCacheBytes) break;
       try {
         await entry.file.delete();
+        _knownPaths.removeWhere((_, cached) => cached == entry.file.path);
         totalBytes -= entry.size;
       } catch (_) {}
     }
@@ -616,6 +719,7 @@ class ThumbnailService {
   Future<void> deleteThumbnail(String itemId) async {
     if (_activeJob?.item.id == itemId) _activeJob!.deleted = true;
     _failedIds.remove(itemId);
+    _knownPaths.remove(itemId);
     cancelPending(itemId);
     final dir = await _ensureCacheDir();
     final file = File(p.join(dir.path, '${_cacheKey(itemId)}.jpg'));
@@ -632,6 +736,7 @@ class ThumbnailService {
     for (final itemId in itemIds) {
       if (_activeJob?.item.id == itemId) _activeJob!.deleted = true;
       _failedIds.remove(itemId);
+      _knownPaths.remove(itemId);
       cancelPending(itemId);
     }
     final dir = await _ensureCacheDir();
@@ -649,6 +754,7 @@ class ThumbnailService {
   Future<void> clearCache() async {
     _failedIds.clear();
     _sidecarFailedIds.clear();
+    _knownPaths.clear();
     final dir = await _ensureCacheDir();
     await for (final entity in dir.list(followLinks: false)) {
       if (entity is File && p.basename(entity.path) != '.nomedia') {

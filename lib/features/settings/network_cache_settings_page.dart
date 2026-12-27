@@ -446,6 +446,125 @@ class _NetworkCacheSettingsPageState
     );
   }
 
+  Future<void> _showScrollableOptionSheet({
+    required String title,
+    required List<Widget> items,
+  }) async {
+    final tokens = AppThemeTokens.of(context);
+    await showModalBottomSheet<void>(
+      context: context,
+      useSafeArea: true,
+      isScrollControlled: true,
+      backgroundColor: tokens.cardBackground,
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
+      ),
+      builder: (sheetCtx) {
+        final maxSheetHeight = MediaQuery.sizeOf(sheetCtx).height * 0.78;
+        return ConstrainedBox(
+          constraints: BoxConstraints(maxHeight: maxSheetHeight),
+          child: SafeArea(
+            top: false,
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                const SizedBox(height: 10),
+                Container(
+                  width: 38,
+                  height: 4,
+                  decoration: BoxDecoration(
+                    color: tokens.hairlineSeparator,
+                    borderRadius: BorderRadius.circular(2),
+                  ),
+                ),
+                Padding(
+                  padding: const EdgeInsets.fromLTRB(16, 14, 16, 8),
+                  child: Align(
+                    alignment: AlignmentDirectional.centerStart,
+                    child: Text(
+                      title,
+                      style: const TextStyle(
+                        fontSize: 16,
+                        fontWeight: FontWeight.w700,
+                      ),
+                    ),
+                  ),
+                ),
+                Flexible(
+                  child: SingleChildScrollView(
+                    padding: const EdgeInsets.only(bottom: 10),
+                    child: Column(
+                      mainAxisSize: MainAxisSize.min,
+                      children: items,
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          ),
+        );
+      },
+    );
+  }
+
+  Future<void> _pickPlayerBufferPreset(
+    AppPreferences prefs,
+    AppPreferencesNotifier notifier,
+  ) async {
+    final tokens = AppThemeTokens.of(context);
+    final accent = Theme.of(context).colorScheme.primary;
+    final l10n = AppLocalizations.of(context);
+    await _showScrollableOptionSheet(
+      title: l10n.s.setNetCacheBufferCapSheetTitle,
+      items: [
+        for (final preset in PlayerBufferPreset.values)
+          ListTile(
+            title: Text(preset.localizedLabel(l10n)),
+            subtitle: Text(
+              preset.localizedDescription(l10n),
+              style: TextStyle(fontSize: 12, color: tokens.mutedText),
+            ),
+            trailing: prefs.playerBufferPreset == preset
+                ? Icon(Icons.check_circle_rounded, color: accent)
+                : null,
+            onTap: () {
+              notifier.setPlayerBufferPreset(preset);
+              Navigator.of(context).pop();
+            },
+          ),
+      ],
+    );
+  }
+
+  Future<void> _pickFeedPreloadMode(
+    AppPreferences prefs,
+    AppPreferencesNotifier notifier,
+  ) async {
+    final tokens = AppThemeTokens.of(context);
+    final accent = Theme.of(context).colorScheme.primary;
+    final l10n = AppLocalizations.of(context);
+    await _showScrollableOptionSheet(
+      title: l10n.s.setNetCachePreloadModeSheetTitle,
+      items: [
+        for (final mode in FeedPreloadMode.values)
+          ListTile(
+            title: Text(mode.localizedLabel(l10n)),
+            subtitle: Text(
+              mode.localizedDescription(l10n),
+              style: TextStyle(fontSize: 12, color: tokens.mutedText),
+            ),
+            trailing: prefs.feedPreloadMode == mode
+                ? Icon(Icons.check_circle_rounded, color: accent)
+                : null,
+            onTap: () {
+              notifier.setFeedPreloadMode(mode);
+              Navigator.of(context).pop();
+            },
+          ),
+      ],
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final prefs = ref.watch(appPreferencesProvider);
@@ -858,6 +977,96 @@ class _NetworkCacheSettingsPageState
                     onTap: () => _pickIosSaveLocation(prefs, notifier),
                   ),
                 ],
+              ],
+            ),
+          ),
+          Padding(
+            padding: const EdgeInsets.fromLTRB(12, 18, 12, 8),
+            child: Text(
+              l10n.s.setNetCachePlaybackSection,
+              style: TextStyle(
+                fontSize: 13,
+                fontWeight: FontWeight.w600,
+                color: tokens.mutedText,
+              ),
+            ),
+          ),
+          Material(
+            color: tokens.cardBackground,
+            borderRadius: BorderRadius.circular(14),
+            clipBehavior: Clip.antiAlias,
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                ListTile(
+                  key: const Key('settings_player_buffer_preset'),
+                  leading: Icon(
+                    Icons.memory_rounded,
+                    size: 20,
+                    color: tokens.mutedText,
+                  ),
+                  title: Text(
+                    l10n.s.setNetCacheBufferCapTitle,
+                    style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w500),
+                  ),
+                  subtitle: Text(
+                    prefs.playerBufferPreset.localizedDescription(l10n),
+                    maxLines: 2,
+                    overflow: TextOverflow.ellipsis,
+                    style: TextStyle(fontSize: 12, color: tokens.mutedText),
+                  ),
+                  trailing: Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Text(
+                        prefs.playerBufferPreset.localizedLabel(l10n),
+                        style: TextStyle(fontSize: 13, color: tokens.mutedText),
+                      ),
+                      const SizedBox(width: 4),
+                      Icon(
+                        Icons.chevron_right_rounded,
+                        size: 18,
+                        color: tokens.mutedText,
+                      ),
+                    ],
+                  ),
+                  onTap: () => _pickPlayerBufferPreset(prefs, notifier),
+                ),
+                const Divider(indent: 48),
+                ListTile(
+                  key: const Key('settings_feed_preload_mode'),
+                  leading: Icon(
+                    Icons.bolt_rounded,
+                    size: 20,
+                    color: tokens.mutedText,
+                  ),
+                  title: Text(
+                    l10n.s.setNetCachePreloadModeTitle,
+                    style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w500),
+                  ),
+                  subtitle: Text(
+                    prefs.feedPreloadMode.localizedDescription(l10n),
+                    maxLines: 2,
+                    overflow: TextOverflow.ellipsis,
+                    style: TextStyle(fontSize: 12, color: tokens.mutedText),
+                  ),
+                  trailing: Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Text(
+                        prefs.feedPreloadMode.localizedLabel(l10n),
+                        style: TextStyle(fontSize: 13, color: tokens.mutedText),
+                      ),
+                      const SizedBox(width: 4),
+                      Icon(
+                        Icons.chevron_right_rounded,
+                        size: 18,
+                        color: tokens.mutedText,
+                      ),
+                    ],
+                  ),
+                  onTap: () => _pickFeedPreloadMode(prefs, notifier),
+                ),
               ],
             ),
           ),

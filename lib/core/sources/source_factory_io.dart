@@ -5,6 +5,7 @@ import 'package:flutter/foundation.dart' show debugPrint;
 
 import '../models/media_item.dart';
 import '../models/source_config.dart';
+import '../player/adaptive_stream_policy.dart';
 import '../privacy/credential_vault.dart';
 import 'media_source.dart';
 import 'native/cached_byte_source.dart';
@@ -29,7 +30,8 @@ class MediaSourceRegistry {
     this.feedHeadersProvider,
     this.rangeCacheBasePathResolver,
     this.isRangeCacheEnabled,
-  }) {
+    AdaptiveStreamPolicyEngine? streamPolicyEngine,
+  }) : streamPolicyEngine = streamPolicyEngine ?? AdaptiveStreamPolicyEngine() {
     _proxy = SmbStreamProxy(
       resolver: _resolveByteSource,
       useExternalUpstreamMeter: true,
@@ -40,11 +42,29 @@ class MediaSourceRegistry {
   final Map<String, String> Function()? feedHeadersProvider;
   final Future<String?> Function(String itemId)? rangeCacheBasePathResolver;
   final bool Function()? isRangeCacheEnabled;
+  final AdaptiveStreamPolicyEngine streamPolicyEngine;
   late final SmbStreamProxy _proxy;
+  int _currentHttpWindowBytes = 8 * 1024 * 1024;
+  int _currentSmbMaxSockets = 3;
   final Map<String, MediaSource> _instances = {};
   final Map<String, String> _smbItemIdsByKey = {};
   final Map<String, HttpRangeByteSource> _httpSourcesByItemId = {};
   final Map<String, RangeDiskCache> _diskCachesByItemId = {};
+  final HttpClient _sharedRangeHttpClient = HttpClient()
+    ..connectionTimeout = const Duration(seconds: 10)
+    ..idleTimeout = const Duration(seconds: 15)
+    ..maxConnectionsPerHost = 6
+    ..autoUncompress = false;
+
+  /// Updates the adaptive upstream window & concurrency ceilings applied to
+  /// active HTTP Range and SMB streaming sockets.
+  void updateStreamBudget({
+    required int httpWindowBytes,
+    required int smbMaxSockets,
+  }) {
+    _currentHttpWindowBytes = httpWindowBytes.clamp(512 * 1024, 32 * 1024 * 1024);
+    _currentSmbMaxSockets = smbMaxSockets.clamp(1, 3);
+  }
 
   /// Real-time SMB proxy transfer speed in bytes/sec.
   Stream<int> get streamSpeedBytesPerSecond => _proxy.speedBytesPerSecondStream;
@@ -71,6 +91,12 @@ class MediaSourceRegistry {
           password: password,
           proxy: _proxy,
           onNetworkBytes: _proxy.recordUpstreamBytes,
+          onTtfbSample: (ms) => streamPolicyEngine.recordProbeSample(ttfbMs: ms),
+          onBurstTransfer: (bytes, us) => streamPolicyEngine.recordBurstTransfer(
+            bytes: bytes,
+            elapsedMicroseconds: us,
+          ),
+          maxReadSocketsProvider: () => _currentSmbMaxSockets,
         );
       case MediaSourceType.webdav:
         final password = await vault.readSourcePassword(config.id) ?? '';
@@ -159,7 +185,14 @@ class MediaSourceRegistry {
       httpSource = HttpRangeByteSource(
         uri: directUri,
         headers: headers,
+        httpClient: _sharedRangeHttpClient,
+        windowBytesProvider: () => _currentHttpWindowBytes,
         onNetworkBytes: _proxy.recordUpstreamBytes,
+        onTtfbSample: (ms) => streamPolicyEngine.recordProbeSample(ttfbMs: ms),
+        onBurstTransfer: (bytes, us) => streamPolicyEngine.recordBurstTransfer(
+          bytes: bytes,
+          elapsedMicroseconds: us,
+        ),
       );
       final probe = await httpSource.probe();
       if (!probe.supportsRange || probe.length <= 0) {
@@ -382,6 +415,15 @@ class MediaSourceRegistry {
     final throughputMBps = (sampledBytes > 0 && elapsedUs > 0)
         ? (sampledBytes / (1024 * 1024)) / (elapsedUs / 1000000.0)
         : null;
+    if (latencyMs > 0) {
+      streamPolicyEngine.recordProbeSample(ttfbMs: latencyMs);
+    }
+    if (sampledBytes > 0 && elapsedUs > 0) {
+      streamPolicyEngine.recordBurstTransfer(
+        bytes: sampledBytes,
+        elapsedMicroseconds: elapsedUs,
+      );
+    }
     return NetworkSpeedTestResult(
       latencyMs: latencyMs,
       throughputMBps: throughputMBps,
@@ -492,6 +534,26 @@ class MediaSourceRegistry {
     return byteSource.openRange(0, length);
   }
 
+  /// Pre-resolves metadata, 302 redirects, or SMB file handles for an upcoming
+  /// network item without pulling video payload bytes.
+  Future<void> warmUpLookahead(MediaItem item, SourceConfig config) async {
+    if (!item.sourceType.isNetworkSource) return;
+    try {
+      final source = await getOrCreate(config);
+      if (source is SmbMediaSource) {
+        final relOrUri = item.isTrashed ? item.uri : item.relativePath;
+        await source.warmUpFileMetadata(relOrUri);
+        return;
+      }
+      final resolved = await source.resolvePlayableStream(item);
+      await resolveCachedProxyUri(
+        item,
+        directUri: resolved.uri,
+        headers: resolved.headers,
+      );
+    } catch (_) {}
+  }
+
   Future<void> remove(String sourceId) async {
     final instance = _instances.remove(sourceId);
     await instance?.dispose();
@@ -502,6 +564,7 @@ class MediaSourceRegistry {
       await instance.dispose();
     }
     _instances.clear();
+    _sharedRangeHttpClient.close(force: true);
     await _proxy.stop();
   }
 }

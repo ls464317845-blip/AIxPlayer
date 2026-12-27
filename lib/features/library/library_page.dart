@@ -1,9 +1,11 @@
 import 'dart:async';
+import 'dart:math' as math;
 import 'dart:ui' show ImageFilter;
 
 import 'package:file_picker/file_picker.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:path/path.dart' as p;
 
@@ -85,6 +87,13 @@ class _LibraryPageState extends ConsumerState<LibraryPage> {
   final Set<String> _selectedItemIds = {};
   final TextEditingController _searchCtrl = TextEditingController();
   final FocusNode _searchFocusNode = FocusNode();
+  final ScrollController _scrollCtrl = ScrollController();
+  final GlobalKey _videoSliverAnchorKey = GlobalKey();
+  final Object _locateKeyNamespace = Object();
+  String? _highlightedItemId;
+  Timer? _highlightTimer;
+  double _lastViewportWidth = 0;
+  int _lastCols = 2;
 
   MediaSourceType get _scopedSourceType =>
       widget.scope == LibraryScope.local
@@ -126,9 +135,33 @@ class _LibraryPageState extends ConsumerState<LibraryPage> {
 
   @override
   void dispose() {
+    _highlightTimer?.cancel();
+    _scrollCtrl.dispose();
     _searchFocusNode.dispose();
     _searchCtrl.dispose();
     super.dispose();
+  }
+
+  GlobalObjectKey _itemLocateKey(LibraryBrowseMode mode, String itemId) =>
+      GlobalObjectKey((_locateKeyNamespace, mode, itemId));
+
+  void _highlightReturnedItem(String itemId) {
+    _highlightTimer?.cancel();
+    setState(() => _highlightedItemId = itemId);
+    _highlightTimer = Timer(const Duration(milliseconds: 1600), () {
+      if (!mounted || _highlightedItemId != itemId) return;
+      setState(() => _highlightedItemId = null);
+    });
+  }
+
+  Future<void> _waitForNextFrame() {
+    final completer = Completer<void>();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!completer.isCompleted) {
+        completer.complete();
+      }
+    });
+    return completer.future;
   }
 
   List<MediaItem> get _selectedItems => _items
@@ -2031,17 +2064,212 @@ class _LibraryPageState extends ConsumerState<LibraryPage> {
       unawaited(_openNetworkItemWithGuard(queue, clampedIndex, tapped));
       return;
     }
-    unawaited(
-      StandaloneVideoPlayerPage.open(
-        context,
-        items: queue,
-        initialIndex: clampedIndex,
-      ).then((_) {
-        if (mounted) {
-          unawaited(_loadData(silent: true));
-        }
-      }),
+    unawaited(_openPlayerAndLocate(queue, clampedIndex));
+  }
+
+  Future<void> _openPlayerAndLocate(
+    List<MediaItem> queue,
+    int index,
+  ) async {
+    final exitedItem = await StandaloneVideoPlayerPage.open(
+      context,
+      items: queue,
+      initialIndex: index,
     );
+    if (!mounted) return;
+    await _loadData(silent: true);
+    if (!mounted || exitedItem == null) return;
+    await _locateReturnedItem(exitedItem, queue: queue);
+  }
+
+  Future<void> _locateReturnedItem(
+    MediaItem exitedItem, {
+    required List<MediaItem> queue,
+  }) async {
+    await _waitForNextFrame();
+    if (!mounted) return;
+
+    final prefs = ref.read(appPreferencesProvider);
+    final browseMode = widget.scope == LibraryScope.local
+        ? prefs.localBrowseMode
+        : prefs.networkBrowseMode;
+    final isFolderMode = browseMode == LibraryBrowseMode.folder;
+
+    List<MediaItem> currentVisibleVideos() => isFolderMode
+        ? buildDirectorySlice(_items, _currentFolderPath).directFiles
+        : _items;
+
+    var visible = currentVisibleVideos();
+    var targetIndex = visible.indexWhere((e) => e.id == exitedItem.id);
+
+    if (targetIndex < 0 &&
+        isFolderMode &&
+        _items.any((e) => e.id == exitedItem.id)) {
+      final targetFolder = extractItemFolderPath(exitedItem);
+      if (targetFolder != _currentFolderPath) {
+        _setFolderPath(targetFolder);
+        await _waitForNextFrame();
+        if (!mounted) return;
+        visible = currentVisibleVideos();
+        targetIndex = visible.indexWhere((e) => e.id == exitedItem.id);
+      }
+    }
+
+    if (targetIndex < 0) {
+      final fallback = _findNearestVisibleItem(exitedItem, queue, visible);
+      if (fallback == null) return;
+      targetIndex = visible.indexWhere((e) => e.id == fallback.id);
+      if (targetIndex < 0) return;
+    }
+
+    final targetItem = visible[targetIndex];
+    _highlightReturnedItem(targetItem.id);
+
+    if (!_scrollCtrl.hasClients) return;
+    final existingCtx = _itemLocateKey(browseMode, targetItem.id).currentContext;
+    if (existingCtx != null && existingCtx.mounted) {
+      if (_isContextComfortablyVisible(existingCtx)) {
+        return;
+      }
+      await Scrollable.ensureVisible(
+        existingCtx,
+        alignment: 0.28,
+        duration: const Duration(milliseconds: 240),
+        curve: Curves.easeOutCubic,
+      );
+      return;
+    }
+
+    final maxExtent = _scrollCtrl.position.maxScrollExtent;
+    if (maxExtent <= 0) return;
+
+    var baseOffset = 0.0;
+    final anchorRo = _videoSliverAnchorKey.currentContext?.findRenderObject();
+    if (anchorRo is RenderSliver) {
+      baseOffset = anchorRo.constraints.precedingScrollExtent;
+    }
+
+    final relativeY = _estimateVideoSliverItemOffset(
+      browseMode: browseMode,
+      isFolderMode: isFolderMode,
+      visible: visible,
+      targetIndex: targetIndex,
+    );
+    final viewport = _scrollCtrl.position.viewportDimension;
+    final initialOffset = (baseOffset + relativeY - viewport * 0.28)
+        .clamp(0.0, maxExtent);
+    _scrollCtrl.jumpTo(initialOffset);
+    await _waitForNextFrame();
+    if (!mounted || !_scrollCtrl.hasClients) return;
+
+    for (var attempt = 0; attempt < 3; attempt++) {
+      final ctx = _itemLocateKey(browseMode, targetItem.id).currentContext;
+      if (ctx != null && ctx.mounted) {
+        await Scrollable.ensureVisible(
+          ctx,
+          alignment: 0.28,
+          duration: const Duration(milliseconds: 220),
+          curve: Curves.easeOutCubic,
+        );
+        return;
+      }
+      final mountedIdx = _findNearestMountedIndex(browseMode, visible);
+      if (mountedIdx == null) break;
+      final approxStride = browseMode == LibraryBrowseMode.list ? 86.0 : 180.0;
+      final stepDelta = (targetIndex - mountedIdx) * approxStride;
+      if (stepDelta.abs() < 1.0) break;
+      final curPos = _scrollCtrl.position;
+      final nextOffset = (_scrollCtrl.offset + stepDelta)
+          .clamp(0.0, curPos.maxScrollExtent);
+      if ((nextOffset - _scrollCtrl.offset).abs() < 2.0) break;
+      _scrollCtrl.jumpTo(nextOffset);
+      await _waitForNextFrame();
+      if (!mounted || !_scrollCtrl.hasClients) return;
+    }
+  }
+
+  MediaItem? _findNearestVisibleItem(
+    MediaItem exitedItem,
+    List<MediaItem> queue,
+    List<MediaItem> visible,
+  ) {
+    if (visible.isEmpty || queue.isEmpty) return null;
+    final visibleById = {for (final item in visible) item.id: item};
+    final exitedQueueIdx = queue.indexWhere((e) => e.id == exitedItem.id);
+    final center = exitedQueueIdx >= 0 ? exitedQueueIdx : 0;
+    for (var delta = 1; delta < queue.length; delta++) {
+      final next = center + delta;
+      if (next < queue.length) {
+        final match = visibleById[queue[next].id];
+        if (match != null) return match;
+      }
+      final prev = center - delta;
+      if (prev >= 0) {
+        final match = visibleById[queue[prev].id];
+        if (match != null) return match;
+      }
+    }
+    return null;
+  }
+
+  int? _findNearestMountedIndex(
+    LibraryBrowseMode browseMode,
+    List<MediaItem> visible,
+  ) {
+    for (var i = 0; i < visible.length; i++) {
+      final ctx = _itemLocateKey(browseMode, visible[i].id).currentContext;
+      if (ctx != null && ctx.mounted) {
+        return i;
+      }
+    }
+    return null;
+  }
+
+  bool _isContextComfortablyVisible(BuildContext targetContext) {
+    if (!_scrollCtrl.hasClients) return false;
+    final ro = targetContext.findRenderObject();
+    if (ro == null || !ro.attached) return false;
+    final viewport = RenderAbstractViewport.of(ro);
+    final cur = _scrollCtrl.offset;
+    final revealTop = viewport.getOffsetToReveal(ro, 0.0).offset;
+    final revealBottom = viewport.getOffsetToReveal(ro, 1.0).offset;
+    if (cur <= 0.0 && revealBottom <= 0.0) {
+      return true;
+    }
+    return cur <= revealTop - 56.0 && cur >= revealBottom + 16.0;
+  }
+
+  double _estimateVideoSliverItemOffset({
+    required LibraryBrowseMode browseMode,
+    required bool isFolderMode,
+    required List<MediaItem> visible,
+    required int targetIndex,
+  }) {
+    if (targetIndex <= 0) return 0.0;
+    if (browseMode == LibraryBrowseMode.list) {
+      var offset = 0.0;
+      for (var i = 0; i < targetIndex && i < visible.length; i++) {
+        final item = visible[i];
+        final baseRow = item.title.length > 20 ? 96.0 : 77.0;
+        final tagsExtra = item.tags.isNotEmpty ? 18.0 : 0.0;
+        offset += baseRow + tagsExtra + 1.0;
+      }
+      return offset;
+    }
+    final width = _lastViewportWidth > 0 ? _lastViewportWidth : 360.0;
+    final spacing = browseMode == LibraryBrowseMode.grid3 ? 8.0 : 10.0;
+    final aspectRatio = browseMode == LibraryBrowseMode.grid3 ? 0.68 : 0.72;
+    final colCount = browseMode == LibraryBrowseMode.grid3
+        ? 3
+        : math.max(1, _lastCols);
+    final tileWidth = math.max(
+      1.0,
+      (width - 24.0 - spacing * (colCount - 1)) / colCount,
+    );
+    final tileHeight = tileWidth / aspectRatio;
+    final topPad = isFolderMode ? 10.0 : 8.0;
+    final row = targetIndex ~/ colCount;
+    return topPad + row * (tileHeight + spacing);
   }
 
   Future<void> _openNetworkItemWithGuard(
@@ -2069,14 +2297,7 @@ class _LibraryPageState extends ConsumerState<LibraryPage> {
         setState(() => _unreachableSources.remove(cfg.id));
       }
     }
-    await StandaloneVideoPlayerPage.open(
-      context,
-      items: queue,
-      initialIndex: index,
-    );
-    if (mounted) {
-      unawaited(_loadData(silent: true));
-    }
+    await _openPlayerAndLocate(queue, index);
   }
 
   void _navigateUpFolder() {
@@ -3197,10 +3418,13 @@ class _LibraryPageState extends ConsumerState<LibraryPage> {
       body: LayoutBuilder(
         builder: (context, constraints) {
           final cols = _columnsForWidth(constraints.maxWidth);
+          _lastViewportWidth = constraints.maxWidth;
+          _lastCols = cols;
           return RefreshIndicator(
             key: const Key('library_refresh_indicator'),
             onRefresh: _handlePullToRefresh,
             child: CustomScrollView(
+              controller: _scrollCtrl,
               physics: const AlwaysScrollableScrollPhysics(),
               slivers: [
               SliverAppBar(
@@ -3888,7 +4112,11 @@ class _LibraryPageState extends ConsumerState<LibraryPage> {
                         );
                       },
                     ),
-                  if (slice.directFiles.isNotEmpty)
+                  if (slice.directFiles.isNotEmpty) ...[
+                    SliverToBoxAdapter(
+                      key: _videoSliverAnchorKey,
+                      child: const SizedBox.shrink(),
+                    ),
                     SliverPadding(
                       padding: const EdgeInsets.fromLTRB(12, 10, 12, 16),
                       sliver: SliverGrid(
@@ -3903,8 +4131,10 @@ class _LibraryPageState extends ConsumerState<LibraryPage> {
                             final item = slice.directFiles[index];
                             final isSelected =
                                 _selectedItemIds.contains(item.id);
+                            final isHighlighted =
+                                _highlightedItemId == item.id;
                             return _MediaCard(
-                              key: ValueKey(item.id),
+                              key: _itemLocateKey(browseMode, item.id),
                               item: item,
                               formattedSize: _formatSize(item.sizeBytes),
                               resolveUri: () => _resolveThumbUri(item),
@@ -3912,6 +4142,7 @@ class _LibraryPageState extends ConsumerState<LibraryPage> {
                                   _fetchRemoteSidecarThumbnail(item),
                               selectionMode: _selectionMode,
                               selected: isSelected,
+                              highlighted: isHighlighted,
                               onTap: _selectionMode
                                   ? () => _toggleItemSelection(item)
                                   : () => _openQueueInFeed(
@@ -3930,8 +4161,13 @@ class _LibraryPageState extends ConsumerState<LibraryPage> {
                         ),
                       ),
                     ),
+                  ],
                 ],
-              ] else if (browseMode == LibraryBrowseMode.list)
+              ] else if (browseMode == LibraryBrowseMode.list) ...[
+                SliverToBoxAdapter(
+                  key: _videoSliverAnchorKey,
+                  child: const SizedBox.shrink(),
+                ),
                 SliverList.separated(
                   itemCount: _items.length,
                   separatorBuilder: (_, _) => Divider(
@@ -3942,8 +4178,9 @@ class _LibraryPageState extends ConsumerState<LibraryPage> {
                   itemBuilder: (context, index) {
                     final item = _items[index];
                     final isSelected = _selectedItemIds.contains(item.id);
+                    final isHighlighted = _highlightedItemId == item.id;
                     return _MediaListTile(
-                      key: ValueKey('list_${item.id}'),
+                      key: _itemLocateKey(browseMode, item.id),
                       item: item,
                       formattedSize: _formatSize(item.sizeBytes),
                       resolveUri: () => _resolveThumbUri(item),
@@ -3951,6 +4188,7 @@ class _LibraryPageState extends ConsumerState<LibraryPage> {
                           _fetchRemoteSidecarThumbnail(item),
                       selectionMode: _selectionMode,
                       selected: isSelected,
+                      highlighted: isHighlighted,
                       onTap: _selectionMode
                           ? () => _toggleItemSelection(item)
                           : () => _openInFeed(index),
@@ -3959,8 +4197,12 @@ class _LibraryPageState extends ConsumerState<LibraryPage> {
                           : _enterSelectionWith(item),
                     );
                   },
-                )
-              else
+                ),
+              ] else ...[
+                SliverToBoxAdapter(
+                  key: _videoSliverAnchorKey,
+                  child: const SizedBox.shrink(),
+                ),
                 SliverPadding(
                   padding: const EdgeInsets.fromLTRB(12, 8, 12, 16),
                   sliver: SliverGrid(
@@ -3978,8 +4220,9 @@ class _LibraryPageState extends ConsumerState<LibraryPage> {
                       (context, index) {
                         final item = _items[index];
                         final isSelected = _selectedItemIds.contains(item.id);
+                        final isHighlighted = _highlightedItemId == item.id;
                         return _MediaCard(
-                          key: ValueKey(item.id),
+                          key: _itemLocateKey(browseMode, item.id),
                           item: item,
                           formattedSize: _formatSize(item.sizeBytes),
                           resolveUri: () => _resolveThumbUri(item),
@@ -3987,6 +4230,7 @@ class _LibraryPageState extends ConsumerState<LibraryPage> {
                               _fetchRemoteSidecarThumbnail(item),
                           selectionMode: _selectionMode,
                           selected: isSelected,
+                          highlighted: isHighlighted,
                           onTap: _selectionMode
                               ? () => _toggleItemSelection(item)
                               : () => _openInFeed(index),
@@ -4002,6 +4246,7 @@ class _LibraryPageState extends ConsumerState<LibraryPage> {
                     ),
                   ),
                 ),
+              ],
               SliverToBoxAdapter(
                 child: SizedBox(
                   height: MediaQuery.paddingOf(context).bottom + 20,
@@ -4216,6 +4461,7 @@ class _MediaCard extends ConsumerStatefulWidget {
     this.onLongPress,
     this.selectionMode = false,
     this.selected = false,
+    this.highlighted = false,
     this.onRestore,
   });
 
@@ -4227,6 +4473,7 @@ class _MediaCard extends ConsumerStatefulWidget {
   final VoidCallback? onLongPress;
   final bool selectionMode;
   final bool selected;
+  final bool highlighted;
   final VoidCallback? onRestore;
 
   @override
@@ -4313,10 +4560,13 @@ class _MediaCardState extends ConsumerState<_MediaCard> {
 
     return Card(
       clipBehavior: Clip.antiAlias,
-      shape: widget.selected
+      shape: (widget.selected || widget.highlighted)
           ? RoundedRectangleBorder(
               borderRadius: BorderRadius.circular(12),
-              side: BorderSide(color: scheme.primary, width: 2),
+              side: BorderSide(
+                color: scheme.primary,
+                width: widget.highlighted ? 2.6 : 2,
+              ),
             )
           : null,
       child: InkWell(
@@ -4344,6 +4594,10 @@ class _MediaCardState extends ConsumerState<_MediaCard> {
                   if (widget.selected)
                     ColoredBox(
                       color: scheme.primary.withValues(alpha: 0.18),
+                    )
+                  else if (widget.highlighted)
+                    ColoredBox(
+                      color: scheme.primary.withValues(alpha: 0.14),
                     ),
                     PositionedDirectional(
                       top: 6,
@@ -4502,6 +4756,7 @@ class _MediaListTile extends ConsumerStatefulWidget {
     this.fetchSidecarBytes,
     required this.selectionMode,
     required this.selected,
+    this.highlighted = false,
     required this.onTap,
     required this.onLongPress,
   });
@@ -4512,6 +4767,7 @@ class _MediaListTile extends ConsumerStatefulWidget {
   final RemoteSidecarBytesFetcher? fetchSidecarBytes;
   final bool selectionMode;
   final bool selected;
+  final bool highlighted;
   final VoidCallback onTap;
   final VoidCallback onLongPress;
 
@@ -4609,7 +4865,18 @@ class _MediaListTileState extends ConsumerState<_MediaListTile> {
       onTap: widget.onTap,
       onLongPress: widget.onLongPress,
       child: Container(
-        color: widget.selected ? accent.withValues(alpha: 0.12) : null,
+        decoration: BoxDecoration(
+          color: widget.selected
+              ? accent.withValues(alpha: 0.12)
+              : widget.highlighted
+                  ? accent.withValues(alpha: 0.10)
+                  : null,
+          border: widget.highlighted && !widget.selected
+              ? Border(
+                  left: BorderSide(color: accent, width: 3.5),
+                )
+              : null,
+        ),
         padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
         child: Row(
           children: [
