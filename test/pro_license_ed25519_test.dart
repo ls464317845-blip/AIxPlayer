@@ -91,5 +91,59 @@ void main() {
       );
       expect(expiredRes, isNull);
     });
+
+    test('supports year1/year3/year5/lifetime tiers, expiry formatting, and clock guard', () async {
+      final ed = Ed25519();
+      final keyPair = await ed.newKeyPair();
+      final pubB64 = base64Encode((await keyPair.extractPublicKey()).bytes);
+
+      final now = DateTime.utc(2026, 12, 27, 12, 0, 0);
+      final year1Exp = now.add(const Duration(days: 380)).millisecondsSinceEpoch ~/ 1000;
+      final year3Exp = now.add(const Duration(days: 1110)).millisecondsSinceEpoch ~/ 1000;
+
+      final y1Key = await _signLicense(ed: ed, keyPair: keyPair, id: 'Y1001', tier: 'year1', exp: year1Exp);
+      final y3Key = await _signLicense(ed: ed, keyPair: keyPair, id: 'Y3001', tier: 'year3', exp: year3Exp);
+      final lifeKey = await _signLicense(ed: ed, keyPair: keyPair, id: 'L001', tier: 'lifetime', exp: 0);
+
+      final y1 = await ProLicenseVerifier.verify(y1Key, publicKeyBase64: pubB64, now: now);
+      final y3 = await ProLicenseVerifier.verify(y3Key, publicKeyBase64: pubB64, now: now);
+      final life = await ProLicenseVerifier.verify(lifeKey, publicKeyBase64: pubB64, now: now);
+
+      expect(y1, isNotNull);
+      expect(y1!.tierDisplayName, '1 年会员');
+      expect(y1.isLifetime, isFalse);
+      expect(y1.isExpiredAt(now), isFalse);
+      expect(y1.remainingDaysAt(now), 380);
+      expect(y1.formattedExpireDate(), matches(RegExp(r'^\d{4}-\d{2}-\d{2}$')));
+
+      expect(y3, isNotNull);
+      expect(y3!.tierDisplayName, '3 年会员');
+      expect(y3.remainingDaysAt(now), 1110);
+
+      expect(life, isNotNull);
+      expect(life!.tierDisplayName, 'Pro 永久会员');
+      expect(life.isLifetime, isTrue);
+      expect(life.remainingDaysAt(now), isNull);
+      expect(life.formattedExpireDate(), isNull);
+
+      // Clock rollback guard (5-minute tolerance)
+      final highWater = 1800000000;
+      expect(
+        ProLicenseClockGuard.isClockRolledBack(nowSec: highWater - 301, highWaterSec: highWater),
+        isTrue,
+      );
+      expect(
+        ProLicenseClockGuard.isClockRolledBack(nowSec: highWater - 120, highWaterSec: highWater),
+        isFalse,
+      );
+      expect(
+        ProLicenseClockGuard.nextHighWaterSec(nowSec: highWater + 301, currentHighWaterSec: highWater),
+        highWater + 301,
+      );
+      expect(
+        ProLicenseClockGuard.nextHighWaterSec(nowSec: highWater + 60, currentHighWaterSec: highWater),
+        highWater,
+      );
+    });
   });
 }

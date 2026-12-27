@@ -19,6 +19,7 @@ import 'features/browser/in_app_browser_page.dart';
 import 'features/feed/feed_controller.dart';
 import 'features/feed/feed_page.dart';
 import 'features/library/resource_hub_page.dart';
+import 'features/settings/about_app_page.dart';
 import 'features/settings/settings_page.dart';
 import 'features/settings/widgets/app_update_dialog.dart';
 
@@ -75,6 +76,7 @@ class _AdaptiveShellState extends ConsumerState<_AdaptiveShell>
   final Set<int> _visitedTabs = <int>{};
   StreamSubscription<String>? _localMediaWatchSub;
   bool _autoUpdateCheckScheduled = false;
+  bool _welcomeDialogShownThisSession = false;
 
   static const _pages = <Widget>[
     FeedPage(),
@@ -104,9 +106,104 @@ class _AdaptiveShellState extends ConsumerState<_AdaptiveShell>
                 minInterval: Duration.zero,
               ),
         );
-        unawaited(_maybeRunSilentUpdateCheck());
+        final showedWelcome = _maybeShowWelcomeTrustDialog();
+        if (!showedWelcome) {
+          unawaited(_maybeRunSilentUpdateCheck());
+        }
       });
     }
+  }
+
+  bool _maybeShowWelcomeTrustDialog() {
+    if (_welcomeDialogShownThisSession || !mounted) return false;
+    if (ref.read(appPreferencesProvider).welcomeTrustDismissed) return false;
+    _welcomeDialogShownThisSession = true;
+    final l10n = AppLocalizations.of(context);
+    final s = l10n.s;
+    final accent = Theme.of(context).colorScheme.primary;
+    unawaited(
+      showDialog<void>(
+        context: context,
+        barrierDismissible: false,
+        builder: (ctx) => AlertDialog(
+          title: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Row(
+                children: [
+                  Icon(Icons.verified_user_outlined, color: accent),
+                  const SizedBox(width: 8),
+                  Expanded(child: Text(s.welcomeDialogTitle)),
+                ],
+              ),
+              const SizedBox(height: 6),
+              Text(
+                s.welcomeTagline,
+                style: TextStyle(
+                  fontSize: 13,
+                  fontWeight: FontWeight.w600,
+                  color: accent,
+                ),
+              ),
+            ],
+          ),
+          content: SingleChildScrollView(
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                _WelcomeBullet(
+                  icon: Icons.cloud_off_outlined,
+                  title: s.welcomePoint1Title,
+                  body: s.welcomePoint1Body,
+                ),
+                const SizedBox(height: 12),
+                _WelcomeBullet(
+                  icon: Icons.check_circle_outline_rounded,
+                  title: s.welcomePoint2Title,
+                  body: s.welcomePoint2Body,
+                ),
+                const SizedBox(height: 12),
+                _WelcomeBullet(
+                  icon: Icons.favorite_outline_rounded,
+                  title: s.welcomePoint3Title,
+                  body: s.welcomePoint3Body,
+                ),
+              ],
+            ),
+          ),
+          actions: [
+            TextButton(
+              key: const Key('welcome_view_details'),
+              onPressed: () {
+                ref
+                    .read(appPreferencesProvider.notifier)
+                    .setWelcomeTrustDismissed(true);
+                Navigator.of(ctx).pop();
+                Navigator.of(context).push(
+                  MaterialPageRoute<void>(
+                    builder: (_) => const AboutAppPage(),
+                  ),
+                );
+              },
+              child: Text(s.welcomeViewDetailsBtn),
+            ),
+            FilledButton(
+              key: const Key('welcome_confirm_button'),
+              onPressed: () {
+                ref
+                    .read(appPreferencesProvider.notifier)
+                    .setWelcomeTrustDismissed(true);
+                Navigator.of(ctx).pop();
+              },
+              child: Text(s.welcomeConfirmBtn),
+            ),
+          ],
+        ),
+      ),
+    );
+    return true;
   }
 
   Future<void> _maybeRunSilentUpdateCheck() async {
@@ -179,15 +276,20 @@ class _AdaptiveShellState extends ConsumerState<_AdaptiveShell>
 
   @override
   void didChangeAppLifecycleState(AppLifecycleState state) {
-    if (state == AppLifecycleState.resumed && !kIsWeb && mounted) {
-      unawaited(ref.read(mediaSourceRegistryProvider).ensureLoopbackProxyAlive());
-      unawaited(_syncWatchedFoldersToNative());
-      _syncShellSystemUiMode();
-      unawaited(
-        ref.read(feedControllerProvider.notifier).syncLocalMediaIncremental(
-              minInterval: const Duration(seconds: 3),
-            ),
-      );
+    if (state == AppLifecycleState.resumed && mounted) {
+      ref.read(appPreferencesProvider.notifier).revalidateProLicenseExpiry();
+      if (!kIsWeb) {
+        unawaited(
+          ref.read(mediaSourceRegistryProvider).ensureLoopbackProxyAlive(),
+        );
+        unawaited(_syncWatchedFoldersToNative());
+        _syncShellSystemUiMode();
+        unawaited(
+          ref.read(feedControllerProvider.notifier).syncLocalMediaIncremental(
+                minInterval: const Duration(seconds: 3),
+              ),
+        );
+      }
     }
   }
 
@@ -331,6 +433,53 @@ class _AdaptiveShellState extends ConsumerState<_AdaptiveShell>
               },
             )
           : null,
+    );
+  }
+}
+
+class _WelcomeBullet extends StatelessWidget {
+  const _WelcomeBullet({
+    required this.icon,
+    required this.title,
+    required this.body,
+  });
+
+  final IconData icon;
+  final String title;
+  final String body;
+
+  @override
+  Widget build(BuildContext context) {
+    final accent = Theme.of(context).colorScheme.primary;
+    final muted = AppThemeTokens.of(context).mutedText;
+    return Row(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Padding(
+          padding: const EdgeInsets.only(top: 2),
+          child: Icon(icon, size: 18, color: accent),
+        ),
+        const SizedBox(width: 10),
+        Expanded(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                title,
+                style: const TextStyle(
+                  fontSize: 13.5,
+                  fontWeight: FontWeight.w700,
+                ),
+              ),
+              const SizedBox(height: 2),
+              Text(
+                body,
+                style: TextStyle(fontSize: 12.5, height: 1.5, color: muted),
+              ),
+            ],
+          ),
+        ),
+      ],
     );
   }
 }

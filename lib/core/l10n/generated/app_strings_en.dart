@@ -61,7 +61,7 @@ class AppStringsEn extends AppStrings {
   String get themeIosLight => 'iOS Light';
 
   @override
-  String get themeObsidian => 'Obsidian Gold';
+  String get themeObsidian => 'Nebula Violet';
 
   @override
   String get themeAurora => 'Aurora Cyan';
@@ -371,11 +371,11 @@ class AppStringsEn extends AppStrings {
   String get proTitle => 'AIxPlayer Pro';
 
   @override
-  String get proLifetimeMember => 'AIxPlayer Pro Lifetime';
+  String get proLifetimeMember => 'AIxPlayer Pro';
 
   @override
   String get proHeroSubtitle =>
-      'One-time purchase · Offline across devices · All future updates included';
+      'Offline activation · No account required · Core features stay free forever';
 
   @override
   String proActivatedStatus(String tier, String id) {
@@ -384,7 +384,7 @@ class AppStringsEn extends AppStrings {
 
   @override
   String get proPromoBanner =>
-      'Limited-time promo: ¥4.9 (reg. ¥24.9). Ends in 3 months. Lifetime license.';
+      'Fair AI-era pricing: 1-Year ¥4.9 · 3-Year ¥9.9 · Lifetime ¥19.9';
 
   @override
   String get proBenefitsTitle => 'Pro Benefits';
@@ -408,7 +408,7 @@ class AppStringsEn extends AppStrings {
 
   @override
   String get proBenefitThemesSub =>
-      'Unlocks Catppuccin, Tokyo Night, Nord, Rosé Pine, and custom favorite icons';
+      'Includes 4 free themes (iOS Dark / Light / Aurora Cyan / Nebula Violet), plus 6 Pro themes and custom favorite icons';
 
   @override
   String get proBenefitDownloadsTitle => 'Unlimited Fast Downloads';
@@ -432,18 +432,18 @@ class AppStringsEn extends AppStrings {
       'Common feature requests are prioritized, plus early access to new builds';
 
   @override
-  String get proPromoSectionTitle => 'Launch Promo Pricing';
+  String get proPromoSectionTitle => 'Simple 3-Tier Pricing';
 
   @override
   String get proPromoSectionSub =>
-      'Limited-time 3-month promo. Purchased licenses stay valid forever with no extra fees.';
+      'Pick your plan, receive an offline key (AIX-...) automatically, and activate with no account required.';
 
   @override
-  String get proPromoTag => 'PROMO';
+  String get proPromoTag => 'POPULAR';
 
   @override
   String get proPromoPermanentNote =>
-      'Lifetime license · Returns to ¥24.9 after 3 months';
+      'True lifetime license · Never expires · Future updates included';
 
   @override
   String get proPromoOriginalPrice => 'Reg. ¥24.9';
@@ -453,7 +453,7 @@ class AppStringsEn extends AppStrings {
 
   @override
   String get proHowToBuyStepsZh =>
-      '1. Copy the official QQ group number below and join\n2. Contact the admin to get your license key (AIX-...)\n3. Paste it back in the app to unlock all Pro features offline';
+      '1. Tap below to open the authorized store in your browser\n2. Choose a plan and receive your offline key (AIX-...) automatically\n3. Paste it back in the app to unlock all Pro features offline';
 
   @override
   String proOfficialQqGroup(String group) {
@@ -475,7 +475,7 @@ class AppStringsEn extends AppStrings {
 
   @override
   String get proHowToBuyStepsIntl =>
-      '1. Copy or visit the official GitHub repository below\n2. Open an Issue to contact the author and request a Pro license key (AIX-...)\n3. Paste your key back in the app to unlock all Pro features offline';
+      '1. Tap below to open the official GitHub repository in your browser\n2. Open an Issue to contact the author and request a Pro license key (AIX-...)\n3. Paste your key back in the app to unlock all Pro features offline';
 
   @override
   String proOfficialGithubLabel(String url) {
@@ -500,16 +500,16 @@ class AppStringsEn extends AppStrings {
 
   @override
   String proFeatureDialogDefaultDesc(String feature) {
-    return '\"$feature\" is a Pro feature. Core playback, manual tags, local .nfo parsing, base themes, and 3 sniffed downloads/day remain free.';
+    return '\"$feature\" is a Pro feature. Core playback, manual tags, local .nfo parsing, 4 free themes, and 3 sniffed downloads/day remain free.';
   }
 
   @override
   String get proFeatureDialogPromo =>
-      'Limited-time lifetime promo:\n· Promo price ¥4.9 (reg. ¥24.9)\n· Ends in 3 months, then returns to regular price';
+      'Fair 3-tier offline pricing (core features stay free forever):\n· 1-Year ¥4.9\n· 3-Year ¥9.9 (Best Value)\n· Lifetime ¥19.9';
 
   @override
   String proFeatureDialogContactZh(String group) {
-    return 'Get a license key:\nQQ Group: $group';
+    return 'Official QQ Group (support · chat · feedback · custom requests):\n$group';
   }
 
   @override
@@ -545,7 +545,7 @@ class AppStringsEn extends AppStrings {
 
   @override
   String proActivatePromoHintZh(String group) {
-    return 'No license key yet? Lifetime promo ¥4.9 (reg. ¥24.9, ends in 3 months). Join official QQ group $group to get one.';
+    return 'No key yet? 1-Year ¥4.9 / 3-Year ¥9.9 / Lifetime ¥19.9 — tap below for the authorized store. For support & custom requests, join QQ group $group.';
   }
 
   @override
@@ -2720,7 +2720,7 @@ class AppStringsEn extends AppStrings {
 
   @override
   String setQqGroupSub(String group) {
-    return 'Group: $group (feedback, support & Pro keys)';
+    return 'Group: $group (support · chat · feedback · custom requests)';
   }
 
   @override
@@ -4499,4 +4499,173 @@ class AppStringsEn extends AppStrings {
   String libCacheTabUploadsActive(String count, String active) {
     return 'Uploads ($count · $active active)';
   }
+
+  @override
+  String get proTierYear1 => '1-Year Pro';
+
+  @override
+  String get proTierYear3 => '3-Year Pro';
+
+  @override
+  String get proTierYear5 => '5-Year Pro';
+
+  @override
+  String proActivatedStatusWithExpiry(
+    String tier,
+    String id,
+    String date,
+    int days,
+  ) {
+    return 'Active: $tier (ID $id) · Valid until $date (${days}d left)';
+  }
+
+  @override
+  String proValidUntilShort(String date) {
+    return 'Valid until $date';
+  }
+
+  @override
+  String get proClockRollbackWarning =>
+      'System clock rollback detected. Term-based Pro access is paused until automatic date & time are restored (lifetime keys are unaffected).';
+
+  @override
+  String get proPlanYear1Title => '1-Year Plan';
+
+  @override
+  String get proPlanYear1Sub => 'Easy start · ¥4.90 / year';
+
+  @override
+  String get proPlanYear3Title => '3-Year Plan';
+
+  @override
+  String get proPlanYear3Sub => 'Best value · ¥3.30 / year, save ¥4.8';
+
+  @override
+  String get proPlanLifetimeTitle => 'Lifetime Plan';
+
+  @override
+  String get proPlanLifetimeSub =>
+      'True lifetime · Never expires · Future updates included';
+
+  @override
+  String get proPlanRecommendedBadge => 'BEST VALUE';
+
+  @override
+  String get proFreeAlwaysAvailableNote =>
+      'Free tier includes local/NAS playback, manual tags, 4 themes, and 3 sniffed downloads/day. Core free features remain available forever even after a term plan expires.';
+
+  @override
+  String proCopiedMallUrl(String url) {
+    return 'Copied store link: $url';
+  }
+
+  @override
+  String get proCopiedMallUrlGuide =>
+      'Copied authorized store link. Open in your browser to purchase and receive your key automatically.';
+
+  @override
+  String get proCopyMallBuyBtn => 'Copy Authorized Store Link';
+
+  @override
+  String get proOpenMallBuyBtn => 'Open Authorized Store';
+
+  @override
+  String get proOpenGithubBtn => 'Open GitHub Repository';
+
+  @override
+  String proSupportQqFooter(String group) {
+    return 'Support · chat · feedback · custom requests: QQ Group $group (tap to copy)';
+  }
+
+  @override
+  String get welcomeDialogTitle => 'Welcome to AIxPlayer';
+
+  @override
+  String get welcomeTagline =>
+      'A local short-video player even better than TikTok';
+
+  @override
+  String get welcomePoint1Title => 'Privacy & Security Promise';
+
+  @override
+  String get welcomePoint1Body =>
+      'AIxPlayer never uploads your local files. Zero ads, zero telemetry, zero hidden background malware — open source for full transparency.';
+
+  @override
+  String get welcomePoint2Title => 'Free Tier Covers Everyday Use';
+
+  @override
+  String get welcomePoint2Body =>
+      'Local & NAS playback, manual tags, 4 free themes, and 3 sniffed downloads/day stay free — built with passion.';
+
+  @override
+  String get welcomePoint3Title => 'A Note from the Developer';
+
+  @override
+  String get welcomePoint3Body =>
+      'Built by a developer with years of mobile experience, spending billions of tokens on top-tier paid AI models over weeks of late nights. If you enjoy it, consider a Pro plan to support ongoing updates — thanks to AI lowering software costs, great tools can stay affordable and keep evolving.';
+
+  @override
+  String get welcomeViewDetailsBtn => 'Learn More';
+
+  @override
+  String get welcomeConfirmBtn => 'Got It, Let\'s Go';
+
+  @override
+  String get aboutAppTitle => 'About App & Author';
+
+  @override
+  String get aboutAppEntrySub =>
+      'Version, updates, privacy promise & developer note';
+
+  @override
+  String get aboutTrustBadges => 'No Ads · No Telemetry · Data Stays Local';
+
+  @override
+  String get aboutPrivacyTitle => 'Privacy & Security Promise';
+
+  @override
+  String get aboutPrivacyPoint1 =>
+      'Never uploads your local videos, photos, or private files.';
+
+  @override
+  String get aboutPrivacyPoint2 =>
+      'No background viruses, trojans, stealth tasks, or hidden tracking.';
+
+  @override
+  String get aboutPrivacyPoint3 =>
+      'No splash ads or commercial telemetry — watch history stays strictly on your device.';
+
+  @override
+  String get aboutPrivacyPoint4 =>
+      'Open-source codebase for auditing; Pro keys use offline Ed25519 verification with no account required.';
+
+  @override
+  String get aboutAuthorTitle => 'About the Author & Story';
+
+  @override
+  String get aboutAuthorParagraph1 =>
+      'I am an indie developer with years of mobile engineering experience. To build a truly smooth, private, no-nonsense local & NAS short-video player, I spent weeks of late nights in the AI era leveraging top-tier paid models and billions of tokens to polish AIxPlayer.';
+
+  @override
+  String get aboutAuthorParagraph2 =>
+      'The free tier already covers everyday needs for most users — feel free to enjoy it as long as you like.';
+
+  @override
+  String get aboutAuthorParagraph3 =>
+      'If AIxPlayer genuinely helps you, consider supporting with a Pro plan. Pricing is kept modest (1-Year ¥4.9 / 3-Year ¥9.9 / Lifetime ¥19.9) — AI has brought software costs down, and I hope fair pricing helps thoughtful indie software survive and keep improving.';
+
+  @override
+  String get aboutLinksTitle => 'Support & Community';
+
+  @override
+  String get aboutViewProBtn => 'View Pro Benefits & 3-Tier Pricing';
+
+  @override
+  String aboutCopyQqBtn(String group) {
+    return 'Copy QQ Group: $group (support/chat/feedback/custom)';
+  }
+
+  @override
+  String get aboutCopyGithubBtn => 'Copy GitHub Repository URL';
 }

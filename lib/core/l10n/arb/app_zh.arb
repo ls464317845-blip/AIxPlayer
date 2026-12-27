@@ -17,7 +17,7 @@
   "languagePickerTitle": "选择语言（前 20 大语言精校）",
   "themeIosDark": "iOS 深色",
   "themeIosLight": "iOS 浅色",
-  "themeObsidian": "影院黑金",
+  "themeObsidian": "星云紫曜",
   "themeAurora": "极光青曜",
   "themeSakura": "柔雾绯樱",
   "themeCatppuccin": "Catppuccin 摩卡",
@@ -134,8 +134,8 @@
   },
   "proBadge": "PRO",
   "proTitle": "AIxPlayer Pro",
-  "proLifetimeMember": "AIxPlayer Pro 永久会员",
-  "proHeroSubtitle": "一次买断 · 多端离线通用 · 后续新功能免补差价",
+  "proLifetimeMember": "AIxPlayer Pro 会员",
+  "proHeroSubtitle": "离线激活 · 免登录账号 · 免费版基础功能永久可用",
   "proActivatedStatus": "当前已激活：{tier}（编号 {id}）",
   "@proActivatedStatus": {
     "placeholders": {
@@ -147,27 +147,27 @@
       }
     }
   },
-  "proPromoBanner": "推广期限时优惠 ¥4.9（原价 ¥24.9），活动 3 个月后结束，永久有效。",
+  "proPromoBanner": "得益于 AI 时代把研发成本打低，三档亲民定价：1 年 ¥4.9 · 3 年 ¥9.9 · 永久 ¥19.9",
   "proBenefitsTitle": "Pro 专属权益",
   "proBenefitVaultTitle": "隐私文件夹锁定隐藏",
   "proBenefitVaultSub": "写入 .nomedia 仅在 AIxPlayer 内可见，不出现在手机系统相册",
   "proBenefitAiTitle": "AI 智能整理与搜片套件",
   "proBenefitAiSub": "关键帧识片自动打标、自然语言语义搜片、智能推荐流与 AI 分类模板",
   "proBenefitThemesTitle": "10 套精选主题与个性外观",
-  "proBenefitThemesSub": "解锁 Catppuccin、Tokyo Night、Nord、Rosé Pine 等主题与自定义收藏图标",
+  "proBenefitThemesSub": "基础开放 4 套（iOS 深色 / 浅色 / 极光青曜 / 星云紫曜），Pro 再解锁 6 套精选主题与自定义收藏图标",
   "proBenefitDownloadsTitle": "流媒体无限高速下载",
   "proBenefitDownloadsSub": "解除免费版每日 3 次下载限制，畅享多线程并发与断点续传",
   "proBenefitStatsTitle": "深度报告与硬盘瘦身",
   "proBenefitStatsSub": "重复视频指纹查重、冷门大文件清理及日/周/月/年观影统计报告",
   "proBenefitPriorityTitle": "优先需求通道与抢先内测",
   "proBenefitPrioritySub": "合理共性需求优先排期评估，新版本功能第一时间体验",
-  "proPromoSectionTitle": "推广期买断优惠",
-  "proPromoSectionSub": "现处于推广阶段，活动 3 个月后结束，已购用户永久有效、免补差价",
-  "proPromoTag": "推广优惠",
-  "proPromoPermanentNote": "永久买断 · 活动 3 个月后恢复原价 ¥24.9",
+  "proPromoSectionTitle": "三档亲民定价",
+  "proPromoSectionSub": "按需选择，付款后自动发放离线激活码（AIX-...），无需注册登录",
+  "proPromoTag": "推荐",
+  "proPromoPermanentNote": "真·永久买断 · 无到期日 · 后续功能持续更新",
   "proPromoOriginalPrice": "原价 ¥24.9",
   "proHowToBuyTitle": "如何获取激活码",
-  "proHowToBuyStepsZh": "1. 复制下方官方 QQ 群号并申请入群\n2. 联系群主获取专属激活码（AIX-...）\n3. 返回 App 粘贴激活码，离线秒解锁全部 Pro 功能",
+  "proHowToBuyStepsZh": "1. 点击下方按钮前往官方授权商城\n2. 选择档位付款，自动获取专属离线激活码（AIX-...）\n3. 返回 App 粘贴激活码，离线秒解锁全部 Pro 功能",
   "proOfficialQqGroup": "官方 QQ 群：{group}",
   "@proOfficialQqGroup": {
     "placeholders": {
@@ -193,7 +193,7 @@
     }
   },
   "proCopyQqBuyBtn": "复制 QQ 群号联系群主购买",
-  "proHowToBuyStepsIntl": "1. Copy or visit the official GitHub repository below\n2. Open an Issue to contact the author and request a Pro license key (AIX-...)\n3. Paste your key back in the app to unlock all Pro features offline",
+  "proHowToBuyStepsIntl": "1. Tap below to open the official GitHub repository in your browser\n2. Open an Issue to contact the author and request a Pro license key (AIX-...)\n3. Paste your key back in the app to unlock all Pro features offline",
   "proOfficialGithubLabel": "GitHub：{url}",
   "@proOfficialGithubLabel": {
     "placeholders": {
@@ -220,7 +220,7 @@
       }
     }
   },
-  "proFeatureDialogDefaultDesc": "「{feature}」为 Pro 专属功能。基础播放、手动标签、本地 .nfo 解析、基础主题与每日 3 次嗅探下载均保持免费使用。",
+  "proFeatureDialogDefaultDesc": "「{feature}」为 Pro 专属功能。基础播放、手动标签、本地 .nfo 解析、4 套免费主题与每日 3 次嗅探下载均保持免费使用。",
   "@proFeatureDialogDefaultDesc": {
     "placeholders": {
       "feature": {
@@ -228,8 +228,8 @@
       }
     }
   },
-  "proFeatureDialogPromo": "推广期永久买断优惠：\n· 优惠价 ¥4.9（原价 ¥24.9）\n· 活动 3 个月后结束，恢复原价",
-  "proFeatureDialogContactZh": "联系获取激活码：\nQQ 交流群：{group}",
+  "proFeatureDialogPromo": "亲民三档可选（离线激活，到期后基础功能仍永久免费）：\n· 1 年会员 ¥4.9\n· 3 年会员 ¥9.9（主推）\n· 永久会员 ¥19.9",
+  "proFeatureDialogContactZh": "官方 QQ 群（售后 · 交流 · 反馈问题 · 定制需求）：\n{group}",
   "@proFeatureDialogContactZh": {
     "placeholders": {
       "group": {
@@ -262,7 +262,7 @@
       }
     }
   },
-  "proActivatePromoHintZh": "还没有激活码？推广期永久买断优惠 ¥4.9（原价 ¥24.9，活动 3 个月后结束），加入官方 QQ 群 {group} 联系群主即可获取。",
+  "proActivatePromoHintZh": "还没有激活码？1 年 ¥4.9 / 3 年 ¥9.9 / 永久 ¥19.9，点下方前往官方授权商城自动发卡；售后与需求定制可加 QQ 群 {group}。",
   "@proActivatePromoHintZh": {
     "placeholders": {
       "group": {
@@ -1654,7 +1654,7 @@
   },
   "setProActivateTileSub": "输入离线激活码（AIX-...），解锁全部高级功能",
   "setQqGroupTitle": "AIxPlayer 官方 QQ 群",
-  "setQqGroupSub": "群号：{group}（反馈、交流、获取 Pro 激活码）",
+  "setQqGroupSub": "群号：{group}（售后 · 交流 · 反馈问题 · 定制需求）",
   "@setQqGroupSub": {
     "placeholders": {
       "group": {
@@ -3293,5 +3293,79 @@
       "count": { "type": "String" },
       "active": { "type": "String" }
     }
-  }
+  },
+  "proTierYear1": "1 年会员",
+  "proTierYear3": "3 年会员",
+  "proTierYear5": "5 年会员",
+  "proActivatedStatusWithExpiry": "当前已激活：{tier}（编号 {id}）· 有效至 {date}（剩余 {days} 天）",
+  "@proActivatedStatusWithExpiry": {
+    "placeholders": {
+      "tier": { "type": "String" },
+      "id": { "type": "String" },
+      "date": { "type": "String" },
+      "days": { "type": "int" }
+    }
+  },
+  "proValidUntilShort": "有效至 {date}",
+  "@proValidUntilShort": {
+    "placeholders": {
+      "date": { "type": "String" }
+    }
+  },
+  "proClockRollbackWarning": "检测到设备系统时间被回调，期限会员已暂时挂起。请恢复系统自动日期和时间后重试（永久会员不受影响）。",
+  "proPlanYear1Title": "1 年会员",
+  "proPlanYear1Sub": "适合轻量体验 · 折合 ¥4.90 / 年",
+  "proPlanYear3Title": "3 年会员",
+  "proPlanYear3Sub": "性价比主力 · 折合 ¥3.30 / 年，立省 ¥4.8",
+  "proPlanLifetimeTitle": "永久会员",
+  "proPlanLifetimeSub": "真·永久买断 · 无到期日 · 后续功能持续更新",
+  "proPlanRecommendedBadge": "主推",
+  "proFreeAlwaysAvailableNote": "免费版已涵盖本地/NAS 播放、手动标签、4 套主题与每日 3 次嗅探下载；期限 Pro 到期后，基础免费功能永远可用。",
+  "proCopiedMallUrl": "已复制商城链接：{url}",
+  "@proCopiedMallUrl": {
+    "placeholders": {
+      "url": { "type": "String" }
+    }
+  },
+  "proCopiedMallUrlGuide": "已复制官方授权商城链接，粘贴到浏览器即可下单自动发卡",
+  "proCopyMallBuyBtn": "复制官方授权商城链接",
+  "proOpenMallBuyBtn": "前往官方授权商城购买",
+  "proOpenGithubBtn": "前往 GitHub 联系作者",
+  "proSupportQqFooter": "售后 · 交流 · 反馈问题 · 定制需求：官方 QQ 群 {group}（点此复制）",
+  "@proSupportQqFooter": {
+    "placeholders": {
+      "group": { "type": "String" }
+    }
+  },
+  "welcomeDialogTitle": "欢迎使用 AIxPlayer",
+  "welcomeTagline": "一款比抖音还好的本地刷片播放器",
+  "welcomePoint1Title": "隐私与安全承诺",
+  "welcomePoint1Body": "本 App 绝不会上传你的任何本地文件，无广告、无遥测、没有任何后台病毒或恶意行为，项目开源可查。",
+  "welcomePoint2Title": "免费版日常已经够用",
+  "welcomePoint2Body": "本地 / NAS 流畅播放、手动标签、4 套免费主题与每日 3 次嗅探下载均保持免费，纯粹用爱发电。",
+  "welcomePoint3Title": "来自开发者的一句话",
+  "welcomePoint3Body": "作者拥有数年移动端开发经验，用顶尖御三家付费档大模型消耗百亿级 Token、数周熬夜打磨完成。体验完如果觉得顺手，欢迎开个会员支持一下——得益于 AI 时代把软件价格打了下来，也希望让好作品能活下去、持续更新迭代。",
+  "welcomeViewDetailsBtn": "查看详情",
+  "welcomeConfirmBtn": "我知道了，开始使用",
+  "aboutAppTitle": "关于软件和作者",
+  "aboutAppEntrySub": "软件版本、检查更新、隐私承诺与开发者说明",
+  "aboutTrustBadges": "无广告 · 无遥测 · 数据仅留本地",
+  "aboutPrivacyTitle": "隐私与安全承诺",
+  "aboutPrivacyPoint1": "绝不会上传你的本地视频、相册或任何私人文件。",
+  "aboutPrivacyPoint2": "没有任何后台病毒、木马、静默偷跑或隐藏收集行为。",
+  "aboutPrivacyPoint3": "没有开屏广告、没有商业追踪，观影记录只留在你自己的设备里。",
+  "aboutPrivacyPoint4": "项目保持开源接受监督；Pro 授权码采用纯本地 Ed25519 离线验签，无需注册账号。",
+  "aboutAuthorTitle": "关于作者与这件作品",
+  "aboutAuthorParagraph1": "我是一名有数年移动端开发经验的独立开发者。为了做一款真正顺手、私密、不耍流氓的本地与 NAS 短视频播放器，在 AI 时代借助顶尖御三家付费档大模型、消耗百亿级 Token，连续好几个星期熬夜通宵把 AIxPlayer 一点点打磨了出来。",
+  "aboutAuthorParagraph2": "免费版本对绝大多数普通玩家来说已经完全够用——纯粹用爱发电，你可以放心一直使用。",
+  "aboutAuthorParagraph3": "如果你体验完觉得它确实好用、帮到了你，不妨开个会员支持一下。价格定得很克制（1 年 ¥4.9 / 3 年 ¥9.9 / 永久 ¥19.9），得益于 AI 时代把软件研发成本打了下来，我也希望能把好工具卖得足够亲民，让真正用心的作品能够活下去，持续更新迭代、越做越好。",
+  "aboutLinksTitle": "支持与交流",
+  "aboutViewProBtn": "查看 Pro 权益与亲民三档定价",
+  "aboutCopyQqBtn": "复制官方 QQ 群：{group}（售后/交流/反馈/定制）",
+  "@aboutCopyQqBtn": {
+    "placeholders": {
+      "group": { "type": "String" }
+    }
+  },
+  "aboutCopyGithubBtn": "复制 GitHub 开源仓库地址"
 }

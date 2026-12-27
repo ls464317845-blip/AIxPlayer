@@ -6,8 +6,8 @@ import 'package:flutter/material.dart';
 enum AppThemePreset {
   iosDark,
   iosLight,
-  obsidianGold,
   auroraTeal,
+  obsidianGold, // Displayed as Nebula Violet (星云紫曜), matched to AI+ logo.
   sakuraVelvet,
   catppuccinMocha,
   tokyoNight,
@@ -23,7 +23,7 @@ extension AppThemePresetMeta on AppThemePreset {
   Color get backgroundColor => switch (this) {
         AppThemePreset.iosDark => const Color(0xFF000000),
         AppThemePreset.iosLight => const Color(0xFFF2F2F7),
-        AppThemePreset.obsidianGold => const Color(0xFF0A0A0D),
+        AppThemePreset.obsidianGold => const Color(0xFF0D1224),
         AppThemePreset.auroraTeal => const Color(0xFF070B10),
         AppThemePreset.sakuraVelvet => const Color(0xFF100C13),
         AppThemePreset.catppuccinMocha => const Color(0xFF1E1E2E),
@@ -36,7 +36,7 @@ extension AppThemePresetMeta on AppThemePreset {
   Color get cardColor => switch (this) {
         AppThemePreset.iosDark => const Color(0xFF1C1C1E),
         AppThemePreset.iosLight => const Color(0xFFFFFFFF),
-        AppThemePreset.obsidianGold => const Color(0xFF16161C),
+        AppThemePreset.obsidianGold => const Color(0xFF171D35),
         AppThemePreset.auroraTeal => const Color(0xFF121923),
         AppThemePreset.sakuraVelvet => const Color(0xFF1C1622),
         AppThemePreset.catppuccinMocha => const Color(0xFF28283D),
@@ -49,7 +49,7 @@ extension AppThemePresetMeta on AppThemePreset {
   Color get secondarySurfaceColor => switch (this) {
         AppThemePreset.iosDark => const Color(0xFF2C2C2E),
         AppThemePreset.iosLight => const Color(0xFFE5E5EA),
-        AppThemePreset.obsidianGold => const Color(0xFF23232C),
+        AppThemePreset.obsidianGold => const Color(0xFF222947),
         AppThemePreset.auroraTeal => const Color(0xFF1B2534),
         AppThemePreset.sakuraVelvet => const Color(0xFF2A2133),
         AppThemePreset.catppuccinMocha => const Color(0xFF313244),
@@ -62,7 +62,7 @@ extension AppThemePresetMeta on AppThemePreset {
   Color get accentColor => switch (this) {
         AppThemePreset.iosDark => const Color(0xFF0A84FF),
         AppThemePreset.iosLight => const Color(0xFF007AFF),
-        AppThemePreset.obsidianGold => const Color(0xFFE6B655),
+        AppThemePreset.obsidianGold => const Color(0xFFB366FF),
         AppThemePreset.auroraTeal => const Color(0xFF00D1C1),
         AppThemePreset.sakuraVelvet => const Color(0xFFFF6B9D),
         AppThemePreset.catppuccinMocha => const Color(0xFFCBA6F7),
@@ -75,7 +75,7 @@ extension AppThemePresetMeta on AppThemePreset {
   Color get switchActiveColor => switch (this) {
         AppThemePreset.iosDark => const Color(0xFF30D158),
         AppThemePreset.iosLight => const Color(0xFF34C759),
-        AppThemePreset.obsidianGold => const Color(0xFFE6B655),
+        AppThemePreset.obsidianGold => const Color(0xFFB366FF),
         AppThemePreset.auroraTeal => const Color(0xFF00D1C1),
         AppThemePreset.sakuraVelvet => const Color(0xFFFF6B9D),
         AppThemePreset.catppuccinMocha => const Color(0xFFA6E3A1),
@@ -88,7 +88,7 @@ extension AppThemePresetMeta on AppThemePreset {
   Color get separatorColor => switch (this) {
         AppThemePreset.iosDark => const Color(0xFF38383A),
         AppThemePreset.iosLight => const Color(0xFFC6C6C8),
-        AppThemePreset.obsidianGold => const Color(0xFF2B2B35),
+        AppThemePreset.obsidianGold => const Color(0xFF2D3659),
         AppThemePreset.auroraTeal => const Color(0xFF243041),
         AppThemePreset.sakuraVelvet => const Color(0xFF34293D),
         AppThemePreset.catppuccinMocha => const Color(0xFF45475A),
@@ -121,7 +121,7 @@ extension AppThemePresetMeta on AppThemePreset {
   Color get navBarTintColor => switch (this) {
         AppThemePreset.iosDark => const Color(0xFF161618).withValues(alpha: 0.68),
         AppThemePreset.iosLight => const Color(0xFFF9F9FB).withValues(alpha: 0.72),
-        AppThemePreset.obsidianGold => const Color(0xFF121216).withValues(alpha: 0.70),
+        AppThemePreset.obsidianGold => const Color(0xFF121830).withValues(alpha: 0.72),
         AppThemePreset.auroraTeal => const Color(0xFF0E141D).withValues(alpha: 0.70),
         AppThemePreset.sakuraVelvet => const Color(0xFF16111B).withValues(alpha: 0.70),
         AppThemePreset.catppuccinMocha => const Color(0xFF181825).withValues(alpha: 0.72),

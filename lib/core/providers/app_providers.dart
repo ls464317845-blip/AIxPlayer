@@ -730,8 +730,8 @@ class AppPreferences {
     this.showZoomResetButton = true,
     this.longPressSpeed = 2.0,
     this.edgeSpeedBarStyle = EdgeSpeedBarStyle.capsule,
-    this.leftEdgeLongPressAction = EdgeLongPressAction.variableSpeed,
-    this.rightEdgeLongPressAction = EdgeLongPressAction.variableSpeed,
+    this.leftEdgeLongPressAction = EdgeLongPressAction.fixed2xLock,
+    this.rightEdgeLongPressAction = EdgeLongPressAction.fixed2xLock,
     this.leftVerticalSwipeBrightness = false,
     this.rightVerticalSwipeVolume = false,
     this.portraitVideoFit = VideoFitMode.contain,
@@ -761,6 +761,7 @@ class AppPreferences {
     this.feedSelectedSourceIds = const [],
     this.feedSelectedFolderPrefixes = const [],
     this.feedIntroDismissed = false,
+    this.welcomeTrustDismissed = false,
     this.lastNasUploadSourceId = '',
     this.lastNasUploadDir = '',
     this.lastNasUploadConflictPolicy = UploadConflictPolicy.autoRename,
@@ -770,6 +771,8 @@ class AppPreferences {
     this.dailyDownloadCount = 0,
     this.iosDownloadSaveLocation = IosDownloadSaveLocation.ask,
     this.verifiedProLicense,
+    this.proClockHighWaterSec = 0,
+    this.proLicenseClockTampered = false,
   });
 
   final DeleteBehavior deleteBehavior;
@@ -894,6 +897,9 @@ class AppPreferences {
   final int dailyDownloadCount;
   final IosDownloadSaveLocation iosDownloadSaveLocation;
   final VerifiedProLicense? verifiedProLicense;
+  final int proClockHighWaterSec;
+  final bool proLicenseClockTampered;
+  final bool welcomeTrustDismissed;
 
   /// Number of browser/stream downloads already started on [date] (defaults to today).
   int downloadsUsedOn([DateTime? date]) {
@@ -984,6 +990,7 @@ class AppPreferences {
     List<String>? feedSelectedSourceIds,
     List<String>? feedSelectedFolderPrefixes,
     bool? feedIntroDismissed,
+    bool? welcomeTrustDismissed,
     String? lastNasUploadSourceId,
     String? lastNasUploadDir,
     UploadConflictPolicy? lastNasUploadConflictPolicy,
@@ -994,6 +1001,8 @@ class AppPreferences {
     IosDownloadSaveLocation? iosDownloadSaveLocation,
     VerifiedProLicense? verifiedProLicense,
     bool clearVerifiedProLicense = false,
+    int? proClockHighWaterSec,
+    bool? proLicenseClockTampered,
   }) {
     return AppPreferences(
       deleteBehavior: deleteBehavior ?? this.deleteBehavior,
@@ -1077,6 +1086,8 @@ class AppPreferences {
       feedSelectedFolderPrefixes:
           feedSelectedFolderPrefixes ?? this.feedSelectedFolderPrefixes,
       feedIntroDismissed: feedIntroDismissed ?? this.feedIntroDismissed,
+      welcomeTrustDismissed:
+          welcomeTrustDismissed ?? this.welcomeTrustDismissed,
       lastNasUploadSourceId:
           lastNasUploadSourceId ?? this.lastNasUploadSourceId,
       lastNasUploadDir: lastNasUploadDir ?? this.lastNasUploadDir,
@@ -1091,6 +1102,9 @@ class AppPreferences {
       verifiedProLicense: clearVerifiedProLicense
           ? null
           : (verifiedProLicense ?? this.verifiedProLicense),
+      proClockHighWaterSec: proClockHighWaterSec ?? this.proClockHighWaterSec,
+      proLicenseClockTampered:
+          proLicenseClockTampered ?? this.proLicenseClockTampered,
     );
   }
 }
@@ -1208,10 +1222,36 @@ Future<AppPreferences> loadPersistedAppPreferences(
     final savedIosDownloadLocation =
         await vault.readAppPref('ios_download_save_location');
     final savedLicenseKey = await vault.readAppPref('pro_license_key');
-    final verifiedLicense = (savedLicenseKey != null &&
+    final savedClockHighWater =
+        await vault.readAppPref('pro_clock_high_water_sec');
+    final savedWelcomeTrustDismissed =
+        await vault.readAppPref('welcome_trust_dismissed');
+    final loadedHighWater = int.tryParse(savedClockHighWater ?? '') ?? 0;
+    final nowSec = DateTime.now().toUtc().millisecondsSinceEpoch ~/ 1000;
+    final rawVerifiedLicense = (savedLicenseKey != null &&
             savedLicenseKey.trim().isNotEmpty)
         ? await ProLicenseVerifier.verify(savedLicenseKey)
         : null;
+    final isTermLicense =
+        rawVerifiedLicense != null && !rawVerifiedLicense.isLifetime;
+    final clockTampered = isTermLicense &&
+        ProLicenseClockGuard.isClockRolledBack(
+          nowSec: nowSec,
+          highWaterSec: loadedHighWater,
+        );
+    final verifiedLicense = clockTampered ? null : rawVerifiedLicense;
+    final nextHighWater = clockTampered
+        ? loadedHighWater
+        : ProLicenseClockGuard.nextHighWaterSec(
+            nowSec: nowSec,
+            currentHighWaterSec: loadedHighWater,
+          );
+    if (!clockTampered && nextHighWater > loadedHighWater) {
+      await vault.saveAppPref(
+        'pro_clock_high_water_sec',
+        nextHighWater.toString(),
+      );
+    }
     final hasPin = await vault.hasPin();
 
     List<String> parseStringList(String? raw) {
@@ -1436,6 +1476,7 @@ Future<AppPreferences> loadPersistedAppPreferences(
       feedSelectedSourceIds: parseStringList(savedFeedSourceIds),
       feedSelectedFolderPrefixes: parseStringList(savedFeedFolders),
       feedIntroDismissed: savedFeedIntroDismissed == 'true',
+      welcomeTrustDismissed: savedWelcomeTrustDismissed == 'true',
       lastNasUploadSourceId: savedLastNasUploadSourceId ?? '',
       lastNasUploadDir: savedLastNasUploadDir ?? '',
       lastNasUploadConflictPolicy: UploadConflictPolicy.values.firstWhere(
@@ -1447,6 +1488,8 @@ Future<AppPreferences> loadPersistedAppPreferences(
       dailyDownloadDate: savedDailyDownloadDate ?? '',
       dailyDownloadCount: int.tryParse(savedDailyDownloadCount ?? '') ?? 0,
       verifiedProLicense: verifiedLicense,
+      proClockHighWaterSec: nextHighWater,
+      proLicenseClockTampered: clockTampered,
     );
   } catch (_) {
     // Safe no-op in headless widget tests without keystore channels.
@@ -1980,17 +2023,84 @@ class AppPreferencesNotifier extends Notifier<AppPreferences> {
 
   /// Verifies [rawLicenseKey] offline using Ed25519 and persists it on success.
   Future<VerifiedProLicense?> activateProLicense(String rawLicenseKey) async {
-    final verified = await ProLicenseVerifier.verify(rawLicenseKey);
+    final now = DateTime.now().toUtc();
+    final nowSec = now.millisecondsSinceEpoch ~/ 1000;
+    final verified = await ProLicenseVerifier.verify(rawLicenseKey, now: now);
     if (verified == null) return null;
-    state = state.copyWith(verifiedProLicense: verified);
+    final isTerm = !verified.isLifetime;
+    final clockTampered = isTerm &&
+        ProLicenseClockGuard.isClockRolledBack(
+          nowSec: nowSec,
+          highWaterSec: state.proClockHighWaterSec,
+        );
+    if (clockTampered) {
+      state = state.copyWith(
+        clearVerifiedProLicense: true,
+        proLicenseClockTampered: true,
+      );
+      return null;
+    }
+    final nextHighWater = ProLicenseClockGuard.nextHighWaterSec(
+      nowSec: nowSec,
+      currentHighWaterSec: state.proClockHighWaterSec,
+    );
+    state = state.copyWith(
+      verifiedProLicense: verified,
+      proClockHighWaterSec: nextHighWater,
+      proLicenseClockTampered: false,
+    );
     await _savePref('pro_license_key', verified.rawKey);
+    if (nextHighWater > 0) {
+      await _savePref('pro_clock_high_water_sec', nextHighWater.toString());
+    }
     return verified;
   }
 
-  /// Removes any saved offline Pro license key.
+  /// Removes any saved offline Pro license key while preserving clock guard.
   Future<void> clearProLicense() async {
-    state = state.copyWith(clearVerifiedProLicense: true);
+    state = state.copyWith(
+      clearVerifiedProLicense: true,
+      proLicenseClockTampered: false,
+    );
     await _savePref('pro_license_key', '');
+  }
+
+  /// Lightweight runtime expiry & clock-rollback re-check on app resume.
+  void revalidateProLicenseExpiry({DateTime? now}) {
+    final license = state.verifiedProLicense;
+    if (license == null || license.isLifetime) return;
+    final current = (now ?? DateTime.now()).toUtc();
+    final nowSec = current.millisecondsSinceEpoch ~/ 1000;
+    if (ProLicenseClockGuard.isClockRolledBack(
+      nowSec: nowSec,
+      highWaterSec: state.proClockHighWaterSec,
+    )) {
+      state = state.copyWith(
+        clearVerifiedProLicense: true,
+        proLicenseClockTampered: true,
+      );
+      return;
+    }
+    if (license.isExpiredAt(current)) {
+      state = state.copyWith(clearVerifiedProLicense: true);
+      return;
+    }
+    final nextHighWater = ProLicenseClockGuard.nextHighWaterSec(
+      nowSec: nowSec,
+      currentHighWaterSec: state.proClockHighWaterSec,
+    );
+    if (nextHighWater > state.proClockHighWaterSec) {
+      state = state.copyWith(proClockHighWaterSec: nextHighWater);
+      unawaited(
+        _savePref('pro_clock_high_water_sec', nextHighWater.toString()),
+      );
+    }
+  }
+
+  /// Persists whether the first-launch trust & welcome dialog was dismissed.
+  void setWelcomeTrustDismissed(bool dismissed) {
+    state = state.copyWith(welcomeTrustDismissed: dismissed);
+    unawaited(_savePref('welcome_trust_dismissed', dismissed.toString()));
   }
 
   /// Updates exact per-source folder filters (`sourceId::folderRelPath`).

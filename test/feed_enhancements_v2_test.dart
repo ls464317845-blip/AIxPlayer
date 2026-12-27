@@ -203,6 +203,8 @@ void main() {
                 currentPosition: const Duration(seconds: 10),
                 totalDuration: const Duration(seconds: 120),
                 longPressSpeed: 2.0,
+                leftEdgeAction: EdgeLongPressAction.variableSpeed,
+                rightEdgeAction: EdgeLongPressAction.variableSpeed,
                 isSpeedLocked: isLocked,
                 lockedSpeed: lockedValue ?? 2.0,
                 onTogglePlayPause: () {},

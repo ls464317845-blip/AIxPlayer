@@ -30,8 +30,8 @@ class SwipeGestureOverlay extends StatefulWidget {
     this.isLandscape = false,
     this.longPressSpeed = 2.0,
     this.speedBarStyle = EdgeSpeedBarStyle.capsule,
-    this.leftEdgeAction = EdgeLongPressAction.variableSpeed,
-    this.rightEdgeAction = EdgeLongPressAction.variableSpeed,
+    this.leftEdgeAction = EdgeLongPressAction.fixed2xLock,
+    this.rightEdgeAction = EdgeLongPressAction.fixed2xLock,
     this.enableLeftSwipeBrightness = false,
     this.enableRightSwipeVolume = false,
     this.currentVolume = 100.0,
@@ -113,7 +113,7 @@ class _SwipeGestureOverlayState extends State<SwipeGestureOverlay>
   bool _isHoldSpeeding = false;
   bool _showSpeedBarAfterRelease = false;
   bool _holdOnLeftSide = false;
-  EdgeLongPressAction _activeEdgeAction = EdgeLongPressAction.variableSpeed;
+  EdgeLongPressAction _activeEdgeAction = EdgeLongPressAction.fixed2xLock;
   bool _isInFixed2xLockZone = false;
   bool _isHoldingDelete = false;
   bool _isInDeleteZone = false;

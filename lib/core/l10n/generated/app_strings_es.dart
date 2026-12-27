@@ -4504,4 +4504,173 @@ class AppStringsEs extends AppStrings {
   String libCacheTabUploadsActive(String count, String active) {
     return 'Uploads ($count · $active active)';
   }
+
+  @override
+  String get proTierYear1 => '1-Year Pro';
+
+  @override
+  String get proTierYear3 => '3-Year Pro';
+
+  @override
+  String get proTierYear5 => '5-Year Pro';
+
+  @override
+  String proActivatedStatusWithExpiry(
+    String tier,
+    String id,
+    String date,
+    int days,
+  ) {
+    return 'Active: $tier (ID $id) · Valid until $date (${days}d left)';
+  }
+
+  @override
+  String proValidUntilShort(String date) {
+    return 'Valid until $date';
+  }
+
+  @override
+  String get proClockRollbackWarning =>
+      'System clock rollback detected. Term-based Pro access is paused until automatic date & time are restored (lifetime keys are unaffected).';
+
+  @override
+  String get proPlanYear1Title => '1-Year Plan';
+
+  @override
+  String get proPlanYear1Sub => 'Easy start · ¥4.90 / year';
+
+  @override
+  String get proPlanYear3Title => '3-Year Plan';
+
+  @override
+  String get proPlanYear3Sub => 'Best value · ¥3.30 / year, save ¥4.8';
+
+  @override
+  String get proPlanLifetimeTitle => 'Lifetime Plan';
+
+  @override
+  String get proPlanLifetimeSub =>
+      'True lifetime · Never expires · Future updates included';
+
+  @override
+  String get proPlanRecommendedBadge => 'BEST VALUE';
+
+  @override
+  String get proFreeAlwaysAvailableNote =>
+      'Free tier includes local/NAS playback, manual tags, 4 themes, and 3 sniffed downloads/day. Core free features remain available forever even after a term plan expires.';
+
+  @override
+  String proCopiedMallUrl(String url) {
+    return 'Copied store link: $url';
+  }
+
+  @override
+  String get proCopiedMallUrlGuide =>
+      'Copied authorized store link. Open in your browser to purchase and receive your key automatically.';
+
+  @override
+  String get proCopyMallBuyBtn => 'Copy Authorized Store Link';
+
+  @override
+  String get proOpenMallBuyBtn => 'Open Authorized Store';
+
+  @override
+  String get proOpenGithubBtn => 'Open GitHub Repository';
+
+  @override
+  String proSupportQqFooter(String group) {
+    return 'Support · chat · feedback · custom requests: QQ Group $group (tap to copy)';
+  }
+
+  @override
+  String get welcomeDialogTitle => 'Welcome to AIxPlayer';
+
+  @override
+  String get welcomeTagline =>
+      'A local short-video player even better than TikTok';
+
+  @override
+  String get welcomePoint1Title => 'Privacy & Security Promise';
+
+  @override
+  String get welcomePoint1Body =>
+      'AIxPlayer never uploads your local files. Zero ads, zero telemetry, zero hidden background malware — open source for full transparency.';
+
+  @override
+  String get welcomePoint2Title => 'Free Tier Covers Everyday Use';
+
+  @override
+  String get welcomePoint2Body =>
+      'Local & NAS playback, manual tags, 4 free themes, and 3 sniffed downloads/day stay free — built with passion.';
+
+  @override
+  String get welcomePoint3Title => 'A Note from the Developer';
+
+  @override
+  String get welcomePoint3Body =>
+      'Built by a developer with years of mobile experience, spending billions of tokens on top-tier paid AI models over weeks of late nights. If you enjoy it, consider a Pro plan to support ongoing updates — thanks to AI lowering software costs, great tools can stay affordable and keep evolving.';
+
+  @override
+  String get welcomeViewDetailsBtn => 'Learn More';
+
+  @override
+  String get welcomeConfirmBtn => 'Got It, Let\'s Go';
+
+  @override
+  String get aboutAppTitle => 'About App & Author';
+
+  @override
+  String get aboutAppEntrySub =>
+      'Version, updates, privacy promise & developer note';
+
+  @override
+  String get aboutTrustBadges => 'No Ads · No Telemetry · Data Stays Local';
+
+  @override
+  String get aboutPrivacyTitle => 'Privacy & Security Promise';
+
+  @override
+  String get aboutPrivacyPoint1 =>
+      'Never uploads your local videos, photos, or private files.';
+
+  @override
+  String get aboutPrivacyPoint2 =>
+      'No background viruses, trojans, stealth tasks, or hidden tracking.';
+
+  @override
+  String get aboutPrivacyPoint3 =>
+      'No splash ads or commercial telemetry — watch history stays strictly on your device.';
+
+  @override
+  String get aboutPrivacyPoint4 =>
+      'Open-source codebase for auditing; Pro keys use offline Ed25519 verification with no account required.';
+
+  @override
+  String get aboutAuthorTitle => 'About the Author & Story';
+
+  @override
+  String get aboutAuthorParagraph1 =>
+      'I am an indie developer with years of mobile engineering experience. To build a truly smooth, private, no-nonsense local & NAS short-video player, I spent weeks of late nights in the AI era leveraging top-tier paid models and billions of tokens to polish AIxPlayer.';
+
+  @override
+  String get aboutAuthorParagraph2 =>
+      'The free tier already covers everyday needs for most users — feel free to enjoy it as long as you like.';
+
+  @override
+  String get aboutAuthorParagraph3 =>
+      'If AIxPlayer genuinely helps you, consider supporting with a Pro plan. Pricing is kept modest (1-Year ¥4.9 / 3-Year ¥9.9 / Lifetime ¥19.9) — AI has brought software costs down, and I hope fair pricing helps thoughtful indie software survive and keep improving.';
+
+  @override
+  String get aboutLinksTitle => 'Support & Community';
+
+  @override
+  String get aboutViewProBtn => 'View Pro Benefits & 3-Tier Pricing';
+
+  @override
+  String aboutCopyQqBtn(String group) {
+    return 'Copy QQ Group: $group (support/chat/feedback/custom)';
+  }
+
+  @override
+  String get aboutCopyGithubBtn => 'Copy GitHub Repository URL';
 }

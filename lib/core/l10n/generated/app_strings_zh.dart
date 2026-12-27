@@ -60,7 +60,7 @@ class AppStringsZh extends AppStrings {
   String get themeIosLight => 'iOS 浅色';
 
   @override
-  String get themeObsidian => '影院黑金';
+  String get themeObsidian => '星云紫曜';
 
   @override
   String get themeAurora => '极光青曜';
@@ -364,10 +364,10 @@ class AppStringsZh extends AppStrings {
   String get proTitle => 'AIxPlayer Pro';
 
   @override
-  String get proLifetimeMember => 'AIxPlayer Pro 永久会员';
+  String get proLifetimeMember => 'AIxPlayer Pro 会员';
 
   @override
-  String get proHeroSubtitle => '一次买断 · 多端离线通用 · 后续新功能免补差价';
+  String get proHeroSubtitle => '离线激活 · 免登录账号 · 免费版基础功能永久可用';
 
   @override
   String proActivatedStatus(String tier, String id) {
@@ -375,7 +375,8 @@ class AppStringsZh extends AppStrings {
   }
 
   @override
-  String get proPromoBanner => '推广期限时优惠 ¥4.9（原价 ¥24.9），活动 3 个月后结束，永久有效。';
+  String get proPromoBanner =>
+      '得益于 AI 时代把研发成本打低，三档亲民定价：1 年 ¥4.9 · 3 年 ¥9.9 · 永久 ¥19.9';
 
   @override
   String get proBenefitsTitle => 'Pro 专属权益';
@@ -397,7 +398,7 @@ class AppStringsZh extends AppStrings {
 
   @override
   String get proBenefitThemesSub =>
-      '解锁 Catppuccin、Tokyo Night、Nord、Rosé Pine 等主题与自定义收藏图标';
+      '基础开放 4 套（iOS 深色 / 浅色 / 极光青曜 / 星云紫曜），Pro 再解锁 6 套精选主题与自定义收藏图标';
 
   @override
   String get proBenefitDownloadsTitle => '流媒体无限高速下载';
@@ -418,16 +419,16 @@ class AppStringsZh extends AppStrings {
   String get proBenefitPrioritySub => '合理共性需求优先排期评估，新版本功能第一时间体验';
 
   @override
-  String get proPromoSectionTitle => '推广期买断优惠';
+  String get proPromoSectionTitle => '三档亲民定价';
 
   @override
-  String get proPromoSectionSub => '现处于推广阶段，活动 3 个月后结束，已购用户永久有效、免补差价';
+  String get proPromoSectionSub => '按需选择，付款后自动发放离线激活码（AIX-...），无需注册登录';
 
   @override
-  String get proPromoTag => '推广优惠';
+  String get proPromoTag => '推荐';
 
   @override
-  String get proPromoPermanentNote => '永久买断 · 活动 3 个月后恢复原价 ¥24.9';
+  String get proPromoPermanentNote => '真·永久买断 · 无到期日 · 后续功能持续更新';
 
   @override
   String get proPromoOriginalPrice => '原价 ¥24.9';
@@ -437,7 +438,7 @@ class AppStringsZh extends AppStrings {
 
   @override
   String get proHowToBuyStepsZh =>
-      '1. 复制下方官方 QQ 群号并申请入群\n2. 联系群主获取专属激活码（AIX-...）\n3. 返回 App 粘贴激活码，离线秒解锁全部 Pro 功能';
+      '1. 点击下方按钮前往官方授权商城\n2. 选择档位付款，自动获取专属离线激活码（AIX-...）\n3. 返回 App 粘贴激活码，离线秒解锁全部 Pro 功能';
 
   @override
   String proOfficialQqGroup(String group) {
@@ -459,7 +460,7 @@ class AppStringsZh extends AppStrings {
 
   @override
   String get proHowToBuyStepsIntl =>
-      '1. Copy or visit the official GitHub repository below\n2. Open an Issue to contact the author and request a Pro license key (AIX-...)\n3. Paste your key back in the app to unlock all Pro features offline';
+      '1. Tap below to open the official GitHub repository in your browser\n2. Open an Issue to contact the author and request a Pro license key (AIX-...)\n3. Paste your key back in the app to unlock all Pro features offline';
 
   @override
   String proOfficialGithubLabel(String url) {
@@ -484,16 +485,16 @@ class AppStringsZh extends AppStrings {
 
   @override
   String proFeatureDialogDefaultDesc(String feature) {
-    return '「$feature」为 Pro 专属功能。基础播放、手动标签、本地 .nfo 解析、基础主题与每日 3 次嗅探下载均保持免费使用。';
+    return '「$feature」为 Pro 专属功能。基础播放、手动标签、本地 .nfo 解析、4 套免费主题与每日 3 次嗅探下载均保持免费使用。';
   }
 
   @override
   String get proFeatureDialogPromo =>
-      '推广期永久买断优惠：\n· 优惠价 ¥4.9（原价 ¥24.9）\n· 活动 3 个月后结束，恢复原价';
+      '亲民三档可选（离线激活，到期后基础功能仍永久免费）：\n· 1 年会员 ¥4.9\n· 3 年会员 ¥9.9（主推）\n· 永久会员 ¥19.9';
 
   @override
   String proFeatureDialogContactZh(String group) {
-    return '联系获取激活码：\nQQ 交流群：$group';
+    return '官方 QQ 群（售后 · 交流 · 反馈问题 · 定制需求）：\n$group';
   }
 
   @override
@@ -526,7 +527,7 @@ class AppStringsZh extends AppStrings {
 
   @override
   String proActivatePromoHintZh(String group) {
-    return '还没有激活码？推广期永久买断优惠 ¥4.9（原价 ¥24.9，活动 3 个月后结束），加入官方 QQ 群 $group 联系群主即可获取。';
+    return '还没有激活码？1 年 ¥4.9 / 3 年 ¥9.9 / 永久 ¥19.9，点下方前往官方授权商城自动发卡；售后与需求定制可加 QQ 群 $group。';
   }
 
   @override
@@ -2612,7 +2613,7 @@ class AppStringsZh extends AppStrings {
 
   @override
   String setQqGroupSub(String group) {
-    return '群号：$group（反馈、交流、获取 Pro 激活码）';
+    return '群号：$group（售后 · 交流 · 反馈问题 · 定制需求）';
   }
 
   @override
@@ -4363,6 +4364,168 @@ class AppStringsZh extends AppStrings {
   String libCacheTabUploadsActive(String count, String active) {
     return '上传 ($count·$active进行中)';
   }
+
+  @override
+  String get proTierYear1 => '1 年会员';
+
+  @override
+  String get proTierYear3 => '3 年会员';
+
+  @override
+  String get proTierYear5 => '5 年会员';
+
+  @override
+  String proActivatedStatusWithExpiry(
+    String tier,
+    String id,
+    String date,
+    int days,
+  ) {
+    return '当前已激活：$tier（编号 $id）· 有效至 $date（剩余 $days 天）';
+  }
+
+  @override
+  String proValidUntilShort(String date) {
+    return '有效至 $date';
+  }
+
+  @override
+  String get proClockRollbackWarning =>
+      '检测到设备系统时间被回调，期限会员已暂时挂起。请恢复系统自动日期和时间后重试（永久会员不受影响）。';
+
+  @override
+  String get proPlanYear1Title => '1 年会员';
+
+  @override
+  String get proPlanYear1Sub => '适合轻量体验 · 折合 ¥4.90 / 年';
+
+  @override
+  String get proPlanYear3Title => '3 年会员';
+
+  @override
+  String get proPlanYear3Sub => '性价比主力 · 折合 ¥3.30 / 年，立省 ¥4.8';
+
+  @override
+  String get proPlanLifetimeTitle => '永久会员';
+
+  @override
+  String get proPlanLifetimeSub => '真·永久买断 · 无到期日 · 后续功能持续更新';
+
+  @override
+  String get proPlanRecommendedBadge => '主推';
+
+  @override
+  String get proFreeAlwaysAvailableNote =>
+      '免费版已涵盖本地/NAS 播放、手动标签、4 套主题与每日 3 次嗅探下载；期限 Pro 到期后，基础免费功能永远可用。';
+
+  @override
+  String proCopiedMallUrl(String url) {
+    return '已复制商城链接：$url';
+  }
+
+  @override
+  String get proCopiedMallUrlGuide => '已复制官方授权商城链接，粘贴到浏览器即可下单自动发卡';
+
+  @override
+  String get proCopyMallBuyBtn => '复制官方授权商城链接';
+
+  @override
+  String get proOpenMallBuyBtn => '前往官方授权商城购买';
+
+  @override
+  String get proOpenGithubBtn => '前往 GitHub 联系作者';
+
+  @override
+  String proSupportQqFooter(String group) {
+    return '售后 · 交流 · 反馈问题 · 定制需求：官方 QQ 群 $group（点此复制）';
+  }
+
+  @override
+  String get welcomeDialogTitle => '欢迎使用 AIxPlayer';
+
+  @override
+  String get welcomeTagline => '一款比抖音还好的本地刷片播放器';
+
+  @override
+  String get welcomePoint1Title => '隐私与安全承诺';
+
+  @override
+  String get welcomePoint1Body =>
+      '本 App 绝不会上传你的任何本地文件，无广告、无遥测、没有任何后台病毒或恶意行为，项目开源可查。';
+
+  @override
+  String get welcomePoint2Title => '免费版日常已经够用';
+
+  @override
+  String get welcomePoint2Body =>
+      '本地 / NAS 流畅播放、手动标签、4 套免费主题与每日 3 次嗅探下载均保持免费，纯粹用爱发电。';
+
+  @override
+  String get welcomePoint3Title => '来自开发者的一句话';
+
+  @override
+  String get welcomePoint3Body =>
+      '作者拥有数年移动端开发经验，用顶尖御三家付费档大模型消耗百亿级 Token、数周熬夜打磨完成。体验完如果觉得顺手，欢迎开个会员支持一下——得益于 AI 时代把软件价格打了下来，也希望让好作品能活下去、持续更新迭代。';
+
+  @override
+  String get welcomeViewDetailsBtn => '查看详情';
+
+  @override
+  String get welcomeConfirmBtn => '我知道了，开始使用';
+
+  @override
+  String get aboutAppTitle => '关于软件和作者';
+
+  @override
+  String get aboutAppEntrySub => '软件版本、检查更新、隐私承诺与开发者说明';
+
+  @override
+  String get aboutTrustBadges => '无广告 · 无遥测 · 数据仅留本地';
+
+  @override
+  String get aboutPrivacyTitle => '隐私与安全承诺';
+
+  @override
+  String get aboutPrivacyPoint1 => '绝不会上传你的本地视频、相册或任何私人文件。';
+
+  @override
+  String get aboutPrivacyPoint2 => '没有任何后台病毒、木马、静默偷跑或隐藏收集行为。';
+
+  @override
+  String get aboutPrivacyPoint3 => '没有开屏广告、没有商业追踪，观影记录只留在你自己的设备里。';
+
+  @override
+  String get aboutPrivacyPoint4 =>
+      '项目保持开源接受监督；Pro 授权码采用纯本地 Ed25519 离线验签，无需注册账号。';
+
+  @override
+  String get aboutAuthorTitle => '关于作者与这件作品';
+
+  @override
+  String get aboutAuthorParagraph1 =>
+      '我是一名有数年移动端开发经验的独立开发者。为了做一款真正顺手、私密、不耍流氓的本地与 NAS 短视频播放器，在 AI 时代借助顶尖御三家付费档大模型、消耗百亿级 Token，连续好几个星期熬夜通宵把 AIxPlayer 一点点打磨了出来。';
+
+  @override
+  String get aboutAuthorParagraph2 =>
+      '免费版本对绝大多数普通玩家来说已经完全够用——纯粹用爱发电，你可以放心一直使用。';
+
+  @override
+  String get aboutAuthorParagraph3 =>
+      '如果你体验完觉得它确实好用、帮到了你，不妨开个会员支持一下。价格定得很克制（1 年 ¥4.9 / 3 年 ¥9.9 / 永久 ¥19.9），得益于 AI 时代把软件研发成本打了下来，我也希望能把好工具卖得足够亲民，让真正用心的作品能够活下去，持续更新迭代、越做越好。';
+
+  @override
+  String get aboutLinksTitle => '支持与交流';
+
+  @override
+  String get aboutViewProBtn => '查看 Pro 权益与亲民三档定价';
+
+  @override
+  String aboutCopyQqBtn(String group) {
+    return '复制官方 QQ 群：$group（售后/交流/反馈/定制）';
+  }
+
+  @override
+  String get aboutCopyGithubBtn => '复制 GitHub 开源仓库地址';
 }
 
 /// The translations for Chinese, as used in Taiwan (`zh_TW`).

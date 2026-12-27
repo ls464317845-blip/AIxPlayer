@@ -8,7 +8,15 @@ import 'package:cryptography/cryptography.dart';
 /// The private key is stored under `.keys/aixplayer_ed25519_private.json`
 /// (gitignored) and MUST NEVER be committed to the repository.
 ///
-/// Examples:
+/// Standard 3-tier batch examples (with 15-day stock buffer on term keys):
+///   # 1-Year (¥4.9, 365 + 15 = 380 days)
+///   dart run tool/generate_license_key.dart --tier year1 --prefix Y1 --start 1 --count 30 --days 380 --note mall-30-b1 --out .keys/batches/y1_b1.txt
+///   # 3-Year (¥9.9, 1095 + 15 = 1110 days)
+///   dart run tool/generate_license_key.dart --tier year3 --prefix Y3 --start 1 --count 30 --days 1110 --note mall-30-b1 --out .keys/batches/y3_b1.txt
+///   # Lifetime (¥19.9, exp = 0)
+///   dart run tool/generate_license_key.dart --tier lifetime --prefix L --start 1 --count 20 --days 0 --note mall-30-b1 --out .keys/batches/life_b1.txt
+///
+/// Other examples:
 ///   dart run tool/generate_license_key.dart --init
 ///   dart run tool/generate_license_key.dart --tier founder50 --prefix F --start 1 --count 5
 ///   dart run tool/generate_license_key.dart --tier early100 --id E001
@@ -66,9 +74,17 @@ Future<void> main(List<String> args) async {
   final count = int.tryParse(options['count'] ?? '1') ?? 1;
   final explicitId = options['id']?.trim();
   final expDays = int.tryParse(options['days'] ?? '0') ?? 0;
-  final expEpochSec = expDays > 0
-      ? DateTime.now().toUtc().add(Duration(days: expDays)).millisecondsSinceEpoch ~/ 1000
-      : 0;
+  final note = (options['note'] ?? '').trim();
+  final outPath = options['out']?.trim();
+  final ledgerPath = (options['ledger'] ?? '.keys/issued_ledger.csv').trim();
+  final nowUtc = DateTime.now().toUtc();
+  final expDateUtc = expDays > 0 ? nowUtc.add(Duration(days: expDays)) : null;
+  final expEpochSec = expDateUtc != null ? expDateUtc.millisecondsSinceEpoch ~/ 1000 : 0;
+  final issuedAtIso = nowUtc.toIso8601String();
+  final expiresAtIso = expDateUtc?.toIso8601String() ?? 'lifetime';
+
+  final generatedKeys = <String>[];
+  final ledgerRows = <String>[];
 
   for (var i = 0; i < count; i++) {
     final id = (explicitId != null && count == 1)
@@ -83,8 +99,53 @@ Future<void> main(List<String> args) async {
     final signature = await algorithm.sign(payloadBytes, keyPair: keyPair);
     final payloadB64 = base64UrlEncode(payloadBytes).replaceAll('=', '');
     final sigB64 = base64UrlEncode(signature.bytes).replaceAll('=', '');
-    stdout.writeln('AIX-$payloadB64.$sigB64');
+    final key = 'AIX-$payloadB64.$sigB64';
+    generatedKeys.add(key);
+    ledgerRows.add([
+      _csvCell(issuedAtIso),
+      _csvCell(id),
+      _csvCell(tier),
+      _csvCell(expDays.toString()),
+      _csvCell(expiresAtIso),
+      _csvCell(note),
+      _csvCell(key),
+    ].join(','));
   }
+
+  if (outPath != null && outPath.isNotEmpty) {
+    final outFile = File(outPath);
+    await outFile.parent.create(recursive: true);
+    await outFile.writeAsString('${generatedKeys.join('\n')}\n');
+    stdout.writeln('Wrote ${generatedKeys.length} keys to $outPath');
+  } else {
+    for (final key in generatedKeys) {
+      stdout.writeln(key);
+    }
+  }
+
+  if (ledgerPath.isNotEmpty && ledgerPath.toLowerCase() != 'none') {
+    final ledgerFile = File(ledgerPath);
+    final exists = await ledgerFile.exists();
+    await ledgerFile.parent.create(recursive: true);
+    final buffer = StringBuffer();
+    if (!exists) {
+      buffer.writeln('issuedAt,id,tier,days,expiresAt,note,key');
+    }
+    for (final row in ledgerRows) {
+      buffer.writeln(row);
+    }
+    await ledgerFile.writeAsString(buffer.toString(), mode: FileMode.append);
+    if (outPath != null && outPath.isNotEmpty) {
+      stdout.writeln('Appended ${ledgerRows.length} rows to ledger $ledgerPath');
+    }
+  }
+}
+
+String _csvCell(String value) {
+  if (value.contains(',') || value.contains('"') || value.contains('\n')) {
+    return '"${value.replaceAll('"', '""')}"';
+  }
+  return value;
 }
 
 Map<String, String> _parseArgs(List<String> args) {

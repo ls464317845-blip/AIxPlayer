@@ -17,7 +17,7 @@
   "languagePickerTitle": "Choose Language (Top 20 Refined)",
   "themeIosDark": "iOS Dark",
   "themeIosLight": "iOS Light",
-  "themeObsidian": "Obsidian Gold",
+  "themeObsidian": "Nebula Violet",
   "themeAurora": "Aurora Cyan",
   "themeSakura": "Sakura Mist",
   "themeCatppuccin": "Catppuccin Mocha",
@@ -134,8 +134,8 @@
   },
   "proBadge": "PRO",
   "proTitle": "AIxPlayer Pro",
-  "proLifetimeMember": "AIxPlayer Pro Lifetime",
-  "proHeroSubtitle": "One-time purchase · Offline across devices · All future updates included",
+  "proLifetimeMember": "AIxPlayer Pro",
+  "proHeroSubtitle": "Offline activation · No account required · Core features stay free forever",
   "proActivatedStatus": "Active: {tier} (ID {id})",
   "@proActivatedStatus": {
     "placeholders": {
@@ -147,27 +147,27 @@
       }
     }
   },
-  "proPromoBanner": "Limited-time promo: ¥4.9 (reg. ¥24.9). Ends in 3 months. Lifetime license.",
+  "proPromoBanner": "Fair AI-era pricing: 1-Year ¥4.9 · 3-Year ¥9.9 · Lifetime ¥19.9",
   "proBenefitsTitle": "Pro Benefits",
   "proBenefitVaultTitle": "Hidden Private Folders",
   "proBenefitVaultSub": "Writes .nomedia so folders stay visible only inside AIxPlayer, hidden from system gallery",
   "proBenefitAiTitle": "AI Tagging & Search Suite",
   "proBenefitAiSub": "Keyframe auto-tagging, natural-language search, smart recommendations, and AI taxonomy templates",
   "proBenefitThemesTitle": "10 Curated Themes & Custom Icons",
-  "proBenefitThemesSub": "Unlocks Catppuccin, Tokyo Night, Nord, Rosé Pine, and custom favorite icons",
+  "proBenefitThemesSub": "Includes 4 free themes (iOS Dark / Light / Aurora Cyan / Nebula Violet), plus 6 Pro themes and custom favorite icons",
   "proBenefitDownloadsTitle": "Unlimited Fast Downloads",
   "proBenefitDownloadsSub": "Removes the 3/day free limit with multi-threaded downloads and resume support",
   "proBenefitStatsTitle": "Deep Stats & Disk Cleanup",
   "proBenefitStatsSub": "Duplicate fingerprint finder, cold large-file cleanup, and daily/weekly/monthly/yearly reports",
   "proBenefitPriorityTitle": "Priority Support & Early Access",
   "proBenefitPrioritySub": "Common feature requests are prioritized, plus early access to new builds",
-  "proPromoSectionTitle": "Launch Promo Pricing",
-  "proPromoSectionSub": "Limited-time 3-month promo. Purchased licenses stay valid forever with no extra fees.",
-  "proPromoTag": "PROMO",
-  "proPromoPermanentNote": "Lifetime license · Returns to ¥24.9 after 3 months",
+  "proPromoSectionTitle": "Simple 3-Tier Pricing",
+  "proPromoSectionSub": "Pick your plan, receive an offline key (AIX-...) automatically, and activate with no account required.",
+  "proPromoTag": "POPULAR",
+  "proPromoPermanentNote": "True lifetime license · Never expires · Future updates included",
   "proPromoOriginalPrice": "Reg. ¥24.9",
   "proHowToBuyTitle": "How to Get a License Key",
-  "proHowToBuyStepsZh": "1. Copy the official QQ group number below and join\n2. Contact the admin to get your license key (AIX-...)\n3. Paste it back in the app to unlock all Pro features offline",
+  "proHowToBuyStepsZh": "1. Tap below to open the authorized store in your browser\n2. Choose a plan and receive your offline key (AIX-...) automatically\n3. Paste it back in the app to unlock all Pro features offline",
   "proOfficialQqGroup": "Official QQ Group: {group}",
   "@proOfficialQqGroup": {
     "placeholders": {
@@ -193,7 +193,7 @@
     }
   },
   "proCopyQqBuyBtn": "Copy QQ Group to Purchase",
-  "proHowToBuyStepsIntl": "1. Copy or visit the official GitHub repository below\n2. Open an Issue to contact the author and request a Pro license key (AIX-...)\n3. Paste your key back in the app to unlock all Pro features offline",
+  "proHowToBuyStepsIntl": "1. Tap below to open the official GitHub repository in your browser\n2. Open an Issue to contact the author and request a Pro license key (AIX-...)\n3. Paste your key back in the app to unlock all Pro features offline",
   "proOfficialGithubLabel": "GitHub: {url}",
   "@proOfficialGithubLabel": {
     "placeholders": {
@@ -220,7 +220,7 @@
       }
     }
   },
-  "proFeatureDialogDefaultDesc": "\"{feature}\" is a Pro feature. Core playback, manual tags, local .nfo parsing, base themes, and 3 sniffed downloads/day remain free.",
+  "proFeatureDialogDefaultDesc": "\"{feature}\" is a Pro feature. Core playback, manual tags, local .nfo parsing, 4 free themes, and 3 sniffed downloads/day remain free.",
   "@proFeatureDialogDefaultDesc": {
     "placeholders": {
       "feature": {
@@ -228,8 +228,8 @@
       }
     }
   },
-  "proFeatureDialogPromo": "Limited-time lifetime promo:\n· Promo price ¥4.9 (reg. ¥24.9)\n· Ends in 3 months, then returns to regular price",
-  "proFeatureDialogContactZh": "Get a license key:\nQQ Group: {group}",
+  "proFeatureDialogPromo": "Fair 3-tier offline pricing (core features stay free forever):\n· 1-Year ¥4.9\n· 3-Year ¥9.9 (Best Value)\n· Lifetime ¥19.9",
+  "proFeatureDialogContactZh": "Official QQ Group (support · chat · feedback · custom requests):\n{group}",
   "@proFeatureDialogContactZh": {
     "placeholders": {
       "group": {
@@ -262,7 +262,7 @@
       }
     }
   },
-  "proActivatePromoHintZh": "No license key yet? Lifetime promo ¥4.9 (reg. ¥24.9, ends in 3 months). Join official QQ group {group} to get one.",
+  "proActivatePromoHintZh": "No key yet? 1-Year ¥4.9 / 3-Year ¥9.9 / Lifetime ¥19.9 — tap below for the authorized store. For support & custom requests, join QQ group {group}.",
   "@proActivatePromoHintZh": {
     "placeholders": {
       "group": {
@@ -1654,7 +1654,7 @@
   },
   "setProActivateTileSub": "Enter offline key (AIX-...) to unlock all Pro features",
   "setQqGroupTitle": "AIxPlayer QQ Group",
-  "setQqGroupSub": "Group: {group} (feedback, support & Pro keys)",
+  "setQqGroupSub": "Group: {group} (support · chat · feedback · custom requests)",
   "@setQqGroupSub": {
     "placeholders": {
       "group": {
@@ -3293,5 +3293,79 @@
       "count": { "type": "String" },
       "active": { "type": "String" }
     }
-  }
+  },
+  "proTierYear1": "1-Year Pro",
+  "proTierYear3": "3-Year Pro",
+  "proTierYear5": "5-Year Pro",
+  "proActivatedStatusWithExpiry": "Active: {tier} (ID {id}) · Valid until {date} ({days}d left)",
+  "@proActivatedStatusWithExpiry": {
+    "placeholders": {
+      "tier": { "type": "String" },
+      "id": { "type": "String" },
+      "date": { "type": "String" },
+      "days": { "type": "int" }
+    }
+  },
+  "proValidUntilShort": "Valid until {date}",
+  "@proValidUntilShort": {
+    "placeholders": {
+      "date": { "type": "String" }
+    }
+  },
+  "proClockRollbackWarning": "System clock rollback detected. Term-based Pro access is paused until automatic date & time are restored (lifetime keys are unaffected).",
+  "proPlanYear1Title": "1-Year Plan",
+  "proPlanYear1Sub": "Easy start · ¥4.90 / year",
+  "proPlanYear3Title": "3-Year Plan",
+  "proPlanYear3Sub": "Best value · ¥3.30 / year, save ¥4.8",
+  "proPlanLifetimeTitle": "Lifetime Plan",
+  "proPlanLifetimeSub": "True lifetime · Never expires · Future updates included",
+  "proPlanRecommendedBadge": "BEST VALUE",
+  "proFreeAlwaysAvailableNote": "Free tier includes local/NAS playback, manual tags, 4 themes, and 3 sniffed downloads/day. Core free features remain available forever even after a term plan expires.",
+  "proCopiedMallUrl": "Copied store link: {url}",
+  "@proCopiedMallUrl": {
+    "placeholders": {
+      "url": { "type": "String" }
+    }
+  },
+  "proCopiedMallUrlGuide": "Copied authorized store link. Open in your browser to purchase and receive your key automatically.",
+  "proCopyMallBuyBtn": "Copy Authorized Store Link",
+  "proOpenMallBuyBtn": "Open Authorized Store",
+  "proOpenGithubBtn": "Open GitHub Repository",
+  "proSupportQqFooter": "Support · chat · feedback · custom requests: QQ Group {group} (tap to copy)",
+  "@proSupportQqFooter": {
+    "placeholders": {
+      "group": { "type": "String" }
+    }
+  },
+  "welcomeDialogTitle": "Welcome to AIxPlayer",
+  "welcomeTagline": "A local short-video player even better than TikTok",
+  "welcomePoint1Title": "Privacy & Security Promise",
+  "welcomePoint1Body": "AIxPlayer never uploads your local files. Zero ads, zero telemetry, zero hidden background malware — open source for full transparency.",
+  "welcomePoint2Title": "Free Tier Covers Everyday Use",
+  "welcomePoint2Body": "Local & NAS playback, manual tags, 4 free themes, and 3 sniffed downloads/day stay free — built with passion.",
+  "welcomePoint3Title": "A Note from the Developer",
+  "welcomePoint3Body": "Built by a developer with years of mobile experience, spending billions of tokens on top-tier paid AI models over weeks of late nights. If you enjoy it, consider a Pro plan to support ongoing updates — thanks to AI lowering software costs, great tools can stay affordable and keep evolving.",
+  "welcomeViewDetailsBtn": "Learn More",
+  "welcomeConfirmBtn": "Got It, Let's Go",
+  "aboutAppTitle": "About App & Author",
+  "aboutAppEntrySub": "Version, updates, privacy promise & developer note",
+  "aboutTrustBadges": "No Ads · No Telemetry · Data Stays Local",
+  "aboutPrivacyTitle": "Privacy & Security Promise",
+  "aboutPrivacyPoint1": "Never uploads your local videos, photos, or private files.",
+  "aboutPrivacyPoint2": "No background viruses, trojans, stealth tasks, or hidden tracking.",
+  "aboutPrivacyPoint3": "No splash ads or commercial telemetry — watch history stays strictly on your device.",
+  "aboutPrivacyPoint4": "Open-source codebase for auditing; Pro keys use offline Ed25519 verification with no account required.",
+  "aboutAuthorTitle": "About the Author & Story",
+  "aboutAuthorParagraph1": "I am an indie developer with years of mobile engineering experience. To build a truly smooth, private, no-nonsense local & NAS short-video player, I spent weeks of late nights in the AI era leveraging top-tier paid models and billions of tokens to polish AIxPlayer.",
+  "aboutAuthorParagraph2": "The free tier already covers everyday needs for most users — feel free to enjoy it as long as you like.",
+  "aboutAuthorParagraph3": "If AIxPlayer genuinely helps you, consider supporting with a Pro plan. Pricing is kept modest (1-Year ¥4.9 / 3-Year ¥9.9 / Lifetime ¥19.9) — AI has brought software costs down, and I hope fair pricing helps thoughtful indie software survive and keep improving.",
+  "aboutLinksTitle": "Support & Community",
+  "aboutViewProBtn": "View Pro Benefits & 3-Tier Pricing",
+  "aboutCopyQqBtn": "Copy QQ Group: {group} (support/chat/feedback/custom)",
+  "@aboutCopyQqBtn": {
+    "placeholders": {
+      "group": { "type": "String" }
+    }
+  },
+  "aboutCopyGithubBtn": "Copy GitHub Repository URL"
 }

@@ -7,8 +7,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/ai/local_llm_client.dart';
 import '../../core/cache/network_cache_policy.dart';
-import '../../core/config/app_update_service.dart';
-import '../../core/config/app_version_service.dart';
 import '../../core/config/pro_features.dart';
 import '../../core/l10n/app_localizations.dart';
 import '../../core/models/source_config.dart';
@@ -18,12 +16,12 @@ import '../../core/theme/app_themes.dart';
 import '../../core/ui/quick_snackbar.dart';
 import '../feed/widgets/feed_source_picker_sheet.dart';
 import '../library/tag_category_manager_page.dart';
+import 'about_app_page.dart';
 import 'gesture_settings_page.dart';
 import 'network_cache_settings_page.dart';
 import 'network_feed_settings_page.dart';
 import 'playback_display_settings_page.dart';
 import 'viewing_stats_page.dart';
-import 'widgets/app_update_dialog.dart';
 
 /// Playback preferences, Apple-inspired themes, 100-language picker,
 /// privacy/anti-peek lock, thumbnail cache controls, and local-LLM BYOK settings.
@@ -44,7 +42,6 @@ class _SettingsPageState extends ConsumerState<SettingsPage> {
   int _networkCacheBytes = 0;
   List<SourceConfig> _knownSources = const [];
   bool _testingLlm = false;
-  bool _checkingUpdate = false;
   String? _llmStatus;
 
   @override
@@ -155,50 +152,6 @@ class _SettingsPageState extends ConsumerState<SettingsPage> {
       _testingLlm = false;
       _llmStatus = ok ? '✅ $msg' : '❌ $msg';
     });
-  }
-
-  Future<void> _handleManualUpdateCheck() async {
-    if (_checkingUpdate) return;
-    setState(() => _checkingUpdate = true);
-
-    final currentInfo = await ref.read(appVersionInfoProvider.future);
-    final result = await checkForAppUpdate(currentInfo: currentInfo);
-
-    if (!mounted) return;
-    final l10n = AppLocalizations.of(context);
-    setState(() => _checkingUpdate = false);
-
-    ref
-        .read(appPreferencesProvider.notifier)
-        .setLastUpdateCheckAtMs(DateTime.now().millisecondsSinceEpoch);
-
-    switch (result.status) {
-      case AppUpdateCheckStatus.updateAvailable:
-        final update = result.update!;
-        await showAppUpdateAvailableDialog(
-          context: context,
-          info: update,
-          currentVersionDisplay: currentInfo.displayVersion,
-          ref: ref,
-          onIgnoreVersion: () {
-            ref
-                .read(appPreferencesProvider.notifier)
-                .setIgnoredUpdateVersion(update.tagName);
-          },
-        );
-      case AppUpdateCheckStatus.upToDate:
-        showQuickFeedbackSnackBar(
-          ScaffoldMessenger.of(context),
-          message: l10n.s.setUpdateUpToDateSnack(currentInfo.displayVersion),
-        );
-      case AppUpdateCheckStatus.failed:
-        await showAppUpdateFailedDialog(
-          context: context,
-          message: result.errorMessage ?? l10n.s.setUpdateNetworkRetryFallback,
-          onRetry: _handleManualUpdateCheck,
-          ref: ref,
-        );
-    }
   }
 
   Future<void> _openLanguagePicker(
@@ -1484,12 +1437,18 @@ class _SettingsPageState extends ConsumerState<SettingsPage> {
                       : l10n.s.setProActivateTileTitle,
                 ),
                 subtitle: Text(
-                  prefs.verifiedProLicense != null
-                      ? l10n.s.setProActivatedTileSub(
-                          prefs.verifiedProLicense!.localizedTierDisplayName(l10n),
-                          prefs.verifiedProLicense!.id,
-                        )
-                      : l10n.s.setProActivateTileSub,
+                  () {
+                    final lic = prefs.verifiedProLicense;
+                    if (lic == null) return l10n.s.setProActivateTileSub;
+                    final expDate = lic.formattedExpireDate();
+                    final base = l10n.s.setProActivatedTileSub(
+                      lic.localizedTierDisplayName(l10n),
+                      lic.id,
+                    );
+                    return expDate != null
+                        ? '$base · ${l10n.s.proValidUntilShort(expDate)}'
+                        : base;
+                  }(),
                   style: TextStyle(fontSize: 12, color: tokens.mutedText),
                 ),
                 trailing: const Icon(Icons.chevron_right_rounded),
@@ -1516,69 +1475,22 @@ class _SettingsPageState extends ConsumerState<SettingsPage> {
                 },
               ),
               const Divider(indent: 56),
-              Builder(
-                builder: (context) {
-                  final versionAsync = ref.watch(appVersionInfoProvider);
-                  final info = versionAsync.asData?.value;
-                  final subtitleText = info != null
-                      ? info.summarySubtitle
-                      : (versionAsync.isLoading
-                          ? l10n.s.setVersionLoading
-                          : l10n.s.updateUnknownVersion);
-                  final licenseLabel = prefs.verifiedProLicense != null
-                      ? l10n.s.setLicenseProLabel(
-                          prefs.verifiedProLicense!.localizedTierDisplayName(l10n),
-                        )
-                      : (ref.watch(proEntitlementProvider).isPro
-                          ? l10n.s.setLicenseProDebug
-                          : l10n.s.setLicenseFree);
-                  return ListTile(
-                    key: const Key('settings_app_version_tile'),
-                    leading: const Icon(Icons.info_outline_rounded),
-                    title: Text(l10n.s.setAppVersionTitle),
-                    subtitle: Text(
-                      subtitleText,
-                      style: TextStyle(fontSize: 12, color: tokens.mutedText),
-                    ),
-                    trailing: const Icon(Icons.copy_rounded, size: 18),
-                    onTap: info == null
-                        ? null
-                        : () {
-                            Clipboard.setData(
-                              ClipboardData(
-                                text: info.formatDiagnosticText(
-                                  licenseLabel: licenseLabel,
-                                  l10n: l10n,
-                                ),
-                              ),
-                            );
-                            showQuickFeedbackSnackBar(
-                              ScaffoldMessenger.of(context),
-                              message: l10n.s.setVersionCopiedSnack,
-                            );
-                          },
-                  );
-                },
-              ),
-              const Divider(indent: 56),
               ListTile(
-                key: const Key('settings_check_update_tile'),
-                leading: const Icon(Icons.system_update_rounded),
-                title: Text(l10n.s.setCheckUpdateTitle),
+                key: const Key('settings_about_app_tile'),
+                leading: const Icon(Icons.info_outline_rounded),
+                title: Text(l10n.s.aboutAppTitle),
                 subtitle: Text(
-                  _checkingUpdate
-                      ? l10n.s.setCheckUpdateChecking
-                      : l10n.s.setCheckUpdateIdle,
+                  l10n.s.aboutAppEntrySub,
                   style: TextStyle(fontSize: 12, color: tokens.mutedText),
                 ),
-                trailing: _checkingUpdate
-                    ? const SizedBox(
-                        width: 18,
-                        height: 18,
-                        child: CircularProgressIndicator(strokeWidth: 2),
-                      )
-                    : const Icon(Icons.chevron_right_rounded),
-                onTap: _checkingUpdate ? null : _handleManualUpdateCheck,
+                trailing: const Icon(Icons.chevron_right_rounded),
+                onTap: () {
+                  Navigator.of(context).push(
+                    MaterialPageRoute<void>(
+                      builder: (_) => const AboutAppPage(),
+                    ),
+                  );
+                },
               ),
             ],
           ),

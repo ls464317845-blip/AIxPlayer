@@ -38,17 +38,25 @@ const int kFreeDailyDownloadLimit = int.fromEnvironment(
   defaultValue: 3,
 );
 
-/// Official community QQ group for feedback, updates, and Pro license requests.
+/// Official community QQ group for after-sales support, discussion, feedback,
+/// and custom feature requests.
 const String kCommunityQqGroup = String.fromEnvironment(
   'COMMUNITY_QQ_GROUP',
   defaultValue: '1080525648',
 );
 
-/// Built-in themes always available in the Free release.
+/// Official authorized storefront URL for automated offline Pro key delivery.
+const String kMallProductUrl = String.fromEnvironment(
+  'MALL_PRODUCT_URL',
+  defaultValue: 'https://luhalu.cn/shop/product/30',
+);
+
+/// Built-in themes always available in the Free release (4 presets).
 const Set<AppThemePreset> kFreeThemePresets = {
   AppThemePreset.iosDark,
   AppThemePreset.iosLight,
   AppThemePreset.auroraTeal,
+  AppThemePreset.obsidianGold, // Nebula Violet (星云紫曜)
 };
 
 /// Returns `true` when [preset] requires Pro entitlement.
@@ -346,21 +354,52 @@ class _ProActivationDialogState extends ConsumerState<_ProActivationDialog> {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     final s = l10n.s;
-    final existing = ref.watch(appPreferencesProvider).verifiedProLicense;
+    final prefs = ref.watch(appPreferencesProvider);
+    final existing = prefs.verifiedProLicense;
+    final clockTampered = prefs.proLicenseClockTampered;
+    final expireDate = existing?.formattedExpireDate();
+    final remainingDays = existing?.remainingDaysAt(DateTime.now());
     return AlertDialog(
       title: Text(s.proActivateDialogTitle),
       content: Column(
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
+          if (clockTampered)
+            Padding(
+              padding: const EdgeInsets.only(bottom: 10),
+              child: Container(
+                width: double.infinity,
+                padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
+                decoration: BoxDecoration(
+                  color: Colors.redAccent.withValues(alpha: 0.14),
+                  borderRadius: BorderRadius.circular(10),
+                  border: Border.all(
+                    color: Colors.redAccent.withValues(alpha: 0.45),
+                    width: 0.8,
+                  ),
+                ),
+                child: Text(
+                  s.proClockRollbackWarning,
+                  style: const TextStyle(fontSize: 12, height: 1.4),
+                ),
+              ),
+            ),
           if (existing != null)
             Padding(
               padding: const EdgeInsets.only(bottom: 10),
               child: Text(
-                s.proActivatedStatus(
-                  existing.localizedTierDisplayName(l10n),
-                  existing.id,
-                ),
+                (expireDate != null && remainingDays != null)
+                    ? s.proActivatedStatusWithExpiry(
+                        existing.localizedTierDisplayName(l10n),
+                        existing.id,
+                        expireDate,
+                        remainingDays,
+                      )
+                    : s.proActivatedStatus(
+                        existing.localizedTierDisplayName(l10n),
+                        existing.id,
+                      ),
                 style: TextStyle(
                   fontSize: 13,
                   fontWeight: FontWeight.w600,

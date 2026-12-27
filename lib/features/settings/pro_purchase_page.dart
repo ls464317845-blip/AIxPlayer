@@ -2,15 +2,16 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../core/config/app_update_service.dart';
 import '../../core/config/pro_features.dart';
 import '../../core/l10n/app_localizations.dart';
 import '../../core/providers/app_providers.dart';
 import '../../core/theme/app_themes.dart';
 import '../../core/ui/quick_snackbar.dart';
 
-/// Dedicated overview page showing AIxPlayer Pro advantages, current
-/// promotional pricing, and how to obtain an offline license key
-/// (official QQ group for Chinese locales, GitHub Issues for all other locales).
+/// Dedicated overview page showing AIxPlayer Pro advantages, 3-tier pricing
+/// (1-Year / 3-Year / Lifetime), and how to obtain an offline license key
+/// (authorized storefront for Chinese locales, GitHub Issues for other locales).
 class ProPurchasePage extends ConsumerWidget {
   const ProPurchasePage({super.key});
 
@@ -21,7 +22,10 @@ class ProPurchasePage extends ConsumerWidget {
     final tokens = AppThemeTokens.of(context);
     final surfaceColor = Theme.of(context).colorScheme.surface;
     final accent = Theme.of(context).colorScheme.primary;
-    final license = ref.watch(appPreferencesProvider).verifiedProLicense;
+    final prefs = ref.watch(appPreferencesProvider);
+    final license = prefs.verifiedProLicense;
+    final expireDate = license?.formattedExpireDate();
+    final remainingDays = license?.remainingDaysAt(DateTime.now());
     final isChinese = l10n.isChinese;
 
     return Scaffold(
@@ -91,10 +95,17 @@ class ProPurchasePage extends ConsumerWidget {
                 const SizedBox(height: 14),
                 Text(
                   license != null
-                      ? s.proActivatedStatus(
-                          license.localizedTierDisplayName(l10n),
-                          license.id,
-                        )
+                      ? ((expireDate != null && remainingDays != null)
+                          ? s.proActivatedStatusWithExpiry(
+                              license.localizedTierDisplayName(l10n),
+                              license.id,
+                              expireDate,
+                              remainingDays,
+                            )
+                          : s.proActivatedStatus(
+                              license.localizedTierDisplayName(l10n),
+                              license.id,
+                            ))
                       : s.proPromoBanner,
                   style: TextStyle(
                     fontSize: 13.5,
@@ -172,7 +183,7 @@ class ProPurchasePage extends ConsumerWidget {
           ),
           const SizedBox(height: 16),
 
-          // Promotional pricing
+          // 3-Tier Pricing
           Container(
             padding: const EdgeInsets.all(16),
             decoration: BoxDecoration(
@@ -196,79 +207,34 @@ class ProPurchasePage extends ConsumerWidget {
                   style: TextStyle(fontSize: 12, color: tokens.mutedText),
                 ),
                 const SizedBox(height: 12),
-                Container(
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: 14,
-                    vertical: 14,
-                  ),
-                  decoration: BoxDecoration(
-                    color: Colors.amber.withValues(alpha: 0.12),
-                    borderRadius: BorderRadius.circular(14),
-                    border: Border.all(
-                      color: Colors.amber.withValues(alpha: 0.55),
-                    ),
-                  ),
-                  child: Row(
-                    children: [
-                      Expanded(
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Container(
-                              padding: const EdgeInsets.symmetric(
-                                horizontal: 7,
-                                vertical: 2,
-                              ),
-                              decoration: BoxDecoration(
-                                color: Colors.amber.withValues(alpha: 0.24),
-                                borderRadius: BorderRadius.circular(6),
-                              ),
-                              child: Text(
-                                s.proPromoTag,
-                                style: const TextStyle(
-                                  fontSize: 11,
-                                  fontWeight: FontWeight.w700,
-                                  color: Colors.amber,
-                                ),
-                              ),
-                            ),
-                            const SizedBox(height: 6),
-                            Text(
-                              s.proPromoPermanentNote,
-                              style: TextStyle(
-                                fontSize: 12,
-                                color: tokens.mutedText,
-                              ),
-                            ),
-                          ],
-                        ),
-                      ),
-                      const SizedBox(width: 12),
-                      Column(
-                        crossAxisAlignment: CrossAxisAlignment.end,
-                        children: [
-                          const Text(
-                            '¥4.9',
-                            style: TextStyle(
-                              fontSize: 24,
-                              fontWeight: FontWeight.w800,
-                              color: Colors.amber,
-                              height: 1.1,
-                            ),
-                          ),
-                          const SizedBox(height: 2),
-                          Text(
-                            s.proPromoOriginalPrice,
-                            style: TextStyle(
-                              fontSize: 12,
-                              color: tokens.mutedText,
-                              decoration: TextDecoration.lineThrough,
-                              decorationColor: tokens.mutedText,
-                            ),
-                          ),
-                        ],
-                      ),
-                    ],
+                _PricingTierCard(
+                  title: s.proPlanYear1Title,
+                  subtitle: s.proPlanYear1Sub,
+                  price: '¥4.9',
+                  highlighted: false,
+                ),
+                const SizedBox(height: 10),
+                _PricingTierCard(
+                  title: s.proPlanYear3Title,
+                  subtitle: s.proPlanYear3Sub,
+                  price: '¥9.9',
+                  badge: s.proPlanRecommendedBadge,
+                  highlighted: true,
+                ),
+                const SizedBox(height: 10),
+                _PricingTierCard(
+                  title: s.proPlanLifetimeTitle,
+                  subtitle: s.proPlanLifetimeSub,
+                  price: '¥19.9',
+                  highlighted: false,
+                ),
+                const SizedBox(height: 12),
+                Text(
+                  s.proFreeAlwaysAvailableNote,
+                  style: TextStyle(
+                    fontSize: 12,
+                    height: 1.45,
+                    color: tokens.mutedText,
                   ),
                 ),
               ],
@@ -276,7 +242,7 @@ class ProPurchasePage extends ConsumerWidget {
           ),
           const SizedBox(height: 16),
 
-          // Contact channel (QQ group for Chinese, GitHub Issues for all other locales)
+          // Purchase channel (Mall for Chinese, GitHub Issues for other locales)
           Container(
             padding: const EdgeInsets.all(16),
             decoration: BoxDecoration(
@@ -290,7 +256,9 @@ class ProPurchasePage extends ConsumerWidget {
                 Row(
                   children: [
                     Icon(
-                      isChinese ? Icons.forum_outlined : Icons.code_rounded,
+                      isChinese
+                          ? Icons.storefront_outlined
+                          : Icons.code_rounded,
                       size: 18,
                       color: accent,
                     ),
@@ -315,71 +283,29 @@ class ProPurchasePage extends ConsumerWidget {
                     color: tokens.mutedText,
                   ),
                 ),
-                const SizedBox(height: 12),
-                Container(
-                  padding:
-                      const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
-                  decoration: BoxDecoration(
-                    color: tokens.secondaryFill,
-                    borderRadius: BorderRadius.circular(12),
-                  ),
-                  child: Row(
-                    children: [
-                      Expanded(
-                        child: Text(
-                          isChinese
-                              ? s.proOfficialQqGroup(kCommunityQqGroup)
-                              : s.proOfficialGithubLabel(
-                                  kGithubLicenseContactUrl,
-                                ),
-                          style: const TextStyle(
-                            fontSize: 14,
-                            fontWeight: FontWeight.w700,
-                          ),
-                        ),
-                      ),
-                      TextButton.icon(
-                        key: const Key('pro_purchase_copy_qq_inline'),
-                        onPressed: () {
-                          final value = isChinese
-                              ? kCommunityQqGroup
-                              : kGithubLicenseContactUrl;
-                          Clipboard.setData(ClipboardData(text: value));
-                          showQuickFeedbackSnackBar(
-                            ScaffoldMessenger.of(context),
-                            message: isChinese
-                                ? s.proCopiedQqGroup(kCommunityQqGroup)
-                                : s.proCopiedGithubGuide(
-                                    kGithubLicenseContactUrl,
-                                  ),
-                          );
-                        },
-                        icon: const Icon(Icons.copy_rounded, size: 16),
-                        label: Text(s.commonCopy),
-                      ),
-                    ],
-                  ),
-                ),
                 const SizedBox(height: 14),
                 SizedBox(
                   width: double.infinity,
                   child: FilledButton.icon(
-                    key: const Key('pro_purchase_copy_qq_button'),
-                    onPressed: () {
-                      final value = isChinese
-                          ? kCommunityQqGroup
+                    key: const Key('pro_purchase_open_mall_button'),
+                    onPressed: () async {
+                      final url = isChinese
+                          ? kMallProductUrl
                           : kGithubLicenseContactUrl;
-                      Clipboard.setData(ClipboardData(text: value));
+                      final opened = await openExternalUpdateUrl(url);
+                      if (opened || !context.mounted) return;
+                      await Clipboard.setData(ClipboardData(text: url));
+                      if (!context.mounted) return;
                       showQuickFeedbackSnackBar(
                         ScaffoldMessenger.of(context),
                         message: isChinese
-                            ? s.proCopiedQqGroupGuide(kCommunityQqGroup)
+                            ? s.proCopiedMallUrlGuide
                             : s.proCopiedGithubGuide(kGithubLicenseContactUrl),
                       );
                     },
-                    icon: const Icon(Icons.copy_rounded, size: 18),
+                    icon: const Icon(Icons.open_in_new_rounded, size: 18),
                     label: Text(
-                      isChinese ? s.proCopyQqBuyBtn : s.proCopyGithubBtn,
+                      isChinese ? s.proOpenMallBuyBtn : s.proOpenGithubBtn,
                     ),
                   ),
                 ),
@@ -393,7 +319,148 @@ class ProPurchasePage extends ConsumerWidget {
                     label: Text(s.proEnterExistingKeyBtn),
                   ),
                 ),
+                if (isChinese) ...[
+                  const SizedBox(height: 10),
+                  InkWell(
+                    borderRadius: BorderRadius.circular(10),
+                    onTap: () {
+                      Clipboard.setData(
+                        const ClipboardData(text: kCommunityQqGroup),
+                      );
+                      showQuickFeedbackSnackBar(
+                        ScaffoldMessenger.of(context),
+                        message: s.proCopiedQqGroup(kCommunityQqGroup),
+                      );
+                    },
+                    child: Padding(
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 4,
+                        vertical: 6,
+                      ),
+                      child: Row(
+                        children: [
+                          Icon(
+                            Icons.forum_outlined,
+                            size: 16,
+                            color: tokens.mutedText,
+                          ),
+                          const SizedBox(width: 8),
+                          Expanded(
+                            child: Text(
+                              s.proSupportQqFooter(kCommunityQqGroup),
+                              style: TextStyle(
+                                fontSize: 12,
+                                color: tokens.mutedText,
+                              ),
+                            ),
+                          ),
+                          Icon(
+                            Icons.copy_rounded,
+                            size: 14,
+                            color: tokens.mutedText,
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
+                ],
               ],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _PricingTierCard extends StatelessWidget {
+  const _PricingTierCard({
+    required this.title,
+    required this.subtitle,
+    required this.price,
+    required this.highlighted,
+    this.badge,
+  });
+
+  final String title;
+  final String subtitle;
+  final String price;
+  final bool highlighted;
+  final String? badge;
+
+  @override
+  Widget build(BuildContext context) {
+    final tokens = AppThemeTokens.of(context);
+    final accentColor = highlighted ? Colors.amber : tokens.hairlineSeparator;
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
+      decoration: BoxDecoration(
+        color: highlighted
+            ? Colors.amber.withValues(alpha: 0.12)
+            : tokens.secondaryFill.withValues(alpha: 0.55),
+        borderRadius: BorderRadius.circular(14),
+        border: Border.all(
+          color: highlighted
+              ? Colors.amber.withValues(alpha: 0.65)
+              : accentColor,
+          width: highlighted ? 1.2 : 0.7,
+        ),
+      ),
+      child: Row(
+        children: [
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Row(
+                  children: [
+                    Text(
+                      title,
+                      style: const TextStyle(
+                        fontSize: 14.5,
+                        fontWeight: FontWeight.w700,
+                      ),
+                    ),
+                    if (badge != null) ...[
+                      const SizedBox(width: 8),
+                      Container(
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 7,
+                          vertical: 1.5,
+                        ),
+                        decoration: BoxDecoration(
+                          color: Colors.amber.withValues(alpha: 0.24),
+                          borderRadius: BorderRadius.circular(6),
+                        ),
+                        child: Text(
+                          badge!,
+                          style: const TextStyle(
+                            fontSize: 10.5,
+                            fontWeight: FontWeight.w700,
+                            color: Colors.amber,
+                          ),
+                        ),
+                      ),
+                    ],
+                  ],
+                ),
+                const SizedBox(height: 4),
+                Text(
+                  subtitle,
+                  style: TextStyle(fontSize: 12, color: tokens.mutedText),
+                ),
+              ],
+            ),
+          ),
+          const SizedBox(width: 12),
+          Text(
+            price,
+            style: TextStyle(
+              fontSize: 22,
+              fontWeight: FontWeight.w800,
+              color: highlighted
+                  ? Colors.amber
+                  : Theme.of(context).colorScheme.onSurface,
             ),
           ),
         ],

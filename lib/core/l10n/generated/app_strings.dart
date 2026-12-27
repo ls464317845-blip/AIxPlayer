@@ -238,7 +238,7 @@ abstract class AppStrings {
   /// No description provided for @themeObsidian.
   ///
   /// In en, this message translates to:
-  /// **'Obsidian Gold'**
+  /// **'Nebula Violet'**
   String get themeObsidian;
 
   /// No description provided for @themeAurora.
@@ -838,13 +838,13 @@ abstract class AppStrings {
   /// No description provided for @proLifetimeMember.
   ///
   /// In en, this message translates to:
-  /// **'AIxPlayer Pro Lifetime'**
+  /// **'AIxPlayer Pro'**
   String get proLifetimeMember;
 
   /// No description provided for @proHeroSubtitle.
   ///
   /// In en, this message translates to:
-  /// **'One-time purchase · Offline across devices · All future updates included'**
+  /// **'Offline activation · No account required · Core features stay free forever'**
   String get proHeroSubtitle;
 
   /// No description provided for @proActivatedStatus.
@@ -856,7 +856,7 @@ abstract class AppStrings {
   /// No description provided for @proPromoBanner.
   ///
   /// In en, this message translates to:
-  /// **'Limited-time promo: ¥4.9 (reg. ¥24.9). Ends in 3 months. Lifetime license.'**
+  /// **'Fair AI-era pricing: 1-Year ¥4.9 · 3-Year ¥9.9 · Lifetime ¥19.9'**
   String get proPromoBanner;
 
   /// No description provided for @proBenefitsTitle.
@@ -898,7 +898,7 @@ abstract class AppStrings {
   /// No description provided for @proBenefitThemesSub.
   ///
   /// In en, this message translates to:
-  /// **'Unlocks Catppuccin, Tokyo Night, Nord, Rosé Pine, and custom favorite icons'**
+  /// **'Includes 4 free themes (iOS Dark / Light / Aurora Cyan / Nebula Violet), plus 6 Pro themes and custom favorite icons'**
   String get proBenefitThemesSub;
 
   /// No description provided for @proBenefitDownloadsTitle.
@@ -940,25 +940,25 @@ abstract class AppStrings {
   /// No description provided for @proPromoSectionTitle.
   ///
   /// In en, this message translates to:
-  /// **'Launch Promo Pricing'**
+  /// **'Simple 3-Tier Pricing'**
   String get proPromoSectionTitle;
 
   /// No description provided for @proPromoSectionSub.
   ///
   /// In en, this message translates to:
-  /// **'Limited-time 3-month promo. Purchased licenses stay valid forever with no extra fees.'**
+  /// **'Pick your plan, receive an offline key (AIX-...) automatically, and activate with no account required.'**
   String get proPromoSectionSub;
 
   /// No description provided for @proPromoTag.
   ///
   /// In en, this message translates to:
-  /// **'PROMO'**
+  /// **'POPULAR'**
   String get proPromoTag;
 
   /// No description provided for @proPromoPermanentNote.
   ///
   /// In en, this message translates to:
-  /// **'Lifetime license · Returns to ¥24.9 after 3 months'**
+  /// **'True lifetime license · Never expires · Future updates included'**
   String get proPromoPermanentNote;
 
   /// No description provided for @proPromoOriginalPrice.
@@ -976,7 +976,7 @@ abstract class AppStrings {
   /// No description provided for @proHowToBuyStepsZh.
   ///
   /// In en, this message translates to:
-  /// **'1. Copy the official QQ group number below and join\n2. Contact the admin to get your license key (AIX-...)\n3. Paste it back in the app to unlock all Pro features offline'**
+  /// **'1. Tap below to open the authorized store in your browser\n2. Choose a plan and receive your offline key (AIX-...) automatically\n3. Paste it back in the app to unlock all Pro features offline'**
   String get proHowToBuyStepsZh;
 
   /// No description provided for @proOfficialQqGroup.
@@ -1006,7 +1006,7 @@ abstract class AppStrings {
   /// No description provided for @proHowToBuyStepsIntl.
   ///
   /// In en, this message translates to:
-  /// **'1. Copy or visit the official GitHub repository below\n2. Open an Issue to contact the author and request a Pro license key (AIX-...)\n3. Paste your key back in the app to unlock all Pro features offline'**
+  /// **'1. Tap below to open the official GitHub repository in your browser\n2. Open an Issue to contact the author and request a Pro license key (AIX-...)\n3. Paste your key back in the app to unlock all Pro features offline'**
   String get proHowToBuyStepsIntl;
 
   /// No description provided for @proOfficialGithubLabel.
@@ -1042,19 +1042,19 @@ abstract class AppStrings {
   /// No description provided for @proFeatureDialogDefaultDesc.
   ///
   /// In en, this message translates to:
-  /// **'\"{feature}\" is a Pro feature. Core playback, manual tags, local .nfo parsing, base themes, and 3 sniffed downloads/day remain free.'**
+  /// **'\"{feature}\" is a Pro feature. Core playback, manual tags, local .nfo parsing, 4 free themes, and 3 sniffed downloads/day remain free.'**
   String proFeatureDialogDefaultDesc(String feature);
 
   /// No description provided for @proFeatureDialogPromo.
   ///
   /// In en, this message translates to:
-  /// **'Limited-time lifetime promo:\n· Promo price ¥4.9 (reg. ¥24.9)\n· Ends in 3 months, then returns to regular price'**
+  /// **'Fair 3-tier offline pricing (core features stay free forever):\n· 1-Year ¥4.9\n· 3-Year ¥9.9 (Best Value)\n· Lifetime ¥19.9'**
   String get proFeatureDialogPromo;
 
   /// No description provided for @proFeatureDialogContactZh.
   ///
   /// In en, this message translates to:
-  /// **'Get a license key:\nQQ Group: {group}'**
+  /// **'Official QQ Group (support · chat · feedback · custom requests):\n{group}'**
   String proFeatureDialogContactZh(String group);
 
   /// No description provided for @proFeatureDialogContactIntl.
@@ -1108,7 +1108,7 @@ abstract class AppStrings {
   /// No description provided for @proActivatePromoHintZh.
   ///
   /// In en, this message translates to:
-  /// **'No license key yet? Lifetime promo ¥4.9 (reg. ¥24.9, ends in 3 months). Join official QQ group {group} to get one.'**
+  /// **'No key yet? 1-Year ¥4.9 / 3-Year ¥9.9 / Lifetime ¥19.9 — tap below for the authorized store. For support & custom requests, join QQ group {group}.'**
   String proActivatePromoHintZh(String group);
 
   /// No description provided for @proActivatePromoHintIntl.
@@ -4845,7 +4845,7 @@ abstract class AppStrings {
   /// No description provided for @setQqGroupSub.
   ///
   /// In en, this message translates to:
-  /// **'Group: {group} (feedback, support & Pro keys)'**
+  /// **'Group: {group} (support · chat · feedback · custom requests)'**
   String setQqGroupSub(String group);
 
   /// No description provided for @setVersionLoading.
@@ -7727,6 +7727,287 @@ abstract class AppStrings {
   /// In en, this message translates to:
   /// **'Uploads ({count} · {active} active)'**
   String libCacheTabUploadsActive(String count, String active);
+
+  /// No description provided for @proTierYear1.
+  ///
+  /// In en, this message translates to:
+  /// **'1-Year Pro'**
+  String get proTierYear1;
+
+  /// No description provided for @proTierYear3.
+  ///
+  /// In en, this message translates to:
+  /// **'3-Year Pro'**
+  String get proTierYear3;
+
+  /// No description provided for @proTierYear5.
+  ///
+  /// In en, this message translates to:
+  /// **'5-Year Pro'**
+  String get proTierYear5;
+
+  /// No description provided for @proActivatedStatusWithExpiry.
+  ///
+  /// In en, this message translates to:
+  /// **'Active: {tier} (ID {id}) · Valid until {date} ({days}d left)'**
+  String proActivatedStatusWithExpiry(
+    String tier,
+    String id,
+    String date,
+    int days,
+  );
+
+  /// No description provided for @proValidUntilShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Valid until {date}'**
+  String proValidUntilShort(String date);
+
+  /// No description provided for @proClockRollbackWarning.
+  ///
+  /// In en, this message translates to:
+  /// **'System clock rollback detected. Term-based Pro access is paused until automatic date & time are restored (lifetime keys are unaffected).'**
+  String get proClockRollbackWarning;
+
+  /// No description provided for @proPlanYear1Title.
+  ///
+  /// In en, this message translates to:
+  /// **'1-Year Plan'**
+  String get proPlanYear1Title;
+
+  /// No description provided for @proPlanYear1Sub.
+  ///
+  /// In en, this message translates to:
+  /// **'Easy start · ¥4.90 / year'**
+  String get proPlanYear1Sub;
+
+  /// No description provided for @proPlanYear3Title.
+  ///
+  /// In en, this message translates to:
+  /// **'3-Year Plan'**
+  String get proPlanYear3Title;
+
+  /// No description provided for @proPlanYear3Sub.
+  ///
+  /// In en, this message translates to:
+  /// **'Best value · ¥3.30 / year, save ¥4.8'**
+  String get proPlanYear3Sub;
+
+  /// No description provided for @proPlanLifetimeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Lifetime Plan'**
+  String get proPlanLifetimeTitle;
+
+  /// No description provided for @proPlanLifetimeSub.
+  ///
+  /// In en, this message translates to:
+  /// **'True lifetime · Never expires · Future updates included'**
+  String get proPlanLifetimeSub;
+
+  /// No description provided for @proPlanRecommendedBadge.
+  ///
+  /// In en, this message translates to:
+  /// **'BEST VALUE'**
+  String get proPlanRecommendedBadge;
+
+  /// No description provided for @proFreeAlwaysAvailableNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Free tier includes local/NAS playback, manual tags, 4 themes, and 3 sniffed downloads/day. Core free features remain available forever even after a term plan expires.'**
+  String get proFreeAlwaysAvailableNote;
+
+  /// No description provided for @proCopiedMallUrl.
+  ///
+  /// In en, this message translates to:
+  /// **'Copied store link: {url}'**
+  String proCopiedMallUrl(String url);
+
+  /// No description provided for @proCopiedMallUrlGuide.
+  ///
+  /// In en, this message translates to:
+  /// **'Copied authorized store link. Open in your browser to purchase and receive your key automatically.'**
+  String get proCopiedMallUrlGuide;
+
+  /// No description provided for @proCopyMallBuyBtn.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy Authorized Store Link'**
+  String get proCopyMallBuyBtn;
+
+  /// No description provided for @proOpenMallBuyBtn.
+  ///
+  /// In en, this message translates to:
+  /// **'Open Authorized Store'**
+  String get proOpenMallBuyBtn;
+
+  /// No description provided for @proOpenGithubBtn.
+  ///
+  /// In en, this message translates to:
+  /// **'Open GitHub Repository'**
+  String get proOpenGithubBtn;
+
+  /// No description provided for @proSupportQqFooter.
+  ///
+  /// In en, this message translates to:
+  /// **'Support · chat · feedback · custom requests: QQ Group {group} (tap to copy)'**
+  String proSupportQqFooter(String group);
+
+  /// No description provided for @welcomeDialogTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Welcome to AIxPlayer'**
+  String get welcomeDialogTitle;
+
+  /// No description provided for @welcomeTagline.
+  ///
+  /// In en, this message translates to:
+  /// **'A local short-video player even better than TikTok'**
+  String get welcomeTagline;
+
+  /// No description provided for @welcomePoint1Title.
+  ///
+  /// In en, this message translates to:
+  /// **'Privacy & Security Promise'**
+  String get welcomePoint1Title;
+
+  /// No description provided for @welcomePoint1Body.
+  ///
+  /// In en, this message translates to:
+  /// **'AIxPlayer never uploads your local files. Zero ads, zero telemetry, zero hidden background malware — open source for full transparency.'**
+  String get welcomePoint1Body;
+
+  /// No description provided for @welcomePoint2Title.
+  ///
+  /// In en, this message translates to:
+  /// **'Free Tier Covers Everyday Use'**
+  String get welcomePoint2Title;
+
+  /// No description provided for @welcomePoint2Body.
+  ///
+  /// In en, this message translates to:
+  /// **'Local & NAS playback, manual tags, 4 free themes, and 3 sniffed downloads/day stay free — built with passion.'**
+  String get welcomePoint2Body;
+
+  /// No description provided for @welcomePoint3Title.
+  ///
+  /// In en, this message translates to:
+  /// **'A Note from the Developer'**
+  String get welcomePoint3Title;
+
+  /// No description provided for @welcomePoint3Body.
+  ///
+  /// In en, this message translates to:
+  /// **'Built by a developer with years of mobile experience, spending billions of tokens on top-tier paid AI models over weeks of late nights. If you enjoy it, consider a Pro plan to support ongoing updates — thanks to AI lowering software costs, great tools can stay affordable and keep evolving.'**
+  String get welcomePoint3Body;
+
+  /// No description provided for @welcomeViewDetailsBtn.
+  ///
+  /// In en, this message translates to:
+  /// **'Learn More'**
+  String get welcomeViewDetailsBtn;
+
+  /// No description provided for @welcomeConfirmBtn.
+  ///
+  /// In en, this message translates to:
+  /// **'Got It, Let\'s Go'**
+  String get welcomeConfirmBtn;
+
+  /// No description provided for @aboutAppTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'About App & Author'**
+  String get aboutAppTitle;
+
+  /// No description provided for @aboutAppEntrySub.
+  ///
+  /// In en, this message translates to:
+  /// **'Version, updates, privacy promise & developer note'**
+  String get aboutAppEntrySub;
+
+  /// No description provided for @aboutTrustBadges.
+  ///
+  /// In en, this message translates to:
+  /// **'No Ads · No Telemetry · Data Stays Local'**
+  String get aboutTrustBadges;
+
+  /// No description provided for @aboutPrivacyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Privacy & Security Promise'**
+  String get aboutPrivacyTitle;
+
+  /// No description provided for @aboutPrivacyPoint1.
+  ///
+  /// In en, this message translates to:
+  /// **'Never uploads your local videos, photos, or private files.'**
+  String get aboutPrivacyPoint1;
+
+  /// No description provided for @aboutPrivacyPoint2.
+  ///
+  /// In en, this message translates to:
+  /// **'No background viruses, trojans, stealth tasks, or hidden tracking.'**
+  String get aboutPrivacyPoint2;
+
+  /// No description provided for @aboutPrivacyPoint3.
+  ///
+  /// In en, this message translates to:
+  /// **'No splash ads or commercial telemetry — watch history stays strictly on your device.'**
+  String get aboutPrivacyPoint3;
+
+  /// No description provided for @aboutPrivacyPoint4.
+  ///
+  /// In en, this message translates to:
+  /// **'Open-source codebase for auditing; Pro keys use offline Ed25519 verification with no account required.'**
+  String get aboutPrivacyPoint4;
+
+  /// No description provided for @aboutAuthorTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'About the Author & Story'**
+  String get aboutAuthorTitle;
+
+  /// No description provided for @aboutAuthorParagraph1.
+  ///
+  /// In en, this message translates to:
+  /// **'I am an indie developer with years of mobile engineering experience. To build a truly smooth, private, no-nonsense local & NAS short-video player, I spent weeks of late nights in the AI era leveraging top-tier paid models and billions of tokens to polish AIxPlayer.'**
+  String get aboutAuthorParagraph1;
+
+  /// No description provided for @aboutAuthorParagraph2.
+  ///
+  /// In en, this message translates to:
+  /// **'The free tier already covers everyday needs for most users — feel free to enjoy it as long as you like.'**
+  String get aboutAuthorParagraph2;
+
+  /// No description provided for @aboutAuthorParagraph3.
+  ///
+  /// In en, this message translates to:
+  /// **'If AIxPlayer genuinely helps you, consider supporting with a Pro plan. Pricing is kept modest (1-Year ¥4.9 / 3-Year ¥9.9 / Lifetime ¥19.9) — AI has brought software costs down, and I hope fair pricing helps thoughtful indie software survive and keep improving.'**
+  String get aboutAuthorParagraph3;
+
+  /// No description provided for @aboutLinksTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Support & Community'**
+  String get aboutLinksTitle;
+
+  /// No description provided for @aboutViewProBtn.
+  ///
+  /// In en, this message translates to:
+  /// **'View Pro Benefits & 3-Tier Pricing'**
+  String get aboutViewProBtn;
+
+  /// No description provided for @aboutCopyQqBtn.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy QQ Group: {group} (support/chat/feedback/custom)'**
+  String aboutCopyQqBtn(String group);
+
+  /// No description provided for @aboutCopyGithubBtn.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy GitHub Repository URL'**
+  String get aboutCopyGithubBtn;
 }
 
 class _AppStringsDelegate extends LocalizationsDelegate<AppStrings> {
