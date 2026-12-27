@@ -4477,7 +4477,7 @@ class AppStringsZh extends AppStrings {
   String get aboutAppTitle => '关于软件和作者';
 
   @override
-  String get aboutAppEntrySub => '软件版本、检查更新、隐私承诺与开发者说明';
+  String get aboutAppEntrySub => '版本、检查更新与开发者说明';
 
   @override
   String get aboutTrustBadges => '无广告 · 无遥测 · 数据仅留本地';
@@ -4521,11 +4521,32 @@ class AppStringsZh extends AppStrings {
 
   @override
   String aboutCopyQqBtn(String group) {
-    return '复制官方 QQ 群：$group（售后/交流/反馈/定制）';
+    return '复制官方 QQ 群 $group';
   }
 
   @override
+  String get aboutCopyQqSub => '售后 · 交流 · 反馈问题 · 定制需求';
+
+  @override
   String get aboutCopyGithubBtn => '复制 GitHub 开源仓库地址';
+
+  @override
+  String get proPasteKeyTooltip => '从剪贴板粘贴';
+
+  @override
+  String get proActivateBuyCardTitle => '还没有激活码？查看权益与购买';
+
+  @override
+  String get proActivateBuyCardSubZh => '1 年 ¥4.9 · 3 年 ¥9.9 · 永久 ¥19.9';
+
+  @override
+  String get proActivateBuyCardSubIntl =>
+      'View Pro benefits & get a license key';
+
+  @override
+  String proActivateSupportQqLine(String group) {
+    return '售后与定制需求 QQ 群 $group（点此复制）';
+  }
 }
 
 /// The translations for Chinese, as used in Taiwan (`zh_TW`).

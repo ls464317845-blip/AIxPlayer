@@ -3348,7 +3348,7 @@
   "welcomeViewDetailsBtn": "查看详情",
   "welcomeConfirmBtn": "我知道了，开始使用",
   "aboutAppTitle": "关于软件和作者",
-  "aboutAppEntrySub": "软件版本、检查更新、隐私承诺与开发者说明",
+  "aboutAppEntrySub": "版本、检查更新与开发者说明",
   "aboutTrustBadges": "无广告 · 无遥测 · 数据仅留本地",
   "aboutPrivacyTitle": "隐私与安全承诺",
   "aboutPrivacyPoint1": "绝不会上传你的本地视频、相册或任何私人文件。",
@@ -3361,11 +3361,22 @@
   "aboutAuthorParagraph3": "如果你体验完觉得它确实好用、帮到了你，不妨开个会员支持一下。价格定得很克制（1 年 ¥4.9 / 3 年 ¥9.9 / 永久 ¥19.9），得益于 AI 时代把软件研发成本打了下来，我也希望能把好工具卖得足够亲民，让真正用心的作品能够活下去，持续更新迭代、越做越好。",
   "aboutLinksTitle": "支持与交流",
   "aboutViewProBtn": "查看 Pro 权益与亲民三档定价",
-  "aboutCopyQqBtn": "复制官方 QQ 群：{group}（售后/交流/反馈/定制）",
+  "aboutCopyQqBtn": "复制官方 QQ 群 {group}",
   "@aboutCopyQqBtn": {
     "placeholders": {
       "group": { "type": "String" }
     }
   },
-  "aboutCopyGithubBtn": "复制 GitHub 开源仓库地址"
+  "aboutCopyQqSub": "售后 · 交流 · 反馈问题 · 定制需求",
+  "aboutCopyGithubBtn": "复制 GitHub 开源仓库地址",
+  "proPasteKeyTooltip": "从剪贴板粘贴",
+  "proActivateBuyCardTitle": "还没有激活码？查看权益与购买",
+  "proActivateBuyCardSubZh": "1 年 ¥4.9 · 3 年 ¥9.9 · 永久 ¥19.9",
+  "proActivateBuyCardSubIntl": "View Pro benefits & get a license key",
+  "proActivateSupportQqLine": "售后与定制需求 QQ 群 {group}（点此复制）",
+  "@proActivateSupportQqLine": {
+    "placeholders": {
+      "group": { "type": "String" }
+    }
+  }
 }

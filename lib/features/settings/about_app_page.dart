@@ -426,6 +426,12 @@ class _AboutAppPageState extends ConsumerState<AboutAppPage> {
                   icon: const Icon(Icons.forum_outlined, size: 18),
                   label: Text(s.aboutCopyQqBtn(kCommunityQqGroup)),
                 ),
+                const SizedBox(height: 6),
+                Text(
+                  s.aboutCopyQqSub,
+                  textAlign: TextAlign.center,
+                  style: TextStyle(fontSize: 11.5, color: tokens.mutedText),
+                ),
                 const SizedBox(height: 8),
                 OutlinedButton.icon(
                   key: const Key('about_copy_github_button'),

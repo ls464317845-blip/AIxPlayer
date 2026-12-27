@@ -74,7 +74,13 @@
     "aboutLinksTitle",
     "aboutViewProBtn",
     "aboutCopyQqBtn",
-    "aboutCopyGithubBtn"
+    "aboutCopyQqSub",
+    "aboutCopyGithubBtn",
+    "proPasteKeyTooltip",
+    "proActivateBuyCardTitle",
+    "proActivateBuyCardSubZh",
+    "proActivateBuyCardSubIntl",
+    "proActivateSupportQqLine"
   ],
 
   "de": [
@@ -152,7 +158,13 @@
     "aboutLinksTitle",
     "aboutViewProBtn",
     "aboutCopyQqBtn",
-    "aboutCopyGithubBtn"
+    "aboutCopyQqSub",
+    "aboutCopyGithubBtn",
+    "proPasteKeyTooltip",
+    "proActivateBuyCardTitle",
+    "proActivateBuyCardSubZh",
+    "proActivateBuyCardSubIntl",
+    "proActivateSupportQqLine"
   ],
 
   "es": [
@@ -230,7 +242,13 @@
     "aboutLinksTitle",
     "aboutViewProBtn",
     "aboutCopyQqBtn",
-    "aboutCopyGithubBtn"
+    "aboutCopyQqSub",
+    "aboutCopyGithubBtn",
+    "proPasteKeyTooltip",
+    "proActivateBuyCardTitle",
+    "proActivateBuyCardSubZh",
+    "proActivateBuyCardSubIntl",
+    "proActivateSupportQqLine"
   ],
 
   "fr": [
@@ -308,7 +326,13 @@
     "aboutLinksTitle",
     "aboutViewProBtn",
     "aboutCopyQqBtn",
-    "aboutCopyGithubBtn"
+    "aboutCopyQqSub",
+    "aboutCopyGithubBtn",
+    "proPasteKeyTooltip",
+    "proActivateBuyCardTitle",
+    "proActivateBuyCardSubZh",
+    "proActivateBuyCardSubIntl",
+    "proActivateSupportQqLine"
   ],
 
   "hi": [
@@ -386,7 +410,13 @@
     "aboutLinksTitle",
     "aboutViewProBtn",
     "aboutCopyQqBtn",
-    "aboutCopyGithubBtn"
+    "aboutCopyQqSub",
+    "aboutCopyGithubBtn",
+    "proPasteKeyTooltip",
+    "proActivateBuyCardTitle",
+    "proActivateBuyCardSubZh",
+    "proActivateBuyCardSubIntl",
+    "proActivateSupportQqLine"
   ],
 
   "id": [
@@ -464,7 +494,13 @@
     "aboutLinksTitle",
     "aboutViewProBtn",
     "aboutCopyQqBtn",
-    "aboutCopyGithubBtn"
+    "aboutCopyQqSub",
+    "aboutCopyGithubBtn",
+    "proPasteKeyTooltip",
+    "proActivateBuyCardTitle",
+    "proActivateBuyCardSubZh",
+    "proActivateBuyCardSubIntl",
+    "proActivateSupportQqLine"
   ],
 
   "it": [
@@ -542,7 +578,13 @@
     "aboutLinksTitle",
     "aboutViewProBtn",
     "aboutCopyQqBtn",
-    "aboutCopyGithubBtn"
+    "aboutCopyQqSub",
+    "aboutCopyGithubBtn",
+    "proPasteKeyTooltip",
+    "proActivateBuyCardTitle",
+    "proActivateBuyCardSubZh",
+    "proActivateBuyCardSubIntl",
+    "proActivateSupportQqLine"
   ],
 
   "ja": [
@@ -620,7 +662,13 @@
     "aboutLinksTitle",
     "aboutViewProBtn",
     "aboutCopyQqBtn",
-    "aboutCopyGithubBtn"
+    "aboutCopyQqSub",
+    "aboutCopyGithubBtn",
+    "proPasteKeyTooltip",
+    "proActivateBuyCardTitle",
+    "proActivateBuyCardSubZh",
+    "proActivateBuyCardSubIntl",
+    "proActivateSupportQqLine"
   ],
 
   "ko": [
@@ -698,7 +746,13 @@
     "aboutLinksTitle",
     "aboutViewProBtn",
     "aboutCopyQqBtn",
-    "aboutCopyGithubBtn"
+    "aboutCopyQqSub",
+    "aboutCopyGithubBtn",
+    "proPasteKeyTooltip",
+    "proActivateBuyCardTitle",
+    "proActivateBuyCardSubZh",
+    "proActivateBuyCardSubIntl",
+    "proActivateSupportQqLine"
   ],
 
   "nl": [
@@ -776,7 +830,13 @@
     "aboutLinksTitle",
     "aboutViewProBtn",
     "aboutCopyQqBtn",
-    "aboutCopyGithubBtn"
+    "aboutCopyQqSub",
+    "aboutCopyGithubBtn",
+    "proPasteKeyTooltip",
+    "proActivateBuyCardTitle",
+    "proActivateBuyCardSubZh",
+    "proActivateBuyCardSubIntl",
+    "proActivateSupportQqLine"
   ],
 
   "pl": [
@@ -854,7 +914,13 @@
     "aboutLinksTitle",
     "aboutViewProBtn",
     "aboutCopyQqBtn",
-    "aboutCopyGithubBtn"
+    "aboutCopyQqSub",
+    "aboutCopyGithubBtn",
+    "proPasteKeyTooltip",
+    "proActivateBuyCardTitle",
+    "proActivateBuyCardSubZh",
+    "proActivateBuyCardSubIntl",
+    "proActivateSupportQqLine"
   ],
 
   "pt": [
@@ -932,7 +998,13 @@
     "aboutLinksTitle",
     "aboutViewProBtn",
     "aboutCopyQqBtn",
-    "aboutCopyGithubBtn"
+    "aboutCopyQqSub",
+    "aboutCopyGithubBtn",
+    "proPasteKeyTooltip",
+    "proActivateBuyCardTitle",
+    "proActivateBuyCardSubZh",
+    "proActivateBuyCardSubIntl",
+    "proActivateSupportQqLine"
   ],
 
   "ru": [
@@ -1010,7 +1082,13 @@
     "aboutLinksTitle",
     "aboutViewProBtn",
     "aboutCopyQqBtn",
-    "aboutCopyGithubBtn"
+    "aboutCopyQqSub",
+    "aboutCopyGithubBtn",
+    "proPasteKeyTooltip",
+    "proActivateBuyCardTitle",
+    "proActivateBuyCardSubZh",
+    "proActivateBuyCardSubIntl",
+    "proActivateSupportQqLine"
   ],
 
   "th": [
@@ -1088,7 +1166,13 @@
     "aboutLinksTitle",
     "aboutViewProBtn",
     "aboutCopyQqBtn",
-    "aboutCopyGithubBtn"
+    "aboutCopyQqSub",
+    "aboutCopyGithubBtn",
+    "proPasteKeyTooltip",
+    "proActivateBuyCardTitle",
+    "proActivateBuyCardSubZh",
+    "proActivateBuyCardSubIntl",
+    "proActivateSupportQqLine"
   ],
 
   "tr": [
@@ -1166,7 +1250,13 @@
     "aboutLinksTitle",
     "aboutViewProBtn",
     "aboutCopyQqBtn",
-    "aboutCopyGithubBtn"
+    "aboutCopyQqSub",
+    "aboutCopyGithubBtn",
+    "proPasteKeyTooltip",
+    "proActivateBuyCardTitle",
+    "proActivateBuyCardSubZh",
+    "proActivateBuyCardSubIntl",
+    "proActivateSupportQqLine"
   ],
 
   "uk": [
@@ -1244,7 +1334,13 @@
     "aboutLinksTitle",
     "aboutViewProBtn",
     "aboutCopyQqBtn",
-    "aboutCopyGithubBtn"
+    "aboutCopyQqSub",
+    "aboutCopyGithubBtn",
+    "proPasteKeyTooltip",
+    "proActivateBuyCardTitle",
+    "proActivateBuyCardSubZh",
+    "proActivateBuyCardSubIntl",
+    "proActivateSupportQqLine"
   ],
 
   "vi": [
@@ -1322,7 +1418,13 @@
     "aboutLinksTitle",
     "aboutViewProBtn",
     "aboutCopyQqBtn",
-    "aboutCopyGithubBtn"
+    "aboutCopyQqSub",
+    "aboutCopyGithubBtn",
+    "proPasteKeyTooltip",
+    "proActivateBuyCardTitle",
+    "proActivateBuyCardSubZh",
+    "proActivateBuyCardSubIntl",
+    "proActivateSupportQqLine"
   ],
 
   "zh_TW": [
@@ -1400,6 +1502,12 @@
     "aboutLinksTitle",
     "aboutViewProBtn",
     "aboutCopyQqBtn",
-    "aboutCopyGithubBtn"
+    "aboutCopyQqSub",
+    "aboutCopyGithubBtn",
+    "proPasteKeyTooltip",
+    "proActivateBuyCardTitle",
+    "proActivateBuyCardSubZh",
+    "proActivateBuyCardSubIntl",
+    "proActivateSupportQqLine"
   ]
 }

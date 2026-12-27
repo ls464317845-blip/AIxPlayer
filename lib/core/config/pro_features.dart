@@ -1,5 +1,6 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../l10n/app_localizations.dart';
@@ -350,155 +351,286 @@ class _ProActivationDialogState extends ConsumerState<_ProActivationDialog> {
     }
   }
 
+  Future<void> _pasteFromClipboard() async {
+    final data = await Clipboard.getData(Clipboard.kTextPlain);
+    final text = data?.text?.trim() ?? '';
+    if (!mounted || text.isEmpty) return;
+    _ctrl.text = text;
+    _ctrl.selection = TextSelection.collapsed(offset: text.length);
+    if (_error != null) {
+      setState(() => _error = null);
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     final s = l10n.s;
+    final theme = Theme.of(context);
+    final colorScheme = theme.colorScheme;
+    final tokens = AppThemeTokens.of(context);
     final prefs = ref.watch(appPreferencesProvider);
     final existing = prefs.verifiedProLicense;
     final clockTampered = prefs.proLicenseClockTampered;
     final expireDate = existing?.formattedExpireDate();
     final remainingDays = existing?.remainingDaysAt(DateTime.now());
+
     return AlertDialog(
-      title: Text(s.proActivateDialogTitle),
-      content: Column(
-        mainAxisSize: MainAxisSize.min,
-        crossAxisAlignment: CrossAxisAlignment.start,
+      insetPadding: const EdgeInsets.symmetric(horizontal: 20, vertical: 24),
+      titlePadding: const EdgeInsets.fromLTRB(22, 22, 22, 8),
+      contentPadding: const EdgeInsets.fromLTRB(22, 8, 22, 12),
+      actionsPadding: const EdgeInsets.fromLTRB(16, 4, 20, 16),
+      title: Row(
         children: [
-          if (clockTampered)
-            Padding(
-              padding: const EdgeInsets.only(bottom: 10),
-              child: Container(
-                width: double.infinity,
-                padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
-                decoration: BoxDecoration(
-                  color: Colors.redAccent.withValues(alpha: 0.14),
-                  borderRadius: BorderRadius.circular(10),
-                  border: Border.all(
-                    color: Colors.redAccent.withValues(alpha: 0.45),
-                    width: 0.8,
-                  ),
-                ),
-                child: Text(
-                  s.proClockRollbackWarning,
-                  style: const TextStyle(fontSize: 12, height: 1.4),
-                ),
-              ),
-            ),
-          if (existing != null)
-            Padding(
-              padding: const EdgeInsets.only(bottom: 10),
-              child: Text(
-                (expireDate != null && remainingDays != null)
-                    ? s.proActivatedStatusWithExpiry(
-                        existing.localizedTierDisplayName(l10n),
-                        existing.id,
-                        expireDate,
-                        remainingDays,
-                      )
-                    : s.proActivatedStatus(
-                        existing.localizedTierDisplayName(l10n),
-                        existing.id,
-                      ),
-                style: TextStyle(
-                  fontSize: 13,
-                  fontWeight: FontWeight.w600,
-                  color: Theme.of(context).colorScheme.primary,
-                ),
-              ),
-            ),
-          Text(
-            s.proActivateDesc,
-            style: const TextStyle(fontSize: 12.5),
-          ),
-          const SizedBox(height: 10),
           Container(
-            padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
+            padding: const EdgeInsets.all(7),
             decoration: BoxDecoration(
-              color: Colors.amber.withValues(alpha: 0.12),
-              borderRadius: BorderRadius.circular(10),
-              border: Border.all(
-                color: Colors.amber.withValues(alpha: 0.35),
-                width: 0.8,
-              ),
+              color: Colors.amber.withValues(alpha: 0.18),
+              shape: BoxShape.circle,
             ),
+            child: const Icon(
+              Icons.workspace_premium_rounded,
+              color: Colors.amber,
+              size: 20,
+            ),
+          ),
+          const SizedBox(width: 10),
+          Expanded(
             child: Text(
-              l10n.isChinese
-                  ? s.proActivatePromoHintZh(kCommunityQqGroup)
-                  : s.proActivatePromoHintIntl(kGithubLicenseContactUrl),
-              style: const TextStyle(fontSize: 12, height: 1.4),
-            ),
-          ),
-          const SizedBox(height: 12),
-          TextField(
-            key: const Key('pro_license_input'),
-            controller: _ctrl,
-            minLines: 2,
-            maxLines: 4,
-            decoration: InputDecoration(
-              hintText: 'AIX-...',
-              errorText: _error,
-              border: const OutlineInputBorder(),
-            ),
-          ),
-          const SizedBox(height: 12),
-          SizedBox(
-            width: double.infinity,
-            child: OutlinedButton(
-              key: const Key('pro_activation_buy_button'),
-              style: OutlinedButton.styleFrom(
-                padding: const EdgeInsets.symmetric(
-                  horizontal: 14,
-                  vertical: 12,
-                ),
-                shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(12),
-                ),
-                side: BorderSide(
-                  color: Theme.of(context)
-                      .colorScheme
-                      .primary
-                      .withValues(alpha: 0.45),
-                ),
-                backgroundColor: Theme.of(context)
-                    .colorScheme
-                    .primary
-                    .withValues(alpha: 0.08),
-              ),
-              onPressed: () {
-                final navigator = Navigator.of(context);
-                navigator.pop();
-                navigator.push(
-                  MaterialPageRoute<void>(
-                    builder: (_) => const ProPurchasePage(),
-                  ),
-                );
-              },
-              child: Row(
-                children: [
-                  const Icon(
-                    Icons.workspace_premium_rounded,
-                    size: 18,
-                    color: Colors.amber,
-                  ),
-                  const SizedBox(width: 8),
-                  Expanded(
-                    child: Text(
-                      s.proActivateBuyRowBtn,
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      style: const TextStyle(
-                        fontSize: 13,
-                        fontWeight: FontWeight.w600,
-                      ),
-                    ),
-                  ),
-                  const Icon(Icons.chevron_right_rounded, size: 18),
-                ],
-              ),
+              s.proActivateDialogTitle,
+              style: const TextStyle(fontSize: 19, fontWeight: FontWeight.w700),
             ),
           ),
         ],
+      ),
+      content: ConstrainedBox(
+        constraints: const BoxConstraints(maxWidth: 420),
+        child: SingleChildScrollView(
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              if (clockTampered)
+                Padding(
+                  padding: const EdgeInsets.only(bottom: 12),
+                  child: Container(
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 12,
+                      vertical: 9,
+                    ),
+                    decoration: BoxDecoration(
+                      color: Colors.redAccent.withValues(alpha: 0.14),
+                      borderRadius: BorderRadius.circular(12),
+                      border: Border.all(
+                        color: Colors.redAccent.withValues(alpha: 0.45),
+                        width: 0.8,
+                      ),
+                    ),
+                    child: Text(
+                      s.proClockRollbackWarning,
+                      style: const TextStyle(fontSize: 12, height: 1.45),
+                    ),
+                  ),
+                ),
+              if (existing != null)
+                Padding(
+                  padding: const EdgeInsets.only(bottom: 12),
+                  child: Container(
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 12,
+                      vertical: 9,
+                    ),
+                    decoration: BoxDecoration(
+                      color: colorScheme.primary.withValues(alpha: 0.12),
+                      borderRadius: BorderRadius.circular(12),
+                      border: Border.all(
+                        color: colorScheme.primary.withValues(alpha: 0.35),
+                        width: 0.8,
+                      ),
+                    ),
+                    child: Text(
+                      (expireDate != null && remainingDays != null)
+                          ? s.proActivatedStatusWithExpiry(
+                              existing.localizedTierDisplayName(l10n),
+                              existing.id,
+                              expireDate,
+                              remainingDays,
+                            )
+                          : s.proActivatedStatus(
+                              existing.localizedTierDisplayName(l10n),
+                              existing.id,
+                            ),
+                      style: TextStyle(
+                        fontSize: 12.5,
+                        height: 1.45,
+                        fontWeight: FontWeight.w600,
+                        color: colorScheme.primary,
+                      ),
+                    ),
+                  ),
+                ),
+              Text(
+                s.proActivateDesc,
+                style: TextStyle(
+                  fontSize: 13,
+                  height: 1.45,
+                  color: tokens.mutedText,
+                ),
+              ),
+              const SizedBox(height: 12),
+              TextField(
+                key: const Key('pro_license_input'),
+                controller: _ctrl,
+                minLines: 2,
+                maxLines: 3,
+                style: const TextStyle(fontSize: 13.5, height: 1.4),
+                decoration: InputDecoration(
+                  hintText: 'AIX-...',
+                  errorText: _error,
+                  filled: true,
+                  fillColor: tokens.secondaryFill.withValues(alpha: 0.65),
+                  contentPadding: const EdgeInsets.fromLTRB(14, 12, 8, 12),
+                  border: OutlineInputBorder(
+                    borderRadius: BorderRadius.circular(12),
+                    borderSide: BorderSide(
+                      color: tokens.hairlineSeparator,
+                    ),
+                  ),
+                  enabledBorder: OutlineInputBorder(
+                    borderRadius: BorderRadius.circular(12),
+                    borderSide: BorderSide(
+                      color: tokens.hairlineSeparator,
+                    ),
+                  ),
+                  focusedBorder: OutlineInputBorder(
+                    borderRadius: BorderRadius.circular(12),
+                    borderSide: BorderSide(
+                      color: colorScheme.primary,
+                      width: 1.4,
+                    ),
+                  ),
+                  suffixIcon: IconButton(
+                    tooltip: s.proPasteKeyTooltip,
+                    onPressed: _verifying ? null : _pasteFromClipboard,
+                    icon: const Icon(Icons.content_paste_rounded, size: 18),
+                  ),
+                ),
+              ),
+              const SizedBox(height: 14),
+              Material(
+                color: Colors.amber.withValues(alpha: 0.10),
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(14),
+                  side: BorderSide(
+                    color: Colors.amber.withValues(alpha: 0.38),
+                    width: 0.9,
+                  ),
+                ),
+                clipBehavior: Clip.antiAlias,
+                child: InkWell(
+                  key: const Key('pro_activation_buy_button'),
+                  onTap: () {
+                    final navigator = Navigator.of(context);
+                    navigator.pop();
+                    navigator.push(
+                      MaterialPageRoute<void>(
+                        builder: (_) => const ProPurchasePage(),
+                      ),
+                    );
+                  },
+                  child: Padding(
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 14,
+                      vertical: 12,
+                    ),
+                    child: Row(
+                      children: [
+                        const Icon(
+                          Icons.storefront_outlined,
+                          size: 20,
+                          color: Colors.amber,
+                        ),
+                        const SizedBox(width: 10),
+                        Expanded(
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text(
+                                s.proActivateBuyCardTitle,
+                                style: const TextStyle(
+                                  fontSize: 13.5,
+                                  fontWeight: FontWeight.w700,
+                                ),
+                              ),
+                              const SizedBox(height: 2),
+                              Text(
+                                l10n.isChinese
+                                    ? s.proActivateBuyCardSubZh
+                                    : s.proActivateBuyCardSubIntl,
+                                style: TextStyle(
+                                  fontSize: 11.5,
+                                  height: 1.35,
+                                  color: tokens.mutedText,
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                        const SizedBox(width: 6),
+                        const Icon(
+                          Icons.chevron_right_rounded,
+                          size: 20,
+                          color: Colors.amber,
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+              ),
+              if (l10n.isChinese) ...[
+                const SizedBox(height: 10),
+                InkWell(
+                  borderRadius: BorderRadius.circular(8),
+                  onTap: () {
+                    Clipboard.setData(
+                      const ClipboardData(text: kCommunityQqGroup),
+                    );
+                    showQuickFeedbackSnackBar(
+                      ScaffoldMessenger.of(context),
+                      message: s.proCopiedQqGroup(kCommunityQqGroup),
+                    );
+                  },
+                  child: Padding(
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 4,
+                      vertical: 4,
+                    ),
+                    child: Row(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        Icon(
+                          Icons.forum_outlined,
+                          size: 13.5,
+                          color: tokens.mutedText,
+                        ),
+                        const SizedBox(width: 5),
+                        Flexible(
+                          child: Text(
+                            s.proActivateSupportQqLine(kCommunityQqGroup),
+                            style: TextStyle(
+                              fontSize: 11.5,
+                              color: tokens.mutedText,
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+              ],
+            ],
+          ),
+        ),
       ),
       actions: [
         if (existing != null)

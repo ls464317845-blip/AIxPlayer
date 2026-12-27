@@ -4073,31 +4073,32 @@ class _SourceSpeedTestDialogState extends State<_SourceSpeedTestDialog> {
           ),
         ],
       ),
-      content: SizedBox(
-        width: 300,
-        child: _testing
-            ? Padding(
-                padding: const EdgeInsets.symmetric(vertical: 16),
-                child: Column(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    const CircularProgressIndicator(),
-                    const SizedBox(height: 14),
-                    Text(l10n.s.libSpeedTestRunning),
-                  ],
-                ),
-              )
-            : res == null
-                ? const SizedBox.shrink()
-                : res.ok
-                    ? Column(
-                        mainAxisSize: MainAxisSize.min,
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Text(
-                            l10n.s.libSpeedTestLatency('${res.latencyMs}'),
-                            style: const TextStyle(fontSize: 15),
-                          ),
+      content: ConstrainedBox(
+        constraints: const BoxConstraints(maxWidth: 300),
+        child: SingleChildScrollView(
+          child: _testing
+              ? Padding(
+                  padding: const EdgeInsets.symmetric(vertical: 16),
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      const CircularProgressIndicator(),
+                      const SizedBox(height: 14),
+                      Text(l10n.s.libSpeedTestRunning),
+                    ],
+                  ),
+                )
+              : res == null
+                  ? const SizedBox.shrink()
+                  : res.ok
+                      ? Column(
+                          mainAxisSize: MainAxisSize.min,
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              l10n.s.libSpeedTestLatency('${res.latencyMs}'),
+                              style: const TextStyle(fontSize: 15),
+                            ),
                           const SizedBox(height: 8),
                           if (res.throughputMBps != null) ...[
                             Text(
@@ -4148,6 +4149,7 @@ class _SourceSpeedTestDialogState extends State<_SourceSpeedTestDialog> {
                         res.error ?? l10n.s.libSpeedTestFailed,
                         style: TextStyle(color: scheme.error),
                       ),
+        ),
       ),
       actions: [
         if (!_testing)

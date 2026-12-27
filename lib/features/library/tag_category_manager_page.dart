@@ -1217,8 +1217,8 @@ class _BatchInputDialogState extends State<_BatchInputDialog> {
     return AlertDialog(
       backgroundColor: Theme.of(context).colorScheme.surface,
       title: Text(widget.title),
-      content: SizedBox(
-        width: 360,
+      content: ConstrainedBox(
+        constraints: const BoxConstraints(maxWidth: 360),
         child: SingleChildScrollView(
           child: Column(
             mainAxisSize: MainAxisSize.min,
@@ -1478,34 +1478,36 @@ class _AiTemplateDialogState extends State<_AiTemplateDialog> {
     final tokens = AppThemeTokens.of(context);
     return AlertDialog(
       title: Text(l10n.s.libTagAiTplDialogTitle),
-      content: SizedBox(
-        width: 360,
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text(
-              l10n.s.libTagAiTplDialogSub,
-              style: TextStyle(fontSize: 12, color: tokens.mutedText),
-            ),
-            const SizedBox(height: 10),
-            TextField(
-              controller: _controller,
-              maxLines: 3,
-              enabled: !_busy,
-              decoration: InputDecoration(
-                hintText: l10n.s.libTagAiTplDialogHint,
-                border: const OutlineInputBorder(),
-              ),
-            ),
-            if (_error != null) ...[
-              const SizedBox(height: 8),
+      content: ConstrainedBox(
+        constraints: const BoxConstraints(maxWidth: 360),
+        child: SingleChildScrollView(
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
               Text(
-                _error!,
-                style: const TextStyle(fontSize: 12, color: Colors.redAccent),
+                l10n.s.libTagAiTplDialogSub,
+                style: TextStyle(fontSize: 12, color: tokens.mutedText),
               ),
+              const SizedBox(height: 10),
+              TextField(
+                controller: _controller,
+                maxLines: 3,
+                enabled: !_busy,
+                decoration: InputDecoration(
+                  hintText: l10n.s.libTagAiTplDialogHint,
+                  border: const OutlineInputBorder(),
+                ),
+              ),
+              if (_error != null) ...[
+                const SizedBox(height: 8),
+                Text(
+                  _error!,
+                  style: const TextStyle(fontSize: 12, color: Colors.redAccent),
+                ),
+              ],
             ],
-          ],
+          ),
         ),
       ),
       actions: [

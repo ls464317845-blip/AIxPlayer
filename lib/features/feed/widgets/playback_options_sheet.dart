@@ -1491,11 +1491,16 @@ class _VideoDetailsDialog extends StatelessWidget {
         children: [
           const Icon(Icons.info_outline_rounded, size: 22),
           const SizedBox(width: 8),
-          Text(l10n.s.feedOptVideoDetailsTitle),
+          Expanded(
+            child: Text(
+              l10n.s.feedOptVideoDetailsTitle,
+              overflow: TextOverflow.ellipsis,
+            ),
+          ),
         ],
       ),
-      content: SizedBox(
-        width: 360,
+      content: ConstrainedBox(
+        constraints: const BoxConstraints(maxWidth: 360),
         child: FutureBuilder<VideoDetails>(
           future: detailsFuture,
           builder: (context, snapshot) {

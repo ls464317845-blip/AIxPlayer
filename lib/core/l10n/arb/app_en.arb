@@ -3348,7 +3348,7 @@
   "welcomeViewDetailsBtn": "Learn More",
   "welcomeConfirmBtn": "Got It, Let's Go",
   "aboutAppTitle": "About App & Author",
-  "aboutAppEntrySub": "Version, updates, privacy promise & developer note",
+  "aboutAppEntrySub": "Version, updates & developer note",
   "aboutTrustBadges": "No Ads · No Telemetry · Data Stays Local",
   "aboutPrivacyTitle": "Privacy & Security Promise",
   "aboutPrivacyPoint1": "Never uploads your local videos, photos, or private files.",
@@ -3361,11 +3361,22 @@
   "aboutAuthorParagraph3": "If AIxPlayer genuinely helps you, consider supporting with a Pro plan. Pricing is kept modest (1-Year ¥4.9 / 3-Year ¥9.9 / Lifetime ¥19.9) — AI has brought software costs down, and I hope fair pricing helps thoughtful indie software survive and keep improving.",
   "aboutLinksTitle": "Support & Community",
   "aboutViewProBtn": "View Pro Benefits & 3-Tier Pricing",
-  "aboutCopyQqBtn": "Copy QQ Group: {group} (support/chat/feedback/custom)",
+  "aboutCopyQqBtn": "Copy QQ Group {group}",
   "@aboutCopyQqBtn": {
     "placeholders": {
       "group": { "type": "String" }
     }
   },
-  "aboutCopyGithubBtn": "Copy GitHub Repository URL"
+  "aboutCopyQqSub": "Support · chat · feedback · custom requests",
+  "aboutCopyGithubBtn": "Copy GitHub Repository URL",
+  "proPasteKeyTooltip": "Paste from clipboard",
+  "proActivateBuyCardTitle": "No key yet? View Benefits & Plans",
+  "proActivateBuyCardSubZh": "1-Year ¥4.9 · 3-Year ¥9.9 · Lifetime ¥19.9",
+  "proActivateBuyCardSubIntl": "View Pro benefits & get a license key",
+  "proActivateSupportQqLine": "Support & custom requests QQ Group {group} (tap to copy)",
+  "@proActivateSupportQqLine": {
+    "placeholders": {
+      "group": { "type": "String" }
+    }
+  }
 }

@@ -617,7 +617,7 @@ class _SettingsPageState extends ConsumerState<SettingsPage> {
                     ),
                     const SizedBox(height: 14),
                     SizedBox(
-                      height: 112,
+                      height: 122,
                       child: ListView.separated(
                         scrollDirection: Axis.horizontal,
                         itemCount: AppThemePreset.values.length,
@@ -1567,7 +1567,7 @@ class _ThemePreviewTile extends StatelessWidget {
       key: Key('theme_tile_${preset.name}'),
       onTap: onTap,
       child: SizedBox(
-        width: 92,
+        width: 102,
         child: Column(
           children: [
             AnimatedContainer(
@@ -1655,10 +1655,12 @@ class _ThemePreviewTile extends StatelessWidget {
             const SizedBox(height: 6),
             Text(
               label,
-              maxLines: 1,
+              maxLines: 2,
+              textAlign: TextAlign.center,
               overflow: TextOverflow.ellipsis,
               style: TextStyle(
                 fontSize: 11.5,
+                height: 1.2,
                 fontWeight: selected ? FontWeight.w600 : FontWeight.w400,
                 color: selected ? accent : tokens.mutedText,
               ),
@@ -1814,16 +1816,18 @@ class _PinSetupDialogState extends State<_PinSetupDialog> {
     final l10n = AppLocalizations.of(context);
     return AlertDialog(
       title: Text(l10n.s.setPinDialogTitle),
-      content: TextField(
-        controller: _ctrl,
-        autofocus: true,
-        obscureText: true,
-        keyboardType: TextInputType.number,
-        maxLength: 6,
-        onSubmitted: (_) => _submit(),
-        decoration: InputDecoration(
-          labelText: l10n.s.setPinDialogLabel,
-          errorText: _errorText,
+      content: SingleChildScrollView(
+        child: TextField(
+          controller: _ctrl,
+          autofocus: true,
+          obscureText: true,
+          keyboardType: TextInputType.number,
+          maxLength: 6,
+          onSubmitted: (_) => _submit(),
+          decoration: InputDecoration(
+            labelText: l10n.s.setPinDialogLabel,
+            errorText: _errorText,
+          ),
         ),
       ),
       actions: [

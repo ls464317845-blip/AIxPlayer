@@ -4613,8 +4613,7 @@ class AppStringsUk extends AppStrings {
   String get aboutAppTitle => 'About App & Author';
 
   @override
-  String get aboutAppEntrySub =>
-      'Version, updates, privacy promise & developer note';
+  String get aboutAppEntrySub => 'Version, updates & developer note';
 
   @override
   String get aboutTrustBadges => 'No Ads · No Telemetry · Data Stays Local';
@@ -4661,9 +4660,31 @@ class AppStringsUk extends AppStrings {
 
   @override
   String aboutCopyQqBtn(String group) {
-    return 'Copy QQ Group: $group (support/chat/feedback/custom)';
+    return 'Copy QQ Group $group';
   }
 
   @override
+  String get aboutCopyQqSub => 'Support · chat · feedback · custom requests';
+
+  @override
   String get aboutCopyGithubBtn => 'Copy GitHub Repository URL';
+
+  @override
+  String get proPasteKeyTooltip => 'Paste from clipboard';
+
+  @override
+  String get proActivateBuyCardTitle => 'No key yet? View Benefits & Plans';
+
+  @override
+  String get proActivateBuyCardSubZh =>
+      '1-Year ¥4.9 · 3-Year ¥9.9 · Lifetime ¥19.9';
+
+  @override
+  String get proActivateBuyCardSubIntl =>
+      'View Pro benefits & get a license key';
+
+  @override
+  String proActivateSupportQqLine(String group) {
+    return 'Support & custom requests QQ Group $group (tap to copy)';
+  }
 }

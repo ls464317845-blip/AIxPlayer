@@ -768,8 +768,8 @@ class _AddSourceDialogState extends State<AddSourceDialog> {
     return AlertDialog(
       title: Text(dialogTitle),
       content: SingleChildScrollView(
-        child: SizedBox(
-          width: 420,
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(maxWidth: 420),
           child: Column(
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -1382,8 +1382,8 @@ class _SmbShareMultiSelectDialogState extends State<_SmbShareMultiSelectDialog> 
         l10n.s.libSrcPickSmbSharesTitle(widget.host),
         style: const TextStyle(fontSize: 18),
       ),
-      content: SizedBox(
-        width: 360,
+      content: ConstrainedBox(
+        constraints: const BoxConstraints(maxWidth: 360),
         child: Column(
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.stretch,

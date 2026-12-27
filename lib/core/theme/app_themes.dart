@@ -347,6 +347,7 @@ ThemeData buildAppTheme(AppThemePreset preset) {
     ),
     dialogTheme: DialogThemeData(
       backgroundColor: tokens.cardBackground,
+      insetPadding: const EdgeInsets.symmetric(horizontal: 20, vertical: 24),
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(18)),
     ),
     bottomSheetTheme: BottomSheetThemeData(

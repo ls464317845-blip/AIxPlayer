@@ -144,6 +144,11 @@ void main() {
           AppThemePreset.auroraTeal,
         );
 
+        await tester.drag(
+          find.byKey(const Key('theme_tile_auroraTeal')),
+          const Offset(-160, 0),
+        );
+        await tester.pumpAndSettle();
         await tester.tap(find.byKey(const Key('theme_tile_obsidianGold')));
         await tester.pumpAndSettle();
         expect(

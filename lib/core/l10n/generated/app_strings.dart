@@ -7922,7 +7922,7 @@ abstract class AppStrings {
   /// No description provided for @aboutAppEntrySub.
   ///
   /// In en, this message translates to:
-  /// **'Version, updates, privacy promise & developer note'**
+  /// **'Version, updates & developer note'**
   String get aboutAppEntrySub;
 
   /// No description provided for @aboutTrustBadges.
@@ -8000,14 +8000,50 @@ abstract class AppStrings {
   /// No description provided for @aboutCopyQqBtn.
   ///
   /// In en, this message translates to:
-  /// **'Copy QQ Group: {group} (support/chat/feedback/custom)'**
+  /// **'Copy QQ Group {group}'**
   String aboutCopyQqBtn(String group);
+
+  /// No description provided for @aboutCopyQqSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Support · chat · feedback · custom requests'**
+  String get aboutCopyQqSub;
 
   /// No description provided for @aboutCopyGithubBtn.
   ///
   /// In en, this message translates to:
   /// **'Copy GitHub Repository URL'**
   String get aboutCopyGithubBtn;
+
+  /// No description provided for @proPasteKeyTooltip.
+  ///
+  /// In en, this message translates to:
+  /// **'Paste from clipboard'**
+  String get proPasteKeyTooltip;
+
+  /// No description provided for @proActivateBuyCardTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No key yet? View Benefits & Plans'**
+  String get proActivateBuyCardTitle;
+
+  /// No description provided for @proActivateBuyCardSubZh.
+  ///
+  /// In en, this message translates to:
+  /// **'1-Year ¥4.9 · 3-Year ¥9.9 · Lifetime ¥19.9'**
+  String get proActivateBuyCardSubZh;
+
+  /// No description provided for @proActivateBuyCardSubIntl.
+  ///
+  /// In en, this message translates to:
+  /// **'View Pro benefits & get a license key'**
+  String get proActivateBuyCardSubIntl;
+
+  /// No description provided for @proActivateSupportQqLine.
+  ///
+  /// In en, this message translates to:
+  /// **'Support & custom requests QQ Group {group} (tap to copy)'**
+  String proActivateSupportQqLine(String group);
 }
 
 class _AppStringsDelegate extends LocalizationsDelegate<AppStrings> {
