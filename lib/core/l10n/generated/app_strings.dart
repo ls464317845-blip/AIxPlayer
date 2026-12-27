@@ -8054,7 +8054,7 @@ abstract class AppStrings {
   /// No description provided for @proActivateSupportQqLine.
   ///
   /// In en, this message translates to:
-  /// **'Support & custom requests QQ Group {group} (tap to copy)'**
+  /// **'QQ Group {group} (support/custom · tap to copy)'**
   String proActivateSupportQqLine(String group);
 }
 

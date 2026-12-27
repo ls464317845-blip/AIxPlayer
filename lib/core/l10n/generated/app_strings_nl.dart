@@ -4705,6 +4705,6 @@ class AppStringsNl extends AppStrings {
 
   @override
   String proActivateSupportQqLine(String group) {
-    return 'Support & custom requests QQ Group $group (tap to copy)';
+    return 'QQ Group $group (support/custom · tap to copy)';
   }
 }

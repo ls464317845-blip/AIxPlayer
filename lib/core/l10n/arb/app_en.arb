@@ -3375,7 +3375,7 @@
   "proActivateBuyCardTitle": "No key yet? View Benefits & Plans",
   "proActivateBuyCardSubZh": "1-Year ¥4.9 · 3-Year ¥9.9 · Lifetime ¥19.9",
   "proActivateBuyCardSubIntl": "View Pro benefits & get a license key",
-  "proActivateSupportQqLine": "Support & custom requests QQ Group {group} (tap to copy)",
+  "proActivateSupportQqLine": "QQ Group {group} (support/custom · tap to copy)",
   "@proActivateSupportQqLine": {
     "placeholders": {
       "group": { "type": "String" }

@@ -8,6 +8,7 @@ import '../providers/app_providers.dart';
 import '../theme/app_themes.dart';
 import '../ui/quick_snackbar.dart';
 import '../../features/settings/pro_purchase_page.dart';
+import 'app_update_service.dart';
 import 'pro_license.dart';
 
 /// Master compile-time flag to enable Pro-only features in release builds
@@ -583,6 +584,48 @@ class _ProActivationDialogState extends ConsumerState<_ProActivationDialog> {
                           color: Colors.amber,
                         ),
                       ],
+                    ),
+                  ),
+                ),
+              ),
+              const SizedBox(height: 10),
+              SizedBox(
+                width: double.infinity,
+                child: OutlinedButton.icon(
+                  key: const Key('pro_activation_open_mall_button'),
+                  style: OutlinedButton.styleFrom(
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 14,
+                      vertical: 11,
+                    ),
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(12),
+                    ),
+                    side: BorderSide(
+                      color: colorScheme.primary.withValues(alpha: 0.45),
+                    ),
+                  ),
+                  onPressed: () async {
+                    final url = l10n.isChinese
+                        ? kMallProductUrl
+                        : kGithubLicenseContactUrl;
+                    final opened = await openExternalUpdateUrl(url);
+                    if (opened || !context.mounted) return;
+                    await Clipboard.setData(ClipboardData(text: url));
+                    if (!context.mounted) return;
+                    showQuickFeedbackSnackBar(
+                      ScaffoldMessenger.of(context),
+                      message: l10n.isChinese
+                          ? s.proCopiedMallUrlGuide
+                          : s.proCopiedGithubGuide(kGithubLicenseContactUrl),
+                    );
+                  },
+                  icon: const Icon(Icons.open_in_new_rounded, size: 17),
+                  label: Text(
+                    l10n.isChinese ? s.proOpenMallBuyBtn : s.proOpenGithubBtn,
+                    style: const TextStyle(
+                      fontSize: 13.5,
+                      fontWeight: FontWeight.w600,
                     ),
                   ),
                 ),

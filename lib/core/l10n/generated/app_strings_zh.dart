@@ -438,7 +438,7 @@ class AppStringsZh extends AppStrings {
 
   @override
   String get proHowToBuyStepsZh =>
-      '1. 点击下方按钮前往官方授权商城\n2. 选择档位付款，自动获取专属离线激活码（AIX-...）\n3. 返回 App 粘贴激活码，离线秒解锁全部 Pro 功能';
+      '1. 点击下方按钮前往官方授权商城\n2. 选择档位付款，自动获取专属离线激活码（AIX-...）\n3. 返回 App 粘贴激活码，秒解锁全部 Pro';
 
   @override
   String proOfficialQqGroup(String group) {
@@ -4551,7 +4551,7 @@ class AppStringsZh extends AppStrings {
 
   @override
   String proActivateSupportQqLine(String group) {
-    return '售后与定制需求 QQ 群 $group（点此复制）';
+    return 'QQ 群 $group（售后/定制 · 点复制）';
   }
 }
 
