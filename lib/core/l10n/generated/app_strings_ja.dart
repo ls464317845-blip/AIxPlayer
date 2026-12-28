@@ -4645,4 +4645,64 @@ class AppStringsJa extends AppStrings {
   @override
   String get feedPreloadAggressiveDesc =>
       'Preloads both adjacent directions after playback starts for instant back-and-forth swiping';
+
+  @override
+  String get libBatchMoveBtn => 'Move';
+
+  @override
+  String get moveToFolderSheetTitle => 'Move to Folder';
+
+  @override
+  String moveToFolderSummaryCount(String count) {
+    return 'Move $count video(s) physically';
+  }
+
+  @override
+  String get moveToFolderHintBanner =>
+      'Files will be physically moved to the target folder (visible on other devices via NAS). Favorites, tags, progress, and covers are preserved.';
+
+  @override
+  String get moveToFolderConfirmBtn => 'Move Here';
+
+  @override
+  String get moveToFolderLocalRootLabel => 'Storage Root';
+
+  @override
+  String get moveToFolderNewFolderTitle => 'New Folder';
+
+  @override
+  String get moveToFolderNewFolderHint => 'Folder name (e.g. Favorites)';
+
+  @override
+  String get moveToFolderMultiSourceError =>
+      'Selected videos belong to multiple sources. Please filter to a single source before moving.';
+
+  @override
+  String get moveToFolderUnsupportedSource =>
+      'This source does not support moving files.';
+
+  @override
+  String get moveToFolderCrossShareUnsupported =>
+      'Moving across SMB share roots is not supported yet.';
+
+  @override
+  String get moveToFolderWebDavUnsupported =>
+      'This WebDAV server does not support server-side MOVE.';
+
+  @override
+  String get moveToFolderNeedPermissionTitle => 'All Files Access Required';
+
+  @override
+  String get moveToFolderNeedPermissionBody =>
+      'On Android 11+, moving local videos to another folder requires All Files Access permission. Open settings now?';
+
+  @override
+  String moveToFolderProgress(String current, String total) {
+    return 'Moving $current/$total…';
+  }
+
+  @override
+  String moveToFolderDoneSummary(String moved, String skipped, String failed) {
+    return 'Done: $moved moved, $skipped skipped, $failed failed';
+  }
 }

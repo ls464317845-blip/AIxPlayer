@@ -27,6 +27,27 @@ class FolderGalleryVisibilityResult {
   final bool needsPermission;
 }
 
+/// Result returned when moving a local video file to another directory.
+class LocalVideoMoveResult {
+  const LocalVideoMoveResult({
+    required this.ok,
+    this.skipped = false,
+    this.needsPermission = false,
+    this.errorCode = '',
+    this.message = '',
+    this.destPath = '',
+    this.finalFileName = '',
+  });
+
+  final bool ok;
+  final bool skipped;
+  final bool needsPermission;
+  final String errorCode;
+  final String message;
+  final String destPath;
+  final String finalFileName;
+}
+
 /// Platform bridge calling Android's `MediaStore`, hardware thumbnail extractor,
 /// cast settings, and runtime permission APIs.
 ///
@@ -434,6 +455,47 @@ class LocalMediaBridge {
 
     await walk(rootDir);
     return results;
+  }
+
+  /// Moves a local video file into [targetDir] with Android 11+ permission
+  /// checks and MediaScanner indexing. Returns `null` when unsupported so
+  /// desktop/test callers can use direct `dart:io` fallback.
+  static Future<LocalVideoMoveResult?> moveLocalVideo({
+    required String sourcePath,
+    required String targetDir,
+    required String fileName,
+    bool overwrite = false,
+  }) async {
+    if (!Platform.isAndroid) return null;
+    try {
+      final raw = await _channel.invokeMapMethod<String, dynamic>(
+        'moveLocalVideo',
+        {
+          'sourcePath': sourcePath,
+          'targetDir': targetDir,
+          'fileName': fileName,
+          'overwrite': overwrite,
+        },
+      );
+      if (raw == null) return null;
+      return LocalVideoMoveResult(
+        ok: raw['ok'] == true,
+        skipped: raw['skipped'] == true,
+        needsPermission: raw['needsPermission'] == true,
+        errorCode: (raw['errorCode'] ?? '').toString(),
+        message: (raw['message'] ?? '').toString(),
+        destPath: (raw['destPath'] ?? '').toString(),
+        finalFileName: (raw['finalFileName'] ?? fileName).toString(),
+      );
+    } on MissingPluginException {
+      return null;
+    } on PlatformException catch (e) {
+      return LocalVideoMoveResult(
+        ok: false,
+        errorCode: e.code,
+        message: e.message ?? 'moveLocalVideo failed',
+      );
+    }
   }
 
   /// Decodes and resizes raw image [bytes] (JPG/PNG/WebP) to fit within

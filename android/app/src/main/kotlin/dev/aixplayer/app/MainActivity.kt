@@ -308,6 +308,16 @@ class MainActivity : FlutterFragmentActivity() {
                             }
                         }.start()
                     }
+                    "moveLocalVideo" -> {
+                        val sourcePath = call.argument<String>("sourcePath") ?: ""
+                        val targetDir = call.argument<String>("targetDir") ?: ""
+                        val fileName = call.argument<String>("fileName") ?: ""
+                        val overwrite = call.argument<Boolean>("overwrite") ?: false
+                        Thread {
+                            val response = moveLocalVideoFile(sourcePath, targetDir, fileName, overwrite)
+                            runOnUiThread { result.success(response) }
+                        }.start()
+                    }
                     "trashMediaItems" -> {
                         val paths = call.argument<List<String>>("paths") ?: emptyList()
                         val trash = call.argument<Boolean>("trash") ?: true
@@ -1446,5 +1456,135 @@ class MainActivity : FlutterFragmentActivity() {
                 outFile.delete()
             }
         }
+    }
+
+    private fun resolvePhysicalVideoPath(rawPath: String): String? {
+        val trimmed = rawPath.trim()
+        if (trimmed.isEmpty()) return null
+        if (trimmed.startsWith("file://")) {
+            return Uri.parse(trimmed).path
+        }
+        if (!trimmed.startsWith("content://")) {
+            return trimmed
+        }
+        return try {
+            val projection = arrayOf(MediaStore.Video.Media.DATA)
+            contentResolver.query(Uri.parse(trimmed), projection, null, null, null)?.use { cursor ->
+                if (cursor.moveToFirst()) {
+                    val idx = cursor.getColumnIndex(MediaStore.Video.Media.DATA)
+                    if (idx >= 0) cursor.getString(idx) else null
+                } else {
+                    null
+                }
+            }
+        } catch (_: Exception) {
+            null
+        }
+    }
+
+    private fun moveLocalVideoFile(
+        rawSourcePath: String,
+        rawTargetDir: String,
+        rawFileName: String,
+        overwrite: Boolean,
+    ): Map<String, Any> {
+        if (!hasAllFilesAccessPermission()) {
+            return mapOf(
+                "ok" to false,
+                "needsPermission" to true,
+                "errorCode" to "NEED_ALL_FILES_ACCESS",
+                "message" to "All files access permission is required to move local videos.",
+            )
+        }
+        val srcResolved = resolvePhysicalVideoPath(rawSourcePath)
+        if (srcResolved.isNullOrBlank()) {
+            return mapOf(
+                "ok" to false,
+                "errorCode" to "INVALID_SOURCE",
+                "message" to "Unable to resolve source video path.",
+            )
+        }
+        val srcFile = File(srcResolved)
+        if (!srcFile.exists() || !srcFile.isFile) {
+            return mapOf(
+                "ok" to false,
+                "errorCode" to "SOURCE_NOT_FOUND",
+                "message" to "Source file does not exist: $srcResolved",
+            )
+        }
+        val targetDir = File(rawTargetDir.trim())
+        if (!targetDir.exists() && !targetDir.mkdirs()) {
+            return mapOf(
+                "ok" to false,
+                "errorCode" to "MKDIR_FAILED",
+                "message" to "Failed to create target directory: ${targetDir.absolutePath}",
+            )
+        }
+        val finalName = rawFileName.trim().ifEmpty { srcFile.name }
+        val dstFile = File(targetDir, finalName)
+        if (srcFile.absolutePath == dstFile.absolutePath) {
+            return mapOf(
+                "ok" to true,
+                "skipped" to true,
+                "destPath" to dstFile.absolutePath,
+                "finalFileName" to finalName,
+            )
+        }
+        if (dstFile.exists() && !overwrite) {
+            return mapOf(
+                "ok" to false,
+                "errorCode" to "DEST_EXISTS",
+                "message" to "Destination file already exists.",
+            )
+        }
+        if (dstFile.exists() && overwrite) {
+            dstFile.delete()
+        }
+
+        val moved = try {
+            if (srcFile.renameTo(dstFile)) {
+                true
+            } else {
+                srcFile.inputStream().use { input ->
+                    FileOutputStream(dstFile).use { output ->
+                        input.copyTo(output)
+                        output.fd.sync()
+                    }
+                }
+                if (dstFile.exists() && dstFile.length() == srcFile.length()) {
+                    srcFile.delete()
+                } else {
+                    dstFile.delete()
+                    false
+                }
+            }
+        } catch (e: Exception) {
+            return mapOf(
+                "ok" to false,
+                "errorCode" to "MOVE_FAILED",
+                "message" to (e.message ?: "Failed to move file."),
+            )
+        }
+
+        if (!moved) {
+            return mapOf(
+                "ok" to false,
+                "errorCode" to "MOVE_FAILED",
+                "message" to "Unable to move file to destination.",
+            )
+        }
+
+        MediaScannerConnection.scanFile(
+            this,
+            arrayOf(srcFile.absolutePath, dstFile.absolutePath),
+            null,
+            null,
+        )
+        return mapOf(
+            "ok" to true,
+            "skipped" to false,
+            "destPath" to dstFile.absolutePath,
+            "finalFileName" to dstFile.name,
+        )
     }
 }

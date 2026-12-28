@@ -35,6 +35,7 @@ import 'widgets/add_source_dialog.dart';
 import 'widgets/cold_cleanup_sheet.dart';
 import 'widgets/file_size_filter_sheet.dart';
 import 'widgets/folder_browser_view.dart';
+import 'widgets/move_to_folder_sheet.dart';
 import 'widgets/nas_upload_target_sheet.dart';
 import 'widgets/poster_placeholder_cover.dart';
 
@@ -523,6 +524,23 @@ class _LibraryPageState extends ConsumerState<LibraryPage> {
         _selectionMode = false;
         _selectedItemIds.clear();
       });
+    }
+  }
+
+  Future<void> _batchMoveSelectedToFolder() async {
+    final targets = _selectedItems.toList(growable: false);
+    if (targets.isEmpty || _batchBusy) return;
+    final moved = await openMoveToFolderFlow(
+      context,
+      ref,
+      items: targets,
+    );
+    if (moved && mounted) {
+      setState(() {
+        _selectionMode = false;
+        _selectedItemIds.clear();
+      });
+      unawaited(_loadData(silent: true));
     }
   }
 
@@ -3312,6 +3330,17 @@ class _LibraryPageState extends ConsumerState<LibraryPage> {
                         label: l10n.s.libBatchCacheSelectedBtn,
                         enabled: hasSelection,
                         onTap: _batchCacheSelected,
+                      ),
+                    ),
+                  if (_filter != _LibraryFilter.trashed &&
+                      _filter != _LibraryFilter.disliked)
+                    Expanded(
+                      child: _BatchBarAction(
+                        key: const Key('library_batch_move_folder_button'),
+                        icon: Icons.drive_file_move_outlined,
+                        label: l10n.s.libBatchMoveBtn,
+                        enabled: hasSelection,
+                        onTap: _batchMoveSelectedToFolder,
                       ),
                     ),
                   if (_filter != _LibraryFilter.trashed)

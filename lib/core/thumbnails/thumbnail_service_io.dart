@@ -721,6 +721,44 @@ class ThumbnailService {
     return total;
   }
 
+  /// Copies/moves an already cached thumbnail JPEG from [oldItemId] to
+  /// [newItemId] after a physical file move, keeping the cover instant.
+  Future<String?> migrateThumbnailKey(
+    String oldItemId,
+    String newItemId,
+  ) async {
+    if (oldItemId == newItemId) return _knownPaths[oldItemId];
+    cancelPending(oldItemId);
+    _failedIds.remove(oldItemId);
+    _failedIds.remove(newItemId);
+    final dir = await _ensureCacheDir();
+    final oldFile = File(p.join(dir.path, '${_cacheKey(oldItemId)}.jpg'));
+    final newFile = File(p.join(dir.path, '${_cacheKey(newItemId)}.jpg'));
+    if (!await oldFile.exists()) {
+      _knownPaths.remove(oldItemId);
+      return null;
+    }
+    try {
+      if (await newFile.exists()) {
+        await newFile.delete();
+      }
+      await oldFile.rename(newFile.path);
+      _knownPaths.remove(oldItemId);
+      _knownPaths[newItemId] = newFile.path;
+      return newFile.path;
+    } catch (_) {
+      try {
+        await oldFile.copy(newFile.path);
+        await oldFile.delete();
+        _knownPaths.remove(oldItemId);
+        _knownPaths[newItemId] = newFile.path;
+        return newFile.path;
+      } catch (_) {
+        return null;
+      }
+    }
+  }
+
   /// Deletes the cached thumbnail JPEG for [itemId] and cancels any pending job.
   Future<void> deleteThumbnail(String itemId) async {
     if (_activeJob?.item.id == itemId) _activeJob!.deleted = true;

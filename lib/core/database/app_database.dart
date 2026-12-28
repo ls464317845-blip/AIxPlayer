@@ -5,6 +5,7 @@ import 'package:flutter/foundation.dart' show TargetPlatform, defaultTargetPlatf
 
 import '../models/media_item.dart';
 import '../models/source_config.dart';
+import '../sources/media_source.dart';
 import '../storage/media_stats_repository.dart';
 
 part 'app_database.g.dart';
@@ -419,6 +420,79 @@ class DriftMediaStatsRepository implements MediaStatsRepository {
   @override
   Future<void> removeItem(String itemId) async {
     await (_db.delete(_db.mediaItems)..where((t) => t.id.equals(itemId))).go();
+  }
+
+  @override
+  Future<MediaItem> migrateMovedItem({
+    required MediaItem oldItem,
+    required String newRelativePath,
+    required String newUri,
+    required String newTitle,
+  }) async {
+    final normRel = newRelativePath.replaceAll('\\', '/');
+    final newId = computeMediaId(oldItem.sourceId, normRel);
+    final now = DateTime.now();
+
+    return _db.transaction(() async {
+      final sourceRow = await (_db.select(_db.mediaItems)
+            ..where((t) => t.id.equals(oldItem.id)))
+          .getSingleOrNull();
+      final meta = sourceRow != null ? _itemFromRow(sourceRow) : oldItem;
+
+      final migrated = meta.copyWith(
+        id: newId,
+        relativePath: normRel,
+        uri: newUri,
+        title: newTitle,
+        updatedAt: now,
+      );
+
+      if (newId == oldItem.id) {
+        await (_db.update(_db.mediaItems)..where((t) => t.id.equals(newId)))
+            .write(
+          MediaItemsCompanion(
+            relativePath: Value(migrated.relativePath),
+            uri: Value(migrated.uri),
+            title: Value(migrated.title),
+            updatedAt: Value(now),
+          ),
+        );
+        return migrated;
+      }
+
+      await _db.into(_db.mediaItems).insertOnConflictUpdate(
+            MediaItemsCompanion.insert(
+              id: migrated.id,
+              sourceId: migrated.sourceId,
+              sourceType: migrated.sourceType.name,
+              relativePath: migrated.relativePath,
+              title: migrated.title,
+              uri: migrated.uri,
+              sizeBytes: Value(migrated.sizeBytes),
+              durationMs: Value(migrated.durationMs),
+              codec: Value(migrated.codec),
+              playCount: Value(migrated.playCount),
+              lastPlayedAt: Value(migrated.lastPlayedAt),
+              lastPositionMs: Value(migrated.lastPositionMs),
+              completionRate: Value(migrated.completionRate),
+              isFavorite: Value(migrated.isFavorite),
+              isDisliked: Value(migrated.isDisliked),
+              isTrashed: Value(migrated.isTrashed),
+              aiSummary: Value(migrated.aiSummary),
+              aiTagsJson: Value(jsonEncode(migrated.tags)),
+              thumbnailPath: Value(migrated.thumbnailPath),
+              posterUrl: Value(migrated.posterUrl),
+              headersJson: Value(migrated.headersJson),
+              fileModifiedAt: Value(
+                migrated.fileModifiedAt ?? migrated.updatedAt ?? now,
+              ),
+              updatedAt: Value(now),
+            ),
+          );
+      await (_db.delete(_db.mediaItems)..where((t) => t.id.equals(oldItem.id)))
+          .go();
+      return migrated;
+    });
   }
 
   @override

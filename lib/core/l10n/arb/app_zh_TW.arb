@@ -27,7 +27,7 @@
   "themeEverforest": "常青森林",
   "sectionPlaybackStorage": "刪除原則與快取",
   "deleteMoveToTrashTitle": "移至 .swipe_trash（推薦防誤刪）",
-  "deleteMoveToTrashSubtitle": "清理後可前往待清理箱復原或統一清空",
+  "deleteMoveToTrashSubtitle": "清理後可前往回收桶復原或統一清空",
   "deletePermanentTitle": "二次確認後徹底刪除",
   "deletePermanentSubtitle": "直接從本機儲存空間或 NAS 永久刪除，無法復原",
   "thumbnailCacheTitle": "封面縮圖快取",
@@ -84,7 +84,7 @@
   "filterAll": "全部",
   "filterFavorites": "收藏",
   "filterDisliked": "不感興趣",
-  "filterTrash": "待清理箱",
+  "filterTrash": "回收桶",
   "searchLibraryHint": "搜尋片名或標籤…",
   "tagMatchAny": "符合任一",
   "tagMatchAll": "同時符合",
@@ -97,7 +97,7 @@
   "deleteSelected": "刪除所選",
   "autoPlayNext": "自動播放",
   "autoPlayNextHint": "播完自動切換到下一部影片",
-  "cleanupToTrash": "清理 / 移至待清理箱",
+  "cleanupToTrash": "清理 / 移至回收桶",
   "tagFilterLabel": "標籤",
   "commonCancel": "取消",
   "commonConfirm": "確定",
@@ -860,7 +860,7 @@
       }
     }
   },
-  "feedMovedToTrash": "已移至待清理箱：{title}",
+  "feedMovedToTrash": "已移至回收桶：{title}",
   "@feedMovedToTrash": {
     "placeholders": {
       "title": {
@@ -1738,8 +1738,8 @@
       }
     }
   },
-  "libColdConfirmMoveTitle": "確認移至待清理箱",
-  "libColdConfirmMoveBody": "你已勾選 {count} 部影片（共 {size}）。\n移至待清理箱後仍可從待清理篩選中復原，確定執行？",
+  "libColdConfirmMoveTitle": "確認移至回收桶",
+  "libColdConfirmMoveBody": "你已勾選 {count} 部影片（共 {size}）。\n移至回收桶後仍可從待清理篩選中復原，確定執行？",
   "@libColdConfirmMoveBody": {
     "placeholders": {
       "count": {
@@ -1751,8 +1751,8 @@
     }
   },
   "libColdConfirmMoveBtn": "確認移入",
-  "libColdConfirmEmptyTitle": "確認清空待清理箱",
-  "libColdConfirmEmptyBody": "清空待清理箱將永久刪除其中所有影片檔案，操作無法復原！確定繼續？",
+  "libColdConfirmEmptyTitle": "確認清空回收桶",
+  "libColdConfirmEmptyBody": "清空回收桶將永久刪除其中所有影片檔案，操作無法復原！確定繼續？",
   "libColdEmptyConfirmBtn": "永久清空",
   "libColdSelectedSummary": "已勾選 {selected} / {total} 部（{size}）",
   "@libColdSelectedSummary": {
@@ -1829,7 +1829,7 @@
     }
   },
   "libCleanupAssistantTitle": "硬碟瘦身助手",
-  "libColdEmptyTrashBtn": "清空待清理箱",
+  "libColdEmptyTrashBtn": "清空回收桶",
   "libCleanupTabCold": "冷門大檔案（{count}）",
   "@libCleanupTabCold": {
     "placeholders": {
@@ -1847,7 +1847,7 @@
     }
   },
   "libColdExportBtn": "匯出轉碼清單",
-  "libCleanupMoveToTrashBtn": "移至待清理箱 ({count})",
+  "libCleanupMoveToTrashBtn": "移至回收桶 ({count})",
   "@libCleanupMoveToTrashBtn": {
     "placeholders": {
       "count": {
@@ -2638,7 +2638,7 @@
       }
     }
   },
-  "libBatchRestoreTrashDone": "已從待清理箱復原 {count} 部影片",
+  "libBatchRestoreTrashDone": "已從回收桶復原 {count} 部影片",
   "@libBatchRestoreTrashDone": {
     "placeholders": {
       "count": {
@@ -2687,7 +2687,7 @@
       }
     }
   },
-  "libBatchMovedTrashSnack": "已移至待清理箱：{count} 部影片",
+  "libBatchMovedTrashSnack": "已移至回收桶：{count} 部影片",
   "@libBatchMovedTrashSnack": {
     "placeholders": {
       "count": {
@@ -2935,7 +2935,7 @@
     }
   },
   "libCleanupProName": "重複影片偵測與硬碟瘦身助手",
-  "libCleanupProDesc": "冷門大檔案分析與重複影片指紋查重清理將在 Pro 版本中開放。日常刪除與待清理箱回收筒維持免費使用。",
+  "libCleanupProDesc": "冷門大檔案分析與重複影片指紋查重清理將在 Pro 版本中開放。日常刪除與回收桶維持免費使用。",
   "libCleanupFailed": "清理失敗：{error}",
   "@libCleanupFailed": {
     "placeholders": {
@@ -2964,8 +2964,8 @@
       }
     }
   },
-  "libLocalTrashEmpty": "本機待清理箱為空",
-  "libEmptyLocalTrashTitle": "清空本機待清理箱？",
+  "libLocalTrashEmpty": "本機回收桶為空",
+  "libEmptyLocalTrashTitle": "清空本機回收桶？",
   "libEmptyLocalTrashPhotosBody": "將刪除全部本機待清理影片（共 {count} 部，{size}），包括目前篩選未顯示的項目。App 內檔案刪除後無法復原。系統會先確認相簿刪除，取消將停止本次全部清空。",
   "@libEmptyLocalTrashPhotosBody": {
     "placeholders": {
@@ -3037,8 +3037,8 @@
   "libSortPlayCountDescShort": "瀏覽最多",
   "libSortPlayCountAscShort": "瀏覽最少",
   "libSortColdLargeShort": "冷門大檔案",
-  "libEmptyTrashIos": "待清理箱為空",
-  "libEmptyTrashSwipe": "待清理箱（.swipe_trash）為空",
+  "libEmptyTrashIos": "回收桶為空",
+  "libEmptyTrashSwipe": "回收桶（.swipe_trash）為空",
   "libEmptyUnwatched": "暫無未看過的影片",
   "libEmptyDisliked": "暫無「不感興趣」的影片",
   "libEmptyCached": "暫無已快取的網路影片",
@@ -3132,7 +3132,7 @@
   "libManageSourceTooltip": "管理資料來源",
   "libFilterUnwatched": "未看過",
   "libFilterCached": "已快取",
-  "libEmptyLocalTrashTooltip": "清空本機待清理箱",
+  "libEmptyLocalTrashTooltip": "清空本機回收桶",
   "libScanProgressWebDav": "正在掃描 WebDAV：已掃 {dirs} 個目錄 · 發現 {videos} 部影片 · 並行 {concurrency}",
   "@libScanProgressWebDav": {
     "placeholders": {
@@ -3265,5 +3265,39 @@
   "feedPreloadLight": "輕量預載入（推薦）",
   "feedPreloadLightDesc": "等目前影片穩定出幀後再預讀下一部 4 MB / 2 秒，兼顧切集秒開與頻寬",
   "feedPreloadAggressive": "積極預載入",
-  "feedPreloadAggressiveDesc": "目前影片起播後雙向預讀相鄰影片，適合高速區域網路快速來回切換"
+  "feedPreloadAggressiveDesc": "目前影片起播後雙向預讀相鄰影片，適合高速區域網路快速來回切換",
+  "libBatchMoveBtn": "移動",
+  "moveToFolderSheetTitle": "移動到資料夾",
+  "moveToFolderSummaryCount": "將實體移動 {count} 部影片",
+  "@moveToFolderSummaryCount": {
+    "placeholders": {
+      "count": { "type": "String" }
+    }
+  },
+  "moveToFolderHintBanner": "檔案將實體移動到目標資料夾（其他裝置在 NAS 上也可直接看到）；收藏、標籤、觀看進度與封面會自動保留。",
+  "moveToFolderConfirmBtn": "移動到此處",
+  "moveToFolderLocalRootLabel": "儲存根目錄",
+  "moveToFolderNewFolderTitle": "新增資料夾",
+  "moveToFolderNewFolderHint": "輸入資料夾名稱（如 收藏）",
+  "moveToFolderMultiSourceError": "所選影片來自多個不同資料來源，請先篩選單一資料來源後再批次移動。",
+  "moveToFolderUnsupportedSource": "目前資料來源暫不支援移動檔案。",
+  "moveToFolderCrossShareUnsupported": "暫不支援跨 SMB 共用根目錄移動檔案。",
+  "moveToFolderWebDavUnsupported": "目前 WebDAV 伺服器不支援伺服器端移動（MOVE）。",
+  "moveToFolderNeedPermissionTitle": "需要檔案管理權限",
+  "moveToFolderNeedPermissionBody": "Android 11+ 將本機影片移動到其他資料夾需要「所有檔案存取權限」，是否前往開啟？",
+  "moveToFolderProgress": "正在移動 {current}/{total}…",
+  "@moveToFolderProgress": {
+    "placeholders": {
+      "current": { "type": "String" },
+      "total": { "type": "String" }
+    }
+  },
+  "moveToFolderDoneSummary": "移動完成：成功 {moved} 部，略過 {skipped} 部，失敗 {failed} 部",
+  "@moveToFolderDoneSummary": {
+    "placeholders": {
+      "moved": { "type": "String" },
+      "skipped": { "type": "String" },
+      "failed": { "type": "String" }
+    }
+  }
 }

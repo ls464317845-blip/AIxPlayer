@@ -61,6 +61,12 @@ class ThumbnailService {
 
   Future<int> getCacheSizeBytes() async => 0;
 
+  Future<String?> migrateThumbnailKey(
+    String oldItemId,
+    String newItemId,
+  ) async =>
+      null;
+
   Future<void> deleteThumbnail(String itemId) async {}
 
   Future<void> deleteThumbnails(Iterable<String> itemIds) async {}

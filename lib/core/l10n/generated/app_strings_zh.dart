@@ -90,7 +90,7 @@ class AppStringsZh extends AppStrings {
   String get deleteMoveToTrashTitle => '移入 .swipe_trash（推荐防误删）';
 
   @override
-  String get deleteMoveToTrashSubtitle => '清理后可前往待清理箱恢复或统一清空';
+  String get deleteMoveToTrashSubtitle => '清理后可前往回收站恢复或统一清空';
 
   @override
   String get deletePermanentTitle => '二次确认后彻底删除';
@@ -233,7 +233,7 @@ class AppStringsZh extends AppStrings {
   String get filterDisliked => '不感兴趣';
 
   @override
-  String get filterTrash => '待清理箱';
+  String get filterTrash => '回收站';
 
   @override
   String get searchLibraryHint => '搜索片名或标签…';
@@ -272,7 +272,7 @@ class AppStringsZh extends AppStrings {
   String get autoPlayNextHint => '播完自动切换到下一个视频';
 
   @override
-  String get cleanupToTrash => '清理 / 移至待清理箱';
+  String get cleanupToTrash => '清理 / 移至回收站';
 
   @override
   String get tagFilterLabel => '标签';
@@ -1466,7 +1466,7 @@ class AppStringsZh extends AppStrings {
 
   @override
   String feedMovedToTrash(String title) {
-    return '已移入待清理箱：$title';
+    return '已移入回收站：$title';
   }
 
   @override
@@ -2723,21 +2723,21 @@ class AppStringsZh extends AppStrings {
   }
 
   @override
-  String get libColdConfirmMoveTitle => '确认移入待清理箱';
+  String get libColdConfirmMoveTitle => '确认移入回收站';
 
   @override
   String libColdConfirmMoveBody(String count, String size) {
-    return '你已勾选 $count 个视频（共 $size）。\n移入待清理箱后仍可从待清理筛选中恢复，确定执行？';
+    return '你已勾选 $count 个视频（共 $size）。\n移入回收站后仍可从待清理筛选中恢复，确定执行？';
   }
 
   @override
   String get libColdConfirmMoveBtn => '确认移入';
 
   @override
-  String get libColdConfirmEmptyTitle => '确认清空待清理箱';
+  String get libColdConfirmEmptyTitle => '确认清空回收站';
 
   @override
-  String get libColdConfirmEmptyBody => '清空待清理箱将永久删除其中所有视频文件，操作不可恢复！确定继续？';
+  String get libColdConfirmEmptyBody => '清空回收站将永久删除其中所有视频文件，操作不可恢复！确定继续？';
 
   @override
   String get libColdEmptyConfirmBtn => '永久清空';
@@ -2792,7 +2792,7 @@ class AppStringsZh extends AppStrings {
   String get libCleanupAssistantTitle => '硬盘瘦身助手';
 
   @override
-  String get libColdEmptyTrashBtn => '清空待清理箱';
+  String get libColdEmptyTrashBtn => '清空回收站';
 
   @override
   String libCleanupTabCold(String count) {
@@ -2809,7 +2809,7 @@ class AppStringsZh extends AppStrings {
 
   @override
   String libCleanupMoveToTrashBtn(String count) {
-    return '移入待清理箱 ($count)';
+    return '移入回收站 ($count)';
   }
 
   @override
@@ -3679,7 +3679,7 @@ class AppStringsZh extends AppStrings {
 
   @override
   String libBatchRestoreTrashDone(String count) {
-    return '已从待清理箱恢复 $count 个视频';
+    return '已从回收站恢复 $count 个视频';
   }
 
   @override
@@ -3713,7 +3713,7 @@ class AppStringsZh extends AppStrings {
 
   @override
   String libBatchMovedTrashSnack(String count) {
-    return '已移入待清理箱：$count 个视频';
+    return '已移入回收站：$count 个视频';
   }
 
   @override
@@ -3911,7 +3911,7 @@ class AppStringsZh extends AppStrings {
 
   @override
   String get libCleanupProDesc =>
-      '冷门大文件分析与重复视频指纹查重清理将在 Pro 版本中开放。日常删除与待清理箱回收站保持免费使用。';
+      '冷门大文件分析与重复视频指纹查重清理将在 Pro 版本中开放。日常删除与回收站保持免费使用。';
 
   @override
   String libCleanupFailed(String error) {
@@ -3932,10 +3932,10 @@ class AppStringsZh extends AppStrings {
   }
 
   @override
-  String get libLocalTrashEmpty => '本地待清理箱为空';
+  String get libLocalTrashEmpty => '本地回收站为空';
 
   @override
-  String get libEmptyLocalTrashTitle => '清空本地待清理箱？';
+  String get libEmptyLocalTrashTitle => '清空本地回收站？';
 
   @override
   String libEmptyLocalTrashPhotosBody(String count, String size) {
@@ -4020,10 +4020,10 @@ class AppStringsZh extends AppStrings {
   String get libSortColdLargeShort => '冷门大文件';
 
   @override
-  String get libEmptyTrashIos => '待清理箱为空';
+  String get libEmptyTrashIos => '回收站为空';
 
   @override
-  String get libEmptyTrashSwipe => '待清理箱（.swipe_trash）为空';
+  String get libEmptyTrashSwipe => '回收站（.swipe_trash）为空';
 
   @override
   String get libEmptyUnwatched => '暂无未看过的视频';
@@ -4182,7 +4182,7 @@ class AppStringsZh extends AppStrings {
   String get libFilterCached => '已缓存';
 
   @override
-  String get libEmptyLocalTrashTooltip => '清空本地待清理箱';
+  String get libEmptyLocalTrashTooltip => '清空本地回收站';
 
   @override
   String libScanProgressWebDav(String dirs, String videos, String concurrency) {
@@ -4631,6 +4631,62 @@ class AppStringsZh extends AppStrings {
 
   @override
   String get feedPreloadAggressiveDesc => '当前视频起播后双向预读相邻视频，适合高速局域网快速来回切换';
+
+  @override
+  String get libBatchMoveBtn => '移动';
+
+  @override
+  String get moveToFolderSheetTitle => '移动到文件夹';
+
+  @override
+  String moveToFolderSummaryCount(String count) {
+    return '将物理移动 $count 个视频';
+  }
+
+  @override
+  String get moveToFolderHintBanner =>
+      '文件将物理移动到目标文件夹（其他设备在 NAS 上也可直接看到）；收藏、标签、观看进度和封面会自动保留。';
+
+  @override
+  String get moveToFolderConfirmBtn => '移动到此处';
+
+  @override
+  String get moveToFolderLocalRootLabel => '存储根目录';
+
+  @override
+  String get moveToFolderNewFolderTitle => '新建文件夹';
+
+  @override
+  String get moveToFolderNewFolderHint => '输入文件夹名称（如 收藏）';
+
+  @override
+  String get moveToFolderMultiSourceError => '所选视频来自多个不同数据源，请先筛选单个数据源后再批量移动。';
+
+  @override
+  String get moveToFolderUnsupportedSource => '当前数据源暂不支持移动文件。';
+
+  @override
+  String get moveToFolderCrossShareUnsupported => '暂不支持跨 SMB 共享根目录移动文件。';
+
+  @override
+  String get moveToFolderWebDavUnsupported => '当前 WebDAV 服务器不支持服务端移动（MOVE）。';
+
+  @override
+  String get moveToFolderNeedPermissionTitle => '需要文件管理权限';
+
+  @override
+  String get moveToFolderNeedPermissionBody =>
+      'Android 11+ 将本地视频移动到其他文件夹需要「所有文件访问权限」，是否前往开启？';
+
+  @override
+  String moveToFolderProgress(String current, String total) {
+    return '正在移动 $current/$total…';
+  }
+
+  @override
+  String moveToFolderDoneSummary(String moved, String skipped, String failed) {
+    return '移动完成：成功 $moved 个，跳过 $skipped 个，失败 $failed 个';
+  }
 }
 
 /// The translations for Chinese, as used in Taiwan (`zh_TW`).
@@ -4719,7 +4775,7 @@ class AppStringsZhTw extends AppStringsZh {
   String get deleteMoveToTrashTitle => '移至 .swipe_trash（推薦防誤刪）';
 
   @override
-  String get deleteMoveToTrashSubtitle => '清理後可前往待清理箱復原或統一清空';
+  String get deleteMoveToTrashSubtitle => '清理後可前往回收桶復原或統一清空';
 
   @override
   String get deletePermanentTitle => '二次確認後徹底刪除';
@@ -4862,7 +4918,7 @@ class AppStringsZhTw extends AppStringsZh {
   String get filterDisliked => '不感興趣';
 
   @override
-  String get filterTrash => '待清理箱';
+  String get filterTrash => '回收桶';
 
   @override
   String get searchLibraryHint => '搜尋片名或標籤…';
@@ -4901,7 +4957,7 @@ class AppStringsZhTw extends AppStringsZh {
   String get autoPlayNextHint => '播完自動切換到下一部影片';
 
   @override
-  String get cleanupToTrash => '清理 / 移至待清理箱';
+  String get cleanupToTrash => '清理 / 移至回收桶';
 
   @override
   String get tagFilterLabel => '標籤';
@@ -6094,7 +6150,7 @@ class AppStringsZhTw extends AppStringsZh {
 
   @override
   String feedMovedToTrash(String title) {
-    return '已移至待清理箱：$title';
+    return '已移至回收桶：$title';
   }
 
   @override
@@ -7351,21 +7407,21 @@ class AppStringsZhTw extends AppStringsZh {
   }
 
   @override
-  String get libColdConfirmMoveTitle => '確認移至待清理箱';
+  String get libColdConfirmMoveTitle => '確認移至回收桶';
 
   @override
   String libColdConfirmMoveBody(String count, String size) {
-    return '你已勾選 $count 部影片（共 $size）。\n移至待清理箱後仍可從待清理篩選中復原，確定執行？';
+    return '你已勾選 $count 部影片（共 $size）。\n移至回收桶後仍可從待清理篩選中復原，確定執行？';
   }
 
   @override
   String get libColdConfirmMoveBtn => '確認移入';
 
   @override
-  String get libColdConfirmEmptyTitle => '確認清空待清理箱';
+  String get libColdConfirmEmptyTitle => '確認清空回收桶';
 
   @override
-  String get libColdConfirmEmptyBody => '清空待清理箱將永久刪除其中所有影片檔案，操作無法復原！確定繼續？';
+  String get libColdConfirmEmptyBody => '清空回收桶將永久刪除其中所有影片檔案，操作無法復原！確定繼續？';
 
   @override
   String get libColdEmptyConfirmBtn => '永久清空';
@@ -7420,7 +7476,7 @@ class AppStringsZhTw extends AppStringsZh {
   String get libCleanupAssistantTitle => '硬碟瘦身助手';
 
   @override
-  String get libColdEmptyTrashBtn => '清空待清理箱';
+  String get libColdEmptyTrashBtn => '清空回收桶';
 
   @override
   String libCleanupTabCold(String count) {
@@ -7437,7 +7493,7 @@ class AppStringsZhTw extends AppStringsZh {
 
   @override
   String libCleanupMoveToTrashBtn(String count) {
-    return '移至待清理箱 ($count)';
+    return '移至回收桶 ($count)';
   }
 
   @override
@@ -8307,7 +8363,7 @@ class AppStringsZhTw extends AppStringsZh {
 
   @override
   String libBatchRestoreTrashDone(String count) {
-    return '已從待清理箱復原 $count 部影片';
+    return '已從回收桶復原 $count 部影片';
   }
 
   @override
@@ -8341,7 +8397,7 @@ class AppStringsZhTw extends AppStringsZh {
 
   @override
   String libBatchMovedTrashSnack(String count) {
-    return '已移至待清理箱：$count 部影片';
+    return '已移至回收桶：$count 部影片';
   }
 
   @override
@@ -8539,7 +8595,7 @@ class AppStringsZhTw extends AppStringsZh {
 
   @override
   String get libCleanupProDesc =>
-      '冷門大檔案分析與重複影片指紋查重清理將在 Pro 版本中開放。日常刪除與待清理箱回收筒維持免費使用。';
+      '冷門大檔案分析與重複影片指紋查重清理將在 Pro 版本中開放。日常刪除與回收桶維持免費使用。';
 
   @override
   String libCleanupFailed(String error) {
@@ -8560,10 +8616,10 @@ class AppStringsZhTw extends AppStringsZh {
   }
 
   @override
-  String get libLocalTrashEmpty => '本機待清理箱為空';
+  String get libLocalTrashEmpty => '本機回收桶為空';
 
   @override
-  String get libEmptyLocalTrashTitle => '清空本機待清理箱？';
+  String get libEmptyLocalTrashTitle => '清空本機回收桶？';
 
   @override
   String libEmptyLocalTrashPhotosBody(String count, String size) {
@@ -8648,10 +8704,10 @@ class AppStringsZhTw extends AppStringsZh {
   String get libSortColdLargeShort => '冷門大檔案';
 
   @override
-  String get libEmptyTrashIos => '待清理箱為空';
+  String get libEmptyTrashIos => '回收桶為空';
 
   @override
-  String get libEmptyTrashSwipe => '待清理箱（.swipe_trash）為空';
+  String get libEmptyTrashSwipe => '回收桶（.swipe_trash）為空';
 
   @override
   String get libEmptyUnwatched => '暫無未看過的影片';
@@ -8810,7 +8866,7 @@ class AppStringsZhTw extends AppStringsZh {
   String get libFilterCached => '已快取';
 
   @override
-  String get libEmptyLocalTrashTooltip => '清空本機待清理箱';
+  String get libEmptyLocalTrashTooltip => '清空本機回收桶';
 
   @override
   String libScanProgressWebDav(String dirs, String videos, String concurrency) {
@@ -8964,4 +9020,60 @@ class AppStringsZhTw extends AppStringsZh {
 
   @override
   String get feedPreloadAggressiveDesc => '目前影片起播後雙向預讀相鄰影片，適合高速區域網路快速來回切換';
+
+  @override
+  String get libBatchMoveBtn => '移動';
+
+  @override
+  String get moveToFolderSheetTitle => '移動到資料夾';
+
+  @override
+  String moveToFolderSummaryCount(String count) {
+    return '將實體移動 $count 部影片';
+  }
+
+  @override
+  String get moveToFolderHintBanner =>
+      '檔案將實體移動到目標資料夾（其他裝置在 NAS 上也可直接看到）；收藏、標籤、觀看進度與封面會自動保留。';
+
+  @override
+  String get moveToFolderConfirmBtn => '移動到此處';
+
+  @override
+  String get moveToFolderLocalRootLabel => '儲存根目錄';
+
+  @override
+  String get moveToFolderNewFolderTitle => '新增資料夾';
+
+  @override
+  String get moveToFolderNewFolderHint => '輸入資料夾名稱（如 收藏）';
+
+  @override
+  String get moveToFolderMultiSourceError => '所選影片來自多個不同資料來源，請先篩選單一資料來源後再批次移動。';
+
+  @override
+  String get moveToFolderUnsupportedSource => '目前資料來源暫不支援移動檔案。';
+
+  @override
+  String get moveToFolderCrossShareUnsupported => '暫不支援跨 SMB 共用根目錄移動檔案。';
+
+  @override
+  String get moveToFolderWebDavUnsupported => '目前 WebDAV 伺服器不支援伺服器端移動（MOVE）。';
+
+  @override
+  String get moveToFolderNeedPermissionTitle => '需要檔案管理權限';
+
+  @override
+  String get moveToFolderNeedPermissionBody =>
+      'Android 11+ 將本機影片移動到其他資料夾需要「所有檔案存取權限」，是否前往開啟？';
+
+  @override
+  String moveToFolderProgress(String current, String total) {
+    return '正在移動 $current/$total…';
+  }
+
+  @override
+  String moveToFolderDoneSummary(String moved, String skipped, String failed) {
+    return '移動完成：成功 $moved 部，略過 $skipped 部，失敗 $failed 部';
+  }
 }

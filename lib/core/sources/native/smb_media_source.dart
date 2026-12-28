@@ -78,7 +78,8 @@ class SmbMediaSource
         MediaSource,
         ProgressiveScanMediaSource,
         SidecarThumbnailReadable,
-        UploadableMediaSource {
+        UploadableMediaSource,
+        MovableMediaSource {
   SmbMediaSource({
     required this.config,
     required this.password,
@@ -1025,6 +1026,86 @@ class SmbMediaSource
     final conn = await _ensureConnected();
     final f = await conn.file(_fullSmbPath(norm));
     return f.isExists;
+  }
+
+  @override
+  Future<RemoteMoveResult> moveItemToDirectory({
+    required MediaItem item,
+    required String targetRelativeDir,
+    UploadConflictPolicy conflictPolicy = UploadConflictPolicy.autoRename,
+  }) async {
+    final srcRel = normalizeRemoteRelativeDir(item.relativePath);
+    final srcDir = normalizeRemoteRelativeDir(
+      srcRel.contains('/') ? srcRel.substring(0, srcRel.lastIndexOf('/')) : '',
+    );
+    final dstDir = normalizeRemoteRelativeDir(targetRelativeDir);
+    final fileName = p.posix.basename(srcRel.isNotEmpty ? srcRel : item.uri);
+    final srcPath =
+        item.uri.startsWith('/') ? item.uri : _fullSmbPath(item.relativePath);
+
+    if (srcDir == dstDir) {
+      return RemoteMoveResult(
+        relativePath: srcRel,
+        uri: srcPath,
+        finalFileName: fileName,
+        wasSkipped: true,
+      );
+    }
+
+    if (_isMultiShare) {
+      final srcShare = srcRel.split('/').firstOrNull ?? '';
+      final dstShare = dstDir.split('/').firstOrNull ?? '';
+      if (dstShare.isEmpty ||
+          !_configuredShares.contains(dstShare) ||
+          (srcShare.isNotEmpty && srcShare != dstShare)) {
+        throw UnsupportedError('CROSS_SHARE_MOVE_UNSUPPORTED');
+      }
+    }
+
+    await _handlePool.closeForPath(srcPath);
+    final conn = await _ensureConnected();
+    await _ensureDirectoryOnConn(conn, dstDir);
+
+    final srcFile = await conn.file(srcPath);
+    if (!srcFile.isExists) {
+      throw FileSystemException('源文件不存在', srcPath);
+    }
+
+    var finalName = fileName;
+    final candidateRel = dstDir.isEmpty ? finalName : '$dstDir/$finalName';
+    final exists = await remoteFileExists(candidateRel);
+    if (exists) {
+      if (conflictPolicy == UploadConflictPolicy.skip) {
+        return RemoteMoveResult(
+          relativePath: srcRel,
+          uri: srcPath,
+          finalFileName: fileName,
+          wasSkipped: true,
+        );
+      }
+      if (conflictPolicy == UploadConflictPolicy.autoRename) {
+        finalName = await resolveUniqueRemoteFileName(
+          relativeDir: dstDir,
+          fileName: fileName,
+          exists: remoteFileExists,
+        );
+      }
+    }
+
+    final dstRel = dstDir.isEmpty ? finalName : '$dstDir/$finalName';
+    final dstPath = _fullSmbPath(dstRel);
+    await conn.rename(
+      srcFile,
+      dstPath,
+      replace: conflictPolicy == UploadConflictPolicy.overwrite,
+    );
+    _fileCache.remove(srcPath);
+    _fileCache.remove(dstPath);
+    return RemoteMoveResult(
+      relativePath: dstRel,
+      uri: dstPath,
+      finalFileName: finalName,
+    );
   }
 
   Future<void> _writeLocalFileViaFastSmb2(

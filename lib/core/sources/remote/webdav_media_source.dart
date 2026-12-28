@@ -34,7 +34,11 @@ class WebDavScanProgress {
 /// Basic-authenticated HTTP Range streaming.
 class WebDavMediaSource
     with SequentialBatchTrash
-    implements MediaSource, SidecarThumbnailReadable, UploadableMediaSource {
+    implements
+        MediaSource,
+        SidecarThumbnailReadable,
+        UploadableMediaSource,
+        MovableMediaSource {
   WebDavMediaSource(
     this.config, {
     this.password = '',
@@ -622,6 +626,83 @@ class WebDavMediaSource
           await _http.send(req).timeout(const Duration(seconds: 8));
       await streamed.stream.drain<void>();
     } catch (_) {}
+  }
+
+  @override
+  Future<RemoteMoveResult> moveItemToDirectory({
+    required MediaItem item,
+    required String targetRelativeDir,
+    UploadConflictPolicy conflictPolicy = UploadConflictPolicy.autoRename,
+  }) async {
+    final srcRel = normalizeRemoteRelativeDir(item.relativePath);
+    final srcDir = normalizeRemoteRelativeDir(
+      srcRel.contains('/') ? srcRel.substring(0, srcRel.lastIndexOf('/')) : '',
+    );
+    final dstDir = normalizeRemoteRelativeDir(targetRelativeDir);
+    final srcUri = item.uri.isNotEmpty
+        ? Uri.parse(item.uri)
+        : _buildRelativeUri(srcRel);
+    final fileName = srcRel.isNotEmpty
+        ? srcRel.split('/').last
+        : _safeDecodeComponent(
+            srcUri.pathSegments.where((s) => s.isNotEmpty).lastOrNull ?? '',
+          );
+
+    if (srcDir == dstDir) {
+      return RemoteMoveResult(
+        relativePath: srcRel,
+        uri: srcUri.toString(),
+        finalFileName: fileName,
+        wasSkipped: true,
+      );
+    }
+
+    if (dstDir.isNotEmpty) {
+      await ensureDirectory(dstDir);
+    }
+
+    var finalName = fileName;
+    final candidateRel = dstDir.isEmpty ? finalName : '$dstDir/$finalName';
+    if (await remoteFileExists(candidateRel)) {
+      if (conflictPolicy == UploadConflictPolicy.skip) {
+        return RemoteMoveResult(
+          relativePath: srcRel,
+          uri: srcUri.toString(),
+          finalFileName: fileName,
+          wasSkipped: true,
+        );
+      }
+      if (conflictPolicy == UploadConflictPolicy.autoRename) {
+        finalName = await resolveUniqueRemoteFileName(
+          relativeDir: dstDir,
+          fileName: fileName,
+          exists: remoteFileExists,
+        );
+      }
+    }
+
+    final dstRel = dstDir.isEmpty ? finalName : '$dstDir/$finalName';
+    final dstUri = _buildRelativeUri(dstRel);
+    final req = http.Request('MOVE', srcUri)
+      ..headers.addAll({
+        ..._authHeaders,
+        'Destination': dstUri.toString(),
+        'Overwrite':
+            conflictPolicy == UploadConflictPolicy.overwrite ? 'T' : 'F',
+      });
+    final streamed = await _http.send(req).timeout(const Duration(seconds: 20));
+    final resp = await http.Response.fromStream(streamed);
+    if (resp.statusCode == 405 || resp.statusCode == 501) {
+      throw UnsupportedError('WEBDAV_MOVE_NOT_SUPPORTED');
+    }
+    if (resp.statusCode >= 400) {
+      throw StateError('WebDAV 移动文件失败 (HTTP ${resp.statusCode})');
+    }
+    return RemoteMoveResult(
+      relativePath: dstRel,
+      uri: dstUri.toString(),
+      finalFileName: finalName,
+    );
   }
 
   @override

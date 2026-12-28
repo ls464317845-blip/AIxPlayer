@@ -8200,6 +8200,102 @@ abstract class AppStrings {
   /// In en, this message translates to:
   /// **'Preloads both adjacent directions after playback starts for instant back-and-forth swiping'**
   String get feedPreloadAggressiveDesc;
+
+  /// No description provided for @libBatchMoveBtn.
+  ///
+  /// In en, this message translates to:
+  /// **'Move'**
+  String get libBatchMoveBtn;
+
+  /// No description provided for @moveToFolderSheetTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Move to Folder'**
+  String get moveToFolderSheetTitle;
+
+  /// No description provided for @moveToFolderSummaryCount.
+  ///
+  /// In en, this message translates to:
+  /// **'Move {count} video(s) physically'**
+  String moveToFolderSummaryCount(String count);
+
+  /// No description provided for @moveToFolderHintBanner.
+  ///
+  /// In en, this message translates to:
+  /// **'Files will be physically moved to the target folder (visible on other devices via NAS). Favorites, tags, progress, and covers are preserved.'**
+  String get moveToFolderHintBanner;
+
+  /// No description provided for @moveToFolderConfirmBtn.
+  ///
+  /// In en, this message translates to:
+  /// **'Move Here'**
+  String get moveToFolderConfirmBtn;
+
+  /// No description provided for @moveToFolderLocalRootLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Storage Root'**
+  String get moveToFolderLocalRootLabel;
+
+  /// No description provided for @moveToFolderNewFolderTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'New Folder'**
+  String get moveToFolderNewFolderTitle;
+
+  /// No description provided for @moveToFolderNewFolderHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Folder name (e.g. Favorites)'**
+  String get moveToFolderNewFolderHint;
+
+  /// No description provided for @moveToFolderMultiSourceError.
+  ///
+  /// In en, this message translates to:
+  /// **'Selected videos belong to multiple sources. Please filter to a single source before moving.'**
+  String get moveToFolderMultiSourceError;
+
+  /// No description provided for @moveToFolderUnsupportedSource.
+  ///
+  /// In en, this message translates to:
+  /// **'This source does not support moving files.'**
+  String get moveToFolderUnsupportedSource;
+
+  /// No description provided for @moveToFolderCrossShareUnsupported.
+  ///
+  /// In en, this message translates to:
+  /// **'Moving across SMB share roots is not supported yet.'**
+  String get moveToFolderCrossShareUnsupported;
+
+  /// No description provided for @moveToFolderWebDavUnsupported.
+  ///
+  /// In en, this message translates to:
+  /// **'This WebDAV server does not support server-side MOVE.'**
+  String get moveToFolderWebDavUnsupported;
+
+  /// No description provided for @moveToFolderNeedPermissionTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'All Files Access Required'**
+  String get moveToFolderNeedPermissionTitle;
+
+  /// No description provided for @moveToFolderNeedPermissionBody.
+  ///
+  /// In en, this message translates to:
+  /// **'On Android 11+, moving local videos to another folder requires All Files Access permission. Open settings now?'**
+  String get moveToFolderNeedPermissionBody;
+
+  /// No description provided for @moveToFolderProgress.
+  ///
+  /// In en, this message translates to:
+  /// **'Moving {current}/{total}…'**
+  String moveToFolderProgress(String current, String total);
+
+  /// No description provided for @moveToFolderDoneSummary.
+  ///
+  /// In en, this message translates to:
+  /// **'Done: {moved} moved, {skipped} skipped, {failed} failed'**
+  String moveToFolderDoneSummary(String moved, String skipped, String failed);
 }
 
 class _AppStringsDelegate extends LocalizationsDelegate<AppStrings> {

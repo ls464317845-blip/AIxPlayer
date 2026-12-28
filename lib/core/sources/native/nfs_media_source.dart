@@ -73,7 +73,8 @@ class NfsMediaSource
         MediaSource,
         ProgressiveScanMediaSource,
         SidecarThumbnailReadable,
-        UploadableMediaSource {
+        UploadableMediaSource,
+        MovableMediaSource {
   NfsMediaSource({
     required this.config,
     required this.proxy,
@@ -737,6 +738,71 @@ class NfsMediaSource
       if (e.statusCode == NfsRpcConstants.nfsErrNoEnt) return false;
       rethrow;
     }
+  }
+
+  @override
+  Future<RemoteMoveResult> moveItemToDirectory({
+    required MediaItem item,
+    required String targetRelativeDir,
+    UploadConflictPolicy conflictPolicy = UploadConflictPolicy.autoRename,
+  }) async {
+    return _withFriendlyErrors(() async {
+      final srcRel = normalizeRemoteRelativeDir(item.relativePath);
+      final srcDir = normalizeRemoteRelativeDir(
+        srcRel.contains('/') ? srcRel.substring(0, srcRel.lastIndexOf('/')) : '',
+      );
+      final dstDir = normalizeRemoteRelativeDir(targetRelativeDir);
+      final exportRel =
+          _extractExportRelativeFromUri(item.uri, item.relativePath);
+      final parts = _splitParentAndName(exportRel);
+
+      if (srcDir == dstDir) {
+        return RemoteMoveResult(
+          relativePath: srcRel,
+          uri: item.uri.isNotEmpty ? item.uri : _buildItemUri(srcRel),
+          finalFileName: parts.fileName,
+          wasSkipped: true,
+        );
+      }
+
+      final mounted = await _ensureMounted();
+      final baseFh =
+          await _resolveBaseDirHandle(mounted.client, mounted.exportFh);
+      final srcDirFh = parts.parentRel.isEmpty
+          ? mounted.exportFh
+          : (await mounted.client.resolvePath(mounted.exportFh, parts.parentRel))
+              .fileHandle;
+      final dstDirFh = await _ensureDirHandle(mounted.client, baseFh, dstDir);
+
+      var finalName = parts.fileName;
+      final candidateRel = dstDir.isEmpty ? finalName : '$dstDir/$finalName';
+      if (await remoteFileExists(candidateRel)) {
+        if (conflictPolicy == UploadConflictPolicy.skip) {
+          return RemoteMoveResult(
+            relativePath: srcRel,
+            uri: item.uri.isNotEmpty ? item.uri : _buildItemUri(srcRel),
+            finalFileName: parts.fileName,
+            wasSkipped: true,
+          );
+        }
+        if (conflictPolicy == UploadConflictPolicy.autoRename) {
+          finalName = await resolveUniqueRemoteFileName(
+            relativeDir: dstDir,
+            fileName: parts.fileName,
+            exists: remoteFileExists,
+          );
+        }
+      }
+
+      await mounted.client.rename(srcDirFh, parts.fileName, dstDirFh, finalName);
+      _fileCache.remove(item.relativePath);
+      final dstRel = dstDir.isEmpty ? finalName : '$dstDir/$finalName';
+      return RemoteMoveResult(
+        relativePath: dstRel,
+        uri: _buildItemUri(dstRel),
+        finalFileName: finalName,
+      );
+    });
   }
 
   @override

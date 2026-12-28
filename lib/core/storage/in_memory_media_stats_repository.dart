@@ -1,5 +1,6 @@
 import '../models/media_item.dart';
 import '../models/source_config.dart';
+import '../sources/media_source.dart';
 import 'media_stats_repository.dart';
 
 /// In-memory [MediaStatsRepository] used for Web preview and deterministic tests.
@@ -194,6 +195,30 @@ class InMemoryMediaStatsRepository implements MediaStatsRepository {
   @override
   Future<void> removeItem(String itemId) async {
     _items.remove(itemId);
+  }
+
+  @override
+  Future<MediaItem> migrateMovedItem({
+    required MediaItem oldItem,
+    required String newRelativePath,
+    required String newUri,
+    required String newTitle,
+  }) async {
+    final normRel = newRelativePath.replaceAll('\\', '/');
+    final newId = computeMediaId(oldItem.sourceId, normRel);
+    final meta = _items[oldItem.id] ?? oldItem;
+    final migrated = meta.copyWith(
+      id: newId,
+      relativePath: normRel,
+      uri: newUri,
+      title: newTitle,
+      updatedAt: DateTime.now(),
+    );
+    if (newId != oldItem.id) {
+      _items.remove(oldItem.id);
+    }
+    _items[newId] = migrated;
+    return migrated;
   }
 
   @override

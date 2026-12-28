@@ -93,6 +93,16 @@ abstract interface class MediaStatsRepository {
   /// Permanently removes a media item record from local DB.
   Future<void> removeItem(String itemId);
 
+  /// Atomically migrates a physically moved item to its new deterministic ID
+  /// while preserving user metadata (favorite, disliked, tags, AI summary,
+  /// playback stats, and thumbnail reference).
+  Future<MediaItem> migrateMovedItem({
+    required MediaItem oldItem,
+    required String newRelativePath,
+    required String newUri,
+    required String newTitle,
+  });
+
   /// Queries media items with source, favorite, trash, disliked, tag, search,
   /// and sort filters.
   Future<List<MediaItem>> queryLibrary({

@@ -3414,5 +3414,39 @@
   "feedPreloadLight": "Light (Recommended)",
   "feedPreloadLightDesc": "Preloads 4 MB / 2 s of the next video only after the current video starts rendering",
   "feedPreloadAggressive": "Aggressive",
-  "feedPreloadAggressiveDesc": "Preloads both adjacent directions after playback starts for instant back-and-forth swiping"
+  "feedPreloadAggressiveDesc": "Preloads both adjacent directions after playback starts for instant back-and-forth swiping",
+  "libBatchMoveBtn": "Move",
+  "moveToFolderSheetTitle": "Move to Folder",
+  "moveToFolderSummaryCount": "Move {count} video(s) physically",
+  "@moveToFolderSummaryCount": {
+    "placeholders": {
+      "count": { "type": "String" }
+    }
+  },
+  "moveToFolderHintBanner": "Files will be physically moved to the target folder (visible on other devices via NAS). Favorites, tags, progress, and covers are preserved.",
+  "moveToFolderConfirmBtn": "Move Here",
+  "moveToFolderLocalRootLabel": "Storage Root",
+  "moveToFolderNewFolderTitle": "New Folder",
+  "moveToFolderNewFolderHint": "Folder name (e.g. Favorites)",
+  "moveToFolderMultiSourceError": "Selected videos belong to multiple sources. Please filter to a single source before moving.",
+  "moveToFolderUnsupportedSource": "This source does not support moving files.",
+  "moveToFolderCrossShareUnsupported": "Moving across SMB share roots is not supported yet.",
+  "moveToFolderWebDavUnsupported": "This WebDAV server does not support server-side MOVE.",
+  "moveToFolderNeedPermissionTitle": "All Files Access Required",
+  "moveToFolderNeedPermissionBody": "On Android 11+, moving local videos to another folder requires All Files Access permission. Open settings now?",
+  "moveToFolderProgress": "Moving {current}/{total}…",
+  "@moveToFolderProgress": {
+    "placeholders": {
+      "current": { "type": "String" },
+      "total": { "type": "String" }
+    }
+  },
+  "moveToFolderDoneSummary": "Done: {moved} moved, {skipped} skipped, {failed} failed",
+  "@moveToFolderDoneSummary": {
+    "placeholders": {
+      "moved": { "type": "String" },
+      "skipped": { "type": "String" },
+      "failed": { "type": "String" }
+    }
+  }
 }

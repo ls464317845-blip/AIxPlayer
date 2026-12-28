@@ -267,6 +267,40 @@ abstract interface class UploadableMediaSource {
   });
 }
 
+/// Result metadata returned by [MovableMediaSource.moveItemToDirectory].
+class RemoteMoveResult {
+  const RemoteMoveResult({
+    required this.relativePath,
+    required this.uri,
+    required this.finalFileName,
+    this.wasSkipped = false,
+  });
+
+  /// Normalized relative path inside the target [MediaSource] (using `/`).
+  final String relativePath;
+
+  /// Canonical URI for the moved file.
+  final String uri;
+
+  /// Final file name (may differ from original under `autoRename`).
+  final String finalFileName;
+
+  /// `true` when already in the target folder or skipped by conflict policy.
+  final bool wasSkipped;
+}
+
+/// Optional capability interface for [MediaSource] backends (SMB, WebDAV,
+/// NFSv3, local folders) that support moving items into another directory
+/// within the same source.
+abstract interface class MovableMediaSource {
+  /// Moves [item] into [targetRelativeDir] within this source.
+  Future<RemoteMoveResult> moveItemToDirectory({
+    required MediaItem item,
+    required String targetRelativeDir,
+    UploadConflictPolicy conflictPolicy = UploadConflictPolicy.autoRename,
+  });
+}
+
 /// Normalizes a relative NAS directory path (no leading/trailing `/`, `/` sep).
 String normalizeRemoteRelativeDir(String raw) {
   return raw

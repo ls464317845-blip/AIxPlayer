@@ -104,7 +104,23 @@
     "feedPreloadLight",
     "feedPreloadLightDesc",
     "feedPreloadAggressive",
-    "feedPreloadAggressiveDesc"
+    "feedPreloadAggressiveDesc",
+    "libBatchMoveBtn",
+    "moveToFolderSheetTitle",
+    "moveToFolderSummaryCount",
+    "moveToFolderHintBanner",
+    "moveToFolderConfirmBtn",
+    "moveToFolderLocalRootLabel",
+    "moveToFolderNewFolderTitle",
+    "moveToFolderNewFolderHint",
+    "moveToFolderMultiSourceError",
+    "moveToFolderUnsupportedSource",
+    "moveToFolderCrossShareUnsupported",
+    "moveToFolderWebDavUnsupported",
+    "moveToFolderNeedPermissionTitle",
+    "moveToFolderNeedPermissionBody",
+    "moveToFolderProgress",
+    "moveToFolderDoneSummary"
   ],
 
   "de": [
@@ -212,7 +228,23 @@
     "feedPreloadLight",
     "feedPreloadLightDesc",
     "feedPreloadAggressive",
-    "feedPreloadAggressiveDesc"
+    "feedPreloadAggressiveDesc",
+    "libBatchMoveBtn",
+    "moveToFolderSheetTitle",
+    "moveToFolderSummaryCount",
+    "moveToFolderHintBanner",
+    "moveToFolderConfirmBtn",
+    "moveToFolderLocalRootLabel",
+    "moveToFolderNewFolderTitle",
+    "moveToFolderNewFolderHint",
+    "moveToFolderMultiSourceError",
+    "moveToFolderUnsupportedSource",
+    "moveToFolderCrossShareUnsupported",
+    "moveToFolderWebDavUnsupported",
+    "moveToFolderNeedPermissionTitle",
+    "moveToFolderNeedPermissionBody",
+    "moveToFolderProgress",
+    "moveToFolderDoneSummary"
   ],
 
   "es": [
@@ -320,7 +352,23 @@
     "feedPreloadLight",
     "feedPreloadLightDesc",
     "feedPreloadAggressive",
-    "feedPreloadAggressiveDesc"
+    "feedPreloadAggressiveDesc",
+    "libBatchMoveBtn",
+    "moveToFolderSheetTitle",
+    "moveToFolderSummaryCount",
+    "moveToFolderHintBanner",
+    "moveToFolderConfirmBtn",
+    "moveToFolderLocalRootLabel",
+    "moveToFolderNewFolderTitle",
+    "moveToFolderNewFolderHint",
+    "moveToFolderMultiSourceError",
+    "moveToFolderUnsupportedSource",
+    "moveToFolderCrossShareUnsupported",
+    "moveToFolderWebDavUnsupported",
+    "moveToFolderNeedPermissionTitle",
+    "moveToFolderNeedPermissionBody",
+    "moveToFolderProgress",
+    "moveToFolderDoneSummary"
   ],
 
   "fr": [
@@ -428,7 +476,23 @@
     "feedPreloadLight",
     "feedPreloadLightDesc",
     "feedPreloadAggressive",
-    "feedPreloadAggressiveDesc"
+    "feedPreloadAggressiveDesc",
+    "libBatchMoveBtn",
+    "moveToFolderSheetTitle",
+    "moveToFolderSummaryCount",
+    "moveToFolderHintBanner",
+    "moveToFolderConfirmBtn",
+    "moveToFolderLocalRootLabel",
+    "moveToFolderNewFolderTitle",
+    "moveToFolderNewFolderHint",
+    "moveToFolderMultiSourceError",
+    "moveToFolderUnsupportedSource",
+    "moveToFolderCrossShareUnsupported",
+    "moveToFolderWebDavUnsupported",
+    "moveToFolderNeedPermissionTitle",
+    "moveToFolderNeedPermissionBody",
+    "moveToFolderProgress",
+    "moveToFolderDoneSummary"
   ],
 
   "hi": [
@@ -536,7 +600,23 @@
     "feedPreloadLight",
     "feedPreloadLightDesc",
     "feedPreloadAggressive",
-    "feedPreloadAggressiveDesc"
+    "feedPreloadAggressiveDesc",
+    "libBatchMoveBtn",
+    "moveToFolderSheetTitle",
+    "moveToFolderSummaryCount",
+    "moveToFolderHintBanner",
+    "moveToFolderConfirmBtn",
+    "moveToFolderLocalRootLabel",
+    "moveToFolderNewFolderTitle",
+    "moveToFolderNewFolderHint",
+    "moveToFolderMultiSourceError",
+    "moveToFolderUnsupportedSource",
+    "moveToFolderCrossShareUnsupported",
+    "moveToFolderWebDavUnsupported",
+    "moveToFolderNeedPermissionTitle",
+    "moveToFolderNeedPermissionBody",
+    "moveToFolderProgress",
+    "moveToFolderDoneSummary"
   ],
 
   "id": [
@@ -644,7 +724,23 @@
     "feedPreloadLight",
     "feedPreloadLightDesc",
     "feedPreloadAggressive",
-    "feedPreloadAggressiveDesc"
+    "feedPreloadAggressiveDesc",
+    "libBatchMoveBtn",
+    "moveToFolderSheetTitle",
+    "moveToFolderSummaryCount",
+    "moveToFolderHintBanner",
+    "moveToFolderConfirmBtn",
+    "moveToFolderLocalRootLabel",
+    "moveToFolderNewFolderTitle",
+    "moveToFolderNewFolderHint",
+    "moveToFolderMultiSourceError",
+    "moveToFolderUnsupportedSource",
+    "moveToFolderCrossShareUnsupported",
+    "moveToFolderWebDavUnsupported",
+    "moveToFolderNeedPermissionTitle",
+    "moveToFolderNeedPermissionBody",
+    "moveToFolderProgress",
+    "moveToFolderDoneSummary"
   ],
 
   "it": [
@@ -752,7 +848,23 @@
     "feedPreloadLight",
     "feedPreloadLightDesc",
     "feedPreloadAggressive",
-    "feedPreloadAggressiveDesc"
+    "feedPreloadAggressiveDesc",
+    "libBatchMoveBtn",
+    "moveToFolderSheetTitle",
+    "moveToFolderSummaryCount",
+    "moveToFolderHintBanner",
+    "moveToFolderConfirmBtn",
+    "moveToFolderLocalRootLabel",
+    "moveToFolderNewFolderTitle",
+    "moveToFolderNewFolderHint",
+    "moveToFolderMultiSourceError",
+    "moveToFolderUnsupportedSource",
+    "moveToFolderCrossShareUnsupported",
+    "moveToFolderWebDavUnsupported",
+    "moveToFolderNeedPermissionTitle",
+    "moveToFolderNeedPermissionBody",
+    "moveToFolderProgress",
+    "moveToFolderDoneSummary"
   ],
 
   "ja": [
@@ -860,7 +972,23 @@
     "feedPreloadLight",
     "feedPreloadLightDesc",
     "feedPreloadAggressive",
-    "feedPreloadAggressiveDesc"
+    "feedPreloadAggressiveDesc",
+    "libBatchMoveBtn",
+    "moveToFolderSheetTitle",
+    "moveToFolderSummaryCount",
+    "moveToFolderHintBanner",
+    "moveToFolderConfirmBtn",
+    "moveToFolderLocalRootLabel",
+    "moveToFolderNewFolderTitle",
+    "moveToFolderNewFolderHint",
+    "moveToFolderMultiSourceError",
+    "moveToFolderUnsupportedSource",
+    "moveToFolderCrossShareUnsupported",
+    "moveToFolderWebDavUnsupported",
+    "moveToFolderNeedPermissionTitle",
+    "moveToFolderNeedPermissionBody",
+    "moveToFolderProgress",
+    "moveToFolderDoneSummary"
   ],
 
   "ko": [
@@ -968,7 +1096,23 @@
     "feedPreloadLight",
     "feedPreloadLightDesc",
     "feedPreloadAggressive",
-    "feedPreloadAggressiveDesc"
+    "feedPreloadAggressiveDesc",
+    "libBatchMoveBtn",
+    "moveToFolderSheetTitle",
+    "moveToFolderSummaryCount",
+    "moveToFolderHintBanner",
+    "moveToFolderConfirmBtn",
+    "moveToFolderLocalRootLabel",
+    "moveToFolderNewFolderTitle",
+    "moveToFolderNewFolderHint",
+    "moveToFolderMultiSourceError",
+    "moveToFolderUnsupportedSource",
+    "moveToFolderCrossShareUnsupported",
+    "moveToFolderWebDavUnsupported",
+    "moveToFolderNeedPermissionTitle",
+    "moveToFolderNeedPermissionBody",
+    "moveToFolderProgress",
+    "moveToFolderDoneSummary"
   ],
 
   "nl": [
@@ -1076,7 +1220,23 @@
     "feedPreloadLight",
     "feedPreloadLightDesc",
     "feedPreloadAggressive",
-    "feedPreloadAggressiveDesc"
+    "feedPreloadAggressiveDesc",
+    "libBatchMoveBtn",
+    "moveToFolderSheetTitle",
+    "moveToFolderSummaryCount",
+    "moveToFolderHintBanner",
+    "moveToFolderConfirmBtn",
+    "moveToFolderLocalRootLabel",
+    "moveToFolderNewFolderTitle",
+    "moveToFolderNewFolderHint",
+    "moveToFolderMultiSourceError",
+    "moveToFolderUnsupportedSource",
+    "moveToFolderCrossShareUnsupported",
+    "moveToFolderWebDavUnsupported",
+    "moveToFolderNeedPermissionTitle",
+    "moveToFolderNeedPermissionBody",
+    "moveToFolderProgress",
+    "moveToFolderDoneSummary"
   ],
 
   "pl": [
@@ -1184,7 +1344,23 @@
     "feedPreloadLight",
     "feedPreloadLightDesc",
     "feedPreloadAggressive",
-    "feedPreloadAggressiveDesc"
+    "feedPreloadAggressiveDesc",
+    "libBatchMoveBtn",
+    "moveToFolderSheetTitle",
+    "moveToFolderSummaryCount",
+    "moveToFolderHintBanner",
+    "moveToFolderConfirmBtn",
+    "moveToFolderLocalRootLabel",
+    "moveToFolderNewFolderTitle",
+    "moveToFolderNewFolderHint",
+    "moveToFolderMultiSourceError",
+    "moveToFolderUnsupportedSource",
+    "moveToFolderCrossShareUnsupported",
+    "moveToFolderWebDavUnsupported",
+    "moveToFolderNeedPermissionTitle",
+    "moveToFolderNeedPermissionBody",
+    "moveToFolderProgress",
+    "moveToFolderDoneSummary"
   ],
 
   "pt": [
@@ -1292,7 +1468,23 @@
     "feedPreloadLight",
     "feedPreloadLightDesc",
     "feedPreloadAggressive",
-    "feedPreloadAggressiveDesc"
+    "feedPreloadAggressiveDesc",
+    "libBatchMoveBtn",
+    "moveToFolderSheetTitle",
+    "moveToFolderSummaryCount",
+    "moveToFolderHintBanner",
+    "moveToFolderConfirmBtn",
+    "moveToFolderLocalRootLabel",
+    "moveToFolderNewFolderTitle",
+    "moveToFolderNewFolderHint",
+    "moveToFolderMultiSourceError",
+    "moveToFolderUnsupportedSource",
+    "moveToFolderCrossShareUnsupported",
+    "moveToFolderWebDavUnsupported",
+    "moveToFolderNeedPermissionTitle",
+    "moveToFolderNeedPermissionBody",
+    "moveToFolderProgress",
+    "moveToFolderDoneSummary"
   ],
 
   "ru": [
@@ -1400,7 +1592,23 @@
     "feedPreloadLight",
     "feedPreloadLightDesc",
     "feedPreloadAggressive",
-    "feedPreloadAggressiveDesc"
+    "feedPreloadAggressiveDesc",
+    "libBatchMoveBtn",
+    "moveToFolderSheetTitle",
+    "moveToFolderSummaryCount",
+    "moveToFolderHintBanner",
+    "moveToFolderConfirmBtn",
+    "moveToFolderLocalRootLabel",
+    "moveToFolderNewFolderTitle",
+    "moveToFolderNewFolderHint",
+    "moveToFolderMultiSourceError",
+    "moveToFolderUnsupportedSource",
+    "moveToFolderCrossShareUnsupported",
+    "moveToFolderWebDavUnsupported",
+    "moveToFolderNeedPermissionTitle",
+    "moveToFolderNeedPermissionBody",
+    "moveToFolderProgress",
+    "moveToFolderDoneSummary"
   ],
 
   "th": [
@@ -1508,7 +1716,23 @@
     "feedPreloadLight",
     "feedPreloadLightDesc",
     "feedPreloadAggressive",
-    "feedPreloadAggressiveDesc"
+    "feedPreloadAggressiveDesc",
+    "libBatchMoveBtn",
+    "moveToFolderSheetTitle",
+    "moveToFolderSummaryCount",
+    "moveToFolderHintBanner",
+    "moveToFolderConfirmBtn",
+    "moveToFolderLocalRootLabel",
+    "moveToFolderNewFolderTitle",
+    "moveToFolderNewFolderHint",
+    "moveToFolderMultiSourceError",
+    "moveToFolderUnsupportedSource",
+    "moveToFolderCrossShareUnsupported",
+    "moveToFolderWebDavUnsupported",
+    "moveToFolderNeedPermissionTitle",
+    "moveToFolderNeedPermissionBody",
+    "moveToFolderProgress",
+    "moveToFolderDoneSummary"
   ],
 
   "tr": [
@@ -1616,7 +1840,23 @@
     "feedPreloadLight",
     "feedPreloadLightDesc",
     "feedPreloadAggressive",
-    "feedPreloadAggressiveDesc"
+    "feedPreloadAggressiveDesc",
+    "libBatchMoveBtn",
+    "moveToFolderSheetTitle",
+    "moveToFolderSummaryCount",
+    "moveToFolderHintBanner",
+    "moveToFolderConfirmBtn",
+    "moveToFolderLocalRootLabel",
+    "moveToFolderNewFolderTitle",
+    "moveToFolderNewFolderHint",
+    "moveToFolderMultiSourceError",
+    "moveToFolderUnsupportedSource",
+    "moveToFolderCrossShareUnsupported",
+    "moveToFolderWebDavUnsupported",
+    "moveToFolderNeedPermissionTitle",
+    "moveToFolderNeedPermissionBody",
+    "moveToFolderProgress",
+    "moveToFolderDoneSummary"
   ],
 
   "uk": [
@@ -1724,7 +1964,23 @@
     "feedPreloadLight",
     "feedPreloadLightDesc",
     "feedPreloadAggressive",
-    "feedPreloadAggressiveDesc"
+    "feedPreloadAggressiveDesc",
+    "libBatchMoveBtn",
+    "moveToFolderSheetTitle",
+    "moveToFolderSummaryCount",
+    "moveToFolderHintBanner",
+    "moveToFolderConfirmBtn",
+    "moveToFolderLocalRootLabel",
+    "moveToFolderNewFolderTitle",
+    "moveToFolderNewFolderHint",
+    "moveToFolderMultiSourceError",
+    "moveToFolderUnsupportedSource",
+    "moveToFolderCrossShareUnsupported",
+    "moveToFolderWebDavUnsupported",
+    "moveToFolderNeedPermissionTitle",
+    "moveToFolderNeedPermissionBody",
+    "moveToFolderProgress",
+    "moveToFolderDoneSummary"
   ],
 
   "vi": [
@@ -1832,7 +2088,23 @@
     "feedPreloadLight",
     "feedPreloadLightDesc",
     "feedPreloadAggressive",
-    "feedPreloadAggressiveDesc"
+    "feedPreloadAggressiveDesc",
+    "libBatchMoveBtn",
+    "moveToFolderSheetTitle",
+    "moveToFolderSummaryCount",
+    "moveToFolderHintBanner",
+    "moveToFolderConfirmBtn",
+    "moveToFolderLocalRootLabel",
+    "moveToFolderNewFolderTitle",
+    "moveToFolderNewFolderHint",
+    "moveToFolderMultiSourceError",
+    "moveToFolderUnsupportedSource",
+    "moveToFolderCrossShareUnsupported",
+    "moveToFolderWebDavUnsupported",
+    "moveToFolderNeedPermissionTitle",
+    "moveToFolderNeedPermissionBody",
+    "moveToFolderProgress",
+    "moveToFolderDoneSummary"
   ],
 
   "zh_TW": [
