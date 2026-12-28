@@ -80,7 +80,7 @@ class _BootstrapAppState extends State<_BootstrapApp> {
                     setState(() => _splashRemoved = true);
                   }
                 },
-                child: const AnimatedSplashScreen(),
+                child: AnimatedSplashScreen(exiting: ready),
               ),
             ),
         ],

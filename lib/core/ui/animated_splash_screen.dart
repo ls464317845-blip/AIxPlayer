@@ -1,177 +1,152 @@
+import 'dart:async';
 import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 
-/// Zero-delay, GPU-lightweight cold-start splash screen matching the native
-/// `#0D1224` background and centered squircle `AI+` icon.
-///
-/// Uses a static pre-rendered glow layer driven purely by `FadeTransition` and
-/// `ScaleTransition` (no per-frame `blurRadius` re-rasterization) so startup
-/// remains smooth even while native libraries initialize.
-class AnimatedSplashScreen extends StatefulWidget {
-  const AnimatedSplashScreen({super.key, this.logoSize = 156});
+class AnimatedSplashScreen extends StatelessWidget {
+  const AnimatedSplashScreen({
+    super.key,
+    this.logoSize = 240,
+    this.exiting = false,
+  });
 
   final double logoSize;
+  final bool exiting;
 
   @override
-  State<AnimatedSplashScreen> createState() => _AnimatedSplashScreenState();
+  Widget build(BuildContext context) {
+    final size = math.min(
+      logoSize,
+      MediaQuery.sizeOf(context).shortestSide * .68,
+    );
+    return ColoredBox(
+      color: _RevealPainter.background,
+      child: Center(
+        child: Image.asset(
+          'assets/images/app_logo.png',
+          width: size,
+          height: size,
+          filterQuality: FilterQuality.high,
+          gaplessPlayback: true,
+          frameBuilder: (context, child, frame, _) {
+            // Start the reveal only after the PNG has decoded.
+            if (exiting ||
+                frame == null ||
+                MediaQuery.disableAnimationsOf(context)) {
+              return child;
+            }
+            return _LogoReveal(child: child);
+          },
+        ),
+      ),
+    );
+  }
 }
 
-class _AnimatedSplashScreenState extends State<AnimatedSplashScreen>
-    with TickerProviderStateMixin {
-  late final AnimationController _enterCtrl;
-  late final AnimationController _pulseCtrl;
-  late final AnimationController _shimmerCtrl;
-  late final Animation<double> _enterOpacityAnim;
-  late final Animation<double> _enterScaleAnim;
-  late final Animation<double> _scaleAnim;
-  late final Animation<double> _glowOpacityAnim;
-  late final Animation<Offset> _shimmerSlideAnim;
+class _LogoReveal extends StatefulWidget {
+  const _LogoReveal({required this.child});
+
+  final Widget child;
+
+  @override
+  State<_LogoReveal> createState() => _LogoRevealState();
+}
+
+class _LogoRevealState extends State<_LogoReveal>
+    with SingleTickerProviderStateMixin {
+  late final AnimationController _progress = AnimationController(
+    vsync: this,
+    duration: const Duration(milliseconds: 580),
+  );
+  late final Timer _delay;
 
   @override
   void initState() {
     super.initState();
-    _enterCtrl = AnimationController(
-      vsync: this,
-      duration: const Duration(milliseconds: 240),
-    )..forward();
-    final curvedEnter = CurvedAnimation(
-      parent: _enterCtrl,
-      curve: Curves.easeOutCubic,
-    );
-    _enterOpacityAnim = Tween<double>(begin: 0.0, end: 1.0).animate(curvedEnter);
-    _enterScaleAnim = Tween<double>(begin: 0.92, end: 1.0).animate(curvedEnter);
-
-    _pulseCtrl = AnimationController(
-      vsync: this,
-      duration: const Duration(milliseconds: 900),
-    )..repeat(reverse: true);
-    final curvedPulse = CurvedAnimation(
-      parent: _pulseCtrl,
-      curve: Curves.easeInOut,
-    );
-    _scaleAnim = Tween<double>(begin: 0.97, end: 1.0).animate(curvedPulse);
-    _glowOpacityAnim = Tween<double>(begin: 0.35, end: 0.95).animate(curvedPulse);
-
-    _shimmerCtrl = AnimationController(
-      vsync: this,
-      duration: const Duration(milliseconds: 1100),
-    )..repeat();
-    _shimmerSlideAnim = Tween<Offset>(
-      begin: const Offset(-1.5, 0),
-      end: const Offset(1.5, 0),
-    ).animate(
-      CurvedAnimation(parent: _shimmerCtrl, curve: Curves.easeInOut),
-    );
+    // Count only time spent looking at the decoded logo. Leaving the splash
+    // disposes this widget, including the timer, as soon as the app is ready.
+    _delay = Timer(const Duration(milliseconds: 350), () {
+      _progress.forward();
+    });
   }
 
   @override
   void dispose() {
-    _enterCtrl.dispose();
-    _pulseCtrl.dispose();
-    _shimmerCtrl.dispose();
+    _delay.cancel();
+    _progress.dispose();
     super.dispose();
   }
 
   @override
-  Widget build(BuildContext context) {
-    final size = widget.logoSize;
-    final radius = BorderRadius.circular(size * 0.24);
+  Widget build(BuildContext context) => CustomPaint(
+    foregroundPainter: _RevealPainter(_progress),
+    child: widget.child,
+  );
+}
 
-    return ColoredBox(
-      color: const Color(0xFF0D1224),
-      child: Center(
-        child: FadeTransition(
-          opacity: _enterOpacityAnim,
-          child: ScaleTransition(
-            scale: _enterScaleAnim,
-            child: ScaleTransition(
-              scale: _scaleAnim,
-          child: SizedBox(
-            width: size,
-            height: size,
-            child: Stack(
-              clipBehavior: Clip.none,
-              alignment: Alignment.center,
-              children: [
-                // Static pre-baked glow layer animated strictly by opacity.
-                FadeTransition(
-                  opacity: _glowOpacityAnim,
-                  child: RepaintBoundary(
-                    child: Container(
-                      width: size,
-                      height: size,
-                      decoration: BoxDecoration(
-                        borderRadius: radius,
-                        boxShadow: const [
-                          BoxShadow(
-                            color: Color(0x6642E8FF),
-                            blurRadius: 28,
-                            spreadRadius: 1,
-                            offset: Offset(-6, -4),
-                          ),
-                          BoxShadow(
-                            color: Color(0x70A84DFF),
-                            blurRadius: 32,
-                            spreadRadius: 2,
-                            offset: Offset(6, 5),
-                          ),
-                        ],
-                      ),
-                    ),
-                  ),
-                ),
-                // Crisp logo + lightweight GPU-translated shimmer sweep.
-                ClipRRect(
-                  borderRadius: radius,
-                  child: SizedBox(
-                    width: size,
-                    height: size,
-                    child: Stack(
-                      fit: StackFit.expand,
-                      children: [
-                        Image.asset(
-                          'assets/images/app_logo.png',
-                          fit: BoxFit.cover,
-                          gaplessPlayback: true,
-                        ),
-                        IgnorePointer(
-                          child: Transform.rotate(
-                            angle: -math.pi / 5,
-                            child: SlideTransition(
-                              position: _shimmerSlideAnim,
-                              child: RepaintBoundary(
-                                child: DecoratedBox(
-                                  decoration: BoxDecoration(
-                                    gradient: LinearGradient(
-                                      colors: [
-                                        Colors.white.withValues(alpha: 0.0),
-                                        const Color(0xFF9BEFFF)
-                                            .withValues(alpha: 0.14),
-                                        Colors.white.withValues(alpha: 0.34),
-                                        const Color(0xFFD99EFF)
-                                            .withValues(alpha: 0.14),
-                                        Colors.white.withValues(alpha: 0.0),
-                                      ],
-                                      stops: const [0.0, 0.38, 0.5, 0.62, 1.0],
-                                    ),
-                                  ),
-                                ),
-                              ),
-                            ),
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
-                ),
-              ],
-            ),
-          ),
-        ),
-      ),
-    ),
-    ),
+class _RevealPainter extends CustomPainter {
+  _RevealPainter(this.progress) : super(repaint: progress);
+
+  static const background = Color(0xFF000120);
+  final Animation<double> progress;
+
+  // Separate the AIx ribbon from the play outline in the preview's 480-unit grid.
+  static const _bounds = Rect.fromLTWH(0, 0, 480, 480);
+  static final _letters = Path()
+    ..moveTo(109, 284)
+    ..lineTo(124, 228)
+    ..lineTo(180, 157)
+    ..lineTo(274, 163)
+    ..lineTo(274, 196)
+    ..lineTo(338, 196)
+    ..lineTo(377, 201)
+    ..lineTo(345, 243)
+    ..lineTo(369, 276)
+    ..quadraticBezierTo(342, 290, 320, 261)
+    ..quadraticBezierTo(230, 332, 135, 327)
+    ..lineTo(166, 305)
+    ..lineTo(230, 284)
+    ..close();
+  static final _rim = Path()
+    ..fillType = PathFillType.evenOdd
+    ..addRect(_bounds)
+    ..addPath(_letters, Offset.zero);
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final t = progress.value;
+    if (t <= 0 || t >= 1) return;
+    // Ease into a subtle sweep without blanking an already visible logo.
+    final depth =
+        .42 * const Interval(0, .2, curve: Curves.easeInOut).transform(t);
+    canvas.save();
+    canvas.scale(size.width / 480, size.height / 480);
+    // Sweep clockwise from the left edge. Only the original logo supplies color.
+    if (t < .84) {
+      final head = 1 - math.pow(1 - t / .84, 1.6).toDouble();
+      final shade = background.withValues(
+        alpha: depth * (1 - const Interval(.59, .84).transform(t)),
+      );
+      final gradient = SweepGradient(
+        transform: const GradientRotation(math.pi - .075),
+        colors: [Colors.transparent, Colors.transparent, shade, shade],
+        stops: [0, math.max(0, head - .045), head, 1],
+      );
+      canvas.drawPath(_rim, Paint()..shader = gradient.createShader(_bounds));
+    }
+    final text = const Interval(
+      .42,
+      .94,
+      curve: Curves.easeOutCubic,
+    ).transform(t);
+    canvas.drawPath(
+      _letters,
+      Paint()..color = background.withValues(alpha: depth * (1 - text)),
     );
+    canvas.restore();
   }
+
+  @override
+  bool shouldRepaint(_RevealPainter oldDelegate) =>
+      progress != oldDelegate.progress;
 }
