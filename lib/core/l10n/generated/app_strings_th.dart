@@ -2272,6 +2272,15 @@ class AppStringsTh extends AppStrings {
   String get setUpdateMirrorDlBtn => 'หน้าดาวน์โหลดสำรอง';
 
   @override
+  String get setUpdateInAppBrowserDlBtn => 'Update in App Browser';
+
+  @override
+  String get setUpdateExtBrowserDlBtn => 'Update in External Browser';
+
+  @override
+  String get setUpdateMirrorLinkLabel => 'Fast Mirror: ';
+
+  @override
   String get setUpdateInstallLaunchFailed =>
       'ไม่สามารถเปิดตัวติดตั้งอัตโนมัติได้ กรุณาดาวน์โหลดผ่านเบราว์เซอร์';
 

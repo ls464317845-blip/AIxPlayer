@@ -2296,6 +2296,15 @@ class AppStringsId extends AppStrings {
   String get setUpdateMirrorDlBtn => 'Cermin';
 
   @override
+  String get setUpdateInAppBrowserDlBtn => 'Update in App Browser';
+
+  @override
+  String get setUpdateExtBrowserDlBtn => 'Update in External Browser';
+
+  @override
+  String get setUpdateMirrorLinkLabel => 'Fast Mirror: ';
+
+  @override
   String get setUpdateInstallLaunchFailed =>
       'Tidak dapat membuka pemasang sistem. Silakan unduh dan pasang melalui peramban.';
 

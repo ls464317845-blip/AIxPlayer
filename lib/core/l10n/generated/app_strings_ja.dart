@@ -2197,6 +2197,15 @@ class AppStringsJa extends AppStrings {
   String get setUpdateMirrorDlBtn => 'ミラー';
 
   @override
+  String get setUpdateInAppBrowserDlBtn => 'Update in App Browser';
+
+  @override
+  String get setUpdateExtBrowserDlBtn => 'Update in External Browser';
+
+  @override
+  String get setUpdateMirrorLinkLabel => 'Fast Mirror: ';
+
+  @override
   String get setUpdateInstallLaunchFailed =>
       'インストーラを起動できませんでした。ブラウザからダウンロードしてください。';
 

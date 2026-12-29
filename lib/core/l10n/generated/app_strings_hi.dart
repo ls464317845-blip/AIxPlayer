@@ -2299,6 +2299,15 @@ class AppStringsHi extends AppStrings {
   String get setUpdateMirrorDlBtn => 'मिरर डाउनलोड पेज';
 
   @override
+  String get setUpdateInAppBrowserDlBtn => 'Update in App Browser';
+
+  @override
+  String get setUpdateExtBrowserDlBtn => 'Update in External Browser';
+
+  @override
+  String get setUpdateMirrorLinkLabel => 'Fast Mirror: ';
+
+  @override
   String get setUpdateInstallLaunchFailed =>
       'सिस्टम इंस्टॉलर स्वतः नहीं खुला, कृपया ब्राउज़र से डाउनलोड कर इंस्टॉल करें।';
 

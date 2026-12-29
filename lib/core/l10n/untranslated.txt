@@ -1,5 +1,8 @@
 {
   "ar": [
+    "setUpdateInAppBrowserDlBtn",
+    "setUpdateExtBrowserDlBtn",
+    "setUpdateMirrorLinkLabel",
     "proBenefitNasUploadTitle",
     "proBenefitNasUploadSub",
     "nasUploadFeatureName",
@@ -128,6 +131,9 @@
   ],
 
   "de": [
+    "setUpdateInAppBrowserDlBtn",
+    "setUpdateExtBrowserDlBtn",
+    "setUpdateMirrorLinkLabel",
     "proBenefitNasUploadTitle",
     "proBenefitNasUploadSub",
     "nasUploadFeatureName",
@@ -256,6 +262,9 @@
   ],
 
   "es": [
+    "setUpdateInAppBrowserDlBtn",
+    "setUpdateExtBrowserDlBtn",
+    "setUpdateMirrorLinkLabel",
     "proBenefitNasUploadTitle",
     "proBenefitNasUploadSub",
     "nasUploadFeatureName",
@@ -384,6 +393,9 @@
   ],
 
   "fr": [
+    "setUpdateInAppBrowserDlBtn",
+    "setUpdateExtBrowserDlBtn",
+    "setUpdateMirrorLinkLabel",
     "proBenefitNasUploadTitle",
     "proBenefitNasUploadSub",
     "nasUploadFeatureName",
@@ -512,6 +524,9 @@
   ],
 
   "hi": [
+    "setUpdateInAppBrowserDlBtn",
+    "setUpdateExtBrowserDlBtn",
+    "setUpdateMirrorLinkLabel",
     "proBenefitNasUploadTitle",
     "proBenefitNasUploadSub",
     "nasUploadFeatureName",
@@ -640,6 +655,9 @@
   ],
 
   "id": [
+    "setUpdateInAppBrowserDlBtn",
+    "setUpdateExtBrowserDlBtn",
+    "setUpdateMirrorLinkLabel",
     "proBenefitNasUploadTitle",
     "proBenefitNasUploadSub",
     "nasUploadFeatureName",
@@ -768,6 +786,9 @@
   ],
 
   "it": [
+    "setUpdateInAppBrowserDlBtn",
+    "setUpdateExtBrowserDlBtn",
+    "setUpdateMirrorLinkLabel",
     "proBenefitNasUploadTitle",
     "proBenefitNasUploadSub",
     "nasUploadFeatureName",
@@ -896,6 +917,9 @@
   ],
 
   "ja": [
+    "setUpdateInAppBrowserDlBtn",
+    "setUpdateExtBrowserDlBtn",
+    "setUpdateMirrorLinkLabel",
     "proBenefitNasUploadTitle",
     "proBenefitNasUploadSub",
     "nasUploadFeatureName",
@@ -1024,6 +1048,9 @@
   ],
 
   "ko": [
+    "setUpdateInAppBrowserDlBtn",
+    "setUpdateExtBrowserDlBtn",
+    "setUpdateMirrorLinkLabel",
     "proBenefitNasUploadTitle",
     "proBenefitNasUploadSub",
     "nasUploadFeatureName",
@@ -1152,6 +1179,9 @@
   ],
 
   "nl": [
+    "setUpdateInAppBrowserDlBtn",
+    "setUpdateExtBrowserDlBtn",
+    "setUpdateMirrorLinkLabel",
     "proBenefitNasUploadTitle",
     "proBenefitNasUploadSub",
     "nasUploadFeatureName",
@@ -1280,6 +1310,9 @@
   ],
 
   "pl": [
+    "setUpdateInAppBrowserDlBtn",
+    "setUpdateExtBrowserDlBtn",
+    "setUpdateMirrorLinkLabel",
     "proBenefitNasUploadTitle",
     "proBenefitNasUploadSub",
     "nasUploadFeatureName",
@@ -1408,6 +1441,9 @@
   ],
 
   "pt": [
+    "setUpdateInAppBrowserDlBtn",
+    "setUpdateExtBrowserDlBtn",
+    "setUpdateMirrorLinkLabel",
     "proBenefitNasUploadTitle",
     "proBenefitNasUploadSub",
     "nasUploadFeatureName",
@@ -1536,6 +1572,9 @@
   ],
 
   "ru": [
+    "setUpdateInAppBrowserDlBtn",
+    "setUpdateExtBrowserDlBtn",
+    "setUpdateMirrorLinkLabel",
     "proBenefitNasUploadTitle",
     "proBenefitNasUploadSub",
     "nasUploadFeatureName",
@@ -1664,6 +1703,9 @@
   ],
 
   "th": [
+    "setUpdateInAppBrowserDlBtn",
+    "setUpdateExtBrowserDlBtn",
+    "setUpdateMirrorLinkLabel",
     "proBenefitNasUploadTitle",
     "proBenefitNasUploadSub",
     "nasUploadFeatureName",
@@ -1792,6 +1834,9 @@
   ],
 
   "tr": [
+    "setUpdateInAppBrowserDlBtn",
+    "setUpdateExtBrowserDlBtn",
+    "setUpdateMirrorLinkLabel",
     "proBenefitNasUploadTitle",
     "proBenefitNasUploadSub",
     "nasUploadFeatureName",
@@ -1920,6 +1965,9 @@
   ],
 
   "uk": [
+    "setUpdateInAppBrowserDlBtn",
+    "setUpdateExtBrowserDlBtn",
+    "setUpdateMirrorLinkLabel",
     "proBenefitNasUploadTitle",
     "proBenefitNasUploadSub",
     "nasUploadFeatureName",
@@ -2048,6 +2096,9 @@
   ],
 
   "vi": [
+    "setUpdateInAppBrowserDlBtn",
+    "setUpdateExtBrowserDlBtn",
+    "setUpdateMirrorLinkLabel",
     "proBenefitNasUploadTitle",
     "proBenefitNasUploadSub",
     "nasUploadFeatureName",
@@ -2176,6 +2227,9 @@
   ],
 
   "zh_TW": [
+    "setUpdateInAppBrowserDlBtn",
+    "setUpdateExtBrowserDlBtn",
+    "setUpdateMirrorLinkLabel",
     "proBenefitNasUploadTitle",
     "proBenefitNasUploadSub",
     "nasUploadFeatureName",

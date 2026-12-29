@@ -2299,6 +2299,15 @@ class AppStringsTr extends AppStrings {
   String get setUpdateMirrorDlBtn => 'Ayna';
 
   @override
+  String get setUpdateInAppBrowserDlBtn => 'Update in App Browser';
+
+  @override
+  String get setUpdateExtBrowserDlBtn => 'Update in External Browser';
+
+  @override
+  String get setUpdateMirrorLinkLabel => 'Fast Mirror: ';
+
+  @override
   String get setUpdateInstallLaunchFailed =>
       'Sistem yükleyicisi başlatılamadı. Lütfen tarayıcıdan indirip kurun.';
 

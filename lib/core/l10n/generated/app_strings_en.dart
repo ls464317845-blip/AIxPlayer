@@ -2294,6 +2294,15 @@ class AppStringsEn extends AppStrings {
   String get setUpdateMirrorDlBtn => 'Mirror';
 
   @override
+  String get setUpdateInAppBrowserDlBtn => 'Update in App Browser';
+
+  @override
+  String get setUpdateExtBrowserDlBtn => 'Update in External Browser';
+
+  @override
+  String get setUpdateMirrorLinkLabel => 'Fast Mirror: ';
+
+  @override
   String get setUpdateInstallLaunchFailed =>
       'Could not launch the system installer. Please download and install via browser.';
 

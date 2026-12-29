@@ -2198,6 +2198,15 @@ class AppStringsZh extends AppStrings {
   String get setUpdateMirrorDlBtn => '国内下载页';
 
   @override
+  String get setUpdateInAppBrowserDlBtn => '应用内浏览器更新';
+
+  @override
+  String get setUpdateExtBrowserDlBtn => '应用外浏览器更新';
+
+  @override
+  String get setUpdateMirrorLinkLabel => '国内快速下载：';
+
+  @override
   String get setUpdateInstallLaunchFailed => '未能自动拉起系统安装器，请改用浏览器下载安装。';
 
   @override

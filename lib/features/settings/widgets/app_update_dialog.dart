@@ -18,6 +18,9 @@ Future<void> openUpdatePageInBrowser(
   if (ref != null) {
     ref.read(pendingBrowserUrlProvider.notifier).open(url);
     ref.read(navigationTabProvider.notifier).selectTab(2);
+    if (context.mounted) {
+      Navigator.of(context).popUntil((route) => route.isFirst);
+    }
     return;
   }
   await launchUpdateUrlOrCopy(context, url);
@@ -59,6 +62,73 @@ Future<void> launchUpdateUrlOrCopy(BuildContext context, String url) async {
   );
 }
 
+/// Cleans raw GitHub Release markdown for everyday users:
+/// strips technical noise (`SHA-256`, `arm64-v8a`, `.apk` bullet lines,
+/// `Full Changelog`, redundant download/title headers) and markdown markers.
+String formatReleaseNotesForUser(String raw) {
+  final lines = raw.replaceAll('\r\n', '\n').split('\n');
+  final cleaned = <String>[];
+  var inDownloadSection = false;
+
+  for (final rawLine in lines) {
+    final trimmed = rawLine.trim();
+    if (trimmed.isEmpty) {
+      if (cleaned.isNotEmpty && cleaned.last.isNotEmpty) {
+        cleaned.add('');
+      }
+      continue;
+    }
+
+    final lower = trimmed.toLowerCase();
+    // Drop top-level version header duplicated in dialog title.
+    if (lower.startsWith('## aixplayer ')) continue;
+
+    // Detect and skip technical download section header.
+    if (trimmed.startsWith('#') &&
+        (trimmed.contains('安装包下载') || lower.contains('download'))) {
+      inDownloadSection = true;
+      continue;
+    }
+    if (trimmed.startsWith('#')) {
+      inDownloadSection = false;
+    }
+
+    // Skip technical lines users don't care about.
+    if (lower.contains('sha-256') ||
+        lower.contains('sha256') ||
+        lower.contains('arm64-v8a') ||
+        lower.contains('armeabi-v7a') ||
+        lower.contains('full changelog') ||
+        lower.contains('pgyer.com/') ||
+        lower.contains('.apk')) {
+      continue;
+    }
+
+    // Skip leftover lines inside the download section unless it's a helpful note.
+    if (inDownloadSection && !trimmed.startsWith('>')) continue;
+
+    var line = trimmed;
+    // Strip markdown heading / blockquote markers.
+    line = line.replaceFirst(RegExp(r'^#{1,6}\s*'), '');
+    line = line.replaceFirst(RegExp(r'^>\s*'), '');
+    // Replace markdown bullet with clean dot.
+    line = line.replaceFirst(RegExp(r'^[-*]\s+'), '• ');
+    // Strip bold / inline code markers.
+    line = line.replaceAll('**', '').replaceAll('`', '');
+    if (line.trim().isNotEmpty) {
+      cleaned.add(line.trim());
+    }
+  }
+
+  while (cleaned.isNotEmpty && cleaned.first.isEmpty) {
+    cleaned.removeAt(0);
+  }
+  while (cleaned.isNotEmpty && cleaned.last.isEmpty) {
+    cleaned.removeLast();
+  }
+  return cleaned.join('\n');
+}
+
 /// Dialog shown when a newer release is found.
 Future<void> showAppUpdateAvailableDialog({
   required BuildContext context,
@@ -67,7 +137,7 @@ Future<void> showAppUpdateAvailableDialog({
   required VoidCallback onIgnoreVersion,
   WidgetRef? ref,
 }) async {
-  final notes = info.releaseNotes.trim();
+  final notes = formatReleaseNotesForUser(info.releaseNotes);
   final sizeSuffix = info.formattedSize.isNotEmpty
       ? ' · ${info.formattedSize}'
       : '';
@@ -78,10 +148,15 @@ Future<void> showAppUpdateAvailableDialog({
     context: context,
     builder: (dialogCtx) {
       final l10n = AppLocalizations.of(dialogCtx);
+      final theme = Theme.of(dialogCtx);
+      final accent = theme.colorScheme.primary;
       return AlertDialog(
-        title: Text(l10n.s.setUpdateAvailableTitle(info.tagName)),
+        title: Text(
+          l10n.s.setUpdateAvailableTitle(info.tagName),
+          style: const TextStyle(fontSize: 19, fontWeight: FontWeight.w700),
+        ),
         content: ConstrainedBox(
-          constraints: const BoxConstraints(maxHeight: 280),
+          constraints: const BoxConstraints(maxHeight: 320),
           child: SingleChildScrollView(
             child: Column(
               mainAxisSize: MainAxisSize.min,
@@ -92,50 +167,119 @@ Future<void> showAppUpdateAvailableDialog({
                     currentVersionDisplay,
                     sizeSuffix,
                   ),
-                  style: Theme.of(dialogCtx).textTheme.bodySmall,
+                  style: theme.textTheme.bodySmall,
                 ),
                 const SizedBox(height: 12),
                 Text(
                   notes.isNotEmpty ? notes : l10n.s.setUpdateDefaultNotes,
-                  style: Theme.of(dialogCtx).textTheme.bodyMedium,
+                  style: theme.textTheme.bodyMedium?.copyWith(height: 1.5),
+                ),
+                const SizedBox(height: 12),
+                InkWell(
+                  key: const Key('update_dialog_pgyer_link'),
+                  borderRadius: BorderRadius.circular(8),
+                  onTap: () {
+                    Navigator.of(dialogCtx).pop();
+                    launchUpdateUrlOrCopy(context, kPgyerDownloadPageUrl);
+                  },
+                  child: Padding(
+                    padding: const EdgeInsets.symmetric(vertical: 4),
+                    child: Wrap(
+                      crossAxisAlignment: WrapCrossAlignment.center,
+                      children: [
+                        Text(
+                          l10n.s.setUpdateMirrorLinkLabel,
+                          style: theme.textTheme.bodySmall?.copyWith(
+                            fontWeight: FontWeight.w600,
+                          ),
+                        ),
+                        Text(
+                          kPgyerDownloadPageUrl,
+                          style: theme.textTheme.bodySmall?.copyWith(
+                            color: accent,
+                            fontWeight: FontWeight.w600,
+                            decoration: TextDecoration.underline,
+                            decorationColor: accent,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
                 ),
               ],
             ),
           ),
         ),
+        actionsPadding: const EdgeInsets.fromLTRB(18, 4, 18, 16),
         actions: [
-          TextButton(
-            onPressed: () {
-              onIgnoreVersion();
-              Navigator.of(dialogCtx).pop();
-            },
-            child: Text(l10n.s.setUpdateIgnoreBtn),
-          ),
-          TextButton(
-            onPressed: () => Navigator.of(dialogCtx).pop(),
-            child: Text(l10n.s.setUpdateLaterBtn),
-          ),
-          TextButton(
-            onPressed: () {
-              Navigator.of(dialogCtx).pop();
-              if (canDirectInstall) {
-                showDialog<void>(
-                  context: context,
-                  barrierDismissible: false,
-                  builder: (_) => _AppUpdateDownloadDialog(info: info),
-                );
-              } else {
-                launchUpdateUrlOrCopy(context, info.preferredDownloadUrl);
-              }
-            },
-            child: Text(l10n.s.setUpdateGithubDlBtn),
-          ),
-          FilledButton(
-            onPressed: () {
-              Navigator.of(dialogCtx).pop();
-              openUpdatePageInBrowser(context, kPgyerDownloadPageUrl, ref: ref);
-            },
-            child: Text(l10n.s.setUpdateMirrorDlBtn),
+          SizedBox(
+            width: double.infinity,
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                FilledButton.icon(
+                  key: const Key('update_dialog_inapp_browser_btn'),
+                  onPressed: () {
+                    Navigator.of(dialogCtx).pop();
+                    openUpdatePageInBrowser(
+                      context,
+                      kPgyerDownloadPageUrl,
+                      ref: ref,
+                    );
+                  },
+                  icon: const Icon(Icons.open_in_browser_rounded, size: 18),
+                  label: Text(l10n.s.setUpdateInAppBrowserDlBtn),
+                ),
+                const SizedBox(height: 8),
+                FilledButton.tonalIcon(
+                  key: const Key('update_dialog_ext_browser_btn'),
+                  onPressed: () {
+                    Navigator.of(dialogCtx).pop();
+                    launchUpdateUrlOrCopy(context, kPgyerDownloadPageUrl);
+                  },
+                  icon: const Icon(Icons.open_in_new_rounded, size: 18),
+                  label: Text(l10n.s.setUpdateExtBrowserDlBtn),
+                ),
+                const SizedBox(height: 6),
+                Wrap(
+                  alignment: WrapAlignment.center,
+                  spacing: 4,
+                  runSpacing: 0,
+                  children: [
+                    TextButton(
+                      onPressed: () {
+                        Navigator.of(dialogCtx).pop();
+                        if (canDirectInstall) {
+                          showDialog<void>(
+                            context: context,
+                            barrierDismissible: false,
+                            builder: (_) => _AppUpdateDownloadDialog(info: info),
+                          );
+                        } else {
+                          launchUpdateUrlOrCopy(
+                            context,
+                            info.preferredDownloadUrl,
+                          );
+                        }
+                      },
+                      child: Text(l10n.s.setUpdateGithubDlBtn),
+                    ),
+                    TextButton(
+                      onPressed: () => Navigator.of(dialogCtx).pop(),
+                      child: Text(l10n.s.setUpdateLaterBtn),
+                    ),
+                    TextButton(
+                      onPressed: () {
+                        onIgnoreVersion();
+                        Navigator.of(dialogCtx).pop();
+                      },
+                      child: Text(l10n.s.setUpdateIgnoreBtn),
+                    ),
+                  ],
+                ),
+              ],
+            ),
           ),
         ],
       );

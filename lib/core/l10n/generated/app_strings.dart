@@ -4141,6 +4141,24 @@ abstract class AppStrings {
   /// **'Mirror'**
   String get setUpdateMirrorDlBtn;
 
+  /// No description provided for @setUpdateInAppBrowserDlBtn.
+  ///
+  /// In en, this message translates to:
+  /// **'Update in App Browser'**
+  String get setUpdateInAppBrowserDlBtn;
+
+  /// No description provided for @setUpdateExtBrowserDlBtn.
+  ///
+  /// In en, this message translates to:
+  /// **'Update in External Browser'**
+  String get setUpdateExtBrowserDlBtn;
+
+  /// No description provided for @setUpdateMirrorLinkLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Fast Mirror: '**
+  String get setUpdateMirrorLinkLabel;
+
   /// No description provided for @setUpdateInstallLaunchFailed.
   ///
   /// In en, this message translates to:

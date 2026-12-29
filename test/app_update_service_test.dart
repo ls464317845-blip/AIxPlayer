@@ -2,6 +2,7 @@ import 'dart:convert';
 
 import 'package:aix_player/core/config/app_update_service.dart';
 import 'package:aix_player/core/config/app_version_service.dart';
+import 'package:aix_player/features/settings/widgets/app_update_dialog.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
@@ -223,6 +224,35 @@ void main() {
 
       expect(result.status, AppUpdateCheckStatus.failed);
       expect(result.errorMessage, contains('频繁'));
+    });
+
+    test('formatReleaseNotesForUser strips SHA-256, arm64, changelog, and markdown noise', () {
+      const raw = '''
+## AIxPlayer android-v-261229-1
+
+### ✨ 新功能与优化
+- **全新图标**：更新了 `AI+` 图标。
+- **交互优化**：精简了 Pro 页面。
+
+### 📥 安装包下载 (Android)
+- **国内快速下载（蒲公英）**：https://www.pgyer.com/aixplayer
+- **`AIxPlayer-android-v-261229-1-arm64-v8a.apk`**：适用于主流 64 位 Android 手机
+- **SHA-256**：`2fc75eb50c167bfe415dc29d362fa366390c55ad7f09c45b1bd62987c9341f4e`
+
+> 已使用官方 Release 签名证书签名，可直接覆盖安装升级。
+
+**Full Changelog**: https://github.com/youppos/AIxPlayer/compare/a...b
+''';
+      final cleaned = formatReleaseNotesForUser(raw);
+      expect(cleaned, contains('• 全新图标：更新了 AI+ 图标。'));
+      expect(cleaned, contains('• 交互优化：精简了 Pro 页面。'));
+      expect(cleaned, contains('可直接覆盖安装升级'));
+      expect(cleaned, isNot(contains('SHA-256')));
+      expect(cleaned, isNot(contains('arm64-v8a')));
+      expect(cleaned, isNot(contains('Full Changelog')));
+      expect(cleaned, isNot(contains('pgyer.com')));
+      expect(cleaned, isNot(contains('##')));
+      expect(cleaned, isNot(contains('**')));
     });
   });
 }

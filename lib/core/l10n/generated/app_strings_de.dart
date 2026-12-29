@@ -2280,6 +2280,15 @@ class AppStringsDe extends AppStrings {
   String get setUpdateMirrorDlBtn => 'CN-Spiegel';
 
   @override
+  String get setUpdateInAppBrowserDlBtn => 'Update in App Browser';
+
+  @override
+  String get setUpdateExtBrowserDlBtn => 'Update in External Browser';
+
+  @override
+  String get setUpdateMirrorLinkLabel => 'Fast Mirror: ';
+
+  @override
   String get setUpdateInstallLaunchFailed =>
       'Installer konnte nicht gestartet werden. Bitte im Browser laden.';
 

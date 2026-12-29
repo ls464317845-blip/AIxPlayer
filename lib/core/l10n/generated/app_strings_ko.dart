@@ -2215,6 +2215,15 @@ class AppStringsKo extends AppStrings {
   String get setUpdateMirrorDlBtn => '대체 다운로드';
 
   @override
+  String get setUpdateInAppBrowserDlBtn => 'Update in App Browser';
+
+  @override
+  String get setUpdateExtBrowserDlBtn => 'Update in External Browser';
+
+  @override
+  String get setUpdateMirrorLinkLabel => 'Fast Mirror: ';
+
+  @override
   String get setUpdateInstallLaunchFailed =>
       '설치 프로그램을 열 수 없습니다. 브라우저에서 직접 다운로드하세요.';
 

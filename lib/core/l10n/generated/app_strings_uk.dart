@@ -2284,6 +2284,15 @@ class AppStringsUk extends AppStrings {
   String get setUpdateMirrorDlBtn => 'Дзеркало';
 
   @override
+  String get setUpdateInAppBrowserDlBtn => 'Update in App Browser';
+
+  @override
+  String get setUpdateExtBrowserDlBtn => 'Update in External Browser';
+
+  @override
+  String get setUpdateMirrorLinkLabel => 'Fast Mirror: ';
+
+  @override
   String get setUpdateInstallLaunchFailed =>
       'Не вдалося відкрити інсталятор — завантажте пакет через браузер.';
 

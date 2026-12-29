@@ -2293,6 +2293,15 @@ class AppStringsVi extends AppStrings {
   String get setUpdateMirrorDlBtn => 'Bản gương';
 
   @override
+  String get setUpdateInAppBrowserDlBtn => 'Update in App Browser';
+
+  @override
+  String get setUpdateExtBrowserDlBtn => 'Update in External Browser';
+
+  @override
+  String get setUpdateMirrorLinkLabel => 'Fast Mirror: ';
+
+  @override
   String get setUpdateInstallLaunchFailed =>
       'Không mở được trình cài đặt hệ thống. Vui lòng tải và cài qua trình duyệt.';
 
