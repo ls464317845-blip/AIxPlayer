@@ -212,6 +212,7 @@ class ProPurchasePage extends ConsumerWidget {
                   title: s.proPlanYear1Title,
                   subtitle: s.proPlanYear1Sub,
                   price: '¥4.9',
+                  originalPrice: '¥9.9',
                   highlighted: false,
                   onTap: () => _showPlanPurchaseGuideDialog(
                     context,
@@ -225,6 +226,7 @@ class ProPurchasePage extends ConsumerWidget {
                   title: s.proPlanLifetimeTitle,
                   subtitle: s.proPlanLifetimeSub,
                   price: '¥9.9',
+                  originalPrice: '¥24.9',
                   badge: s.proPlanRecommendedBadge,
                   highlighted: true,
                   onTap: () => _showPlanPurchaseGuideDialog(
@@ -503,12 +505,14 @@ class _PricingTierCard extends StatelessWidget {
     required this.price,
     required this.highlighted,
     required this.onTap,
+    this.originalPrice,
     this.badge,
   });
 
   final String title;
   final String subtitle;
   final String price;
+  final String? originalPrice;
   final bool highlighted;
   final VoidCallback onTap;
   final String? badge;
@@ -585,15 +589,34 @@ class _PricingTierCard extends StatelessWidget {
                 ),
               ),
               const SizedBox(width: 10),
-              Text(
-                price,
-                style: TextStyle(
-                  fontSize: 22,
-                  fontWeight: FontWeight.w800,
-                  color: highlighted
-                      ? Colors.amber
-                      : Theme.of(context).colorScheme.onSurface,
-                ),
+              Column(
+                mainAxisSize: MainAxisSize.min,
+                crossAxisAlignment: CrossAxisAlignment.end,
+                children: [
+                  Text(
+                    price,
+                    style: TextStyle(
+                      fontSize: 22,
+                      height: 1.05,
+                      fontWeight: FontWeight.w800,
+                      color: highlighted
+                          ? Colors.amber
+                          : Theme.of(context).colorScheme.onSurface,
+                    ),
+                  ),
+                  if (originalPrice != null) ...[
+                    const SizedBox(height: 2),
+                    Text(
+                      originalPrice!,
+                      style: TextStyle(
+                        fontSize: 11.5,
+                        color: tokens.mutedText,
+                        decoration: TextDecoration.lineThrough,
+                        decorationColor: tokens.mutedText,
+                      ),
+                    ),
+                  ],
+                ],
               ),
               const SizedBox(width: 2),
               Icon(

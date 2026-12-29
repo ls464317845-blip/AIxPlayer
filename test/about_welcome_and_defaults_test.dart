@@ -110,12 +110,14 @@ void main() {
     await tester.pumpAndSettle();
 
     await tester.scrollUntilVisible(
-      find.text('¥9.9'),
+      find.text('¥24.9'),
       300,
       scrollable: find.byType(Scrollable).first,
     );
     expect(find.text('¥4.9'), findsOneWidget);
-    expect(find.text('¥9.9'), findsOneWidget);
+    // Current lifetime price (¥9.9) + strikethrough original price for 1-year (¥9.9).
+    expect(find.text('¥9.9'), findsNWidgets(2));
+    expect(find.text('¥24.9'), findsOneWidget);
     expect(find.text('¥19.9'), findsNothing);
     await tester.scrollUntilVisible(
       find.byKey(const Key('pro_purchase_copy_qq_button')),

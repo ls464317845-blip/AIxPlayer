@@ -4516,13 +4516,13 @@ class AppStringsZh extends AppStrings {
 
   @override
   String get aboutAuthorParagraph3 =>
-      '如果你体验完觉得它确实好用、帮到了你，不妨开个会员支持一下。价格定得很克制（1 年 ¥4.9 / 3 年 ¥9.9 / 永久 ¥19.9），得益于 AI 时代把软件研发成本打了下来，我也希望能把好工具卖得足够亲民，让真正用心的作品能够活下去，持续更新迭代、越做越好。';
+      '如果你体验完觉得它确实好用、帮到了你，不妨开个会员支持一下。价格定得很克制（1 年 ¥4.9 / 永久 ¥9.9），得益于 AI 时代把软件研发成本打了下来，我也希望能把好工具卖得足够亲民，让真正用心的作品能够活下去，持续更新迭代、越做越好。';
 
   @override
   String get aboutLinksTitle => '支持与交流';
 
   @override
-  String get aboutViewProBtn => '查看 Pro 权益与亲民三档定价';
+  String get aboutViewProBtn => '查看 Pro 权益与亲民两档定价';
 
   @override
   String aboutCopyQqBtn(String group) {

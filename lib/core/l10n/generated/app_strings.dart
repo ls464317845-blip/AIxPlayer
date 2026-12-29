@@ -7994,7 +7994,7 @@ abstract class AppStrings {
   /// No description provided for @aboutAuthorParagraph3.
   ///
   /// In en, this message translates to:
-  /// **'If AIxPlayer genuinely helps you, consider supporting with a Pro plan. Pricing is kept modest (1-Year ¥4.9 / 3-Year ¥9.9 / Lifetime ¥19.9) — AI has brought software costs down, and I hope fair pricing helps thoughtful indie software survive and keep improving.'**
+  /// **'If AIxPlayer genuinely helps you, consider supporting with a Pro plan. Pricing is kept modest (1-Year ¥4.9 / Lifetime ¥9.9) — AI has brought software costs down, and I hope fair pricing helps thoughtful indie software survive and keep improving.'**
   String get aboutAuthorParagraph3;
 
   /// No description provided for @aboutLinksTitle.
@@ -8006,7 +8006,7 @@ abstract class AppStrings {
   /// No description provided for @aboutViewProBtn.
   ///
   /// In en, this message translates to:
-  /// **'View Pro Benefits & 3-Tier Pricing'**
+  /// **'View Pro Benefits & 2-Tier Pricing'**
   String get aboutViewProBtn;
 
   /// No description provided for @aboutCopyQqBtn.

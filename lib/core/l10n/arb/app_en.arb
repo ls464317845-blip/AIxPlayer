@@ -3360,9 +3360,9 @@
   "aboutAuthorTitle": "About the Author & Story",
   "aboutAuthorParagraph1": "I am an indie developer with years of mobile engineering experience. To build a truly smooth, private, no-nonsense local & NAS short-video player, I spent weeks of late nights in the AI era leveraging top-tier paid models and billions of tokens to polish AIxPlayer.",
   "aboutAuthorParagraph2": "The free tier already covers everyday needs for most users — feel free to enjoy it as long as you like.",
-  "aboutAuthorParagraph3": "If AIxPlayer genuinely helps you, consider supporting with a Pro plan. Pricing is kept modest (1-Year ¥4.9 / 3-Year ¥9.9 / Lifetime ¥19.9) — AI has brought software costs down, and I hope fair pricing helps thoughtful indie software survive and keep improving.",
+  "aboutAuthorParagraph3": "If AIxPlayer genuinely helps you, consider supporting with a Pro plan. Pricing is kept modest (1-Year ¥4.9 / Lifetime ¥9.9) — AI has brought software costs down, and I hope fair pricing helps thoughtful indie software survive and keep improving.",
   "aboutLinksTitle": "Support & Community",
-  "aboutViewProBtn": "View Pro Benefits & 3-Tier Pricing",
+  "aboutViewProBtn": "View Pro Benefits & 2-Tier Pricing",
   "aboutCopyQqBtn": "Copy QQ Group {group}",
   "@aboutCopyQqBtn": {
     "placeholders": {

@@ -4663,13 +4663,13 @@ class AppStringsEs extends AppStrings {
 
   @override
   String get aboutAuthorParagraph3 =>
-      'If AIxPlayer genuinely helps you, consider supporting with a Pro plan. Pricing is kept modest (1-Year ¥4.9 / 3-Year ¥9.9 / Lifetime ¥19.9) — AI has brought software costs down, and I hope fair pricing helps thoughtful indie software survive and keep improving.';
+      'If AIxPlayer genuinely helps you, consider supporting with a Pro plan. Pricing is kept modest (1-Year ¥4.9 / Lifetime ¥9.9) — AI has brought software costs down, and I hope fair pricing helps thoughtful indie software survive and keep improving.';
 
   @override
   String get aboutLinksTitle => 'Support & Community';
 
   @override
-  String get aboutViewProBtn => 'View Pro Benefits & 3-Tier Pricing';
+  String get aboutViewProBtn => 'View Pro Benefits & 2-Tier Pricing';
 
   @override
   String aboutCopyQqBtn(String group) {

@@ -3360,9 +3360,9 @@
   "aboutAuthorTitle": "关于作者与这件作品",
   "aboutAuthorParagraph1": "我是一名有数年移动端开发经验的独立开发者。为了做一款真正顺手、私密、不耍流氓的本地与 NAS 短视频播放器，在 AI 时代借助顶尖御三家付费档大模型、消耗百亿级 Token，连续好几个星期熬夜通宵把 AIxPlayer 一点点打磨了出来。",
   "aboutAuthorParagraph2": "免费版本对绝大多数普通玩家来说已经完全够用——纯粹用爱发电，你可以放心一直使用。",
-  "aboutAuthorParagraph3": "如果你体验完觉得它确实好用、帮到了你，不妨开个会员支持一下。价格定得很克制（1 年 ¥4.9 / 3 年 ¥9.9 / 永久 ¥19.9），得益于 AI 时代把软件研发成本打了下来，我也希望能把好工具卖得足够亲民，让真正用心的作品能够活下去，持续更新迭代、越做越好。",
+  "aboutAuthorParagraph3": "如果你体验完觉得它确实好用、帮到了你，不妨开个会员支持一下。价格定得很克制（1 年 ¥4.9 / 永久 ¥9.9），得益于 AI 时代把软件研发成本打了下来，我也希望能把好工具卖得足够亲民，让真正用心的作品能够活下去，持续更新迭代、越做越好。",
   "aboutLinksTitle": "支持与交流",
-  "aboutViewProBtn": "查看 Pro 权益与亲民三档定价",
+  "aboutViewProBtn": "查看 Pro 权益与亲民两档定价",
   "aboutCopyQqBtn": "复制官方 QQ 群 {group}",
   "@aboutCopyQqBtn": {
     "placeholders": {
