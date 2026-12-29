@@ -3477,5 +3477,63 @@
       "skipped": { "type": "String" },
       "failed": { "type": "String" }
     }
-  }
+  },
+  "debugLogTitle": "调试日志",
+  "debugLogEntrySubOff": "已禁用 · 仅在排查问题时开启",
+  "debugLogEntrySubOn": "已启用 · {count} 条记录",
+  "@debugLogEntrySubOn": {
+    "placeholders": {
+      "count": { "type": "String" }
+    }
+  },
+  "debugLogSearchHint": "搜索日志内容…",
+  "debugLogPrevMatch": "上一条匹配",
+  "debugLogNextMatch": "下一条匹配",
+  "debugLogFilterAll": "全部",
+  "debugLogFilterError": "错误",
+  "debugLogFilterWarn": "警告",
+  "debugLogFilterPerf": "性能",
+  "debugLogFilterInfo": "信息",
+  "debugLogEmptyDisabled": "调试日志已关闭。\n在下方开启开关后复现卡顿或异常，即可自动采集诊断日志。",
+  "debugLogEmptyNoMatches": "当前筛选或搜索条件下没有匹配的日志。",
+  "debugLogEmptyWaiting": "已开启记录，等待新的日志输出…\n（切换到视频播放页面操作即可看到耗时与状态）",
+  "debugLogCopyBtn": "复制日志",
+  "debugLogExportBtn": "下载 / 导出",
+  "debugLogFeedbackBtn": "复制群反馈模板",
+  "debugLogCopiedSnack": "已复制调试日志（共 {count} 条，已自动脱敏）",
+  "@debugLogCopiedSnack": {
+    "placeholders": {
+      "count": { "type": "String" }
+    }
+  },
+  "debugLogLineCopiedSnack": "已复制该条日志",
+  "debugLogFeedbackCopiedSnack": "已复制反馈模板，粘贴到群里补上现象即可",
+  "debugLogExportedSnack": "日志已导出为文件",
+  "debugLogExportFallbackSnack": "未选择保存位置，已改为复制日志到剪贴板",
+  "debugLogExportDialogTitle": "导出调试日志",
+  "debugLogSwitchTitle": "启用调试日志",
+  "debugLogSwitchSubOn": "仅存本机 · 已记录 {count} 条",
+  "@debugLogSwitchSubOn": {
+    "placeholders": {
+      "count": { "type": "String" }
+    }
+  },
+  "debugLogSwitchSubOff": "默认关闭零开销 · 关闭时仅保留最近异常",
+  "debugLogMaxLinesTitle": "最大日志行数",
+  "debugLogMaxLinesSub": "当前 {current} 行（默认 5000）",
+  "@debugLogMaxLinesSub": {
+    "placeholders": {
+      "current": { "type": "String" }
+    }
+  },
+  "debugLogMaskPathsTitle": "导出时隐藏文件名与路径",
+  "debugLogMaskPathsSub": "密码、Token 与激活码始终自动脱敏",
+  "debugLogClearTitle": "清空全部日志",
+  "debugLogClearSub": "同时清除内存与本地日志文件",
+  "debugLogClearConfirmTitle": "清空调试日志？",
+  "debugLogClearConfirmBody": "将删除当前保存的全部日志记录，此操作不可撤销。",
+  "debugLogClearedSnack": "已清空全部调试日志",
+  "debugLogPrivacyNotice": "纯本地存储 · 绝不自动上传 · 仅在你点击复制或导出时才会输出",
+  "debugLogJumpBottomTooltip": "滚到最新日志",
+  "debugLogClearTooltip": "清空日志"
 }

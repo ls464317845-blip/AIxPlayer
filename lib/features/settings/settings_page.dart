@@ -8,6 +8,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../core/ai/local_llm_client.dart';
 import '../../core/cache/network_cache_policy.dart';
 import '../../core/config/pro_features.dart';
+import '../../core/diagnostics/app_debug_logger.dart';
 import '../../core/l10n/app_localizations.dart';
 import '../../core/models/source_config.dart';
 import '../../core/models/tag_category.dart';
@@ -17,6 +18,7 @@ import '../../core/ui/quick_snackbar.dart';
 import '../feed/widgets/feed_source_picker_sheet.dart';
 import '../library/tag_category_manager_page.dart';
 import 'about_app_page.dart';
+import 'debug_log_page.dart';
 import 'gesture_settings_page.dart';
 import 'network_cache_settings_page.dart';
 import 'network_feed_settings_page.dart';
@@ -1471,6 +1473,28 @@ class _SettingsPageState extends ConsumerState<SettingsPage> {
                   showQuickFeedbackSnackBar(
                     ScaffoldMessenger.of(context),
                     message: l10n.s.proCopiedQqGroup(kCommunityQqGroup),
+                  );
+                },
+              ),
+              const Divider(indent: 56),
+              ListTile(
+                key: const Key('settings_debug_log_tile'),
+                leading: const Icon(Icons.bug_report_outlined),
+                title: Text(l10n.s.debugLogTitle),
+                subtitle: Text(
+                  prefs.debugLoggingEnabled
+                      ? l10n.s.debugLogEntrySubOn(
+                          '${AppDebugLogger.instance.entryCount}',
+                        )
+                      : l10n.s.debugLogEntrySubOff,
+                  style: TextStyle(fontSize: 12, color: tokens.mutedText),
+                ),
+                trailing: const Icon(Icons.chevron_right_rounded),
+                onTap: () {
+                  Navigator.of(context).push(
+                    MaterialPageRoute<void>(
+                      builder: (_) => const DebugLogPage(),
+                    ),
                   );
                 },
               ),

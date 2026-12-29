@@ -4733,4 +4733,136 @@ class AppStringsJa extends AppStrings {
   String moveToFolderDoneSummary(String moved, String skipped, String failed) {
     return 'Done: $moved moved, $skipped skipped, $failed failed';
   }
+
+  @override
+  String get debugLogTitle => 'Debug Logs';
+
+  @override
+  String get debugLogEntrySubOff =>
+      'Disabled · Enable only for troubleshooting';
+
+  @override
+  String debugLogEntrySubOn(String count) {
+    return 'Enabled · $count entries';
+  }
+
+  @override
+  String get debugLogSearchHint => 'Search logs…';
+
+  @override
+  String get debugLogPrevMatch => 'Previous match';
+
+  @override
+  String get debugLogNextMatch => 'Next match';
+
+  @override
+  String get debugLogFilterAll => 'All';
+
+  @override
+  String get debugLogFilterError => 'Error';
+
+  @override
+  String get debugLogFilterWarn => 'Warn';
+
+  @override
+  String get debugLogFilterPerf => 'Perf';
+
+  @override
+  String get debugLogFilterInfo => 'Info';
+
+  @override
+  String get debugLogEmptyDisabled =>
+      'Debug logging is off.\nEnable it below and reproduce the issue to collect diagnostic logs.';
+
+  @override
+  String get debugLogEmptyNoMatches =>
+      'No log entries match your current filter or search.';
+
+  @override
+  String get debugLogEmptyWaiting =>
+      'Logging is active. Waiting for new entries…\n(Play or swipe videos to capture timing and status logs)';
+
+  @override
+  String get debugLogCopyBtn => 'Copy Logs';
+
+  @override
+  String get debugLogExportBtn => 'Download / Export';
+
+  @override
+  String get debugLogFeedbackBtn => 'Copy Bug Report Template';
+
+  @override
+  String debugLogCopiedSnack(String count) {
+    return 'Copied debug logs ($count entries, secrets redacted)';
+  }
+
+  @override
+  String get debugLogLineCopiedSnack => 'Log entry copied';
+
+  @override
+  String get debugLogFeedbackCopiedSnack =>
+      'Copied report template. Paste it and add issue details.';
+
+  @override
+  String get debugLogExportedSnack => 'Debug log exported to file';
+
+  @override
+  String get debugLogExportFallbackSnack =>
+      'Save canceled — copied logs to clipboard instead';
+
+  @override
+  String get debugLogExportDialogTitle => 'Export Debug Logs';
+
+  @override
+  String get debugLogSwitchTitle => 'Enable Debug Logging';
+
+  @override
+  String debugLogSwitchSubOn(String count) {
+    return 'Local only · $count entries captured';
+  }
+
+  @override
+  String get debugLogSwitchSubOff =>
+      'Off by default · Keeps recent errors in memory only';
+
+  @override
+  String get debugLogMaxLinesTitle => 'Max Log Lines';
+
+  @override
+  String debugLogMaxLinesSub(String current) {
+    return 'Current $current lines (default 5000)';
+  }
+
+  @override
+  String get debugLogMaskPathsTitle => 'Hide Filenames & Paths on Export';
+
+  @override
+  String get debugLogMaskPathsSub =>
+      'Passwords, tokens, and license keys are always redacted';
+
+  @override
+  String get debugLogClearTitle => 'Clear All Logs';
+
+  @override
+  String get debugLogClearSub => 'Deletes both in-memory and local log file';
+
+  @override
+  String get debugLogClearConfirmTitle => 'Clear debug logs?';
+
+  @override
+  String get debugLogClearConfirmBody =>
+      'All saved log entries will be deleted permanently.';
+
+  @override
+  String get debugLogClearedSnack => 'All debug logs cleared';
+
+  @override
+  String get debugLogPrivacyNotice =>
+      'Stored locally only · Never auto-uploaded · Exported only when you tap Copy or Export';
+
+  @override
+  String get debugLogJumpBottomTooltip => 'Jump to latest';
+
+  @override
+  String get debugLogClearTooltip => 'Clear logs';
 }

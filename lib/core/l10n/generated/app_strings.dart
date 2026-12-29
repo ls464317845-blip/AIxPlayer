@@ -8338,6 +8338,234 @@ abstract class AppStrings {
   /// In en, this message translates to:
   /// **'Done: {moved} moved, {skipped} skipped, {failed} failed'**
   String moveToFolderDoneSummary(String moved, String skipped, String failed);
+
+  /// No description provided for @debugLogTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Debug Logs'**
+  String get debugLogTitle;
+
+  /// No description provided for @debugLogEntrySubOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Disabled · Enable only for troubleshooting'**
+  String get debugLogEntrySubOff;
+
+  /// No description provided for @debugLogEntrySubOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Enabled · {count} entries'**
+  String debugLogEntrySubOn(String count);
+
+  /// No description provided for @debugLogSearchHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Search logs…'**
+  String get debugLogSearchHint;
+
+  /// No description provided for @debugLogPrevMatch.
+  ///
+  /// In en, this message translates to:
+  /// **'Previous match'**
+  String get debugLogPrevMatch;
+
+  /// No description provided for @debugLogNextMatch.
+  ///
+  /// In en, this message translates to:
+  /// **'Next match'**
+  String get debugLogNextMatch;
+
+  /// No description provided for @debugLogFilterAll.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get debugLogFilterAll;
+
+  /// No description provided for @debugLogFilterError.
+  ///
+  /// In en, this message translates to:
+  /// **'Error'**
+  String get debugLogFilterError;
+
+  /// No description provided for @debugLogFilterWarn.
+  ///
+  /// In en, this message translates to:
+  /// **'Warn'**
+  String get debugLogFilterWarn;
+
+  /// No description provided for @debugLogFilterPerf.
+  ///
+  /// In en, this message translates to:
+  /// **'Perf'**
+  String get debugLogFilterPerf;
+
+  /// No description provided for @debugLogFilterInfo.
+  ///
+  /// In en, this message translates to:
+  /// **'Info'**
+  String get debugLogFilterInfo;
+
+  /// No description provided for @debugLogEmptyDisabled.
+  ///
+  /// In en, this message translates to:
+  /// **'Debug logging is off.\nEnable it below and reproduce the issue to collect diagnostic logs.'**
+  String get debugLogEmptyDisabled;
+
+  /// No description provided for @debugLogEmptyNoMatches.
+  ///
+  /// In en, this message translates to:
+  /// **'No log entries match your current filter or search.'**
+  String get debugLogEmptyNoMatches;
+
+  /// No description provided for @debugLogEmptyWaiting.
+  ///
+  /// In en, this message translates to:
+  /// **'Logging is active. Waiting for new entries…\n(Play or swipe videos to capture timing and status logs)'**
+  String get debugLogEmptyWaiting;
+
+  /// No description provided for @debugLogCopyBtn.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy Logs'**
+  String get debugLogCopyBtn;
+
+  /// No description provided for @debugLogExportBtn.
+  ///
+  /// In en, this message translates to:
+  /// **'Download / Export'**
+  String get debugLogExportBtn;
+
+  /// No description provided for @debugLogFeedbackBtn.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy Bug Report Template'**
+  String get debugLogFeedbackBtn;
+
+  /// No description provided for @debugLogCopiedSnack.
+  ///
+  /// In en, this message translates to:
+  /// **'Copied debug logs ({count} entries, secrets redacted)'**
+  String debugLogCopiedSnack(String count);
+
+  /// No description provided for @debugLogLineCopiedSnack.
+  ///
+  /// In en, this message translates to:
+  /// **'Log entry copied'**
+  String get debugLogLineCopiedSnack;
+
+  /// No description provided for @debugLogFeedbackCopiedSnack.
+  ///
+  /// In en, this message translates to:
+  /// **'Copied report template. Paste it and add issue details.'**
+  String get debugLogFeedbackCopiedSnack;
+
+  /// No description provided for @debugLogExportedSnack.
+  ///
+  /// In en, this message translates to:
+  /// **'Debug log exported to file'**
+  String get debugLogExportedSnack;
+
+  /// No description provided for @debugLogExportFallbackSnack.
+  ///
+  /// In en, this message translates to:
+  /// **'Save canceled — copied logs to clipboard instead'**
+  String get debugLogExportFallbackSnack;
+
+  /// No description provided for @debugLogExportDialogTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Export Debug Logs'**
+  String get debugLogExportDialogTitle;
+
+  /// No description provided for @debugLogSwitchTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Enable Debug Logging'**
+  String get debugLogSwitchTitle;
+
+  /// No description provided for @debugLogSwitchSubOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Local only · {count} entries captured'**
+  String debugLogSwitchSubOn(String count);
+
+  /// No description provided for @debugLogSwitchSubOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Off by default · Keeps recent errors in memory only'**
+  String get debugLogSwitchSubOff;
+
+  /// No description provided for @debugLogMaxLinesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Max Log Lines'**
+  String get debugLogMaxLinesTitle;
+
+  /// No description provided for @debugLogMaxLinesSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Current {current} lines (default 5000)'**
+  String debugLogMaxLinesSub(String current);
+
+  /// No description provided for @debugLogMaskPathsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Hide Filenames & Paths on Export'**
+  String get debugLogMaskPathsTitle;
+
+  /// No description provided for @debugLogMaskPathsSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Passwords, tokens, and license keys are always redacted'**
+  String get debugLogMaskPathsSub;
+
+  /// No description provided for @debugLogClearTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear All Logs'**
+  String get debugLogClearTitle;
+
+  /// No description provided for @debugLogClearSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Deletes both in-memory and local log file'**
+  String get debugLogClearSub;
+
+  /// No description provided for @debugLogClearConfirmTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear debug logs?'**
+  String get debugLogClearConfirmTitle;
+
+  /// No description provided for @debugLogClearConfirmBody.
+  ///
+  /// In en, this message translates to:
+  /// **'All saved log entries will be deleted permanently.'**
+  String get debugLogClearConfirmBody;
+
+  /// No description provided for @debugLogClearedSnack.
+  ///
+  /// In en, this message translates to:
+  /// **'All debug logs cleared'**
+  String get debugLogClearedSnack;
+
+  /// No description provided for @debugLogPrivacyNotice.
+  ///
+  /// In en, this message translates to:
+  /// **'Stored locally only · Never auto-uploaded · Exported only when you tap Copy or Export'**
+  String get debugLogPrivacyNotice;
+
+  /// No description provided for @debugLogJumpBottomTooltip.
+  ///
+  /// In en, this message translates to:
+  /// **'Jump to latest'**
+  String get debugLogJumpBottomTooltip;
+
+  /// No description provided for @debugLogClearTooltip.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear logs'**
+  String get debugLogClearTooltip;
 }
 
 class _AppStringsDelegate extends LocalizationsDelegate<AppStrings> {

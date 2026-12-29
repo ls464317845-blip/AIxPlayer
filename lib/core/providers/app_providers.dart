@@ -14,6 +14,7 @@ import '../cache/network_video_cache.dart';
 import '../config/pro_features.dart';
 import '../config/pro_license.dart';
 import '../database/database_factory.dart';
+import '../diagnostics/app_debug_logger.dart';
 import '../l10n/app_localizations.dart';
 import '../metadata/hybrid_metadata_service.dart';
 import '../metadata/tmdb_scraper_client.dart';
@@ -845,6 +846,8 @@ class AppPreferences {
     this.verifiedProLicense,
     this.proClockHighWaterSec = 0,
     this.proLicenseClockTampered = false,
+    this.debugLoggingEnabled = false,
+    this.debugLogMaxLines = AppDebugLogger.defaultMaxLines,
   });
 
   final DeleteBehavior deleteBehavior;
@@ -975,6 +978,13 @@ class AppPreferences {
   final bool proLicenseClockTampered;
   final bool welcomeTrustDismissed;
 
+  /// When `true`, [AppDebugLogger] records detailed local logs to memory and
+  /// rotating disk storage for troubleshooting. Defaults to `false`.
+  final bool debugLoggingEnabled;
+
+  /// Maximum number of log entries retained by [AppDebugLogger].
+  final int debugLogMaxLines;
+
   /// Number of browser/stream downloads already started on [date] (defaults to today).
   int downloadsUsedOn([DateTime? date]) {
     final todayKey = formatDailyQuotaDateKey(date ?? DateTime.now());
@@ -1079,6 +1089,8 @@ class AppPreferences {
     bool clearVerifiedProLicense = false,
     int? proClockHighWaterSec,
     bool? proLicenseClockTampered,
+    bool? debugLoggingEnabled,
+    int? debugLogMaxLines,
   }) {
     return AppPreferences(
       deleteBehavior: deleteBehavior ?? this.deleteBehavior,
@@ -1183,6 +1195,8 @@ class AppPreferences {
       proClockHighWaterSec: proClockHighWaterSec ?? this.proClockHighWaterSec,
       proLicenseClockTampered:
           proLicenseClockTampered ?? this.proLicenseClockTampered,
+      debugLoggingEnabled: debugLoggingEnabled ?? this.debugLoggingEnabled,
+      debugLogMaxLines: debugLogMaxLines ?? this.debugLogMaxLines,
     );
   }
 }
@@ -1308,6 +1322,10 @@ Future<AppPreferences> loadPersistedAppPreferences(
         await vault.readAppPref('pro_clock_high_water_sec');
     final savedWelcomeTrustDismissed =
         await vault.readAppPref('welcome_trust_dismissed');
+    final savedDebugLoggingEnabled =
+        await vault.readAppPref('debug_logging_enabled');
+    final savedDebugLogMaxLines =
+        await vault.readAppPref('debug_log_max_lines');
     final loadedHighWater = int.tryParse(savedClockHighWater ?? '') ?? 0;
     final nowSec = DateTime.now().toUtc().millisecondsSinceEpoch ~/ 1000;
     final rawVerifiedLicense = (savedLicenseKey != null &&
@@ -1580,6 +1598,9 @@ Future<AppPreferences> loadPersistedAppPreferences(
       verifiedProLicense: verifiedLicense,
       proClockHighWaterSec: nextHighWater,
       proLicenseClockTampered: clockTampered,
+      debugLoggingEnabled: savedDebugLoggingEnabled == 'true',
+      debugLogMaxLines: int.tryParse(savedDebugLogMaxLines ?? '') ??
+          AppDebugLogger.defaultMaxLines,
     );
   } catch (_) {
     // Safe no-op in headless widget tests without keystore channels.
@@ -2248,6 +2269,21 @@ class AppPreferencesNotifier extends Notifier<AppPreferences> {
   void setLastUpdateCheckAtMs(int epochMs) {
     state = state.copyWith(lastUpdateCheckAtMs: epochMs);
     unawaited(_savePref('last_update_check_at_ms', epochMs.toString()));
+  }
+
+  /// Enables or disables local debug logging and persists the choice.
+  void setDebugLoggingEnabled(bool enabled) {
+    state = state.copyWith(debugLoggingEnabled: enabled);
+    AppDebugLogger.instance.setEnabled(enabled);
+    unawaited(_savePref('debug_logging_enabled', enabled ? 'true' : 'false'));
+  }
+
+  /// Updates maximum retained debug log lines and persists the choice.
+  void setDebugLogMaxLines(int maxLines) {
+    final normalized = maxLines.clamp(100, 20000);
+    state = state.copyWith(debugLogMaxLines: normalized);
+    AppDebugLogger.instance.setMaxLines(normalized);
+    unawaited(_savePref('debug_log_max_lines', normalized.toString()));
   }
 
   void setFeedSourceMode(FeedSourceMode mode) {

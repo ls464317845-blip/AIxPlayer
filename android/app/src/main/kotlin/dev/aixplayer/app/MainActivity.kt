@@ -217,7 +217,9 @@ class MainActivity : FlutterFragmentActivity() {
                                 mapOf(
                                     "version" to versionName,
                                     "buildNumber" to buildNumber,
-                                    "osVersion" to "Android ${Build.VERSION.RELEASE}",
+                                    "osVersion" to "Android ${Build.VERSION.RELEASE} (API ${Build.VERSION.SDK_INT})",
+                                    "deviceModel" to "${Build.MANUFACTURER} ${Build.MODEL}".trim(),
+                                    "abis" to Build.SUPPORTED_ABIS.joinToString(","),
                                 ),
                             )
                         } catch (e: Exception) {

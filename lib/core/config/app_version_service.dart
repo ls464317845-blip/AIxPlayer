@@ -12,6 +12,8 @@ class AppVersionInfo {
     required this.platformLabel,
     required this.osVersion,
     required this.buildMode,
+    this.deviceModel = '',
+    this.abis = '',
   });
 
   final String version;
@@ -19,6 +21,8 @@ class AppVersionInfo {
   final String platformLabel;
   final String osVersion;
   final String buildMode;
+  final String deviceModel;
+  final String abis;
 
   /// Human-friendly version string such as `v0.2.10 (Build 14)`.
   String get displayVersion {
@@ -38,16 +42,23 @@ class AppVersionInfo {
     AppLocalizations? l10n,
   }) {
     final osPart = osVersion.trim().isNotEmpty ? osVersion.trim() : platformLabel;
+    final modelPart = deviceModel.trim();
     if (l10n == null || l10n.isChinese) {
-      return 'AIxPlayer $displayVersion\n'
-          '平台：$osPart\n'
-          '构建：$buildMode\n'
-          '授权：$licenseLabel';
+      return [
+        'AIxPlayer $displayVersion',
+        if (modelPart.isNotEmpty) '设备：$modelPart',
+        '平台：$osPart',
+        '构建：$buildMode',
+        '授权：$licenseLabel',
+      ].join('\n');
     }
-    return 'AIxPlayer $displayVersion\n'
-        'Platform: $osPart\n'
-        'Build: $buildMode\n'
-        'License: $licenseLabel';
+    return [
+      'AIxPlayer $displayVersion',
+      if (modelPart.isNotEmpty) 'Device: $modelPart',
+      'Platform: $osPart',
+      'Build: $buildMode',
+      'License: $licenseLabel',
+    ].join('\n');
   }
 }
 
@@ -105,12 +116,16 @@ Future<AppVersionInfo> loadAppVersionInfo({
       final version = raw['version']?.toString().trim() ?? '';
       final buildNumber = raw['buildNumber']?.toString().trim() ?? '';
       final osVersion = raw['osVersion']?.toString().trim() ?? platformLabel;
+      final deviceModel = raw['deviceModel']?.toString().trim() ?? '';
+      final abis = raw['abis']?.toString().trim() ?? '';
       return AppVersionInfo(
         version: version,
         buildNumber: buildNumber,
         platformLabel: platformLabel,
         osVersion: osVersion,
         buildMode: buildMode,
+        deviceModel: deviceModel,
+        abis: abis,
       );
     }
   } on MissingPluginException {

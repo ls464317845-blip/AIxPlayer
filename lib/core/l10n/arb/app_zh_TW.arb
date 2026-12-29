@@ -3299,5 +3299,63 @@
       "skipped": { "type": "String" },
       "failed": { "type": "String" }
     }
-  }
+  },
+  "debugLogTitle": "除錯日誌",
+  "debugLogEntrySubOff": "已停用 · 僅在排查問題時開啟",
+  "debugLogEntrySubOn": "已啟用 · {count} 筆記錄",
+  "@debugLogEntrySubOn": {
+    "placeholders": {
+      "count": { "type": "String" }
+    }
+  },
+  "debugLogSearchHint": "搜尋日誌內容…",
+  "debugLogPrevMatch": "上一筆符合",
+  "debugLogNextMatch": "下一筆符合",
+  "debugLogFilterAll": "全部",
+  "debugLogFilterError": "錯誤",
+  "debugLogFilterWarn": "警告",
+  "debugLogFilterPerf": "效能",
+  "debugLogFilterInfo": "資訊",
+  "debugLogEmptyDisabled": "除錯日誌已關閉。\n在下方開啟開關後重現卡頓或異常，即可自動採集診斷日誌。",
+  "debugLogEmptyNoMatches": "目前篩選或搜尋條件下沒有符合的日誌。",
+  "debugLogEmptyWaiting": "已開啟記錄，等待新的日誌輸出…\n（切換到影片播放頁面操作即可看到耗時與狀態）",
+  "debugLogCopyBtn": "複製日誌",
+  "debugLogExportBtn": "下載 / 匯出",
+  "debugLogFeedbackBtn": "複製群組回報範本",
+  "debugLogCopiedSnack": "已複製除錯日誌（共 {count} 筆，已自動去識別化）",
+  "@debugLogCopiedSnack": {
+    "placeholders": {
+      "count": { "type": "String" }
+    }
+  },
+  "debugLogLineCopiedSnack": "已複製該筆日誌",
+  "debugLogFeedbackCopiedSnack": "已複製回報範本，貼到群組補上現象即可",
+  "debugLogExportedSnack": "日誌已匯出為檔案",
+  "debugLogExportFallbackSnack": "未選擇儲存位置，已改為複製日誌到剪貼簿",
+  "debugLogExportDialogTitle": "匯出除錯日誌",
+  "debugLogSwitchTitle": "啟用除錯日誌",
+  "debugLogSwitchSubOn": "僅存本機 · 已記錄 {count} 筆",
+  "@debugLogSwitchSubOn": {
+    "placeholders": {
+      "count": { "type": "String" }
+    }
+  },
+  "debugLogSwitchSubOff": "預設關閉零開銷 · 關閉時僅保留最近異常",
+  "debugLogMaxLinesTitle": "最大日誌行數",
+  "debugLogMaxLinesSub": "目前 {current} 行（預設 5000）",
+  "@debugLogMaxLinesSub": {
+    "placeholders": {
+      "current": { "type": "String" }
+    }
+  },
+  "debugLogMaskPathsTitle": "匯出時隱藏檔名與路徑",
+  "debugLogMaskPathsSub": "密碼、Token 與啟用碼始終自動遮罩",
+  "debugLogClearTitle": "清空全部日誌",
+  "debugLogClearSub": "同時清除記憶體與本機日誌檔",
+  "debugLogClearConfirmTitle": "清空除錯日誌？",
+  "debugLogClearConfirmBody": "將刪除目前儲存的全部日誌記錄，此操作無法復原。",
+  "debugLogClearedSnack": "已清空全部除錯日誌",
+  "debugLogPrivacyNotice": "純本機儲存 · 絕不自動上傳 · 僅在你點擊複製或匯出時才會輸出",
+  "debugLogJumpBottomTooltip": "捲動到最新日誌",
+  "debugLogClearTooltip": "清空日誌"
 }

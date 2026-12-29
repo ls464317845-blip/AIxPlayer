@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:media_kit/media_kit.dart';
 import 'package:media_kit_video/media_kit_video.dart';
 
+import '../diagnostics/app_debug_logger.dart';
 import 'video_engine.dart';
 
 /// Resolves the display-oriented video dimensions after applying [rotate]
@@ -307,7 +308,8 @@ class _MediaKitPlayerHandle
     final seq = ++_openTraceSeq;
     _awaitingFreshVideoParams = true;
     _onControllerSurfaceChanged();
-    final sw = kDebugMode ? (Stopwatch()..start()) : null;
+    final traceEnabled = kDebugMode || AppDebugLogger.instance.enabled;
+    final sw = traceEnabled ? (Stopwatch()..start()) : null;
     await _ensureControllerReady();
     if (_disposed || seq != _openTraceSeq) return;
     final wantDiskCache = _shouldUseMpvDiskCache(uri);
@@ -326,7 +328,7 @@ class _MediaKitPlayerHandle
         await _setMpvProperty('aid', 'auto');
       }
     }
-    if (kDebugMode && sw != null) {
+    if (traceEnabled && sw != null) {
       final label = uri.queryParameters['path'] ?? uri.pathSegments.lastOrNull ?? uri.toString();
       StreamSubscription<VideoParams>? sizeSub;
       sizeSub = _player.stream.videoParams.listen((p) {
@@ -351,7 +353,7 @@ class _MediaKitPlayerHandle
       ),
       play: play,
     );
-    if (kDebugMode && sw != null) {
+    if (traceEnabled && sw != null) {
       final label = uri.queryParameters['path'] ?? uri.pathSegments.lastOrNull ?? uri.toString();
       debugPrint(
         '[PerfTrace] open_cmd_done play=$play in ${sw.elapsedMilliseconds}ms ($label)',

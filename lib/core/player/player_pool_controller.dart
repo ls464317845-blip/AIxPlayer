@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter/foundation.dart'
     show TargetPlatform, debugPrint, defaultTargetPlatform, kDebugMode, kIsWeb;
 
+import '../diagnostics/app_debug_logger.dart';
 import '../models/media_item.dart';
 import 'adaptive_stream_policy.dart';
 import 'video_engine.dart';
@@ -167,6 +168,8 @@ class PlayerPoolController {
   }) async {
     if (_disposed || _items.isEmpty) return;
     if (index < 0 || index >= _items.length) return;
+    final traceEnabled = kDebugMode || AppDebugLogger.instance.enabled;
+    final activateSw = traceEnabled ? (Stopwatch()..start()) : null;
     final previousIndex = _activeIndex;
     final movingBackward = previousIndex > index;
     _activeIndex = index;
@@ -244,9 +247,10 @@ class PlayerPoolController {
       final decision = _decisionFor(index);
       final targetSteady = decision?.steadyTuning ?? activeBufferTuning;
       final targetStartup = decision?.startupTuning ?? startupBufferTuning;
-      if (kDebugMode) {
+      if (traceEnabled) {
         debugPrint(
           '[PerfTrace] activate idx=$index preloaded=$wasCached '
+          'in ${activateSw?.elapsedMilliseconds ?? -1}ms '
           'tier=${decision?.tier.name ?? "fixed"} '
           'bps=${((decision?.estimatedThroughputBps ?? 0) / (1024 * 1024)).toStringAsFixed(1)}MB/s '
           'ttfb=${decision?.lastTtfbMs ?? -1}ms '
@@ -557,7 +561,7 @@ class PlayerPoolController {
               ? targetSteady
               : targetStartup)
           : targetPreload;
-      if (kDebugMode) {
+      if (kDebugMode || AppDebugLogger.instance.enabled) {
         debugPrint(
           '[PerfTrace] open_slot idx=$index autoPlay=$autoPlay '
           'buf=${(initialTuning.maxBytes / (1024 * 1024)).toStringAsFixed(0)}MB '

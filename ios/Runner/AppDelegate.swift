@@ -123,6 +123,7 @@ import UIKit
           "version": version,
           "buildNumber": buildNumber,
           "osVersion": "iOS \(UIDevice.current.systemVersion)",
+          "deviceModel": UIDevice.current.model,
         ])
       case "getScreenBrightness":
         DispatchQueue.main.async {

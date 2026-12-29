@@ -5,6 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:media_kit/media_kit.dart';
 
 import 'app.dart';
+import 'core/diagnostics/app_debug_logger.dart';
 import 'core/privacy/credential_vault.dart';
 import 'core/privacy/privacy_guard.dart';
 import 'core/providers/app_providers.dart';
@@ -12,6 +13,7 @@ import 'core/ui/animated_splash_screen.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
+  AppDebugLogger.instance.install();
   runApp(const _BootstrapApp());
 }
 
@@ -41,6 +43,12 @@ class _BootstrapAppState extends State<_BootstrapApp> {
     final prefsFuture = loadPersistedAppPreferences(_vault);
     MediaKit.ensureInitialized();
     final prefs = await prefsFuture;
+    unawaited(
+      AppDebugLogger.instance.configure(
+        enabled: prefs.debugLoggingEnabled,
+        maxLines: prefs.debugLogMaxLines,
+      ),
+    );
     unawaited(PrivacyGuard().setSecureScreen(prefs.secureScreenEnabled));
     if (!mounted) return;
     setState(() => _initialPrefs = prefs);

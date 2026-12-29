@@ -3477,5 +3477,63 @@
       "skipped": { "type": "String" },
       "failed": { "type": "String" }
     }
-  }
+  },
+  "debugLogTitle": "Debug Logs",
+  "debugLogEntrySubOff": "Disabled · Enable only for troubleshooting",
+  "debugLogEntrySubOn": "Enabled · {count} entries",
+  "@debugLogEntrySubOn": {
+    "placeholders": {
+      "count": { "type": "String" }
+    }
+  },
+  "debugLogSearchHint": "Search logs…",
+  "debugLogPrevMatch": "Previous match",
+  "debugLogNextMatch": "Next match",
+  "debugLogFilterAll": "All",
+  "debugLogFilterError": "Error",
+  "debugLogFilterWarn": "Warn",
+  "debugLogFilterPerf": "Perf",
+  "debugLogFilterInfo": "Info",
+  "debugLogEmptyDisabled": "Debug logging is off.\nEnable it below and reproduce the issue to collect diagnostic logs.",
+  "debugLogEmptyNoMatches": "No log entries match your current filter or search.",
+  "debugLogEmptyWaiting": "Logging is active. Waiting for new entries…\n(Play or swipe videos to capture timing and status logs)",
+  "debugLogCopyBtn": "Copy Logs",
+  "debugLogExportBtn": "Download / Export",
+  "debugLogFeedbackBtn": "Copy Bug Report Template",
+  "debugLogCopiedSnack": "Copied debug logs ({count} entries, secrets redacted)",
+  "@debugLogCopiedSnack": {
+    "placeholders": {
+      "count": { "type": "String" }
+    }
+  },
+  "debugLogLineCopiedSnack": "Log entry copied",
+  "debugLogFeedbackCopiedSnack": "Copied report template. Paste it and add issue details.",
+  "debugLogExportedSnack": "Debug log exported to file",
+  "debugLogExportFallbackSnack": "Save canceled — copied logs to clipboard instead",
+  "debugLogExportDialogTitle": "Export Debug Logs",
+  "debugLogSwitchTitle": "Enable Debug Logging",
+  "debugLogSwitchSubOn": "Local only · {count} entries captured",
+  "@debugLogSwitchSubOn": {
+    "placeholders": {
+      "count": { "type": "String" }
+    }
+  },
+  "debugLogSwitchSubOff": "Off by default · Keeps recent errors in memory only",
+  "debugLogMaxLinesTitle": "Max Log Lines",
+  "debugLogMaxLinesSub": "Current {current} lines (default 5000)",
+  "@debugLogMaxLinesSub": {
+    "placeholders": {
+      "current": { "type": "String" }
+    }
+  },
+  "debugLogMaskPathsTitle": "Hide Filenames & Paths on Export",
+  "debugLogMaskPathsSub": "Passwords, tokens, and license keys are always redacted",
+  "debugLogClearTitle": "Clear All Logs",
+  "debugLogClearSub": "Deletes both in-memory and local log file",
+  "debugLogClearConfirmTitle": "Clear debug logs?",
+  "debugLogClearConfirmBody": "All saved log entries will be deleted permanently.",
+  "debugLogClearedSnack": "All debug logs cleared",
+  "debugLogPrivacyNotice": "Stored locally only · Never auto-uploaded · Exported only when you tap Copy or Export",
+  "debugLogJumpBottomTooltip": "Jump to latest",
+  "debugLogClearTooltip": "Clear logs"
 }

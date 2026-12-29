@@ -4715,6 +4715,128 @@ class AppStringsZh extends AppStrings {
   String moveToFolderDoneSummary(String moved, String skipped, String failed) {
     return '移动完成：成功 $moved 个，跳过 $skipped 个，失败 $failed 个';
   }
+
+  @override
+  String get debugLogTitle => '调试日志';
+
+  @override
+  String get debugLogEntrySubOff => '已禁用 · 仅在排查问题时开启';
+
+  @override
+  String debugLogEntrySubOn(String count) {
+    return '已启用 · $count 条记录';
+  }
+
+  @override
+  String get debugLogSearchHint => '搜索日志内容…';
+
+  @override
+  String get debugLogPrevMatch => '上一条匹配';
+
+  @override
+  String get debugLogNextMatch => '下一条匹配';
+
+  @override
+  String get debugLogFilterAll => '全部';
+
+  @override
+  String get debugLogFilterError => '错误';
+
+  @override
+  String get debugLogFilterWarn => '警告';
+
+  @override
+  String get debugLogFilterPerf => '性能';
+
+  @override
+  String get debugLogFilterInfo => '信息';
+
+  @override
+  String get debugLogEmptyDisabled => '调试日志已关闭。\n在下方开启开关后复现卡顿或异常，即可自动采集诊断日志。';
+
+  @override
+  String get debugLogEmptyNoMatches => '当前筛选或搜索条件下没有匹配的日志。';
+
+  @override
+  String get debugLogEmptyWaiting => '已开启记录，等待新的日志输出…\n（切换到视频播放页面操作即可看到耗时与状态）';
+
+  @override
+  String get debugLogCopyBtn => '复制日志';
+
+  @override
+  String get debugLogExportBtn => '下载 / 导出';
+
+  @override
+  String get debugLogFeedbackBtn => '复制群反馈模板';
+
+  @override
+  String debugLogCopiedSnack(String count) {
+    return '已复制调试日志（共 $count 条，已自动脱敏）';
+  }
+
+  @override
+  String get debugLogLineCopiedSnack => '已复制该条日志';
+
+  @override
+  String get debugLogFeedbackCopiedSnack => '已复制反馈模板，粘贴到群里补上现象即可';
+
+  @override
+  String get debugLogExportedSnack => '日志已导出为文件';
+
+  @override
+  String get debugLogExportFallbackSnack => '未选择保存位置，已改为复制日志到剪贴板';
+
+  @override
+  String get debugLogExportDialogTitle => '导出调试日志';
+
+  @override
+  String get debugLogSwitchTitle => '启用调试日志';
+
+  @override
+  String debugLogSwitchSubOn(String count) {
+    return '仅存本机 · 已记录 $count 条';
+  }
+
+  @override
+  String get debugLogSwitchSubOff => '默认关闭零开销 · 关闭时仅保留最近异常';
+
+  @override
+  String get debugLogMaxLinesTitle => '最大日志行数';
+
+  @override
+  String debugLogMaxLinesSub(String current) {
+    return '当前 $current 行（默认 5000）';
+  }
+
+  @override
+  String get debugLogMaskPathsTitle => '导出时隐藏文件名与路径';
+
+  @override
+  String get debugLogMaskPathsSub => '密码、Token 与激活码始终自动脱敏';
+
+  @override
+  String get debugLogClearTitle => '清空全部日志';
+
+  @override
+  String get debugLogClearSub => '同时清除内存与本地日志文件';
+
+  @override
+  String get debugLogClearConfirmTitle => '清空调试日志？';
+
+  @override
+  String get debugLogClearConfirmBody => '将删除当前保存的全部日志记录，此操作不可撤销。';
+
+  @override
+  String get debugLogClearedSnack => '已清空全部调试日志';
+
+  @override
+  String get debugLogPrivacyNotice => '纯本地存储 · 绝不自动上传 · 仅在你点击复制或导出时才会输出';
+
+  @override
+  String get debugLogJumpBottomTooltip => '滚到最新日志';
+
+  @override
+  String get debugLogClearTooltip => '清空日志';
 }
 
 /// The translations for Chinese, as used in Taiwan (`zh_TW`).
@@ -9104,4 +9226,126 @@ class AppStringsZhTw extends AppStringsZh {
   String moveToFolderDoneSummary(String moved, String skipped, String failed) {
     return '移動完成：成功 $moved 部，略過 $skipped 部，失敗 $failed 部';
   }
+
+  @override
+  String get debugLogTitle => '除錯日誌';
+
+  @override
+  String get debugLogEntrySubOff => '已停用 · 僅在排查問題時開啟';
+
+  @override
+  String debugLogEntrySubOn(String count) {
+    return '已啟用 · $count 筆記錄';
+  }
+
+  @override
+  String get debugLogSearchHint => '搜尋日誌內容…';
+
+  @override
+  String get debugLogPrevMatch => '上一筆符合';
+
+  @override
+  String get debugLogNextMatch => '下一筆符合';
+
+  @override
+  String get debugLogFilterAll => '全部';
+
+  @override
+  String get debugLogFilterError => '錯誤';
+
+  @override
+  String get debugLogFilterWarn => '警告';
+
+  @override
+  String get debugLogFilterPerf => '效能';
+
+  @override
+  String get debugLogFilterInfo => '資訊';
+
+  @override
+  String get debugLogEmptyDisabled => '除錯日誌已關閉。\n在下方開啟開關後重現卡頓或異常，即可自動採集診斷日誌。';
+
+  @override
+  String get debugLogEmptyNoMatches => '目前篩選或搜尋條件下沒有符合的日誌。';
+
+  @override
+  String get debugLogEmptyWaiting => '已開啟記錄，等待新的日誌輸出…\n（切換到影片播放頁面操作即可看到耗時與狀態）';
+
+  @override
+  String get debugLogCopyBtn => '複製日誌';
+
+  @override
+  String get debugLogExportBtn => '下載 / 匯出';
+
+  @override
+  String get debugLogFeedbackBtn => '複製群組回報範本';
+
+  @override
+  String debugLogCopiedSnack(String count) {
+    return '已複製除錯日誌（共 $count 筆，已自動去識別化）';
+  }
+
+  @override
+  String get debugLogLineCopiedSnack => '已複製該筆日誌';
+
+  @override
+  String get debugLogFeedbackCopiedSnack => '已複製回報範本，貼到群組補上現象即可';
+
+  @override
+  String get debugLogExportedSnack => '日誌已匯出為檔案';
+
+  @override
+  String get debugLogExportFallbackSnack => '未選擇儲存位置，已改為複製日誌到剪貼簿';
+
+  @override
+  String get debugLogExportDialogTitle => '匯出除錯日誌';
+
+  @override
+  String get debugLogSwitchTitle => '啟用除錯日誌';
+
+  @override
+  String debugLogSwitchSubOn(String count) {
+    return '僅存本機 · 已記錄 $count 筆';
+  }
+
+  @override
+  String get debugLogSwitchSubOff => '預設關閉零開銷 · 關閉時僅保留最近異常';
+
+  @override
+  String get debugLogMaxLinesTitle => '最大日誌行數';
+
+  @override
+  String debugLogMaxLinesSub(String current) {
+    return '目前 $current 行（預設 5000）';
+  }
+
+  @override
+  String get debugLogMaskPathsTitle => '匯出時隱藏檔名與路徑';
+
+  @override
+  String get debugLogMaskPathsSub => '密碼、Token 與啟用碼始終自動遮罩';
+
+  @override
+  String get debugLogClearTitle => '清空全部日誌';
+
+  @override
+  String get debugLogClearSub => '同時清除記憶體與本機日誌檔';
+
+  @override
+  String get debugLogClearConfirmTitle => '清空除錯日誌？';
+
+  @override
+  String get debugLogClearConfirmBody => '將刪除目前儲存的全部日誌記錄，此操作無法復原。';
+
+  @override
+  String get debugLogClearedSnack => '已清空全部除錯日誌';
+
+  @override
+  String get debugLogPrivacyNotice => '純本機儲存 · 絕不自動上傳 · 僅在你點擊複製或匯出時才會輸出';
+
+  @override
+  String get debugLogJumpBottomTooltip => '捲動到最新日誌';
+
+  @override
+  String get debugLogClearTooltip => '清空日誌';
 }
