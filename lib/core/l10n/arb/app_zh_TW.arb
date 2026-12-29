@@ -147,7 +147,7 @@
       }
     }
   },
-  "proPromoBanner": "推廣期限時優惠 ¥4.9（原價 ¥24.9），活動 3 個月後結束，永久有效。",
+  "proPromoBanner": "得益於 AI 時代把研發成本打低，兩檔親民定價：1 年 ¥4.9 · 永久 ¥9.9",
   "proBenefitsTitle": "Pro 專屬權益",
   "proBenefitVaultTitle": "隱私資料夾鎖定隱藏",
   "proBenefitVaultSub": "寫入 .nomedia 僅在 AIxPlayer 內可見，不出現在手機系統相簿",
@@ -164,7 +164,7 @@
   "proPromoSectionTitle": "推廣期買斷優惠",
   "proPromoSectionSub": "現處於推廣階段，活動 3 個月後結束，已購使用者永久有效、免補差價",
   "proPromoTag": "推廣優惠",
-  "proPromoPermanentNote": "永久買斷 · 活動 3 個月後恢復原價 ¥24.9",
+  "proPromoPermanentNote": "真·永久買斷 · 無到期日 · 後續功能持續更新",
   "proPromoOriginalPrice": "原價 ¥24.9",
   "proHowToBuyTitle": "如何取得啟用碼",
   "proHowToBuyStepsZh": "1. 複製下方官方 QQ 群號並申請入群\n2. 聯繫群主取得專屬啟用碼（AIX-...）\n3. 返回 App 貼上啟用碼，離線秒解鎖全部 Pro 功能",
@@ -228,7 +228,7 @@
       }
     }
   },
-  "proFeatureDialogPromo": "推廣期永久買斷優惠：\n· 優惠價 ¥4.9（原價 ¥24.9）\n· 活動 3 個月後結束，恢復原價",
+  "proFeatureDialogPromo": "親民兩檔可選（離線啟用，到期後基礎功能仍永久免費）：\n· 1 年會員 ¥4.9\n· 永久會員 ¥9.9（主推）",
   "proFeatureDialogContactZh": "聯繫取得啟用碼：\nQQ 交流群：{group}",
   "@proFeatureDialogContactZh": {
     "placeholders": {
@@ -262,7 +262,7 @@
       }
     }
   },
-  "proActivatePromoHintZh": "還沒有啟用碼？推廣期永久買斷優惠 ¥4.9（原價 ¥24.9，活動 3 個月後結束），加入官方 QQ 群 {group} 聯繫群主即可取得。",
+  "proActivatePromoHintZh": "還沒有啟用碼？1 年 ¥4.9 / 永久 ¥9.9，點下方前往官方授權商城自動發卡；售後與需求客製可加 QQ 群 {group}。",
   "@proActivatePromoHintZh": {
     "placeholders": {
       "group": {

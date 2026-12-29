@@ -147,7 +147,7 @@
       }
     }
   },
-  "proPromoBanner": "Fair AI-era pricing: 1-Year ¥4.9 · 3-Year ¥9.9 · Lifetime ¥19.9",
+  "proPromoBanner": "Fair AI-era pricing: 1-Year ¥4.9 · Lifetime ¥9.9",
   "proBenefitsTitle": "Pro Benefits",
   "proBenefitVaultTitle": "Hidden Private Folders",
   "proBenefitVaultSub": "Writes .nomedia so folders stay visible only inside AIxPlayer, hidden from system gallery",
@@ -161,7 +161,7 @@
   "proBenefitStatsSub": "Duplicate fingerprint finder, cold large-file cleanup, and daily/weekly/monthly/yearly reports",
   "proBenefitPriorityTitle": "Priority Support & Early Access",
   "proBenefitPrioritySub": "Common feature requests are prioritized, plus early access to new builds",
-  "proPromoSectionTitle": "Simple 3-Tier Pricing",
+  "proPromoSectionTitle": "Simple 2-Tier Pricing",
   "proPromoSectionSub": "Pick your plan, receive an offline key (AIX-...) automatically, and activate with no account required.",
   "proPromoTag": "POPULAR",
   "proPromoPermanentNote": "True lifetime license · Never expires · Future updates included",
@@ -228,7 +228,7 @@
       }
     }
   },
-  "proFeatureDialogPromo": "Fair 3-tier offline pricing (core features stay free forever):\n· 1-Year ¥4.9\n· 3-Year ¥9.9 (Best Value)\n· Lifetime ¥19.9",
+  "proFeatureDialogPromo": "Fair 2-tier offline pricing (core features stay free forever):\n· 1-Year ¥4.9\n· Lifetime ¥9.9 (Best Value)",
   "proFeatureDialogContactZh": "Official QQ Group (support · chat · feedback · custom requests):\n{group}",
   "@proFeatureDialogContactZh": {
     "placeholders": {
@@ -262,7 +262,7 @@
       }
     }
   },
-  "proActivatePromoHintZh": "No key yet? 1-Year ¥4.9 / 3-Year ¥9.9 / Lifetime ¥19.9 — tap below for the authorized store. For support & custom requests, join QQ group {group}.",
+  "proActivatePromoHintZh": "No key yet? 1-Year ¥4.9 / Lifetime ¥9.9 — tap below for the authorized store. For support & custom requests, join QQ group {group}.",
   "@proActivatePromoHintZh": {
     "placeholders": {
       "group": {
@@ -3316,11 +3316,11 @@
   },
   "proClockRollbackWarning": "System clock rollback detected. Term-based Pro access is paused until automatic date & time are restored (lifetime keys are unaffected).",
   "proPlanYear1Title": "1-Year Plan",
-  "proPlanYear1Sub": "Easy start · ¥4.90 / year",
+  "proPlanYear1Sub": "Easy start · 1 full year of Pro",
   "proPlanYear3Title": "3-Year Plan",
-  "proPlanYear3Sub": "Best value · ¥3.30 / year, save ¥4.8",
+  "proPlanYear3Sub": "Legacy plan (discontinued)",
   "proPlanLifetimeTitle": "Lifetime Plan",
-  "proPlanLifetimeSub": "True lifetime · Never expires · Future updates included",
+  "proPlanLifetimeSub": "Just ¥5 more · True lifetime · Future updates included",
   "proPlanRecommendedBadge": "BEST VALUE",
   "proFreeAlwaysAvailableNote": "Free tier includes local/NAS playback, manual tags, 4 themes, and 3 sniffed downloads/day. Core free features remain available forever even after a term plan expires.",
   "proCopiedMallUrl": "Copied store link: {url}",
@@ -3373,7 +3373,7 @@
   "aboutCopyGithubBtn": "Copy GitHub Repository URL",
   "proPasteKeyTooltip": "Paste from clipboard",
   "proActivateBuyCardTitle": "No key yet? View Benefits & Plans",
-  "proActivateBuyCardSubZh": "1-Year ¥4.9 · 3-Year ¥9.9 · Lifetime ¥19.9",
+  "proActivateBuyCardSubZh": "1-Year ¥4.9 · Lifetime ¥9.9",
   "proActivateBuyCardSubIntl": "View Pro benefits & get a license key",
   "proActivateSupportQqLine": "QQ Group {group} (support/custom · tap to copy)",
   "@proActivateSupportQqLine": {
@@ -3392,6 +3392,32 @@
   "@proCopyQqGroupBuyBtn": {
     "placeholders": {
       "group": { "type": "String" }
+    }
+  },
+  "proPlanSelectedDialogTitle": "{plan} ({price})",
+  "@proPlanSelectedDialogTitle": {
+    "placeholders": {
+      "plan": { "type": "String" },
+      "price": { "type": "String" }
+    }
+  },
+  "proPlanSelectedDialogBodyQq": "Offline license keys are issued via our community group. Join official QQ group {group} and message the admin for \"{plan}\". Paste your AIX-... key back here to unlock instantly.",
+  "@proPlanSelectedDialogBodyQq": {
+    "placeholders": {
+      "group": { "type": "String" },
+      "plan": { "type": "String" }
+    }
+  },
+  "proPlanSelectedDialogBodyMall": "Tap below to open the authorized store, choose \"{plan}\", and receive your offline key (AIX-...) automatically.",
+  "@proPlanSelectedDialogBodyMall": {
+    "placeholders": {
+      "plan": { "type": "String" }
+    }
+  },
+  "proPlanSelectedDialogBodyIntl": "Tap below to open the official GitHub repository and open an Issue mentioning \"{plan}\" to request your offline key (AIX-...).",
+  "@proPlanSelectedDialogBodyIntl": {
+    "placeholders": {
+      "plan": { "type": "String" }
     }
   },
   "setNetCachePlaybackSection": "Playback Buffer & Preload",

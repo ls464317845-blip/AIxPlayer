@@ -90,7 +90,7 @@ void main() {
     expect(find.byKey(const Key('settings_check_update_tile')), findsOneWidget);
   });
 
-  testWidgets('ProPurchasePage shows 3-tier pricing and QQ group purchase by default', (tester) async {
+  testWidgets('ProPurchasePage shows 2-tier pricing and QQ group purchase by default', (tester) async {
     await tester.pumpWidget(
       ProviderScope(
         overrides: [
@@ -110,13 +110,13 @@ void main() {
     await tester.pumpAndSettle();
 
     await tester.scrollUntilVisible(
-      find.text('¥19.9'),
+      find.text('¥9.9'),
       300,
       scrollable: find.byType(Scrollable).first,
     );
     expect(find.text('¥4.9'), findsOneWidget);
     expect(find.text('¥9.9'), findsOneWidget);
-    expect(find.text('¥19.9'), findsOneWidget);
+    expect(find.text('¥19.9'), findsNothing);
     await tester.scrollUntilVisible(
       find.byKey(const Key('pro_purchase_copy_qq_button')),
       300,
@@ -125,5 +125,10 @@ void main() {
     expect(find.text('复制 QQ 群号 1080525648 联系购买'), findsOneWidget);
     expect(find.byKey(const Key('pro_purchase_open_mall_button')), findsNothing);
     expect(find.text('https://luhalu.cn/shop/product/30'), findsNothing);
+
+    await tester.tap(find.byKey(const Key('pro_tier_card_lifetime')));
+    await tester.pumpAndSettle();
+    expect(find.byKey(const Key('pro_plan_dialog_copy_qq_button')), findsOneWidget);
+    expect(find.text('永久会员（¥9.9）'), findsOneWidget);
   });
 }

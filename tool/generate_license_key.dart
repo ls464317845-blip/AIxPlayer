@@ -8,13 +8,11 @@ import 'package:cryptography/cryptography.dart';
 /// The private key is stored under `.keys/aixplayer_ed25519_private.json`
 /// (gitignored) and MUST NEVER be committed to the repository.
 ///
-/// Standard 3-tier batch examples (with 15-day stock buffer on term keys):
+/// Standard 2-tier batch examples (with 15-day stock buffer on term keys):
 ///   # 1-Year (¥4.9, 365 + 15 = 380 days)
 ///   dart run tool/generate_license_key.dart --tier year1 --prefix Y1 --start 1 --count 30 --days 380 --note mall-30-b1 --out .keys/batches/y1_b1.txt
-///   # 3-Year (¥9.9, 1095 + 15 = 1110 days)
-///   dart run tool/generate_license_key.dart --tier year3 --prefix Y3 --start 1 --count 30 --days 1110 --note mall-30-b1 --out .keys/batches/y3_b1.txt
-///   # Lifetime (¥19.9, exp = 0)
-///   dart run tool/generate_license_key.dart --tier lifetime --prefix L --start 1 --count 20 --days 0 --note mall-30-b1 --out .keys/batches/life_b1.txt
+///   # Lifetime (¥9.9, exp = 0)
+///   dart run tool/generate_license_key.dart --tier lifetime --prefix L --start 1 --count 30 --days 0 --note mall-30-b1 --out .keys/batches/life_b1.txt
 ///
 /// Other examples:
 ///   dart run tool/generate_license_key.dart --init

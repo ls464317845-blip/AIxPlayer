@@ -9,8 +9,8 @@ import '../../core/providers/app_providers.dart';
 import '../../core/theme/app_themes.dart';
 import '../../core/ui/quick_snackbar.dart';
 
-/// Dedicated overview page showing AIxPlayer Pro advantages, 3-tier pricing
-/// (1-Year / 3-Year / Lifetime), and how to obtain an offline license key
+/// Dedicated overview page showing AIxPlayer Pro advantages, 2-tier pricing
+/// (1-Year / Lifetime), and how to obtain an offline license key
 /// (authorized storefront for Chinese locales, GitHub Issues for other locales).
 class ProPurchasePage extends ConsumerWidget {
   const ProPurchasePage({super.key});
@@ -183,7 +183,7 @@ class ProPurchasePage extends ConsumerWidget {
           ),
           const SizedBox(height: 16),
 
-          // 3-Tier Pricing
+          // 2-Tier Pricing
           Container(
             padding: const EdgeInsets.all(16),
             decoration: BoxDecoration(
@@ -208,25 +208,30 @@ class ProPurchasePage extends ConsumerWidget {
                 ),
                 const SizedBox(height: 12),
                 _PricingTierCard(
+                  key: const Key('pro_tier_card_year1'),
                   title: s.proPlanYear1Title,
                   subtitle: s.proPlanYear1Sub,
                   price: '¥4.9',
                   highlighted: false,
+                  onTap: () => _showPlanPurchaseGuideDialog(
+                    context,
+                    planTitle: s.proPlanYear1Title,
+                    price: '¥4.9',
+                  ),
                 ),
                 const SizedBox(height: 10),
                 _PricingTierCard(
-                  title: s.proPlanYear3Title,
-                  subtitle: s.proPlanYear3Sub,
+                  key: const Key('pro_tier_card_lifetime'),
+                  title: s.proPlanLifetimeTitle,
+                  subtitle: s.proPlanLifetimeSub,
                   price: '¥9.9',
                   badge: s.proPlanRecommendedBadge,
                   highlighted: true,
-                ),
-                const SizedBox(height: 10),
-                _PricingTierCard(
-                  title: s.proPlanLifetimeTitle,
-                  subtitle: s.proPlanLifetimeSub,
-                  price: '¥19.9',
-                  highlighted: false,
+                  onTap: () => _showPlanPurchaseGuideDialog(
+                    context,
+                    planTitle: s.proPlanLifetimeTitle,
+                    price: '¥9.9',
+                  ),
                 ),
                 const SizedBox(height: 12),
                 Text(
@@ -305,7 +310,13 @@ class ProPurchasePage extends ConsumerWidget {
                         );
                       },
                       icon: const Icon(Icons.copy_rounded, size: 18),
-                      label: Text(s.proCopyQqGroupBuyBtn(kCommunityQqGroup)),
+                      label: FittedBox(
+                        fit: BoxFit.scaleDown,
+                        child: Text(
+                          s.proCopyQqGroupBuyBtn(kCommunityQqGroup),
+                          maxLines: 1,
+                        ),
+                      ),
                     ),
                   )
                 else
@@ -400,12 +411,98 @@ class ProPurchasePage extends ConsumerWidget {
   }
 }
 
+Future<void> _showPlanPurchaseGuideDialog(
+  BuildContext context, {
+  required String planTitle,
+  required String price,
+}) {
+  return showDialog<void>(
+    context: context,
+    builder: (ctx) {
+      final l10n = AppLocalizations.of(ctx);
+      final s = l10n.s;
+      final isChinese = l10n.isChinese;
+      final bodyText = isChinese
+          ? (hasStorePurchaseLink
+              ? s.proPlanSelectedDialogBodyMall(planTitle)
+              : s.proPlanSelectedDialogBodyQq(kCommunityQqGroup, planTitle))
+          : s.proPlanSelectedDialogBodyIntl(planTitle);
+
+      return AlertDialog(
+        title: Row(
+          children: [
+            const Icon(Icons.workspace_premium_rounded, color: Colors.amber),
+            const SizedBox(width: 8),
+            Expanded(
+              child: Text(
+                s.proPlanSelectedDialogTitle(planTitle, price),
+              ),
+            ),
+          ],
+        ),
+        content: Text(
+          bodyText,
+          style: const TextStyle(fontSize: 13.5, height: 1.55),
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.of(ctx).pop(),
+            child: Text(s.commonCancel),
+          ),
+          if (isChinese && !hasStorePurchaseLink)
+            FilledButton.icon(
+              key: const Key('pro_plan_dialog_copy_qq_button'),
+              onPressed: () {
+                Clipboard.setData(
+                  const ClipboardData(text: kCommunityQqGroup),
+                );
+                Navigator.of(ctx).pop();
+                showQuickFeedbackSnackBar(
+                  ScaffoldMessenger.of(context),
+                  message: s.proCopiedQqGroupGuide(kCommunityQqGroup),
+                );
+              },
+              icon: const Icon(Icons.copy_rounded, size: 17),
+              label: Text(s.proCopyQqGroupBuyBtn(kCommunityQqGroup)),
+            )
+          else
+            FilledButton.icon(
+              key: const Key('pro_plan_dialog_open_url_button'),
+              onPressed: () async {
+                final url = isChinese
+                    ? kMallProductUrl.trim()
+                    : kGithubLicenseContactUrl;
+                Navigator.of(ctx).pop();
+                final opened = await openExternalUpdateUrl(url);
+                if (opened || !context.mounted) return;
+                await Clipboard.setData(ClipboardData(text: url));
+                if (!context.mounted) return;
+                showQuickFeedbackSnackBar(
+                  ScaffoldMessenger.of(context),
+                  message: isChinese
+                      ? s.proCopiedMallUrlGuide
+                      : s.proCopiedGithubGuide(kGithubLicenseContactUrl),
+                );
+              },
+              icon: const Icon(Icons.open_in_new_rounded, size: 17),
+              label: Text(
+                isChinese ? s.proOpenMallBuyBtn : s.proOpenGithubBtn,
+              ),
+            ),
+        ],
+      );
+    },
+  );
+}
+
 class _PricingTierCard extends StatelessWidget {
   const _PricingTierCard({
+    super.key,
     required this.title,
     required this.subtitle,
     required this.price,
     required this.highlighted,
+    required this.onTap,
     this.badge,
   });
 
@@ -413,85 +510,100 @@ class _PricingTierCard extends StatelessWidget {
   final String subtitle;
   final String price;
   final bool highlighted;
+  final VoidCallback onTap;
   final String? badge;
 
   @override
   Widget build(BuildContext context) {
     final tokens = AppThemeTokens.of(context);
     final accentColor = highlighted ? Colors.amber : tokens.hairlineSeparator;
-    return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
-      decoration: BoxDecoration(
-        color: highlighted
-            ? Colors.amber.withValues(alpha: 0.12)
-            : tokens.secondaryFill.withValues(alpha: 0.55),
-        borderRadius: BorderRadius.circular(14),
-        border: Border.all(
+    final radius = BorderRadius.circular(14);
+    return Material(
+      color: highlighted
+          ? Colors.amber.withValues(alpha: 0.12)
+          : tokens.secondaryFill.withValues(alpha: 0.55),
+      shape: RoundedRectangleBorder(
+        borderRadius: radius,
+        side: BorderSide(
           color: highlighted
               ? Colors.amber.withValues(alpha: 0.65)
               : accentColor,
           width: highlighted ? 1.2 : 0.7,
         ),
       ),
-      child: Row(
-        children: [
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Wrap(
-                  spacing: 8,
-                  runSpacing: 4,
-                  crossAxisAlignment: WrapCrossAlignment.center,
+      clipBehavior: Clip.antiAlias,
+      child: InkWell(
+        borderRadius: radius,
+        onTap: onTap,
+        child: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
+          child: Row(
+            children: [
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text(
-                      title,
-                      style: const TextStyle(
-                        fontSize: 14.5,
-                        fontWeight: FontWeight.w700,
-                      ),
-                    ),
-                    if (badge != null)
-                      Container(
-                        padding: const EdgeInsets.symmetric(
-                          horizontal: 7,
-                          vertical: 1.5,
-                        ),
-                        decoration: BoxDecoration(
-                          color: Colors.amber.withValues(alpha: 0.24),
-                          borderRadius: BorderRadius.circular(6),
-                        ),
-                        child: Text(
-                          badge!,
+                    Wrap(
+                      spacing: 8,
+                      runSpacing: 4,
+                      crossAxisAlignment: WrapCrossAlignment.center,
+                      children: [
+                        Text(
+                          title,
                           style: const TextStyle(
-                            fontSize: 10.5,
+                            fontSize: 14.5,
                             fontWeight: FontWeight.w700,
-                            color: Colors.amber,
                           ),
                         ),
-                      ),
+                        if (badge != null)
+                          Container(
+                            padding: const EdgeInsets.symmetric(
+                              horizontal: 7,
+                              vertical: 1.5,
+                            ),
+                            decoration: BoxDecoration(
+                              color: Colors.amber.withValues(alpha: 0.24),
+                              borderRadius: BorderRadius.circular(6),
+                            ),
+                            child: Text(
+                              badge!,
+                              style: const TextStyle(
+                                fontSize: 10.5,
+                                fontWeight: FontWeight.w700,
+                                color: Colors.amber,
+                              ),
+                            ),
+                          ),
+                      ],
+                    ),
+                    const SizedBox(height: 4),
+                    Text(
+                      subtitle,
+                      style: TextStyle(fontSize: 12, color: tokens.mutedText),
+                    ),
                   ],
                 ),
-                const SizedBox(height: 4),
-                Text(
-                  subtitle,
-                  style: TextStyle(fontSize: 12, color: tokens.mutedText),
+              ),
+              const SizedBox(width: 10),
+              Text(
+                price,
+                style: TextStyle(
+                  fontSize: 22,
+                  fontWeight: FontWeight.w800,
+                  color: highlighted
+                      ? Colors.amber
+                      : Theme.of(context).colorScheme.onSurface,
                 ),
-              ],
-            ),
+              ),
+              const SizedBox(width: 2),
+              Icon(
+                Icons.chevron_right_rounded,
+                size: 18,
+                color: highlighted ? Colors.amber : tokens.mutedText,
+              ),
+            ],
           ),
-          const SizedBox(width: 12),
-          Text(
-            price,
-            style: TextStyle(
-              fontSize: 22,
-              fontWeight: FontWeight.w800,
-              color: highlighted
-                  ? Colors.amber
-                  : Theme.of(context).colorScheme.onSurface,
-            ),
-          ),
-        ],
+        ),
       ),
     );
   }

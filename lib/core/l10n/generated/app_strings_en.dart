@@ -384,7 +384,7 @@ class AppStringsEn extends AppStrings {
 
   @override
   String get proPromoBanner =>
-      'Fair AI-era pricing: 1-Year ¥4.9 · 3-Year ¥9.9 · Lifetime ¥19.9';
+      'Fair AI-era pricing: 1-Year ¥4.9 · Lifetime ¥9.9';
 
   @override
   String get proBenefitsTitle => 'Pro Benefits';
@@ -432,7 +432,7 @@ class AppStringsEn extends AppStrings {
       'Common feature requests are prioritized, plus early access to new builds';
 
   @override
-  String get proPromoSectionTitle => 'Simple 3-Tier Pricing';
+  String get proPromoSectionTitle => 'Simple 2-Tier Pricing';
 
   @override
   String get proPromoSectionSub =>
@@ -505,7 +505,7 @@ class AppStringsEn extends AppStrings {
 
   @override
   String get proFeatureDialogPromo =>
-      'Fair 3-tier offline pricing (core features stay free forever):\n· 1-Year ¥4.9\n· 3-Year ¥9.9 (Best Value)\n· Lifetime ¥19.9';
+      'Fair 2-tier offline pricing (core features stay free forever):\n· 1-Year ¥4.9\n· Lifetime ¥9.9 (Best Value)';
 
   @override
   String proFeatureDialogContactZh(String group) {
@@ -545,7 +545,7 @@ class AppStringsEn extends AppStrings {
 
   @override
   String proActivatePromoHintZh(String group) {
-    return 'No key yet? 1-Year ¥4.9 / 3-Year ¥9.9 / Lifetime ¥19.9 — tap below for the authorized store. For support & custom requests, join QQ group $group.';
+    return 'No key yet? 1-Year ¥4.9 / Lifetime ¥9.9 — tap below for the authorized store. For support & custom requests, join QQ group $group.';
   }
 
   @override
@@ -4538,20 +4538,20 @@ class AppStringsEn extends AppStrings {
   String get proPlanYear1Title => '1-Year Plan';
 
   @override
-  String get proPlanYear1Sub => 'Easy start · ¥4.90 / year';
+  String get proPlanYear1Sub => 'Easy start · 1 full year of Pro';
 
   @override
   String get proPlanYear3Title => '3-Year Plan';
 
   @override
-  String get proPlanYear3Sub => 'Best value · ¥3.30 / year, save ¥4.8';
+  String get proPlanYear3Sub => 'Legacy plan (discontinued)';
 
   @override
   String get proPlanLifetimeTitle => 'Lifetime Plan';
 
   @override
   String get proPlanLifetimeSub =>
-      'True lifetime · Never expires · Future updates included';
+      'Just ¥5 more · True lifetime · Future updates included';
 
   @override
   String get proPlanRecommendedBadge => 'BEST VALUE';
@@ -4684,8 +4684,7 @@ class AppStringsEn extends AppStrings {
   String get proActivateBuyCardTitle => 'No key yet? View Benefits & Plans';
 
   @override
-  String get proActivateBuyCardSubZh =>
-      '1-Year ¥4.9 · 3-Year ¥9.9 · Lifetime ¥19.9';
+  String get proActivateBuyCardSubZh => '1-Year ¥4.9 · Lifetime ¥9.9';
 
   @override
   String get proActivateBuyCardSubIntl =>
@@ -4708,6 +4707,26 @@ class AppStringsEn extends AppStrings {
   @override
   String proCopyQqGroupBuyBtn(String group) {
     return 'Copy QQ Group $group to Buy';
+  }
+
+  @override
+  String proPlanSelectedDialogTitle(String plan, String price) {
+    return '$plan ($price)';
+  }
+
+  @override
+  String proPlanSelectedDialogBodyQq(String group, String plan) {
+    return 'Offline license keys are issued via our community group. Join official QQ group $group and message the admin for \"$plan\". Paste your AIX-... key back here to unlock instantly.';
+  }
+
+  @override
+  String proPlanSelectedDialogBodyMall(String plan) {
+    return 'Tap below to open the authorized store, choose \"$plan\", and receive your offline key (AIX-...) automatically.';
+  }
+
+  @override
+  String proPlanSelectedDialogBodyIntl(String plan) {
+    return 'Tap below to open the official GitHub repository and open an Issue mentioning \"$plan\" to request your offline key (AIX-...).';
   }
 
   @override

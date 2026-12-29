@@ -375,8 +375,7 @@ class AppStringsZh extends AppStrings {
   }
 
   @override
-  String get proPromoBanner =>
-      '得益于 AI 时代把研发成本打低，三档亲民定价：1 年 ¥4.9 · 3 年 ¥9.9 · 永久 ¥19.9';
+  String get proPromoBanner => '得益于 AI 时代把研发成本打低，两档亲民定价：1 年 ¥4.9 · 永久 ¥9.9';
 
   @override
   String get proBenefitsTitle => 'Pro 专属权益';
@@ -419,7 +418,7 @@ class AppStringsZh extends AppStrings {
   String get proBenefitPrioritySub => '合理共性需求优先排期评估，新版本功能第一时间体验';
 
   @override
-  String get proPromoSectionTitle => '三档亲民定价';
+  String get proPromoSectionTitle => '两档亲民定价';
 
   @override
   String get proPromoSectionSub => '按需选择，付款后自动发放离线激活码（AIX-...），无需注册登录';
@@ -490,7 +489,7 @@ class AppStringsZh extends AppStrings {
 
   @override
   String get proFeatureDialogPromo =>
-      '亲民三档可选（离线激活，到期后基础功能仍永久免费）：\n· 1 年会员 ¥4.9\n· 3 年会员 ¥9.9（主推）\n· 永久会员 ¥19.9';
+      '亲民两档可选（离线激活，到期后基础功能仍永久免费）：\n· 1 年会员 ¥4.9\n· 永久会员 ¥9.9（主推）';
 
   @override
   String proFeatureDialogContactZh(String group) {
@@ -527,7 +526,7 @@ class AppStringsZh extends AppStrings {
 
   @override
   String proActivatePromoHintZh(String group) {
-    return '还没有激活码？1 年 ¥4.9 / 3 年 ¥9.9 / 永久 ¥19.9，点下方前往官方授权商城自动发卡；售后与需求定制可加 QQ 群 $group。';
+    return '还没有激活码？1 年 ¥4.9 / 永久 ¥9.9，点下方前往官方授权商城自动发卡；售后与需求定制可加 QQ 群 $group。';
   }
 
   @override
@@ -4403,19 +4402,19 @@ class AppStringsZh extends AppStrings {
   String get proPlanYear1Title => '1 年会员';
 
   @override
-  String get proPlanYear1Sub => '适合轻量体验 · 折合 ¥4.90 / 年';
+  String get proPlanYear1Sub => '适合轻量体验 · 一年全功能畅享';
 
   @override
   String get proPlanYear3Title => '3 年会员';
 
   @override
-  String get proPlanYear3Sub => '性价比主力 · 折合 ¥3.30 / 年，立省 ¥4.8';
+  String get proPlanYear3Sub => '历史档位（已停售）';
 
   @override
   String get proPlanLifetimeTitle => '永久会员';
 
   @override
-  String get proPlanLifetimeSub => '真·永久买断 · 无到期日 · 后续功能持续更新';
+  String get proPlanLifetimeSub => '仅比 1 年多 ¥5 · 真·永久买断 · 后续功能持续更新';
 
   @override
   String get proPlanRecommendedBadge => '主推';
@@ -4543,7 +4542,7 @@ class AppStringsZh extends AppStrings {
   String get proActivateBuyCardTitle => '还没有激活码？查看权益与购买';
 
   @override
-  String get proActivateBuyCardSubZh => '1 年 ¥4.9 · 3 年 ¥9.9 · 永久 ¥19.9';
+  String get proActivateBuyCardSubZh => '1 年 ¥4.9 · 永久 ¥9.9';
 
   @override
   String get proActivateBuyCardSubIntl =>
@@ -4566,6 +4565,26 @@ class AppStringsZh extends AppStrings {
   @override
   String proCopyQqGroupBuyBtn(String group) {
     return '复制 QQ 群号 $group 联系购买';
+  }
+
+  @override
+  String proPlanSelectedDialogTitle(String plan, String price) {
+    return '$plan（$price）';
+  }
+
+  @override
+  String proPlanSelectedDialogBodyQq(String group, String plan) {
+    return '当前采用离线激活码方式发放，请加入官方 QQ 群 $group 联系群主，备注「$plan」即可购买。获取激活码（AIX-...）后返回本页粘贴即可秒解锁。';
+  }
+
+  @override
+  String proPlanSelectedDialogBodyMall(String plan) {
+    return '点击下方前往官方授权商城，选择「$plan」付款后即可自动获取专属离线激活码（AIX-...）。';
+  }
+
+  @override
+  String proPlanSelectedDialogBodyIntl(String plan) {
+    return '请点击下方访问官方 GitHub 仓库提交 Issue，备注「$plan」即可联系作者申请离线激活码（AIX-...）。';
   }
 
   @override
@@ -5060,7 +5079,7 @@ class AppStringsZhTw extends AppStringsZh {
   }
 
   @override
-  String get proPromoBanner => '推廣期限時優惠 ¥4.9（原價 ¥24.9），活動 3 個月後結束，永久有效。';
+  String get proPromoBanner => '得益於 AI 時代把研發成本打低，兩檔親民定價：1 年 ¥4.9 · 永久 ¥9.9';
 
   @override
   String get proBenefitsTitle => 'Pro 專屬權益';
@@ -5112,7 +5131,7 @@ class AppStringsZhTw extends AppStringsZh {
   String get proPromoTag => '推廣優惠';
 
   @override
-  String get proPromoPermanentNote => '永久買斷 · 活動 3 個月後恢復原價 ¥24.9';
+  String get proPromoPermanentNote => '真·永久買斷 · 無到期日 · 後續功能持續更新';
 
   @override
   String get proPromoOriginalPrice => '原價 ¥24.9';
@@ -5174,7 +5193,7 @@ class AppStringsZhTw extends AppStringsZh {
 
   @override
   String get proFeatureDialogPromo =>
-      '推廣期永久買斷優惠：\n· 優惠價 ¥4.9（原價 ¥24.9）\n· 活動 3 個月後結束，恢復原價';
+      '親民兩檔可選（離線啟用，到期後基礎功能仍永久免費）：\n· 1 年會員 ¥4.9\n· 永久會員 ¥9.9（主推）';
 
   @override
   String proFeatureDialogContactZh(String group) {
@@ -5211,7 +5230,7 @@ class AppStringsZhTw extends AppStringsZh {
 
   @override
   String proActivatePromoHintZh(String group) {
-    return '還沒有啟用碼？推廣期永久買斷優惠 ¥4.9（原價 ¥24.9，活動 3 個月後結束），加入官方 QQ 群 $group 聯繫群主即可取得。';
+    return '還沒有啟用碼？1 年 ¥4.9 / 永久 ¥9.9，點下方前往官方授權商城自動發卡；售後與需求客製可加 QQ 群 $group。';
   }
 
   @override

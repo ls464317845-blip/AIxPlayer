@@ -856,7 +856,7 @@ abstract class AppStrings {
   /// No description provided for @proPromoBanner.
   ///
   /// In en, this message translates to:
-  /// **'Fair AI-era pricing: 1-Year ¥4.9 · 3-Year ¥9.9 · Lifetime ¥19.9'**
+  /// **'Fair AI-era pricing: 1-Year ¥4.9 · Lifetime ¥9.9'**
   String get proPromoBanner;
 
   /// No description provided for @proBenefitsTitle.
@@ -940,7 +940,7 @@ abstract class AppStrings {
   /// No description provided for @proPromoSectionTitle.
   ///
   /// In en, this message translates to:
-  /// **'Simple 3-Tier Pricing'**
+  /// **'Simple 2-Tier Pricing'**
   String get proPromoSectionTitle;
 
   /// No description provided for @proPromoSectionSub.
@@ -1048,7 +1048,7 @@ abstract class AppStrings {
   /// No description provided for @proFeatureDialogPromo.
   ///
   /// In en, this message translates to:
-  /// **'Fair 3-tier offline pricing (core features stay free forever):\n· 1-Year ¥4.9\n· 3-Year ¥9.9 (Best Value)\n· Lifetime ¥19.9'**
+  /// **'Fair 2-tier offline pricing (core features stay free forever):\n· 1-Year ¥4.9\n· Lifetime ¥9.9 (Best Value)'**
   String get proFeatureDialogPromo;
 
   /// No description provided for @proFeatureDialogContactZh.
@@ -1108,7 +1108,7 @@ abstract class AppStrings {
   /// No description provided for @proActivatePromoHintZh.
   ///
   /// In en, this message translates to:
-  /// **'No key yet? 1-Year ¥4.9 / 3-Year ¥9.9 / Lifetime ¥19.9 — tap below for the authorized store. For support & custom requests, join QQ group {group}.'**
+  /// **'No key yet? 1-Year ¥4.9 / Lifetime ¥9.9 — tap below for the authorized store. For support & custom requests, join QQ group {group}.'**
   String proActivatePromoHintZh(String group);
 
   /// No description provided for @proActivatePromoHintIntl.
@@ -7790,7 +7790,7 @@ abstract class AppStrings {
   /// No description provided for @proPlanYear1Sub.
   ///
   /// In en, this message translates to:
-  /// **'Easy start · ¥4.90 / year'**
+  /// **'Easy start · 1 full year of Pro'**
   String get proPlanYear1Sub;
 
   /// No description provided for @proPlanYear3Title.
@@ -7802,7 +7802,7 @@ abstract class AppStrings {
   /// No description provided for @proPlanYear3Sub.
   ///
   /// In en, this message translates to:
-  /// **'Best value · ¥3.30 / year, save ¥4.8'**
+  /// **'Legacy plan (discontinued)'**
   String get proPlanYear3Sub;
 
   /// No description provided for @proPlanLifetimeTitle.
@@ -7814,7 +7814,7 @@ abstract class AppStrings {
   /// No description provided for @proPlanLifetimeSub.
   ///
   /// In en, this message translates to:
-  /// **'True lifetime · Never expires · Future updates included'**
+  /// **'Just ¥5 more · True lifetime · Future updates included'**
   String get proPlanLifetimeSub;
 
   /// No description provided for @proPlanRecommendedBadge.
@@ -8042,7 +8042,7 @@ abstract class AppStrings {
   /// No description provided for @proActivateBuyCardSubZh.
   ///
   /// In en, this message translates to:
-  /// **'1-Year ¥4.9 · 3-Year ¥9.9 · Lifetime ¥19.9'**
+  /// **'1-Year ¥4.9 · Lifetime ¥9.9'**
   String get proActivateBuyCardSubZh;
 
   /// No description provided for @proActivateBuyCardSubIntl.
@@ -8074,6 +8074,30 @@ abstract class AppStrings {
   /// In en, this message translates to:
   /// **'Copy QQ Group {group} to Buy'**
   String proCopyQqGroupBuyBtn(String group);
+
+  /// No description provided for @proPlanSelectedDialogTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'{plan} ({price})'**
+  String proPlanSelectedDialogTitle(String plan, String price);
+
+  /// No description provided for @proPlanSelectedDialogBodyQq.
+  ///
+  /// In en, this message translates to:
+  /// **'Offline license keys are issued via our community group. Join official QQ group {group} and message the admin for \"{plan}\". Paste your AIX-... key back here to unlock instantly.'**
+  String proPlanSelectedDialogBodyQq(String group, String plan);
+
+  /// No description provided for @proPlanSelectedDialogBodyMall.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap below to open the authorized store, choose \"{plan}\", and receive your offline key (AIX-...) automatically.'**
+  String proPlanSelectedDialogBodyMall(String plan);
+
+  /// No description provided for @proPlanSelectedDialogBodyIntl.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap below to open the official GitHub repository and open an Issue mentioning \"{plan}\" to request your offline key (AIX-...).'**
+  String proPlanSelectedDialogBodyIntl(String plan);
 
   /// No description provided for @setNetCachePlaybackSection.
   ///

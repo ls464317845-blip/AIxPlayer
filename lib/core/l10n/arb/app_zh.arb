@@ -147,7 +147,7 @@
       }
     }
   },
-  "proPromoBanner": "得益于 AI 时代把研发成本打低，三档亲民定价：1 年 ¥4.9 · 3 年 ¥9.9 · 永久 ¥19.9",
+  "proPromoBanner": "得益于 AI 时代把研发成本打低，两档亲民定价：1 年 ¥4.9 · 永久 ¥9.9",
   "proBenefitsTitle": "Pro 专属权益",
   "proBenefitVaultTitle": "隐私文件夹锁定隐藏",
   "proBenefitVaultSub": "写入 .nomedia 仅在 AIxPlayer 内可见，不出现在手机系统相册",
@@ -161,7 +161,7 @@
   "proBenefitStatsSub": "重复视频指纹查重、冷门大文件清理及日/周/月/年观影统计报告",
   "proBenefitPriorityTitle": "优先需求通道与抢先内测",
   "proBenefitPrioritySub": "合理共性需求优先排期评估，新版本功能第一时间体验",
-  "proPromoSectionTitle": "三档亲民定价",
+  "proPromoSectionTitle": "两档亲民定价",
   "proPromoSectionSub": "按需选择，付款后自动发放离线激活码（AIX-...），无需注册登录",
   "proPromoTag": "推荐",
   "proPromoPermanentNote": "真·永久买断 · 无到期日 · 后续功能持续更新",
@@ -228,7 +228,7 @@
       }
     }
   },
-  "proFeatureDialogPromo": "亲民三档可选（离线激活，到期后基础功能仍永久免费）：\n· 1 年会员 ¥4.9\n· 3 年会员 ¥9.9（主推）\n· 永久会员 ¥19.9",
+  "proFeatureDialogPromo": "亲民两档可选（离线激活，到期后基础功能仍永久免费）：\n· 1 年会员 ¥4.9\n· 永久会员 ¥9.9（主推）",
   "proFeatureDialogContactZh": "官方 QQ 群（售后 · 交流 · 反馈问题 · 定制需求）：\n{group}",
   "@proFeatureDialogContactZh": {
     "placeholders": {
@@ -262,7 +262,7 @@
       }
     }
   },
-  "proActivatePromoHintZh": "还没有激活码？1 年 ¥4.9 / 3 年 ¥9.9 / 永久 ¥19.9，点下方前往官方授权商城自动发卡；售后与需求定制可加 QQ 群 {group}。",
+  "proActivatePromoHintZh": "还没有激活码？1 年 ¥4.9 / 永久 ¥9.9，点下方前往官方授权商城自动发卡；售后与需求定制可加 QQ 群 {group}。",
   "@proActivatePromoHintZh": {
     "placeholders": {
       "group": {
@@ -3316,11 +3316,11 @@
   },
   "proClockRollbackWarning": "检测到设备系统时间被回调，期限会员已暂时挂起。请恢复系统自动日期和时间后重试（永久会员不受影响）。",
   "proPlanYear1Title": "1 年会员",
-  "proPlanYear1Sub": "适合轻量体验 · 折合 ¥4.90 / 年",
+  "proPlanYear1Sub": "适合轻量体验 · 一年全功能畅享",
   "proPlanYear3Title": "3 年会员",
-  "proPlanYear3Sub": "性价比主力 · 折合 ¥3.30 / 年，立省 ¥4.8",
+  "proPlanYear3Sub": "历史档位（已停售）",
   "proPlanLifetimeTitle": "永久会员",
-  "proPlanLifetimeSub": "真·永久买断 · 无到期日 · 后续功能持续更新",
+  "proPlanLifetimeSub": "仅比 1 年多 ¥5 · 真·永久买断 · 后续功能持续更新",
   "proPlanRecommendedBadge": "主推",
   "proFreeAlwaysAvailableNote": "免费版已涵盖本地/NAS 播放、手动标签、4 套主题与每日 3 次嗅探下载；期限 Pro 到期后，基础免费功能永远可用。",
   "proCopiedMallUrl": "已复制商城链接：{url}",
@@ -3373,7 +3373,7 @@
   "aboutCopyGithubBtn": "复制 GitHub 开源仓库地址",
   "proPasteKeyTooltip": "从剪贴板粘贴",
   "proActivateBuyCardTitle": "还没有激活码？查看权益与购买",
-  "proActivateBuyCardSubZh": "1 年 ¥4.9 · 3 年 ¥9.9 · 永久 ¥19.9",
+  "proActivateBuyCardSubZh": "1 年 ¥4.9 · 永久 ¥9.9",
   "proActivateBuyCardSubIntl": "View Pro benefits & get a license key",
   "proActivateSupportQqLine": "QQ 群 {group}（售后/定制 · 点复制）",
   "@proActivateSupportQqLine": {
@@ -3392,6 +3392,32 @@
   "@proCopyQqGroupBuyBtn": {
     "placeholders": {
       "group": { "type": "String" }
+    }
+  },
+  "proPlanSelectedDialogTitle": "{plan}（{price}）",
+  "@proPlanSelectedDialogTitle": {
+    "placeholders": {
+      "plan": { "type": "String" },
+      "price": { "type": "String" }
+    }
+  },
+  "proPlanSelectedDialogBodyQq": "当前采用离线激活码方式发放，请加入官方 QQ 群 {group} 联系群主，备注「{plan}」即可购买。获取激活码（AIX-...）后返回本页粘贴即可秒解锁。",
+  "@proPlanSelectedDialogBodyQq": {
+    "placeholders": {
+      "group": { "type": "String" },
+      "plan": { "type": "String" }
+    }
+  },
+  "proPlanSelectedDialogBodyMall": "点击下方前往官方授权商城，选择「{plan}」付款后即可自动获取专属离线激活码（AIX-...）。",
+  "@proPlanSelectedDialogBodyMall": {
+    "placeholders": {
+      "plan": { "type": "String" }
+    }
+  },
+  "proPlanSelectedDialogBodyIntl": "请点击下方访问官方 GitHub 仓库提交 Issue，备注「{plan}」即可联系作者申请离线激活码（AIX-...）。",
+  "@proPlanSelectedDialogBodyIntl": {
+    "placeholders": {
+      "plan": { "type": "String" }
     }
   },
   "setNetCachePlaybackSection": "播放缓冲与预加载",
