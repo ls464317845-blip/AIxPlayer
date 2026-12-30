@@ -16,6 +16,8 @@
 
 <p>English · <a href="README.md">简体中文</a></p>
 
+<p><strong>AIxPlayer</strong> is a free, open-source, ad-free, offline-first <strong>TikTok-style local video player</strong> for Android, iOS, and desktop. No media server setup required — browse your device gallery, custom local folders, LAN <strong>SMB / WebDAV</strong> NAS shares, and M3U feeds with instant <strong>vertical swipe playback</strong>, privacy lock, built-in sniffing downloads, duplicate cleanup, and local AI tagging &amp; semantic search.</p>
+
 <br />
 
 <table>
@@ -50,6 +52,8 @@
 </table>
 
 <p><code>No Ads</code> · <code>Virus-Free</code> · <code>Data Stays Local</code></p>
+
+<p><a href="https://www.bilibili.com/video/BV1DdU9z5Eh4/">▶ Watch Video Demo on Bilibili</a></p>
 
 </div>
 
@@ -163,9 +167,12 @@
 
 ## Download & Releases
 
-- GitHub Releases: [Latest version](https://github.com/youppos/AIxPlayer/releases/latest) (`AIxPlayer-v*-arm64-v8a.apk`, Android 7.0+)
+- Android: [Latest version](https://github.com/youppos/AIxPlayer/releases/latest) (`AIxPlayer-v*-arm64-v8a.apk`, Android 7.0+, signed for in-place upgrade)
+- iOS (Beta · Unsigned): [Latest version](https://github.com/youppos/AIxPlayer/releases/latest) (`AIxPlayer-v*-ios-unsigned.ipa`, `arm64`, iOS 15.0+, verified on iPhone 14 Pro Max · iOS 26.3.1)
+  - Signing duration: Free Apple ID sideloading (Sideloadly / AltStore / SideStore) lasts 7 days; re-signing keeps all in-app data and videos intact. SideStore supports on-device Wi-Fi renewal after initial pairing. Devices on iOS 15.0–16.6.1 / 16.7 RC / 17.0 can install permanently with TrollStore.
+  - First launch: Trust the certificate in Settings → General → VPN & Device Management. On iOS 16+, enable Settings → Privacy & Security → Developer Mode and reboot once.
 - China mirror: Join the QQ group (`1080525648`) above for the latest APK in group files.
-- Automated builds: pushing a `v*` tag triggers [.github/workflows/build-apk.yml](.github/workflows/build-apk.yml) for code generation, analysis, tests, signed Release build, and SHA-256 checksums.
+- Automated builds: pushing a `v*` tag triggers [.github/workflows/build-apk.yml](.github/workflows/build-apk.yml) for code generation, analysis, tests, signed Release build, and SHA-256 checksums. The unsigned iOS IPA is built manually via [.github/workflows/build-ios.yml](.github/workflows/build-ios.yml).
 
 ## Local Development
 

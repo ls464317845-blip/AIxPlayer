@@ -5,6 +5,7 @@ enum MediaSourceType {
   local,
   smb,
   webdav,
+  nfs,
   remoteFeed,
   script,
 }
@@ -21,8 +22,13 @@ extension MediaSourceTypeX on MediaSourceType {
 /// Sorting options for the media library waterfall view.
 enum LibrarySort {
   newestAdded,
+  oldestAdded,
   nameAsc,
+  nameDesc,
   sizeDesc,
+  sizeAsc,
+  durationDesc,
+  durationAsc,
   playCountAsc,
   playCountDesc,
   lastPlayedDesc,
@@ -60,6 +66,7 @@ class MediaItem {
     this.thumbnailPath,
     this.posterUrl,
     this.headersJson = '{}',
+    this.fileModifiedAt,
     this.updatedAt,
   });
 
@@ -84,6 +91,7 @@ class MediaItem {
   final String? thumbnailPath;
   final String? posterUrl;
   final String headersJson;
+  final DateTime? fileModifiedAt;
   final DateTime? updatedAt;
 
   /// Decoded HTTP headers (e.g. `Referer`, `User-Agent`) for remote playback.
@@ -122,6 +130,7 @@ class MediaItem {
     String? thumbnailPath,
     String? posterUrl,
     String? headersJson,
+    DateTime? fileModifiedAt,
     DateTime? updatedAt,
   }) {
     return MediaItem(
@@ -146,6 +155,7 @@ class MediaItem {
       thumbnailPath: thumbnailPath ?? this.thumbnailPath,
       posterUrl: posterUrl ?? this.posterUrl,
       headersJson: headersJson ?? this.headersJson,
+      fileModifiedAt: fileModifiedAt ?? this.fileModifiedAt,
       updatedAt: updatedAt ?? this.updatedAt,
     );
   }

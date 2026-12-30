@@ -215,6 +215,9 @@ void main() {
             builder: (context, ref, _) {
               final prefs = ref.watch(appPreferencesProvider);
               return MaterialApp(
+                localizationsDelegates: AppLocalizations.localizationsDelegates,
+                supportedLocales: AppLocalizations.supportedLocales,
+                locale: const Locale('zh', 'CN'),
                 home: PrivacyCurtainWrapper(
                   appLockEnabled: prefs.appLockEnabled,
                   onVerifyPin: vault.verifyPin,
@@ -228,13 +231,13 @@ void main() {
       await tester.pumpAndSettle();
 
       expect(find.byKey(const Key('privacy_lock_overlay')), findsOneWidget);
-      expect(find.text('应用已锁定'), findsOneWidget);
+      expect(find.text('AIxPlayer 已锁定'), findsOneWidget);
 
       await tester.enterText(find.byType(TextField), '0000');
       await tester.tap(find.text('解锁'));
       await tester.pumpAndSettle();
       expect(find.byKey(const Key('privacy_lock_overlay')), findsOneWidget);
-      expect(find.text('PIN 码不正确，请重试'), findsOneWidget);
+      expect(find.text('PIN 码错误，请重试'), findsOneWidget);
 
       await tester.enterText(find.byType(TextField), '1234');
       await tester.tap(find.text('解锁'));

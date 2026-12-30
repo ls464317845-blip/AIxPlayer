@@ -3,6 +3,7 @@ import 'dart:typed_data';
 
 import 'package:http/http.dart' as http;
 
+import '../l10n/app_localizations.dart';
 import '../models/tag_category.dart';
 import '../storage/media_stats_repository.dart';
 
@@ -58,10 +59,31 @@ class AiTagResult {
 /// Batch operations enforce a configurable [batchDelay] (default 1 second)
 /// between consecutive requests to avoid overloading local Ollama/vLLM engines.
 class LocalLlmClient {
-  LocalLlmClient({http.Client? httpClient})
-      : _http = httpClient ?? http.Client();
+  LocalLlmClient({
+    http.Client? httpClient,
+    this.localeCodeProvider,
+    this.outputLanguageProvider,
+  }) : _http = httpClient ?? http.Client();
 
   final http.Client _http;
+  final String Function()? localeCodeProvider;
+  final String Function()? outputLanguageProvider;
+
+  String _resolveOutputLanguage([String? override]) {
+    if (override != null && override.trim().isNotEmpty) return override.trim();
+    final provided = outputLanguageProvider?.call();
+    if (provided != null && provided.trim().isNotEmpty) return provided.trim();
+    final code = localeCodeProvider?.call();
+    if (code != null && code.trim().isNotEmpty) {
+      return llmOutputLanguageName(code);
+    }
+    return 'Simplified Chinese (简体中文)';
+  }
+
+  AppLocalizations _resolveL10n() {
+    final code = localeCodeProvider?.call() ?? 'zh_CN';
+    return AppLocalizations.fromLocaleCode(code);
+  }
 
   String _normalizedBase(String baseUrl) {
     final trimmed = baseUrl.trim();
@@ -80,17 +102,18 @@ class LocalLlmClient {
 
   /// Tests connectivity by querying `GET <baseUrl>/models`.
   Future<(bool ok, String message)> testConnection(LocalLlmConfig config) async {
+    final l10n = _resolveL10n();
     try {
       final uri = Uri.parse('${_normalizedBase(config.baseUrl)}/models');
       final response = await _http
           .get(uri, headers: _headers(config.apiKey))
           .timeout(const Duration(seconds: 8));
       if (response.statusCode >= 200 && response.statusCode < 300) {
-        return (true, '连接成功 (HTTP ${response.statusCode})');
+        return (true, l10n.s.llmTestConnected('${response.statusCode}'));
       }
-      return (false, '服务返回异常状态码: HTTP ${response.statusCode}');
+      return (false, l10n.s.llmTestBadStatus('${response.statusCode}'));
     } catch (e) {
-      return (false, '连接失败: $e');
+      return (false, l10n.s.llmTestFailed('$e'));
     }
   }
 
@@ -103,12 +126,14 @@ class LocalLlmClient {
     required List<Uint8List> jpegFrames,
     AiClassificationMode classificationMode = AiClassificationMode.preferExisting,
     Map<String, List<String>> allowedCategories = const {},
+    String? outputLanguage,
   }) async {
     final uri = Uri.parse('${_normalizedBase(config.baseUrl)}/chat/completions');
     final promptText = buildTagPrompt(
       title: title,
       classificationMode: classificationMode,
       allowedCategories: allowedCategories,
+      outputLanguage: _resolveOutputLanguage(outputLanguage),
     );
     final contentParts = <Map<String, dynamic>>[
       {
@@ -171,6 +196,7 @@ class LocalLlmClient {
     required String title,
     required AiClassificationMode classificationMode,
     required Map<String, List<String>> allowedCategories,
+    String outputLanguage = 'Simplified Chinese (简体中文)',
   }) {
     final hasAllowed = allowedCategories.values.any((list) => list.isNotEmpty);
     final taxonomyBuffer = StringBuffer();
@@ -180,20 +206,22 @@ class LocalLlmClient {
         taxonomyBuffer.writeln('【${entry.key}】：${entry.value.join('、')}');
       }
     }
+    final langRule =
+        '\nOutput language requirement: write "summary" and any newly created tags in $outputLanguage.';
 
     return switch (classificationMode) {
       AiClassificationMode.strict => hasAllowed
-          ? '请根据视频标题“$title”和抽帧画面，输出严格 JSON 格式：{"summary":"一句话中文简介","tags":["标签1","标签2"]}，不要输出多余说明。\n'
-              '重要规则：你必须严格只能从以下预设分类与标签中选择 1~3 个最匹配的标签，绝对禁止创造列表之外的新标签；若均不匹配请返回 "tags":[]。\n'
-              '可选分类与标签：\n$taxonomyBuffer'
-          : '请根据视频标题“$title”和抽帧画面，输出严格 JSON 格式：{"summary":"一句话中文简介","tags":[]}，不要输出多余说明。当前为严格限定模式且暂无预设标签，请勿生成任何标签。',
+          ? 'Analyze the video title "$title" and keyframes. Return strict JSON only: {"summary":"one-sentence summary","tags":["tag1","tag2"]}.\n'
+              'STRICT RULE: You may only pick 1–3 matching tags from the preset list below. Never invent new tags. Return "tags":[] if none match.\n'
+              'Allowed categories and tags:\n$taxonomyBuffer$langRule'
+          : 'Analyze the video title "$title" and keyframes. Return strict JSON only: {"summary":"one-sentence summary","tags":[]}. Strict mode with no preset tags — do not generate any tags.$langRule',
       AiClassificationMode.preferExisting => hasAllowed
-          ? '请根据视频标题“$title”和抽帧画面，输出严格 JSON 格式：{"summary":"一句话中文简介","tags":["标签1","标签2","标签3"]}，不要输出多余说明。\n'
-              '归类规则：请优先从以下已有分类与标签中选择匹配的标签；仅当现有标签明显无法覆盖核心特征时，才可额外补充 1~2 个简短中文新标签。\n'
-              '已有分类与标签：\n$taxonomyBuffer'
-          : '请根据视频标题“$title”和抽帧画面，输出严格 JSON 格式：{"summary":"一句话中文简介","tags":["标签1","标签2","标签3"]}，不要输出多余说明。',
+          ? 'Analyze the video title "$title" and keyframes. Return strict JSON only: {"summary":"one-sentence summary","tags":["tag1","tag2","tag3"]}.\n'
+              'Rule: Prefer matching existing categories and tags below; add 1–2 short new tags only if core features are missing.\n'
+              'Existing categories and tags:\n$taxonomyBuffer$langRule'
+          : 'Analyze the video title "$title" and keyframes. Return strict JSON only: {"summary":"one-sentence summary","tags":["tag1","tag2","tag3"]}.$langRule',
       AiClassificationMode.free =>
-        '请根据视频标题“$title”和抽帧画面，输出严格 JSON 格式：{"summary":"一句话中文简介","tags":["标签1","标签2","标签3"]}，不要输出多余说明。',
+        'Analyze the video title "$title" and keyframes. Return strict JSON only: {"summary":"one-sentence summary","tags":["tag1","tag2","tag3"]}.$langRule',
     };
   }
 
@@ -300,13 +328,15 @@ class LocalLlmClient {
     if (sampleTitles.isNotEmpty) {
       contextParts.add('部分视频标题：${sampleTitles.take(15).join('；')}');
     }
+    final outLang = _resolveOutputLanguage();
     final prompt =
-        '请为视频媒体库设计一套清晰的“分类组 → 标签”两级管理模板。\n'
-        '${contextParts.isEmpty ? '请设计通用且实用的影视/短视频分类方案。' : contextParts.join('\n')}\n'
-        '要求：\n'
-        '1. 输出 3~5 个常用分类组，每组包含 4~8 个简短中文标签。\n'
-        '2. 必须严格输出合法 JSON，格式如下，不要输出任何额外说明：\n'
-        '{"categories":[{"name":"题材","tags":["动作","科幻","悬疑"]}]}';
+        'Design a clean two-level "category -> tags" taxonomy template for a video library.\n'
+        '${contextParts.isEmpty ? 'Design a practical general-purpose video/short-clip taxonomy.' : contextParts.join('\n')}\n'
+        'Requirements:\n'
+        '1. Output 3–5 category groups, each with 4–8 short tags.\n'
+        '2. Write all category names and tags in $outLang.\n'
+        '3. Output strict JSON only, no extra commentary:\n'
+        '{"categories":[{"name":"Genre","tags":["Action","Sci-Fi","Mystery"]}]}';
 
     final response = await _http
         .post(
@@ -398,13 +428,14 @@ class LocalLlmClient {
       catBuffer.writeln('【${entry.key}】：${entry.value.join('、')}');
     }
 
+    final outLang = _resolveOutputLanguage();
     final prompt =
-        '你是一个本地视频库语义搜片助手。请将用户的自然语言搜片需求解析为结构化检索条件，并扩展 2~6 个相关近义词/场景词。\n'
-        '用户需求：“$query”\n'
-        '${catBuffer.isNotEmpty ? '现有分类与标签：\n$catBuffer' : ''}'
-        '请严格输出合法 JSON，不要输出多余说明：\n'
-        '{"keywords":["关键词1","近义词2"],"tags":["匹配的标签"],"favoritesOnly":null,"sourceType":null,"minDurationMinutes":null,"maxDurationMinutes":null,"recentDays":null,"sort":"relevance"}\n'
-        '说明：favoritesOnly 为 true/false/null；sourceType 为 "local"/"network"/null；sort 可选 "relevance"/"newest"/"mostPlayed"/"longest"。';
+        'You are a local video library semantic search assistant. Parse the user query into structured filters and expand 2–6 relevant synonyms/scene keywords in $outLang.\n'
+        'User query: "$query"\n'
+        '${catBuffer.isNotEmpty ? 'Existing categories and tags:\n$catBuffer' : ''}'
+        'Return strict JSON only:\n'
+        '{"keywords":["keyword1","synonym2"],"tags":["matchedTag"],"favoritesOnly":null,"sourceType":null,"minDurationMinutes":null,"maxDurationMinutes":null,"recentDays":null,"sort":"relevance"}\n'
+        'Note: favoritesOnly is true/false/null; sourceType is "local"/"network"/null; sort is "relevance"/"newest"/"mostPlayed"/"longest".';
 
     final response = await _http
         .post(
@@ -458,11 +489,12 @@ class LocalLlmClient {
         },
     ]);
 
+    final outLang = _resolveOutputLanguage();
     final prompt =
-        '用户想找：“$query”\n'
-        '以下是候选视频元数据列表：\n$listJson\n'
-        '请挑选真正符合用户描述的视频，按匹配度从高到低排序，并为每个视频写一句简短中文命中理由（15字以内）。\n'
-        '严格输出合法 JSON：{"matches":[{"id":"视频id","reason":"命中理由"}]}，不要输出多余说明。';
+        'User is looking for: "$query"\n'
+        'Candidate videos:\n$listJson\n'
+        'Select videos matching the query ordered by relevance, and write a concise reason (<= 15 words/chars) in $outLang.\n'
+        'Return strict JSON only: {"matches":[{"id":"videoId","reason":"reason"}]}';
 
     final response = await _http
         .post(
@@ -533,11 +565,12 @@ class LocalLlmClient {
         },
     ]);
 
+    final outLang = _resolveOutputLanguage();
     final prompt =
-        '用户偏好标签：${topPreferredTags.isEmpty ? '暂无明显偏好，选精彩有趣的' : topPreferredTags.take(10).join('、')}\n'
-        '候选池：$compactCandidates\n'
-        '请挑选最多 15 部最值得推荐的视频，返回严格 JSON（reason 控制在 12 字内）：\n'
-        '{"picks":[{"id":"视频id","reason":"推荐理由"}]}';
+        'Preferred tags: ${topPreferredTags.isEmpty ? 'none yet, pick interesting videos' : topPreferredTags.take(10).join(', ')}\n'
+        'Candidate pool: $compactCandidates\n'
+        'Pick up to 15 best videos to recommend. Write each concise reason in $outLang. Return strict JSON only:\n'
+        '{"picks":[{"id":"videoId","reason":"short reason"}]}';
 
     final response = await _http
         .post(

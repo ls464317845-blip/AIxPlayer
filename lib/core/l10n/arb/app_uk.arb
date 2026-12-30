@@ -1,0 +1,3248 @@
+{
+  "@@locale": "uk",
+  "tabFeed": "Стрічка",
+  "tabLibrary": "Медіатека",
+  "tabLocalLibrary": "Локально",
+  "tabNetworkLibrary": "Мережа",
+  "tabBrowser": "Браузер",
+  "tabSettings": "Параметри",
+  "settingsTitle": "Налаштування",
+  "sectionAppearanceLanguage": "Оформлення та мова",
+  "themeTitle": "Тема інтерфейсу",
+  "languageTitle": "Мова додатка",
+  "followSystem": "Системна (за замовч.)",
+  "followSystemShort": "Системна",
+  "followSystemSubtitle": "Автовибір мови пристрою; пріоритет для топ-20 мов",
+  "searchLanguageHint": "Пошук країни чи мови…",
+  "languagePickerTitle": "Вибір мови (топ-20 вичитано)",
+  "themeIosDark": "iOS Темна",
+  "themeIosLight": "iOS Світла",
+  "themeObsidian": "Кінообсидіан",
+  "themeAurora": "Сяйво",
+  "themeSakura": "Сакура",
+  "themeCatppuccin": "Catppuccin Мокко",
+  "themeTokyoNight": "Нічний Токіо",
+  "themeNordFrost": "Північний іній",
+  "themeRosePineDawn": "Світанок Rosé Pine",
+  "themeEverforest": "Вічнозелений ліс",
+  "sectionPlaybackStorage": "Видалення і кеш",
+  "deleteMoveToTrashTitle": "У .swipe_trash (безпечно)",
+  "deleteMoveToTrashSubtitle": "Можна відновити або очистити в кошику",
+  "deletePermanentTitle": "Видаляти назавжди з підтвердженням",
+  "deletePermanentSubtitle": "Фізичне видалення з пристрою або NAS без повернення",
+  "thumbnailCacheTitle": "Кеш обкладинок",
+  "thumbnailCacheSubtitle": ".nomedia · ліміт {cap} · зайнято {size} MB",
+  "@thumbnailCacheSubtitle": {
+    "placeholders": {
+      "cap": {
+        "type": "String"
+      },
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "clearCacheButton": "Очистити",
+  "cacheClearedSnack": "Кеш обкладинок очищено",
+  "sectionPrivacy": "Приватність і захист",
+  "privacyCurtainTitle": "Розмивати й ставити на паузу у фоні",
+  "privacyCurtainSubtitle": "Приховувати екран при виході з додатка",
+  "secureScreenTitle": "Захист від скриншотів і прев’ю",
+  "secureScreenSubtitle": "Приховувати кадр у списку недавніх програм Android",
+  "appLockTitle": "Блокування додатка (PIN)",
+  "appLockSubtitle": "Запитувати код під час запуску й повернення",
+  "biometricTitle": "Вхід за відбитком / обличчям",
+  "sectionAiEngine": "ШІ-розпізнавання та моделі",
+  "aiSubtitle": "Мультимодальні моделі з підтримкою зображень (локально або API) для описів, тегів і розумного пошуку.",
+  "saveAndTestConnection": "Зберегти й перевірити",
+  "testingConnection": "Перевірка…",
+  "favorite": "В обране",
+  "favorited": "В обраному",
+  "notInterested": "Не цікаво",
+  "undoNotInterested": "Повернути інтерес",
+  "markedNotInterestedSnack": "Позначено як нецікаве",
+  "undoAction": "Скасувати",
+  "manageTags": "Теги",
+  "tagInputHint": "Введіть теги через кому…",
+  "addTagButton": "Додати",
+  "saveButton": "Зберегти",
+  "existingTagsTitle": "Наявні теги",
+  "enterFullscreen": "На весь екран",
+  "exitFullscreen": "Вийти з повного екрана",
+  "exitClearScreen": "Вийти з чистого екрана",
+  "audioOnlyHeader": "Аудіорежим · грає у фоні",
+  "switchToVideo": "До відео",
+  "emptyFeedTitle": "Поки немає відео для стрічки",
+  "emptyFeedSubtitle": "Додайте локальну теку або NAS (SMB) у «Медіатеці», щоб переглядати стрічку.",
+  "scanLocalNow": "Завантажити відео з пристрою",
+  "goToLibrary": "До медіатеки",
+  "viewsUnit": "перегл.",
+  "libraryTitle": "Медіатека",
+  "localLibraryTitle": "Локально",
+  "networkLibraryTitle": "Мережа",
+  "allSources": "Усі джерела",
+  "filterAll": "Усі",
+  "filterFavorites": "Обране",
+  "filterDisliked": "Не цікаво",
+  "filterTrash": "Кошик",
+  "searchLibraryHint": "Пошук за назвою чи тегами…",
+  "tagMatchAny": "Будь-який",
+  "tagMatchAll": "Усі теги",
+  "clearTagFilter": "Скинути теги",
+  "batchSelect": "Вибрати",
+  "exitBatchSelect": "Готово",
+  "selectAll": "Вибрати всі",
+  "deselectAll": "Зняти вибір",
+  "restoreInterested": "Повернути",
+  "deleteSelected": "Видалити вибрані",
+  "autoPlayNext": "Автовідтворення",
+  "autoPlayNextHint": "Переходити до наступного відео після завершення",
+  "cleanupToTrash": "У кошик / очистити",
+  "tagFilterLabel": "Теги",
+  "commonCancel": "Скасувати",
+  "commonConfirm": "Підтвердити",
+  "commonSave": "Зберегти",
+  "commonCopy": "Копіювати",
+  "commonClose": "Закрити",
+  "commonDelete": "Видалити",
+  "commonEdit": "Змінити",
+  "commonAdd": "Додати",
+  "commonRetry": "Повторити",
+  "commonDone": "Готово",
+  "commonReset": "Скинути",
+  "commonClear": "Очистити",
+  "commonBack": "Назад",
+  "commonGotIt": "Зрозуміло",
+  "commonUnknown": "Невідомо",
+  "commonEnabled": "Увімк.",
+  "commonDisabled": "Вимк.",
+  "commonLoading": "Завантаження…",
+  "commonRefresh": "Оновити",
+  "commonSearch": "Пошук",
+  "commonMore": "Ще",
+  "commonOk": "ОК",
+  "commonYes": "Так",
+  "commonNo": "Ні",
+  "commonNever": "Ніколи",
+  "commonSeconds": "{count} с",
+  "@commonSeconds": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "proBadge": "PRO",
+  "proTitle": "AIxPlayer Pro",
+  "proLifetimeMember": "Вічний доступ AIxPlayer Pro",
+  "proHeroSubtitle": "Разова купівля · офлайн на всіх пристроях · майбутні функції включено",
+  "proActivatedStatus": "Активно: {tier} (№ {id})",
+  "@proActivatedStatus": {
+    "placeholders": {
+      "tier": {
+        "type": "String"
+      },
+      "id": {
+        "type": "String"
+      }
+    }
+  },
+  "proPromoBanner": "Промо-ціна ¥4.9 (замість ¥24.9) на 3 місяці, ліцензія назавжди.",
+  "proBenefitsTitle": "Переваги Pro",
+  "proBenefitVaultTitle": "Приховування приватних тек",
+  "proBenefitVaultSub": "Записує .nomedia: теки видно лише в AIxPlayer, не в галереї",
+  "proBenefitAiTitle": "Набір ШІ-організації та пошуку",
+  "proBenefitAiSub": "Автотеги за кадрами, семантичний пошук, розумна стрічка та ШІ-шаблони",
+  "proBenefitThemesTitle": "10 тем і персоналізація",
+  "proBenefitThemesSub": "Catppuccin, Tokyo Night, Nord, Rosé Pine та власні значки обраного",
+  "proBenefitDownloadsTitle": "Безлімітне завантаження потоків",
+  "proBenefitDownloadsSub": "Без ліміту 3 завантаження на день, багатопоточність і докачування",
+  "proBenefitStatsTitle": "Звіти та очищення диска",
+  "proBenefitStatsSub": "Пошук дублікатів, великих рідкісних файлів і статистика",
+  "proBenefitPriorityTitle": "Пріоритет ідей і ранній доступ",
+  "proBenefitPrioritySub": "Швидкий розгляд побажань і доступ до бета-функцій",
+  "proPromoSectionTitle": "Разова купівля за акцією",
+  "proPromoSectionSub": "Акція триває 3 місяці; придбана ліцензія діє безстроково",
+  "proPromoTag": "Акція",
+  "proPromoPermanentNote": "Назавжди · після акції звичайна ціна ¥24.9",
+  "proPromoOriginalPrice": "Звичайно ¥24.9",
+  "proHowToBuyTitle": "Як отримати ключ",
+  "proHowToBuyStepsZh": "1. Скопіюйте номер офіційної групи QQ нижче та подайте заявку\n2. Зв’яжіться з адміністратором, щоб отримати ключ (AIX-...)\n3. Вставте ключ у додатку для офлайн-активації Pro",
+  "proOfficialQqGroup": "Офіційна група QQ: {group}",
+  "@proOfficialQqGroup": {
+    "placeholders": {
+      "group": {
+        "type": "String"
+      }
+    }
+  },
+  "proCopiedQqGroup": "Номер групи QQ скопійовано: {group}",
+  "@proCopiedQqGroup": {
+    "placeholders": {
+      "group": {
+        "type": "String"
+      }
+    }
+  },
+  "proCopiedQqGroupGuide": "Номер групи QQ {group} скопійовано — знайдіть групу в QQ",
+  "@proCopiedQqGroupGuide": {
+    "placeholders": {
+      "group": {
+        "type": "String"
+      }
+    }
+  },
+  "proCopyQqBuyBtn": "Скопіювати QQ-групу для купівлі",
+  "proHowToBuyStepsIntl": "1. Скопіюйте або відкрийте офіційний репозиторій GitHub нижче\n2. Створіть Issue, щоб зв’язатися з автором і отримати ключ Pro (AIX-...)\n3. Вставте ключ у додатку для офлайн-активації всіх функцій Pro",
+  "proOfficialGithubLabel": "GitHub: {url}",
+  "@proOfficialGithubLabel": {
+    "placeholders": {
+      "url": {
+        "type": "String"
+      }
+    }
+  },
+  "proCopiedGithubGuide": "Посилання GitHub скопійовано: {url}",
+  "@proCopiedGithubGuide": {
+    "placeholders": {
+      "url": {
+        "type": "String"
+      }
+    }
+  },
+  "proCopyGithubBtn": "Скопіювати GitHub для зв’язку з автором",
+  "proEnterExistingKeyBtn": "У мене є ключ — активувати",
+  "proFeatureDialogTitle": "{feature} (Pro)",
+  "@proFeatureDialogTitle": {
+    "placeholders": {
+      "feature": {
+        "type": "String"
+      }
+    }
+  },
+  "proFeatureDialogDefaultDesc": "«{feature}» — функція Pro. Базове відтворення, ручні теги, локальні NFO, базові теми та 3 завантаження на день залишаються безкоштовними.",
+  "@proFeatureDialogDefaultDesc": {
+    "placeholders": {
+      "feature": {
+        "type": "String"
+      }
+    }
+  },
+  "proFeatureDialogPromo": "Акція на вічну ліцензію:\n· ¥4.9 (замість ¥24.9)\n· Діє 3 місяці, далі звичайна ціна",
+  "proFeatureDialogContactZh": "Для отримання ключа:\nГрупа QQ: {group}",
+  "@proFeatureDialogContactZh": {
+    "placeholders": {
+      "group": {
+        "type": "String"
+      }
+    }
+  },
+  "proFeatureDialogContactIntl": "Зв’яжіться на GitHub для отримання ключа:\n{url}",
+  "@proFeatureDialogContactIntl": {
+    "placeholders": {
+      "url": {
+        "type": "String"
+      }
+    }
+  },
+  "proEnterCodeBtn": "Ввести ключ",
+  "proBuyCodeBtn": "Купити ключ",
+  "proActivateDialogTitle": "Активація AIxPlayer Pro",
+  "proActivateDesc": "Вставте офлайн-ключ формату AIX-..., щоб розблокувати всі функції Pro без інтернету.",
+  "proActivateEmptyErr": "Введіть ключ активації (починається з AIX-)",
+  "proActivateInvalidErr": "Ключ недійсний, прострочений або має хибний формат",
+  "proActivatedSnack": "Активовано: {tier} (№ {id})",
+  "@proActivatedSnack": {
+    "placeholders": {
+      "tier": {
+        "type": "String"
+      },
+      "id": {
+        "type": "String"
+      }
+    }
+  },
+  "proActivatePromoHintZh": "Немає ключа? Акція: ¥4.9 назавжди (замість ¥24.9, ще 3 місяці). Приєднайтеся до групи QQ {group}, щоб отримати ключ.",
+  "@proActivatePromoHintZh": {
+    "placeholders": {
+      "group": {
+        "type": "String"
+      }
+    }
+  },
+  "proActivatePromoHintIntl": "Немає ключа? Зв’яжіться з автором на GitHub ({url}), щоб запросити вічний ключ Pro.",
+  "@proActivatePromoHintIntl": {
+    "placeholders": {
+      "url": {
+        "type": "String"
+      }
+    }
+  },
+  "proActivateBuyRowBtn": "Купити ключ · переваги та ціни Pro",
+  "proClearLicenseBtn": "Скинути ліцензію",
+  "proActivateNowBtn": "Активувати",
+  "proTierFounder50": "Засновник",
+  "proTierEarly100": "Рання пташка",
+  "proTierEarly300": "Ранній доступ Pro",
+  "proTierEarly500": "Першопрохідець Pro",
+  "proTierDefault": "Pro назавжди",
+  "speedQualityLatencyOnly": "Перевірено лише затримку",
+  "speedQualityUltra": "Ультра (4K без буферизації)",
+  "speedQualitySmooth": "Плавно (1080p / 4K)",
+  "speedQualityGood": "Добре (1080p)",
+  "speedQualitySlow": "Повільно (можливі затримки)",
+  "cacheStrategyInstant": "Одразу",
+  "cacheStrategyBalanced": "Баланс",
+  "cacheStrategyDeepWatch": "Після перегляду (за замовч.)",
+  "cacheStrategyDisabled": "Без кешу",
+  "cacheStrategyInstantDesc": "Кешувати повністю з початку — зручно на швидкому Wi-Fi",
+  "cacheStrategyBalancedDesc": "Кешувати після ≥ 5 с або ≥ 30% перегляду",
+  "cacheStrategyDeepWatchDesc": "Кешувати після ≥ 15 с або ≥ 60% — економить місце",
+  "cacheStrategyDisabledDesc": "Лише потік, без збереження у тимчасовий кеш",
+  "cacheRetention1Day": "1 день",
+  "cacheRetention3Days": "3 дні",
+  "cacheRetention7Days": "7 днів (за замовч.)",
+  "cacheRetention30Days": "30 днів",
+  "cacheRetentionForever": "Назавжди",
+  "cacheMaxSize2GbDefault": "2 GB (за замовч.)",
+  "cacheTriggerAuto": "Автокеш",
+  "cacheTriggerManual": "Уручну",
+  "cachePausedDownload": "Завантаження на паузі",
+  "cacheCanceledDownload": "Завантаження скасовано",
+  "aiModeStrict": "Лише наявні",
+  "aiModePreferExisting": "Наявні + мінімум нових",
+  "aiModeFree": "Вільно",
+  "aiModeStrictDesc": "Використовувати лише задані теги з обраних категорій; нових не створювати.",
+  "aiModePreferExistingDesc": "Віддавати перевагу наявним категоріям і тегам, додаючи 1–2 нових за потреби.",
+  "aiModeFreeDesc": "ШІ вільно створює теги на основі кадрів і назви.",
+  "portraitAutoClear1s": "1 с",
+  "portraitAutoClear3s": "3 с (за замовч.)",
+  "portraitAutoClear5s": "5 с",
+  "portraitAutoClear10s": "10 с",
+  "portraitAutoClearNever": "Ніколи",
+  "favIconHeart": "Серце",
+  "favIconStar": "Зірка",
+  "favIconBookmark": "Закладка",
+  "favIconDiamond": "Діамант",
+  "favIconSparkle": "Іскра",
+  "favIconCustom": "Свій значок",
+  "favIconHidden": "Приховано",
+  "edgeSpeedTiered": "Шкала рівнів (реком.)",
+  "edgeSpeedCapsule": "Капсула",
+  "edgeSpeedTieredDesc": "Чітко видно 2x / 1.5x / 1.25x / 1x / 0.75x — зручно наосліп",
+  "edgeSpeedCapsuleDesc": "Вузька напівпрозора капсула, зникає за 1 с",
+  "edgeActionVariableSpeed": "Шкала швидкостей",
+  "edgeActionFixed2xLock": "Фікс. 2x (фіксація свайпом)",
+  "edgeActionMenu": "Меню плеєра",
+  "edgeActionDeleteSlide": "Видалити (свайп для підтвердж.)",
+  "edgeActionFixed2xLockShort": "Фікс. 2x",
+  "edgeActionMenuShort": "Меню",
+  "edgeActionDeleteSlideShort": "Свайп-видалення",
+  "edgeActionVariableSpeedDesc": "Утримання відкриває 5 швидкостей; проведіть угору/вниз і відпустіть",
+  "edgeActionFixed2xLockDesc": "Утримуйте для 2x, потягніть до замка для фіксації; відпустивши на місці, повернете швидкість",
+  "edgeActionMenuDesc": "Відкриває меню відтворення з будь-якого краю",
+  "edgeActionDeleteSlideDesc": "Утримання показує бульбашку видалення; проведіть усередину й відпустіть для видалення",
+  "videoFitContain": "Вписати",
+  "videoFitCover": "Заповнити",
+  "videoFitFill": "Розтягнути",
+  "libBrowseFolder": "Теки",
+  "libBrowseGrid2": "Сітка (2 колонки)",
+  "libBrowseGrid3": "Сітка (3 колонки)",
+  "libBrowseList": "Список",
+  "feedSourceAll": "Усі відео",
+  "feedSourceLocalOnly": "Лише локально",
+  "feedSourceNetworkOnly": "Лише мережа",
+  "feedSourceCustom": "Свій вибір",
+  "feedSourceAllDesc": "Змішувати всі локальні та мережеві відео",
+  "feedSourceLocalOnlyDesc": "Лише відео з пристрою та локальних тек",
+  "feedSourceNetworkOnlyDesc": "Лише SMB / WebDAV / підписки",
+  "feedSourceCustomDesc": "Лише позначені джерела",
+  "netThumbAlways": "Завжди витягати",
+  "netThumbCachedOnly": "За запитом (реком.)",
+  "netThumbDisabled": "Вимкнути обкладинки",
+  "netThumbAlwaysDesc": "Автоматично витягати кадри для видимих мережевих відео",
+  "netThumbCachedOnlyDesc": "Не тягнути потік у списку; зберігати обкладинку після кешу/завантаження або 3 с перегляду",
+  "netThumbDisabledDesc": "Не витягати мережеві обкладинки, показувати заглушку",
+  "thumbCacheCap1GbDefault": "1 GB (за замовч.)",
+  "iosDestAsk": "Питати щоразу",
+  "iosDestAskDesc": "Обирати місце збереження перед кожним завантаженням",
+  "iosDestPhotos": "Фото",
+  "iosDestPhotosDesc": "Зберігати прямо в системну медіатеку «Фото»",
+  "iosDestFiles": "Файли · AIxPlayer",
+  "iosDestFilesDesc": "Лише в теці додатка, без додавання у «Фото»",
+  "iosDestPrivate": "Лише в AIxPlayer",
+  "iosDestPrivateDesc": "У приватному каталозі; видалиться разом із додатком",
+  "iosDestDialogTitle": "Куди зберігати завантаження",
+  "iosDestRemember": "Запам’ятати вибір",
+  "dupReasonFingerprint": "Розмір і відбиток файлу збігаються",
+  "dupReasonNameSize": "Ім’я та розмір файлу збігаються",
+  "dupReasonSimilarTitle": "Схожа назва (можливо, інша якість або копія)",
+  "updateErrRateLimited": "Забагато запитів до GitHub, спробуйте пізніше",
+  "updateErrHttp": "Помилка перевірки (HTTP {code})",
+  "@updateErrHttp": {
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "updateErrNoVersion": "Не вдалося прочитати номер версії",
+  "updateErrTimeout": "Час очікування вичерпано: можливо, немає доступу до GitHub",
+  "updateErrParse": "Не вдалося розібрати дані про версію",
+  "updateErrNetwork": "Помилка мережі під час звернення до GitHub",
+  "updateUnknownVersion": "Невідома версія",
+  "updateDlUnsupported": "Завантаження APK у додатку не підтримується на цій платформі",
+  "updateDlUnsupportedWeb": "Завантаження APK не підтримується у Web",
+  "updateDlFailedHttp": "Помилка завантаження (HTTP {code})",
+  "@updateDlFailedHttp": {
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "updateDlEmptyFile": "Завантажений файл порожній",
+  "updateDlCanceled": "Завантаження скасовано",
+  "privacyBiometricReason": "Підтвердіть відбиток або обличчя, щоб розблокувати AIxPlayer",
+  "privacyLockTitle": "AIxPlayer заблоковано",
+  "privacyLockSubtitle": "Введіть PIN або скористайтеся біометрією",
+  "privacyPinHint": "Введіть PIN",
+  "privacyPinWrong": "Неправильний PIN, спробуйте знову",
+  "privacyUnlockBtn": "Розблокувати",
+  "privacyBiometricBtn": "Біометрія",
+  "privacyVaultUnavailableWeb": "Приховування тек недоступне у Web-режимі",
+  "defaultLocalSourceName": "Медіатека пристрою (за замовч.)",
+  "defaultBrowserDownloadTag": "Із браузера",
+  "folderHideInvalidPath": "Недійсний шлях до теки",
+  "folderHideWebUnsupported": "Приховування від галереї недоступне у Web-режимі",
+  "folderHideSimulated": "Позначено як приховану (симуляція на немобільній ОС)",
+  "folderUnhideDone": "Тека знову видима",
+  "folderHideCleared": "Статус приховування очищено",
+  "folderHideNoNativeResult": "Немає відповіді від нативного каналу",
+  "folderHideIosHint": "В iOS .nomedia не підтримується — увімкніть блокування додатка (Face ID) у «Налаштуваннях»",
+  "folderHideRecorded": "Приховану теку збережено",
+  "folderUnhideRecorded": "Приховування теки знято",
+  "folderHideFailed": "Не вдалося змінити видимість теки",
+  "llmTestConnected": "Підключено (HTTP {code})",
+  "@llmTestConnected": {
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "llmTestBadStatus": "Помилка відповіді сервера: HTTP {code}",
+  "@llmTestBadStatus": {
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "llmTestFailed": "Помилка підключення: {error}",
+  "@llmTestFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "errNetworkOpenStream": "Не вдалося відкрити мережевий відеопотік",
+  "errNetworkEmptyStream": "Порожній відеопотік",
+  "errSmbConnectFailed": "Помилка SMB: {detail}",
+  "@errSmbConnectFailed": {
+    "placeholders": {
+      "detail": {
+        "type": "String"
+      }
+    }
+  },
+  "errSmbAuthFailed": "Помилка входу SMB: перевірте логін і пароль",
+  "errSmbShareNotFound": "Спільну теку SMB не знайдено",
+  "errWebdavConnectFailed": "Помилка WebDAV: {detail}",
+  "@errWebdavConnectFailed": {
+    "placeholders": {
+      "detail": {
+        "type": "String"
+      }
+    }
+  },
+  "errWebdavAuthFailed": "Помилка входу WebDAV: перевірте облікові дані",
+  "errWebdavNotFound": "Шлях WebDAV не знайдено (HTTP 404)",
+  "errNfsConnectFailed": "Помилка NFS: {detail}",
+  "@errNfsConnectFailed": {
+    "placeholders": {
+      "detail": {
+        "type": "String"
+      }
+    }
+  },
+  "errNfsMountFailed": "Помилка монтування NFS: перевірте шлях і права",
+  "errSourceTimeout": "Час очікування вичерпано: перевірте мережу чи адресу сервера",
+  "errGenericFailed": "Помилка: {detail}",
+  "@errGenericFailed": {
+    "placeholders": {
+      "detail": {
+        "type": "String"
+      }
+    }
+  },
+  "brwSiteBingSearch": "Пошук Bing",
+  "brwSiteBilibili": "Bilibili",
+  "brwBookmarkRemoved": "Закладку видалено",
+  "brwBookmarkAdded": "Додано до закладок",
+  "brwBookmarkAddedToFolder": "Додано до теки «{folder}»",
+  "@brwBookmarkAddedToFolder": {
+    "placeholders": {
+      "folder": {
+        "type": "String"
+      }
+    }
+  },
+  "brwSniffedTag": "Зі сніфера",
+  "brwSniffedSourceName": "Знайдені відео (браузер)",
+  "brwSavedToNetworkLib": "Збережено в «Медіатека → Мережа»",
+  "brwDailyLimitTitle": "Денний ліміт завантажень вичерпано",
+  "brwDailyLimitBody": "У безкоштовній версії доступно {limit} завантаження на день (використано {usedToday}/{limit}), скидання о 0:00. Онлайн-перегляд і збереження в мережеву медіатеку безлімітні. Pro знімає обмеження.",
+  "@brwDailyLimitBody": {
+    "placeholders": {
+      "limit": {
+        "type": "String"
+      },
+      "usedToday": {
+        "type": "String"
+      }
+    }
+  },
+  "brwViewProBenefits": "Дізнатися про Pro",
+  "brwDownloadStartedTo": "Завантаження в {target}…",
+  "@brwDownloadStartedTo": {
+    "placeholders": {
+      "target": {
+        "type": "String"
+      }
+    }
+  },
+  "brwViewProgress": "Прогрес",
+  "brwDownloadedTo": "Збережено в {target}",
+  "@brwDownloadedTo": {
+    "placeholders": {
+      "target": {
+        "type": "String"
+      }
+    }
+  },
+  "brwPlayNow": "Дивитися",
+  "brwDownloadInterrupted": "Завантаження перервано (можна докачати в завданнях): {error}",
+  "@brwDownloadInterrupted": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "brwExportBookmarksDialogTitle": "Експорт закладок Chrome",
+  "brwBookmarksExported": "Закладки експортовано (сумісні з Chrome/Edge)",
+  "brwBookmarksCopiedHtml": "HTML закладок скопійовано в буфер",
+  "brwImportBookmarksDialogTitle": "Імпорт закладок Chrome / Edge (HTML)",
+  "brwImportNoValidBookmarks": "Дійсні закладки не знайдено",
+  "brwBookmarksImportedCount": "Імпортовано закладок: {count}",
+  "@brwBookmarksImportedCount": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "brwBookmarksSheetTitle": "Закладки ({count})",
+  "@brwBookmarksSheetTitle": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "brwImportBtn": "Імпорт",
+  "brwExportChromeBtn": "Експорт Chrome",
+  "brwAllCount": "Усі ({count})",
+  "@brwAllCount": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "brwUngrouped": "Без теки",
+  "brwBookmarksEmpty": "Закладок немає — натисніть зірочку в адресному рядку",
+  "brwBookmarkFolderEmpty": "У цій теці немає закладок",
+  "brwMoveFolderTooltip": "Перемістити в теку",
+  "brwHistorySheetTitle": "Історія ({count})",
+  "@brwHistorySheetTitle": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "brwClearAll": "Очистити все",
+  "brwHistoryEmpty": "Історія порожня",
+  "brwErudaExecFailed": "[AIxPlayer] Помилка Eruda: {error}",
+  "@brwErudaExecFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "brwOpenPageFirstForScript": "Спершу відкрийте сторінку для запуску скрипту",
+  "brwScriptRanOnPage": "Скрипт «{name}» запущено на сторінці",
+  "@brwScriptRanOnPage": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "brwHome": "Головна",
+  "brwHomeSearchHint": "Пошук або URL",
+  "brwGoTooltip": "Перейти",
+  "brwFrequentSites": "Часті сайти",
+  "brwMyBookmarks": "Мої закладки",
+  "brwManageExport": "Керування / експорт",
+  "brwNavBack": "Назад",
+  "brwNavForward": "Уперед",
+  "brwStopLoading": "Зупинити",
+  "brwMenuTooltip": "Меню браузера",
+  "brwMenuBookmarks": "Закладки",
+  "brwMenuHistory": "Історія",
+  "brwMenuDownloads": "Завантаження",
+  "brwMenuUserscripts": "Скрипти Via",
+  "brwAdblockOn": "Адблок: увімк.",
+  "brwAdblockOff": "Адблок: вимк.",
+  "brwAddBookmark": "У закладки",
+  "brwReloadPage": "Оновити",
+  "brwBackToHome": "На головну",
+  "brwAddressBarHint": "Введіть URL або запит",
+  "brwUnbookmarkTooltip": "Прибрати із закладок",
+  "brwBookmarkTooltip": "Додати в закладки",
+  "brwDownloadingBannerPct": "Завантаження ({count}): {title} · {pct}%",
+  "@brwDownloadingBannerPct": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      },
+      "title": {
+        "type": "String"
+      },
+      "pct": {
+        "type": "String"
+      }
+    }
+  },
+  "brwDownloadingBannerSize": "Завантаження ({count}): {title} · {size}",
+  "@brwDownloadingBannerSize": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      },
+      "title": {
+        "type": "String"
+      },
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "brwView": "Відкрити",
+  "brwPageLoadFailed": "Помилка завантаження: {desc} ({type})",
+  "@brwPageLoadFailed": {
+    "placeholders": {
+      "desc": {
+        "type": "String"
+      },
+      "type": {
+        "type": "String"
+      }
+    }
+  },
+  "brwReturnHome": "На головну",
+  "brwFoundVideosCount": "Знайдено відео: {count}",
+  "@brwFoundVideosCount": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "brwSniffedVideosCount": "Перехоплено відео: {count}",
+  "@brwSniffedVideosCount": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "brwProbingDurationSize": "Визначення тривалості та розміру…",
+  "brwNoSniffedVideos": "Відео для завантаження не знайдено",
+  "brwRenameFileTooltip": "Перейменувати",
+  "brwProbing": "Перевірка…",
+  "brwVariantHighest": "{label} (макс.)",
+  "@brwVariantHighest": {
+    "placeholders": {
+      "label": {
+        "type": "String"
+      }
+    }
+  },
+  "brwPlay": "Дивитися",
+  "brwDownload": "Завантажити",
+  "brwCustomFileNameTitle": "Ім’я файлу",
+  "brwDownloadFileNameLabel": "Ім’я файлу (без розширення)",
+  "brwSelectedFileEmpty": "Вибраний файл порожній",
+  "brwScriptImported": "Скрипт імпортовано: {name}",
+  "@brwScriptImported": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "brwImportFailed": "Помилка імпорту: {error}",
+  "@brwImportFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "brwUserscriptSheetTitle": "Скрипти Via / UserScript ({count})",
+  "@brwUserscriptSheetTitle": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "brwErudaTitle": "Налагоджувач сторінок (Eruda)",
+  "brwErudaSubtitle": "Завантажується з CDN за запитом, додає плаваючу кнопку",
+  "brwRun": "Запуск",
+  "brwPasteUserscriptLabel": "Вставте JS-скрипт (підтримується // ==UserScript==)",
+  "brwImportFile": "З файлу",
+  "brwAddScript": "Додати скрипт",
+  "brwConsoleLogsTitle": "Журнал консолі ({count})",
+  "@brwConsoleLogsTitle": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "brwConsoleLogsEmpty": "Логів поки немає (тут з’явиться вивід console і помилки)",
+  "brwEditScriptTitle": "Змінити скрипт",
+  "brwScriptNameLabel": "Назва скрипту",
+  "brwScriptMatchesLabel": "Правила URL (через кому, напр. *://*/*)",
+  "brwScriptCodeLabel": "JS-код",
+  "brwNameLabel": "Назва",
+  "brwFolderInputLabel": "Тека (порожньо — без теки, або введіть нову)",
+  "brwMoveBookmarkFolderTitle": "Перемістити закладку",
+  "brwFolderNameInputLabel": "Назва теки (порожньо — без теки)",
+  "brwOpenWindowTitle": "Відкрити вікно",
+  "brwCloseWindowTooltip": "Закрити вікно",
+  "feedModeSequential": "По черзі",
+  "feedModeListLoop": "Повтор списку",
+  "feedModeSingleLoop": "Повтор відео",
+  "feedModeShuffleNoRepeat": "Випадково без повторів",
+  "feedModeSmartRecommend": "Розумні рекомендації",
+  "feedModeUnwatchedRecommend": "Непереглянуті",
+  "feedDefaultLocalSourceName": "Медіатека пристрою (за замовч.)",
+  "feedAiNotConfiguredTitle": "ШІ не налаштовано",
+  "feedAiNotConfiguredContent": "Спершу налаштуйте ШІ в розділі «Налаштування»",
+  "feedAiGoToSettingsBtn": "Налаштувати",
+  "feedIntroTitle": "Підказка",
+  "feedIntroContent": "· Довге натискання відкриває «Джерела стрічки» (до конкретної теки локально або на NAS), швидкість, деталі, яскравість і гучність до 200%.\n· Утримуйте прискорення й потягніть до замка внизу, щоб зафіксувати швидкість.",
+  "feedIntroDontShowAgain": "Більше не показувати",
+  "feedIntroConfirm": "Зрозуміло",
+  "feedLocalCacheDeleted": "Локальний кеш видалено",
+  "feedLocalCacheStarted": "Кешування запущено у фоні",
+  "feedAlreadyDownloadedPermanent": "Відео вже збережено назавжди",
+  "feedPromotingCacheToDownload": "Перенесення кешу в постійні завантаження…",
+  "feedPromotedToDestination": "Збережено в {dest}",
+  "@feedPromotedToDestination": {
+    "placeholders": {
+      "dest": {
+        "type": "String"
+      }
+    }
+  },
+  "feedPromoteFailedRetry": "Не вдалося перенести, повторіть",
+  "feedPermanentDownloadStarted": "Постійне завантаження в {dest}",
+  "@feedPermanentDownloadStarted": {
+    "placeholders": {
+      "dest": {
+        "type": "String"
+      }
+    }
+  },
+  "feedResumedAtPosition": "Продовжено з {time}",
+  "@feedResumedAtPosition": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "feedProSmartRecommendTitle": "Розумна ШІ-стрічка",
+  "feedProSmartRecommendDesc": "Розумні рекомендації ШІ доступні в Pro. Звичайні режими, повтор і випадковий порядок безкоштовні.",
+  "feedProAiEnrichTitle": "ШІ-розпізнавання та автотеги",
+  "feedProAiEnrichDesc": "ШІ-тегування за кадрами доступне в Pro. Ручні теги та локальні NFO залишаються безкоштовними.",
+  "feedCastSystemHint": "Увімкніть «Бездротовий екран / Трансляція» у налаштуваннях системи",
+  "feedAiEnriching": "Аналіз і підбір тегів…",
+  "feedAiEnrichSuccess": "{source}: створено тегів — {count}",
+  "@feedAiEnrichSuccess": {
+    "placeholders": {
+      "source": {
+        "type": "String"
+      },
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "feedAiEnrichFailed": "Помилка аналізу: {error}",
+  "@feedAiEnrichFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "feedDeletePermanentTitle": "Видалити назавжди?",
+  "feedDeletePermanentContent": "«{title}» буде видалено безповоротно. Файли SMB не потрапляють до кошика.",
+  "@feedDeletePermanentContent": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "feedDeletePermanentConfirmBtn": "Видалити назавжди",
+  "feedDeleteMissingCleaned": "Файл не знайдено, запис видалено: {title}",
+  "@feedDeleteMissingCleaned": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "feedDeleteMissingOrNoPerm": "Помилка: файл відсутній або немає прав",
+  "feedDeletePermanentDone": "Видалено назавжди: {title}",
+  "@feedDeletePermanentDone": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "feedDeleteFailed": "Помилка видалення: {error}",
+  "@feedDeleteFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "feedTrashCanceled": "Очищення скасовано, файл не переміщено",
+  "feedTrashFailed": "Помилка очищення: {error}",
+  "@feedTrashFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "feedMovedToTrash": "У кошику: {title}",
+  "@feedMovedToTrash": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "feedUndoTrashFailed": "Не вдалося скасувати: {error}",
+  "@feedUndoTrashFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "feedUnfavoritedToast": "Прибрано з обраного",
+  "feedNetworkSlowWithSpeed": "Повільна мережа (~{speed}) — можна закешувати",
+  "@feedNetworkSlowWithSpeed": {
+    "placeholders": {
+      "speed": {
+        "type": "String"
+      }
+    }
+  },
+  "feedNetworkSlowGeneric": "Повільна мережа — спробуйте закешувати відео",
+  "feedVideoLoadFailed": "Помилка завантаження відео",
+  "feedVideoLoadFailedDetail": "Помилка завантаження: {error}",
+  "@feedVideoLoadFailedDetail": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "feedNetworkPlayFailed": "Не вдається відтворити мережеве відео. Перевірте мережу та сервер",
+  "feedReloadVideo": "Перезавантажити",
+  "feedUnlockScreenTooltip": "Розблокувати екран",
+  "feedLockScreenTooltip": "Заблокувати екран",
+  "feedSpeedLabel": "Швидкість",
+  "feedAiRecommendBadge": "ШІ · {reason}",
+  "@feedAiRecommendBadge": {
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "feedNoPlayableVideo": "Немає доступних відео",
+  "feedSourceSummaryAll": "Усі (локально + мережа)",
+  "feedSourceSummaryCustomEmpty": "Свій вибір (порожньо)",
+  "feedSourceSummaryCustomSourcesFolders": "Свій вибір ({sources} джер. · {folders} тек)",
+  "@feedSourceSummaryCustomSourcesFolders": {
+    "placeholders": {
+      "sources": {
+        "type": "String"
+      },
+      "folders": {
+        "type": "String"
+      }
+    }
+  },
+  "feedSourceSummaryCustomSelectedCount": "Свій вибір (джерел: {count})",
+  "@feedSourceSummaryCustomSelectedCount": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "feedSourceSummaryCustomNames": "Свій вибір: {names}",
+  "@feedSourceSummaryCustomNames": {
+    "placeholders": {
+      "names": {
+        "type": "String"
+      }
+    }
+  },
+  "feedSourceSummaryCustomNamesMore": "Свій вибір: {names} та ще {count}",
+  "@feedSourceSummaryCustomNamesMore": {
+    "placeholders": {
+      "names": {
+        "type": "String"
+      },
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "feedSourceListSeparator": ", ",
+  "feedFolderRootName": "(Корінь)",
+  "feedSourceSheetTitle": "Джерела стрічки",
+  "feedSourcePickHeader": "Джерела та теки ({selected}/{total})",
+  "@feedSourcePickHeader": {
+    "placeholders": {
+      "selected": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "feedSourceDeselectAll": "Зняти всі",
+  "feedSourceNoConfigured": "Джерела не налаштовано. Проскануйте пристрій або додайте мережеве джерело в «Медіатеці».",
+  "feedSourceAllFoldersSubtitle": "{type} · усі теки",
+  "@feedSourceAllFoldersSubtitle": {
+    "placeholders": {
+      "type": {
+        "type": "String"
+      }
+    }
+  },
+  "feedSourceLimitedFoldersSubtitle": "{type} · тек: {count}",
+  "@feedSourceLimitedFoldersSubtitle": {
+    "placeholders": {
+      "type": {
+        "type": "String"
+      },
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "feedSourceCollapseFoldersTooltip": "Згорнути теки",
+  "feedSourceExpandFoldersTooltip": "Вибрати теки деревом",
+  "feedSourceCollapseAll": "Згорнути все",
+  "feedSourceExpandAll": "Розгорнути все",
+  "feedSourceRestoreAllFolders": "Усі теки",
+  "feedOptFavoriteTapToCancel": "Натисніть для скасування",
+  "feedOptNotFavorited": "Не в обраному",
+  "feedOptAiEnrichTitle": "ШІ-теги / метадані",
+  "feedOptCachedDeleteTitle": "У кеші · видалити кеш",
+  "feedOptCacheToLocalTitle": "Кешувати локально",
+  "feedOptCachedBadge": "У кеші",
+  "feedOptTempCleanableBadge": "Тимчасовий",
+  "feedOptDownloadedTitle": "Збережено в галерею",
+  "feedOptDownloadingTitle": "Збереження в галерею…",
+  "feedOptPromoteCacheTitle": "Перенести кеш у завантаження",
+  "feedOptDownloadPermanentTitle": "Завантажити назавжди",
+  "feedOptDownloadedBadge": "Завантажено",
+  "feedOptDownloadingBadge": "Завантаження",
+  "feedOptQuickPromoteBadge": "Швидко",
+  "feedOptExemptCleanBadge": "Не очищується",
+  "feedOptVideoDetailsTitle": "Про відео",
+  "feedOptVideoDetailsTrailing": "Кодек / розд. / бітрейт",
+  "feedOptBrightnessTitle": "Яскравість",
+  "feedOptResetDefault": "Скинути",
+  "feedOptVolumeTitle": "Гучність",
+  "feedOptVolumeBoostBadge": "{percent}% (підсил.)",
+  "@feedOptVolumeBoostBadge": {
+    "placeholders": {
+      "percent": {
+        "type": "String"
+      }
+    }
+  },
+  "feedOptVolumeBoostLabel": "Підсилення {percent}%",
+  "@feedOptVolumeBoostLabel": {
+    "placeholders": {
+      "percent": {
+        "type": "String"
+      }
+    }
+  },
+  "feedOptVideoFitTitle": "Масштаб кадру",
+  "feedOptVideoZoomTitle": "Масштаб відео",
+  "feedOptPlaybackOrderTitle": "Порядок",
+  "feedOptCastTitle": "Трансляція",
+  "feedOptCastTrailing": "Налаштування екрана",
+  "feedOptAudioOnlyTitle": "Лише звук",
+  "feedOptAudioOnlyOnTrailing": "Увімк. (натисніть щоб вимк.)",
+  "feedOptAudioOnlyOffTrailing": "Фоновий звук / економія",
+  "feedOptClearScreenTitle": "Чистий екран",
+  "feedOptRotateScreenTitle": "Повернути екран",
+  "feedOptClearScreenOffTrailing": "Сховати кнопки й текст",
+  "feedDetailsSourceLocal": "Локальна медіатека",
+  "feedDetailsSourceSmb": "SMB (локальна мережа)",
+  "feedDetailsSourceWebdav": "WebDAV",
+  "feedDetailsSourceNfs": "NFS (локальна мережа)",
+  "feedDetailsSourceRemoteFeed": "Підписка / потік",
+  "feedDetailsSourceScript": "Розширення",
+  "feedDetailsVideoBitrate": "Відео {rate}",
+  "@feedDetailsVideoBitrate": {
+    "placeholders": {
+      "rate": {
+        "type": "String"
+      }
+    }
+  },
+  "feedDetailsAudioBitrate": "Аудіо {rate}",
+  "@feedDetailsAudioBitrate": {
+    "placeholders": {
+      "rate": {
+        "type": "String"
+      }
+    }
+  },
+  "feedDetailsFieldTitle": "Назва",
+  "feedDetailsFieldContainer": "Контейнер",
+  "feedDetailsFieldVideoCodec": "Відеокодек",
+  "feedDetailsFieldAudioCodec": "Аудіокодек",
+  "feedDetailsFieldResolution": "Роздільність",
+  "feedDetailsFieldFps": "Кадри/с",
+  "feedDetailsFieldBitrate": "Бітрейт",
+  "feedDetailsFieldDuration": "Тривалість",
+  "feedDetailsFieldSize": "Розмір",
+  "feedDetailsFieldSource": "Джерело",
+  "feedDetailsFieldPath": "Шлях / адреса",
+  "feedSpeedPickerTitle": "Швидкість",
+  "feedSpeedNormal1x": "1.0x звичайна",
+  "feedZoomRestoredToast": "Масштаб скинуто",
+  "feedZoomPercentToast": "Зум {pct}%",
+  "@feedZoomPercentToast": {
+    "placeholders": {
+      "pct": {
+        "type": "String"
+      }
+    }
+  },
+  "feedSpeedRestored1xToast": "Швидкість 1x",
+  "feedSpeedLocked2xToast": "Зафіксовано 2x",
+  "feedSpeedSwitchedToast": "Швидкість: {speed}",
+  "@feedSpeedSwitchedToast": {
+    "placeholders": {
+      "speed": {
+        "type": "String"
+      }
+    }
+  },
+  "feedZoomResetButton": "Скинути",
+  "feedDeleteReleaseConfirm": "Відпустіть для видалення",
+  "feedDeleteSlideInHint": "Сюди для видалення",
+  "feedSpeedReleaseRestore1x": "Відпустіть для 1x",
+  "feedSpeedReleaseLock2x": "Відпустіть для фіксації 2x",
+  "feedSpeedSlideDownLock2x": "Потягніть униз для фіксації 2x",
+  "feedSpeedSlideSelectHint": "Вгору/вниз · відпустіть: {speed}",
+  "@feedSpeedSlideSelectHint": {
+    "placeholders": {
+      "speed": {
+        "type": "String"
+      }
+    }
+  },
+  "setFavIconTitle": "Значок обраного",
+  "setFavIconBuiltinSection": "Вбудовані значки",
+  "setFavIconCustomSection": "Свій значок",
+  "setFavIconCustomFeatureName": "Свій значок обраного",
+  "setFavIconCustomProDesc": "Завантаження власної картинки доступне в Pro. Вбудовані значки безкоштовні.",
+  "setFavIconWebUnsupported": "Імпорт зображень недоступний у Web-режимі",
+  "setFavIconPickerTitle": "Обрати значок обраного",
+  "setFavIconImportedSnack": "Свій значок імпортовано й застосовано",
+  "setFavIconImportRowTitle": "Імпорт із галереї (PNG / JPG)",
+  "setFavIconImportSelectedSub": "Значок установлено — натисніть для заміни",
+  "setFavIconImportEmptySub": "Рекомендується PNG із прозорим фоном",
+  "setFavIconClearRestore": "Видалити свій значок і скинути",
+  "setFavIconDisplayModeSection": "Режим показу",
+  "setFavIconHiddenSub": "Приховати значок на відео; статус видно в меню, подвійний тап перемикає з підказкою",
+  "setGestureTitle": "Жести",
+  "setGesturePortraitSection": "Вертикальний режим",
+  "setGestureLandscapeSection": "Горизонтальний повний екран",
+  "setGestureVerticalSection": "Вертикальний свайп (ліві/праві 1/4)",
+  "setGestureLeftBrightnessTitle": "Яскравість свайпом ліворуч",
+  "setGestureLeftBrightnessSub": "Угору/вниз у лівій чверті екрана (5%–100%)",
+  "setGestureRightVolumeTitle": "Гучність свайпом праворуч",
+  "setGestureRightVolumeSub": "Угору/вниз у правій чверті екрана (0%–200%)",
+  "setGestureEdgeSection": "Утримання країв (класика · ліва/права 1/4)",
+  "setGestureLeftEdgeTitle": "Утримання ліворуч",
+  "setGestureLeftEdgeSheetTitle": "Дія при утриманні ліворуч",
+  "setGestureRightEdgeTitle": "Утримання праворуч",
+  "setGestureRightEdgeSheetTitle": "Дія при утриманні праворуч",
+  "setGestureQuickBothVariable": "Шкала з обох боків",
+  "setGestureQuickBothFixed2x": "2x з обох боків",
+  "setGestureSpeedBarSection": "Вигляд шкали швидкості",
+  "setGestureClassicTitle": "Класичні жести",
+  "setGestureClassicSub": "Тап: пауза · подвійний: обране · утримання: меню",
+  "setGestureDouyinTitle": "Стиль коротких відео",
+  "setGestureDouyinSub": "Тап: сховати UI · подвійний: пауза · утримання: швидкість",
+  "setVideoFitTitle": "Масштаб і заповнення",
+  "setVideoFitLandscapeSection": "Горизонтально (реком.: заповнити)",
+  "setVideoFitPortraitSection": "Вертикально (реком.: вписати)",
+  "setVideoFitContainTitle": "Вписати (оригінальні пропорції)",
+  "setVideoFitContainSub": "Увесь кадр видно цілком; можливі чорні смуги",
+  "setVideoFitCoverTitle": "Заповнити (обрізка по краях)",
+  "setVideoFitCoverSub": "Без чорних смуг, із невеликою обрізкою країв",
+  "setVideoFitFillTitle": "Розтягнути (на весь екран)",
+  "setVideoFitFillSub": "Без обрізки, можливі спотворення пропорцій",
+  "setNetFeedTitle": "Підписки та WebDAV",
+  "setNetFeedSavedSnack": "Налаштування підписок і WebDAV збережено",
+  "setNetFeedIntro": "Глобальні заголовки та інтервал оновлення для M3U/JSON і потоків. Кожне джерело може перевизначити їх.",
+  "setNetFeedUaLabel": "User-Agent за замовч. (необов’язк.)",
+  "setNetFeedRefererLabel": "Referer за замовч. (необов’язк.)",
+  "setNetFeedRefreshTitle": "Автооновлення підписок",
+  "setNetFeedRefreshSub": "Перевіряти кожні {hours} год",
+  "@setNetFeedRefreshSub": {
+    "placeholders": {
+      "hours": {
+        "type": "String"
+      }
+    }
+  },
+  "setNetFeedHoursUnit": "{hours} год",
+  "@setNetFeedHoursUnit": {
+    "placeholders": {
+      "hours": {
+        "type": "String"
+      }
+    }
+  },
+  "setNetFeedDaysUnit": "{days} дн.",
+  "@setNetFeedDaysUnit": {
+    "placeholders": {
+      "days": {
+        "type": "String"
+      }
+    }
+  },
+  "setNetCacheTitle": "Мережевий кеш",
+  "setNetCacheThumbClearedSnack": "Кеш обкладинок очищено",
+  "setNetCacheClearedSnack": "Мережевий відеокеш очищено",
+  "setNetCacheStrategySheetTitle": "Стратегія кешування",
+  "setNetCacheThumbPolicySheetTitle": "Витягання мережевих обкладинок",
+  "setNetCacheRetentionSheetTitle": "Термін зберігання кешу",
+  "setNetCacheThumbCapSheetTitle": "Ліміт кешу обкладинок",
+  "setNetCacheRemoteFolderUpdatedSnack": "Теки прев’ю оновлено — перескануйте мережу",
+  "setNetCacheMaxSizeSheetTitle": "Ліміт обсягу кешу",
+  "setNetCacheIosLocTitle": "Місце завантаження на iOS",
+  "setNetCacheStorageSection": "Обсяг і очищення",
+  "setNetCacheUsageTitle": "Зайнято відеокешем",
+  "setNetCacheUsageSub": "{size} (відео: {count}) · ліміт {cap}",
+  "@setNetCacheUsageSub": {
+    "placeholders": {
+      "size": {
+        "type": "String"
+      },
+      "count": {
+        "type": "String"
+      },
+      "cap": {
+        "type": "String"
+      }
+    }
+  },
+  "setNetCacheTasksTitle": "Завдання кешу й завантажень",
+  "setNetCacheTasksActive": "Активно: {count}",
+  "@setNetCacheTasksActive": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "setNetCacheTasksViewList": "Список",
+  "setNetCachePolicySection": "Правила автокешу та зберігання",
+  "setNetCacheStrategyTitle": "Коли кешувати",
+  "setNetCacheRetentionTitle": "Зберігання кешу",
+  "setNetCacheMaxSizeTitle": "Ліміт кешу",
+  "setNetCacheThumbPolicyTitle": "Обкладинки мережевих відео",
+  "setNetCacheSidecarTitle": "Готові прев’ю з NAS",
+  "setNetCacheSidecarSub": "Шукати однойменні картинки поруч і в теках прев’ю перед витяганням кадру",
+  "setNetCacheRemoteFolderTitle": "Теки прев’ю",
+  "setNetCacheThumbCurrentSize": "Зайнято: {size}",
+  "@setNetCacheThumbCurrentSize": {
+    "placeholders": {
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "setNetCacheRemoteFolderDesc": "Назви тек через кому. Під час сканування перевіряються однойменні JPG/PNG/WebP у тій самій та вказаних теках.",
+  "setNetCacheRestoreDefault": "За замовч.",
+  "setPlaybackTitle": "Відтворення та екран",
+  "setPlaybackImmersiveSection": "Повне занурення",
+  "setPlaybackImmersiveTitle": "Приховувати рядок стану",
+  "setPlaybackImmersiveSub": "Ховати час і заряд під час перегляду; свайп зверху тимчасово покаже їх",
+  "setPlaybackAutoClearSection": "Автоприховування UI (класика)",
+  "setPlaybackAutoClearDesc": "Ховати елементи інтерфейсу після бездіяльності; тап по екрану поверне їх.",
+  "setPlaybackAutoClearCustomChip": "За таймером",
+  "setPlaybackAutoClearDelayLabel": "Затримка приховування",
+  "setPlaybackAutoClearDelayHint": "Напр.: 3",
+  "setPlaybackSecondsSuffix": "с",
+  "setPlaybackAutoClearDelayHelper": "Від 1 до 600 с (за замовч. 3 с)",
+  "setPlaybackHideBottomBarTitle": "Ховати нижню панель у стрічці",
+  "setPlaybackHideBottomBarSub": "Приховувати 4 вкладки у стрічці без мерехтіння при гортанні",
+  "setPlaybackBottomBarWakeLabel": "Показ нижньої панелі",
+  "setPlaybackWakeBackOnly": "Лише кнопка «Назад»",
+  "setPlaybackWakeTapOrBack": "Тап / кнопка «Назад»",
+  "setPlaybackWakeBackOnlyDesc": "Тап ставить паузу без показу вкладок; панель відкривається лише кнопкою «Назад».",
+  "setPlaybackWakeTapOrBackDesc": "Панель показується за тапом або кнопкою «Назад».",
+  "setPlaybackAutoResumeSection": "Автопродовження",
+  "setPlaybackAutoResumeTitle": "Запам’ятовувати позицію",
+  "setPlaybackAutoResumeSub": "Відкривати відео з останнього місця перегляду",
+  "setPlaybackResumeMinLabel": "Мін. тривалість для продовження",
+  "setPlaybackMinutesSuffix": "хв",
+  "setPlaybackResumeMinHelper": "0 — без обмежень (за замовч. ≥ 3 хв)",
+  "setPlaybackResumeToastTitle": "Підказка при продовженні",
+  "setPlaybackResumeToastSub": "Показувати в кутку «Продовжено з XX:XX»",
+  "setPlaybackResumeSafeRule": "Правило: спрацьовує при перегляді ≥ 10 с і залишку ≥ 15 с (прогрес < 95%).",
+  "setPlaybackInfoSection": "Підказки на екрані",
+  "setPlaybackResBadgeTitle": "Показувати роздільність",
+  "setPlaybackResBadgeSub": "При старті чи зміні відео показати роздільність (напр. 1920 x 1080) на 3 с",
+  "setPlaybackZoomResetTitle": "Кнопка скидання зуму",
+  "setPlaybackZoomResetSub": "Показувати кнопку «Скинути» після масштабування; подвійний тап двома пальцями працює завжди",
+  "setPlaybackVisualSection": "Екран і значки",
+  "setPlaybackVideoFitSub": "Верт.: {portrait} · Повний: {landscape}",
+  "@setPlaybackVideoFitSub": {
+    "placeholders": {
+      "portrait": {
+        "type": "String"
+      },
+      "landscape": {
+        "type": "String"
+      }
+    }
+  },
+  "setUpdateCopiedUrlSnack": "Посилання скопійовано, відкрийте його в браузері",
+  "setUpdateAvailableTitle": "Доступна версія {tag}",
+  "@setUpdateAvailableTitle": {
+    "placeholders": {
+      "tag": {
+        "type": "String"
+      }
+    }
+  },
+  "setUpdateCurrentVersion": "Поточна версія: {version}{sizeSuffix}",
+  "@setUpdateCurrentVersion": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      },
+      "sizeSuffix": {
+        "type": "String"
+      }
+    }
+  },
+  "setUpdateDefaultNotes": "Вийшла нова версія. Встановіть поверх — медіатека, теги та закладки збережуться.",
+  "setUpdateIgnoreBtn": "Пропустити",
+  "setUpdateLaterBtn": "Пізніше",
+  "setUpdateNowBtn": "Оновити",
+  "setUpdateCheckFailedTitle": "Не вдалося перевірити оновлення",
+  "setUpdateCheckFailedBody": "{message}\n\nПовторіть пізніше або завантажте пакет на дзеркалі / GitHub Releases, а також у групі QQ.",
+  "@setUpdateCheckFailedBody": {
+    "placeholders": {
+      "message": {
+        "type": "String"
+      }
+    }
+  },
+  "setUpdateGithubDlBtn": "Завантажити з GitHub",
+  "setUpdateMirrorDlBtn": "Дзеркало",
+  "setUpdateInstallLaunchFailed": "Не вдалося відкрити інсталятор — завантажте пакет через браузер.",
+  "setUpdateDownloadingPct": "Завантаження…",
+  "setUpdateDownloadingTitle": "Завантаження {tag}",
+  "@setUpdateDownloadingTitle": {
+    "placeholders": {
+      "tag": {
+        "type": "String"
+      }
+    }
+  },
+  "setUpdateNeedsPermTitle": "Потрібен дозвіл на встановлення",
+  "setUpdateDlFailedTitle": "Помилка завантаження оновлення",
+  "setUpdateNeedsPermBody": "Пакет завантажено.\n\nДозвольте «AIxPlayer» встановлення з невідомих джерел у налаштуваннях системи, а потім натисніть «Повторити».",
+  "setUpdateDlFailedBody": "{error}\n\nМожна також відкрити сторінку завантаження у браузері.",
+  "@setUpdateDlFailedBody": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "setUpdateNetworkErrorFallback": "Помилка мережі",
+  "setUpdateRetryInstallBtn": "Повторити",
+  "setStatsTitle": "Статистика та вподобання",
+  "setStatsPeriodDay": "День",
+  "setStatsPeriodWeek": "Тиждень",
+  "setStatsPeriodMonth": "Місяць",
+  "setStatsPeriodYear": "Рік",
+  "setStatsPeriodCustom": "Період",
+  "setStatsWindowAll": "За весь час",
+  "setStatsWindowYear": "{year} рік",
+  "@setStatsWindowYear": {
+    "placeholders": {
+      "year": {
+        "type": "String"
+      }
+    }
+  },
+  "setStatsWindowCustom": "Вибраний період",
+  "setStatsAdvFilterTitle": "Розширений фільтр",
+  "setStatsQuickRanges": "Швидкий вибір",
+  "setStatsYesterday": "Учора",
+  "setStatsLast7Days": "7 днів",
+  "setStatsLast30Days": "30 днів",
+  "setStatsLastMonth": "Минулий місяць",
+  "setStatsLastYear": "Минулий рік",
+  "setStatsDatePickerHelp": "Оберіть будь-які дати / тижні / місяці",
+  "setStatsCustomRangeBtn": "Власний діапазон дат",
+  "setStatsDurZeroMin": "0 хв",
+  "setStatsDurMin": "{mins} хв",
+  "@setStatsDurMin": {
+    "placeholders": {
+      "mins": {
+        "type": "String"
+      }
+    }
+  },
+  "setStatsDurHours": "{hours} год",
+  "@setStatsDurHours": {
+    "placeholders": {
+      "hours": {
+        "type": "String"
+      }
+    }
+  },
+  "setStatsDurHoursMin": "{hours} год {mins} хв",
+  "@setStatsDurHoursMin": {
+    "placeholders": {
+      "hours": {
+        "type": "String"
+      },
+      "mins": {
+        "type": "String"
+      }
+    }
+  },
+  "setStatsAdvFilterTooltip": "Розширений фільтр дат",
+  "setStatsPeriodHint": "Ураховується дата останнього перегляду · натисніть дату для фільтра",
+  "setStatsHeroAllLabel": "Загальний час перегляду",
+  "setStatsHeroPeriodLabel": "Час за {period}",
+  "@setStatsHeroPeriodLabel": {
+    "placeholders": {
+      "period": {
+        "type": "String"
+      }
+    }
+  },
+  "setStatsMetricPlays": "Переглядів",
+  "setStatsMetricPlaysVal": "{count}",
+  "@setStatsMetricPlaysVal": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "setStatsMetricCompletion": "Догляд",
+  "setStatsMetricFavRatio": "Обране",
+  "setStatsRankTitle": "Топ відео (натисніть для перегляду)",
+  "setStatsRankRewatched": "Найчастіше",
+  "setStatsRankLongest": "Найдовше",
+  "setStatsRankRecent": "Недавні",
+  "setStatsRankEmptyAll": "Історія поки порожня — подивіться кілька відео",
+  "setStatsRankEmptyPeriod": "За {period} переглядів не було",
+  "@setStatsRankEmptyPeriod": {
+    "placeholders": {
+      "period": {
+        "type": "String"
+      }
+    }
+  },
+  "setStatsRankPlayerTitle": "Топ переглядів",
+  "setStatsLibraryTitle": "Склад та обсяг медіатеки",
+  "setStatsNetworkLibLabel": "Мережа (NAS)",
+  "setStatsStorageVal": "{count} відео · {size}",
+  "@setStatsStorageVal": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      },
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "setStatsCatRankTitle": "Улюблені категорії",
+  "setStatsCatRankSub": "За переглядами, доглядом і обраним",
+  "setStatsCatRankEmpty": "Недостатньо даних про перегляди й категорії",
+  "setStatsCatMatchPct": "{pct}% збіг",
+  "@setStatsCatMatchPct": {
+    "placeholders": {
+      "pct": {
+        "type": "String"
+      }
+    }
+  },
+  "setStatsTagRankTitle": "Топ-8 тегів",
+  "setStatsTagRankEmpty": "Немає даних за тегами",
+  "setStatsTagCount": "#{tag} ({count})",
+  "@setStatsTagCount": {
+    "placeholders": {
+      "tag": {
+        "type": "String"
+      },
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "setStatsUngrouped": "Без теки",
+  "setStatsRowMeta": "Перегл.: {plays} · Час: {watch} · Догляд: {completion}% · {size}",
+  "@setStatsRowMeta": {
+    "placeholders": {
+      "plays": {
+        "type": "String"
+      },
+      "watch": {
+        "type": "String"
+      },
+      "completion": {
+        "type": "String"
+      },
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "setPinSaveFailedSnack": "Не вдалося зберегти PIN — перевірте права сховища",
+  "setPinSavedSnack": "PIN зашифровано й блокування ввімкнено",
+  "setLlmTestingStatus": "Перевірка доступності API…",
+  "setUpdateUpToDateSnack": "Установлено останню версію ({version})",
+  "@setUpdateUpToDateSnack": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "setUpdateNetworkRetryFallback": "Помилка мережі, повторіть пізніше",
+  "setLangSectionTop20": "Популярні мови (топ-20)",
+  "setLangSectionExtended": "Додаткові мови",
+  "setGestureShortClassic": "Класика",
+  "setGestureShortDouyin": "Короткі",
+  "setStartupTabTitle": "Стартовий екран",
+  "setStartupTabSub": "Під час запуску відкривати: {tab}",
+  "@setStartupTabSub": {
+    "placeholders": {
+      "tab": {
+        "type": "String"
+      }
+    }
+  },
+  "setFeedSourceAllSummary": "Усі відео (локально + мережа)",
+  "setFeedSourceCustomEmpty": "Свій вибір (порожньо)",
+  "setFeedSourceCustomFolders": "Свій вибір ({sources} джер. · {folders} тек)",
+  "@setFeedSourceCustomFolders": {
+    "placeholders": {
+      "sources": {
+        "type": "String"
+      },
+      "folders": {
+        "type": "String"
+      }
+    }
+  },
+  "setFeedSourceCustomCount": "Свій вибір (джерел: {sources})",
+  "@setFeedSourceCustomCount": {
+    "placeholders": {
+      "sources": {
+        "type": "String"
+      }
+    }
+  },
+  "setFeedSourceCustomNames": "Свій вибір: {names}",
+  "@setFeedSourceCustomNames": {
+    "placeholders": {
+      "names": {
+        "type": "String"
+      }
+    }
+  },
+  "setFeedSourceCustomNamesMore": "Свій вибір: {names} та ще {count}",
+  "@setFeedSourceCustomNamesMore": {
+    "placeholders": {
+      "names": {
+        "type": "String"
+      },
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "setAiHelpTitle": "Протоколи та моделі",
+  "setAiHelpS1Title": "1. Протокол API",
+  "setAiHelpS1Body": "Сумісний з OpenAI Chat Completions:\n• Перевірка: GET <Base URL>/models\n• Теги/пошук/рекомендації: POST <Base URL>/chat/completions\n• Авторизація: Authorization: Bearer <API Key> (локально можна порожньо)",
+  "setAiHelpS2Title": "2. Вимоги до моделі",
+  "setAiHelpS2Body": "Для розпізнавання кадрів передається image_url (data:image/jpeg;base64,...), тому потрібна мультимодальна модель (Vision). Текстові моделі працюють лише для пошуку та рекомендацій.",
+  "setAiHelpS3Title": "3. Приклади Base URL",
+  "setAiHelpS3Body": "• Ollama (локально/LAN): http://192.168.1.100:11434/v1\n  Моделі: qwen2.5-vl:7b, gemma3\n• LM Studio: http://192.168.1.100:1234/v1\n• Google AI Studio (сумісний із Gemini):\n  https://generativelanguage.googleapis.com/v1beta/openai\n• Інші сервіси (vLLM, OpenAI, OpenRouter, SiliconFlow, Qwen): вкажіть Base URL із /v1, API Key та назву Vision-моделі.",
+  "setAiHelpS4Title": "4. Приватність",
+  "setAiHelpS4Body": "Кадри та метадані надсилаються на ваш API лише за ручного запуску функцій ШІ. За локальної адреси дані не залишають мережу.",
+  "setThemeLockedFeatureName": "Тема «{name}»",
+  "@setThemeLockedFeatureName": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "setThemeLockedProDesc": "У безкоштовній версії доступні 3 теми (iOS Темна / iOS Світла / Сяйво). Інші 7 тем входять до Pro.",
+  "setSectionAdvanced": "Додатково",
+  "setAutoPlayEnterFeedTitle": "Автозапуск у стрічці",
+  "setAutoPlayEnterFeedSub": "Якщо вимкнено, стрічка лишається на паузі при вході — без раптового звуку",
+  "setFeedSourceTitle": "Джерела стрічки",
+  "setGestureEntrySub": "Верт.: {portrait} · Повний: {landscape}",
+  "@setGestureEntrySub": {
+    "placeholders": {
+      "portrait": {
+        "type": "String"
+      },
+      "landscape": {
+        "type": "String"
+      }
+    }
+  },
+  "setPlaybackImmersivePrefix": "Імерсив · ",
+  "setPlaybackClearPrefix": "Приховув. {label}",
+  "@setPlaybackClearPrefix": {
+    "placeholders": {
+      "label": {
+        "type": "String"
+      }
+    }
+  },
+  "setPlaybackResumeMinShort": "Позиція ≥{min} хв",
+  "@setPlaybackResumeMinShort": {
+    "placeholders": {
+      "min": {
+        "type": "String"
+      }
+    }
+  },
+  "setPlaybackResumeAnyShort": "Позиція завжди",
+  "setPlaybackResumeOffShort": "Позиція вимк.",
+  "setNetCacheEntrySub": "Зайнято {size} · {strategy} · {retention}",
+  "@setNetCacheEntrySub": {
+    "placeholders": {
+      "size": {
+        "type": "String"
+      },
+      "strategy": {
+        "type": "String"
+      },
+      "retention": {
+        "type": "String"
+      }
+    }
+  },
+  "setSectionNetworkSources": "Мережеві джерела та скрипти",
+  "setNetFeedEntrySub": "Заголовки M3U/JSON і оновлення кожні {hours} год",
+  "@setNetFeedEntrySub": {
+    "placeholders": {
+      "hours": {
+        "type": "String"
+      }
+    }
+  },
+  "setSectionStats": "Статистика та смаки",
+  "setStatsEntryTitle": "Звіт про перегляди",
+  "setStatsEntrySub": "Час перегляду, догляд, улюблені категорії та теги",
+  "setStatsProFeatureName": "Звіт про перегляди та вподобання",
+  "setStatsProDesc": "Детальна статистика часу, рейтинги та аналіз медіатеки доступні в Pro.",
+  "setAiHelpEntrySub": "Протокол OpenAI, вимоги до Vision і приклади Base URL",
+  "setAiModelLabel": "Модель",
+  "setAiApiKeyLabel": "API Key (необов’язк.)",
+  "setAiTmdbKeyLabel": "TMDB API Key (необов’язк. · пріоритет постерів)",
+  "setAiTmdbKeyHint": "Порожньо — спершу локальний .nfo, потім ШІ",
+  "setAiStrategyTitle": "Стратегія ШІ-тегів",
+  "setAiCategoryMgrTitle": "Категорії та теги",
+  "setAiCategoryMgrSub": "Категорій: {cats} · ШІ-тегів: {tags}",
+  "@setAiCategoryMgrSub": {
+    "placeholders": {
+      "cats": {
+        "type": "String"
+      },
+      "tags": {
+        "type": "String"
+      }
+    }
+  },
+  "setSectionCommunityPro": "Спільнота і Pro",
+  "setProActivatedTileTitle": "AIxPlayer Pro · активно",
+  "setProActivateTileTitle": "Активувати AIxPlayer Pro",
+  "setProActivatedTileSub": "{tier} (№ {id})",
+  "@setProActivatedTileSub": {
+    "placeholders": {
+      "tier": {
+        "type": "String"
+      },
+      "id": {
+        "type": "String"
+      }
+    }
+  },
+  "setProActivateTileSub": "Введіть офлайн-ключ (AIX-...) для розблокування функцій",
+  "setQqGroupTitle": "Офіційна група QQ AIxPlayer",
+  "setQqGroupSub": "Група: {group} (відгуки та ключі Pro)",
+  "@setQqGroupSub": {
+    "placeholders": {
+      "group": {
+        "type": "String"
+      }
+    }
+  },
+  "setVersionLoading": "Читання версії…",
+  "setLicenseProLabel": "Pro ({tier})",
+  "@setLicenseProLabel": {
+    "placeholders": {
+      "tier": {
+        "type": "String"
+      }
+    }
+  },
+  "setLicenseProDebug": "Pro (налагодж.)",
+  "setLicenseFree": "Безкоштовна",
+  "setAppVersionTitle": "Версія додатка",
+  "setVersionCopiedSnack": "Інформацію про версію скопійовано",
+  "setCheckUpdateTitle": "Перевірити оновлення",
+  "setCheckUpdateChecking": "Перевірка останньої версії…",
+  "setCheckUpdateIdle": "Фонова перевірка без помилок; сповіщення лише вручну",
+  "setPinDialogTitle": "Задати PIN-код",
+  "setPinDialogLabel": "Введіть PIN (4–6 цифр)",
+  "setPinDialogMinErr": "Введіть PIN щонайменше з 4 цифр",
+  "libSizeFilterLabel": "Розмір",
+  "libSizeUnlimited": "Будь-який",
+  "libSizeFilterTitle": "Фільтр за розміром",
+  "libSizeRangeInvalid": "Хибний діапазон",
+  "libSizeMatchedCount": "Знайдено {matched} / {total}",
+  "@libSizeMatchedCount": {
+    "placeholders": {
+      "matched": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "libSizeQuickRanges": "Швидкі діапазони",
+  "libSizeDragToAdjust": "Потягніть для налаштування",
+  "libSizeNoLimit": "Без обмеження",
+  "libSizeExactInputHint": "Точно (порожньо — без ліміту)",
+  "libSizeMin": "Мін.",
+  "libSizeMax": "Макс.",
+  "libSizeMinGreaterThanMax": "Мінімум не може бути більшим за максимум",
+  "libSizeIncludeUnknown": "Включати файли з невідомим розміром",
+  "libSizeIncludeUnknownSub": "Зберігати записи з нульовим розміром при увімкненому фільтрі",
+  "libSizeApplyMatched": "Застосувати ({matched})",
+  "@libSizeApplyMatched": {
+    "placeholders": {
+      "matched": {
+        "type": "String"
+      }
+    }
+  },
+  "libSizeApplyUnlimited": "Застосувати (будь-який)",
+  "libColdExportLine": "{path}  # {size} | перегл.: {count}",
+  "@libColdExportLine": {
+    "placeholders": {
+      "path": {
+        "type": "String"
+      },
+      "size": {
+        "type": "String"
+      },
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libColdExportCopied": "Скопійовано шляхів для H.265: {count}",
+  "@libColdExportCopied": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libColdConfirmMoveTitle": "Перемістити до кошика?",
+  "libColdConfirmMoveBody": "Вибрано відео: {count} ({size}).\nЇх можна відновити з кошика. Продовжити?",
+  "@libColdConfirmMoveBody": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      },
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "libColdConfirmMoveBtn": "У кошик",
+  "libColdConfirmEmptyTitle": "Очистити кошик?",
+  "libColdConfirmEmptyBody": "Усі відео в кошику буде видалено назавжди! Продовжити?",
+  "libColdEmptyConfirmBtn": "Видалити назавжди",
+  "libColdSelectedSummary": "Вибрано {selected} / {total} ({size})",
+  "@libColdSelectedSummary": {
+    "placeholders": {
+      "selected": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      },
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "libColdEmptyState": "Великих рідкісних відео немає — диск у порядку!",
+  "libColdItemSub": "{size} · перегл.: {count} · {path}",
+  "@libColdItemSub": {
+    "placeholders": {
+      "size": {
+        "type": "String"
+      },
+      "count": {
+        "type": "String"
+      },
+      "path": {
+        "type": "String"
+      }
+    }
+  },
+  "libDupNoneFound": "Дублікатів не знайдено",
+  "libDupSummary": "Точних груп: {exact} (звільнить {reclaim}) · схожих: {suspected}",
+  "@libDupSummary": {
+    "placeholders": {
+      "exact": {
+        "type": "String"
+      },
+      "reclaim": {
+        "type": "String"
+      },
+      "suspected": {
+        "type": "String"
+      }
+    }
+  },
+  "libDupSelectExtras": "Вибрати зайві копії",
+  "libDupEmptyState": "Чудово, дублікатів не виявлено!",
+  "libDupExactBadge": "Точний дубль",
+  "libDupSuspectedBadge": "Схоже відео",
+  "libDupGroupMeta": "{reason} · {count} шт.",
+  "@libDupGroupMeta": {
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      },
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libDupRecommendedKeep": "Залишити",
+  "libDupItemSub": "{size} · перегл.: {count} · {path}",
+  "@libDupItemSub": {
+    "placeholders": {
+      "size": {
+        "type": "String"
+      },
+      "count": {
+        "type": "String"
+      },
+      "path": {
+        "type": "String"
+      }
+    }
+  },
+  "libCleanupAssistantTitle": "Очищення диска",
+  "libColdEmptyTrashBtn": "Очистити кошик",
+  "libCleanupTabCold": "Великі рідкісні ({count})",
+  "@libCleanupTabCold": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libCleanupTabDup": "Дублікати ({count})",
+  "@libCleanupTabDup": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libColdExportBtn": "Експорт списку",
+  "libCleanupMoveToTrashBtn": "У кошик ({count})",
+  "@libCleanupMoveToTrashBtn": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libFolderGoUp": "Угору",
+  "libFolderSubInfoWithSubs": "Відео: {videos} · тек: {subs} · {size}",
+  "@libFolderSubInfoWithSubs": {
+    "placeholders": {
+      "videos": {
+        "type": "String"
+      },
+      "subs": {
+        "type": "String"
+      },
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "libFolderSubInfo": "Відео: {videos} · {size}",
+  "@libFolderSubInfo": {
+    "placeholders": {
+      "videos": {
+        "type": "String"
+      },
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "libFolderAppOnlyBadge": "Лише тут",
+  "libFolderActions": "Дії з текою",
+  "libFolderOpen": "Відкрити теку",
+  "libFolderPlayAll": "Дивитися всі відео в теці",
+  "libFolderUnhideMenu": "Показати знову (повернути в галерею)",
+  "libFolderHideMenu": "Приховати (лише в AIxPlayer)",
+  "libAiSearchEx1": "Нещодавно переглянуте обране",
+  "libAiSearchEx2": "Фантастика або бойовик довший за 10 хв",
+  "libAiSearchEx3": "Легка комедія з NAS",
+  "libAiSearchEx4": "Висока якість із тегом море або подорож",
+  "libAiSearchFailed": "Помилка ШІ-пошуку: {error}",
+  "@libAiSearchFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "libAiSearchAllIndexed": "Усі відео в цьому розділі проіндексовано",
+  "libAiSearchBackfillDone": "Проіндексовано відео: {count}",
+  "@libAiSearchBackfillDone": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libAiSearchBackfillInterrupted": "Індексацію перервано: {error}",
+  "@libAiSearchBackfillInterrupted": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "libAiSearchTitle": "ШІ-пошук за змістом",
+  "libAiSearchPlayAll": "Дивитися ({count})",
+  "@libAiSearchPlayAll": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libAiSearchHint": "Опишіть відео своїми словами…",
+  "libAiSearchSubmit": "Знайти",
+  "libAiSearchScopeAll": "Уся медіатека",
+  "libAiSearchScopeLocal": "Локально",
+  "libAiSearchScopeNetwork": "Мережа (NAS)",
+  "libAiSearchTryLabel": "Приклади:",
+  "libAiSearchIntentLlm": "Семантика ШІ · знайдено {count}",
+  "@libAiSearchIntentLlm": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libAiSearchIntentOffline": "Офлайн-розбір · знайдено {count}",
+  "@libAiSearchIntentOffline": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libAiSearchBackfilling": "Тиха індексація ({done}/{total})…",
+  "@libAiSearchBackfilling": {
+    "placeholders": {
+      "done": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "libAiSearchUnindexedHint": "Без опису/тегів: {count} відео",
+  "@libAiSearchUnindexedHint": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libAiSearchBackfillBtn": "Індекс 10 шт.",
+  "libAiSearchEmpty": "Нічого не знайдено — змініть запит або доповніть індекс",
+  "libBadgeLocal": "Локально",
+  "libCachePromoteSuccess": "Збережено в {dest} (назавжди)",
+  "@libCachePromoteSuccess": {
+    "placeholders": {
+      "dest": {
+        "type": "String"
+      }
+    }
+  },
+  "libCachePromoteFailed": "Помилка перенесення — файл кешу недоступний",
+  "libCacheTasksTitle": "Завантаження та кеш",
+  "libCacheClearFinished": "Прибрати готові",
+  "libCacheTabDownloadsActive": "Завантаження ({total}) · {active} акт.",
+  "@libCacheTabDownloadsActive": {
+    "placeholders": {
+      "total": {
+        "type": "String"
+      },
+      "active": {
+        "type": "String"
+      }
+    }
+  },
+  "libCacheTabDownloads": "Завантаження ({total})",
+  "@libCacheTabDownloads": {
+    "placeholders": {
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "libCacheTabCachesActive": "Кеш ({total}) · {active} акт.",
+  "@libCacheTabCachesActive": {
+    "placeholders": {
+      "total": {
+        "type": "String"
+      },
+      "active": {
+        "type": "String"
+      }
+    }
+  },
+  "libCacheTabCaches": "Кеш ({total})",
+  "@libCacheTabCaches": {
+    "placeholders": {
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "libCountAll": "Усі ({count})",
+  "@libCountAll": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libCacheFilterActive": "Активні ({count})",
+  "@libCacheFilterActive": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libCacheFilterCompleted": "Готові ({count})",
+  "@libCacheFilterCompleted": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libCacheEmptyDownloadsAll": "Постійних завантажень немає\nФайли в Movies/AIxPlayer не видаляються автоочищенням",
+  "libCacheEmptyDownloadsActive": "Немає активних завантажень",
+  "libCacheEmptyDownloadsCompleted": "Немає завершених завантажень",
+  "libCacheEmptyCachesAll": "Тимчасового кешу немає\nПерегляд мережі або «Кешувати» покаже прогрес тут",
+  "libCacheEmptyCachesActive": "Немає активних кеш-завдань",
+  "libCacheEmptyCachesCompleted": "Немає завершених кеш-завдань",
+  "libCacheStatusQueued": "У черзі…",
+  "libCacheStatusDownloadingUnknown": "Завантажено {received}…",
+  "@libCacheStatusDownloadingUnknown": {
+    "placeholders": {
+      "received": {
+        "type": "String"
+      }
+    }
+  },
+  "libCacheStatusPaused": "Пауза · {received} / {total} · {pct}%",
+  "@libCacheStatusPaused": {
+    "placeholders": {
+      "received": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      },
+      "pct": {
+        "type": "String"
+      }
+    }
+  },
+  "libCacheStatusPausedUnknown": "Пауза · завантажено {received}",
+  "@libCacheStatusPausedUnknown": {
+    "placeholders": {
+      "received": {
+        "type": "String"
+      }
+    }
+  },
+  "libCacheStatusCompleted": "Готово · {received}",
+  "@libCacheStatusCompleted": {
+    "placeholders": {
+      "received": {
+        "type": "String"
+      }
+    }
+  },
+  "libCacheStatusCancelled": "Скасовано",
+  "libCacheStatusFailed": "Помилка: {error}",
+  "@libCacheStatusFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "libCacheUnknownError": "Невідома помилка",
+  "libCacheTooltipPause": "Пауза",
+  "libCacheTooltipResume": "Продовжити",
+  "libCacheTooltipCancel": "Скасувати",
+  "libCacheTooltipDeleteTask": "Видалити завдання",
+  "libCacheTooltipPromote": "Зберегти назавжди",
+  "libCacheTooltipPlayDownload": "Дивитися завантаження",
+  "libCacheTooltipPlayCache": "Дивитися кеш",
+  "libTagBatchCreateCatsTitle": "Створити категорії списком",
+  "libTagBatchCreateCatsSub": "Розділяйте переносом рядка або комою:",
+  "libTagBatchCreateCatsHint": "Напр.: Жанр, Стиль, Люди\nабо по одній у рядку",
+  "libTagCreateAction": "Створити",
+  "libTagBatchCreatedCatsSnack": "Додано категорій: {count}",
+  "@libTagBatchCreatedCatsSnack": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libTagBatchAddToCatTitle": "Додати теги до «{category}»",
+  "@libTagBatchAddToCatTitle": {
+    "placeholders": {
+      "category": {
+        "type": "String"
+      }
+    }
+  },
+  "libTagBatchAddToCatSub": "Через кому, # або з нового рядка (наявні перенесуться сюди):",
+  "libTagBatchAddToCatHint": "Напр.: бойовик, фантастика\nабо #драма #4K",
+  "libTagBatchAddedToCatSnack": "Додано {count} тегів до «{category}»",
+  "@libTagBatchAddedToCatSnack": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      },
+      "category": {
+        "type": "String"
+      }
+    }
+  },
+  "libTagRenameCatTitle": "Перейменувати категорію",
+  "libTagCatNameLabel": "Назва категорії",
+  "libTagPickColorTitle": "Колір для «{category}»",
+  "@libTagPickColorTitle": {
+    "placeholders": {
+      "category": {
+        "type": "String"
+      }
+    }
+  },
+  "libTagApplyTplTitle": "Застосувати шаблон",
+  "libTagAiGenTplBtn": "ШІ-шаблон",
+  "libTagTplMergeTitle": "Об’єднати з поточними (реком.)",
+  "libTagTplMergeOnSub": "Зберегти наявні та додати нові із шаблону",
+  "libTagTplMergeOffSub": "Замінити поточні категорії вибраним шаблоном",
+  "libTagTplAppliedSnack": "Застосовано шаблон «{title}»",
+  "@libTagTplAppliedSnack": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "libTagTplApplyBtn": "Застосувати",
+  "libTagAiGenTplProName": "ШІ-генерація шаблону категорій",
+  "libTagAiGenTplProDesc": "Створення шаблону за вашою медіатекою доступне в Pro. Вбудовані шаблони безкоштовні.",
+  "libTagAiGenTplDoneSnack": "ШІ додав категорій: {count}",
+  "@libTagAiGenTplDoneSnack": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libTagNeedAtLeastOneCat": "Спершу створіть щонайменше одну категорію",
+  "libTagMoveSelectedTitle": "Перемістити {count} тегів до",
+  "@libTagMoveSelectedTitle": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libTagCatExistingCount": "Тегів: {count}",
+  "@libTagCatExistingCount": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libTagMovedCountSnack": "Переміщено тегів: {count}",
+  "@libTagMovedCountSnack": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libTagNeedTwoToMerge": "Оберіть щонайменше 2 теги для об’єднання",
+  "libTagMergedSnack": "Об’єднано {count} тегів у #{target}",
+  "@libTagMergedSnack": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      },
+      "target": {
+        "type": "String"
+      }
+    }
+  },
+  "libTagBatchDeleteTitle": "Видалити вибрані теги?",
+  "libTagBatchDeleteBody": "Буде прибрано {count} тегів із категорій і відео (файли не видаляються). Продовжити?",
+  "@libTagBatchDeleteBody": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libTagRemoveBtn": "Прибрати",
+  "libTagBatchDeletedSnack": "Видалено тегів: {count}",
+  "@libTagBatchDeletedSnack": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libTagUngrouped": "Без групи",
+  "libTagSingleActionSub": "Категорія: {category} · відео: {count}",
+  "@libTagSingleActionSub": {
+    "placeholders": {
+      "category": {
+        "type": "String"
+      },
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libTagMoveToOtherCat": "В іншу категорію",
+  "libTagRenameSyncAll": "Перейменувати всюди",
+  "libTagRemoveFromCatKeepUngrouped": "Прибрати з категорії (лишити без групи)",
+  "libTagDeleteFromAllVideos": "Видалити з усіх відео",
+  "libTagRenameTitle": "Перейменувати тег",
+  "libTagNewNameLabel": "Нова назва тегу",
+  "libTagRenamedSnack": "#{oldTag} перейменовано на #{newTag}",
+  "@libTagRenamedSnack": {
+    "placeholders": {
+      "oldTag": {
+        "type": "String"
+      },
+      "newTag": {
+        "type": "String"
+      }
+    }
+  },
+  "libTagUngroupedSnack": "#{tag} прибрано з категорії",
+  "@libTagUngroupedSnack": {
+    "placeholders": {
+      "tag": {
+        "type": "String"
+      }
+    }
+  },
+  "libTagDeletedSnack": "#{tag} видалено з усіх відео",
+  "@libTagDeletedSnack": {
+    "placeholders": {
+      "tag": {
+        "type": "String"
+      }
+    }
+  },
+  "libTagAiPolicyTitle": "Стратегія ШІ-тегів",
+  "libTagAiBuildTplShort": "ШІ-шаблон",
+  "libTagCatGroupHeader": "Категорії ({count})",
+  "@libTagCatGroupHeader": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libTagTemplatesBtn": "Шаблони",
+  "libTagBatchCreateShort": "Списком",
+  "libTagCatCardCollapse": "Тегів: {count} · згорнути",
+  "@libTagCatCardCollapse": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libTagCatCardExpand": "Тегів: {count} · розгорнути",
+  "@libTagCatCardExpand": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libTagCatDeletedSnack": "Видалено категорію «{category}»",
+  "@libTagCatDeletedSnack": {
+    "placeholders": {
+      "category": {
+        "type": "String"
+      }
+    }
+  },
+  "libTagBatchAddTagsMenu": "Додати теги списком",
+  "libTagDeleteCatMenu": "Видалити категорію",
+  "libTagCatEmptyHint": "Тегів поки немає — додайте їх кнопкою нижче",
+  "libTagBatchAddShort": "Додати теги",
+  "libTagSearchHint": "Пошук тегів…",
+  "libTagFilterUngrouped": "Без групи ({count})",
+  "@libTagFilterUngrouped": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libTagFilterUnused": "Порожні ({count})",
+  "@libTagFilterUnused": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libTagSelectAllVisible": "Вибрати всі",
+  "libTagEmptyFilter": "За фільтром тегів немає",
+  "libTagPoolItemSub": "{category} · відео: {count}",
+  "@libTagPoolItemSub": {
+    "placeholders": {
+      "category": {
+        "type": "String"
+      },
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libTagSelectedCount": "Вибрано: {count}",
+  "@libTagSelectedCount": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libTagManagerTitle": "Категорії та теги",
+  "libTagMultiSelectTooltip": "Масовий вибір",
+  "libTagPoolTab": "Теги ({count})",
+  "@libTagPoolTab": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libTagMoveCatBtn": "Перемістити",
+  "libTagMergeBtn": "Об’єднати",
+  "libTagCleanupBtn": "Видалити",
+  "libTagParsedCount": "Знайдено: {count}",
+  "@libTagParsedCount": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libTagMergeDialogTitle": "Об’єднати теги ({count})",
+  "@libTagMergeDialogTitle": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libTagMergeDialogSub": "Вибрані теги стануть одним спільним тегом на всіх відео:",
+  "libTagMergeTargetLabel": "Підсумкова назва тегу",
+  "libTagMergeConfirmBtn": "Об’єднати",
+  "libTagAiTplEmptyErr": "ШІ не повернув коректної структури — уточніть запит",
+  "libTagAiTplGenFailed": "Помилка генерації: {error}",
+  "@libTagAiTplGenFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "libTagAiTplDialogTitle": "ШІ-схема категорій",
+  "libTagAiTplDialogSub": "Опишіть тип вашої медіатеки (можна порожньо — ШІ вивчить назви й теги):",
+  "libTagAiTplDialogHint": "Напр.: аніме, кемпінг-влоги, наукова фантастика…",
+  "libTagAiTplGenerating": "Генерація…",
+  "libTagAiTplGenAndMerge": "Створити й додати",
+  "libSrcPasswordSavedKeep": "Пароль (збережено, порожньо — лишити)",
+  "libSrcPasswordKeepOrig": "Пароль (порожньо — лишити попередній)",
+  "libSrcPasswordKeep": "Пароль (порожньо — лишити)",
+  "libSrcPasswordOptional": "Пароль (необов’язк.)",
+  "libSrcNeedHost": "Вкажіть хост або IP-адресу",
+  "libSrcFetchingShares": "Отримання списку спільних тек…",
+  "libSrcNoSharesFound": "Підключено, але спільних тек не знайдено — введіть уручну",
+  "libSrcSharesFound": "Знайдено спільних тек: {count}",
+  "@libSrcSharesFound": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libSrcHostMultiSharesName": "{host} (тек: {count})",
+  "@libSrcHostMultiSharesName": {
+    "placeholders": {
+      "host": {
+        "type": "String"
+      },
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libSrcSelectedOneShare": "Вибрано теку: {share}",
+  "@libSrcSelectedOneShare": {
+    "placeholders": {
+      "share": {
+        "type": "String"
+      }
+    }
+  },
+  "libSrcSelectedMultiShares": "Вибрано тек ({count}): {shares}",
+  "@libSrcSelectedMultiShares": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      },
+      "shares": {
+        "type": "String"
+      }
+    }
+  },
+  "libSrcFetchSharesFailed": "Не вдалося отримати теки: {error}",
+  "@libSrcFetchSharesFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "libSrcFetchingExports": "Отримання списку експортів NFS…",
+  "libSrcNoExportsFound": "Підключено, але експортів не знайдено — введіть шлях (напр. /volume1/video)",
+  "libSrcExportsFound": "Знайдено експортів: {count}",
+  "@libSrcExportsFound": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libSrcPickNfsExportTitle": "Експорт NFS ({host})",
+  "@libSrcPickNfsExportTitle": {
+    "placeholders": {
+      "host": {
+        "type": "String"
+      }
+    }
+  },
+  "libSrcSelectedExport": "Вибрано експорт: {exportPath}",
+  "@libSrcSelectedExport": {
+    "placeholders": {
+      "exportPath": {
+        "type": "String"
+      }
+    }
+  },
+  "libSrcFetchExportsFailed": "Не вдалося отримати експорти: {error}",
+  "@libSrcFetchExportsFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "libSrcNeedHostAndExport": "Вкажіть хост і шлях експорту",
+  "libSrcNeedExportPath": "Вкажіть або виберіть шлях експорту",
+  "libSrcTestingNfs": "Перевірка NFS…",
+  "libSrcTestNfsOk": "Підключено: експорт NFS доступний",
+  "libSrcTestFailed": "Помилка підключення: {error}",
+  "@libSrcTestFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "libSrcNeedWebDavUrl": "Вкажіть адресу WebDAV",
+  "libSrcTestingWebDav": "Перевірка WebDAV…",
+  "libSrcDefaultWebDavName": "Диск WebDAV",
+  "libSrcTestWebDavOk": "Підключено: каталог WebDAV доступний",
+  "libSrcCloudGuideTitle": "Підключення 115 / Quark / Aliyun Drive",
+  "libSrcCloudGuideStep1": "1. Запустіть OpenList (AList) або CloudDrive2 на ПК, NAS чи роутері та увійдіть у хмарний диск.",
+  "libSrcCloudGuideStep2": "2. Увімкніть WebDAV (в OpenList рекомендовано «302 Redirect» для прямого потоку).",
+  "libSrcCloudGuideStep3": "3. Вкажіть тут http://IP:порт/dav і логін/пароль WebDAV, перевірте з’єднання та збережіть.",
+  "libSrcCloudGuideNote": "Примітка: офіційний API 115 призупинено — WebDAV зараз найстабільніший варіант.",
+  "libSrcNeedHostAndShare": "Вкажіть хост і виберіть спільну теку",
+  "libSrcTestingConn": "Перевірка підключення…",
+  "libSrcTestSmbOk": "Підключено: спільна тека доступна",
+  "libSrcWebDemoDir": "Демо-тека Web",
+  "libSrcPickLocalDirTitle": "Вибрати локальну теку",
+  "libSrcDefaultLocalFolder": "Локальна тека",
+  "libSrcDefaultLocalDirName": "Локальний каталог",
+  "libSrcDefaultFeedName": "Мережева підписка",
+  "libSrcNeedNfsExport": "Вкажіть або виберіть експорт NFS",
+  "libSrcNeedSmbShare": "Вкажіть або виберіть спільну теку",
+  "libSrcEditLocalTitle": "Змінити локальну теку",
+  "libSrcEditNetworkTitle": "Змінити мережеве джерело",
+  "libAddLocalDir": "Додати теку",
+  "libAddNetworkResource": "Додати мережу",
+  "libSrcAddTitle": "Додати джерело",
+  "libSrcLocalFolderSeg": "Локальна тека",
+  "libSrcProtocolLabel": "Протокол",
+  "libSrcProtoWebDav": "WebDAV (вкл. хмари)",
+  "libSrcProtoFeed": "Підписка M3U / JSON",
+  "libSrcDisplayNameLabel": "Назва (необов’язк.)",
+  "libSrcWebDavUrlLabel": "Адреса WebDAV",
+  "libSrcUserOptionalLabel": "Логін (необов’язк.)",
+  "libSrcCloudHintTitle": "Дивитися 115 / Quark / Aliyun / Baidu?",
+  "libSrcCloudGuideBtn": "Інструкція",
+  "libSrcCloudHintSub": "Змонтуйте через OpenList / AList / CloudDrive2 як WebDAV (із підтримкою 302).",
+  "libSrcOpenListName": "Диск OpenList",
+  "libSrcCloudDrive2Name": "Диск CloudDrive2",
+  "libSrcHostRequiredLabel": "Хост / IP *",
+  "libSrcPortLabel": "Порт",
+  "libSrcExportPathRequiredLabel": "Шлях експорту *",
+  "libSrcNfsExportHelper": "На NAS увімкніть insecure; для видалення потрібні права rw",
+  "libSrcBrowseBtn": "Огляд",
+  "libSrcSubdirOptionalLabel": "Підтека (необов’язк.)",
+  "libSrcFeedUrlLabel": "URL підписки",
+  "libSrcFeedFormatLabel": "Формат",
+  "libSrcFeedFormatAuto": "Авто (M3U/JSON)",
+  "libSrcFeedFormatM3u": "Список M3U / M3U8",
+  "libSrcFeedFormatJson": "JSON / AppleCMS",
+  "libSrcRefererOptionalLabel": "Referer (необов’язк.)",
+  "libSrcAllLocalVideosChip": "Усі відео пристрою",
+  "libSrcLocalLibraryShort": "Локальна бібліотека",
+  "libSrcDirPathLabel": "Шлях до теки",
+  "libSrcPickBtn": "Вибрати",
+  "libSrcSmbUserLabel": "Логін (порожньо — анонімно)",
+  "libSrcShareRequiredLabel": "Спільна тека *",
+  "libSrcShareHint": "movies або «Огляд»",
+  "libSrcShareHelper": "Через «Огляд» можна вибрати кілька тек (без /)",
+  "libSrcMultiShareRootHelper": "При виборі кількох тек скануються їхні корені",
+  "libSrcDomainOptionalLabel": "Домен / група (необов’язк.)",
+  "libSrcTestConnBtn": "Перевірити",
+  "libSrcSaveAndScanBtn": "Зберегти й сканувати",
+  "libSrcPickSmbSharesTitle": "Спільні теки ({host})",
+  "@libSrcPickSmbSharesTitle": {
+    "placeholders": {
+      "host": {
+        "type": "String"
+      }
+    }
+  },
+  "libSrcSelectedSharesCount": "Вибрано {selected} / {total}",
+  "@libSrcSelectedSharesCount": {
+    "placeholders": {
+      "selected": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "libSrcConfirmCountBtn": "ОК ({count})",
+  "@libSrcConfirmCountBtn": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libWebDemoLibrary": "Демо-медіатека Web",
+  "libOfflineSourcesSuffix": " (офлайн джерел: {count})",
+  "@libOfflineSourcesSuffix": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libBatchEnrichDone": "Оброблено відео (ШІ): {count}",
+  "@libBatchEnrichDone": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libBatchEnrichFailed": "Помилка аналізу: {error}",
+  "@libBatchEnrichFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "libBatchCacheDone": "Закешовано відео: {count}",
+  "@libBatchCacheDone": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libBatchCacheFailed": "Помилка кешування: {error}",
+  "@libBatchCacheFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "libBatchClearCacheDone": "Очищено кеш-файлів: {count}",
+  "@libBatchClearCacheDone": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libBatchRestoreInterestedDone": "Відновлено відео: {count}",
+  "@libBatchRestoreInterestedDone": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libBatchRestoreTrashDone": "Відновлено з кошика: {count}",
+  "@libBatchRestoreTrashDone": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libBatchRestoreTrashPartial": "Відновлено {restored}, не вдалося: {failed} — перевірте теку",
+  "@libBatchRestoreTrashPartial": {
+    "placeholders": {
+      "restored": {
+        "type": "String"
+      },
+      "failed": {
+        "type": "String"
+      }
+    }
+  },
+  "libRestoreCancelled": "Відновлення скасовано",
+  "libRestoreFailed": "Помилка відновлення: {error}",
+  "@libRestoreFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "libBatchDeletePermTitle": "Видалити назавжди?",
+  "libBatchDeletePermBody": "Видалити вибрані відео ({count} шт., {size}) безповоротно?",
+  "@libBatchDeletePermBody": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      },
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "libPermDeleteBtn": "Видалити назавжди",
+  "libBatchDeletedPermSnack": "Видалено назавжди: {count}",
+  "@libBatchDeletedPermSnack": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libBatchMovedTrashSnack": "У кошику: {count}",
+  "@libBatchMovedTrashSnack": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libCleanupCancelled": "Очищення скасовано",
+  "libDeleteSourceTitle": "Видалити джерело",
+  "libDeleteSourceBody": "Видалити «{name}» із медіатеки?\nІндекс видалиться, але вихідні файли на пристрої або NAS залишаться.",
+  "@libDeleteSourceBody": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "libSourceRemovedSnack": "Джерело «{name}» видалено",
+  "@libSourceRemovedSnack": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "libSourceEditConfig": "Налаштувати",
+  "libSourceRescan": "Пересканувати",
+  "libSourceSpeedTest": "Тест швидкості",
+  "libScanCancelledNote": " (зупинено, знайдене збережено)",
+  "libScanLimitNote": " (досягнуто ліміту, вкажіть підтеку)",
+  "libScanSkippedNote": ", пропущено тек: {count}",
+  "@libScanSkippedNote": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libScanRemovedNote": ", видалено записів: {count}",
+  "@libScanRemovedNote": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libScanDoneRemote": "Готово: у «{name}» знайдено {count}{removed}{skipped}{limit}{cancelled}",
+  "@libScanDoneRemote": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "count": {
+        "type": "String"
+      },
+      "removed": {
+        "type": "String"
+      },
+      "skipped": {
+        "type": "String"
+      },
+      "limit": {
+        "type": "String"
+      },
+      "cancelled": {
+        "type": "String"
+      }
+    }
+  },
+  "libScanDoneLocalRemoved": "Готово: у «{name}» знайдено {count}, очищено {removed}",
+  "@libScanDoneLocalRemoved": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "count": {
+        "type": "String"
+      },
+      "removed": {
+        "type": "String"
+      }
+    }
+  },
+  "libScanDoneLocal": "Готово: у «{name}» знайдено {count}",
+  "@libScanDoneLocal": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libScanFailed": "Помилка сканування: {error}",
+  "@libScanFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "libAllFilesAccessTitle": "Доступ до всіх файлів",
+  "libAllFilesAccessBody": "Для першого приховування теки потрібно один раз дозволити доступ до всіх файлів.",
+  "libAllFilesAccessGrantBtn": "Відкрити налаштування",
+  "libAllFilesAccessDeniedSnack": "Немає доступу до всіх файлів — приховування скасовано",
+  "libMigrateLegacyTitle": "Перенести старі приватні відео?",
+  "libMigrateLegacyBody": "Після перенесення вони з’являться у медіатеці та стрічці під захистом спільного блокування додатка.",
+  "libMigrateLegacyDone": "Перенесено відео: {count}",
+  "@libMigrateLegacyDone": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libMigrateLegacyFailed": "Помилка перенесення: {error}",
+  "@libMigrateLegacyFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "libContinueBtn": "Продовжити",
+  "libLockHideShort": "Приховати",
+  "libIosMoveProDesc": "Перенесення відео з «Фото» до приватного каталогу додатка.",
+  "libIosFilesAppName": "«Файли»",
+  "libIosRestoreTitle": "Відновити {count} відео в {dest}?",
+  "@libIosRestoreTitle": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      },
+      "dest": {
+        "type": "String"
+      }
+    }
+  },
+  "libIosLockTitle": "Приховати {count} відео?",
+  "@libIosLockTitle": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libIosRestoreFilesBody": "Після відновлення відео з’являться в {dest}.",
+  "@libIosRestoreFilesBody": {
+    "placeholders": {
+      "dest": {
+        "type": "String"
+      }
+    }
+  },
+  "libIosRestorePhotosBody": "Відео з’являться в {dest} як нові елементи.",
+  "@libIosRestorePhotosBody": {
+    "placeholders": {
+      "dest": {
+        "type": "String"
+      }
+    }
+  },
+  "libIosLockBody": "Буде імпортовано ~{size}, потім система запитає видалення оригіналів (торкнеться iCloud). Видалення AIxPlayer видалить приватні відео — зробіть копію.",
+  "@libIosLockBody": {
+    "placeholders": {
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "libIosRestoredSnack": "Відновлено в {dest}",
+  "@libIosRestoredSnack": {
+    "placeholders": {
+      "dest": {
+        "type": "String"
+      }
+    }
+  },
+  "libIosMovedPrivateSnack": "Перенесено до приватного розділу AIxPlayer",
+  "libIosMoveFailedSnack": "Не завершено, оновіть медіатеку: {error}",
+  "@libIosMoveFailedSnack": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "libIosLockFolderTitle": "Приховати всю теку?",
+  "libIosLockFolderBody": "Усі файли будуть перенесені з «Файлів» в AIxPlayer і видаляться разом із додатком. Зробіть копію.",
+  "libToggleFolderVisFailed": "Не вдалося змінити видимість теки",
+  "libFolderHiddenSnack": "Теку «{name}» приховано (лише AIxPlayer)",
+  "@libFolderHiddenSnack": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "libFolderUnhiddenSnack": "Тека «{name}» знову видима в галереї",
+  "@libFolderUnhiddenSnack": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "libLocalRefreshedNew": "Оновлено: нових відео {count}",
+  "@libLocalRefreshedNew": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libLocalRefreshedUpToDate": "Медіатека актуальна (усього {count})",
+  "@libLocalRefreshedUpToDate": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libNetRefreshFailed": "Не вдалося оновити мережу — перевірте з’єднання",
+  "libNetRefreshFailNote": ", помилок: {count}",
+  "@libNetRefreshFailNote": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libNetRefreshed": "Мережу оновлено (усього {count}{removed}{failed})",
+  "@libNetRefreshed": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      },
+      "removed": {
+        "type": "String"
+      },
+      "failed": {
+        "type": "String"
+      }
+    }
+  },
+  "libCleanupProName": "Пошук дублікатів і очищення диска",
+  "libCleanupProDesc": "Пошук дублікатів і рідкісних великих файлів доступний у Pro. Звичайне видалення і кошик безкоштовні.",
+  "libCleanupFailed": "Помилка очищення: {error}",
+  "@libCleanupFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "libIosUnknownLocalSource": "Не вдалося визначити локальне джерело",
+  "libIosDeletedCount": "Видалено відео: {count}",
+  "@libIosDeletedCount": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libIosDeletedPartial": "Видалено {count}, не вдалося: {failed} (записи збережено)",
+  "@libIosDeletedPartial": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      },
+      "failed": {
+        "type": "String"
+      }
+    }
+  },
+  "libLocalTrashEmpty": "Локальний кошик порожній",
+  "libEmptyLocalTrashTitle": "Очистити локальний кошик?",
+  "libEmptyLocalTrashPhotosBody": "Будуть видалені всі відео в кошику ({count} шт., {size}). Файли у додатку не відновлюються. Скасування системного вікна зупинить очищення.",
+  "@libEmptyLocalTrashPhotosBody": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      },
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "libEmptyLocalTrashBody": "Будуть видалені всі відео в кошику ({count} шт., {size}). Файли у додатку не відновлюються.",
+  "@libEmptyLocalTrashBody": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      },
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "libConfirmEmptyBtn": "Очистити",
+  "libEmptyTrashCancelled": "Очищення скасовано, відео збережено",
+  "libEmptyTrashFailed": "Помилка очищення: {error}",
+  "@libEmptyTrashFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "libEmptiedSwipeTrash": "Кошик .swipe_trash очищено ({count})",
+  "@libEmptiedSwipeTrash": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libRestoredItemSnack": "Відновлено: {title}",
+  "@libRestoredItemSnack": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "libAiSearchProName": "ШІ-пошук за змістом",
+  "libAiSearchProDesc": "Крос-бібліотечний ШІ-пошук доступний у Pro. Звичайний пошук і теги безкоштовні.",
+  "libViewSwitchedSnack": "Вигляд: {mode}",
+  "@libViewSwitchedSnack": {
+    "placeholders": {
+      "mode": {
+        "type": "String"
+      }
+    }
+  },
+  "libPickBrowseModeTitle": "Вибір вигляду медіатеки",
+  "libSortNewestShort": "Новіші",
+  "libSortOldestShort": "Старіші",
+  "libSortNameAscShort": "Ім’я А–Я",
+  "libSortNameDescShort": "Ім’я Я–А",
+  "libSortSizeDescShort": "Більші",
+  "libSortSizeAscShort": "Менші",
+  "libSortDurationDescShort": "Довші",
+  "libSortDurationAscShort": "Коротші",
+  "libSortLastPlayed": "Недавні",
+  "libSortPlayCountDescShort": "Популярні",
+  "libSortPlayCountAscShort": "Рідкісні",
+  "libSortColdLargeShort": "Великі рідкісні",
+  "libEmptyTrashIos": "Кошик порожній",
+  "libEmptyTrashSwipe": "Кошик (.swipe_trash) порожній",
+  "libEmptyUnwatched": "Немає непереглянутих відео",
+  "libEmptyDisliked": "Немає нецікавих відео",
+  "libEmptyCached": "Немає кешованих мережевих відео",
+  "libEmptySizeFilter": "Немає відео в діапазоні ({range})",
+  "@libEmptySizeFilter": {
+    "placeholders": {
+      "range": {
+        "type": "String"
+      }
+    }
+  },
+  "libEmptyTagFilter": "Немає відео за вибраними тегами",
+  "libEmptyNetwork": "Немає мережевих відео — додайте SMB / NFS / WebDAV",
+  "libEmptyLocal": "Немає локальних відео — проскануйте або додайте теку",
+  "libTagFilterSheetTitle": "Фільтр за категоріями та тегами",
+  "libManageCatsBtn": "Категорії",
+  "libSearchCatOrTagHint": "Пошук категорії чи тегу…",
+  "libCatGroupSelected": "Групу вибрано",
+  "libFilterWholeCat": "Уся група",
+  "libCatTagFilterChip": "Теги",
+  "libCatTagFilterChipCount": "Теги ({count})",
+  "@libCatTagFilterChipCount": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libSortNewestOpt": "Спочатку новіші",
+  "libSortOldestOpt": "Спочатку старіші",
+  "libSortSizeDescOpt": "За розміром (спад.)",
+  "libSortSizeAscOpt": "За розміром (зрост.)",
+  "libSortNameAscOpt": "За ім’ям A–Z",
+  "libSortNameDescOpt": "За ім’ям Z–A",
+  "libSortDurationDescOpt": "За тривалістю (спад.)",
+  "libSortDurationAscOpt": "За тривалістю (зрост.)",
+  "libSortPlayCountDescOpt": "Спочатку популярні",
+  "libSortPlayCountAscOpt": "Спочатку рідкісні",
+  "libSortColdLargeOpt": "Спочатку великі рідкісні",
+  "libCloseSortMenu": "Закрити сортування",
+  "libOfflineBannerSummaryMulti": "{first} (офлайн джерел: {count})",
+  "@libOfflineBannerSummaryMulti": {
+    "placeholders": {
+      "first": {
+        "type": "String"
+      },
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libOfflineBannerBody": "{summary}\nПоказано кешовані записи; кеш доступний для перегляду.",
+  "@libOfflineBannerBody": {
+    "placeholders": {
+      "summary": {
+        "type": "String"
+      }
+    }
+  },
+  "libCheckingSourcesBtn": "Перевірка…",
+  "libSortModeTooltip": "Сортування",
+  "libClearFiltersBtn": "Скинути фільтри",
+  "libRestoreToPhotosBtn": "У «Фото»",
+  "libRestoreBtn": "Відновити",
+  "libBatchClearCacheBtn": "Прибрати кеш",
+  "libBatchCacheSelectedBtn": "Кешувати",
+  "libBatchAiEnrichBtn": "ШІ-теги",
+  "libIosMovingBanner": "Перенесення та перевірка відео — не закривайте додаток",
+  "libBrowseModeTooltip": "{mode} (тап — змінити · утримання — вибрати)",
+  "@libBrowseModeTooltip": {
+    "placeholders": {
+      "mode": {
+        "type": "String"
+      }
+    }
+  },
+  "libSearchVideosHint": "Пошук відео…",
+  "libClearSearchTooltip": "Очистити пошук",
+  "libMoreActionsTooltip": "Ще",
+  "libScanAllLocalDone": "Сканування завершено: знайдено {count}",
+  "@libScanAllLocalDone": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libMigrateLegacyMenu": "Перенести старі приватні",
+  "libScanAllLocalMenu": "Сканувати весь пристрій",
+  "libCacheTasksMenu": "Завантаження та кеш",
+  "libManageSourceTooltip": "Джерела",
+  "libFilterUnwatched": "Не переглянуто",
+  "libFilterCached": "У кеші",
+  "libEmptyLocalTrashTooltip": "Очистити локальний кошик",
+  "libScanProgressWebDav": "WebDAV: тек {dirs} · відео {videos} · потоків {concurrency}",
+  "@libScanProgressWebDav": {
+    "placeholders": {
+      "dirs": {
+        "type": "String"
+      },
+      "videos": {
+        "type": "String"
+      },
+      "concurrency": {
+        "type": "String"
+      }
+    }
+  },
+  "libScanProgressOther": "{protocol}: тек {dirs} · відео {videos}{skipped}",
+  "@libScanProgressOther": {
+    "placeholders": {
+      "protocol": {
+        "type": "String"
+      },
+      "dirs": {
+        "type": "String"
+      },
+      "videos": {
+        "type": "String"
+      },
+      "skipped": {
+        "type": "String"
+      }
+    }
+  },
+  "libScanProgressSkippedSuffix": " · пропущено {count}",
+  "@libScanProgressSkippedSuffix": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libStopBtn": "Стоп",
+  "libAddNetworkSourceBtn": "Додати мережу",
+  "libCurrentFolderEmpty": "У цій теці немає відео",
+  "libBackToRootBtn": "У корінь",
+  "libFolderLockProName": "Приховування тек",
+  "libFolderLockProDesc": "Приховані теки видно лише в AIxPlayer і не потрапляють у галерею. Доступно в Pro.",
+  "libSpeedTestTitle": "Тест швидкості · {name}",
+  "@libSpeedTestTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "libSpeedTestRunning": "Вимірювання затримки та швидкості читання…",
+  "libSpeedTestLatency": "Затримка: {ms} ms",
+  "@libSpeedTestLatency": {
+    "placeholders": {
+      "ms": {
+        "type": "String"
+      }
+    }
+  },
+  "libSpeedTestReadSpeed": "Швидкість: {mbps} MB/s ({bits} Mbps)",
+  "@libSpeedTestReadSpeed": {
+    "placeholders": {
+      "mbps": {
+        "type": "String"
+      },
+      "bits": {
+        "type": "String"
+      }
+    }
+  },
+  "libSpeedTestSample": "Тест: {mb} MB / {sec} с",
+  "@libSpeedTestSample": {
+    "placeholders": {
+      "mb": {
+        "type": "String"
+      },
+      "sec": {
+        "type": "String"
+      }
+    }
+  },
+  "libSpeedTestNoVideos": "Немає відео для тесту пропускної здатності",
+  "libSpeedTestNoSample": "Не вдалося виміряти швидкість читання",
+  "libSpeedTestQuality": "Оцінка: {quality}",
+  "@libSpeedTestQuality": {
+    "placeholders": {
+      "quality": {
+        "type": "String"
+      }
+    }
+  },
+  "libSpeedTestFailed": "Помилка тесту",
+  "libSpeedTestRetestBtn": "Повторити",
+  "libCardViewsBadge": "👁 {count}",
+  "@libCardViewsBadge": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libListPlaysCount": "Перегл.: {count}",
+  "@libListPlaysCount": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  }
+}

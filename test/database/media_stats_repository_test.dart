@@ -1,4 +1,5 @@
 import 'package:drift/native.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import 'package:aix_player/core/database/app_database.dart';
@@ -18,6 +19,34 @@ void main() {
 
   tearDown(() async {
     await db.close();
+  });
+
+  test('Android trash and restore keep overlapping local sources in sync', () async {
+    debugDefaultTargetPlatformOverride = TargetPlatform.android;
+    addTearDown(() => debugDefaultTargetPlatformOverride = null);
+    final video = MediaItem(
+      id: 'camera',
+      sourceId: 'all',
+      sourceType: MediaSourceType.local,
+      relativePath: 'DCIM/a.mp4',
+      title: 'a',
+      uri: '/storage/emulated/0/DCIM/a.mp4',
+    );
+    final alias = video.copyWith(id: 'folder', sourceId: 'dcim');
+    await repo.upsertDiscoveredItems([video, alias]);
+    await repo.setTrashed(itemId: video.id, isTrashed: true, trashedUri: video.uri);
+    await repo.upsertDiscoveredItems([video.copyWith(id: 'rescan')]);
+    expect(await repo.queryLibrary(), isEmpty);
+    expect(await repo.queryLibrary(trashedOnly: true), hasLength(3));
+    await repo.setTrashed(itemId: alias.id, isTrashed: false, trashedUri: video.uri);
+    expect(await repo.queryLibrary(), hasLength(3));
+    const moved = '/storage/emulated/0/DCIM/.swipe_trash/a.mp4';
+    await repo.setTrashed(itemId: video.id, isTrashed: true, trashedUri: moved);
+    final pending = await repo.queryLibrary(trashedOnly: true);
+    expect(pending, hasLength(3));
+    expect(pending.map((e) => e.uri), everyElement(moved));
+    await repo.setTrashed(itemId: alias.id, isTrashed: false, trashedUri: video.uri);
+    expect((await repo.queryLibrary()).map((e) => e.uri), everyElement(video.uri));
   });
 
   test('incremental upsert preserves playCount, favorites, and AI tags', () async {
@@ -279,6 +308,109 @@ void main() {
 
     test('InMemoryMediaStatsRepository satisfies full contract', () async {
       await runContractSuite(InMemoryMediaStatsRepository());
+    });
+  });
+
+  group('fileModifiedAt sorting decoupled from playback and metadata updates', () {
+    Future<void> runDateSortSuite(MediaStatsRepository repository) async {
+      final tOld = DateTime.utc(2024, 1, 10, 8, 0, 0);
+      final tMid = DateTime.utc(2025, 6, 15, 12, 0, 0);
+      final tNew = DateTime.utc(2026, 3, 20, 18, 30, 0);
+
+      await repository.upsertDiscoveredItems([
+        MediaItem(
+          id: 'vid_old',
+          sourceId: 'src_1',
+          sourceType: MediaSourceType.local,
+          relativePath: 'old.mp4',
+          title: 'Old Clip',
+          uri: '/old.mp4',
+          fileModifiedAt: tOld,
+          updatedAt: tOld,
+        ),
+        MediaItem(
+          id: 'vid_mid',
+          sourceId: 'src_1',
+          sourceType: MediaSourceType.webdav,
+          relativePath: 'mid.mp4',
+          title: 'Mid Clip',
+          uri: 'https://nas/mid.mp4',
+          fileModifiedAt: tMid,
+          updatedAt: tMid,
+        ),
+        MediaItem(
+          id: 'vid_new',
+          sourceId: 'src_1',
+          sourceType: MediaSourceType.smb,
+          relativePath: 'new.mp4',
+          title: 'New Clip',
+          uri: '/smb/new.mp4',
+          fileModifiedAt: tNew,
+          updatedAt: tNew,
+        ),
+      ]);
+
+      // Watching, favoriting, tagging, or generating a thumbnail on the oldest
+      // video must NOT pin it to the top of newestAdded.
+      await repository.recordPlayback(
+        itemId: 'vid_old',
+        positionMs: 15000,
+        completionRate: 0.9,
+      );
+      await repository.setFavorite(itemId: 'vid_old', isFavorite: true);
+      await repository.updateTags(itemId: 'vid_old', tags: const ['favorite']);
+      await repository.updateThumbnailPath(
+        itemId: 'vid_old',
+        thumbnailPath: '/cache/old.jpg',
+      );
+      // Re-scanning without a new fileModifiedAt must preserve original file time.
+      await repository.upsertDiscoveredItems([
+        const MediaItem(
+          id: 'vid_old',
+          sourceId: 'src_1',
+          sourceType: MediaSourceType.local,
+          relativePath: 'old.mp4',
+          title: 'Old Clip',
+          uri: '/old.mp4',
+        ),
+      ]);
+
+      final newest = await repository.queryLibrary(sort: LibrarySort.newestAdded);
+      expect(newest.map((e) => e.id).toList(), ['vid_new', 'vid_mid', 'vid_old']);
+
+      final oldest = await repository.queryLibrary(sort: LibrarySort.oldestAdded);
+      expect(oldest.map((e) => e.id).toList(), ['vid_old', 'vid_mid', 'vid_new']);
+
+      // Explicit lastPlayedDesc still puts the watched video first.
+      final lastPlayed =
+          await repository.queryLibrary(sort: LibrarySort.lastPlayedDesc);
+      expect(lastPlayed.first.id, 'vid_old');
+
+      // When a file is genuinely updated on disk/NAS, rescan updates fileModifiedAt.
+      final tReplaced = DateTime.utc(2026, 12, 1, 9, 0, 0);
+      await repository.upsertDiscoveredItems([
+        MediaItem(
+          id: 'vid_old',
+          sourceId: 'src_1',
+          sourceType: MediaSourceType.local,
+          relativePath: 'old.mp4',
+          title: 'Old Clip',
+          uri: '/old.mp4',
+          fileModifiedAt: tReplaced,
+          updatedAt: tReplaced,
+        ),
+      ]);
+      final afterReplace =
+          await repository.queryLibrary(sort: LibrarySort.newestAdded);
+      expect(afterReplace.first.id, 'vid_old');
+    }
+
+    test('DriftMediaStatsRepository keeps newestAdded/oldestAdded stable after playback', () async {
+      await runDateSortSuite(repo);
+    });
+
+    test('InMemoryMediaStatsRepository keeps newestAdded/oldestAdded stable after playback', () async {
+      await runDateSortSuite(InMemoryMediaStatsRepository());
     });
   });
 }

@@ -1,0 +1,328 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="google-site-verification" content="IfS03MCcQ4wkQGj0PsGeDdomBP0e3X63ZVpBigornzg" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>AIxPlayer — Open-Source TikTok-Style Local &amp; NAS Short Video Player</title>
+  <meta name="description" content="AIxPlayer is a free, open-source, ad-free, offline-first TikTok-style local video player with vertical swipe navigation, local folder scanning, SMB/WebDAV NAS streaming, privacy lock, built-in sniffing downloads, duplicate cleanup, and local AI tagging." />
+  <meta name="keywords" content="AIxPlayer, TikTok-style local video player, vertical swipe video player, offline short video player, NAS short video player, SMB video player, WebDAV video player, open source Android video player" />
+  <link rel="canonical" href="https://youppos.github.io/AIxPlayer/en/" />
+  <link rel="alternate" hreflang="en" href="https://youppos.github.io/AIxPlayer/en/" />
+  <link rel="alternate" hreflang="zh-CN" href="https://youppos.github.io/AIxPlayer/" />
+  <link rel="alternate" hreflang="x-default" href="https://youppos.github.io/AIxPlayer/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="AIxPlayer — Open-Source TikTok-Style Local &amp; NAS Video Player" />
+  <meta property="og:description" content="Turn your phone storage, drives, and home NAS into a private vertical short-video feed. Free, GPL-3.0 open-source, ad-free, and offline-first." />
+  <meta property="og:url" content="https://youppos.github.io/AIxPlayer/en/" />
+  <meta property="og:image" content="https://youppos.github.io/AIxPlayer/media/showcase_feed.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="stylesheet" href="../styles.css" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "AIxPlayer",
+    "softwareVersion": "0.2.22",
+    "applicationCategory": "MultimediaApplication",
+    "operatingSystem": "Android 7.0+, iOS 15.0+ (Beta), Windows, macOS, Linux",
+    "license": "https://www.gnu.org/licenses/gpl-3.0.html",
+    "description": "Free, open-source, ad-free, offline-first TikTok-style local video player with vertical swipe playback, 3-slot preloading, local & NAS thumbnail preview matching, 5-level hold-to-speed, 200% volume boost, SMB/WebDAV NAS streaming, privacy lock, video sniffing downloads, duplicate cleanup, and local AI media organization.",
+    "url": "https://youppos.github.io/AIxPlayer/en/",
+    "downloadUrl": "https://github.com/youppos/AIxPlayer/releases/latest",
+    "codeRepository": "https://github.com/youppos/AIxPlayer",
+    "sameAs": [
+      "https://github.com/youppos/AIxPlayer",
+      "https://www.pgyer.com/aixplayer",
+      "https://www.bilibili.com/video/BV1DdU9z5Eh4/",
+      "https://meta.appinn.net/t/topic/99115",
+      "https://club.fnnas.com/forum.php?mod=viewthread&tid=79000"
+    ],
+    "featureList": [
+      "Vertical swipe local and NAS short video playback (TikTok-style)",
+      "3-slot sliding window preloading pool for instant switching",
+      "Local LRU thumbnail cache and NAS existing preview image matching",
+      "5-level edge hold-to-speed (0.75x - 2x) and capsule progress scrubber",
+      "Up to 200% software volume boost and brightness gesture",
+      "Direct LAN SMB v2/v3 and WebDAV (16-level deep scan, OpenList compatible)",
+      "M3U / M3U8 / JSON playlist feeds",
+      "Background blur mask, FLAG_SECURE screenshot blocking, hidden folders, PIN/biometric lock",
+      "Built-in ad-blocking video sniffing browser with concurrent resumable HLS/MP4 downloads",
+      "Fingerprint duplicate detection, cold large file finder, safe trash bin",
+      "BYOK local AI tagging (Ollama / LM Studio / vLLM / Gemini) and semantic search",
+      "Signed Android APK and unsigned iOS Beta IPA"
+    ],
+    "screenshot": [
+      "https://youppos.github.io/AIxPlayer/media/showcase_feed.png",
+      "https://youppos.github.io/AIxPlayer/media/showcase_library_browser.png",
+      "https://youppos.github.io/AIxPlayer/media/showcase_settings.png"
+    ],
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    },
+    "author": {
+      "@type": "Person",
+      "name": "youppos",
+      "url": "https://github.com/youppos"
+    }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "What is the best TikTok-style local video player for Android?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "AIxPlayer is a free, open-source (GPL-3.0) TikTok-style local video player for Android that lets you swipe vertically through videos stored in your device gallery, custom folders, or LAN SMB/WebDAV NAS without ads or cloud uploads."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Does AIxPlayer require a media server like Emby or Jellyfin?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. AIxPlayer connects directly to SMB v2/v3 shares, WebDAV servers (including OpenList and common NAS devices), and M3U/JSON feeds with no extra server setup."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Is AIxPlayer free and privacy-focused?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. AIxPlayer is open-source under GPL-3.0 with no ads and no telemetry. All credentials are stored in system-level encrypted storage, and it includes background blur, FLAG_SECURE screenshot protection, hidden folders, and PIN/biometric lock."
+        }
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav">
+      <a class="brand" href="#top">
+        <span class="brand-badge">▶</span>
+        <span>AIxPlayer</span>
+      </a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="#features">Features</a>
+        <a href="#screenshots">Screenshots</a>
+        <a href="#compare">Compare</a>
+        <a href="#faq">FAQ</a>
+        <a href="#download">Download</a>
+        <a class="lang-pill" href="../">简体中文</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container">
+        <div class="eyebrow">Open-Source · Free · Ad-Free · Offline-First</div>
+        <h1>A TikTok-Style Local &amp; NAS Short Video Player</h1>
+        <p class="hero-sub">
+          <strong>AIxPlayer</strong> turns your phone storage, local folders, and home <strong>SMB / WebDAV NAS</strong> shares into a private <strong>vertical swipe video feed</strong>. No media server required, zero ads, and your data stays strictly on your device.
+        </p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="https://github.com/youppos/AIxPlayer/releases/latest" target="_blank" rel="noopener noreferrer">GitHub Download</a>
+          <a class="btn btn-outline-primary" href="https://www.pgyer.com/aixplayer" target="_blank" rel="noopener noreferrer">China Mirror (PGYER)</a>
+          <a class="btn btn-secondary" href="https://github.com/youppos/AIxPlayer">View on GitHub</a>
+          <a class="btn btn-secondary" href="https://www.bilibili.com/video/BV1DdU9z5Eh4/">▶ Watch Demo</a>
+        </div>
+        <div class="trust-pills">
+          <span>GPL-3.0 Open Source</span>
+          <span>Data Stays Local</span>
+          <span>SMB v2/v3 &amp; WebDAV</span>
+          <span>Android 7.0+</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="features">
+      <div class="container">
+        <div class="section-head">
+          <h2>Core Features</h2>
+          <p>Built for large local video libraries and home NAS setups with smooth vertical swipe playback and privacy-first design.</p>
+        </div>
+        <div class="grid-3">
+          <article class="card">
+            <h3>📂 Multi-Source, No Server</h3>
+            <p>Scan your device gallery and custom folders recursively, or stream directly from LAN SMB v2/v3 shares, WebDAV (16-level deep scan, OpenList compatible), and M3U/JSON feeds.</p>
+          </article>
+          <article class="card">
+            <h3>📱 Instant Vertical Swipe Feed</h3>
+            <p>Low-memory playback pool (up to 3 active player instances) with sequential, shuffle, and smart recommendation modes, 5-level hold-to-speed, brightness, and 200% volume boost.</p>
+          </article>
+          <article class="card">
+            <h3>🔒 Privacy-First Protection</h3>
+            <p>Auto pause with Gaussian blur when backgrounded, Android <span class="code-inline">FLAG_SECURE</span> screenshot blocking, hidden folders, PIN/biometric lock, and Keystore-encrypted credentials.</p>
+          </article>
+          <article class="card">
+            <h3>⬇️ Sniffing Browser &amp; Downloads</h3>
+            <p>Minimal Via-style browser with AdBlock and user scripts. Automatically deduplicates HLS/MP4 streams with multi-threaded, resumable segmented downloads.</p>
+          </article>
+          <article class="card">
+            <h3>🧹 Deduplication &amp; Cleanup</h3>
+            <p>Folder, grid, compact, and list views with two-level categories/tags, duplicate detection, cold large file finder, and a safe trash bin before permanent deletion.</p>
+          </article>
+          <article class="card">
+            <h3>🤖 BYOK AI Tagging &amp; Search</h3>
+            <p>Supports Ollama, LM Studio, vLLM, and Gemini. Three-tier <span class="code-inline">.nfo</span> → TMDB → AI tagging pipeline, semantic search, and clickable viewing stats.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="screenshots">
+      <div class="container">
+        <div class="section-head">
+          <h2>Screenshots</h2>
+          <p>Real app captures covering the swipe feed, library &amp; sniffing browser, privacy controls, and local AI settings.</p>
+        </div>
+        <div class="shots">
+          <figure class="shot">
+            <figcaption>Swipe Feed · Playback &amp; Cast · Long-Press Menu · 5-Level Edge Speed</figcaption>
+            <img src="../media/showcase_feed.png" alt="AIxPlayer vertical swipe feed and playback controls" loading="lazy" />
+          </figure>
+          <figure class="shot">
+            <figcaption>Local Library &amp; Hidden Folders · Network Library (SMB / WebDAV) · Video Detection · Sniffed Sheet</figcaption>
+            <img src="../media/showcase_library_browser.png" alt="AIxPlayer media library and sniffing browser" loading="lazy" />
+          </figure>
+          <figure class="shot">
+            <figcaption>Downloads &amp; Cache Tasks · Themes &amp; Privacy · Playback Settings · Stats &amp; Local AI</figcaption>
+            <img src="../media/showcase_settings.png" alt="AIxPlayer downloads, privacy and AI configuration" loading="lazy" />
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section id="compare">
+      <div class="container">
+        <div class="section-head">
+          <h2>Comparison</h2>
+          <p>See how AIxPlayer compares with similar vertical local players and traditional movie players.</p>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Feature</th>
+                <th>AIxPlayer</th>
+                <th>Similar (ShortVideoPlayer / DyLike)</th>
+                <th>Traditional Players (VLC / MX Player)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Vertical swipe + preloading</td>
+                <td class="yes">Built-in (3-slot preload pool + smart shuffle)</td>
+                <td>Vertical swipe (partial preload)</td>
+                <td class="no">Requires returning to list</td>
+              </tr>
+              <tr>
+                <td>Direct NAS protocols</td>
+                <td class="yes">SMB v2/v3 + WebDAV (16-level) + M3U</td>
+                <td>ShortVideoPlayer: SMB/HTTP; DyLike: SMB/WebDAV</td>
+                <td>Partial support</td>
+              </tr>
+              <tr>
+                <td>Thumbnail preview</td>
+                <td class="yes">Built-in + NAS existing preview matching</td>
+                <td>Basic thumbnail preview</td>
+                <td>Partial support</td>
+              </tr>
+              <tr>
+                <td>Speed gesture / volume boost</td>
+                <td class="yes">5-level edge hold-to-speed + 200% boost</td>
+                <td>Hold-to-speed</td>
+                <td>Standard controls</td>
+              </tr>
+              <tr>
+                <td>Privacy lock (blur, anti-screenshot, hidden folders, PIN)</td>
+                <td class="yes">Built-in</td>
+                <td class="no">Basic</td>
+                <td class="no">Rare or paid</td>
+              </tr>
+              <tr>
+                <td>Sniffing downloads &amp; duplicate cleanup</td>
+                <td class="yes">HLS/MP4 concurrent downloads + fingerprint dedup</td>
+                <td class="no">None (ShortVideoPlayer has A-B clip export)</td>
+                <td class="no">No</td>
+              </tr>
+              <tr>
+                <td>Local AI tagging &amp; semantic search</td>
+                <td class="yes">BYOK (Ollama / LM Studio / Gemini / vLLM)</td>
+                <td class="no">No</td>
+                <td class="no">No</td>
+              </tr>
+              <tr>
+                <td>License &amp; Platforms</td>
+                <td class="yes">GPL-3.0 / SHA-256 · Android &amp; iOS Beta</td>
+                <td>Closed-source / indie Android-only</td>
+                <td class="no">Mixed / some include ads</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section id="faq">
+      <div class="container">
+        <div class="section-head">
+          <h2>FAQ</h2>
+        </div>
+        <div class="faq-list">
+          <details class="faq" open>
+            <summary>What is the best TikTok-style local video player for Android?</summary>
+            <p>AIxPlayer is an open-source (GPL-3.0) TikTok-style local video player built for Android, supporting vertical swipe playback across your device gallery, custom folders, and LAN SMB/WebDAV NAS shares with zero ads.</p>
+          </details>
+          <details class="faq">
+            <summary>Does AIxPlayer require Emby or Jellyfin?</summary>
+            <p>No. It connects directly to SMB v2/v3 shares, WebDAV servers, and M3U/JSON feeds without deploying any extra media server.</p>
+          </details>
+          <details class="faq">
+            <summary>Is it free and safe?</summary>
+            <p>Yes. Source code is publicly available under GPL-3.0, and APK releases are automatically built via GitHub Actions with SHA-256 checksums. No ads, no telemetry, and data stays local.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section id="download">
+      <div class="container">
+        <div class="section-head">
+          <h2>Download &amp; Community</h2>
+        </div>
+        <div class="grid-2">
+          <div class="card">
+            <h3>Latest Release</h3>
+            <p>Download the signed Android APK (<span class="code-inline">AIxPlayer-v*-arm64-v8a.apk</span>) directly from <a href="https://github.com/youppos/AIxPlayer/releases/latest" target="_blank" rel="noopener noreferrer">GitHub Releases</a>.</p>
+            <p style="margin-top: 10px;">For users in Mainland China, a faster mirror is available on <a href="https://www.pgyer.com/aixplayer" target="_blank" rel="noopener noreferrer">PGYER</a>.</p>
+          </div>
+          <div class="card">
+            <h3>Contribute &amp; Feedback</h3>
+            <p>Report bugs, request features, or contribute translations on <a href="https://github.com/youppos/AIxPlayer/issues">GitHub Issues</a>.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <div>© 2026 AIxPlayer · Open-source under <a href="https://github.com/youppos/AIxPlayer/blob/main/LICENSE">GPL-3.0</a> (Commercial license available)</div>
+      <div>
+        <a href="https://github.com/youppos/AIxPlayer">GitHub</a> ·
+        <a href="https://www.bilibili.com/video/BV1DdU9z5Eh4/">Bilibili</a> ·
+        <a href="../">简体中文</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

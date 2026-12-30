@@ -1,0 +1,7 @@
+arb-dir: lib/core/l10n/arb
+template-arb-file: app_en.arb
+output-localization-file: app_strings.dart
+output-dir: lib/core/l10n/generated
+output-class: AppStrings
+nullable-getter: false
+untranslated-messages-file: lib/core/l10n/untranslated.txt

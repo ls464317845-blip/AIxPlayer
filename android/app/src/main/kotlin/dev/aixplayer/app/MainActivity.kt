@@ -7,6 +7,7 @@ import android.content.Intent
 import android.content.pm.PackageManager
 import android.database.ContentObserver
 import android.graphics.Bitmap
+import android.graphics.BitmapFactory
 import android.media.MediaCodec
 import android.media.MediaExtractor
 import android.media.MediaFormat
@@ -70,6 +71,20 @@ class MainActivity : FlutterFragmentActivity() {
         }
     }
 
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
+            window.attributes = window.attributes.apply {
+                layoutInDisplayCutoutMode =
+                    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
+                        WindowManager.LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_ALWAYS
+                    } else {
+                        WindowManager.LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_SHORT_EDGES
+                    }
+            }
+        }
+    }
+
     override fun configureFlutterEngine(flutterEngine: FlutterEngine) {
         super.configureFlutterEngine(flutterEngine)
 
@@ -116,12 +131,10 @@ class MainActivity : FlutterFragmentActivity() {
                         }
                     }
                     "startOrUpdate" -> {
-                        val title = call.argument<String>("title") ?: "正在下载视频"
                         val progress = call.argument<Int>("progress") ?: -1
                         val activeCount = call.argument<Int>("activeCount") ?: 1
                         val intent = Intent(this, DownloadForegroundService::class.java).apply {
                             action = DownloadForegroundService.ACTION_START_OR_UPDATE
-                            putExtra(DownloadForegroundService.EXTRA_TITLE, title)
                             putExtra(DownloadForegroundService.EXTRA_PROGRESS, progress)
                             putExtra(DownloadForegroundService.EXTRA_ACTIVE_COUNT, activeCount)
                         }
@@ -168,6 +181,51 @@ class MainActivity : FlutterFragmentActivity() {
                             runOnUiThread { result.success(ok) }
                         }.start()
                     }
+                    "resizeImageToJpeg" -> {
+                        val bytes = call.argument<ByteArray>("bytes")
+                        val outputPath = call.argument<String>("outputPath") ?: ""
+                        val maxDim = call.argument<Int>("maxDim") ?: 480
+                        val quality = call.argument<Int>("quality") ?: 82
+                        if (bytes == null || bytes.isEmpty() || outputPath.isEmpty()) {
+                            result.success(false)
+                        } else {
+                            Thread {
+                                val ok = resizeImageToJpeg(bytes, outputPath, maxDim, quality)
+                                runOnUiThread { result.success(ok) }
+                            }.start()
+                        }
+                    }
+                    "getAppVersion" -> {
+                        try {
+                            val pkgInfo = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+                                packageManager.getPackageInfo(
+                                    packageName,
+                                    PackageManager.PackageInfoFlags.of(0),
+                                )
+                            } else {
+                                @Suppress("DEPRECATION")
+                                packageManager.getPackageInfo(packageName, 0)
+                            }
+                            val versionName = pkgInfo.versionName ?: ""
+                            val buildNumber = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
+                                pkgInfo.longVersionCode.toString()
+                            } else {
+                                @Suppress("DEPRECATION")
+                                pkgInfo.versionCode.toString()
+                            }
+                            result.success(
+                                mapOf(
+                                    "version" to versionName,
+                                    "buildNumber" to buildNumber,
+                                    "osVersion" to "Android ${Build.VERSION.RELEASE} (API ${Build.VERSION.SDK_INT})",
+                                    "deviceModel" to "${Build.MANUFACTURER} ${Build.MODEL}".trim(),
+                                    "abis" to Build.SUPPORTED_ABIS.joinToString(","),
+                                ),
+                            )
+                        } catch (e: Exception) {
+                            result.error("version_error", e.message, null)
+                        }
+                    }
                     "openCastSettings" -> {
                         val opened = openSystemCastSettings()
                         result.success(opened)
@@ -175,6 +233,14 @@ class MainActivity : FlutterFragmentActivity() {
                     "openAppSettings" -> {
                         val opened = openAppDetailsSettings()
                         result.success(opened)
+                    }
+                    "openExternalUrl" -> {
+                        val url = call.argument<String>("url")?.trim().orEmpty()
+                        result.success(openExternalUrl(url))
+                    }
+                    "installApk" -> {
+                        val path = call.argument<String>("path")?.trim().orEmpty()
+                        result.success(installApkFile(path))
                     }
                     "hasAllFilesAccess" -> {
                         result.success(hasAllFilesAccessPermission())
@@ -242,6 +308,16 @@ class MainActivity : FlutterFragmentActivity() {
                                     result.error("scan_hidden_folder_error", e.message, null)
                                 }
                             }
+                        }.start()
+                    }
+                    "moveLocalVideo" -> {
+                        val sourcePath = call.argument<String>("sourcePath") ?: ""
+                        val targetDir = call.argument<String>("targetDir") ?: ""
+                        val fileName = call.argument<String>("fileName") ?: ""
+                        val overwrite = call.argument<Boolean>("overwrite") ?: false
+                        Thread {
+                            val response = moveLocalVideoFile(sourcePath, targetDir, fileName, overwrite)
+                            runOnUiThread { result.success(response) }
                         }.start()
                     }
                     "trashMediaItems" -> {
@@ -637,6 +713,61 @@ class MainActivity : FlutterFragmentActivity() {
         }
     }
 
+    private fun openExternalUrl(rawUrl: String): Boolean {
+        if (!rawUrl.startsWith("https://") && !rawUrl.startsWith("http://")) {
+            return false
+        }
+        return try {
+            val intent = Intent(Intent.ACTION_VIEW, Uri.parse(rawUrl)).apply {
+                addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+            }
+            startActivity(intent)
+            true
+        } catch (_: Exception) {
+            false
+        }
+    }
+
+    private fun installApkFile(path: String): String {
+        if (path.isEmpty()) return "missing_file"
+        val file = File(path)
+        if (!file.exists() || file.length() <= 0L) return "missing_file"
+
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O &&
+            !packageManager.canRequestPackageInstalls()
+        ) {
+            return try {
+                val settingsIntent = Intent(
+                    Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES,
+                    Uri.parse("package:$packageName"),
+                ).apply {
+                    addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+                }
+                startActivity(settingsIntent)
+                "permission_required"
+            } catch (_: Exception) {
+                "failed"
+            }
+        }
+
+        return try {
+            val uri = androidx.core.content.FileProvider.getUriForFile(
+                this,
+                "$packageName.update_file_provider",
+                file,
+            )
+            val intent = Intent(Intent.ACTION_VIEW).apply {
+                setDataAndType(uri, "application/vnd.android.package-archive")
+                addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
+                addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+            }
+            startActivity(intent)
+            "launched"
+        } catch (_: Exception) {
+            "failed"
+        }
+    }
+
     private val supportedVideoExtensions = setOf(
         "mp4", "mkv", "mov", "webm", "avi", "m4v", "flv", "ts", "wmv", "3gp", "mpg", "mpeg"
     )
@@ -897,6 +1028,58 @@ class MainActivity : FlutterFragmentActivity() {
         }
     }
 
+    private fun resizeImageToJpeg(
+        bytes: ByteArray,
+        outputPath: String,
+        maxDim: Int,
+        quality: Int,
+    ): Boolean {
+        return try {
+            val bounds = BitmapFactory.Options().apply { inJustDecodeBounds = true }
+            BitmapFactory.decodeByteArray(bytes, 0, bytes.size, bounds)
+            val srcW = bounds.outWidth
+            val srcH = bounds.outHeight
+            if (srcW <= 0 || srcH <= 0) return false
+
+            var sampleSize = 1
+            val targetMax = maxOf(64, maxDim)
+            while ((srcW / (sampleSize * 2)) >= targetMax ||
+                (srcH / (sampleSize * 2)) >= targetMax
+            ) {
+                sampleSize *= 2
+            }
+
+            val opts = BitmapFactory.Options().apply {
+                inSampleSize = sampleSize
+                inPreferredConfig = Bitmap.Config.RGB_565
+            }
+            val decoded = BitmapFactory.decodeByteArray(bytes, 0, bytes.size, opts)
+                ?: return false
+            val scaled = if (decoded.width > targetMax || decoded.height > targetMax) {
+                val ratio = minOf(
+                    targetMax.toFloat() / decoded.width,
+                    targetMax.toFloat() / decoded.height,
+                )
+                val targetW = maxOf(1, (decoded.width * ratio).toInt())
+                val targetH = maxOf(1, (decoded.height * ratio).toInt())
+                Bitmap.createScaledBitmap(decoded, targetW, targetH, true)
+            } else {
+                decoded
+            }
+
+            val outFile = File(outputPath)
+            outFile.parentFile?.mkdirs()
+            FileOutputStream(outFile).use { fos ->
+                scaled.compress(Bitmap.CompressFormat.JPEG, quality.coerceIn(50, 95), fos)
+            }
+            if (scaled !== decoded) scaled.recycle()
+            decoded.recycle()
+            outFile.exists() && outFile.length() > 0
+        } catch (_: Exception) {
+            false
+        }
+    }
+
     private fun hasVideoPermission(): Boolean {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
             val fullGranted = ContextCompat.checkSelfPermission(
@@ -980,7 +1163,8 @@ class MainActivity : FlutterFragmentActivity() {
             MediaStore.Video.Media.DATA,
             MediaStore.Video.Media.SIZE,
             MediaStore.Video.Media.DURATION,
-            MediaStore.Video.Media.DATE_MODIFIED
+            MediaStore.Video.Media.DATE_MODIFIED,
+            MediaStore.Video.Media.DATE_ADDED
         )
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
             projection.add(MediaStore.Video.Media.RELATIVE_PATH)
@@ -1002,6 +1186,7 @@ class MainActivity : FlutterFragmentActivity() {
             val sizeIdx = cursor.getColumnIndex(MediaStore.Video.Media.SIZE)
             val durIdx = cursor.getColumnIndex(MediaStore.Video.Media.DURATION)
             val modIdx = cursor.getColumnIndex(MediaStore.Video.Media.DATE_MODIFIED)
+            val addedIdx = cursor.getColumnIndex(MediaStore.Video.Media.DATE_ADDED)
             val relIdx = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
                 cursor.getColumnIndex(MediaStore.Video.Media.RELATIVE_PATH)
             } else {
@@ -1030,6 +1215,8 @@ class MainActivity : FlutterFragmentActivity() {
                 val sizeBytes = if (sizeIdx >= 0) cursor.getLong(sizeIdx) else 0L
                 val durationMs = if (durIdx >= 0) cursor.getLong(durIdx) else 0L
                 val modifiedSec = if (modIdx >= 0) cursor.getLong(modIdx) else 0L
+                val addedSec = if (addedIdx >= 0) cursor.getLong(addedIdx) else 0L
+                val effectiveSec = if (modifiedSec > 0L) modifiedSec else addedSec
                 val contentUri = "${MediaStore.Video.Media.EXTERNAL_CONTENT_URI}/$id"
                 val playableUri = if (filePath.isNotEmpty()) filePath else contentUri
 
@@ -1050,7 +1237,7 @@ class MainActivity : FlutterFragmentActivity() {
                         "relativePath" to relativePath.replace('\\', '/'),
                         "sizeBytes" to sizeBytes,
                         "durationMs" to durationMs,
-                        "updatedAtMs" to (modifiedSec * 1000L)
+                        "updatedAtMs" to (effectiveSec * 1000L)
                     )
                 )
             }
@@ -1271,5 +1458,135 @@ class MainActivity : FlutterFragmentActivity() {
                 outFile.delete()
             }
         }
+    }
+
+    private fun resolvePhysicalVideoPath(rawPath: String): String? {
+        val trimmed = rawPath.trim()
+        if (trimmed.isEmpty()) return null
+        if (trimmed.startsWith("file://")) {
+            return Uri.parse(trimmed).path
+        }
+        if (!trimmed.startsWith("content://")) {
+            return trimmed
+        }
+        return try {
+            val projection = arrayOf(MediaStore.Video.Media.DATA)
+            contentResolver.query(Uri.parse(trimmed), projection, null, null, null)?.use { cursor ->
+                if (cursor.moveToFirst()) {
+                    val idx = cursor.getColumnIndex(MediaStore.Video.Media.DATA)
+                    if (idx >= 0) cursor.getString(idx) else null
+                } else {
+                    null
+                }
+            }
+        } catch (_: Exception) {
+            null
+        }
+    }
+
+    private fun moveLocalVideoFile(
+        rawSourcePath: String,
+        rawTargetDir: String,
+        rawFileName: String,
+        overwrite: Boolean,
+    ): Map<String, Any> {
+        if (!hasAllFilesAccessPermission()) {
+            return mapOf(
+                "ok" to false,
+                "needsPermission" to true,
+                "errorCode" to "NEED_ALL_FILES_ACCESS",
+                "message" to "All files access permission is required to move local videos.",
+            )
+        }
+        val srcResolved = resolvePhysicalVideoPath(rawSourcePath)
+        if (srcResolved.isNullOrBlank()) {
+            return mapOf(
+                "ok" to false,
+                "errorCode" to "INVALID_SOURCE",
+                "message" to "Unable to resolve source video path.",
+            )
+        }
+        val srcFile = File(srcResolved)
+        if (!srcFile.exists() || !srcFile.isFile) {
+            return mapOf(
+                "ok" to false,
+                "errorCode" to "SOURCE_NOT_FOUND",
+                "message" to "Source file does not exist: $srcResolved",
+            )
+        }
+        val targetDir = File(rawTargetDir.trim())
+        if (!targetDir.exists() && !targetDir.mkdirs()) {
+            return mapOf(
+                "ok" to false,
+                "errorCode" to "MKDIR_FAILED",
+                "message" to "Failed to create target directory: ${targetDir.absolutePath}",
+            )
+        }
+        val finalName = rawFileName.trim().ifEmpty { srcFile.name }
+        val dstFile = File(targetDir, finalName)
+        if (srcFile.absolutePath == dstFile.absolutePath) {
+            return mapOf(
+                "ok" to true,
+                "skipped" to true,
+                "destPath" to dstFile.absolutePath,
+                "finalFileName" to finalName,
+            )
+        }
+        if (dstFile.exists() && !overwrite) {
+            return mapOf(
+                "ok" to false,
+                "errorCode" to "DEST_EXISTS",
+                "message" to "Destination file already exists.",
+            )
+        }
+        if (dstFile.exists() && overwrite) {
+            dstFile.delete()
+        }
+
+        val moved = try {
+            if (srcFile.renameTo(dstFile)) {
+                true
+            } else {
+                srcFile.inputStream().use { input ->
+                    FileOutputStream(dstFile).use { output ->
+                        input.copyTo(output)
+                        output.fd.sync()
+                    }
+                }
+                if (dstFile.exists() && dstFile.length() == srcFile.length()) {
+                    srcFile.delete()
+                } else {
+                    dstFile.delete()
+                    false
+                }
+            }
+        } catch (e: Exception) {
+            return mapOf(
+                "ok" to false,
+                "errorCode" to "MOVE_FAILED",
+                "message" to (e.message ?: "Failed to move file."),
+            )
+        }
+
+        if (!moved) {
+            return mapOf(
+                "ok" to false,
+                "errorCode" to "MOVE_FAILED",
+                "message" to "Unable to move file to destination.",
+            )
+        }
+
+        MediaScannerConnection.scanFile(
+            this,
+            arrayOf(srcFile.absolutePath, dstFile.absolutePath),
+            null,
+            null,
+        )
+        return mapOf(
+            "ok" to true,
+            "skipped" to false,
+            "destPath" to dstFile.absolutePath,
+            "finalFileName" to dstFile.name,
+        )
     }
 }

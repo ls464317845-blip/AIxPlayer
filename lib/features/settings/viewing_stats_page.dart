@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../core/l10n/app_localizations.dart';
 import '../../core/models/media_item.dart';
 import '../../core/models/tag_category.dart';
 import '../../core/providers/app_providers.dart';
@@ -95,6 +96,45 @@ extension StatsPeriodX on StatsPeriod {
     }
   }
 
+  String localizedShortLabel(AppLocalizations l10n) => switch (this) {
+        StatsPeriod.all => l10n.s.filterAll,
+        StatsPeriod.day => l10n.s.setStatsPeriodDay,
+        StatsPeriod.week => l10n.s.setStatsPeriodWeek,
+        StatsPeriod.month => l10n.s.setStatsPeriodMonth,
+        StatsPeriod.year => l10n.s.setStatsPeriodYear,
+        StatsPeriod.custom => l10n.s.setStatsPeriodCustom,
+      };
+
+  String localizedDescribeWindow(
+    AppLocalizations l10n,
+    DateTime anchor, {
+    DateTimeRange? customRange,
+  }) {
+    String fmt(DateTime dt) =>
+        '${dt.year}-${dt.month.toString().padLeft(2, '0')}-${dt.day.toString().padLeft(2, '0')}';
+    final ref = anchor.toLocal();
+    final m = ref.month.toString().padLeft(2, '0');
+    final d = ref.day.toString().padLeft(2, '0');
+    switch (this) {
+      case StatsPeriod.all:
+        return l10n.s.setStatsWindowAll;
+      case StatsPeriod.day:
+        return '${ref.year}-$m-$d';
+      case StatsPeriod.week:
+        final start = DateTime(ref.year, ref.month, ref.day)
+            .subtract(Duration(days: ref.weekday - DateTime.monday));
+        final end = start.add(const Duration(days: 6));
+        return '${start.month}/${start.day} - ${end.month}/${end.day}';
+      case StatsPeriod.month:
+        return '${ref.year}-$m';
+      case StatsPeriod.year:
+        return l10n.s.setStatsWindowYear('${ref.year}');
+      case StatsPeriod.custom:
+        if (customRange == null) return l10n.s.setStatsWindowCustom;
+        return '${fmt(customRange.start)} ~ ${fmt(customRange.end)}';
+    }
+  }
+
   String describeWindow(
     DateTime anchor, {
     DateTimeRange? customRange,
@@ -157,6 +197,7 @@ class _ViewingStatsPageState extends ConsumerState<ViewingStatsPage> {
     await showModalBottomSheet<void>(
       context: context,
       builder: (sheetCtx) {
+        final l10n = AppLocalizations.of(sheetCtx);
         return SafeArea(
           child: Padding(
             padding: const EdgeInsets.fromLTRB(16, 12, 16, 20),
@@ -168,10 +209,10 @@ class _ViewingStatsPageState extends ConsumerState<ViewingStatsPage> {
                   children: [
                     Icon(Icons.tune_rounded, size: 18, color: accent),
                     const SizedBox(width: 8),
-                    const Expanded(
+                    Expanded(
                       child: Text(
-                        '高级时间筛选',
-                        style: TextStyle(
+                        l10n.s.setStatsAdvFilterTitle,
+                        style: const TextStyle(
                           fontSize: 16,
                           fontWeight: FontWeight.w700,
                         ),
@@ -186,7 +227,7 @@ class _ViewingStatsPageState extends ConsumerState<ViewingStatsPage> {
                 ),
                 const SizedBox(height: 8),
                 Text(
-                  '快捷时间段',
+                  l10n.s.setStatsQuickRanges,
                   style: TextStyle(fontSize: 12, color: tokens.mutedText),
                 ),
                 const SizedBox(height: 8),
@@ -195,7 +236,7 @@ class _ViewingStatsPageState extends ConsumerState<ViewingStatsPage> {
                   runSpacing: 8,
                   children: [
                     ActionChip(
-                      label: const Text('昨天'),
+                      label: Text(l10n.s.setStatsYesterday),
                       onPressed: () {
                         Navigator.of(sheetCtx).pop();
                         setState(() {
@@ -206,7 +247,7 @@ class _ViewingStatsPageState extends ConsumerState<ViewingStatsPage> {
                       },
                     ),
                     ActionChip(
-                      label: const Text('近 7 天'),
+                      label: Text(l10n.s.setStatsLast7Days),
                       onPressed: () {
                         Navigator.of(sheetCtx).pop();
                         setState(() {
@@ -219,7 +260,7 @@ class _ViewingStatsPageState extends ConsumerState<ViewingStatsPage> {
                       },
                     ),
                     ActionChip(
-                      label: const Text('近 30 天'),
+                      label: Text(l10n.s.setStatsLast30Days),
                       onPressed: () {
                         Navigator.of(sheetCtx).pop();
                         setState(() {
@@ -232,7 +273,7 @@ class _ViewingStatsPageState extends ConsumerState<ViewingStatsPage> {
                       },
                     ),
                     ActionChip(
-                      label: const Text('上个月'),
+                      label: Text(l10n.s.setStatsLastMonth),
                       onPressed: () {
                         Navigator.of(sheetCtx).pop();
                         setState(() {
@@ -243,7 +284,7 @@ class _ViewingStatsPageState extends ConsumerState<ViewingStatsPage> {
                       },
                     ),
                     ActionChip(
-                      label: const Text('去年'),
+                      label: Text(l10n.s.setStatsLastYear),
                       onPressed: () {
                         Navigator.of(sheetCtx).pop();
                         setState(() {
@@ -272,7 +313,7 @@ class _ViewingStatsPageState extends ConsumerState<ViewingStatsPage> {
                         firstDate: DateTime(2020, 1, 1),
                         lastDate: today.add(const Duration(days: 1)),
                         initialDateRange: initial,
-                        helpText: '选择任意几天 / 几周 / 几个月',
+                        helpText: l10n.s.setStatsDatePickerHelp,
                       );
                       if (picked != null && mounted) {
                         setState(() {
@@ -282,7 +323,7 @@ class _ViewingStatsPageState extends ConsumerState<ViewingStatsPage> {
                       }
                     },
                     icon: const Icon(Icons.date_range_rounded, size: 18),
-                    label: const Text('自定义日期范围（可跨日 / 周 / 月）'),
+                    label: Text(l10n.s.setStatsCustomRangeBtn),
                   ),
                 ),
               ],
@@ -320,13 +361,15 @@ class _ViewingStatsPageState extends ConsumerState<ViewingStatsPage> {
     return (item.durationMs * (fullRepeats + currentFrac)).round();
   }
 
-  String _formatDurationHours(int totalMs) {
-    if (totalMs <= 0) return '0 分钟';
+  String _formatDurationHours(AppLocalizations l10n, int totalMs) {
+    if (totalMs <= 0) return l10n.s.setStatsDurZeroMin;
     final totalMinutes = (totalMs / 60000).round();
-    if (totalMinutes < 60) return '$totalMinutes 分钟';
+    if (totalMinutes < 60) return l10n.s.setStatsDurMin('$totalMinutes');
     final hours = totalMinutes ~/ 60;
     final mins = totalMinutes % 60;
-    return mins == 0 ? '$hours 小时' : '$hours 小时 $mins 分';
+    return mins == 0
+        ? l10n.s.setStatsDurHours('$hours')
+        : l10n.s.setStatsDurHoursMin('$hours', '$mins');
   }
 
   String _formatBytes(int bytes) {
@@ -359,6 +402,7 @@ class _ViewingStatsPageState extends ConsumerState<ViewingStatsPage> {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
     final tokens = AppThemeTokens.of(context);
     final surfaceColor = Theme.of(context).colorScheme.surface;
     final accent = Theme.of(context).colorScheme.primary;
@@ -467,7 +511,7 @@ class _ViewingStatsPageState extends ConsumerState<ViewingStatsPage> {
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text('观影偏好与统计报告'),
+        title: Text(l10n.s.setStatsTitle),
       ),
       body: _loading
           ? const Center(child: CircularProgressIndicator())
@@ -483,26 +527,26 @@ class _ViewingStatsPageState extends ConsumerState<ViewingStatsPage> {
                         child: SegmentedButton<StatsPeriod>(
                           key: const Key('stats_period_switcher'),
                           showSelectedIcon: false,
-                          segments: const [
+                          segments: [
                             ButtonSegment<StatsPeriod>(
                               value: StatsPeriod.all,
-                              label: Text('全部', key: Key('stats_period_all')),
+                              label: Text(l10n.s.filterAll, key: const Key('stats_period_all')),
                             ),
                             ButtonSegment<StatsPeriod>(
                               value: StatsPeriod.day,
-                              label: Text('日', key: Key('stats_period_day')),
+                              label: Text(l10n.s.setStatsPeriodDay, key: const Key('stats_period_day')),
                             ),
                             ButtonSegment<StatsPeriod>(
                               value: StatsPeriod.week,
-                              label: Text('周', key: Key('stats_period_week')),
+                              label: Text(l10n.s.setStatsPeriodWeek, key: const Key('stats_period_week')),
                             ),
                             ButtonSegment<StatsPeriod>(
                               value: StatsPeriod.month,
-                              label: Text('月', key: Key('stats_period_month')),
+                              label: Text(l10n.s.setStatsPeriodMonth, key: const Key('stats_period_month')),
                             ),
                             ButtonSegment<StatsPeriod>(
                               value: StatsPeriod.year,
-                              label: Text('年', key: Key('stats_period_year')),
+                              label: Text(l10n.s.setStatsPeriodYear, key: const Key('stats_period_year')),
                             ),
                           ],
                           selected: {
@@ -524,7 +568,7 @@ class _ViewingStatsPageState extends ConsumerState<ViewingStatsPage> {
                       const SizedBox(width: 6),
                       IconButton.outlined(
                         key: const Key('stats_advanced_filter_button'),
-                        tooltip: '高级筛选（自定义日期范围）',
+                        tooltip: l10n.s.setStatsAdvFilterTooltip,
                         visualDensity: VisualDensity.compact,
                         onPressed: _openAdvancedFilterSheet,
                         icon: Icon(
@@ -575,7 +619,8 @@ class _ViewingStatsPageState extends ConsumerState<ViewingStatsPage> {
                                 padding:
                                     const EdgeInsets.symmetric(vertical: 4),
                                 child: Text(
-                                  _period.describeWindow(
+                                  _period.localizedDescribeWindow(
+                                    l10n,
                                     anchor,
                                     customRange: _customRange,
                                   ),
@@ -618,14 +663,14 @@ class _ViewingStatsPageState extends ConsumerState<ViewingStatsPage> {
                                 _period = StatsPeriod.all;
                                 _customRange = null;
                               }),
-                              child: const Text('清除'),
+                              child: Text(l10n.s.commonClear),
                             ),
                         ],
                       ),
                     ),
                     const SizedBox(height: 4),
                     Text(
-                      '按影片最近观看时间归入对应周期 · 点击日期可高级筛选',
+                      l10n.s.setStatsPeriodHint,
                       style: TextStyle(fontSize: 11, color: tokens.mutedText),
                     ),
                   ],
@@ -636,8 +681,8 @@ class _ViewingStatsPageState extends ConsumerState<ViewingStatsPage> {
                     padding: const EdgeInsets.all(18),
                     decoration: BoxDecoration(
                       gradient: LinearGradient(
-                        begin: Alignment.topLeft,
-                        end: Alignment.bottomRight,
+                        begin: AlignmentDirectional.topStart,
+                        end: AlignmentDirectional.bottomEnd,
                         colors: [
                           accent.withValues(alpha: 0.22),
                           surfaceColor,
@@ -661,8 +706,10 @@ class _ViewingStatsPageState extends ConsumerState<ViewingStatsPage> {
                             const SizedBox(width: 6),
                             Text(
                               _period == StatsPeriod.all
-                                  ? '估算累计观影时长'
-                                  : '${_period.shortLabel}内估算观影时长',
+                                  ? l10n.s.setStatsHeroAllLabel
+                                  : l10n.s.setStatsHeroPeriodLabel(
+                                      _period.localizedShortLabel(l10n),
+                                    ),
                               style: TextStyle(
                                 fontSize: 12.5,
                                 fontWeight: FontWeight.w600,
@@ -673,7 +720,7 @@ class _ViewingStatsPageState extends ConsumerState<ViewingStatsPage> {
                         ),
                         const SizedBox(height: 6),
                         Text(
-                          _formatDurationHours(estimatedWatchMs),
+                          _formatDurationHours(l10n, estimatedWatchMs),
                           key: const Key('stats_hero_duration'),
                           style: const TextStyle(
                             fontSize: 30,
@@ -686,19 +733,21 @@ class _ViewingStatsPageState extends ConsumerState<ViewingStatsPage> {
                           children: [
                             Expanded(
                               child: _CompactMetric(
-                                label: '累计播放',
-                                value: '$totalPlays 次',
+                                label: l10n.s.setStatsMetricPlays,
+                                value: l10n.s.setStatsMetricPlaysVal(
+                                  '$totalPlays',
+                                ),
                               ),
                             ),
                             Expanded(
                               child: _CompactMetric(
-                                label: '平均完播',
+                                label: l10n.s.setStatsMetricCompletion,
                                 value: '${(avgCompletion * 100).round()}%',
                               ),
                             ),
                             Expanded(
                               child: _CompactMetric(
-                                label: '收藏占比',
+                                label: l10n.s.setStatsMetricFavRatio,
                                 value: totalVideos == 0
                                     ? '0'
                                     : '$favCount (${((favCount / totalVideos) * 100).round()}%)',
@@ -722,15 +771,15 @@ class _ViewingStatsPageState extends ConsumerState<ViewingStatsPage> {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        const Row(
+                        Row(
                           children: [
-                            Icon(Icons.local_fire_department_rounded,
+                            const Icon(Icons.local_fire_department_rounded,
                                 size: 18, color: Colors.orangeAccent),
-                            SizedBox(width: 6),
+                            const SizedBox(width: 6),
                             Expanded(
                               child: Text(
-                                '影片播放排行（点击直接播放）',
-                                style: TextStyle(
+                                l10n.s.setStatsRankTitle,
+                                style: const TextStyle(
                                   fontSize: 15,
                                   fontWeight: FontWeight.w700,
                                 ),
@@ -746,9 +795,12 @@ class _ViewingStatsPageState extends ConsumerState<ViewingStatsPage> {
                               ChoiceChip(
                                 key: Key('stats_rank_tab_${tab.name}'),
                                 label: Text(switch (tab) {
-                                  _StatsRankTab.rewatched => '最常重温',
-                                  _StatsRankTab.longestWatch => '耗时最长',
-                                  _StatsRankTab.recent => '近期观看',
+                                  _StatsRankTab.rewatched =>
+                                    l10n.s.setStatsRankRewatched,
+                                  _StatsRankTab.longestWatch =>
+                                    l10n.s.setStatsRankLongest,
+                                  _StatsRankTab.recent =>
+                                    l10n.s.setStatsRankRecent,
                                 }),
                                 selected: _rankTab == tab,
                                 onSelected: (_) =>
@@ -764,8 +816,10 @@ class _ViewingStatsPageState extends ConsumerState<ViewingStatsPage> {
                             child: Center(
                               child: Text(
                                 _period == StatsPeriod.all
-                                    ? '暂无观影记录，去刷几条视频后再来看看吧'
-                                    : '${_period.shortLabel}内暂无观影记录',
+                                    ? l10n.s.setStatsRankEmptyAll
+                                    : l10n.s.setStatsRankEmptyPeriod(
+                                        _period.localizedShortLabel(l10n),
+                                      ),
                                 style: TextStyle(
                                   fontSize: 12.5,
                                   color: tokens.mutedText,
@@ -782,9 +836,11 @@ class _ViewingStatsPageState extends ConsumerState<ViewingStatsPage> {
                                     .withValues(alpha: 0.45),
                               ),
                             _RankingVideoRow(
+                              l10n: l10n,
                               rank: i + 1,
                               item: topRanking[i],
                               estimatedWatchText: _formatDurationHours(
+                                l10n,
                                 _estimatedItemWatchMs(topRanking[i]),
                               ),
                               sizeText: _formatBytes(topRanking[i].sizeBytes),
@@ -793,7 +849,7 @@ class _ViewingStatsPageState extends ConsumerState<ViewingStatsPage> {
                               onTap: () => _openVideo(
                                 topRanking,
                                 i,
-                                '观影排行',
+                                l10n.s.setStatsRankPlayerTitle,
                               ),
                             ),
                           ],
@@ -813,9 +869,9 @@ class _ViewingStatsPageState extends ConsumerState<ViewingStatsPage> {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        const Text(
-                          '片库构成与容量',
-                          style: TextStyle(
+                        Text(
+                          l10n.s.setStatsLibraryTitle,
+                          style: const TextStyle(
                             fontSize: 15,
                             fontWeight: FontWeight.w700,
                           ),
@@ -856,17 +912,21 @@ class _ViewingStatsPageState extends ConsumerState<ViewingStatsPage> {
                             Expanded(
                               child: _StorageLegend(
                                 color: accent,
-                                label: '本地库',
-                                value:
-                                    '$localCount 部 · ${_formatBytes(localBytes)}',
+                                label: l10n.s.localLibraryTitle,
+                                value: l10n.s.setStatsStorageVal(
+                                  '$localCount',
+                                  _formatBytes(localBytes),
+                                ),
                               ),
                             ),
                             Expanded(
                               child: _StorageLegend(
                                 color: Colors.tealAccent.withValues(alpha: 0.78),
-                                label: '网络库 (NAS)',
-                                value:
-                                    '$networkCount 部 · ${_formatBytes(networkBytes)}',
+                                label: l10n.s.setStatsNetworkLibLabel,
+                                value: l10n.s.setStatsStorageVal(
+                                  '$networkCount',
+                                  _formatBytes(networkBytes),
+                                ),
                               ),
                             ),
                           ],
@@ -887,23 +947,23 @@ class _ViewingStatsPageState extends ConsumerState<ViewingStatsPage> {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        const Text(
-                          '偏好分类排行',
-                          style: TextStyle(
+                        Text(
+                          l10n.s.setStatsCatRankTitle,
+                          style: const TextStyle(
                             fontSize: 15,
                             fontWeight: FontWeight.w700,
                           ),
                         ),
                         const SizedBox(height: 4),
                         Text(
-                          '综合播放次数、完播率与收藏权重计算',
+                          l10n.s.setStatsCatRankSub,
                           style:
                               TextStyle(fontSize: 12, color: tokens.mutedText),
                         ),
                         const SizedBox(height: 12),
                         if (topCategories.isEmpty)
                           Text(
-                            '暂无足够观影与分类数据',
+                            l10n.s.setStatsCatRankEmpty,
                             style: TextStyle(
                               fontSize: 12.5,
                               color: tokens.mutedText,
@@ -915,7 +975,9 @@ class _ViewingStatsPageState extends ConsumerState<ViewingStatsPage> {
                               children: [
                                 Expanded(
                                   child: Text(
-                                    entry.key,
+                                    entry.key == TagTaxonomy.ungroupedName
+                                        ? l10n.s.setStatsUngrouped
+                                        : entry.key,
                                     style: const TextStyle(
                                       fontSize: 13.5,
                                       fontWeight: FontWeight.w600,
@@ -923,7 +985,9 @@ class _ViewingStatsPageState extends ConsumerState<ViewingStatsPage> {
                                   ),
                                 ),
                                 Text(
-                                  '${((entry.value / maxCatScore) * 100).round()}% 匹配',
+                                  l10n.s.setStatsCatMatchPct(
+                                    '${((entry.value / maxCatScore) * 100).round()}',
+                                  ),
                                   style: TextStyle(
                                     fontSize: 12,
                                     color: tokens.mutedText,
@@ -960,9 +1024,9 @@ class _ViewingStatsPageState extends ConsumerState<ViewingStatsPage> {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        const Text(
-                          '高频偏好标签 Top 8',
-                          style: TextStyle(
+                        Text(
+                          l10n.s.setStatsTagRankTitle,
+                          style: const TextStyle(
                             fontSize: 15,
                             fontWeight: FontWeight.w700,
                           ),
@@ -970,7 +1034,7 @@ class _ViewingStatsPageState extends ConsumerState<ViewingStatsPage> {
                         const SizedBox(height: 12),
                         if (topTags.isEmpty)
                           Text(
-                            '暂无标签观影记录',
+                            l10n.s.setStatsTagRankEmpty,
                             style: TextStyle(
                               fontSize: 12.5,
                               color: tokens.mutedText,
@@ -982,7 +1046,10 @@ class _ViewingStatsPageState extends ConsumerState<ViewingStatsPage> {
                               children: [
                                 Expanded(
                                   child: Text(
-                                    '#${entry.key} (${tagVideoCounts[entry.key] ?? 0} 部)',
+                                    l10n.s.setStatsTagCount(
+                                      entry.key,
+                                      '${tagVideoCounts[entry.key] ?? 0}',
+                                    ),
                                     style: const TextStyle(fontSize: 13),
                                   ),
                                 ),
@@ -1101,6 +1168,7 @@ class _StorageLegend extends StatelessWidget {
 
 class _RankingVideoRow extends StatelessWidget {
   const _RankingVideoRow({
+    required this.l10n,
     required this.rank,
     required this.item,
     required this.estimatedWatchText,
@@ -1110,6 +1178,7 @@ class _RankingVideoRow extends StatelessWidget {
     required this.onTap,
   });
 
+  final AppLocalizations l10n;
   final int rank;
   final MediaItem item;
   final String estimatedWatchText;
@@ -1176,8 +1245,12 @@ class _RankingVideoRow extends StatelessWidget {
                   ),
                   const SizedBox(height: 3),
                   Text(
-                    '播放 ${item.playCount} 次 · 耗时 $estimatedWatchText · '
-                    '完播 ${(item.completionRate * 100).round()}% · $sizeText',
+                    l10n.s.setStatsRowMeta(
+                      '${item.playCount}',
+                      estimatedWatchText,
+                      '${(item.completionRate * 100).round()}',
+                      sizeText,
+                    ),
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
                     style: TextStyle(fontSize: 11.5, color: mutedText),

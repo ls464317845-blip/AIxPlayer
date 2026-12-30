@@ -11,6 +11,7 @@ import 'package:aix_player/core/l10n/app_localizations.dart';
 import 'package:aix_player/core/models/media_item.dart';
 import 'package:aix_player/core/models/source_config.dart';
 import 'package:aix_player/core/providers/app_providers.dart';
+import 'package:aix_player/core/sources/media_source.dart';
 import 'package:aix_player/core/storage/in_memory_media_stats_repository.dart';
 import 'package:aix_player/core/theme/app_themes.dart';
 import 'package:aix_player/core/thumbnails/thumbnail_service.dart';
@@ -22,6 +23,8 @@ import 'package:aix_player/features/library/widgets/add_source_dialog.dart';
 import 'package:aix_player/features/library/widgets/poster_placeholder_cover.dart';
 import 'package:aix_player/features/settings/favorite_icon_settings_page.dart';
 import 'package:aix_player/features/settings/gesture_settings_page.dart';
+import 'package:aix_player/features/settings/network_cache_settings_page.dart';
+import 'package:aix_player/features/settings/playback_display_settings_page.dart';
 import 'package:aix_player/features/settings/settings_page.dart';
 
 class _NoopThumbnailService extends Fake implements ThumbnailService {
@@ -254,6 +257,70 @@ void main() {
         isTrue,
       );
     });
+
+    test(
+        'pauseAutoCacheTasks pauses active/queued auto tasks and leaves manual tasks running',
+        () async {
+      final autoGate = Completer<void>();
+      final manualGate = Completer<void>();
+
+      final autoFuture = cache.cacheFromStream(
+        itemId: 'auto_1',
+        title: '自动缓存1',
+        triggerSource: CacheTriggerSource.auto,
+        openStream: () async {
+          await autoGate.future;
+          return Stream.value(List<int>.filled(300, 1));
+        },
+      );
+      final queuedAutoFuture = cache.cacheFromStream(
+        itemId: 'auto_2',
+        title: '自动缓存2',
+        triggerSource: CacheTriggerSource.auto,
+        openStream: () async => Stream.value(List<int>.filled(300, 2)),
+      );
+      final manualFuture = cache.cacheFromStream(
+        itemId: 'manual_1',
+        title: '手动缓存1',
+        triggerSource: CacheTriggerSource.manual,
+        openStream: () async {
+          await manualGate.future;
+          return Stream.value(List<int>.filled(300, 3));
+        },
+      );
+
+      await Future<void>.delayed(const Duration(milliseconds: 20));
+      cache.pauseAutoCacheTasks(exceptItemId: 'other_video');
+      autoGate.complete();
+      await Future.wait([autoFuture, queuedAutoFuture]);
+
+      final auto1 =
+          cache.tasksNotifier.value.firstWhere((t) => t.itemId == 'auto_1');
+      final auto2 =
+          cache.tasksNotifier.value.firstWhere((t) => t.itemId == 'auto_2');
+      final manual1 =
+          cache.tasksNotifier.value.firstWhere((t) => t.itemId == 'manual_1');
+      expect(auto1.status, CacheTaskStatus.paused);
+      expect(auto2.status, CacheTaskStatus.paused);
+      expect(manual1.status, CacheTaskStatus.downloading);
+
+      manualGate.complete();
+      await manualFuture;
+      final manualDone =
+          cache.tasksNotifier.value.firstWhere((t) => t.itemId == 'manual_1');
+      expect(manualDone.status, CacheTaskStatus.completed);
+
+      // Re-enqueuing a previously auto-paused video completes cleanly.
+      await cache.cacheFromStream(
+        itemId: 'auto_1',
+        title: '自动缓存1',
+        triggerSource: CacheTriggerSource.auto,
+        openStream: () async => Stream.value(List<int>.filled(300, 9)),
+      );
+      final auto1Resumed =
+          cache.tasksNotifier.value.firstWhere((t) => t.itemId == 'auto_1');
+      expect(auto1Resumed.status, CacheTaskStatus.completed);
+    });
   });
 
   testWidgets(
@@ -436,19 +503,16 @@ void main() {
       await tester.pumpAndSettle();
       expect(find.text('已缓存网络视频'), findsOneWidget);
       expect(find.text('未缓存网络视频'), findsNothing);
+      // Let the background 2s TCP reachability probe timer settle.
+      await tester.pump(const Duration(seconds: 3));
     },
   );
 
   testWidgets(
-    'GestureSettingsPage lets user configure portrait auto-clear delay (default 3s)',
+    'GestureSettingsPage no longer contains portrait auto-clear section',
     (WidgetTester tester) async {
       final container = ProviderContainer();
       addTearDown(container.dispose);
-
-      expect(
-        container.read(appPreferencesProvider).portraitAutoClearDelay,
-        PortraitAutoClearDelay.sec3,
-      );
 
       await tester.pumpWidget(
         UncontrolledProviderScope(
@@ -460,24 +524,191 @@ void main() {
       );
       await tester.pumpAndSettle();
 
-      expect(find.text('竖屏自动清屏（经典刷片模式）'), findsOneWidget);
-      expect(find.text('3 秒（默认）'), findsOneWidget);
-
-      await tester.tap(find.byKey(const Key('gesture_auto_clear_never')));
-      await tester.pumpAndSettle();
-
-      expect(
-        container.read(appPreferencesProvider).portraitAutoClearDelay,
-        PortraitAutoClearDelay.never,
-      );
+      expect(find.text('竖屏自动清屏（经典刷片模式）'), findsNothing);
+      expect(find.text('竖屏刷片模式'), findsOneWidget);
+      expect(find.text('全屏横屏模式'), findsOneWidget);
     },
   );
 
   testWidgets(
-    'FavoriteIconSettingsPage lets user switch built-in soft icon styles',
+    'PlaybackDisplaySettingsPage configures custom auto-clear seconds and auto-resume',
     (WidgetTester tester) async {
       final container = ProviderContainer();
       addTearDown(container.dispose);
+
+      expect(
+        container.read(appPreferencesProvider).effectivePortraitAutoClearDuration,
+        const Duration(seconds: 3),
+      );
+      expect(container.read(appPreferencesProvider).autoResumeEnabled, isTrue);
+      expect(
+        container.read(appPreferencesProvider).autoResumeMinDurationMinutes,
+        3,
+      );
+
+      await tester.pumpWidget(
+        UncontrolledProviderScope(
+          container: container,
+          child: const MaterialApp(
+            home: PlaybackDisplaySettingsPage(),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      expect(find.text('沉浸式全屏观看'), findsOneWidget);
+      expect(
+        container.read(appPreferencesProvider).immersivePlaybackHideStatusBar,
+        isFalse,
+      );
+      await tester.tap(
+        find.byKey(const Key('playback_immersive_hide_status_bar_switch')),
+      );
+      await tester.pumpAndSettle();
+      expect(
+        container.read(appPreferencesProvider).immersivePlaybackHideStatusBar,
+        isTrue,
+      );
+
+      expect(find.text('竖屏自动清屏（经典刷片模式）'), findsOneWidget);
+      expect(find.text('开启自动续播'), findsOneWidget);
+
+      await tester.enterText(
+        find.byKey(const Key('playback_auto_clear_seconds_input')),
+        '7',
+      );
+      await tester.pumpAndSettle();
+      expect(
+        container.read(appPreferencesProvider).effectivePortraitAutoClearDuration,
+        const Duration(seconds: 7),
+      );
+
+      await tester.tap(find.byKey(const Key('playback_auto_clear_never')));
+      await tester.pumpAndSettle();
+      expect(
+        container.read(appPreferencesProvider).effectivePortraitAutoClearDuration,
+        isNull,
+      );
+
+      await tester.enterText(
+        find.byKey(const Key('playback_auto_resume_min_minutes_input')),
+        '5',
+      );
+      await tester.pumpAndSettle();
+      expect(
+        container.read(appPreferencesProvider).autoResumeMinDurationMinutes,
+        5,
+      );
+
+      await tester.tap(find.byKey(const Key('playback_auto_resume_switch')));
+      await tester.pumpAndSettle();
+      expect(container.read(appPreferencesProvider).autoResumeEnabled, isFalse);
+    },
+  );
+
+  test('shouldAutoResumePlayback enforces mainstream safety boundaries', () {
+    expect(
+      shouldAutoResumePlayback(
+        enabled: false,
+        minDurationMinutes: 3,
+        lastPositionMs: 60000,
+        totalDurationMs: 300000,
+      ),
+      isFalse,
+    );
+    // Shorter than min duration (2 min < 3 min)
+    expect(
+      shouldAutoResumePlayback(
+        enabled: true,
+        minDurationMinutes: 3,
+        lastPositionMs: 30000,
+        totalDurationMs: 120000,
+      ),
+      isFalse,
+    );
+    // Min duration 0 means any length allowed
+    expect(
+      shouldAutoResumePlayback(
+        enabled: true,
+        minDurationMinutes: 0,
+        lastPositionMs: 15000,
+        totalDurationMs: 60000,
+      ),
+      isTrue,
+    );
+    // Too close to start (< 10s)
+    expect(
+      shouldAutoResumePlayback(
+        enabled: true,
+        minDurationMinutes: 3,
+        lastPositionMs: 9000,
+        totalDurationMs: 300000,
+      ),
+      isFalse,
+    );
+    // Too close to end (< 15s left)
+    expect(
+      shouldAutoResumePlayback(
+        enabled: true,
+        minDurationMinutes: 3,
+        lastPositionMs: 286000,
+        totalDurationMs: 300000,
+      ),
+      isFalse,
+    );
+    // Progress >= 95%
+    expect(
+      shouldAutoResumePlayback(
+        enabled: true,
+        minDurationMinutes: 3,
+        lastPositionMs: 950000,
+        totalDurationMs: 1000000,
+      ),
+      isFalse,
+    );
+    // Valid resume
+    expect(
+      shouldAutoResumePlayback(
+        enabled: true,
+        minDurationMinutes: 3,
+        lastPositionMs: 120000,
+        totalDurationMs: 300000,
+      ),
+      isTrue,
+    );
+  });
+
+  test('formatSmbErrorMessage translates common SMB errors to Chinese hints', () {
+    expect(
+      formatSmbErrorMessage(
+        'The specified network name is no longer available.',
+      ),
+      contains('共享会话已断开或共享名不可用'),
+    );
+    expect(
+      formatSmbErrorMessage('The network name cannot be found.'),
+      contains('找不到指定的共享名'),
+    );
+    expect(
+      formatSmbErrorMessage('Logon failure: unknown user name or bad password.'),
+      contains('手机号'),
+    );
+    expect(
+      formatSmbErrorMessage('SocketException: Connection refused'),
+      contains('445'),
+    );
+  });
+
+  testWidgets(
+    'FavoriteIconSettingsPage defaults to heart and supports hidden mode',
+    (WidgetTester tester) async {
+      final container = ProviderContainer();
+      addTearDown(container.dispose);
+
+      expect(
+        container.read(appPreferencesProvider).favoriteIconStyle,
+        FavoriteIconStyle.heart,
+      );
 
       await tester.pumpWidget(
         UncontrolledProviderScope(
@@ -492,6 +723,7 @@ void main() {
       expect(find.text('圆润星标'), findsOneWidget);
       expect(find.text('柔和爱心'), findsOneWidget);
       expect(find.text('从相册导入图标（PNG / JPG）'), findsOneWidget);
+      expect(find.text('隐藏图标'), findsOneWidget);
 
       await tester.tap(find.byKey(const Key('favorite_icon_style_diamond')));
       await tester.pumpAndSettle();
@@ -500,6 +732,64 @@ void main() {
         container.read(appPreferencesProvider).favoriteIconStyle,
         FavoriteIconStyle.diamond,
       );
+
+      await tester.scrollUntilVisible(
+        find.byKey(const Key('favorite_icon_style_hidden')),
+        200,
+      );
+      await tester.tap(find.byKey(const Key('favorite_icon_style_hidden')));
+      await tester.pumpAndSettle();
+
+      expect(
+        container.read(appPreferencesProvider).favoriteIconStyle,
+        FavoriteIconStyle.hidden,
+      );
+    },
+  );
+
+  testWidgets(
+    'PlaybackOptionsSheet shows favorite toggle row when passed in hidden mode',
+    (WidgetTester tester) async {
+      var toggled = false;
+      await tester.pumpWidget(
+        MaterialApp(
+          home: Scaffold(
+            body: Builder(
+              builder: (context) => ElevatedButton(
+                onPressed: () => showPlaybackOptionsSheet(
+                  context: context,
+                  currentRate: 1.0,
+                  onSelectRate: (_) {},
+                  currentMode: FeedPlaybackMode.sequential,
+                  onSelectMode: (_) {},
+                  isAudioOnly: false,
+                  onToggleAudioOnly: (_) {},
+                  isClearScreen: false,
+                  onToggleClearScreen: (_) {},
+                  isAutoPlayNext: false,
+                  onToggleAutoPlayNext: (_) {},
+                  onCastTap: () {},
+                  onDeleteTap: () {},
+                  isDisliked: false,
+                  onToggleDislikeTap: () {},
+                  isFavorite: true,
+                  onToggleFavoriteTap: () => toggled = true,
+                  currentTags: const [],
+                  onEditTagsTap: () {},
+                ),
+                child: const Text('open'),
+              ),
+            ),
+          ),
+        ),
+      );
+      await tester.tap(find.text('open'));
+      await tester.pumpAndSettle();
+
+      expect(find.text('已收藏'), findsOneWidget);
+      await tester.tap(find.byKey(const Key('playback_options_favorite_toggle')));
+      await tester.pumpAndSettle();
+      expect(toggled, isTrue);
     },
   );
 
@@ -606,17 +896,72 @@ void main() {
       await tester.pumpAndSettle();
 
       await tester.enterText(
-        find.widgetWithText(TextField, 'NAS / 电脑 IP 或主机名 *'),
+        find.widgetWithText(TextField, '主机 / IP 地址 *'),
         '192.168.1.88',
       );
       await tester.enterText(
-        find.widgetWithText(TextField, '共享名 (Share Name) *'),
+        find.widgetWithText(TextField, '共享文件夹 *'),
         'movies',
       );
       await tester.tap(find.byKey(const Key('add_source_test_connection')));
       await tester.pumpAndSettle();
 
       expect(find.text('连接成功，共享目录可访问'), findsOneWidget);
+    },
+  );
+
+  testWidgets(
+    'NetworkCacheSettingsPage configures PlayerBufferPreset and FeedPreloadMode',
+    (WidgetTester tester) async {
+      tester.view.physicalSize = const Size(420, 900);
+      tester.view.devicePixelRatio = 1.0;
+      addTearDown(tester.view.reset);
+
+      final cache = _FakeNetworkVideoCache();
+      await tester.pumpWidget(
+        ProviderScope(
+          overrides: [
+            thumbnailServiceProvider.overrideWithValue(_NoopThumbnailService()),
+            networkVideoCacheProvider.overrideWithValue(cache),
+          ],
+          child: MaterialApp(
+            theme: buildAppTheme(AppThemePreset.iosDark),
+            locale: const Locale('zh'),
+            supportedLocales: AppLocalizations.supportedLocales,
+            localizationsDelegates: AppLocalizations.localizationsDelegates,
+            home: const NetworkCacheSettingsPage(),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      await tester.scrollUntilVisible(
+        find.byKey(const Key('settings_player_buffer_preset')),
+        200,
+        scrollable: find.byType(Scrollable).first,
+      );
+      await tester.pumpAndSettle();
+      expect(find.text('智能自适应（推荐）'), findsOneWidget);
+
+      await tester.tap(find.byKey(const Key('settings_player_buffer_preset')));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('64 MB（大缓存）'));
+      await tester.pumpAndSettle();
+      expect(find.text('64 MB（大缓存）'), findsOneWidget);
+
+      await tester.scrollUntilVisible(
+        find.byKey(const Key('settings_feed_preload_mode')),
+        200,
+        scrollable: find.byType(Scrollable).first,
+      );
+      await tester.pumpAndSettle();
+      expect(find.text('轻量预加载（推荐）'), findsOneWidget);
+
+      await tester.tap(find.byKey(const Key('settings_feed_preload_mode')));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('关闭'));
+      await tester.pumpAndSettle();
+      expect(find.text('关闭'), findsOneWidget);
     },
   );
 }

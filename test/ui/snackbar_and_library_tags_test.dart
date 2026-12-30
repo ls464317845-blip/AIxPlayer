@@ -266,13 +266,11 @@ void main() {
       expect(find.text('山顶日出'), findsOneWidget);
       expect(find.text('办公室记录'), findsOneWidget);
 
-      await tester.tap(
+      // Inline #tag chips were removed from the filter row; tags live in the sheet.
+      expect(
         find.descendant(of: tagRowFinder, matching: find.text('#风景')),
+        findsNothing,
       );
-      await tester.pumpAndSettle();
-
-      expect(find.text('山顶日出'), findsOneWidget);
-      expect(find.text('办公室记录'), findsNothing);
 
       await tester.tap(tagButtonFinder);
       await tester.pumpAndSettle();
@@ -291,7 +289,24 @@ void main() {
         findsOneWidget,
       );
 
-      // Dismiss bottom sheet, then verify top search bar + clear button
+      await tester.tap(
+        find.descendant(of: sheetFinder, matching: find.text('#风景')),
+      );
+      await tester.pumpAndSettle();
+
+      // Dismiss bottom sheet, confirm filter applied, then reset and test search bar.
+      await tester.tapAt(const Offset(10, 10));
+      await tester.pumpAndSettle();
+      expect(find.text('山顶日出'), findsOneWidget);
+      expect(find.text('办公室记录'), findsNothing);
+
+      // Clear tag filter via sheet so search bar test runs against all items.
+      await tester.tap(tagButtonFinder);
+      await tester.pumpAndSettle();
+      await tester.tap(
+        find.descendant(of: find.byType(BottomSheet), matching: find.text('#风景')),
+      );
+      await tester.pumpAndSettle();
       await tester.tapAt(const Offset(10, 10));
       await tester.pumpAndSettle();
 

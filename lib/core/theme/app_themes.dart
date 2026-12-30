@@ -6,8 +6,8 @@ import 'package:flutter/material.dart';
 enum AppThemePreset {
   iosDark,
   iosLight,
-  obsidianGold,
   auroraTeal,
+  obsidianGold, // Displayed as Nebula Violet (星云紫曜), matched to AI+ logo.
   sakuraVelvet,
   catppuccinMocha,
   tokyoNight,
@@ -23,7 +23,7 @@ extension AppThemePresetMeta on AppThemePreset {
   Color get backgroundColor => switch (this) {
         AppThemePreset.iosDark => const Color(0xFF000000),
         AppThemePreset.iosLight => const Color(0xFFF2F2F7),
-        AppThemePreset.obsidianGold => const Color(0xFF0A0A0D),
+        AppThemePreset.obsidianGold => const Color(0xFF0D1224),
         AppThemePreset.auroraTeal => const Color(0xFF070B10),
         AppThemePreset.sakuraVelvet => const Color(0xFF100C13),
         AppThemePreset.catppuccinMocha => const Color(0xFF1E1E2E),
@@ -36,7 +36,7 @@ extension AppThemePresetMeta on AppThemePreset {
   Color get cardColor => switch (this) {
         AppThemePreset.iosDark => const Color(0xFF1C1C1E),
         AppThemePreset.iosLight => const Color(0xFFFFFFFF),
-        AppThemePreset.obsidianGold => const Color(0xFF16161C),
+        AppThemePreset.obsidianGold => const Color(0xFF171D35),
         AppThemePreset.auroraTeal => const Color(0xFF121923),
         AppThemePreset.sakuraVelvet => const Color(0xFF1C1622),
         AppThemePreset.catppuccinMocha => const Color(0xFF28283D),
@@ -49,7 +49,7 @@ extension AppThemePresetMeta on AppThemePreset {
   Color get secondarySurfaceColor => switch (this) {
         AppThemePreset.iosDark => const Color(0xFF2C2C2E),
         AppThemePreset.iosLight => const Color(0xFFE5E5EA),
-        AppThemePreset.obsidianGold => const Color(0xFF23232C),
+        AppThemePreset.obsidianGold => const Color(0xFF222947),
         AppThemePreset.auroraTeal => const Color(0xFF1B2534),
         AppThemePreset.sakuraVelvet => const Color(0xFF2A2133),
         AppThemePreset.catppuccinMocha => const Color(0xFF313244),
@@ -62,7 +62,7 @@ extension AppThemePresetMeta on AppThemePreset {
   Color get accentColor => switch (this) {
         AppThemePreset.iosDark => const Color(0xFF0A84FF),
         AppThemePreset.iosLight => const Color(0xFF007AFF),
-        AppThemePreset.obsidianGold => const Color(0xFFE6B655),
+        AppThemePreset.obsidianGold => const Color(0xFFB366FF),
         AppThemePreset.auroraTeal => const Color(0xFF00D1C1),
         AppThemePreset.sakuraVelvet => const Color(0xFFFF6B9D),
         AppThemePreset.catppuccinMocha => const Color(0xFFCBA6F7),
@@ -75,7 +75,7 @@ extension AppThemePresetMeta on AppThemePreset {
   Color get switchActiveColor => switch (this) {
         AppThemePreset.iosDark => const Color(0xFF30D158),
         AppThemePreset.iosLight => const Color(0xFF34C759),
-        AppThemePreset.obsidianGold => const Color(0xFFE6B655),
+        AppThemePreset.obsidianGold => const Color(0xFFB366FF),
         AppThemePreset.auroraTeal => const Color(0xFF00D1C1),
         AppThemePreset.sakuraVelvet => const Color(0xFFFF6B9D),
         AppThemePreset.catppuccinMocha => const Color(0xFFA6E3A1),
@@ -88,7 +88,7 @@ extension AppThemePresetMeta on AppThemePreset {
   Color get separatorColor => switch (this) {
         AppThemePreset.iosDark => const Color(0xFF38383A),
         AppThemePreset.iosLight => const Color(0xFFC6C6C8),
-        AppThemePreset.obsidianGold => const Color(0xFF2B2B35),
+        AppThemePreset.obsidianGold => const Color(0xFF2D3659),
         AppThemePreset.auroraTeal => const Color(0xFF243041),
         AppThemePreset.sakuraVelvet => const Color(0xFF34293D),
         AppThemePreset.catppuccinMocha => const Color(0xFF45475A),
@@ -119,16 +119,16 @@ extension AppThemePresetMeta on AppThemePreset {
       };
 
   Color get navBarTintColor => switch (this) {
-        AppThemePreset.iosDark => const Color(0xFF161618).withValues(alpha: 0.84),
-        AppThemePreset.iosLight => const Color(0xFFF9F9FB).withValues(alpha: 0.86),
-        AppThemePreset.obsidianGold => const Color(0xFF121216).withValues(alpha: 0.86),
-        AppThemePreset.auroraTeal => const Color(0xFF0E141D).withValues(alpha: 0.86),
-        AppThemePreset.sakuraVelvet => const Color(0xFF16111B).withValues(alpha: 0.86),
-        AppThemePreset.catppuccinMocha => const Color(0xFF181825).withValues(alpha: 0.88),
-        AppThemePreset.tokyoNight => const Color(0xFF16161E).withValues(alpha: 0.88),
-        AppThemePreset.nordFrost => const Color(0xFF272C36).withValues(alpha: 0.88),
-        AppThemePreset.rosePineDawn => const Color(0xFFFFFAF3).withValues(alpha: 0.88),
-        AppThemePreset.everforestDark => const Color(0xFF1E2428).withValues(alpha: 0.88),
+        AppThemePreset.iosDark => const Color(0xFF161618).withValues(alpha: 0.68),
+        AppThemePreset.iosLight => const Color(0xFFF9F9FB).withValues(alpha: 0.72),
+        AppThemePreset.obsidianGold => const Color(0xFF121830).withValues(alpha: 0.72),
+        AppThemePreset.auroraTeal => const Color(0xFF0E141D).withValues(alpha: 0.70),
+        AppThemePreset.sakuraVelvet => const Color(0xFF16111B).withValues(alpha: 0.70),
+        AppThemePreset.catppuccinMocha => const Color(0xFF181825).withValues(alpha: 0.72),
+        AppThemePreset.tokyoNight => const Color(0xFF16161E).withValues(alpha: 0.72),
+        AppThemePreset.nordFrost => const Color(0xFF272C36).withValues(alpha: 0.72),
+        AppThemePreset.rosePineDawn => const Color(0xFFFFFAF3).withValues(alpha: 0.74),
+        AppThemePreset.everforestDark => const Color(0xFF1E2428).withValues(alpha: 0.72),
       };
 }
 
@@ -319,18 +319,15 @@ ThemeData buildAppTheme(AppThemePreset preset) {
       isDense: true,
     ),
     navigationBarTheme: NavigationBarThemeData(
-      height: 54,
+      height: 56,
       elevation: 0,
       backgroundColor: Colors.transparent,
       surfaceTintColor: Colors.transparent,
-      indicatorColor: accent.withValues(alpha: preset.isLight ? 0.14 : 0.18),
-      indicatorShape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(14),
-      ),
+      indicatorColor: Colors.transparent,
       iconTheme: WidgetStateProperty.resolveWith((states) {
         final selected = states.contains(WidgetState.selected);
         return IconThemeData(
-          size: 22,
+          size: 27,
           color: selected ? accent : tokens.mutedText,
         );
       }),
@@ -340,7 +337,7 @@ ThemeData buildAppTheme(AppThemePreset preset) {
           fontSize: 11,
           fontWeight: selected ? FontWeight.w600 : FontWeight.w500,
           color: selected ? accent : tokens.mutedText,
-          height: 1.1,
+          height: 1.15,
         );
       }),
     ),
@@ -350,6 +347,7 @@ ThemeData buildAppTheme(AppThemePreset preset) {
     ),
     dialogTheme: DialogThemeData(
       backgroundColor: tokens.cardBackground,
+      insetPadding: const EdgeInsets.symmetric(horizontal: 20, vertical: 24),
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(18)),
     ),
     bottomSheetTheme: BottomSheetThemeData(
@@ -372,13 +370,13 @@ class FrostedBottomBarShell extends StatelessWidget {
     final tokens = AppThemeTokens.of(context);
     return ClipRect(
       child: BackdropFilter(
-        filter: ImageFilter.blur(sigmaX: 18, sigmaY: 18),
+        filter: ImageFilter.blur(sigmaX: 24, sigmaY: 24),
         child: DecoratedBox(
           decoration: BoxDecoration(
             color: tokens.navBarTint,
             border: Border(
               top: BorderSide(
-                color: tokens.hairlineSeparator.withValues(alpha: 0.45),
+                color: tokens.hairlineSeparator.withValues(alpha: 0.40),
                 width: 0.5,
               ),
             ),

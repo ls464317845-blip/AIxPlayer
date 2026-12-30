@@ -11,4 +11,13 @@ class DownloadForegroundBridge {
   }) async {}
 
   static Future<void> stop() async {}
+
+  static Future<void> updateTransferChannel(
+    String channel, {
+    required int activeCount,
+    required int progressPercent,
+    String title = '',
+  }) async {}
+
+  static Future<void> clearTransferChannel(String channel) async {}
 }

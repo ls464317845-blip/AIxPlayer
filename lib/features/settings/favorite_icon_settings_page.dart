@@ -3,8 +3,9 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../../core/providers/app_providers.dart';
 import '../../core/config/pro_features.dart';
+import '../../core/l10n/app_localizations.dart';
+import '../../core/providers/app_providers.dart';
 import '../../core/theme/app_themes.dart';
 import '../../core/ui/custom_icon_storage.dart';
 import '../../core/ui/quick_snackbar.dart';
@@ -20,25 +21,25 @@ class FavoriteIconSettingsPage extends ConsumerWidget {
     WidgetRef ref,
     AppPreferencesNotifier notifier,
   ) async {
+    final l10n = AppLocalizations.of(context);
     if (!ref.read(proEntitlementProvider).canUseCustomFavoriteIcon) {
       await showProFeatureDialog(
         context,
-        featureName: '自定义收藏图标',
-        description:
-            '导入本地图片作为收藏图标将在 Pro 版本中开放。内置多种精致图标样式均可免费使用。',
+        featureName: l10n.s.setFavIconCustomFeatureName,
+        description: l10n.s.setFavIconCustomProDesc,
       );
       return;
     }
     if (kIsWeb) {
       showQuickFeedbackSnackBar(
         ScaffoldMessenger.of(context),
-        message: 'Web 预览暂不支持本地图片导入',
+        message: l10n.s.setFavIconWebUnsupported,
       );
       return;
     }
     final result = await FilePicker.pickFiles(
       type: FileType.image,
-      dialogTitle: '选择自定义收藏图标',
+      dialogTitle: l10n.s.setFavIconPickerTitle,
     );
     final path = result.singleOrNull?.path;
     if (path == null || path.isEmpty) return;
@@ -49,30 +50,34 @@ class FavoriteIconSettingsPage extends ConsumerWidget {
     if (!context.mounted) return;
     showQuickFeedbackSnackBar(
       ScaffoldMessenger.of(context),
-      message: '已导入并应用自定义收藏图标',
+      message: l10n.s.setFavIconImportedSnack,
     );
   }
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = AppLocalizations.of(context);
     final prefs = ref.watch(appPreferencesProvider);
     final notifier = ref.read(appPreferencesProvider.notifier);
     final tokens = AppThemeTokens.of(context);
     final accent = Theme.of(context).colorScheme.primary;
 
     final builtInStyles = FavoriteIconStyle.values
-        .where((s) => s != FavoriteIconStyle.custom)
+        .where(
+          (s) =>
+              s != FavoriteIconStyle.custom && s != FavoriteIconStyle.hidden,
+        )
         .toList(growable: false);
 
     return Scaffold(
-      appBar: AppBar(title: const Text('收藏图标样式')),
+      appBar: AppBar(title: Text(l10n.s.setFavIconTitle)),
       body: ListView(
         padding: const EdgeInsets.fromLTRB(16, 12, 16, 36),
         children: [
           Padding(
             padding: const EdgeInsets.fromLTRB(4, 0, 4, 8),
             child: Text(
-              '内置柔和图标',
+              l10n.s.setFavIconBuiltinSection,
               style: TextStyle(
                 fontSize: 13,
                 fontWeight: FontWeight.w600,
@@ -114,7 +119,7 @@ class FavoriteIconSettingsPage extends ConsumerWidget {
                       ],
                     ),
                     title: Text(
-                      builtInStyles[i].label,
+                      builtInStyles[i].localizedLabel(l10n),
                       style: const TextStyle(
                         fontSize: 15,
                         fontWeight: FontWeight.w500,
@@ -134,7 +139,7 @@ class FavoriteIconSettingsPage extends ConsumerWidget {
           Padding(
             padding: const EdgeInsets.fromLTRB(4, 0, 4, 8),
             child: Text(
-              '自定义导入图标',
+              l10n.s.setFavIconCustomSection,
               style: TextStyle(
                 fontSize: 13,
                 fontWeight: FontWeight.w600,
@@ -162,14 +167,14 @@ class FavoriteIconSettingsPage extends ConsumerWidget {
                           Icons.add_photo_alternate_outlined,
                           color: accent,
                         ),
-                  title: const Text(
-                    '从相册导入图标（PNG / JPG）',
-                    style: TextStyle(fontSize: 15, fontWeight: FontWeight.w500),
+                  title: Text(
+                    l10n.s.setFavIconImportRowTitle,
+                    style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w500),
                   ),
                   subtitle: Text(
                     prefs.customFavoriteIconPath != null
-                        ? '已导入自定义图标，点击可重新选择'
-                        : '推荐使用透明背景 PNG 图标',
+                        ? l10n.s.setFavIconImportSelectedSub
+                        : l10n.s.setFavIconImportEmptySub,
                     style: TextStyle(fontSize: 12, color: tokens.mutedText),
                   ),
                   trailing: prefs.favoriteIconStyle == FavoriteIconStyle.custom
@@ -192,7 +197,7 @@ class FavoriteIconSettingsPage extends ConsumerWidget {
                       color: Theme.of(context).colorScheme.error,
                     ),
                     title: Text(
-                      '清除自定义图标并恢复默认',
+                      l10n.s.setFavIconClearRestore,
                       style: TextStyle(
                         color: Theme.of(context).colorScheme.error,
                         fontSize: 14,
@@ -200,11 +205,50 @@ class FavoriteIconSettingsPage extends ConsumerWidget {
                     ),
                     onTap: () {
                       notifier.setCustomFavoriteIconPath(null);
-                      notifier.setFavoriteIconStyle(FavoriteIconStyle.star);
+                      notifier.setFavoriteIconStyle(FavoriteIconStyle.heart);
                     },
                   ),
                 ],
               ],
+            ),
+          ),
+          const SizedBox(height: 20),
+          Padding(
+            padding: const EdgeInsets.fromLTRB(4, 0, 4, 8),
+            child: Text(
+              l10n.s.setFavIconDisplayModeSection,
+              style: TextStyle(
+                fontSize: 13,
+                fontWeight: FontWeight.w600,
+                color: tokens.mutedText,
+              ),
+            ),
+          ),
+          Material(
+            color: tokens.cardBackground,
+            borderRadius: BorderRadius.circular(14),
+            clipBehavior: Clip.antiAlias,
+            child: ListTile(
+              key: const Key('favorite_icon_style_hidden'),
+              leading: Icon(
+                Icons.visibility_off_outlined,
+                color: prefs.favoriteIconStyle == FavoriteIconStyle.hidden
+                    ? accent
+                    : tokens.mutedText,
+              ),
+              title: Text(
+                l10n.s.favIconHidden,
+                style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w500),
+              ),
+              subtitle: Text(
+                l10n.s.setFavIconHiddenSub,
+                style: TextStyle(fontSize: 12, color: tokens.mutedText),
+              ),
+              trailing: prefs.favoriteIconStyle == FavoriteIconStyle.hidden
+                  ? Icon(Icons.check_circle_rounded, color: accent)
+                  : null,
+              onTap: () =>
+                  notifier.setFavoriteIconStyle(FavoriteIconStyle.hidden),
             ),
           ),
         ],

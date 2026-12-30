@@ -1,0 +1,3248 @@
+{
+  "@@locale": "hi",
+  "tabFeed": "फ़ीड",
+  "tabLibrary": "लाइब्रेरी",
+  "tabLocalLibrary": "लोकल",
+  "tabNetworkLibrary": "नेटवर्क",
+  "tabBrowser": "ब्राउज़र",
+  "tabSettings": "सेटिंग्स",
+  "settingsTitle": "सेटिंग्स",
+  "sectionAppearanceLanguage": "दिखावट और भाषा",
+  "themeTitle": "ऐप थीम",
+  "languageTitle": "ऐप भाषा",
+  "followSystem": "सिस्टम के अनुसार (अनुशंसित)",
+  "followSystemShort": "सिस्टम",
+  "followSystemSubtitle": "डिवाइस की भाषा से स्वतः मिलान, शीर्ष 20 भाषाएँ परिष्कृत",
+  "searchLanguageHint": "देश या भाषा खोजें…",
+  "languagePickerTitle": "भाषा चुनें (शीर्ष 20 परिष्कृत)",
+  "themeIosDark": "iOS डार्क",
+  "themeIosLight": "iOS लाइट",
+  "themeObsidian": "सिनेमा ऑब्सीडियन",
+  "themeAurora": "ऑरोरा सियान",
+  "themeSakura": "मिस्टी साकुरा",
+  "themeCatppuccin": "Catppuccin मोका",
+  "themeTokyoNight": "टोक्यो नाइट",
+  "themeNordFrost": "नॉर्ड फ्रॉस्ट",
+  "themeRosePineDawn": "रोज़ पाइन डॉन",
+  "themeEverforest": "एवरफ़ॉरेस्ट",
+  "sectionPlaybackStorage": "हटाने की नीति और कैश",
+  "deleteMoveToTrashTitle": ".swipe_trash में भेजें (अनुशंसित)",
+  "deleteMoveToTrashSubtitle": "बाद में रीस्टोर या क्लीनअप बिन से साफ़ किया जा सकता है",
+  "deletePermanentTitle": "पुष्टि के बाद स्थायी रूप से हटाएँ",
+  "deletePermanentSubtitle": "लोकल स्टोरेज या NAS से सीधे हटाता है, वापस नहीं लाया जा सकता",
+  "thumbnailCacheTitle": "थंबनेल कैश",
+  "thumbnailCacheSubtitle": ".nomedia से अलग · सीमा {cap} · उपयोग {size} MB",
+  "@thumbnailCacheSubtitle": {
+    "placeholders": {
+      "cap": {
+        "type": "String"
+      },
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "clearCacheButton": "साफ़ करें",
+  "cacheClearedSnack": "थंबनेल कैश साफ़ हो गया",
+  "sectionPrivacy": "गोपनीयता और सुरक्षा",
+  "privacyCurtainTitle": "बैकग्राउंड में ब्लर करें और रोकें",
+  "privacyCurtainSubtitle": "ऐप छोड़ते ही स्क्रीन धुंधली करता है ताकि कोई झांक न सके",
+  "secureScreenTitle": "स्क्रीनशॉट रोकें और प्रीव्यू छुपाएँ",
+  "secureScreenSubtitle": "Android रीसेंट्स कार्ड में स्क्रीन नहीं दिखती",
+  "appLockTitle": "ऐप लॉक (PIN कोड)",
+  "appLockSubtitle": "ऐप खोलने या लौटने पर अनलॉक माँगें",
+  "biometricTitle": "फ़िंगरप्रिंट / फ़ेस अनलॉक की अनुमति दें",
+  "sectionAiEngine": "AI पहचान और मॉडल सेटिंग्स",
+  "aiSubtitle": "मल्टीमॉडल विज़न मॉडल (लोकल या ऑनलाइन API) का उपयोग कर विवरण, टैग और स्मार्ट खोज देता है।",
+  "saveAndTestConnection": "सहेजें और कनेक्शन जाँचें",
+  "testingConnection": "जाँच हो रही है…",
+  "favorite": "पसंदीदा",
+  "favorited": "पसंदीदा में",
+  "notInterested": "दिलचस्पी नहीं",
+  "undoNotInterested": "वापस पसंद करें",
+  "markedNotInterestedSnack": "दिलचस्पी नहीं के रूप में चिह्नित",
+  "undoAction": "पूर्ववत करें",
+  "manageTags": "टैग प्रबंधित करें",
+  "tagInputHint": "टैग लिखें (कॉमा से अलग)…",
+  "addTagButton": "जोड़ें",
+  "saveButton": "सहेजें",
+  "existingTagsTitle": "मौजूदा टैग",
+  "enterFullscreen": "फ़ुलस्क्रीन",
+  "exitFullscreen": "फ़ुलस्क्रीन बंद करें",
+  "exitClearScreen": "कंट्रोल दिखाएँ",
+  "audioOnlyHeader": "ऑडियो मोड · बैकग्राउंड में चल रहा है",
+  "switchToVideo": "वीडियो पर लौटें",
+  "emptyFeedTitle": "चलाने के लिए कोई वीडियो नहीं",
+  "emptyFeedSubtitle": "स्वाइप करके देखने के लिए «लाइब्रेरी» में लोकल फ़ोल्डर या NAS (SMB) जोड़ें।",
+  "scanLocalNow": "डिवाइस वीडियो लोड करें",
+  "goToLibrary": "लाइब्रेरी खोलें",
+  "viewsUnit": "बार",
+  "libraryTitle": "लाइब्रेरी",
+  "localLibraryTitle": "लोकल",
+  "networkLibraryTitle": "नेटवर्क",
+  "allSources": "सभी स्रोत",
+  "filterAll": "सभी",
+  "filterFavorites": "पसंदीदा",
+  "filterDisliked": "दिलचस्पी नहीं",
+  "filterTrash": "क्लीनअप बिन",
+  "searchLibraryHint": "शीर्षक या टैग खोजें…",
+  "tagMatchAny": "कोई भी मिलान",
+  "tagMatchAll": "सभी मिलान",
+  "clearTagFilter": "टैग फ़िल्टर हटाएँ",
+  "batchSelect": "बहु-चयन",
+  "exitBatchSelect": "चयन बंद करें",
+  "selectAll": "सभी चुनें",
+  "deselectAll": "चयन हटाएँ",
+  "restoreInterested": "सुझावों में लौटाएँ",
+  "deleteSelected": "चयनित हटाएँ",
+  "autoPlayNext": "ऑटो प्ले",
+  "autoPlayNextHint": "समाप्त होने पर अगला वीडियो अपने आप चलाएँ",
+  "cleanupToTrash": "साफ़ करें / बिन में भेजें",
+  "tagFilterLabel": "टैग",
+  "commonCancel": "रद्द करें",
+  "commonConfirm": "पुष्टि करें",
+  "commonSave": "सहेजें",
+  "commonCopy": "कॉपी करें",
+  "commonClose": "बंद करें",
+  "commonDelete": "हटाएँ",
+  "commonEdit": "संपादित करें",
+  "commonAdd": "जोड़ें",
+  "commonRetry": "पुनः प्रयास",
+  "commonDone": "हो गया",
+  "commonReset": "रीसेट",
+  "commonClear": "साफ़ करें",
+  "commonBack": "वापस",
+  "commonGotIt": "समझ गया",
+  "commonUnknown": "अज्ञात",
+  "commonEnabled": "चालू",
+  "commonDisabled": "बंद",
+  "commonLoading": "लोड हो रहा है…",
+  "commonRefresh": "रीफ़्रेश",
+  "commonSearch": "खोजें",
+  "commonMore": "अधिक",
+  "commonOk": "ठीक है",
+  "commonYes": "हाँ",
+  "commonNo": "नहीं",
+  "commonNever": "कभी नहीं",
+  "commonSeconds": "{count} सेकंड",
+  "@commonSeconds": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "proBadge": "PRO",
+  "proTitle": "AIxPlayer Pro",
+  "proLifetimeMember": "AIxPlayer Pro आजीवन सदस्य",
+  "proHeroSubtitle": "एक बार भुगतान · ऑफ़लाइन उपयोग · भविष्य के सभी फ़ीचर मुफ़्त",
+  "proActivatedStatus": "सक्रिय: {tier} (ID {id})",
+  "@proActivatedStatus": {
+    "placeholders": {
+      "tier": {
+        "type": "String"
+      },
+      "id": {
+        "type": "String"
+      }
+    }
+  },
+  "proPromoBanner": "प्रचार ऑफ़र ¥4.9 (मूल मूल्य ¥24.9), 3 महीने में समाप्त, आजीवन मान्य।",
+  "proBenefitsTitle": "Pro विशेष लाभ",
+  "proBenefitVaultTitle": "निजी फ़ोल्डर लॉक और छुपाना",
+  "proBenefitVaultSub": ".nomedia जोड़कर केवल AIxPlayer में दिखाता है, गैलरी में नहीं",
+  "proBenefitAiTitle": "AI स्मार्ट संगठन और खोज सूट",
+  "proBenefitAiSub": "कीफ़्रेम ऑटो-टैगिंग, प्राकृतिक भाषा खोज, स्मार्ट सुझाव और AI श्रेणियाँ",
+  "proBenefitThemesTitle": "10 प्रीमियम थीम और कस्टम लुक",
+  "proBenefitThemesSub": "Catppuccin, Tokyo Night, Nord, Rosé Pine थीम और कस्टम पसंदीदा आइकन अनलॉक करें",
+  "proBenefitDownloadsTitle": "असीमित हाई-स्पीड स्ट्रीम डाउनलोड",
+  "proBenefitDownloadsSub": "दैनिक 3 डाउनलोड की सीमा हटाएँ, मल्टी-थ्रेड और रिज़्यूम का लाभ लें",
+  "proBenefitStatsTitle": "गहन रिपोर्ट और स्टोरेज क्लीनअप",
+  "proBenefitStatsSub": "फ़िंगरप्रिंट डुप्लीकेट जाँच, बड़ी पुरानी फ़ाइलें और दैनिक/वार्षिक रिपोर्ट",
+  "proBenefitPriorityTitle": "प्राथमिकता अनुरोध और बीटा एक्सेस",
+  "proBenefitPrioritySub": "साझा फ़ीचर अनुरोधों को प्राथमिकता और नए फ़ीचर का पहले अनुभव",
+  "proPromoSectionTitle": "प्रचार अवधि आजीवन ऑफ़र",
+  "proPromoSectionSub": "3 महीने में समाप्त, खरीदारों के लिए बिना अतिरिक्त शुल्क के आजीवन मान्य",
+  "proPromoTag": "प्रचार ऑफ़र",
+  "proPromoPermanentNote": "स्थायी खरीद · 3 महीने बाद मूल मूल्य ¥24.9 लागू",
+  "proPromoOriginalPrice": "मूल मूल्य ¥24.9",
+  "proHowToBuyTitle": "एक्टिवेशन कोड कैसे प्राप्त करें",
+  "proHowToBuyStepsZh": "1. नीचे आधिकारिक QQ ग्रुप नंबर कॉपी करें और जुड़ें\n2. एडमिन से अपना निजी कोड (AIX-...) प्राप्त करें\n3. ऐप में कोड पेस्ट करें और ऑफ़लाइन सभी Pro फ़ीचर अनलॉक करें",
+  "proOfficialQqGroup": "आधिकारिक QQ ग्रुप: {group}",
+  "@proOfficialQqGroup": {
+    "placeholders": {
+      "group": {
+        "type": "String"
+      }
+    }
+  },
+  "proCopiedQqGroup": "QQ ग्रुप कॉपी हुआ: {group}",
+  "@proCopiedQqGroup": {
+    "placeholders": {
+      "group": {
+        "type": "String"
+      }
+    }
+  },
+  "proCopiedQqGroupGuide": "QQ ग्रुप {group} कॉपी हुआ, QQ में खोजकर जुड़ें और एडमिन से संपर्क करें",
+  "@proCopiedQqGroupGuide": {
+    "placeholders": {
+      "group": {
+        "type": "String"
+      }
+    }
+  },
+  "proCopyQqBuyBtn": "खरीदने के लिए QQ ग्रुप कॉपी करें",
+  "proHowToBuyStepsIntl": "1. नीचे आधिकारिक GitHub रिपॉज़िटरी कॉपी करें या खोलें\n2. लेखक से संपर्क करने के लिए Issue खोलें और Pro लाइसेंस कुंजी (AIX-...) माँगें\n3. ऐप में कुंजी पेस्ट करके ऑफ़लाइन सभी Pro फ़ीचर अनलॉक करें",
+  "proOfficialGithubLabel": "GitHub: {url}",
+  "@proOfficialGithubLabel": {
+    "placeholders": {
+      "url": {
+        "type": "String"
+      }
+    }
+  },
+  "proCopiedGithubGuide": "GitHub लिंक कॉपी हुआ: {url}",
+  "@proCopiedGithubGuide": {
+    "placeholders": {
+      "url": {
+        "type": "String"
+      }
+    }
+  },
+  "proCopyGithubBtn": "लेखक से संपर्क हेतु GitHub लिंक कॉपी करें",
+  "proEnterExistingKeyBtn": "मेरे पास कोड है, अभी सक्रिय करें",
+  "proFeatureDialogTitle": "{feature} (Pro फ़ीचर)",
+  "@proFeatureDialogTitle": {
+    "placeholders": {
+      "feature": {
+        "type": "String"
+      }
+    }
+  },
+  "proFeatureDialogDefaultDesc": "«{feature}» Pro विशेष फ़ीचर है। बेसिक प्लेबैक, मैनुअल टैग, लोकल .nfo, बेसिक थीम और प्रतिदिन 3 डाउनलोड मुफ़्त रहेंगे।",
+  "@proFeatureDialogDefaultDesc": {
+    "placeholders": {
+      "feature": {
+        "type": "String"
+      }
+    }
+  },
+  "proFeatureDialogPromo": "आजीवन प्रचार ऑफ़र:\n· ऑफ़र मूल्य ¥4.9 (मूल मूल्य ¥24.9)\n· 3 महीने बाद समाप्त होगा",
+  "proFeatureDialogContactZh": "एक्टिवेशन कोड के लिए संपर्क करें:\nQQ ग्रुप: {group}",
+  "@proFeatureDialogContactZh": {
+    "placeholders": {
+      "group": {
+        "type": "String"
+      }
+    }
+  },
+  "proFeatureDialogContactIntl": "लाइसेंस कुंजी के लिए GitHub पर संपर्क करें:\n{url}",
+  "@proFeatureDialogContactIntl": {
+    "placeholders": {
+      "url": {
+        "type": "String"
+      }
+    }
+  },
+  "proEnterCodeBtn": "कोड दर्ज करें",
+  "proBuyCodeBtn": "कोड खरीदें",
+  "proActivateDialogTitle": "AIxPlayer Pro सक्रिय करें",
+  "proActivateDesc": "सभी Pro फ़ीचर ऑफ़लाइन अनलॉक करने के लिए AIX- से शुरू होने वाला कोड पेस्ट करें।",
+  "proActivateEmptyErr": "कृपया एक्टिवेशन कोड दर्ज करें (AIX- से शुरू)",
+  "proActivateInvalidErr": "कोड अमान्य, समाप्त या गलत प्रारूप में है, जाँचकर पुनः प्रयास करें",
+  "proActivatedSnack": "{tier} सक्रिय हुआ (ID {id})",
+  "@proActivatedSnack": {
+    "placeholders": {
+      "tier": {
+        "type": "String"
+      },
+      "id": {
+        "type": "String"
+      }
+    }
+  },
+  "proActivatePromoHintZh": "कोड नहीं है? प्रचार आजीवन मूल्य ¥4.9 (मूल ¥24.9, 3 महीने में समाप्त)। आधिकारिक QQ ग्रुप {group} से जुड़ें।",
+  "@proActivatePromoHintZh": {
+    "placeholders": {
+      "group": {
+        "type": "String"
+      }
+    }
+  },
+  "proActivatePromoHintIntl": "अभी तक लाइसेंस कुंजी नहीं है? आजीवन Pro कुंजी के लिए GitHub ({url}) पर लेखक से संपर्क करें।",
+  "@proActivatePromoHintIntl": {
+    "placeholders": {
+      "url": {
+        "type": "String"
+      }
+    }
+  },
+  "proActivateBuyRowBtn": "कोड खरीदें · Pro लाभ और मूल्य देखें",
+  "proClearLicenseBtn": "लाइसेंस हटाएँ",
+  "proActivateNowBtn": "अभी सक्रिय करें",
+  "proTierFounder50": "फ़ाउंडर सदस्य",
+  "proTierEarly100": "प्रारंभिक फ़ाउंडर सदस्य",
+  "proTierEarly300": "अर्ली आजीवन सदस्य",
+  "proTierEarly500": "प्रायोरिटी आजीवन सदस्य",
+  "proTierDefault": "Pro आजीवन सदस्य",
+  "speedQualityLatencyOnly": "केवल लेटेंसी जाँच पूर्ण",
+  "speedQualityUltra": "अल्ट्रा (4K बिना रुकावट)",
+  "speedQualitySmooth": "स्मूद (1080p / 4K आसान)",
+  "speedQualityGood": "अच्छा (1080p स्मूद)",
+  "speedQualitySlow": "धीमा (उच्च बिटरेट पर अटक सकता है)",
+  "cacheStrategyInstant": "तुरंत कैश करें",
+  "cacheStrategyBalanced": "स्मार्ट संतुलित",
+  "cacheStrategyDeepWatch": "गहरी देखने के बाद कैश (डिफ़ॉल्ट)",
+  "cacheStrategyDisabled": "केवल स्ट्रीम (कैश नहीं)",
+  "cacheStrategyInstantDesc": "प्ले शुरू होते ही बैकग्राउंड में कैश, तेज़ Wi-Fi के लिए उपयुक्त",
+  "cacheStrategyBalancedDesc": "≥ 5 सेकंड या ≥ 30% देखने पर कैश, व्यर्थ जगह बचाता है",
+  "cacheStrategyDeepWatchDesc": "≥ 15 सेकंड या ≥ 60% देखने पर कैश, अधिक स्टोरेज बचता है",
+  "cacheStrategyDisabledDesc": "केवल लाइव स्ट्रीम, लोकल कैश जगह नहीं लेता",
+  "cacheRetention1Day": "1 दिन",
+  "cacheRetention3Days": "3 दिन",
+  "cacheRetention7Days": "7 दिन (डिफ़ॉल्ट)",
+  "cacheRetention30Days": "30 दिन",
+  "cacheRetentionForever": "हमेशा रखें",
+  "cacheMaxSize2GbDefault": "2 GB (डिफ़ॉल्ट)",
+  "cacheTriggerAuto": "ऑटो कैश",
+  "cacheTriggerManual": "मैनुअल कैश",
+  "cachePausedDownload": "डाउनलोड रोका गया",
+  "cacheCanceledDownload": "डाउनलोड रद्द किया गया",
+  "aiModeStrict": "केवल मौजूदा टैग तक सीमित",
+  "aiModePreferExisting": "मौजूदा को प्राथमिकता + कुछ नए",
+  "aiModeFree": "स्वतंत्र जनरेशन",
+  "aiModeStrictDesc": "केवल चुनी गई श्रेणियों के तय टैग इस्तेमाल करता है, नए टैग नहीं बनाता।",
+  "aiModePreferExistingDesc": "मौजूदा टैग को प्राथमिकता देता है और कमी होने पर ही 1–2 नए टैग जोड़ता है।",
+  "aiModeFreeDesc": "वीडियो के दृश्य और शीर्षक से पूरी तरह स्वतंत्र रूप से टैग बनाता है।",
+  "portraitAutoClear1s": "1 सेकंड",
+  "portraitAutoClear3s": "3 सेकंड (डिफ़ॉल्ट)",
+  "portraitAutoClear5s": "5 सेकंड",
+  "portraitAutoClear10s": "10 सेकंड",
+  "portraitAutoClearNever": "कभी न छुपाएँ",
+  "favIconHeart": "कोमल दिल",
+  "favIconStar": "गोल सितारा",
+  "favIconBookmark": "बुकमार्क रिबन",
+  "favIconDiamond": "चमकदार हीरा",
+  "favIconSparkle": "चमकता तारा",
+  "favIconCustom": "कस्टम आइकन",
+  "favIconHidden": "आइकन छुपाएँ",
+  "edgeSpeedTiered": "स्टेप्ड वर्टिकल बार (अनुशंसित)",
+  "edgeSpeedCapsule": "कैप्सूल बार",
+  "edgeSpeedTieredDesc": "2x / 1.5x / 1.25x / 1x / 0.75x साफ़ दिखाता है, बिना देखे नियंत्रण आसान",
+  "edgeSpeedCapsuleDesc": "हल्का पारदर्शी कैप्सूल बार, 1 सेकंड बाद अपने आप गायब होता है",
+  "edgeActionVariableSpeed": "मल्टी-स्पीड बार",
+  "edgeActionFixed2xLock": "स्थिर 2x गति (लॉक करने को नीचे स्वाइप)",
+  "edgeActionMenu": "प्लेबैक मेनू खोलें",
+  "edgeActionDeleteSlide": "वीडियो हटाएँ (पुष्टि को स्वाइप करें)",
+  "edgeActionFixed2xLockShort": "स्थिर 2x",
+  "edgeActionMenuShort": "प्लेबैक मेनू",
+  "edgeActionDeleteSlideShort": "स्वाइप डिलीट",
+  "edgeActionVariableSpeedDesc": "लॉन्ग-प्रेस पर 5-स्पीड बार खुलता है, ऊपर/नीचे स्वाइप करके छोड़ें",
+  "edgeActionFixed2xLockDesc": "लॉन्ग-प्रेस पर 2x, लॉक करने हेतु नीचे लॉक तक स्वाइप करें; वरना सामान्य गति",
+  "edgeActionMenuDesc": "किसी भी किनारे से प्लेबैक विकल्प मेनू खोलता है",
+  "edgeActionDeleteSlideDesc": "लॉन्ग-प्रेस पर अंगूठे के पास डिलीट बबल दिखता है, उसमें स्वाइप कर छोड़ें",
+  "videoFitContain": "फ़िट स्क्रीन",
+  "videoFitCover": "फ़ुल स्क्रीन भरें",
+  "videoFitFill": "खींचकर भरें",
+  "libBrowseFolder": "फ़ोल्डर दृश्य",
+  "libBrowseGrid2": "2-कॉलम ग्रिड",
+  "libBrowseGrid3": "3-कॉलम ग्रिड",
+  "libBrowseList": "विस्तृत सूची",
+  "feedSourceAll": "सभी वीडियो",
+  "feedSourceLocalOnly": "केवल लोकल",
+  "feedSourceNetworkOnly": "केवल नेटवर्क",
+  "feedSourceCustom": "कस्टम स्रोत",
+  "feedSourceAllDesc": "लोकल और नेटवर्क दोनों लाइब्रेरी के वीडियो मिलाएँ",
+  "feedSourceLocalOnlyDesc": "केवल डिवाइस और लोकल फ़ोल्डर के वीडियो दिखाएँ",
+  "feedSourceNetworkOnlyDesc": "केवल SMB / WebDAV / नेटवर्क फ़ीड वीडियो दिखाएँ",
+  "feedSourceCustomDesc": "केवल चुने गए स्रोतों के वीडियो दिखाएँ",
+  "netThumbAlways": "हमेशा ऑटो निकालें",
+  "netThumbCachedOnly": "ज़रूरत पर निकालें (अनुशंसित)",
+  "netThumbDisabled": "नेटवर्क कवर बंद",
+  "netThumbAlwaysDesc": "ब्राउज़ करते और चलाते समय दिखने वाले वीडियो के कवर निकालता है",
+  "netThumbCachedOnlyDesc": "बैकग्राउंड में नहीं खींचता; कैश होने या 3 सेकंड चलने पर कवर सहेजता है",
+  "netThumbDisabledDesc": "नेटवर्क वीडियो कवर नहीं निकालता, केवल प्लेसहोल्डर दिखाता है",
+  "thumbCacheCap1GbDefault": "1 GB (डिफ़ॉल्ट)",
+  "iosDestAsk": "हर डाउनलोड पर पूछें",
+  "iosDestAskDesc": "हर डाउनलोड से पहले सेव करने की जगह चुनें",
+  "iosDestPhotos": "सिस्टम फ़ोटो गैलरी",
+  "iosDestPhotosDesc": "सेव करने के बाद iPhone «फ़ोटो» ऐप में दिखता है",
+  "iosDestFiles": "फ़ाइलें ऐप · AIxPlayer",
+  "iosDestFilesDesc": "केवल ऐप फ़ोल्डर में सहेजता है, गैलरी में नहीं जोड़ता",
+  "iosDestPrivate": "केवल AIxPlayer में दृश्य",
+  "iosDestPrivateDesc": "निजी फ़ोल्डर में सहेजता है; ऐप हटाने पर वीडियो मिट जाएंगे",
+  "iosDestDialogTitle": "डाउनलोड सेव स्थान चुनें",
+  "iosDestRemember": "मेरी पसंद याद रखें",
+  "dupReasonFingerprint": "आकार और स्टार्ट/एंड फ़िंगरप्रिंट बिल्कुल समान",
+  "dupReasonNameSize": "फ़ाइल नाम और आकार बिल्कुल समान",
+  "dupReasonSimilarTitle": "मिलता-जुलता शीर्षक (अलग क्वालिटी या कॉपी हो सकती है)",
+  "updateErrRateLimited": "GitHub पर बहुत अधिक अनुरोध, कृपया बाद में प्रयास करें",
+  "updateErrHttp": "जाँच विफल (HTTP {code})",
+  "@updateErrHttp": {
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "updateErrNoVersion": "रिमोट वर्ज़न नंबर नहीं मिल सका",
+  "updateErrTimeout": "कनेक्शन टाइमआउट, शायद GitHub पहुँच से बाहर है",
+  "updateErrParse": "वर्ज़न जानकारी पढ़ने में विफल",
+  "updateErrNetwork": "नेटवर्क त्रुटि, शायद GitHub पहुँच से बाहर है",
+  "updateUnknownVersion": "अज्ञात वर्ज़न",
+  "updateDlUnsupported": "यह प्लेटफ़ॉर्म ऐप के अंदर APK इंस्टॉल सपोर्ट नहीं करता",
+  "updateDlUnsupportedWeb": "Web प्लेटफ़ॉर्म पर APK डाउनलोड/इंस्टॉल समर्थित नहीं",
+  "updateDlFailedHttp": "डाउनलोड विफल (HTTP {code})",
+  "@updateDlFailedHttp": {
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "updateDlEmptyFile": "डाउनलोड फ़ाइल खाली है",
+  "updateDlCanceled": "डाउनलोड रद्द किया गया",
+  "privacyBiometricReason": "AIxPlayer अनलॉक करने के लिए फ़िंगरप्रिंट या फ़ेस सत्यापित करें",
+  "privacyLockTitle": "AIxPlayer लॉक है",
+  "privacyLockSubtitle": "अनलॉक करने के लिए PIN दर्ज करें या बायोमेट्रिक उपयोग करें",
+  "privacyPinHint": "PIN दर्ज करें",
+  "privacyPinWrong": "गलत PIN, कृपया पुनः प्रयास करें",
+  "privacyUnlockBtn": "अनलॉक करें",
+  "privacyBiometricBtn": "बायोमेट्रिक अनलॉक",
+  "privacyVaultUnavailableWeb": "Web प्रीव्यू में फ़ोल्डर छुपाना समर्थित नहीं",
+  "defaultLocalSourceName": "डिवाइस लाइब्रेरी (डिफ़ॉल्ट)",
+  "defaultBrowserDownloadTag": "ब्राउज़र डाउनलोड",
+  "folderHideInvalidPath": "अमान्य फ़ोल्डर पथ",
+  "folderHideWebUnsupported": "Web प्रीव्यू सिस्टम गैलरी दृश्यता नहीं बदल सकता",
+  "folderHideSimulated": "छुपा हुआ चिह्नित (गैर-मोबाइल पर सिम्युलेटेड)",
+  "folderUnhideDone": "फ़ोल्डर फिर से दृश्यमान",
+  "folderHideCleared": "छुपाने की स्थिति हटाई गई",
+  "folderHideNoNativeResult": "नेटिव चैनल से कोई परिणाम नहीं मिला",
+  "folderHideIosHint": "iOS पर .nomedia से गैलरी छुपाना समर्थित नहीं; सेटिंग्स में ऐप लॉक (Face ID) चालू करें",
+  "folderHideRecorded": "छुपा फ़ोल्डर दर्ज किया गया",
+  "folderUnhideRecorded": "छुपा फ़ोल्डर हटाया गया",
+  "folderHideFailed": "फ़ोल्डर स्थिति बदलने में विफल",
+  "llmTestConnected": "कनेक्शन सफल (HTTP {code})",
+  "@llmTestConnected": {
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "llmTestBadStatus": "सर्वर से असामान्य स्थिति कोड: HTTP {code}",
+  "@llmTestBadStatus": {
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "llmTestFailed": "कनेक्शन विफल: {error}",
+  "@llmTestFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "errNetworkOpenStream": "नेटवर्क वीडियो स्ट्रीम नहीं खुल सकी",
+  "errNetworkEmptyStream": "खाली वीडियो स्ट्रीम",
+  "errSmbConnectFailed": "SMB कनेक्शन विफल: {detail}",
+  "@errSmbConnectFailed": {
+    "placeholders": {
+      "detail": {
+        "type": "String"
+      }
+    }
+  },
+  "errSmbAuthFailed": "SMB प्रमाणीकरण विफल, यूज़रनेम और पासवर्ड जाँचें",
+  "errSmbShareNotFound": "निर्दिष्ट SMB शेयर फ़ोल्डर नहीं मिला",
+  "errWebdavConnectFailed": "WebDAV कनेक्शन विफल: {detail}",
+  "@errWebdavConnectFailed": {
+    "placeholders": {
+      "detail": {
+        "type": "String"
+      }
+    }
+  },
+  "errWebdavAuthFailed": "WebDAV प्रमाणीकरण विफल, क्रेडेंशियल या टोकन जाँचें",
+  "errWebdavNotFound": "WebDAV पथ मौजूद नहीं है (HTTP 404)",
+  "errNfsConnectFailed": "NFS कनेक्शन विफल: {detail}",
+  "@errNfsConnectFailed": {
+    "placeholders": {
+      "detail": {
+        "type": "String"
+      }
+    }
+  },
+  "errNfsMountFailed": "NFS माउंट विफल, एक्सपोर्ट पथ और अनुमति जाँचें",
+  "errSourceTimeout": "कनेक्शन टाइमआउट, नेटवर्क या सर्वर पता जाँचें",
+  "errGenericFailed": "क्रिया विफल: {detail}",
+  "@errGenericFailed": {
+    "placeholders": {
+      "detail": {
+        "type": "String"
+      }
+    }
+  },
+  "brwSiteBingSearch": "Bing खोज",
+  "brwSiteBilibili": "Bilibili",
+  "brwBookmarkRemoved": "बुकमार्क हटाया गया",
+  "brwBookmarkAdded": "बुकमार्क में जोड़ा गया",
+  "brwBookmarkAddedToFolder": "«{folder}» फ़ोल्डर में जोड़ा गया",
+  "@brwBookmarkAddedToFolder": {
+    "placeholders": {
+      "folder": {
+        "type": "String"
+      }
+    }
+  },
+  "brwSniffedTag": "ब्राउज़र स्निफ़्ड",
+  "brwSniffedSourceName": "ब्राउज़र स्निफ़्ड संसाधन",
+  "brwSavedToNetworkLib": "«लाइब्रेरी → नेटवर्क» में सहेजा गया",
+  "brwDailyLimitTitle": "आज की डाउनलोड सीमा पूरी हुई",
+  "brwDailyLimitBody": "मुफ़्त संस्करण में प्रतिदिन {limit} डाउनलोड (आज {usedToday}/{limit} उपयोग) मिलते हैं, जो 0:00 बजे रीसेट होते हैं। ऑनलाइन प्ले और नेटवर्क लाइब्रेरी में सेव असीमित हैं। असीमित डाउनलोड के लिए Pro में अपग्रेड करें।",
+  "@brwDailyLimitBody": {
+    "placeholders": {
+      "limit": {
+        "type": "String"
+      },
+      "usedToday": {
+        "type": "String"
+      }
+    }
+  },
+  "brwViewProBenefits": "Pro लाभ देखें",
+  "brwDownloadStartedTo": "{target} में डाउनलोड शुरू…",
+  "@brwDownloadStartedTo": {
+    "placeholders": {
+      "target": {
+        "type": "String"
+      }
+    }
+  },
+  "brwViewProgress": "प्रगति देखें",
+  "brwDownloadedTo": "{target} में डाउनलोड हुआ",
+  "@brwDownloadedTo": {
+    "placeholders": {
+      "target": {
+        "type": "String"
+      }
+    }
+  },
+  "brwPlayNow": "अभी चलाएँ",
+  "brwDownloadInterrupted": "डाउनलोड रुका (टास्क पेज से जारी रखें): {error}",
+  "@brwDownloadInterrupted": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "brwExportBookmarksDialogTitle": "Chrome बुकमार्क फ़ाइल निर्यात करें",
+  "brwBookmarksExported": "बुकमार्क निर्यात हुए (Chrome/Edge संगत)",
+  "brwBookmarksCopiedHtml": "Chrome बुकमार्क HTML क्लिपबोर्ड पर कॉपी हुआ",
+  "brwImportBookmarksDialogTitle": "Chrome / Edge बुकमार्क HTML आयात करें",
+  "brwImportNoValidBookmarks": "फ़ाइल में कोई मान्य बुकमार्क नहीं मिला",
+  "brwBookmarksImportedCount": "{count} नए बुकमार्क आयात हुए",
+  "@brwBookmarksImportedCount": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "brwBookmarksSheetTitle": "बुकमार्क ({count})",
+  "@brwBookmarksSheetTitle": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "brwImportBtn": "आयात",
+  "brwExportChromeBtn": "Chrome निर्यात",
+  "brwAllCount": "सभी ({count})",
+  "@brwAllCount": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "brwUngrouped": "बिना समूह",
+  "brwBookmarksEmpty": "कोई बुकमार्क नहीं; सहेजने हेतु एड्रेस बार का स्टार दबाएँ",
+  "brwBookmarkFolderEmpty": "इस समूह में कोई बुकमार्क नहीं",
+  "brwMoveFolderTooltip": "समूह बदलें",
+  "brwHistorySheetTitle": "ब्राउज़िंग इतिहास ({count})",
+  "@brwHistorySheetTitle": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "brwClearAll": "सभी साफ़ करें",
+  "brwHistoryEmpty": "कोई ब्राउज़िंग इतिहास नहीं",
+  "brwErudaExecFailed": "[AIxPlayer] Eruda चलाने में विफल: {error}",
+  "@brwErudaExecFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "brwOpenPageFirstForScript": "स्क्रिप्ट चलाने से पहले कोई वेब पेज खोलें",
+  "brwScriptRanOnPage": "इस पेज पर «{name}» चलाई गई",
+  "@brwScriptRanOnPage": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "brwHome": "होम",
+  "brwHomeSearchHint": "खोजें या URL दर्ज करें",
+  "brwGoTooltip": "जाएँ",
+  "brwFrequentSites": "अक्सर खोली गई साइटें",
+  "brwMyBookmarks": "मेरे बुकमार्क",
+  "brwManageExport": "प्रबंधन / निर्यात",
+  "brwNavBack": "पीछे",
+  "brwNavForward": "आगे",
+  "brwStopLoading": "लोडिंग रोकें",
+  "brwMenuTooltip": "ब्राउज़र मेनू",
+  "brwMenuBookmarks": "बुकमार्क",
+  "brwMenuHistory": "इतिहास",
+  "brwMenuDownloads": "डाउनलोड",
+  "brwMenuUserscripts": "Via स्क्रिप्ट",
+  "brwAdblockOn": "ऐडब्लॉक: चालू",
+  "brwAdblockOff": "ऐडब्लॉक: बंद",
+  "brwAddBookmark": "बुकमार्क जोड़ें",
+  "brwReloadPage": "पेज रीलोड करें",
+  "brwBackToHome": "होम पर लौटें",
+  "brwAddressBarHint": "URL या खोज शब्द दर्ज करें",
+  "brwUnbookmarkTooltip": "बुकमार्क हटाएँ",
+  "brwBookmarkTooltip": "बुकमार्क जोड़ें",
+  "brwDownloadingBannerPct": "डाउनलोड हो रहा है ({count}): {title} · {pct}%",
+  "@brwDownloadingBannerPct": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      },
+      "title": {
+        "type": "String"
+      },
+      "pct": {
+        "type": "String"
+      }
+    }
+  },
+  "brwDownloadingBannerSize": "डाउनलोड हो रहा है ({count}): {title} · {size}",
+  "@brwDownloadingBannerSize": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      },
+      "title": {
+        "type": "String"
+      },
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "brwView": "देखें",
+  "brwPageLoadFailed": "पेज लोड विफल: {desc} ({type})",
+  "@brwPageLoadFailed": {
+    "placeholders": {
+      "desc": {
+        "type": "String"
+      },
+      "type": {
+        "type": "String"
+      }
+    }
+  },
+  "brwReturnHome": "होम लौटें",
+  "brwFoundVideosCount": "{count} वीडियो मिले",
+  "@brwFoundVideosCount": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "brwSniffedVideosCount": "{count} वीडियो पकड़े गए",
+  "@brwSniffedVideosCount": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "brwProbingDurationSize": "अवधि और आकार जाँचा जा रहा है…",
+  "brwNoSniffedVideos": "अभी कोई डाउनलोड योग्य वीडियो नहीं मिला",
+  "brwRenameFileTooltip": "फ़ाइल नाम बदलें",
+  "brwProbing": "जाँच जारी…",
+  "brwVariantHighest": "{label} (सर्वोच्च)",
+  "@brwVariantHighest": {
+    "placeholders": {
+      "label": {
+        "type": "String"
+      }
+    }
+  },
+  "brwPlay": "चलाएँ",
+  "brwDownload": "डाउनलोड",
+  "brwCustomFileNameTitle": "फ़ाइल का नाम बदलें",
+  "brwDownloadFileNameLabel": "फ़ाइल नाम (एक्सटेंशन के बिना)",
+  "brwSelectedFileEmpty": "चुनी गई फ़ाइल खाली है",
+  "brwScriptImported": "स्क्रिप्ट आयात हुई: {name}",
+  "@brwScriptImported": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "brwImportFailed": "आयात विफल: {error}",
+  "@brwImportFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "brwUserscriptSheetTitle": "Via / यूज़रस्क्रिप्ट ({count})",
+  "@brwUserscriptSheetTitle": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "brwErudaTitle": "पेज डिबगर (Eruda)",
+  "brwErudaSubtitle": "CDN से ज़रूरत पर लोड होता है, फ़्लोटिंग डिबग बटन दिखाता है",
+  "brwRun": "चलाएँ",
+  "brwPasteUserscriptLabel": "JS यूज़रस्क्रिप्ट पेस्ट करें (// ==UserScript== समर्थित)",
+  "brwImportFile": "फ़ाइल आयात",
+  "brwAddScript": "स्क्रिप्ट जोड़ें",
+  "brwConsoleLogsTitle": "कंसोल लॉग ({count})",
+  "@brwConsoleLogsTitle": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "brwConsoleLogsEmpty": "अभी कोई लॉग नहीं (वेब console और स्क्रिप्ट त्रुटियाँ यहाँ दिखेंगी)",
+  "brwEditScriptTitle": "स्क्रिप्ट संपादित करें",
+  "brwScriptNameLabel": "स्क्रिप्ट का नाम",
+  "brwScriptMatchesLabel": "मैच नियम (कॉमा से अलग, जैसे *://*/*)",
+  "brwScriptCodeLabel": "JS कोड",
+  "brwNameLabel": "नाम",
+  "brwFolderInputLabel": "समूह (बिना समूह हेतु खाली छोड़ें या नया नाम लिखें)",
+  "brwMoveBookmarkFolderTitle": "बुकमार्क समूह बदलें",
+  "brwFolderNameInputLabel": "समूह का नाम (खाली = बिना समूह)",
+  "brwOpenWindowTitle": "विंडो खोलें",
+  "brwCloseWindowTooltip": "विंडो बंद करें",
+  "feedModeSequential": "क्रम से चलाएँ",
+  "feedModeListLoop": "लिस्ट लूप",
+  "feedModeSingleLoop": "एकल लूप",
+  "feedModeShuffleNoRepeat": "बिना दोहराव रैंडम",
+  "feedModeSmartRecommend": "स्मार्ट सुझाव",
+  "feedModeUnwatchedRecommend": "अनदेखे सुझाव",
+  "feedDefaultLocalSourceName": "डिवाइस लाइब्रेरी (डिफ़ॉल्ट)",
+  "feedAiNotConfiguredTitle": "AI कॉन्फ़िगर नहीं है",
+  "feedAiNotConfiguredContent": "AI अभी सेट नहीं है, कृपया पहले सेटिंग्स में कॉन्फ़िगर करें",
+  "feedAiGoToSettingsBtn": "सेटिंग्स खोलें",
+  "feedIntroTitle": "देखने के सुझाव",
+  "feedIntroContent": "· स्क्रीन को लॉन्ग-प्रेस करके कभी भी «फ़ीड स्रोत» (लोकल या NAS फ़ोल्डर तक), गति, विवरण, ब्राइटनेस और 200% वॉल्यूम बूस्ट बदलें।\n· स्पीड के लिए दबाकर रखें और लॉक/अनलॉक के लिए नीचे लॉक क्षेत्र तक स्वाइप करें।",
+  "feedIntroDontShowAgain": "दोबारा न दिखाएँ",
+  "feedIntroConfirm": "ठीक है",
+  "feedLocalCacheDeleted": "लोकल कैश हटाया गया",
+  "feedLocalCacheStarted": "बैकग्राउंड में लोकल कैशिंग शुरू",
+  "feedAlreadyDownloadedPermanent": "यह वीडियो पहले से स्थायी रूप से डाउनलोड है",
+  "feedPromotingCacheToDownload": "कैश को स्थायी डाउनलोड में बदला जा रहा है…",
+  "feedPromotedToDestination": "{dest} में स्थायी रूप से सहेजा गया",
+  "@feedPromotedToDestination": {
+    "placeholders": {
+      "dest": {
+        "type": "String"
+      }
+    }
+  },
+  "feedPromoteFailedRetry": "रूपांतरण विफल, पुनः प्रयास करें",
+  "feedPermanentDownloadStarted": "{dest} में स्थायी डाउनलोड शुरू",
+  "@feedPermanentDownloadStarted": {
+    "placeholders": {
+      "dest": {
+        "type": "String"
+      }
+    }
+  },
+  "feedResumedAtPosition": "{time} से फिर शुरू किया गया",
+  "@feedResumedAtPosition": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "feedProSmartRecommendTitle": "AI स्मार्ट सुझाव फ़ीड",
+  "feedProSmartRecommendDesc": "AI स्मार्ट सुझाव Pro में उपलब्ध हैं। क्रमिक, लूप और रैंडम प्ले मुफ़्त हैं।",
+  "feedProAiEnrichTitle": "AI पहचान और ऑटो-टैगिंग",
+  "feedProAiEnrichDesc": "मल्टीमॉडल AI कीफ़्रेम टैगिंग Pro में उपलब्ध है। मैनुअल टैग और .nfo पढ़ना मुफ़्त है।",
+  "feedCastSystemHint": "कास्ट करने के लिए सिस्टम सेटिंग्स में «वायरलेस डिस्प्ले / स्क्रीन मिररिंग» खोलें",
+  "feedAiEnriching": "पहचानकर टैग बनाए जा रहे हैं…",
+  "feedAiEnrichSuccess": "{source} पूर्ण: {count} टैग बने",
+  "@feedAiEnrichSuccess": {
+    "placeholders": {
+      "source": {
+        "type": "String"
+      },
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "feedAiEnrichFailed": "पहचान/स्क्रैप विफल: {error}",
+  "@feedAiEnrichFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "feedDeletePermanentTitle": "स्थायी रूप से हटाने की पुष्टि?",
+  "feedDeletePermanentContent": "«{title}» स्थायी रूप से हट जाएगा। SMB से हटाने पर रीसायकल बिन में नहीं जाता और वापस नहीं लाया जा सकता।",
+  "@feedDeletePermanentContent": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "feedDeletePermanentConfirmBtn": "स्थायी हटाएँ",
+  "feedDeleteMissingCleaned": "फ़ाइल पहले से गायब थी, बचा रिकॉर्ड हटाया गया: {title}",
+  "@feedDeleteMissingCleaned": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "feedDeleteMissingOrNoPerm": "हटाना विफल: फ़ाइल मौजूद नहीं या अनुमति नहीं",
+  "feedDeletePermanentDone": "स्थायी रूप से हटाया गया: {title}",
+  "@feedDeletePermanentDone": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "feedDeleteFailed": "हटाना विफल: {error}",
+  "@feedDeleteFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "feedTrashCanceled": "क्लीनअप रद्द, वीडियो नहीं हिलाया गया",
+  "feedTrashFailed": "क्लीनअप विफल: {error}",
+  "@feedTrashFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "feedMovedToTrash": "क्लीनअप बिन में भेजा गया: {title}",
+  "@feedMovedToTrash": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "feedUndoTrashFailed": "पूर्ववत विफल: {error}",
+  "@feedUndoTrashFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "feedUnfavoritedToast": "पसंदीदा से हटाया गया",
+  "feedNetworkSlowWithSpeed": "नेटवर्क धीमा · ~{speed} सुझाया, लॉन्ग-प्रेस से कैश करें",
+  "@feedNetworkSlowWithSpeed": {
+    "placeholders": {
+      "speed": {
+        "type": "String"
+      }
+    }
+  },
+  "feedNetworkSlowGeneric": "नेटवर्क धीमा · स्थिर नेटवर्क चुनें या लॉन्ग-प्रेस से कैश करें",
+  "feedVideoLoadFailed": "वीडियो लोड विफल",
+  "feedVideoLoadFailedDetail": "वीडियो लोड विफल: {error}",
+  "@feedVideoLoadFailedDetail": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "feedNetworkPlayFailed": "नेटवर्क वीडियो अभी नहीं चल सका, नेटवर्क या सर्वर जाँचकर पुनः प्रयास करें",
+  "feedReloadVideo": "पुनः लोड करें",
+  "feedUnlockScreenTooltip": "स्क्रीन अनलॉक करें",
+  "feedLockScreenTooltip": "स्क्रीन लॉक करें",
+  "feedSpeedLabel": "गति",
+  "feedAiRecommendBadge": "AI सुझाव · {reason}",
+  "@feedAiRecommendBadge": {
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "feedNoPlayableVideo": "कोई चलाने योग्य वीडियो नहीं",
+  "feedSourceSummaryAll": "सभी वीडियो (लोकल + नेटवर्क)",
+  "feedSourceSummaryCustomEmpty": "कस्टम (कुछ नहीं चुना)",
+  "feedSourceSummaryCustomSourcesFolders": "कस्टम ({sources} स्रोत · {folders} फ़ोल्डर)",
+  "@feedSourceSummaryCustomSourcesFolders": {
+    "placeholders": {
+      "sources": {
+        "type": "String"
+      },
+      "folders": {
+        "type": "String"
+      }
+    }
+  },
+  "feedSourceSummaryCustomSelectedCount": "कस्टम ({count} स्रोत चयनित)",
+  "@feedSourceSummaryCustomSelectedCount": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "feedSourceSummaryCustomNames": "कस्टम: {names}",
+  "@feedSourceSummaryCustomNames": {
+    "placeholders": {
+      "names": {
+        "type": "String"
+      }
+    }
+  },
+  "feedSourceSummaryCustomNamesMore": "कस्टम: {names} और कुल {count} स्रोत",
+  "@feedSourceSummaryCustomNamesMore": {
+    "placeholders": {
+      "names": {
+        "type": "String"
+      },
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "feedSourceListSeparator": ", ",
+  "feedFolderRootName": "(रूट फ़ोल्डर)",
+  "feedSourceSheetTitle": "फ़ीड सामग्री स्रोत",
+  "feedSourcePickHeader": "स्रोत और फ़ोल्डर चुनें ({selected}/{total})",
+  "@feedSourcePickHeader": {
+    "placeholders": {
+      "selected": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "feedSourceDeselectAll": "सभी अचयनित करें",
+  "feedSourceNoConfigured": "कोई स्रोत सेट नहीं है; पहले «लाइब्रेरी» में स्कैन करें या नेटवर्क स्रोत जोड़ें।",
+  "feedSourceAllFoldersSubtitle": "{type} · सभी फ़ोल्डर",
+  "@feedSourceAllFoldersSubtitle": {
+    "placeholders": {
+      "type": {
+        "type": "String"
+      }
+    }
+  },
+  "feedSourceLimitedFoldersSubtitle": "{type} · {count} फ़ोल्डर सीमित",
+  "@feedSourceLimitedFoldersSubtitle": {
+    "placeholders": {
+      "type": {
+        "type": "String"
+      },
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "feedSourceCollapseFoldersTooltip": "फ़ोल्डर समेटें",
+  "feedSourceExpandFoldersTooltip": "ट्री दृश्य में फ़ोल्डर चुनें",
+  "feedSourceCollapseAll": "सभी समेटें",
+  "feedSourceExpandAll": "सभी फैलाएँ",
+  "feedSourceRestoreAllFolders": "सभी फ़ोल्डर बहाल करें",
+  "feedOptFavoriteTapToCancel": "हटाने हेतु टैप करें",
+  "feedOptNotFavorited": "पसंदीदा नहीं",
+  "feedOptAiEnrichTitle": "AI पहचान / टैग स्क्रैपिंग",
+  "feedOptCachedDeleteTitle": "लोकल कैश मौजूद · कैश हटाएँ",
+  "feedOptCacheToLocalTitle": "लोकल कैश करें",
+  "feedOptCachedBadge": "कैश्ड",
+  "feedOptTempCleanableBadge": "अस्थायी",
+  "feedOptDownloadedTitle": "गैलरी में स्थायी डाउनलोड",
+  "feedOptDownloadingTitle": "गैलरी में स्थायी डाउनलोड जारी…",
+  "feedOptPromoteCacheTitle": "कैश को स्थायी डाउनलोड बनाएँ",
+  "feedOptDownloadPermanentTitle": "गैलरी में डाउनलोड (स्थायी)",
+  "feedOptDownloadedBadge": "डाउनलोड",
+  "feedOptDownloadingBadge": "जारी",
+  "feedOptQuickPromoteBadge": "त्वरित सहेजें",
+  "feedOptExemptCleanBadge": "सफ़ाई से सुरक्षित",
+  "feedOptVideoDetailsTitle": "वीडियो विवरण",
+  "feedOptVideoDetailsTrailing": "कोडेक / रिज़ॉल्यूशन / बिटरेट",
+  "feedOptBrightnessTitle": "ब्राइटनेस",
+  "feedOptResetDefault": "डिफ़ॉल्ट",
+  "feedOptVolumeTitle": "वॉल्यूम",
+  "feedOptVolumeBoostBadge": "{percent}% (बूस्ट)",
+  "@feedOptVolumeBoostBadge": {
+    "placeholders": {
+      "percent": {
+        "type": "String"
+      }
+    }
+  },
+  "feedOptVolumeBoostLabel": "{percent}% बूस्ट",
+  "@feedOptVolumeBoostLabel": {
+    "placeholders": {
+      "percent": {
+        "type": "String"
+      }
+    }
+  },
+  "feedOptVideoFitTitle": "स्क्रीन अनुपात",
+  "feedOptVideoZoomTitle": "वीडियो ज़ूम",
+  "feedOptPlaybackOrderTitle": "प्लेबैक क्रम",
+  "feedOptCastTitle": "कास्ट",
+  "feedOptCastTrailing": "वायरलेस डिस्प्ले सेटिंग्स",
+  "feedOptAudioOnlyTitle": "केवल ऑडियो",
+  "feedOptAudioOnlyOnTrailing": "चालू (बंद करने हेतु टैप करें)",
+  "feedOptAudioOnlyOffTrailing": "बैकग्राउंड में सुनें / बैटरी बचाएँ",
+  "feedOptClearScreenTitle": "साफ़ स्क्रीन",
+  "feedOptRotateScreenTitle": "स्क्रीन घुमाएँ",
+  "feedOptClearScreenOffTrailing": "बटन और टेक्स्ट छुपाएँ",
+  "feedDetailsSourceLocal": "लोकल लाइब्रेरी",
+  "feedDetailsSourceSmb": "SMB लोकल शेयर",
+  "feedDetailsSourceWebdav": "WebDAV रिमोट लाइब्रेरी",
+  "feedDetailsSourceNfs": "NFS लोकल शेयर",
+  "feedDetailsSourceRemoteFeed": "नेटवर्क फ़ीड / स्निफ़्ड स्ट्रीम",
+  "feedDetailsSourceScript": "एक्सटेंशन स्रोत",
+  "feedDetailsVideoBitrate": "वीडियो {rate}",
+  "@feedDetailsVideoBitrate": {
+    "placeholders": {
+      "rate": {
+        "type": "String"
+      }
+    }
+  },
+  "feedDetailsAudioBitrate": "ऑडियो {rate}",
+  "@feedDetailsAudioBitrate": {
+    "placeholders": {
+      "rate": {
+        "type": "String"
+      }
+    }
+  },
+  "feedDetailsFieldTitle": "शीर्षक",
+  "feedDetailsFieldContainer": "कंटेनर",
+  "feedDetailsFieldVideoCodec": "वीडियो कोडेक",
+  "feedDetailsFieldAudioCodec": "ऑडियो कोडेक",
+  "feedDetailsFieldResolution": "रिज़ॉल्यूशन",
+  "feedDetailsFieldFps": "फ़्रेम दर",
+  "feedDetailsFieldBitrate": "बिटरेट",
+  "feedDetailsFieldDuration": "अवधि",
+  "feedDetailsFieldSize": "फ़ाइल आकार",
+  "feedDetailsFieldSource": "स्रोत",
+  "feedDetailsFieldPath": "पथ / पता",
+  "feedSpeedPickerTitle": "प्लेबैक गति",
+  "feedSpeedNormal1x": "1.0x सामान्य",
+  "feedZoomRestoredToast": "सामान्य दृश्य",
+  "feedZoomPercentToast": "ज़ूम {pct}%",
+  "@feedZoomPercentToast": {
+    "placeholders": {
+      "pct": {
+        "type": "String"
+      }
+    }
+  },
+  "feedSpeedRestored1xToast": "1x गति बहाल हुई",
+  "feedSpeedLocked2xToast": "2x गति लॉक हुई",
+  "feedSpeedSwitchedToast": "{speed} पर बदला गया",
+  "@feedSpeedSwitchedToast": {
+    "placeholders": {
+      "speed": {
+        "type": "String"
+      }
+    }
+  },
+  "feedZoomResetButton": "रीसेट",
+  "feedDeleteReleaseConfirm": "हटाने हेतु छोड़ें",
+  "feedDeleteSlideInHint": "हटाने को यहाँ स्वाइप करें",
+  "feedSpeedReleaseRestore1x": "1x पर लौटने हेतु छोड़ें",
+  "feedSpeedReleaseLock2x": "2x लॉक करने हेतु छोड़ें",
+  "feedSpeedSlideDownLock2x": "2x लॉक हेतु नीचे स्वाइप करें",
+  "feedSpeedSlideSelectHint": "ऊपर/नीचे चुनें · छोड़ने पर {speed}",
+  "@feedSpeedSlideSelectHint": {
+    "placeholders": {
+      "speed": {
+        "type": "String"
+      }
+    }
+  },
+  "setFavIconTitle": "पसंदीदा आइकन शैली",
+  "setFavIconBuiltinSection": "अंतर्निहित आइकन",
+  "setFavIconCustomSection": "कस्टम आयातित आइकन",
+  "setFavIconCustomFeatureName": "कस्टम पसंदीदा आइकन",
+  "setFavIconCustomProDesc": "लोकल इमेज को पसंदीदा आइकन बनाना Pro में उपलब्ध है। अंतर्निहित आइकन मुफ़्त हैं।",
+  "setFavIconWebUnsupported": "Web प्रीव्यू में लोकल इमेज आयात समर्थित नहीं",
+  "setFavIconPickerTitle": "कस्टम पसंदीदा आइकन चुनें",
+  "setFavIconImportedSnack": "कस्टम पसंदीदा आइकन लागू हो गया",
+  "setFavIconImportRowTitle": "गैलरी से आइकन चुनें (PNG / JPG)",
+  "setFavIconImportSelectedSub": "आइकन आयातित है, बदलने हेतु टैप करें",
+  "setFavIconImportEmptySub": "पारदर्शी PNG आइकन सर्वोत्तम रहता है",
+  "setFavIconClearRestore": "कस्टम आइकन हटाएँ और डिफ़ॉल्ट बहाल करें",
+  "setFavIconDisplayModeSection": "प्रदर्शन मोड",
+  "setFavIconHiddenSub": "प्लेयर पर आइकन छुपाता है; लॉन्ग-प्रेस मेनू में स्थिति और डबल-टैप पर टेक्स्ट संकेत दिखेगा",
+  "setGestureTitle": "जेस्चर सेटिंग्स",
+  "setGesturePortraitSection": "पोर्ट्रेट फ़ीड मोड",
+  "setGestureLandscapeSection": "लैंडस्केप फ़ुलस्क्रीन मोड",
+  "setGestureVerticalSection": "वर्टिकल स्वाइप नियंत्रण (बायाँ 1/4 · दायाँ 1/4)",
+  "setGestureLeftBrightnessTitle": "बाएँ स्वाइप से ब्राइटनेस",
+  "setGestureLeftBrightnessSub": "बाएँ चौथाई में ऊपर/नीचे स्वाइप से ब्राइटनेस (5%~100%)",
+  "setGestureRightVolumeTitle": "दाएँ स्वाइप से वॉल्यूम",
+  "setGestureRightVolumeSub": "दाएँ चौथाई में ऊपर/नीचे स्वाइप से वॉल्यूम (0%~200%)",
+  "setGestureEdgeSection": "किनारे पर लॉन्ग-प्रेस (क्लासिक मोड)",
+  "setGestureLeftEdgeTitle": "बायाँ किनारा लॉन्ग-प्रेस",
+  "setGestureLeftEdgeSheetTitle": "बाएँ किनारे की क्रिया",
+  "setGestureRightEdgeTitle": "दायाँ किनारा लॉन्ग-प्रेस",
+  "setGestureRightEdgeSheetTitle": "दाएँ किनारे की क्रिया",
+  "setGestureQuickBothVariable": "दोनों ओर मल्टी-स्पीड",
+  "setGestureQuickBothFixed2x": "दोनों ओर स्थिर 2x",
+  "setGestureSpeedBarSection": "साइड स्पीड बार शैली",
+  "setGestureClassicTitle": "क्लासिक फ़ीड जेस्चर",
+  "setGestureClassicSub": "सिंगल-टैप प्ले/पॉज़ · डबल-टैप पसंदीदा · लॉन्ग-प्रेस मेनू",
+  "setGestureDouyinTitle": "Douyin फ़ीड मोड",
+  "setGestureDouyinSub": "सिंगल-टैप कंट्रोल · डबल-टैप प्ले/पॉज़ · लॉन्ग-प्रेस स्पीड",
+  "setVideoFitTitle": "वीडियो अनुपात और फ़िट",
+  "setVideoFitLandscapeSection": "लैंडस्केप मोड (अनुशंसित: फ़ुल स्क्रीन भरें)",
+  "setVideoFitPortraitSection": "पोर्ट्रेट मोड (अनुशंसित: फ़िट स्क्रीन)",
+  "setVideoFitContainTitle": "फ़िट स्क्रीन (मूल अनुपात)",
+  "setVideoFitContainSub": "पूरा दृश्य सुरक्षित रखता है; अनुपात अलग होने पर काले किनारे दिख सकते हैं",
+  "setVideoFitCoverTitle": "फ़ुल स्क्रीन भरें (अनुपातिक क्रॉप)",
+  "setVideoFitCoverSub": "काले किनारे हटाता है, हल्का किनारा क्रॉप हो सकता है",
+  "setVideoFitFillTitle": "खींचकर भरें",
+  "setVideoFitFillSub": "बिना क्रॉप किए भरता है; अनुपात अलग होने पर दृश्य खिंच सकता है",
+  "setNetFeedTitle": "नेटवर्क फ़ीड और WebDAV सेटिंग्स",
+  "setNetFeedSavedSnack": "नेटवर्क फ़ीड और WebDAV सेटिंग्स सहेजी गईं",
+  "setNetFeedIntro": "M3U/JSON फ़ीड और रिमोट स्ट्रीम के लिए डिफ़ॉल्ट हेडर और रीफ़्रेश नीति सेट करें। हर स्रोत इन्हें ओवरराइड कर सकता है।",
+  "setNetFeedUaLabel": "डिफ़ॉल्ट User-Agent (वैकल्पिक)",
+  "setNetFeedRefererLabel": "डिफ़ॉल्ट Referer (वैकल्पिक)",
+  "setNetFeedRefreshTitle": "ऑटो रीफ़्रेश अंतराल",
+  "setNetFeedRefreshSub": "हर {hours} घंटे में जाँचें",
+  "@setNetFeedRefreshSub": {
+    "placeholders": {
+      "hours": {
+        "type": "String"
+      }
+    }
+  },
+  "setNetFeedHoursUnit": "{hours} घंटे",
+  "@setNetFeedHoursUnit": {
+    "placeholders": {
+      "hours": {
+        "type": "String"
+      }
+    }
+  },
+  "setNetFeedDaysUnit": "{days} दिन",
+  "@setNetFeedDaysUnit": {
+    "placeholders": {
+      "days": {
+        "type": "String"
+      }
+    }
+  },
+  "setNetCacheTitle": "नेटवर्क कैश सेटिंग्स",
+  "setNetCacheThumbClearedSnack": "वीडियो कवर कैश साफ़ हो गया",
+  "setNetCacheClearedSnack": "नेटवर्क वीडियो कैश साफ़ हो गया",
+  "setNetCacheStrategySheetTitle": "नेटवर्क वीडियो कैश नीति",
+  "setNetCacheThumbPolicySheetTitle": "नेटवर्क कवर निष्कर्षण नीति",
+  "setNetCacheRetentionSheetTitle": "कैश रखने की अवधि",
+  "setNetCacheThumbCapSheetTitle": "कवर कैश सीमा",
+  "setNetCacheRemoteFolderUpdatedSnack": "प्रीव्यू उप-फ़ोल्डर अपडेट हुए; नेटवर्क लाइब्रेरी पुनः स्कैन करें",
+  "setNetCacheMaxSizeSheetTitle": "नेटवर्क वीडियो कैश सीमा",
+  "setNetCacheIosLocTitle": "iOS डाउनलोड सेव स्थान",
+  "setNetCacheStorageSection": "स्टोरेज उपयोग और सफ़ाई",
+  "setNetCacheUsageTitle": "नेटवर्क वीडियो कैश उपयोग",
+  "setNetCacheUsageSub": "उपयोग {size} ({count} वीडियो) · सीमा {cap}",
+  "@setNetCacheUsageSub": {
+    "placeholders": {
+      "size": {
+        "type": "String"
+      },
+      "count": {
+        "type": "String"
+      },
+      "cap": {
+        "type": "String"
+      }
+    }
+  },
+  "setNetCacheTasksTitle": "कैश टास्क और प्रगति",
+  "setNetCacheTasksActive": "{count} सक्रिय",
+  "@setNetCacheTasksActive": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "setNetCacheTasksViewList": "सूची देखें",
+  "setNetCachePolicySection": "ऑटो कैश और प्रतिधारण नीति",
+  "setNetCacheStrategyTitle": "कैश ट्रिगर नीति",
+  "setNetCacheRetentionTitle": "रखने की अवधि",
+  "setNetCacheMaxSizeTitle": "क्षमता सीमा",
+  "setNetCacheThumbPolicyTitle": "नेटवर्क कवर निष्कर्षण",
+  "setNetCacheSidecarTitle": "NAS के तैयार प्रीव्यू चित्र को प्राथमिकता",
+  "setNetCacheSidecarSub": "समान फ़ोल्डर व प्रीव्यू उप-फ़ोल्डर की समान नाम वाली छवियों से स्वतः मिलान",
+  "setNetCacheRemoteFolderTitle": "प्रीव्यू उप-फ़ोल्डर नाम",
+  "setNetCacheThumbCurrentSize": "वर्तमान उपयोग {size}",
+  "@setNetCacheThumbCurrentSize": {
+    "placeholders": {
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "setNetCacheRemoteFolderDesc": "कॉमा से अलग नाम लिखें। उसी फ़ोल्डर व इन उप-फ़ोल्डरों में समान नाम वाली JPG/PNG/WebP छवियाँ ढूँढी जाएँगी।",
+  "setNetCacheRestoreDefault": "डिफ़ॉल्ट बहाल करें",
+  "setPlaybackTitle": "प्लेबैक और डिस्प्ले सेटिंग्स",
+  "setPlaybackImmersiveSection": "इमर्सिव फ़ुलस्क्रीन",
+  "setPlaybackImmersiveTitle": "इमर्सिव फ़ुलस्क्रीन (स्टेटस बार छुपाएँ)",
+  "setPlaybackImmersiveSub": "वीडियो चलने पर स्टेटस बार छुपाता है; ऊपर से स्वाइप कर अस्थायी रूप से देखें",
+  "setPlaybackAutoClearSection": "पोर्ट्रेट ऑटो-हाइड (क्लासिक मोड)",
+  "setPlaybackAutoClearDesc": "निष्क्रिय समय के बाद कंट्रोल और नीचे की पट्टी स्वतः छुपाता है, टैप करके वापस लाएँ।",
+  "setPlaybackAutoClearCustomChip": "टाइमर ऑटो-हाइड",
+  "setPlaybackAutoClearDelayLabel": "ऑटो-हाइड विलंब",
+  "setPlaybackAutoClearDelayHint": "उदाहरण: 3",
+  "setPlaybackSecondsSuffix": "सेकंड",
+  "setPlaybackAutoClearDelayHelper": "सीमा 1 ~ 600 सेकंड (डिफ़ॉल्ट 3 सेकंड)",
+  "setPlaybackHideBottomBarTitle": "फ़ीड में नीचे का नेविगेशन बार छुपाएँ",
+  "setPlaybackHideBottomBarSub": "फ़ीड खोलते ही चारों टैब बिना झिलमिलाहट छुप जाते हैं",
+  "setPlaybackBottomBarWakeLabel": "बॉटम बार दिखाने का तरीका",
+  "setPlaybackWakeBackOnly": "केवल बैक बटन से",
+  "setPlaybackWakeTapOrBack": "टैप / बैक बटन से",
+  "setPlaybackWakeBackOnlyDesc": "टैप करने पर बॉटम बार नहीं आएगा; केवल बैक बटन दबाने पर दिखेगा।",
+  "setPlaybackWakeTapOrBackDesc": "कंट्रोल जगाने हेतु टैप करने या बैक बटन दबाने पर बॉटम बार दिखेगा।",
+  "setPlaybackAutoResumeSection": "ऑटो रिज़्यूम (प्रगति याद रखें)",
+  "setPlaybackAutoResumeTitle": "ऑटो रिज़्यूम चालू करें",
+  "setPlaybackAutoResumeSub": "दोबारा खोलने पर पिछली स्थिति से स्वतः चलाएँ",
+  "setPlaybackResumeMinLabel": "रिज़्यूम हेतु न्यूनतम अवधि",
+  "setPlaybackMinutesSuffix": "मिनट",
+  "setPlaybackResumeMinHelper": "0 = कोई सीमा नहीं (डिफ़ॉल्ट ≥ 3 मिनट)",
+  "setPlaybackResumeToastTitle": "रिज़्यूम पर छोटा संकेत दिखाएँ",
+  "setPlaybackResumeToastSub": "आगे बढ़ने पर कोने में «XX:XX से फिर शुरू» संकेत दिखाएँ",
+  "setPlaybackResumeSafeRule": "सुरक्षा नियम: केवल तब जब ≥ 10 सेकंड चल चुका हो और ≥ 15 सेकंड शेष हो (< 95%)।",
+  "setPlaybackInfoSection": "स्क्रीन सूचना संकेत",
+  "setPlaybackResBadgeTitle": "शुरुआत में रिज़ॉल्यूशन दिखाएँ",
+  "setPlaybackResBadgeSub": "वीडियो शुरू या बदलने पर ऊपर 3 सेकंड के लिए रिज़ॉल्यूशन (जैसे 1920 x 1080) दिखेगा",
+  "setPlaybackZoomResetTitle": "ज़ूम रीसेट बटन दिखाएँ",
+  "setPlaybackZoomResetSub": "दो अंगुलियों से ज़ूम के बाद «रीसेट» बटन दिखाएँ; डबल-टैप से भी रीसेट होता है",
+  "setPlaybackVisualSection": "स्क्रीन और आइकन",
+  "setPlaybackVideoFitSub": "पोर्ट्रेट {portrait} · लैंडस्केप {landscape}",
+  "@setPlaybackVideoFitSub": {
+    "placeholders": {
+      "portrait": {
+        "type": "String"
+      },
+      "landscape": {
+        "type": "String"
+      }
+    }
+  },
+  "setUpdateCopiedUrlSnack": "डाउनलोड लिंक कॉपी हुआ, ब्राउज़र में खोलें",
+  "setUpdateAvailableTitle": "नया वर्ज़न उपलब्ध {tag}",
+  "@setUpdateAvailableTitle": {
+    "placeholders": {
+      "tag": {
+        "type": "String"
+      }
+    }
+  },
+  "setUpdateCurrentVersion": "वर्तमान वर्ज़न: {version}{sizeSuffix}",
+  "@setUpdateCurrentVersion": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      },
+      "sizeSuffix": {
+        "type": "String"
+      }
+    }
+  },
+  "setUpdateDefaultNotes": "नया वर्ज़न जारी है। सीधे अपडेट करने पर लाइब्रेरी, टैग और बुकमार्क सुरक्षित रहेंगे।",
+  "setUpdateIgnoreBtn": "यह वर्ज़न छोड़ें",
+  "setUpdateLaterBtn": "बाद में",
+  "setUpdateNowBtn": "अभी अपडेट करें",
+  "setUpdateCheckFailedTitle": "अपडेट जाँच विफल",
+  "setUpdateCheckFailedBody": "{message}\n\nबाद में प्रयास करें या मिरर डाउनलोड पेज / GitHub Releases अथवा QQ ग्रुप फ़ाइल से डाउनलोड करें।",
+  "@setUpdateCheckFailedBody": {
+    "placeholders": {
+      "message": {
+        "type": "String"
+      }
+    }
+  },
+  "setUpdateGithubDlBtn": "GitHub डाउनलोड",
+  "setUpdateMirrorDlBtn": "मिरर डाउनलोड पेज",
+  "setUpdateInstallLaunchFailed": "सिस्टम इंस्टॉलर स्वतः नहीं खुला, कृपया ब्राउज़र से डाउनलोड कर इंस्टॉल करें।",
+  "setUpdateDownloadingPct": "डाउनलोड हो रहा है…",
+  "setUpdateDownloadingTitle": "{tag} डाउनलोड हो रहा है",
+  "@setUpdateDownloadingTitle": {
+    "placeholders": {
+      "tag": {
+        "type": "String"
+      }
+    }
+  },
+  "setUpdateNeedsPermTitle": "इंस्टॉल अनुमति आवश्यक",
+  "setUpdateDlFailedTitle": "अपडेट डाउनलोड विफल",
+  "setUpdateNeedsPermBody": "पैकेज डाउनलोड पूरा हुआ।\n\nसिस्टम सेटिंग्स में «AIxPlayer को अज्ञात ऐप इंस्टॉल करने की अनुमति दें» चालू करें और «पुनः प्रयास» दबाएँ।",
+  "setUpdateDlFailedBody": "{error}\n\nआप ब्राउज़र में डाउनलोड पेज भी खोल सकते हैं।",
+  "@setUpdateDlFailedBody": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "setUpdateNetworkErrorFallback": "नेटवर्क त्रुटि",
+  "setUpdateRetryInstallBtn": "पुनः इंस्टॉल करें",
+  "setStatsTitle": "देखने की प्राथमिकताएँ और आँकड़े",
+  "setStatsPeriodDay": "दिन",
+  "setStatsPeriodWeek": "सप्ताह",
+  "setStatsPeriodMonth": "माह",
+  "setStatsPeriodYear": "वर्ष",
+  "setStatsPeriodCustom": "कस्टम",
+  "setStatsWindowAll": "संपूर्ण इतिहास",
+  "setStatsWindowYear": "वर्ष {year}",
+  "@setStatsWindowYear": {
+    "placeholders": {
+      "year": {
+        "type": "String"
+      }
+    }
+  },
+  "setStatsWindowCustom": "कस्टम अवधि",
+  "setStatsAdvFilterTitle": "उन्नत समय फ़िल्टर",
+  "setStatsQuickRanges": "त्वरित अवधि",
+  "setStatsYesterday": "कल",
+  "setStatsLast7Days": "पिछले 7 दिन",
+  "setStatsLast30Days": "पिछले 30 दिन",
+  "setStatsLastMonth": "पिछला माह",
+  "setStatsLastYear": "पिछला वर्ष",
+  "setStatsDatePickerHelp": "कोई भी दिन / सप्ताह / माह चुनें",
+  "setStatsCustomRangeBtn": "कस्टम तिथि सीमा चुनें",
+  "setStatsDurZeroMin": "0 मिनट",
+  "setStatsDurMin": "{mins} मिनट",
+  "@setStatsDurMin": {
+    "placeholders": {
+      "mins": {
+        "type": "String"
+      }
+    }
+  },
+  "setStatsDurHours": "{hours} घंटे",
+  "@setStatsDurHours": {
+    "placeholders": {
+      "hours": {
+        "type": "String"
+      }
+    }
+  },
+  "setStatsDurHoursMin": "{hours} घं {mins} मि",
+  "@setStatsDurHoursMin": {
+    "placeholders": {
+      "hours": {
+        "type": "String"
+      },
+      "mins": {
+        "type": "String"
+      }
+    }
+  },
+  "setStatsAdvFilterTooltip": "उन्नत फ़िल्टर (कस्टम तिथि)",
+  "setStatsPeriodHint": "अंतिम बार देखे जाने के आधार पर · उन्नत फ़िल्टर हेतु तिथि दबाएँ",
+  "setStatsHeroAllLabel": "कुल अनुमानित देखने का समय",
+  "setStatsHeroPeriodLabel": "{period} का अनुमानित समय",
+  "@setStatsHeroPeriodLabel": {
+    "placeholders": {
+      "period": {
+        "type": "String"
+      }
+    }
+  },
+  "setStatsMetricPlays": "कुल प्ले",
+  "setStatsMetricPlaysVal": "{count} बार",
+  "@setStatsMetricPlaysVal": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "setStatsMetricCompletion": "औसत पूर्णता",
+  "setStatsMetricFavRatio": "पसंदीदा अनुपात",
+  "setStatsRankTitle": "शीर्ष वीडियो (चलाने हेतु टैप करें)",
+  "setStatsRankRewatched": "सबसे ज़्यादा दोहराए",
+  "setStatsRankLongest": "सबसे लंबा समय",
+  "setStatsRankRecent": "हाल में देखे",
+  "setStatsRankEmptyAll": "अभी कोई रिकॉर्ड नहीं; कुछ वीडियो देखकर फिर आएँ",
+  "setStatsRankEmptyPeriod": "{period} में कोई रिकॉर्ड नहीं",
+  "@setStatsRankEmptyPeriod": {
+    "placeholders": {
+      "period": {
+        "type": "String"
+      }
+    }
+  },
+  "setStatsRankPlayerTitle": "वीडियो रैंकिंग",
+  "setStatsLibraryTitle": "लाइब्रेरी संरचना और आकार",
+  "setStatsNetworkLibLabel": "नेटवर्क लाइब्रेरी (NAS)",
+  "setStatsStorageVal": "{count} वीडियो · {size}",
+  "@setStatsStorageVal": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      },
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "setStatsCatRankTitle": "पसंदीदा श्रेणियाँ",
+  "setStatsCatRankSub": "प्ले संख्या, पूर्णता और पसंदीदा के आधार पर",
+  "setStatsCatRankEmpty": "पर्याप्त डेटा उपलब्ध नहीं",
+  "setStatsCatMatchPct": "{pct}% मिलान",
+  "@setStatsCatMatchPct": {
+    "placeholders": {
+      "pct": {
+        "type": "String"
+      }
+    }
+  },
+  "setStatsTagRankTitle": "शीर्ष 8 पसंदीदा टैग",
+  "setStatsTagRankEmpty": "कोई टैग रिकॉर्ड नहीं",
+  "setStatsTagCount": "#{tag} ({count})",
+  "@setStatsTagCount": {
+    "placeholders": {
+      "tag": {
+        "type": "String"
+      },
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "setStatsUngrouped": "बिना समूह",
+  "setStatsRowMeta": "प्ले {plays} · समय {watch} · पूर्णता {completion}% · {size}",
+  "@setStatsRowMeta": {
+    "placeholders": {
+      "plays": {
+        "type": "String"
+      },
+      "watch": {
+        "type": "String"
+      },
+      "completion": {
+        "type": "String"
+      },
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "setPinSaveFailedSnack": "PIN सहेजा नहीं जा सका, सुरक्षित स्टोरेज अनुमति जाँचें",
+  "setPinSavedSnack": "PIN एन्क्रिप्ट कर सहेजा गया और ऐप लॉक चालू हुआ",
+  "setLlmTestingStatus": "API कनेक्टिविटी जाँची जा रही है...",
+  "setUpdateUpToDateSnack": "पहले से नवीनतम वर्ज़न है ({version})",
+  "@setUpdateUpToDateSnack": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "setUpdateNetworkRetryFallback": "नेटवर्क त्रुटि, बाद में पुनः प्रयास करें",
+  "setLangSectionTop20": "लोकप्रिय भाषाएँ (शीर्ष 20 · परिष्कृत)",
+  "setLangSectionExtended": "अन्य भाषाएँ (विस्तारित समर्थन)",
+  "setGestureShortClassic": "क्लासिक",
+  "setGestureShortDouyin": "Douyin",
+  "setStartupTabTitle": "डिफ़ॉल्ट स्टार्टअप पेज",
+  "setStartupTabSub": "ऐप खोलने पर खुलेगा: {tab}",
+  "@setStartupTabSub": {
+    "placeholders": {
+      "tab": {
+        "type": "String"
+      }
+    }
+  },
+  "setFeedSourceAllSummary": "सभी वीडियो (लोकल + नेटवर्क)",
+  "setFeedSourceCustomEmpty": "कस्टम (कुछ नहीं चुना)",
+  "setFeedSourceCustomFolders": "कस्टम ({sources} स्रोत · {folders} फ़ोल्डर)",
+  "@setFeedSourceCustomFolders": {
+    "placeholders": {
+      "sources": {
+        "type": "String"
+      },
+      "folders": {
+        "type": "String"
+      }
+    }
+  },
+  "setFeedSourceCustomCount": "कस्टम ({sources} स्रोत चयनित)",
+  "@setFeedSourceCustomCount": {
+    "placeholders": {
+      "sources": {
+        "type": "String"
+      }
+    }
+  },
+  "setFeedSourceCustomNames": "कस्टम: {names}",
+  "@setFeedSourceCustomNames": {
+    "placeholders": {
+      "names": {
+        "type": "String"
+      }
+    }
+  },
+  "setFeedSourceCustomNamesMore": "कस्टम: {names} और कुल {count} स्रोत",
+  "@setFeedSourceCustomNamesMore": {
+    "placeholders": {
+      "names": {
+        "type": "String"
+      },
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "setAiHelpTitle": "समर्थित प्रोटोकॉल और मॉडल",
+  "setAiHelpS1Title": "1. API प्रोटोकॉल",
+  "setAiHelpS1Body": "मानक OpenAI संगत Chat Completions प्रोटोकॉल:\n• कनेक्शन जाँच: GET <Base URL>/models\n• विश्लेषण/खोज/सुझाव: POST <Base URL>/chat/completions\n• प्रमाणीकरण: Authorization: Bearer <API Key> (लोकल सर्वर के लिए खाली छोड़ सकते हैं)",
+  "setAiHelpS2Title": "2. मॉडल आवश्यकता (महत्वपूर्ण)",
+  "setAiHelpS2Body": "AI पहचान image_url (data:image/jpeg;base64,...) के ज़रिए कीफ़्रेम भेजती है, इसलिए विज़न/मल्टीमॉडल मॉडल चुनें। केवल टेक्स्ट मॉडल केवल खोज और सुझाव में काम करेंगे।",
+  "setAiHelpS3Title": "3. सामान्य Base URL उदाहरण",
+  "setAiHelpS3Body": "• Ollama (लोकल/LAN): http://192.168.1.100:11434/v1\n  लोकप्रिय विज़न मॉडल: qwen2.5-vl:7b, gemma3\n• LM Studio: http://192.168.1.100:1234/v1\n• Google AI Studio (Gemini संगत):\n  https://generativelanguage.googleapis.com/v1beta/openai\n• अन्य संगत सेवाएँ (vLLM, OpenAI, OpenRouter आदि): /v1 पर समाप्त Base URL, API Key और विज़न मॉडल नाम दर्ज करें।",
+  "setAiHelpS4Title": "4. गोपनीयता नोट",
+  "setAiHelpS4Body": "केवल आपके द्वारा AI सुविधा चलाने पर ही फ़्रेम या मेटाडेटा भेजा जाता है; लोकल LAN पते पर डेटा बाहर नहीं जाता।",
+  "setThemeLockedFeatureName": "{name} थीम",
+  "@setThemeLockedFeatureName": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "setThemeLockedProDesc": "मुफ़्त संस्करण में 3 बेसिक थीम (iOS डार्क / iOS लाइट / ऑरोरा सियान) मिलती हैं; बाकी 7 थीम Pro में उपलब्ध हैं।",
+  "setSectionAdvanced": "उन्नत सुविधाएँ",
+  "setAutoPlayEnterFeedTitle": "फ़ीड खोलते ही ऑटो प्ले",
+  "setAutoPlayEnterFeedSub": "बंद करने पर सार्वजनिक जगहों पर अचानक आवाज़ रोकने हेतु वीडियो रुका रहेगा",
+  "setFeedSourceTitle": "फ़ीड सामग्री स्रोत",
+  "setGestureEntrySub": "पोर्ट्रेट {portrait} · लैंडस्केप {landscape}",
+  "@setGestureEntrySub": {
+    "placeholders": {
+      "portrait": {
+        "type": "String"
+      },
+      "landscape": {
+        "type": "String"
+      }
+    }
+  },
+  "setPlaybackImmersivePrefix": "इमर्सिव · ",
+  "setPlaybackClearPrefix": "हाइड {label}",
+  "@setPlaybackClearPrefix": {
+    "placeholders": {
+      "label": {
+        "type": "String"
+      }
+    }
+  },
+  "setPlaybackResumeMinShort": "रिज़्यूम ≥{min} मि",
+  "@setPlaybackResumeMinShort": {
+    "placeholders": {
+      "min": {
+        "type": "String"
+      }
+    }
+  },
+  "setPlaybackResumeAnyShort": "रिज़्यूम सभी अवधि",
+  "setPlaybackResumeOffShort": "रिज़्यूम बंद",
+  "setNetCacheEntrySub": "उपयोग {size} · {strategy} · {retention}",
+  "@setNetCacheEntrySub": {
+    "placeholders": {
+      "size": {
+        "type": "String"
+      },
+      "strategy": {
+        "type": "String"
+      },
+      "retention": {
+        "type": "String"
+      }
+    }
+  },
+  "setSectionNetworkSources": "नेटवर्क स्रोत और स्क्रिप्ट",
+  "setNetFeedEntrySub": "M3U/JSON हेडर और हर {hours} घंटे रीफ़्रेश",
+  "@setNetFeedEntrySub": {
+    "placeholders": {
+      "hours": {
+        "type": "String"
+      }
+    }
+  },
+  "setSectionStats": "देखने के आँकड़े और पसंद",
+  "setStatsEntryTitle": "देखने का समय और पसंद रिपोर्ट",
+  "setStatsEntrySub": "कुल समय, पूर्णता दर, पसंदीदा श्रेणियाँ और शीर्ष टैग देखें",
+  "setStatsProFeatureName": "देखने के आँकड़े रिपोर्ट",
+  "setStatsProDesc": "कुल समय, रैंकिंग और लाइब्रेरी विश्लेषण रिपोर्ट Pro में उपलब्ध है।",
+  "setAiHelpEntrySub": "OpenAI प्रोटोकॉल, विज़न मॉडल और Base URL उदाहरण देखें",
+  "setAiModelLabel": "मॉडल का नाम",
+  "setAiApiKeyLabel": "API Key (वैकल्पिक)",
+  "setAiTmdbKeyLabel": "TMDB API Key (वैकल्पिक · पोस्टर और टैग हेतु)",
+  "setAiTmdbKeyHint": "खाली रहने पर पहले लोकल .nfo, फिर AI पहचान उपयोग होगी",
+  "setAiStrategyTitle": "AI श्रेणी और टैग नीति",
+  "setAiCategoryMgrTitle": "श्रेणियाँ और टैग प्रबंधन",
+  "setAiCategoryMgrSub": "{cats} श्रेणियाँ · {tags} AI टैग (बैच निर्माण समर्थित)",
+  "@setAiCategoryMgrSub": {
+    "placeholders": {
+      "cats": {
+        "type": "String"
+      },
+      "tags": {
+        "type": "String"
+      }
+    }
+  },
+  "setSectionCommunityPro": "कम्युनिटी और Pro लाइसेंस",
+  "setProActivatedTileTitle": "AIxPlayer Pro · सक्रिय",
+  "setProActivateTileTitle": "AIxPlayer Pro सक्रिय करें",
+  "setProActivatedTileSub": "{tier} (ID {id})",
+  "@setProActivatedTileSub": {
+    "placeholders": {
+      "tier": {
+        "type": "String"
+      },
+      "id": {
+        "type": "String"
+      }
+    }
+  },
+  "setProActivateTileSub": "सभी उन्नत फ़ीचर अनलॉक हेतु ऑफ़लाइन कोड (AIX-...) दर्ज करें",
+  "setQqGroupTitle": "AIxPlayer आधिकारिक QQ ग्रुप",
+  "setQqGroupSub": "ग्रुप: {group} (फ़ीडबैक, चर्चा, Pro कोड)",
+  "@setQqGroupSub": {
+    "placeholders": {
+      "group": {
+        "type": "String"
+      }
+    }
+  },
+  "setVersionLoading": "वर्ज़न जानकारी पढ़ी जा रही है…",
+  "setLicenseProLabel": "Pro ({tier})",
+  "@setLicenseProLabel": {
+    "placeholders": {
+      "tier": {
+        "type": "String"
+      }
+    }
+  },
+  "setLicenseProDebug": "Pro (डेवलपमेंट डीबग)",
+  "setLicenseFree": "मुफ़्त",
+  "setAppVersionTitle": "ऐप वर्ज़न",
+  "setVersionCopiedSnack": "वर्ज़न और पर्यावरण जानकारी कॉपी हुई",
+  "setCheckUpdateTitle": "अपडेट जाँचें",
+  "setCheckUpdateChecking": "नवीनतम वर्ज़न जाँचा जा रहा है…",
+  "setCheckUpdateIdle": "बैकग्राउंड जाँच मौन रहती है; मैनुअल जाँच पर ही सूचना दिखती है",
+  "setPinDialogTitle": "गोपनीयता PIN सेट करें",
+  "setPinDialogLabel": "4 से 6 अंकों का PIN दर्ज करें",
+  "setPinDialogMinErr": "कृपया कम से कम 4 अंकों का PIN दर्ज करें",
+  "libSizeFilterLabel": "आकार",
+  "libSizeUnlimited": "असीमित",
+  "libSizeFilterTitle": "फ़ाइल आकार फ़िल्टर",
+  "libSizeRangeInvalid": "अमान्य सीमा",
+  "libSizeMatchedCount": "मिलान {matched} / {total}",
+  "@libSizeMatchedCount": {
+    "placeholders": {
+      "matched": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "libSizeQuickRanges": "त्वरित सीमा",
+  "libSizeDragToAdjust": "सीमा बदलने हेतु खींचें",
+  "libSizeNoLimit": "कोई आकार सीमा नहीं",
+  "libSizeExactInputHint": "सटीक मान (असीमित हेतु खाली छोड़ें)",
+  "libSizeMin": "न्यूनतम",
+  "libSizeMax": "अधिकतम",
+  "libSizeMinGreaterThanMax": "न्यूनतम मान अधिकतम से बड़ा नहीं हो सकता",
+  "libSizeIncludeUnknown": "अज्ञात आकार के वीडियो शामिल करें",
+  "libSizeIncludeUnknownSub": "सीमा लगाने पर 0 आकार वाली प्रविष्टियाँ रखें",
+  "libSizeApplyMatched": "लागू करें ({matched} मिले)",
+  "@libSizeApplyMatched": {
+    "placeholders": {
+      "matched": {
+        "type": "String"
+      }
+    }
+  },
+  "libSizeApplyUnlimited": "लागू करें (असीमित)",
+  "libColdExportLine": "{path}  # {size} | प्ले {count}",
+  "@libColdExportLine": {
+    "placeholders": {
+      "path": {
+        "type": "String"
+      },
+      "size": {
+        "type": "String"
+      },
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libColdExportCopied": "H.265 संपीड़न हेतु {count} पथ क्लिपबोर्ड पर कॉपी हुए",
+  "@libColdExportCopied": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libColdConfirmMoveTitle": "बिन में भेजने की पुष्टि",
+  "libColdConfirmMoveBody": "आपने {count} वीडियो ({size}) चुने हैं।\nबाद में इन्हें क्लीनअप बिन से बहाल किया जा सकता है। जारी रखें?",
+  "@libColdConfirmMoveBody": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      },
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "libColdConfirmMoveBtn": "भेजें",
+  "libColdConfirmEmptyTitle": "क्लीनअप बिन खाली करने की पुष्टि",
+  "libColdConfirmEmptyBody": "बिन खाली करने से सभी वीडियो स्थायी रूप से हट जाएँगे, वापस नहीं आएँगे! जारी रखें?",
+  "libColdEmptyConfirmBtn": "स्थायी खाली करें",
+  "libColdSelectedSummary": "चयनित {selected} / {total} ({size})",
+  "@libColdSelectedSummary": {
+    "placeholders": {
+      "selected": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      },
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "libColdEmptyState": "कोई बड़ी पुरानी फ़ाइल नहीं, स्टोरेज स्वस्थ है!",
+  "libColdItemSub": "{size} · प्ले {count} · {path}",
+  "@libColdItemSub": {
+    "placeholders": {
+      "size": {
+        "type": "String"
+      },
+      "count": {
+        "type": "String"
+      },
+      "path": {
+        "type": "String"
+      }
+    }
+  },
+  "libDupNoneFound": "कोई डुप्लीकेट वीडियो नहीं मिला",
+  "libDupSummary": "सटीक डुप्लीकेट {exact} (बचत {reclaim}) · संदिग्ध {suspected}",
+  "@libDupSummary": {
+    "placeholders": {
+      "exact": {
+        "type": "String"
+      },
+      "reclaim": {
+        "type": "String"
+      },
+      "suspected": {
+        "type": "String"
+      }
+    }
+  },
+  "libDupSelectExtras": "अतिरिक्त कॉपी चुनें",
+  "libDupEmptyState": "बढ़िया! कोई डुप्लीकेट वीडियो नहीं मिला।",
+  "libDupExactBadge": "सटीक समान",
+  "libDupSuspectedBadge": "संदिग्ध",
+  "libDupGroupMeta": "{reason} · {count} कॉपी",
+  "@libDupGroupMeta": {
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      },
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libDupRecommendedKeep": "रखने योग्य",
+  "libDupItemSub": "{size} · प्ले {count} · {path}",
+  "@libDupItemSub": {
+    "placeholders": {
+      "size": {
+        "type": "String"
+      },
+      "count": {
+        "type": "String"
+      },
+      "path": {
+        "type": "String"
+      }
+    }
+  },
+  "libCleanupAssistantTitle": "स्टोरेज क्लीनअप सहायक",
+  "libColdEmptyTrashBtn": "बिन खाली करें",
+  "libCleanupTabCold": "पुरानी बड़ी फ़ाइलें ({count})",
+  "@libCleanupTabCold": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libCleanupTabDup": "डुप्लीकेट ({count})",
+  "@libCleanupTabDup": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libColdExportBtn": "ट्रांसकोड सूची निर्यात",
+  "libCleanupMoveToTrashBtn": "बिन में भेजें ({count})",
+  "@libCleanupMoveToTrashBtn": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libFolderGoUp": "ऊपर जाएँ",
+  "libFolderSubInfoWithSubs": "{videos} वीडियो · {subs} उप-फ़ोल्डर · {size}",
+  "@libFolderSubInfoWithSubs": {
+    "placeholders": {
+      "videos": {
+        "type": "String"
+      },
+      "subs": {
+        "type": "String"
+      },
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "libFolderSubInfo": "{videos} वीडियो · {size}",
+  "@libFolderSubInfo": {
+    "placeholders": {
+      "videos": {
+        "type": "String"
+      },
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "libFolderAppOnlyBadge": "केवल ऐप",
+  "libFolderActions": "फ़ोल्डर क्रियाएँ",
+  "libFolderOpen": "फ़ोल्डर खोलें",
+  "libFolderPlayAll": "इस फ़ोल्डर के सभी वीडियो चलाएँ",
+  "libFolderUnhideMenu": "दिखाएँ (गैलरी में वापस)",
+  "libFolderHideMenu": "लॉक कर छुपाएँ (केवल ऐप)",
+  "libAiSearchEx1": "हाल में देखे पसंदीदा वीडियो",
+  "libAiSearchEx2": "10 मिनट से लंबी साइंस-फ़िक्शन या एक्शन",
+  "libAiSearchEx3": "NAS पर मज़ेदार वीडियो",
+  "libAiSearchEx4": "समुद्र तट या यात्रा टैग वाले HD वीडियो",
+  "libAiSearchFailed": "AI खोज विफल: {error}",
+  "@libAiSearchFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "libAiSearchAllIndexed": "इस सीमा के सभी वीडियो इंडेक्स हैं",
+  "libAiSearchBackfillDone": "{count} वीडियो का इंडेक्स पूरा हुआ",
+  "@libAiSearchBackfillDone": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libAiSearchBackfillInterrupted": "इंडेक्स रुका: {error}",
+  "@libAiSearchBackfillInterrupted": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "libAiSearchTitle": "AI सिमैंटिक खोज",
+  "libAiSearchPlayAll": "सभी चलाएँ ({count})",
+  "@libAiSearchPlayAll": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libAiSearchHint": "सामान्य भाषा में वीडियो खोजें…",
+  "libAiSearchSubmit": "खोजें",
+  "libAiSearchScopeAll": "सभी लाइब्रेरी",
+  "libAiSearchScopeLocal": "केवल लोकल",
+  "libAiSearchScopeNetwork": "केवल नेटवर्क (NAS)",
+  "libAiSearchTryLabel": "ऐसे खोज कर देखें:",
+  "libAiSearchIntentLlm": "AI सिमैंटिक विश्लेषण · {count} परिणाम",
+  "@libAiSearchIntentLlm": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libAiSearchIntentOffline": "ऑफ़लाइन विश्लेषण · {count} परिणाम",
+  "@libAiSearchIntentOffline": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libAiSearchBackfilling": "बैकग्राउंड में इंडेक्स पूरा हो रहा है ({done}/{total})…",
+  "@libAiSearchBackfilling": {
+    "placeholders": {
+      "done": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "libAiSearchUnindexedHint": "{count} वीडियो बिना विवरण/टैग के हैं",
+  "@libAiSearchUnindexedHint": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libAiSearchBackfillBtn": "पहले 10 पूरे करें",
+  "libAiSearchEmpty": "कोई परिणाम नहीं मिला; विवरण बदलें या इंडेक्स पूरा करें",
+  "libBadgeLocal": "लोकल",
+  "libCachePromoteSuccess": "{dest} में स्थायी रूप से सहेजा गया",
+  "@libCachePromoteSuccess": {
+    "placeholders": {
+      "dest": {
+        "type": "String"
+      }
+    }
+  },
+  "libCachePromoteFailed": "रूपांतरण विफल, कैश फ़ाइल अमान्य हो सकती है",
+  "libCacheTasksTitle": "डाउनलोड और कैश टास्क",
+  "libCacheClearFinished": "पूर्ण हटाएँ",
+  "libCacheTabDownloadsActive": "डाउनलोड ({total}) · {active} सक्रिय",
+  "@libCacheTabDownloadsActive": {
+    "placeholders": {
+      "total": {
+        "type": "String"
+      },
+      "active": {
+        "type": "String"
+      }
+    }
+  },
+  "libCacheTabDownloads": "डाउनलोड ({total})",
+  "@libCacheTabDownloads": {
+    "placeholders": {
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "libCacheTabCachesActive": "कैश ({total}) · {active} सक्रिय",
+  "@libCacheTabCachesActive": {
+    "placeholders": {
+      "total": {
+        "type": "String"
+      },
+      "active": {
+        "type": "String"
+      }
+    }
+  },
+  "libCacheTabCaches": "कैश ({total})",
+  "@libCacheTabCaches": {
+    "placeholders": {
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "libCountAll": "सभी ({count})",
+  "@libCountAll": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libCacheFilterActive": "सक्रिय ({count})",
+  "@libCacheFilterActive": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libCacheFilterCompleted": "पूर्ण ({count})",
+  "@libCacheFilterCompleted": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libCacheEmptyDownloadsAll": "अभी कोई स्थायी डाउनलोड नहीं\nवीडियो Movies/AIxPlayer में सहेजे जाते हैं और स्वतः नहीं हटते",
+  "libCacheEmptyDownloadsActive": "कोई सक्रिय डाउनलोड नहीं",
+  "libCacheEmptyDownloadsCompleted": "कोई पूर्ण डाउनलोड नहीं",
+  "libCacheEmptyCachesAll": "कोई अस्थायी कैश टास्क नहीं\nनेटवर्क वीडियो चलाने या «लोकल कैश करें» चुनने पर दिखेगा",
+  "libCacheEmptyCachesActive": "कोई सक्रिय कैश टास्क नहीं",
+  "libCacheEmptyCachesCompleted": "कोई पूर्ण कैश टास्क नहीं",
+  "libCacheStatusQueued": "कतार में प्रतीक्षारत…",
+  "libCacheStatusDownloadingUnknown": "{received} डाउनलोड हुआ…",
+  "@libCacheStatusDownloadingUnknown": {
+    "placeholders": {
+      "received": {
+        "type": "String"
+      }
+    }
+  },
+  "libCacheStatusPaused": "रोका गया · {received} / {total} · {pct}%",
+  "@libCacheStatusPaused": {
+    "placeholders": {
+      "received": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      },
+      "pct": {
+        "type": "String"
+      }
+    }
+  },
+  "libCacheStatusPausedUnknown": "रोका गया · {received} डाउनलोड हुआ",
+  "@libCacheStatusPausedUnknown": {
+    "placeholders": {
+      "received": {
+        "type": "String"
+      }
+    }
+  },
+  "libCacheStatusCompleted": "पूर्ण · {received}",
+  "@libCacheStatusCompleted": {
+    "placeholders": {
+      "received": {
+        "type": "String"
+      }
+    }
+  },
+  "libCacheStatusCancelled": "रद्द",
+  "libCacheStatusFailed": "विफल: {error}",
+  "@libCacheStatusFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "libCacheUnknownError": "अज्ञात त्रुटि",
+  "libCacheTooltipPause": "रोकें",
+  "libCacheTooltipResume": "जारी रखें",
+  "libCacheTooltipCancel": "रद्द करें",
+  "libCacheTooltipDeleteTask": "टास्क हटाएँ",
+  "libCacheTooltipPromote": "स्थायी डाउनलोड बनाएँ",
+  "libCacheTooltipPlayDownload": "डाउनलोड वीडियो चलाएँ",
+  "libCacheTooltipPlayCache": "कैश वीडियो चलाएँ",
+  "libTagBatchCreateCatsTitle": "एक साथ श्रेणी समूह बनाएँ",
+  "libTagBatchCreateCatsSub": "कॉमा या नई लाइन से अलग करके कई समूह बनाएँ:",
+  "libTagBatchCreateCatsHint": "उदाहरण: शैली, मूड, कलाकार\nया प्रति पंक्ति एक नाम",
+  "libTagCreateAction": "बनाएँ",
+  "libTagBatchCreatedCatsSnack": "{count} श्रेणी समूह जोड़े गए",
+  "@libTagBatchCreatedCatsSnack": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libTagBatchAddToCatTitle": "«{category}» में कई टैग जोड़ें",
+  "@libTagBatchAddToCatTitle": {
+    "placeholders": {
+      "category": {
+        "type": "String"
+      }
+    }
+  },
+  "libTagBatchAddToCatSub": "कॉमा, # या नई लाइन से अलग लिखें (अन्य समूह के टैग स्वतः यहाँ आ जाएँगे):",
+  "libTagBatchAddToCatHint": "उदाहरण: एक्शन, साइंस-फ़िक्शन, सस्पेंस\nया #ड्रामा #HD",
+  "libTagBatchAddedToCatSnack": "«{category}» में {count} टैग जोड़े गए",
+  "@libTagBatchAddedToCatSnack": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      },
+      "category": {
+        "type": "String"
+      }
+    }
+  },
+  "libTagRenameCatTitle": "श्रेणी का नाम बदलें",
+  "libTagCatNameLabel": "श्रेणी का नाम",
+  "libTagPickColorTitle": "«{category}» का रंग चुनें",
+  "@libTagPickColorTitle": {
+    "placeholders": {
+      "category": {
+        "type": "String"
+      }
+    }
+  },
+  "libTagApplyTplTitle": "श्रेणी टेम्प्लेट लागू करें",
+  "libTagAiGenTplBtn": "AI टेम्प्लेट बनाएँ",
+  "libTagTplMergeTitle": "मौजूदा श्रेणियों में जोड़ें (अनुशंसित)",
+  "libTagTplMergeOnSub": "मौजूदा टैग रखते हुए केवल नए जोड़ता है",
+  "libTagTplMergeOffSub": "मौजूदा श्रेणियाँ हटाकर चुना टेम्प्लेट लागू करता है",
+  "libTagTplAppliedSnack": "«{title}» टेम्प्लेट लागू हुआ",
+  "@libTagTplAppliedSnack": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "libTagTplApplyBtn": "लागू करें",
+  "libTagAiGenTplProName": "AI श्रेणी टेम्प्लेट जनरेशन",
+  "libTagAiGenTplProDesc": "AI से स्मार्ट टेम्प्लेट बनाना Pro में उपलब्ध है। अंतर्निहित टेम्प्लेट और मैनुअल प्रबंधन मुफ़्त हैं।",
+  "libTagAiGenTplDoneSnack": "AI से {count} श्रेणी समूह बनाए और मिलाए गए",
+  "@libTagAiGenTplDoneSnack": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libTagNeedAtLeastOneCat": "पहले कम से कम एक श्रेणी समूह बनाएँ",
+  "libTagMoveSelectedTitle": "चयनित {count} टैग कहाँ भेजें",
+  "@libTagMoveSelectedTitle": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libTagCatExistingCount": "{count} टैग मौजूद",
+  "@libTagCatExistingCount": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libTagMovedCountSnack": "{count} टैग स्थानांतरित किए गए",
+  "@libTagMovedCountSnack": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libTagNeedTwoToMerge": "मिलाने के लिए कम से कम 2 टैग चुनें",
+  "libTagMergedSnack": "{count} टैग को #{target} में मिलाया गया",
+  "@libTagMergedSnack": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      },
+      "target": {
+        "type": "String"
+      }
+    }
+  },
+  "libTagBatchDeleteTitle": "टैग हटाने की पुष्टि",
+  "libTagBatchDeleteBody": "चयनित {count} टैग सभी श्रेणियों और वीडियो से हट जाएँगे (वीडियो फ़ाइलें सुरक्षित रहेंगी)। जारी रखें?",
+  "@libTagBatchDeleteBody": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libTagRemoveBtn": "हटाएँ",
+  "libTagBatchDeletedSnack": "{count} टैग हटाए गए",
+  "@libTagBatchDeletedSnack": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libTagUngrouped": "बिना समूह",
+  "libTagSingleActionSub": "श्रेणी: {category} · {count} वीडियो से जुड़ा",
+  "@libTagSingleActionSub": {
+    "placeholders": {
+      "category": {
+        "type": "String"
+      },
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libTagMoveToOtherCat": "दूसरी श्रेणी में भेजें",
+  "libTagRenameSyncAll": "नाम बदलें (सभी वीडियो अपडेट)",
+  "libTagRemoveFromCatKeepUngrouped": "श्रेणी से हटाएँ (बिना समूह में रखें)",
+  "libTagDeleteFromAllVideos": "सभी वीडियो से स्थायी हटाएँ",
+  "libTagRenameTitle": "टैग का नाम बदलें",
+  "libTagNewNameLabel": "नया टैग नाम",
+  "libTagRenamedSnack": "#{oldTag} का नाम #{newTag} किया गया",
+  "@libTagRenamedSnack": {
+    "placeholders": {
+      "oldTag": {
+        "type": "String"
+      },
+      "newTag": {
+        "type": "String"
+      }
+    }
+  },
+  "libTagUngroupedSnack": "#{tag} को श्रेणी से हटाया गया",
+  "@libTagUngroupedSnack": {
+    "placeholders": {
+      "tag": {
+        "type": "String"
+      }
+    }
+  },
+  "libTagDeletedSnack": "#{tag} को सभी वीडियो से हटाया गया",
+  "@libTagDeletedSnack": {
+    "placeholders": {
+      "tag": {
+        "type": "String"
+      }
+    }
+  },
+  "libTagAiPolicyTitle": "AI श्रेणी नीति",
+  "libTagAiBuildTplShort": "AI टेम्प्लेट",
+  "libTagCatGroupHeader": "श्रेणी समूह ({count})",
+  "@libTagCatGroupHeader": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libTagTemplatesBtn": "टेम्प्लेट",
+  "libTagBatchCreateShort": "बैच बनाएँ",
+  "libTagCatCardCollapse": "{count} टैग · समेटने हेतु टैप करें",
+  "@libTagCatCardCollapse": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libTagCatCardExpand": "{count} टैग · फैलाने हेतु टैप करें",
+  "@libTagCatCardExpand": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libTagCatDeletedSnack": "«{category}» श्रेणी हटाई गई",
+  "@libTagCatDeletedSnack": {
+    "placeholders": {
+      "category": {
+        "type": "String"
+      }
+    }
+  },
+  "libTagBatchAddTagsMenu": "बैच टैग जोड़ें",
+  "libTagDeleteCatMenu": "श्रेणी हटाएँ",
+  "libTagCatEmptyHint": "कोई टैग नहीं; नीचे बटन से बैच जोड़ें",
+  "libTagBatchAddShort": "टैग जोड़ें",
+  "libTagSearchHint": "टैग खोजें…",
+  "libTagFilterUngrouped": "बिना समूह ({count})",
+  "@libTagFilterUngrouped": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libTagFilterUnused": "अप्रयुक्त ({count})",
+  "@libTagFilterUnused": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libTagSelectAllVisible": "दिख रहे सभी चुनें",
+  "libTagEmptyFilter": "इस फ़िल्टर में कोई टैग नहीं",
+  "libTagPoolItemSub": "{category} · {count} वीडियो",
+  "@libTagPoolItemSub": {
+    "placeholders": {
+      "category": {
+        "type": "String"
+      },
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libTagSelectedCount": "{count} चयनित",
+  "@libTagSelectedCount": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libTagManagerTitle": "श्रेणियाँ और टैग",
+  "libTagMultiSelectTooltip": "बहु-चयन प्रबंधन",
+  "libTagPoolTab": "सभी टैग ({count})",
+  "@libTagPoolTab": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libTagMoveCatBtn": "श्रेणी बदलें",
+  "libTagMergeBtn": "मिलाएँ",
+  "libTagCleanupBtn": "साफ़ करें",
+  "libTagParsedCount": "{count} आइटम मिले:",
+  "@libTagParsedCount": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libTagMergeDialogTitle": "{count} टैग मिलाएँ",
+  "@libTagMergeDialogTitle": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libTagMergeDialogSub": "ये टैग एक साझा टैग में मिला दिए जाएँगे और सभी वीडियो अपडेट होंगे:",
+  "libTagMergeTargetLabel": "लक्ष्य टैग नाम",
+  "libTagMergeConfirmBtn": "मिलाने की पुष्टि",
+  "libTagAiTplEmptyErr": "AI ने मान्य संरचना नहीं दी, विवरण जोड़कर पुनः प्रयास करें",
+  "libTagAiTplGenFailed": "निर्माण विफल: {error}",
+  "@libTagAiTplGenFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "libTagAiTplDialogTitle": "AI श्रेणी योजना बनाएँ",
+  "libTagAiTplDialogSub": "अपनी लाइब्रेरी का प्रकार या पसंद लिखें (वैकल्पिक; AI मौजूदा शीर्षक देखकर बनाएगा):",
+  "libTagAiTplDialogHint": "उदाहरण: एनिमे व MMD, कैंपिंग व्लॉग, साइंस-फ़िक्शन फ़िल्में…",
+  "libTagAiTplGenerating": "बन रहा है…",
+  "libTagAiTplGenAndMerge": "बनाएँ और मिलाएँ",
+  "libSrcPasswordSavedKeep": "पासवर्ड (सहेजा गया, रखने को खाली छोड़ें)",
+  "libSrcPasswordKeepOrig": "पासवर्ड (पुराना रखने को खाली छोड़ें)",
+  "libSrcPasswordKeep": "पासवर्ड (रखने को खाली छोड़ें)",
+  "libSrcPasswordOptional": "पासवर्ड (वैकल्पिक)",
+  "libSrcNeedHost": "पहले होस्ट / IP पता दर्ज करें",
+  "libSrcFetchingShares": "शेयर फ़ोल्डर सूची लाई जा रही है…",
+  "libSrcNoSharesFound": "कनेक्ट हुआ पर कोई शेयर फ़ोल्डर नहीं दिखा; मैनुअल लिखें या अनुमति जाँचें",
+  "libSrcSharesFound": "{count} शेयर फ़ोल्डर मिले, चुनें",
+  "@libSrcSharesFound": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libSrcHostMultiSharesName": "{host} ({count} शेयर)",
+  "@libSrcHostMultiSharesName": {
+    "placeholders": {
+      "host": {
+        "type": "String"
+      },
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libSrcSelectedOneShare": "चुना शेयर: {share}",
+  "@libSrcSelectedOneShare": {
+    "placeholders": {
+      "share": {
+        "type": "String"
+      }
+    }
+  },
+  "libSrcSelectedMultiShares": "{count} शेयर चुने: {shares}",
+  "@libSrcSelectedMultiShares": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      },
+      "shares": {
+        "type": "String"
+      }
+    }
+  },
+  "libSrcFetchSharesFailed": "शेयर सूची लाने में विफल: {error}",
+  "@libSrcFetchSharesFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "libSrcFetchingExports": "NFS एक्सपोर्ट सूची लाई जा रही है…",
+  "libSrcNoExportsFound": "कनेक्ट हुआ पर कोई एक्सपोर्ट नहीं दिखा; मैनुअल लिखें (जैसे /volume1/video)",
+  "libSrcExportsFound": "{count} एक्सपोर्ट पथ मिले, चुनें",
+  "@libSrcExportsFound": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libSrcPickNfsExportTitle": "NFS एक्सपोर्ट पथ चुनें ({host})",
+  "@libSrcPickNfsExportTitle": {
+    "placeholders": {
+      "host": {
+        "type": "String"
+      }
+    }
+  },
+  "libSrcSelectedExport": "चुना एक्सपोर्ट: {exportPath}",
+  "@libSrcSelectedExport": {
+    "placeholders": {
+      "exportPath": {
+        "type": "String"
+      }
+    }
+  },
+  "libSrcFetchExportsFailed": "एक्सपोर्ट सूची लाने में विफल: {error}",
+  "@libSrcFetchExportsFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "libSrcNeedHostAndExport": "पहले होस्ट पता और एक्सपोर्ट पथ दर्ज करें",
+  "libSrcNeedExportPath": "पहले एक्सपोर्ट पथ लिखें या ब्राउज़ करें",
+  "libSrcTestingNfs": "NFS कनेक्शन जाँचा जा रहा है…",
+  "libSrcTestNfsOk": "कनेक्शन सफल, NFS एक्सपोर्ट सुलभ है",
+  "libSrcTestFailed": "कनेक्शन विफल: {error}",
+  "@libSrcTestFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "libSrcNeedWebDavUrl": "पहले WebDAV पता दर्ज करें",
+  "libSrcTestingWebDav": "WebDAV कनेक्शन जाँचा जा रहा है…",
+  "libSrcDefaultWebDavName": "WebDAV ड्राइव",
+  "libSrcTestWebDavOk": "कनेक्शन सफल, WebDAV फ़ोल्डर सुलभ है",
+  "libSrcCloudGuideTitle": "115 / Quark / Aliyun Drive माउंट गाइड",
+  "libSrcCloudGuideStep1": "1. कंप्यूटर या NAS पर OpenList (AList) या CloudDrive2 चलाएँ और अपने क्लाउड खाते से लॉगिन करें।",
+  "libSrcCloudGuideStep2": "2. WebDAV सेवा चालू करें (OpenList में «302 रीडायरेक्ट» चालू करना बेहतर है)।",
+  "libSrcCloudGuideStep3": "3. यहाँ http://IP:port/dav व लॉगिन विवरण भरें, «कनेक्शन जाँचें» दबाएँ और सहेजें।",
+  "libSrcCloudGuideNote": "नोट: 115 का आधिकारिक API बंद है; WebDAV माउंट सबसे स्थिर तरीका है।",
+  "libSrcNeedHostAndShare": "पहले होस्ट पता भरें और शेयर फ़ोल्डर चुनें",
+  "libSrcTestingConn": "कनेक्शन जाँचा जा रहा है…",
+  "libSrcTestSmbOk": "कनेक्शन सफल, शेयर फ़ोल्डर सुलभ है",
+  "libSrcWebDemoDir": "Web डेमो फ़ोल्डर",
+  "libSrcPickLocalDirTitle": "लोकल वीडियो फ़ोल्डर चुनें",
+  "libSrcDefaultLocalFolder": "लोकल फ़ोल्डर",
+  "libSrcDefaultLocalDirName": "लोकल डायरेक्टरी",
+  "libSrcDefaultFeedName": "नेटवर्क फ़ीड स्रोत",
+  "libSrcNeedNfsExport": "पहले NFS एक्सपोर्ट पथ लिखें या चुनें",
+  "libSrcNeedSmbShare": "पहले शेयर फ़ोल्डर लिखें या चुनें",
+  "libSrcEditLocalTitle": "लोकल फ़ोल्डर संपादित करें",
+  "libSrcEditNetworkTitle": "नेटवर्क संसाधन संपादित करें",
+  "libAddLocalDir": "लोकल फ़ोल्डर जोड़ें",
+  "libAddNetworkResource": "नेटवर्क संसाधन जोड़ें",
+  "libSrcAddTitle": "डेटा स्रोत जोड़ें",
+  "libSrcLocalFolderSeg": "लोकल फ़ोल्डर",
+  "libSrcProtocolLabel": "प्रोटोकॉल प्रकार",
+  "libSrcProtoWebDav": "WebDAV (क्लाउड माउंट सहित)",
+  "libSrcProtoFeed": "M3U / JSON फ़ीड",
+  "libSrcDisplayNameLabel": "प्रदर्शित नाम (वैकल्पिक)",
+  "libSrcWebDavUrlLabel": "WebDAV पता",
+  "libSrcUserOptionalLabel": "यूज़रनेम (वैकल्पिक)",
+  "libSrcCloudHintTitle": "115 / Quark / Aliyun / Baidu Netdisk देखें?",
+  "libSrcCloudGuideBtn": "माउंट गाइड",
+  "libSrcCloudHintSub": "OpenList / AList / CloudDrive2 से WebDAV बनाकर पता ऊपर भरें (302 डायरेक्ट लिंक समर्थित)।",
+  "libSrcOpenListName": "OpenList ड्राइव",
+  "libSrcCloudDrive2Name": "CloudDrive2 ड्राइव",
+  "libSrcHostRequiredLabel": "होस्ट / IP पता *",
+  "libSrcPortLabel": "पोर्ट",
+  "libSrcExportPathRequiredLabel": "एक्सपोर्ट पथ *",
+  "libSrcNfsExportHelper": "NAS पर insecure चालू करें; हटाने/बिन के लिए rw अनुमति ज़रूरी",
+  "libSrcBrowseBtn": "ब्राउज़",
+  "libSrcSubdirOptionalLabel": "उप-फ़ोल्डर (वैकल्पिक)",
+  "libSrcFeedUrlLabel": "फ़ीड URL",
+  "libSrcFeedFormatLabel": "फ़ीड प्रारूप",
+  "libSrcFeedFormatAuto": "ऑटो पहचान (M3U/JSON)",
+  "libSrcFeedFormatM3u": "M3U / M3U8 सूची",
+  "libSrcFeedFormatJson": "मानक JSON / AppleCMS",
+  "libSrcRefererOptionalLabel": "Referer (वैकल्पिक)",
+  "libSrcAllLocalVideosChip": "डिवाइस के सभी वीडियो",
+  "libSrcLocalLibraryShort": "डिवाइस लाइब्रेरी",
+  "libSrcDirPathLabel": "फ़ोल्डर पथ",
+  "libSrcPickBtn": "चुनें",
+  "libSrcSmbUserLabel": "यूज़रनेम (गुमनाम हेतु खाली)",
+  "libSrcShareRequiredLabel": "शेयर फ़ोल्डर *",
+  "libSrcShareHint": "movies या ब्राउज़ से चुनें",
+  "libSrcShareHelper": "कई शेयर चुनने हेतु «ब्राउज़» दबाएँ, / न लिखें",
+  "libSrcMultiShareRootHelper": "मल्टी-शेयर मोड में हर शेयर का रूट स्कैन होता है",
+  "libSrcDomainOptionalLabel": "वर्कग्रुप / डोमेन (वैकल्पिक)",
+  "libSrcTestConnBtn": "कनेक्शन जाँचें",
+  "libSrcSaveAndScanBtn": "सहेजें और स्कैन करें",
+  "libSrcPickSmbSharesTitle": "शेयर फ़ोल्डर चुनें ({host})",
+  "@libSrcPickSmbSharesTitle": {
+    "placeholders": {
+      "host": {
+        "type": "String"
+      }
+    }
+  },
+  "libSrcSelectedSharesCount": "चयनित {selected} / {total}",
+  "@libSrcSelectedSharesCount": {
+    "placeholders": {
+      "selected": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "libSrcConfirmCountBtn": "पुष्टि ({count})",
+  "@libSrcConfirmCountBtn": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libWebDemoLibrary": "Web डेमो लाइब्रेरी",
+  "libOfflineSourcesSuffix": "({count} नेटवर्क स्रोत अभी ऑफ़लाइन)",
+  "@libOfflineSourcesSuffix": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libBatchEnrichDone": "{count} वीडियो की AI पहचान/स्क्रैपिंग पूर्ण",
+  "@libBatchEnrichDone": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libBatchEnrichFailed": "पहचान/स्क्रैप विफल: {error}",
+  "@libBatchEnrichFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "libBatchCacheDone": "{count} नेटवर्क वीडियो लोकल कैश हुए",
+  "@libBatchCacheDone": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libBatchCacheFailed": "कैश विफल: {error}",
+  "@libBatchCacheFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "libBatchClearCacheDone": "{count} लोकल कैश साफ़ किए गए",
+  "@libBatchClearCacheDone": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libBatchRestoreInterestedDone": "{count} वीडियो बहाल किए गए",
+  "@libBatchRestoreInterestedDone": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libBatchRestoreTrashDone": "क्लीनअप बिन से {count} वीडियो बहाल हुए",
+  "@libBatchRestoreTrashDone": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libBatchRestoreTrashPartial": "{restored} बहाल हुए, {failed} विफल रहे; मूल फ़ोल्डर या नाम जाँचें",
+  "@libBatchRestoreTrashPartial": {
+    "placeholders": {
+      "restored": {
+        "type": "String"
+      },
+      "failed": {
+        "type": "String"
+      }
+    }
+  },
+  "libRestoreCancelled": "बहाली रद्द की गई",
+  "libRestoreFailed": "बहाली विफल: {error}",
+  "@libRestoreFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "libBatchDeletePermTitle": "स्थायी हटाने की पुष्टि",
+  "libBatchDeletePermBody": "क्या आप चयनित {count} वीडियो ({size}) को स्थायी रूप से हटाना चाहते हैं? यह पूर्ववत नहीं होगा।",
+  "@libBatchDeletePermBody": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      },
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "libPermDeleteBtn": "स्थायी हटाएँ",
+  "libBatchDeletedPermSnack": "{count} वीडियो स्थायी रूप से हटाए गए",
+  "@libBatchDeletedPermSnack": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libBatchMovedTrashSnack": "{count} वीडियो क्लीनअप बिन में भेजे गए",
+  "@libBatchMovedTrashSnack": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libCleanupCancelled": "क्लीनअप रद्द किया गया",
+  "libDeleteSourceTitle": "डेटा स्रोत हटाएँ",
+  "libDeleteSourceBody": "स्रोत «{name}» को हटाएँ?\nइससे लाइब्रेरी का इंडेक्स हटेगा, डिवाइस या NAS की मूल फ़ाइलें सुरक्षित रहेंगी।",
+  "@libDeleteSourceBody": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "libSourceRemovedSnack": "स्रोत «{name}» हटाया गया",
+  "@libSourceRemovedSnack": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "libSourceEditConfig": "सेटिंग बदलें",
+  "libSourceRescan": "पुनः स्कैन करें",
+  "libSourceSpeedTest": "स्पीड टेस्ट",
+  "libScanCancelledNote": "(मैनुअल रोका गया, स्कैन किया भाग सहेजा गया)",
+  "libScanLimitNote": "(एक बार की सीमा पूरी, उप-फ़ोल्डर निर्दिष्ट करें)",
+  "libScanSkippedNote": ", {count} त्रुटि वाले फ़ोल्डर छोड़े गए",
+  "@libScanSkippedNote": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libScanRemovedNote": ", {count} अमान्य रिकॉर्ड हटाए गए",
+  "@libScanRemovedNote": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libScanDoneRemote": "स्कैन पूर्ण: «{name}» में {count} वीडियो मिले{removed}{skipped}{limit}{cancelled}",
+  "@libScanDoneRemote": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "count": {
+        "type": "String"
+      },
+      "removed": {
+        "type": "String"
+      },
+      "skipped": {
+        "type": "String"
+      },
+      "limit": {
+        "type": "String"
+      },
+      "cancelled": {
+        "type": "String"
+      }
+    }
+  },
+  "libScanDoneLocalRemoved": "स्कैन पूर्ण: «{name}» में {count} वीडियो, {removed} अमान्य रिकॉर्ड हटाए गए",
+  "@libScanDoneLocalRemoved": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "count": {
+        "type": "String"
+      },
+      "removed": {
+        "type": "String"
+      }
+    }
+  },
+  "libScanDoneLocal": "स्कैन पूर्ण: «{name}» में {count} वीडियो मिले",
+  "@libScanDoneLocal": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libScanFailed": "स्कैन विफल: {error}",
+  "@libScanFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "libAllFilesAccessTitle": "«सभी फ़ाइल पहुँच» अनुमति चालू करें",
+  "libAllFilesAccessBody": "पहली बार फ़ोल्डर छुपाने के लिए एक बार यह अनुमति आवश्यक है; इसके बाद एक टैप में छुपा/दिखा सकेंगे।",
+  "libAllFilesAccessGrantBtn": "अनुमति दें",
+  "libAllFilesAccessDeniedSnack": "सभी फ़ाइल पहुँच नहीं मिली, छुपाना रद्द किया गया",
+  "libMigrateLegacyTitle": "पुराने निजी वीडियो माइग्रेट करें?",
+  "libMigrateLegacyBody": "इसके बाद वे लाइब्रेरी और फ़ीड में सीधे चलेंगे और केवल ऐप लॉक से सुरक्षित रहेंगे।",
+  "libMigrateLegacyDone": "{count} वीडियो निजी डाउनलोड में माइग्रेट हुए",
+  "@libMigrateLegacyDone": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libMigrateLegacyFailed": "माइग्रेशन अधूरा: {error}",
+  "@libMigrateLegacyFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "libContinueBtn": "जारी रखें",
+  "libLockHideShort": "लॉक छुपाएँ",
+  "libIosMoveProDesc": "गैलरी के वीडियो ऐप के निजी फ़ोल्डर में ले जाएँ।",
+  "libIosFilesAppName": "«फ़ाइलें» ऐप",
+  "libIosRestoreTitle": "{count} वीडियो को {dest} में बहाल करें?",
+  "@libIosRestoreTitle": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      },
+      "dest": {
+        "type": "String"
+      }
+    }
+  },
+  "libIosLockTitle": "{count} वीडियो लॉक कर छुपाएँ?",
+  "@libIosLockTitle": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libIosRestoreFilesBody": "बहाली के बाद वीडियो {dest} में दिखाई देंगे।",
+  "@libIosRestoreFilesBody": {
+    "placeholders": {
+      "dest": {
+        "type": "String"
+      }
+    }
+  },
+  "libIosRestorePhotosBody": "बहाली के बाद वीडियो {dest} में दिखेंगे और गैलरी में नया आइटम बनेगा।",
+  "@libIosRestorePhotosBody": {
+    "placeholders": {
+      "dest": {
+        "type": "String"
+      }
+    }
+  },
+  "libIosLockBody": "लगभग {size} वीडियो आयात होंगे और सत्यापन के बाद सिस्टम मूल हटाने की पुष्टि करेगा। यह iCloud को भी प्रभावित करेगा। AIxPlayer हटाने पर निजी वीडियो मिट जाएँगे, बैकअप रखें।",
+  "@libIosLockBody": {
+    "placeholders": {
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "libIosRestoredSnack": "{dest} में बहाल हुआ",
+  "@libIosRestoredSnack": {
+    "placeholders": {
+      "dest": {
+        "type": "String"
+      }
+    }
+  },
+  "libIosMovedPrivateSnack": "निजी एल्बम में ले जाया गया, केवल AIxPlayer में दृश्य",
+  "libIosMoveFailedSnack": "क्रिया अधूरी, लाइब्रेरी रीफ़्रेश कर जाँचें: {error}",
+  "@libIosMoveFailedSnack": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "libIosLockFolderTitle": "पूरा फ़ोल्डर लॉक कर छुपाएँ?",
+  "libIosLockFolderBody": "सभी फ़ाइलें «फ़ाइलें» ऐप से AIxPlayer में आ जाएँगी और ऐप हटाने पर मिट जाएँगी। पहले बैकअप रखें।",
+  "libToggleFolderVisFailed": "फ़ोल्डर दृश्यता बदलने में विफल",
+  "libFolderHiddenSnack": "«{name}» लॉक कर छुपाया गया (केवल ऐप में दृश्य)",
+  "@libFolderHiddenSnack": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "libFolderUnhiddenSnack": "«{name}» फिर से दृश्य (गैलरी रीस्कैन सूचित)",
+  "@libFolderUnhiddenSnack": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "libLocalRefreshedNew": "रीफ़्रेश हुआ, {count} नए लोकल वीडियो मिले",
+  "@libLocalRefreshedNew": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libLocalRefreshedUpToDate": "लोकल लाइब्रेरी अद्यतन है ({count} वीडियो)",
+  "@libLocalRefreshedUpToDate": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libNetRefreshFailed": "नेटवर्क लाइब्रेरी रीफ़्रेश विफल, कनेक्शन जाँचकर पुनः प्रयास करें",
+  "libNetRefreshFailNote": ", {count} स्रोत विफल",
+  "@libNetRefreshFailNote": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libNetRefreshed": "नेटवर्क लाइब्रेरी रीफ़्रेश हुई ({count} वीडियो{removed}{failed})",
+  "@libNetRefreshed": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      },
+      "removed": {
+        "type": "String"
+      },
+      "failed": {
+        "type": "String"
+      }
+    }
+  },
+  "libCleanupProName": "डुप्लीकेट पहचान और क्लीनअप सहायक",
+  "libCleanupProDesc": "पुरानी बड़ी फ़ाइलें और फ़िंगरप्रिंट डुप्लीकेट सफ़ाई Pro में उपलब्ध है। सामान्य हटाना व बिन मुफ़्त हैं।",
+  "libCleanupFailed": "क्लीनअप विफल: {error}",
+  "@libCleanupFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "libIosUnknownLocalSource": "लोकल वीडियो स्रोत की पुष्टि नहीं हो सकी",
+  "libIosDeletedCount": "{count} वीडियो हटाए गए",
+  "@libIosDeletedCount": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libIosDeletedPartial": "{count} हटाए गए, {failed} विफल रहे (रिकॉर्ड सुरक्षित)",
+  "@libIosDeletedPartial": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      },
+      "failed": {
+        "type": "String"
+      }
+    }
+  },
+  "libLocalTrashEmpty": "लोकल क्लीनअप बिन खाली है",
+  "libEmptyLocalTrashTitle": "लोकल क्लीनअप बिन खाली करें?",
+  "libEmptyLocalTrashPhotosBody": "सभी {count} वीडियो ({size}) हट जाएँगे, जिनमें फ़िल्टर से छुपे आइटम भी शामिल हैं। ऐप फ़ाइलें वापस नहीं आएँगी और फ़ोटो पुष्टि रद्द करने पर पूरा कार्य रुकेगा।",
+  "@libEmptyLocalTrashPhotosBody": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      },
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "libEmptyLocalTrashBody": "सभी {count} वीडियो ({size}) हट जाएँगे, जिनमें फ़िल्टर से छुपे आइटम भी शामिल हैं। इन्हें वापस नहीं लाया जा सकता।",
+  "@libEmptyLocalTrashBody": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      },
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "libConfirmEmptyBtn": "खाली करें",
+  "libEmptyTrashCancelled": "खाली करना रद्द, सभी वीडियो सुरक्षित रहे",
+  "libEmptyTrashFailed": "खाली करना अधूरा: {error}",
+  "@libEmptyTrashFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "libEmptiedSwipeTrash": ".swipe_trash खाली हुआ, {count} फ़ाइलें मुक्त हुईं",
+  "@libEmptiedSwipeTrash": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libRestoredItemSnack": "बहाल किया गया: {title}",
+  "@libRestoredItemSnack": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "libAiSearchProName": "AI प्राकृतिक भाषा सिमैंटिक खोज",
+  "libAiSearchProDesc": "क्रॉस-लाइब्रेरी AI सिमैंटिक खोज Pro में उपलब्ध है। कीवर्ड खोज और टैग फ़िल्टर मुफ़्त हैं।",
+  "libViewSwitchedSnack": "दृश्य बदला: {mode}",
+  "@libViewSwitchedSnack": {
+    "placeholders": {
+      "mode": {
+        "type": "String"
+      }
+    }
+  },
+  "libPickBrowseModeTitle": "वीडियो दृश्य लेआउट चुनें",
+  "libSortNewestShort": "नवीनतम",
+  "libSortOldestShort": "सबसे पुराने",
+  "libSortNameAscShort": "नाम A-Z",
+  "libSortNameDescShort": "नाम Z-A",
+  "libSortSizeDescShort": "सबसे बड़े",
+  "libSortSizeAscShort": "सबसे छोटे",
+  "libSortDurationDescShort": "सबसे लंबे",
+  "libSortDurationAscShort": "सबसे छोटे",
+  "libSortLastPlayed": "हाल में देखे",
+  "libSortPlayCountDescShort": "सर्वाधिक देखे",
+  "libSortPlayCountAscShort": "सबसे कम देखे",
+  "libSortColdLargeShort": "बड़ी पुरानी",
+  "libEmptyTrashIos": "क्लीनअप बिन खाली है",
+  "libEmptyTrashSwipe": "क्लीनअप बिन (.swipe_trash) खाली है",
+  "libEmptyUnwatched": "कोई अनदेखा वीडियो नहीं",
+  "libEmptyDisliked": "«दिलचस्पी नहीं» में कोई वीडियो नहीं",
+  "libEmptyCached": "कोई कैश किया नेटवर्क वीडियो नहीं",
+  "libEmptySizeFilter": "आकार सीमा ({range}) से कोई वीडियो मेल नहीं खाता",
+  "@libEmptySizeFilter": {
+    "placeholders": {
+      "range": {
+        "type": "String"
+      }
+    }
+  },
+  "libEmptyTagFilter": "चुने श्रेणी/टैग से कोई वीडियो मेल नहीं खाता",
+  "libEmptyNetwork": "कोई नेटवर्क वीडियो नहीं; SMB / NFS / WebDAV समर्थित",
+  "libEmptyLocal": "कोई लोकल वीडियो नहीं; स्कैन करें या लोकल फ़ोल्डर जोड़ें",
+  "libTagFilterSheetTitle": "श्रेणी और टैग फ़िल्टर",
+  "libManageCatsBtn": "श्रेणी प्रबंधन",
+  "libSearchCatOrTagHint": "श्रेणी या टैग खोजें…",
+  "libCatGroupSelected": "पूरा समूह चुना",
+  "libFilterWholeCat": "पूरे समूह से फ़िल्टर",
+  "libCatTagFilterChip": "श्रेणी/टैग",
+  "libCatTagFilterChipCount": "श्रेणी/टैग ({count})",
+  "@libCatTagFilterChipCount": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libSortNewestOpt": "नवीनतम (तिथि अवरोही)",
+  "libSortOldestOpt": "सबसे पुराने (तिथि आरोही)",
+  "libSortSizeDescOpt": "आकार बड़े से छोटा",
+  "libSortSizeAscOpt": "आकार छोटे से बड़ा",
+  "libSortNameAscOpt": "नाम A-Z",
+  "libSortNameDescOpt": "नाम Z-A",
+  "libSortDurationDescOpt": "अवधि लंबी से छोटी",
+  "libSortDurationAscOpt": "अवधि छोटी से लंबी",
+  "libSortPlayCountDescOpt": "सर्वाधिक देखे पहले",
+  "libSortPlayCountAscOpt": "सबसे कम देखे पहले",
+  "libSortColdLargeOpt": "पुरानी बड़ी फ़ाइलें पहले",
+  "libCloseSortMenu": "क्रम मेनू बंद करें",
+  "libOfflineBannerSummaryMulti": "{first} ({count} नेटवर्क स्रोत ऑफ़लाइन)",
+  "@libOfflineBannerSummaryMulti": {
+    "placeholders": {
+      "first": {
+        "type": "String"
+      },
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libOfflineBannerBody": "{summary}\nलोकल कैश रिकॉर्ड दिख रहे हैं; कैश किए वीडियो चलाए जा सकते हैं।",
+  "@libOfflineBannerBody": {
+    "placeholders": {
+      "summary": {
+        "type": "String"
+      }
+    }
+  },
+  "libCheckingSourcesBtn": "जाँच जारी",
+  "libSortModeTooltip": "क्रमबद्ध करें",
+  "libClearFiltersBtn": "फ़िल्टर हटाएँ",
+  "libRestoreToPhotosBtn": "गैलरी में बहाल करें",
+  "libRestoreBtn": "बहाल करें",
+  "libBatchClearCacheBtn": "कैश हटाएँ",
+  "libBatchCacheSelectedBtn": "चयनित कैश करें",
+  "libBatchAiEnrichBtn": "AI स्क्रैप",
+  "libIosMovingBanner": "वीडियो ले जाए व जाँचे जा रहे हैं, ऐप खुला रखें",
+  "libBrowseModeTooltip": "{mode} (बदलने को टैप · चुनने को लॉन्ग-प्रेस)",
+  "@libBrowseModeTooltip": {
+    "placeholders": {
+      "mode": {
+        "type": "String"
+      }
+    }
+  },
+  "libSearchVideosHint": "वीडियो खोजें…",
+  "libClearSearchTooltip": "खोज साफ़ करें",
+  "libMoreActionsTooltip": "अधिक क्रियाएँ",
+  "libScanAllLocalDone": "डिवाइस लाइब्रेरी स्कैन पूर्ण: {count} वीडियो मिले",
+  "@libScanAllLocalDone": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libMigrateLegacyMenu": "पुराने निजी वीडियो माइग्रेट करें",
+  "libScanAllLocalMenu": "सभी डिवाइस वीडियो स्कैन करें",
+  "libCacheTasksMenu": "कैश टास्क और प्रगति",
+  "libManageSourceTooltip": "स्रोत प्रबंधन",
+  "libFilterUnwatched": "अनदेखे",
+  "libFilterCached": "कैश्ड",
+  "libEmptyLocalTrashTooltip": "लोकल क्लीनअप बिन खाली करें",
+  "libScanProgressWebDav": "WebDAV स्कैन: {dirs} फ़ोल्डर · {videos} वीडियो · समानांतर {concurrency}",
+  "@libScanProgressWebDav": {
+    "placeholders": {
+      "dirs": {
+        "type": "String"
+      },
+      "videos": {
+        "type": "String"
+      },
+      "concurrency": {
+        "type": "String"
+      }
+    }
+  },
+  "libScanProgressOther": "{protocol} स्कैन: {dirs} फ़ोल्डर · {videos} वीडियो{skipped}",
+  "@libScanProgressOther": {
+    "placeholders": {
+      "protocol": {
+        "type": "String"
+      },
+      "dirs": {
+        "type": "String"
+      },
+      "videos": {
+        "type": "String"
+      },
+      "skipped": {
+        "type": "String"
+      }
+    }
+  },
+  "libScanProgressSkippedSuffix": " · छोड़े {count}",
+  "@libScanProgressSkippedSuffix": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libStopBtn": "रोकें",
+  "libAddNetworkSourceBtn": "नेटवर्क स्रोत जोड़ें",
+  "libCurrentFolderEmpty": "इस फ़ोल्डर में कोई वीडियो नहीं",
+  "libBackToRootBtn": "रूट पर लौटें",
+  "libFolderLockProName": "फ़ोल्डर लॉक कर छुपाना",
+  "libFolderLockProDesc": "लॉक होने पर फ़ोल्डर के वीडियो केवल AIxPlayer में दिखेंगे, गैलरी में नहीं। Pro सक्रिय करें।",
+  "libSpeedTestTitle": "स्पीड टेस्ट · {name}",
+  "@libSpeedTestTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "libSpeedTestRunning": "लेटेंसी और वास्तविक रीड स्पीड जाँची जा रही है…",
+  "libSpeedTestLatency": "लेटेंसी: {ms} ms",
+  "@libSpeedTestLatency": {
+    "placeholders": {
+      "ms": {
+        "type": "String"
+      }
+    }
+  },
+  "libSpeedTestReadSpeed": "रीड स्पीड: {mbps} MB/s ({bits} Mbps)",
+  "@libSpeedTestReadSpeed": {
+    "placeholders": {
+      "mbps": {
+        "type": "String"
+      },
+      "bits": {
+        "type": "String"
+      }
+    }
+  },
+  "libSpeedTestSample": "सैंपल: {mb} MB / {sec} सेकंड",
+  "@libSpeedTestSample": {
+    "placeholders": {
+      "mb": {
+        "type": "String"
+      },
+      "sec": {
+        "type": "String"
+      }
+    }
+  },
+  "libSpeedTestNoVideos": "मापने हेतु इस स्रोत में कोई वीडियो नहीं",
+  "libSpeedTestNoSample": "मान्य थ्रूपुट सैंपल नहीं मिल सका",
+  "libSpeedTestQuality": "स्मूदनेस मूल्यांकन: {quality}",
+  "@libSpeedTestQuality": {
+    "placeholders": {
+      "quality": {
+        "type": "String"
+      }
+    }
+  },
+  "libSpeedTestFailed": "स्पीड टेस्ट विफल",
+  "libSpeedTestRetestBtn": "पुनः जाँचें",
+  "libCardViewsBadge": "👁 {count}",
+  "@libCardViewsBadge": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libListPlaysCount": "{count} बार चला",
+  "@libListPlaysCount": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  }
+}

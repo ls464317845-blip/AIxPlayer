@@ -1,0 +1,3361 @@
+{
+  "@@locale": "zh_TW",
+  "tabFeed": "刷片",
+  "tabLibrary": "資源庫",
+  "tabLocalLibrary": "本機庫",
+  "tabNetworkLibrary": "網路庫",
+  "tabBrowser": "瀏覽器",
+  "tabSettings": "設定",
+  "settingsTitle": "設定",
+  "sectionAppearanceLanguage": "外觀與語言",
+  "themeTitle": "介面主題",
+  "languageTitle": "應用程式語言",
+  "followSystem": "跟隨系統（優先）",
+  "followSystemShort": "跟隨系統",
+  "followSystemSubtitle": "自動符合裝置系統語言，優先精校前 20 大全球常用語言",
+  "searchLanguageHint": "搜尋國家或語言名稱…",
+  "languagePickerTitle": "選擇語言（前 20 大語言精校）",
+  "themeIosDark": "iOS 深色",
+  "themeIosLight": "iOS 淺色",
+  "themeObsidian": "影院黑金",
+  "themeAurora": "極光青曜",
+  "themeSakura": "柔霧緋櫻",
+  "themeCatppuccin": "Catppuccin 摩卡",
+  "themeTokyoNight": "東京夜色",
+  "themeNordFrost": "北歐冰霜",
+  "themeRosePineDawn": "玫瑰松晨曦",
+  "themeEverforest": "常青森林",
+  "sectionPlaybackStorage": "刪除原則與快取",
+  "deleteMoveToTrashTitle": "移至 .swipe_trash（推薦防誤刪）",
+  "deleteMoveToTrashSubtitle": "清理後可前往回收桶復原或統一清空",
+  "deletePermanentTitle": "二次確認後徹底刪除",
+  "deletePermanentSubtitle": "直接從本機儲存空間或 NAS 永久刪除，無法復原",
+  "thumbnailCacheTitle": "封面縮圖快取",
+  "thumbnailCacheSubtitle": ".nomedia 隔離 · 上限 {cap} · 已佔用 {size} MB",
+  "@thumbnailCacheSubtitle": {
+    "placeholders": {
+      "cap": {
+        "type": "String"
+      },
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "clearCacheButton": "清理",
+  "cacheClearedSnack": "已清空封面縮圖快取",
+  "sectionPrivacy": "隱私與安全保護",
+  "privacyCurtainTitle": "切至背景模糊遮罩並暫停",
+  "privacyCurtainSubtitle": "離開應用程式瞬間模糊螢幕，防止旁人偷窺",
+  "secureScreenTitle": "防截圖與隱藏背景預覽",
+  "secureScreenSubtitle": "Android 多工卡片不顯示目前畫面",
+  "appLockTitle": "應用程式隱私鎖（PIN 碼）",
+  "appLockSubtitle": "冷啟動或返回前景時要求解鎖",
+  "biometricTitle": "允許指紋 / 臉部生物辨識",
+  "sectionAiEngine": "AI 識片與模型設定",
+  "aiSubtitle": "支援具備影像辨識能力的多模態視覺模型（本機部署或線上 API），用於自動產生簡介、標籤與語意搜片。",
+  "saveAndTestConnection": "儲存並測試連線",
+  "testingConnection": "測試中…",
+  "favorite": "收藏",
+  "favorited": "已收藏",
+  "notInterested": "不感興趣",
+  "undoNotInterested": "取消不感興趣",
+  "markedNotInterestedSnack": "已標記不感興趣",
+  "undoAction": "復原",
+  "manageTags": "管理標籤",
+  "tagInputHint": "輸入標籤（可用逗號分隔）…",
+  "addTagButton": "新增",
+  "saveButton": "儲存",
+  "existingTagsTitle": "現有標籤",
+  "enterFullscreen": "全螢幕觀看",
+  "exitFullscreen": "退出全螢幕",
+  "exitClearScreen": "退出清屏",
+  "audioOnlyHeader": "聽影片模式 · 背景持續播放",
+  "switchToVideo": "切回畫面",
+  "emptyFeedTitle": "還沒有可刷的影片",
+  "emptyFeedSubtitle": "前往「資源庫」新增本機資料夾或區域網路 NAS (SMB) 共用，即可流暢刷片。",
+  "scanLocalNow": "一鍵載入本機影片",
+  "goToLibrary": "前往資源庫",
+  "viewsUnit": "次",
+  "libraryTitle": "資源庫",
+  "localLibraryTitle": "本機庫",
+  "networkLibraryTitle": "網路庫",
+  "allSources": "全部來源",
+  "filterAll": "全部",
+  "filterFavorites": "收藏",
+  "filterDisliked": "不感興趣",
+  "filterTrash": "回收桶",
+  "searchLibraryHint": "搜尋片名或標籤…",
+  "tagMatchAny": "符合任一",
+  "tagMatchAll": "同時符合",
+  "clearTagFilter": "清除標籤篩選",
+  "batchSelect": "批次選取",
+  "exitBatchSelect": "退出多選",
+  "selectAll": "全選",
+  "deselectAll": "取消全選",
+  "restoreInterested": "恢復推薦",
+  "deleteSelected": "刪除所選",
+  "autoPlayNext": "自動播放",
+  "autoPlayNextHint": "播完自動切換到下一部影片",
+  "cleanupToTrash": "清理 / 移至回收桶",
+  "tagFilterLabel": "標籤",
+  "commonCancel": "取消",
+  "commonConfirm": "確定",
+  "commonSave": "儲存",
+  "commonCopy": "複製",
+  "commonClose": "關閉",
+  "commonDelete": "刪除",
+  "commonEdit": "編輯",
+  "commonAdd": "新增",
+  "commonRetry": "重試",
+  "commonDone": "完成",
+  "commonReset": "重設",
+  "commonClear": "清空",
+  "commonBack": "返回",
+  "commonGotIt": "知道了",
+  "commonUnknown": "未知",
+  "commonEnabled": "已開啟",
+  "commonDisabled": "已關閉",
+  "commonLoading": "載入中…",
+  "commonRefresh": "重新整理",
+  "commonSearch": "搜尋",
+  "commonMore": "更多",
+  "commonOk": "好",
+  "commonYes": "是",
+  "commonNo": "否",
+  "commonNever": "永不",
+  "commonSeconds": "{count} 秒",
+  "@commonSeconds": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "proBadge": "PRO",
+  "proTitle": "AIxPlayer Pro",
+  "proLifetimeMember": "AIxPlayer Pro 永久會員",
+  "proHeroSubtitle": "一次買斷 · 多端離線通用 · 後續新功能免補差價",
+  "proActivatedStatus": "目前已啟用：{tier}（編號 {id}）",
+  "@proActivatedStatus": {
+    "placeholders": {
+      "tier": {
+        "type": "String"
+      },
+      "id": {
+        "type": "String"
+      }
+    }
+  },
+  "proPromoBanner": "得益於 AI 時代把研發成本打低，兩檔親民定價：1 年 ¥4.9 · 永久 ¥9.9",
+  "proBenefitsTitle": "Pro 專屬權益",
+  "proBenefitVaultTitle": "隱私資料夾鎖定隱藏",
+  "proBenefitVaultSub": "寫入 .nomedia 僅在 AIxPlayer 內可見，不出現在手機系統相簿",
+  "proBenefitAiTitle": "AI 智慧整理與搜片套件",
+  "proBenefitAiSub": "關鍵影格識片自動標籤、自然語言語意搜片、智慧推薦串流與 AI 分類範本",
+  "proBenefitThemesTitle": "10 套精選主題與個性外觀",
+  "proBenefitThemesSub": "解鎖 Catppuccin、Tokyo Night、Nord、Rosé Pine 等主題與自訂收藏圖示",
+  "proBenefitDownloadsTitle": "串流媒體無限高速下載",
+  "proBenefitDownloadsSub": "解除免費版每日 3 次下載限制，暢享多執行緒並行與斷點續傳",
+  "proBenefitStatsTitle": "深度報告與硬碟瘦身",
+  "proBenefitStatsSub": "重複影片指紋查重、冷門大檔案清理及日/週/月/年觀影統計報告",
+  "proBenefitPriorityTitle": "優先需求通道與搶先內測",
+  "proBenefitPrioritySub": "合理共性需求優先排期評估，新版本功能第一時間體驗",
+  "proPromoSectionTitle": "推廣期買斷優惠",
+  "proPromoSectionSub": "現處於推廣階段，活動 3 個月後結束，已購使用者永久有效、免補差價",
+  "proPromoTag": "推廣優惠",
+  "proPromoPermanentNote": "真·永久買斷 · 無到期日 · 後續功能持續更新",
+  "proPromoOriginalPrice": "原價 ¥24.9",
+  "proHowToBuyTitle": "如何取得啟用碼",
+  "proHowToBuyStepsZh": "1. 複製下方官方 QQ 群號並申請入群\n2. 聯繫群主取得專屬啟用碼（AIX-...）\n3. 返回 App 貼上啟用碼，離線秒解鎖全部 Pro 功能",
+  "proOfficialQqGroup": "官方 QQ 群：{group}",
+  "@proOfficialQqGroup": {
+    "placeholders": {
+      "group": {
+        "type": "String"
+      }
+    }
+  },
+  "proCopiedQqGroup": "已複製 QQ 群號：{group}",
+  "@proCopiedQqGroup": {
+    "placeholders": {
+      "group": {
+        "type": "String"
+      }
+    }
+  },
+  "proCopiedQqGroupGuide": "已複製 QQ 群號 {group}，去 QQ 搜尋加群聯繫群主吧",
+  "@proCopiedQqGroupGuide": {
+    "placeholders": {
+      "group": {
+        "type": "String"
+      }
+    }
+  },
+  "proCopyQqBuyBtn": "複製 QQ 群號聯繫群主購買",
+  "proHowToBuyStepsIntl": "1. 複製或造訪下方官方 GitHub 專案頁面\n2. 建立 Issue 聯繫作者並申請 Pro 啟用碼（AIX-...）\n3. 返回 App 貼上啟用碼，離線秒解鎖全部 Pro 功能",
+  "proOfficialGithubLabel": "GitHub：{url}",
+  "@proOfficialGithubLabel": {
+    "placeholders": {
+      "url": {
+        "type": "String"
+      }
+    }
+  },
+  "proCopiedGithubGuide": "已複製 GitHub 網址：{url}",
+  "@proCopiedGithubGuide": {
+    "placeholders": {
+      "url": {
+        "type": "String"
+      }
+    }
+  },
+  "proCopyGithubBtn": "複製 GitHub 網址聯繫作者取得",
+  "proEnterExistingKeyBtn": "我已有啟用碼，立即啟用",
+  "proFeatureDialogTitle": "{feature}（Pro 功能）",
+  "@proFeatureDialogTitle": {
+    "placeholders": {
+      "feature": {
+        "type": "String"
+      }
+    }
+  },
+  "proFeatureDialogDefaultDesc": "「{feature}」為 Pro 專屬功能。基礎播放、手動標籤、本機 .nfo 解析、基礎主題與每日 3 次嗅探下載皆維持免費使用。",
+  "@proFeatureDialogDefaultDesc": {
+    "placeholders": {
+      "feature": {
+        "type": "String"
+      }
+    }
+  },
+  "proFeatureDialogPromo": "親民兩檔可選（離線啟用，到期後基礎功能仍永久免費）：\n· 1 年會員 ¥4.9\n· 永久會員 ¥9.9（主推）",
+  "proFeatureDialogContactZh": "聯繫取得啟用碼：\nQQ 交流群：{group}",
+  "@proFeatureDialogContactZh": {
+    "placeholders": {
+      "group": {
+        "type": "String"
+      }
+    }
+  },
+  "proFeatureDialogContactIntl": "透過 GitHub 聯繫作者取得啟用碼：\n{url}",
+  "@proFeatureDialogContactIntl": {
+    "placeholders": {
+      "url": {
+        "type": "String"
+      }
+    }
+  },
+  "proEnterCodeBtn": "輸入啟用碼",
+  "proBuyCodeBtn": "購買啟用碼",
+  "proActivateDialogTitle": "啟用 AIxPlayer Pro",
+  "proActivateDesc": "貼上以 AIX- 開頭的離線啟用碼，無需連網即可驗證解鎖全部 Pro 功能。",
+  "proActivateEmptyErr": "請輸入啟用碼（以 AIX- 開頭）",
+  "proActivateInvalidErr": "啟用碼無效、已過期或格式不正確，請核對後重試",
+  "proActivatedSnack": "已啟用 {tier}（編號 {id}）",
+  "@proActivatedSnack": {
+    "placeholders": {
+      "tier": {
+        "type": "String"
+      },
+      "id": {
+        "type": "String"
+      }
+    }
+  },
+  "proActivatePromoHintZh": "還沒有啟用碼？1 年 ¥4.9 / 永久 ¥9.9，點下方前往官方授權商城自動發卡；售後與需求客製可加 QQ 群 {group}。",
+  "@proActivatePromoHintZh": {
+    "placeholders": {
+      "group": {
+        "type": "String"
+      }
+    }
+  },
+  "proActivatePromoHintIntl": "還沒有啟用碼？歡迎透過 GitHub（{url}）聯繫作者申請永久 Pro 啟用碼。",
+  "@proActivatePromoHintIntl": {
+    "placeholders": {
+      "url": {
+        "type": "String"
+      }
+    }
+  },
+  "proActivateBuyRowBtn": "購買啟用碼 · 查看 Pro 權益與價格",
+  "proClearLicenseBtn": "清除授權",
+  "proActivateNowBtn": "立即啟用",
+  "proTierFounder50": "首發創世會員",
+  "proTierEarly100": "創世早鳥會員",
+  "proTierEarly300": "早鳥永久會員",
+  "proTierEarly500": "搶先永久會員",
+  "proTierDefault": "Pro 永久會員",
+  "speedQualityLatencyOnly": "僅完成延遲測試",
+  "speedQualityUltra": "極速（暢播 4K 原盤）",
+  "speedQualitySmooth": "流暢（輕鬆 1080p / 4K）",
+  "speedQualityGood": "良好（流暢 1080p）",
+  "speedQualitySlow": "偏慢（高碼率可能卡頓）",
+  "cacheStrategyInstant": "立即快取",
+  "cacheStrategyBalanced": "智慧均衡",
+  "cacheStrategyDeepWatch": "深度觀看後快取（預設）",
+  "cacheStrategyDisabled": "僅串流不快取",
+  "cacheStrategyInstantDesc": "起播即背景快取整部影片，適合高速 Wi-Fi 下反覆刷片",
+  "cacheStrategyBalancedDesc": "觀看 ≥ 5 秒或進度 ≥ 30% 時快取，避免誤滑浪費空間",
+  "cacheStrategyDeepWatchDesc": "觀看 ≥ 15 秒或進度 ≥ 60% 時快取，更節省儲存空間",
+  "cacheStrategyDisabledDesc": "僅即時串流播放，不佔用本機影片快取空間",
+  "cacheRetention1Day": "1 天",
+  "cacheRetention3Days": "3 天",
+  "cacheRetention7Days": "7 天（預設）",
+  "cacheRetention30Days": "30 天",
+  "cacheRetentionForever": "永久保留",
+  "cacheMaxSize2GbDefault": "2 GB（預設）",
+  "cacheTriggerAuto": "自動快取",
+  "cacheTriggerManual": "手動快取",
+  "cachePausedDownload": "已暫停下載",
+  "cacheCanceledDownload": "已取消下載",
+  "aiModeStrict": "嚴格限定現有",
+  "aiModePreferExisting": "優先現有 + 少量補充",
+  "aiModeFree": "自由產生",
+  "aiModeStrictDesc": "僅從已勾選分類的預設標籤中歸類，絕不自創標籤；無符合時不強行加標籤。",
+  "aiModePreferExistingDesc": "優先符合現有分類與標籤，僅在明顯缺少時補充 1~2 個新標籤。",
+  "aiModeFreeDesc": "完全由 AI 根據畫面和標題自由總結產生標籤。",
+  "portraitAutoClear1s": "1 秒",
+  "portraitAutoClear3s": "3 秒（預設）",
+  "portraitAutoClear5s": "5 秒",
+  "portraitAutoClear10s": "10 秒",
+  "portraitAutoClearNever": "永不隱藏",
+  "favIconHeart": "柔和愛心",
+  "favIconStar": "圓潤星標",
+  "favIconBookmark": "書籤絲帶",
+  "favIconDiamond": "璀璨菱鑽",
+  "favIconSparkle": "星芒閃爍",
+  "favIconCustom": "自訂圖示",
+  "favIconHidden": "隱藏圖示",
+  "edgeSpeedTiered": "分檔直條（推薦）",
+  "edgeSpeedCapsule": "蘋果粗膠囊條",
+  "edgeSpeedTieredDesc": "清晰顯示 2x / 1.5x / 1.25x / 1x / 0.75x 五檔，盲操最直覺",
+  "edgeSpeedCapsuleDesc": "半透明窄膠囊填充條，較少遮擋畫面，調完 1 秒自動消失",
+  "edgeActionVariableSpeed": "多檔倍速條",
+  "edgeActionFixed2xLock": "固定 2 倍速（下滑鎖定）",
+  "edgeActionMenu": "開啟播放選單",
+  "edgeActionDeleteSlide": "刪除目前影片（下滑確認）",
+  "edgeActionFixed2xLockShort": "固定 2 倍速",
+  "edgeActionMenuShort": "播放選單",
+  "edgeActionDeleteSlideShort": "下滑刪除",
+  "edgeActionVariableSpeedDesc": "長按彈出 5 檔直向倍速條，上下滑選檔，放開即生效",
+  "edgeActionFixed2xLockDesc": "長按臨時 2x，滑到底部小鎖放開鎖定；原地放開恢復原速",
+  "edgeActionMenuDesc": "不區分邊緣，統一開啟播放選項選單",
+  "edgeActionDeleteSlideDesc": "長按在拇指旁浮現刪除氣泡，輕滑進入放開刪除；滑開或原地放開取消",
+  "videoFitContain": "適應畫面",
+  "videoFitCover": "鋪滿全螢幕",
+  "videoFitFill": "拉伸鋪滿",
+  "libBrowseFolder": "資料夾層級",
+  "libBrowseGrid2": "雙欄海報網格",
+  "libBrowseGrid3": "三欄緊湊網格",
+  "libBrowseList": "詳細清單",
+  "feedSourceAll": "全部影片",
+  "feedSourceLocalOnly": "僅本機庫",
+  "feedSourceNetworkOnly": "僅網路庫",
+  "feedSourceCustom": "自訂資料來源",
+  "feedSourceAllDesc": "混合刷取本機庫與網路庫的全部影片",
+  "feedSourceLocalOnlyDesc": "僅刷取本機與本機資料夾中的影片",
+  "feedSourceNetworkOnlyDesc": "僅刷取 SMB / WebDAV / 網路訂閱源中的影片",
+  "feedSourceCustomDesc": "僅刷取已勾選的具體資料來源",
+  "netThumbAlways": "始終自動擷取",
+  "netThumbCachedOnly": "隨選擷取（推薦）",
+  "netThumbDisabled": "關閉網路封面",
+  "netThumbAlwaysDesc": "瀏覽網路庫時自動擷取可見影片封面，播放時也會自動補擷",
+  "netThumbCachedOnlyDesc": "瀏覽時不背景拉流，已快取/已下載或播放滿 3 秒自動儲存封面，省流量且不卡播放",
+  "netThumbDisabledDesc": "不自動擷取或儲存網路影片封面，僅顯示海報預留位置圖",
+  "thumbCacheCap1GbDefault": "1 GB（預設）",
+  "iosDestAsk": "每次下載時詢問",
+  "iosDestAskDesc": "每次下載前選擇儲存位置",
+  "iosDestPhotos": "系統相簿",
+  "iosDestPhotosDesc": "儲存後可在 iPhone「照片」App 中直接查看",
+  "iosDestFiles": "檔案 App · AIxPlayer",
+  "iosDestFilesDesc": "僅儲存在應用程式沙盒目錄，不自動加入系統相簿",
+  "iosDestPrivate": "僅 AIxPlayer 可見",
+  "iosDestPrivateDesc": "儲存在應用程式私有目錄，解除安裝應用程式將刪除影片",
+  "iosDestDialogTitle": "選擇下載儲存位置",
+  "iosDestRemember": "記住我的選擇",
+  "dupReasonFingerprint": "大小與頭尾指紋完全一致",
+  "dupReasonNameSize": "檔案大小與名稱完全一致",
+  "dupReasonSimilarTitle": "標準化片名相同（可能為不同畫質或副本）",
+  "updateErrRateLimited": "存取 GitHub 過於頻繁，請稍後重試",
+  "updateErrHttp": "檢查失敗（HTTP {code}）",
+  "@updateErrHttp": {
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "updateErrNoVersion": "未讀取到遠端版本號",
+  "updateErrTimeout": "連線逾時，目前網路可能無法存取 GitHub",
+  "updateErrParse": "版本資訊解析失敗",
+  "updateErrNetwork": "網路異常，目前可能無法存取 GitHub",
+  "updateUnknownVersion": "未知版本",
+  "updateDlUnsupported": "目前平台不支援應用程式內下載安裝 APK",
+  "updateDlUnsupportedWeb": "Web 平台不支援應用程式內下載安裝 APK",
+  "updateDlFailedHttp": "下載失敗（HTTP {code}）",
+  "@updateDlFailedHttp": {
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "updateDlEmptyFile": "下載檔案為空",
+  "updateDlCanceled": "已取消下載",
+  "privacyBiometricReason": "請驗證指紋或臉部以解鎖 AIxPlayer",
+  "privacyLockTitle": "AIxPlayer 已鎖定",
+  "privacyLockSubtitle": "請輸入 PIN 碼或使用生物辨識解鎖",
+  "privacyPinHint": "輸入 PIN 碼",
+  "privacyPinWrong": "PIN 碼錯誤，請重試",
+  "privacyUnlockBtn": "解鎖",
+  "privacyBiometricBtn": "生物辨識解鎖",
+  "privacyVaultUnavailableWeb": "Web 預覽模式不支援隱藏資料夾",
+  "defaultLocalSourceName": "本機媒體庫（預設）",
+  "defaultBrowserDownloadTag": "瀏覽器下載",
+  "folderHideInvalidPath": "無效的資料夾路徑",
+  "folderHideWebUnsupported": "Web 預覽模式不支援操作本機系統相簿可見性",
+  "folderHideSimulated": "已標記為隱藏（非行動平台模擬成功）",
+  "folderUnhideDone": "已取消隱藏",
+  "folderHideCleared": "已清理隱藏狀態",
+  "folderHideNoNativeResult": "原生通道未回傳結果",
+  "folderHideIosHint": "iOS 暫不支援透過 .nomedia 隱藏系統相簿，請在「設定」開啟應用程式隱私鎖 (Face ID)",
+  "folderHideRecorded": "已記錄隱藏目錄",
+  "folderUnhideRecorded": "已取消隱藏目錄",
+  "folderHideFailed": "無法修改資料夾隱藏狀態",
+  "llmTestConnected": "連線成功 (HTTP {code})",
+  "@llmTestConnected": {
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "llmTestBadStatus": "服務回傳異常狀態碼：HTTP {code}",
+  "@llmTestBadStatus": {
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "llmTestFailed": "連線失敗：{error}",
+  "@llmTestFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "errNetworkOpenStream": "無法開啟網路影片串流",
+  "errNetworkEmptyStream": "空影片串流",
+  "errSmbConnectFailed": "SMB 連線失敗：{detail}",
+  "@errSmbConnectFailed": {
+    "placeholders": {
+      "detail": {
+        "type": "String"
+      }
+    }
+  },
+  "errSmbAuthFailed": "SMB 驗證失敗，請檢查使用者名稱和密碼",
+  "errSmbShareNotFound": "找不到指定的 SMB 共用目錄",
+  "errWebdavConnectFailed": "WebDAV 連線失敗：{detail}",
+  "@errWebdavConnectFailed": {
+    "placeholders": {
+      "detail": {
+        "type": "String"
+      }
+    }
+  },
+  "errWebdavAuthFailed": "WebDAV 驗證失敗，請檢查帳號密碼或權杖",
+  "errWebdavNotFound": "WebDAV 路徑不存在（HTTP 404）",
+  "errNfsConnectFailed": "NFS 連線失敗：{detail}",
+  "@errNfsConnectFailed": {
+    "placeholders": {
+      "detail": {
+        "type": "String"
+      }
+    }
+  },
+  "errNfsMountFailed": "NFS 掛載失敗，請檢查匯出路徑與權限",
+  "errSourceTimeout": "連線逾時，請檢查網路或伺服器位址",
+  "errGenericFailed": "操作失敗：{detail}",
+  "@errGenericFailed": {
+    "placeholders": {
+      "detail": {
+        "type": "String"
+      }
+    }
+  },
+  "brwSiteBingSearch": "Bing 搜尋",
+  "brwSiteBilibili": "嗶哩嗶哩",
+  "brwBookmarkRemoved": "已取消書籤收藏",
+  "brwBookmarkAdded": "已新增至書籤",
+  "brwBookmarkAddedToFolder": "已新增至「{folder}」分組",
+  "@brwBookmarkAddedToFolder": {
+    "placeholders": {
+      "folder": {
+        "type": "String"
+      }
+    }
+  },
+  "brwSniffedTag": "瀏覽器嗅探",
+  "brwSniffedSourceName": "瀏覽器嗅探資源",
+  "brwSavedToNetworkLib": "已儲存至「資源庫 → 網路庫」",
+  "brwDailyLimitTitle": "今日下載次數已用完",
+  "brwDailyLimitBody": "免費版每日可下載 {limit} 次（今日已用 {usedToday}/{limit} 次），明日 0:00 自動重設。嗅探線上播放與收藏至網路庫不受次數限制，升級 Pro 即可解鎖無限次下載。",
+  "@brwDailyLimitBody": {
+    "placeholders": {
+      "limit": {
+        "type": "String"
+      },
+      "usedToday": {
+        "type": "String"
+      }
+    }
+  },
+  "brwViewProBenefits": "查看 Pro 權益",
+  "brwDownloadStartedTo": "開始下載至 {target}…",
+  "@brwDownloadStartedTo": {
+    "placeholders": {
+      "target": {
+        "type": "String"
+      }
+    }
+  },
+  "brwViewProgress": "查看進度",
+  "brwDownloadedTo": "已下載至 {target}",
+  "@brwDownloadedTo": {
+    "placeholders": {
+      "target": {
+        "type": "String"
+      }
+    }
+  },
+  "brwPlayNow": "立即播放",
+  "brwDownloadInterrupted": "下載中斷（可前往任務頁斷點續傳）：{error}",
+  "@brwDownloadInterrupted": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "brwExportBookmarksDialogTitle": "匯出 Chrome 通用書籤檔案",
+  "brwBookmarksExported": "書籤已匯出（可直接匯入 Chrome/Edge）",
+  "brwBookmarksCopiedHtml": "已複製 Chrome 書籤 HTML 至剪貼簿",
+  "brwImportBookmarksDialogTitle": "匯入 Chrome / Edge 書籤 HTML 檔案",
+  "brwImportNoValidBookmarks": "未在檔案中解析到有效書籤",
+  "brwBookmarksImportedCount": "成功匯入 {count} 筆新書籤",
+  "@brwBookmarksImportedCount": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "brwBookmarksSheetTitle": "書籤收藏（{count}）",
+  "@brwBookmarksSheetTitle": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "brwImportBtn": "匯入",
+  "brwExportChromeBtn": "匯出 Chrome",
+  "brwAllCount": "全部 ({count})",
+  "@brwAllCount": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "brwUngrouped": "未分組",
+  "brwBookmarksEmpty": "尚無書籤，瀏覽網頁時點選網址列星號即可收藏",
+  "brwBookmarkFolderEmpty": "目前分組尚無書籤",
+  "brwMoveFolderTooltip": "移動分組",
+  "brwHistorySheetTitle": "瀏覽記錄（{count}）",
+  "@brwHistorySheetTitle": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "brwClearAll": "一鍵清空",
+  "brwHistoryEmpty": "尚無瀏覽記錄",
+  "brwErudaExecFailed": "[AIxPlayer] Eruda 執行失敗：{error}",
+  "@brwErudaExecFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "brwOpenPageFirstForScript": "請先開啟一個網頁再執行指令碼",
+  "brwScriptRanOnPage": "已在目前頁面執行「{name}」",
+  "@brwScriptRanOnPage": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "brwHome": "首頁",
+  "brwHomeSearchHint": "搜尋或輸入網址",
+  "brwGoTooltip": "前往",
+  "brwFrequentSites": "常用網站",
+  "brwMyBookmarks": "我的書籤",
+  "brwManageExport": "管理 / 匯出",
+  "brwNavBack": "上一頁",
+  "brwNavForward": "下一頁",
+  "brwStopLoading": "停止載入",
+  "brwMenuTooltip": "瀏覽器選單",
+  "brwMenuBookmarks": "書籤",
+  "brwMenuHistory": "瀏覽記錄",
+  "brwMenuDownloads": "下載任務",
+  "brwMenuUserscripts": "Via 指令碼",
+  "brwAdblockOn": "去廣告：開",
+  "brwAdblockOff": "去廣告：關",
+  "brwAddBookmark": "新增書籤",
+  "brwReloadPage": "重新整理頁面",
+  "brwBackToHome": "回到首頁",
+  "brwAddressBarHint": "輸入網址或搜尋關鍵字",
+  "brwUnbookmarkTooltip": "取消收藏",
+  "brwBookmarkTooltip": "收藏書籤",
+  "brwDownloadingBannerPct": "正在下載 ({count})：{title} · {pct}%",
+  "@brwDownloadingBannerPct": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      },
+      "title": {
+        "type": "String"
+      },
+      "pct": {
+        "type": "String"
+      }
+    }
+  },
+  "brwDownloadingBannerSize": "正在下載 ({count})：{title} · {size}",
+  "@brwDownloadingBannerSize": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      },
+      "title": {
+        "type": "String"
+      },
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "brwView": "查看",
+  "brwPageLoadFailed": "頁面載入失敗：{desc} ({type})",
+  "@brwPageLoadFailed": {
+    "placeholders": {
+      "desc": {
+        "type": "String"
+      },
+      "type": {
+        "type": "String"
+      }
+    }
+  },
+  "brwReturnHome": "返回首頁",
+  "brwFoundVideosCount": "發現 {count} 部影片",
+  "@brwFoundVideosCount": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "brwSniffedVideosCount": "嗅探到 {count} 部影片",
+  "@brwSniffedVideosCount": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "brwProbingDurationSize": "偵測時長與大小…",
+  "brwNoSniffedVideos": "暫未嗅探到可下載的影片資源",
+  "brwRenameFileTooltip": "修改檔案名稱",
+  "brwProbing": "偵測中…",
+  "brwVariantHighest": "{label} (最高畫質)",
+  "@brwVariantHighest": {
+    "placeholders": {
+      "label": {
+        "type": "String"
+      }
+    }
+  },
+  "brwPlay": "播放",
+  "brwDownload": "下載",
+  "brwCustomFileNameTitle": "自訂檔案名稱",
+  "brwDownloadFileNameLabel": "下載檔案名稱（不含副檔名）",
+  "brwSelectedFileEmpty": "所選檔案內容為空",
+  "brwScriptImported": "已匯入指令碼：{name}",
+  "@brwScriptImported": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "brwImportFailed": "匯入失敗：{error}",
+  "@brwImportFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "brwUserscriptSheetTitle": "Via / 使用者指令碼管理 ({count})",
+  "@brwUserscriptSheetTitle": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "brwErudaTitle": "頁面偵錯器（Eruda）",
+  "brwErudaSubtitle": "CDN 按需載入（0 體積增量），開啟後顯示懸浮偵錯球",
+  "brwRun": "執行",
+  "brwPasteUserscriptLabel": "貼上 JS 使用者指令碼（支援 // ==UserScript==）",
+  "brwImportFile": "匯入檔案",
+  "brwAddScript": "新增指令碼",
+  "brwConsoleLogsTitle": "主控台日誌 ({count})",
+  "@brwConsoleLogsTitle": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "brwConsoleLogsEmpty": "尚無日誌（網頁 console 輸出和指令碼錯誤會顯示在這裡）",
+  "brwEditScriptTitle": "編輯指令碼",
+  "brwScriptNameLabel": "指令碼名稱",
+  "brwScriptMatchesLabel": "符合規則（逗號分隔，如 *://*/*）",
+  "brwScriptCodeLabel": "JS 程式碼",
+  "brwNameLabel": "名稱",
+  "brwFolderInputLabel": "分組（留空為未分組，或輸入新分組名）",
+  "brwMoveBookmarkFolderTitle": "移動書籤分組",
+  "brwFolderNameInputLabel": "分組名稱（留空為未分組）",
+  "brwOpenWindowTitle": "開啟視窗",
+  "brwCloseWindowTooltip": "關閉視窗",
+  "feedModeSequential": "順序播放",
+  "feedModeListLoop": "清單循環",
+  "feedModeSingleLoop": "單片循環",
+  "feedModeShuffleNoRepeat": "無重複隨機",
+  "feedModeSmartRecommend": "智慧推薦",
+  "feedModeUnwatchedRecommend": "未看推薦",
+  "feedDefaultLocalSourceName": "本機媒體庫 (預設)",
+  "feedAiNotConfiguredTitle": "尚未設定 AI",
+  "feedAiNotConfiguredContent": "尚未設定 AI，請先前往設定進行配置",
+  "feedAiGoToSettingsBtn": "去設定",
+  "feedIntroTitle": "刷片小提示",
+  "feedIntroContent": "· 長按螢幕可隨時設定「刷片內容來源」（支援精確至本機或 NAS 資料夾）、倍速、影片詳情、亮度與 200% 音量增益。\n· 按住加速並下滑至底部鎖區可鎖定/解鎖倍速。",
+  "feedIntroDontShowAgain": "不再提示",
+  "feedIntroConfirm": "確認",
+  "feedLocalCacheDeleted": "已刪除本機快取",
+  "feedLocalCacheStarted": "已開始背景快取至本機",
+  "feedAlreadyDownloadedPermanent": "該影片已永久下載至本機",
+  "feedPromotingCacheToDownload": "正在將本機快取轉存為永久下載…",
+  "feedPromotedToDestination": "已轉存至 {dest}",
+  "@feedPromotedToDestination": {
+    "placeholders": {
+      "dest": {
+        "type": "String"
+      }
+    }
+  },
+  "feedPromoteFailedRetry": "轉存失敗，請重試",
+  "feedPermanentDownloadStarted": "已開始永久下載至 {dest}",
+  "@feedPermanentDownloadStarted": {
+    "placeholders": {
+      "dest": {
+        "type": "String"
+      }
+    }
+  },
+  "feedResumedAtPosition": "已為您定位至 {time}",
+  "@feedResumedAtPosition": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "feedProSmartRecommendTitle": "AI 智慧推薦串流",
+  "feedProSmartRecommendDesc": "AI 智慧推薦串流將在 Pro 版本中開放。目前順序、清單循環、單片循環與無重複隨機播放皆免費可用。",
+  "feedProAiEnrichTitle": "AI 識片與自動標籤",
+  "feedProAiEnrichDesc": "多模態 AI 關鍵影格識片與自動標籤將在 Pro 版本中開放。手動標籤與本機 .nfo 解析皆維持免費使用。",
+  "feedCastSystemHint": "請在系統設定中開啟「無線投影 / 螢幕鏡像輸出」進行投放",
+  "feedAiEnriching": "正在辨識並產生標籤…",
+  "feedAiEnrichSuccess": "{source}完成：已產生 {count} 個標籤",
+  "@feedAiEnrichSuccess": {
+    "placeholders": {
+      "source": {
+        "type": "String"
+      },
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "feedAiEnrichFailed": "識片/刮削失敗：{error}",
+  "@feedAiEnrichFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "feedDeletePermanentTitle": "確認徹底實體刪除？",
+  "feedDeletePermanentContent": "將永久刪除「{title}」，SMB 遠端刪除不會進入資源回收筒，操作無法復原。",
+  "@feedDeletePermanentContent": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "feedDeletePermanentConfirmBtn": "徹底刪除",
+  "feedDeleteMissingCleaned": "檔案已不存在，已清理殘留記錄：{title}",
+  "@feedDeleteMissingCleaned": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "feedDeleteMissingOrNoPerm": "刪除失敗：檔案不存在或沒有權限",
+  "feedDeletePermanentDone": "已徹底刪除：{title}",
+  "@feedDeletePermanentDone": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "feedDeleteFailed": "刪除失敗：{error}",
+  "@feedDeleteFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "feedTrashCanceled": "已取消清理，影片未被移動",
+  "feedTrashFailed": "清理失敗：{error}",
+  "@feedTrashFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "feedMovedToTrash": "已移至回收桶：{title}",
+  "@feedMovedToTrash": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "feedUndoTrashFailed": "復原失敗：{error}",
+  "@feedUndoTrashFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "feedUnfavoritedToast": "已取消收藏",
+  "feedNetworkSlowWithSpeed": "網路較慢 · 建議約 {speed}，可長按快取",
+  "@feedNetworkSlowWithSpeed": {
+    "placeholders": {
+      "speed": {
+        "type": "String"
+      }
+    }
+  },
+  "feedNetworkSlowGeneric": "網路較慢 · 建議切換穩定網路或長按快取",
+  "feedVideoLoadFailed": "影片載入失敗",
+  "feedVideoLoadFailedDetail": "影片載入失敗：{error}",
+  "@feedVideoLoadFailedDetail": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "feedNetworkPlayFailed": "目前無法播放網路影片，請檢查網路或確認伺服器在線後再試",
+  "feedReloadVideo": "重新載入",
+  "feedUnlockScreenTooltip": "解鎖螢幕",
+  "feedLockScreenTooltip": "鎖定螢幕",
+  "feedSpeedLabel": "倍速",
+  "feedAiRecommendBadge": "AI 推薦 · {reason}",
+  "@feedAiRecommendBadge": {
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "feedNoPlayableVideo": "暫無可播放影片",
+  "feedSourceSummaryAll": "全部影片（本機 + 網路）",
+  "feedSourceSummaryCustomEmpty": "自訂（未勾選）",
+  "feedSourceSummaryCustomSourcesFolders": "自訂（{sources} 來源 · {folders} 資料夾）",
+  "@feedSourceSummaryCustomSourcesFolders": {
+    "placeholders": {
+      "sources": {
+        "type": "String"
+      },
+      "folders": {
+        "type": "String"
+      }
+    }
+  },
+  "feedSourceSummaryCustomSelectedCount": "自訂（已選 {count} 來源）",
+  "@feedSourceSummaryCustomSelectedCount": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "feedSourceSummaryCustomNames": "自訂：{names}",
+  "@feedSourceSummaryCustomNames": {
+    "placeholders": {
+      "names": {
+        "type": "String"
+      }
+    }
+  },
+  "feedSourceSummaryCustomNamesMore": "自訂：{names} 等 {count} 來源",
+  "@feedSourceSummaryCustomNamesMore": {
+    "placeholders": {
+      "names": {
+        "type": "String"
+      },
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "feedSourceListSeparator": "、",
+  "feedFolderRootName": "（根目錄）",
+  "feedSourceSheetTitle": "刷片內容來源",
+  "feedSourcePickHeader": "選擇資料來源與資料夾（{selected}/{total}）",
+  "@feedSourcePickHeader": {
+    "placeholders": {
+      "selected": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "feedSourceDeselectAll": "全不選",
+  "feedSourceNoConfigured": "尚無已設定的資料來源，請先前往「資源庫」掃描本機或新增網路來源。",
+  "feedSourceAllFoldersSubtitle": "{type} · 全部資料夾",
+  "@feedSourceAllFoldersSubtitle": {
+    "placeholders": {
+      "type": {
+        "type": "String"
+      }
+    }
+  },
+  "feedSourceLimitedFoldersSubtitle": "{type} · 已限定 {count} 個資料夾",
+  "@feedSourceLimitedFoldersSubtitle": {
+    "placeholders": {
+      "type": {
+        "type": "String"
+      },
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "feedSourceCollapseFoldersTooltip": "收合資料夾",
+  "feedSourceExpandFoldersTooltip": "依樹狀目錄多選資料夾",
+  "feedSourceCollapseAll": "全部收合",
+  "feedSourceExpandAll": "全部展開",
+  "feedSourceRestoreAllFolders": "恢復全部資料夾",
+  "feedOptFavoriteTapToCancel": "點選取消",
+  "feedOptNotFavorited": "未收藏",
+  "feedOptAiEnrichTitle": "AI 識片 / 刮削標籤",
+  "feedOptCachedDeleteTitle": "已快取至本機 · 刪除快取",
+  "feedOptCacheToLocalTitle": "快取至本機",
+  "feedOptCachedBadge": "已快取",
+  "feedOptTempCleanableBadge": "暫存可清理",
+  "feedOptDownloadedTitle": "已永久下載至相簿",
+  "feedOptDownloadingTitle": "正在永久下載至相簿…",
+  "feedOptPromoteCacheTitle": "將快取轉存為永久下載",
+  "feedOptDownloadPermanentTitle": "下載至相簿（永久保存）",
+  "feedOptDownloadedBadge": "已下載",
+  "feedOptDownloadingBadge": "下載中",
+  "feedOptQuickPromoteBadge": "秒轉存",
+  "feedOptExemptCleanBadge": "不受清理",
+  "feedOptVideoDetailsTitle": "影片詳情",
+  "feedOptVideoDetailsTrailing": "編碼 / 解析度 / 位元率",
+  "feedOptBrightnessTitle": "提高亮度",
+  "feedOptResetDefault": "恢復預設",
+  "feedOptVolumeTitle": "提高音量",
+  "feedOptVolumeBoostBadge": "{percent}%（增益）",
+  "@feedOptVolumeBoostBadge": {
+    "placeholders": {
+      "percent": {
+        "type": "String"
+      }
+    }
+  },
+  "feedOptVolumeBoostLabel": "{percent}% 增益",
+  "@feedOptVolumeBoostLabel": {
+    "placeholders": {
+      "percent": {
+        "type": "String"
+      }
+    }
+  },
+  "feedOptVideoFitTitle": "畫面比例",
+  "feedOptVideoZoomTitle": "畫面縮放",
+  "feedOptPlaybackOrderTitle": "播放順序",
+  "feedOptCastTitle": "投影",
+  "feedOptCastTrailing": "無線投影設定",
+  "feedOptAudioOnlyTitle": "聽影片",
+  "feedOptAudioOnlyOnTrailing": "已開啟（點選關閉）",
+  "feedOptAudioOnlyOffTrailing": "省電熄屏/背景聽音",
+  "feedOptClearScreenTitle": "清屏播放",
+  "feedOptRotateScreenTitle": "旋轉螢幕",
+  "feedOptClearScreenOffTrailing": "隱藏按鈕與文字",
+  "feedDetailsSourceLocal": "本機媒體庫",
+  "feedDetailsSourceSmb": "SMB 區域網路共用",
+  "feedDetailsSourceWebdav": "WebDAV 遠端庫",
+  "feedDetailsSourceNfs": "NFS 區域網路共用",
+  "feedDetailsSourceRemoteFeed": "網路訂閱 / 嗅探串流",
+  "feedDetailsSourceScript": "擴充來源",
+  "feedDetailsVideoBitrate": "影片 {rate}",
+  "@feedDetailsVideoBitrate": {
+    "placeholders": {
+      "rate": {
+        "type": "String"
+      }
+    }
+  },
+  "feedDetailsAudioBitrate": "音訊 {rate}",
+  "@feedDetailsAudioBitrate": {
+    "placeholders": {
+      "rate": {
+        "type": "String"
+      }
+    }
+  },
+  "feedDetailsFieldTitle": "標題",
+  "feedDetailsFieldContainer": "封裝格式",
+  "feedDetailsFieldVideoCodec": "影片編碼",
+  "feedDetailsFieldAudioCodec": "音訊編碼",
+  "feedDetailsFieldResolution": "解析度",
+  "feedDetailsFieldFps": "影格率",
+  "feedDetailsFieldBitrate": "位元率",
+  "feedDetailsFieldDuration": "時長",
+  "feedDetailsFieldSize": "檔案大小",
+  "feedDetailsFieldSource": "來源",
+  "feedDetailsFieldPath": "路徑 / 位址",
+  "feedSpeedPickerTitle": "播放倍速",
+  "feedSpeedNormal1x": "1.0x 正常",
+  "feedZoomRestoredToast": "恢復畫面",
+  "feedZoomPercentToast": "畫面 {pct}%",
+  "@feedZoomPercentToast": {
+    "placeholders": {
+      "pct": {
+        "type": "String"
+      }
+    }
+  },
+  "feedSpeedRestored1xToast": "已恢復 1 倍速",
+  "feedSpeedLocked2xToast": "已鎖定 2 倍速",
+  "feedSpeedSwitchedToast": "已切換為 {speed}",
+  "@feedSpeedSwitchedToast": {
+    "placeholders": {
+      "speed": {
+        "type": "String"
+      }
+    }
+  },
+  "feedZoomResetButton": "還原",
+  "feedDeleteReleaseConfirm": "放開刪除",
+  "feedDeleteSlideInHint": "滑入刪除",
+  "feedSpeedReleaseRestore1x": "放開恢復 1 倍速",
+  "feedSpeedReleaseLock2x": "放開鎖定 2 倍速",
+  "feedSpeedSlideDownLock2x": "下滑至此處鎖定 2 倍速",
+  "feedSpeedSlideSelectHint": "上下滑選檔 · 放開生效 {speed}",
+  "@feedSpeedSlideSelectHint": {
+    "placeholders": {
+      "speed": {
+        "type": "String"
+      }
+    }
+  },
+  "setFavIconTitle": "收藏圖示樣式",
+  "setFavIconBuiltinSection": "內建柔和圖示",
+  "setFavIconCustomSection": "自訂匯入圖示",
+  "setFavIconCustomFeatureName": "自訂收藏圖示",
+  "setFavIconCustomProDesc": "匯入本機圖片作為收藏圖示將在 Pro 版本中開放。內建多種精緻圖示樣式皆可免費使用。",
+  "setFavIconWebUnsupported": "Web 預覽暫不支援本機圖片匯入",
+  "setFavIconPickerTitle": "選擇自訂收藏圖示",
+  "setFavIconImportedSnack": "已匯入並套用自訂收藏圖示",
+  "setFavIconImportRowTitle": "從相簿匯入圖示（PNG / JPG）",
+  "setFavIconImportSelectedSub": "已匯入自訂圖示，點選可重新選擇",
+  "setFavIconImportEmptySub": "推薦使用透明背景 PNG 圖示",
+  "setFavIconClearRestore": "清除自訂圖示並恢復預設",
+  "setFavIconDisplayModeSection": "顯示模式",
+  "setFavIconHiddenSub": "不在播放介面顯示收藏圖示，長按選單顯示收藏狀態，直向雙擊切換並彈出文字提示",
+  "setGestureTitle": "手勢設定",
+  "setGesturePortraitSection": "直向刷片模式",
+  "setGestureLandscapeSection": "全螢幕橫向模式",
+  "setGestureVerticalSection": "垂直滑動調整（左 1/4 · 右 1/4）",
+  "setGestureLeftBrightnessTitle": "左邊垂直滑動調整亮度",
+  "setGestureLeftBrightnessSub": "螢幕左側 1/4 上下滑調整亮度（5%~100%）",
+  "setGestureRightVolumeTitle": "右邊垂直滑動調整音量",
+  "setGestureRightVolumeSub": "螢幕右側 1/4 上下滑調整音量（0%~200%）",
+  "setGestureEdgeSection": "長按側邊功能（經典模式 · 左 1/4 / 右 1/4）",
+  "setGestureLeftEdgeTitle": "左側邊緣長按",
+  "setGestureLeftEdgeSheetTitle": "左側邊緣長按功能",
+  "setGestureRightEdgeTitle": "右側邊緣長按",
+  "setGestureRightEdgeSheetTitle": "右側邊緣長按功能",
+  "setGestureQuickBothVariable": "兩側多檔倍速",
+  "setGestureQuickBothFixed2x": "兩側固定 2x",
+  "setGestureSpeedBarSection": "長按側邊倍速條樣式",
+  "setGestureClassicTitle": "經典刷片手勢",
+  "setGestureClassicSub": "單擊暫停/播放 · 雙擊收藏 · 長按開啟播放選單",
+  "setGestureDouyinTitle": "抖音精選模式",
+  "setGestureDouyinSub": "單擊顯隱進度條與標題 · 雙擊暫停/播放 · 長按倍速播放",
+  "setVideoFitTitle": "畫面比例與鋪滿",
+  "setVideoFitLandscapeSection": "全螢幕橫向模式（預設推薦：鋪滿全螢幕）",
+  "setVideoFitPortraitSection": "直向刷片模式（預設推薦：適應畫面）",
+  "setVideoFitContainTitle": "適應畫面（原始比例）",
+  "setVideoFitContainSub": "完整保留畫面內容，比例不符時可能留黑邊",
+  "setVideoFitCoverTitle": "鋪滿全螢幕（等比裁切）",
+  "setVideoFitCoverSub": "等比放大填滿螢幕消除黑邊，邊緣會輕微裁切",
+  "setVideoFitFillTitle": "拉伸鋪滿（強制填滿）",
+  "setVideoFitFillSub": "畫面無裁切鋪滿螢幕，比例不同時可能輕微變形",
+  "setNetFeedTitle": "網路訂閱與 WebDAV 設定",
+  "setNetFeedSavedSnack": "網路訂閱與 WebDAV 設定已儲存",
+  "setNetFeedIntro": "為 M3U/JSON 訂閱源與遠端串流媒體設定全域預設請求標頭與重新整理原則。單一來源可獨立覆寫這些參數。",
+  "setNetFeedUaLabel": "預設 User-Agent（可選）",
+  "setNetFeedRefererLabel": "預設 Referer（防盜連，可選）",
+  "setNetFeedRefreshTitle": "訂閱自動重新整理週期",
+  "setNetFeedRefreshSub": "每 {hours} 小時檢查更新",
+  "@setNetFeedRefreshSub": {
+    "placeholders": {
+      "hours": {
+        "type": "String"
+      }
+    }
+  },
+  "setNetFeedHoursUnit": "{hours} 小時",
+  "@setNetFeedHoursUnit": {
+    "placeholders": {
+      "hours": {
+        "type": "String"
+      }
+    }
+  },
+  "setNetFeedDaysUnit": "{days} 天",
+  "@setNetFeedDaysUnit": {
+    "placeholders": {
+      "days": {
+        "type": "String"
+      }
+    }
+  },
+  "setNetCacheTitle": "網路快取設定",
+  "setNetCacheThumbClearedSnack": "已清空影片封面快取",
+  "setNetCacheClearedSnack": "已清空網路影片快取",
+  "setNetCacheStrategySheetTitle": "網路影片快取原則",
+  "setNetCacheThumbPolicySheetTitle": "網路影片封面擷取原則",
+  "setNetCacheRetentionSheetTitle": "網路快取保留時間",
+  "setNetCacheThumbCapSheetTitle": "封面快取上限",
+  "setNetCacheRemoteFolderUpdatedSnack": "已更新預覽圖子目錄，重新掃描網路庫後生效",
+  "setNetCacheMaxSizeSheetTitle": "網路快取容量上限",
+  "setNetCacheIosLocTitle": "iOS 下載儲存位置",
+  "setNetCacheStorageSection": "儲存佔用與清理",
+  "setNetCacheUsageTitle": "網路影片快取佔用",
+  "setNetCacheUsageSub": "已佔用 {size}（{count} 部影片）· 上限 {cap}",
+  "@setNetCacheUsageSub": {
+    "placeholders": {
+      "size": {
+        "type": "String"
+      },
+      "count": {
+        "type": "String"
+      },
+      "cap": {
+        "type": "String"
+      }
+    }
+  },
+  "setNetCacheTasksTitle": "快取任務與進度",
+  "setNetCacheTasksActive": "{count} 個進行中",
+  "@setNetCacheTasksActive": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "setNetCacheTasksViewList": "查看清單",
+  "setNetCachePolicySection": "自動快取原則與保留規則",
+  "setNetCacheStrategyTitle": "快取觸發原則",
+  "setNetCacheRetentionTitle": "快取保留時間",
+  "setNetCacheMaxSizeTitle": "快取容量上限",
+  "setNetCacheThumbPolicyTitle": "網路影片封面擷取",
+  "setNetCacheSidecarTitle": "優先讀取 NAS 現成預覽圖",
+  "setNetCacheSidecarSub": "掃描時自動符合同目錄及預覽子目錄的同名圖片，未命中時依上方原則處理",
+  "setNetCacheRemoteFolderTitle": "預覽圖子目錄名",
+  "setNetCacheThumbCurrentSize": "目前已佔 {size}",
+  "@setNetCacheThumbCurrentSize": {
+    "placeholders": {
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "setNetCacheRemoteFolderDesc": "多個目錄名用逗號分隔。掃描影片目錄時，會優先符合同目錄及這些子目錄中的同名 JPG/PNG/WebP 預覽圖。",
+  "setNetCacheRestoreDefault": "恢復預設",
+  "setPlaybackTitle": "播放與顯示設定",
+  "setPlaybackImmersiveSection": "沉浸式全螢幕觀看",
+  "setPlaybackImmersiveTitle": "沉浸式全螢幕觀看（隱藏狀態列）",
+  "setPlaybackImmersiveSub": "刷片、資源庫與瀏覽器播放影片時自動隱藏頂部狀態列（時間、電量等），從頂部邊緣下滑可暫時查看",
+  "setPlaybackAutoClearSection": "直向自動清屏（經典刷片模式）",
+  "setPlaybackAutoClearDesc": "經典模式下播放影片無操作達到設定時長後自動隱藏浮層與底部列，輕點螢幕可喚醒。",
+  "setPlaybackAutoClearCustomChip": "定時自動隱藏",
+  "setPlaybackAutoClearDelayLabel": "自動清屏延遲",
+  "setPlaybackAutoClearDelayHint": "例如：3",
+  "setPlaybackSecondsSuffix": "秒",
+  "setPlaybackAutoClearDelayHelper": "範圍 1 ~ 600 秒（預設 3 秒）",
+  "setPlaybackHideBottomBarTitle": "刷片時隱藏底部導覽列",
+  "setPlaybackHideBottomBarSub": "進入刷片頁即隱藏底部 4 個分頁，切影片不閃動",
+  "setPlaybackBottomBarWakeLabel": "底列喚起方式",
+  "setPlaybackWakeBackOnly": "僅返回鍵喚起",
+  "setPlaybackWakeTapOrBack": "輕點螢幕 / 返回鍵",
+  "setPlaybackWakeBackOnlyDesc": "輕點暫停/播放不彈出底列，僅按返回鍵時顯示底部 4 個分頁。",
+  "setPlaybackWakeTapOrBackDesc": "輕點暫停/喚出控制項或按返回鍵時顯示底部 4 個分頁。",
+  "setPlaybackAutoResumeSection": "自動續播（記住上次進度）",
+  "setPlaybackAutoResumeTitle": "開啟自動續播",
+  "setPlaybackAutoResumeSub": "再次開啟影片時自動跳至上次播放進度",
+  "setPlaybackResumeMinLabel": "觸發續播的最小時長",
+  "setPlaybackMinutesSuffix": "分鐘",
+  "setPlaybackResumeMinHelper": "填 0 表示不限時長（預設 ≥ 3 分鐘，避免短影片誤跳）",
+  "setPlaybackResumeToastTitle": "續播時右側輕提示",
+  "setPlaybackResumeToastSub": "跳轉後在右下角顯示簡短的「已為您定位至 XX:XX」提示",
+  "setPlaybackResumeSafeRule": "安全規則：僅在上次已播 ≥ 10 秒，且剩餘 ≥ 15 秒（進度 < 95%）時觸發續播。",
+  "setPlaybackInfoSection": "畫面資訊提示",
+  "setPlaybackResBadgeTitle": "開播解析度提示",
+  "setPlaybackResBadgeSub": "影片開播或切換時，在頂部顯示解析度（如 1920 x 1080），3 秒後自動消失",
+  "setPlaybackZoomResetTitle": "顯示縮放還原按鈕",
+  "setPlaybackZoomResetSub": "雙指放大畫面後顯示「還原」按鈕；關閉後仍可透過雙指輕點還原",
+  "setPlaybackVisualSection": "畫面與圖示",
+  "setPlaybackVideoFitSub": "直向 {portrait} · 全螢幕 {landscape}",
+  "@setPlaybackVideoFitSub": {
+    "placeholders": {
+      "portrait": {
+        "type": "String"
+      },
+      "landscape": {
+        "type": "String"
+      }
+    }
+  },
+  "setUpdateCopiedUrlSnack": "已複製下載連結，請在瀏覽器中開啟",
+  "setUpdateAvailableTitle": "發現新版本 {tag}",
+  "@setUpdateAvailableTitle": {
+    "placeholders": {
+      "tag": {
+        "type": "String"
+      }
+    }
+  },
+  "setUpdateCurrentVersion": "目前版本：{version}{sizeSuffix}",
+  "@setUpdateCurrentVersion": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      },
+      "sizeSuffix": {
+        "type": "String"
+      }
+    }
+  },
+  "setUpdateDefaultNotes": "新版本已發布，直接覆蓋安裝即可保留現有媒體庫、標籤與書籤資料。",
+  "setUpdateIgnoreBtn": "忽略此版本",
+  "setUpdateLaterBtn": "稍後",
+  "setUpdateNowBtn": "立即更新",
+  "setUpdateCheckFailedTitle": "檢查更新失敗",
+  "setUpdateCheckFailedBody": "{message}\n\n你可以稍後重試，或直接開啟國內下載頁（蒲公英）/ GitHub Releases 下載安裝包，也可以在 QQ 群檔案取得。",
+  "@setUpdateCheckFailedBody": {
+    "placeholders": {
+      "message": {
+        "type": "String"
+      }
+    }
+  },
+  "setUpdateGithubDlBtn": "GitHub 下載",
+  "setUpdateMirrorDlBtn": "鏡像下載頁",
+  "setUpdateInstallLaunchFailed": "未能自動喚起系統安裝器，請改用瀏覽器下載安裝。",
+  "setUpdateDownloadingPct": "下載中…",
+  "setUpdateDownloadingTitle": "正在下載 {tag}",
+  "@setUpdateDownloadingTitle": {
+    "placeholders": {
+      "tag": {
+        "type": "String"
+      }
+    }
+  },
+  "setUpdateNeedsPermTitle": "需要安裝權限",
+  "setUpdateDlFailedTitle": "更新下載失敗",
+  "setUpdateNeedsPermBody": "安裝包已下載完成。\n\n請在系統設定中開啟「允許 AIxPlayer 安裝未知應用程式」，返回後點選「重試安裝」即可直接覆蓋升級。",
+  "setUpdateDlFailedBody": "{error}\n\n你也可以改用瀏覽器開啟下載頁。",
+  "@setUpdateDlFailedBody": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "setUpdateNetworkErrorFallback": "網路異常",
+  "setUpdateRetryInstallBtn": "重試安裝",
+  "setStatsTitle": "觀影偏好與統計報告",
+  "setStatsPeriodDay": "日",
+  "setStatsPeriodWeek": "週",
+  "setStatsPeriodMonth": "月",
+  "setStatsPeriodYear": "年",
+  "setStatsPeriodCustom": "自訂",
+  "setStatsWindowAll": "全部歷史累計",
+  "setStatsWindowYear": "{year} 年",
+  "@setStatsWindowYear": {
+    "placeholders": {
+      "year": {
+        "type": "String"
+      }
+    }
+  },
+  "setStatsWindowCustom": "自訂時間段",
+  "setStatsAdvFilterTitle": "進階時間篩選",
+  "setStatsQuickRanges": "快捷時間段",
+  "setStatsYesterday": "昨天",
+  "setStatsLast7Days": "近 7 天",
+  "setStatsLast30Days": "近 30 天",
+  "setStatsLastMonth": "上個月",
+  "setStatsLastYear": "去年",
+  "setStatsDatePickerHelp": "選擇任意幾天 / 幾週 / 幾個月",
+  "setStatsCustomRangeBtn": "自訂日期範圍（可跨日 / 週 / 月）",
+  "setStatsDurZeroMin": "0 分鐘",
+  "setStatsDurMin": "{mins} 分鐘",
+  "@setStatsDurMin": {
+    "placeholders": {
+      "mins": {
+        "type": "String"
+      }
+    }
+  },
+  "setStatsDurHours": "{hours} 小時",
+  "@setStatsDurHours": {
+    "placeholders": {
+      "hours": {
+        "type": "String"
+      }
+    }
+  },
+  "setStatsDurHoursMin": "{hours} 小時 {mins} 分",
+  "@setStatsDurHoursMin": {
+    "placeholders": {
+      "hours": {
+        "type": "String"
+      },
+      "mins": {
+        "type": "String"
+      }
+    }
+  },
+  "setStatsAdvFilterTooltip": "進階篩選（自訂日期範圍）",
+  "setStatsPeriodHint": "依影片最近觀看時間歸入對應週期 · 點選日期可進階篩選",
+  "setStatsHeroAllLabel": "估算累計觀影時長",
+  "setStatsHeroPeriodLabel": "{period}內估算觀影時長",
+  "@setStatsHeroPeriodLabel": {
+    "placeholders": {
+      "period": {
+        "type": "String"
+      }
+    }
+  },
+  "setStatsMetricPlays": "累計播放",
+  "setStatsMetricPlaysVal": "{count} 次",
+  "@setStatsMetricPlaysVal": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "setStatsMetricCompletion": "平均完播",
+  "setStatsMetricFavRatio": "收藏佔比",
+  "setStatsRankTitle": "影片播放排行（點選直接播放）",
+  "setStatsRankRewatched": "最常重溫",
+  "setStatsRankLongest": "耗時最長",
+  "setStatsRankRecent": "近期觀看",
+  "setStatsRankEmptyAll": "尚無觀影記錄，去刷幾部影片後再來看看吧",
+  "setStatsRankEmptyPeriod": "{period}內尚無觀影記錄",
+  "@setStatsRankEmptyPeriod": {
+    "placeholders": {
+      "period": {
+        "type": "String"
+      }
+    }
+  },
+  "setStatsRankPlayerTitle": "觀影排行",
+  "setStatsLibraryTitle": "片庫組成與容量",
+  "setStatsNetworkLibLabel": "網路庫 (NAS)",
+  "setStatsStorageVal": "{count} 部 · {size}",
+  "@setStatsStorageVal": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      },
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "setStatsCatRankTitle": "偏好分類排行",
+  "setStatsCatRankSub": "綜合播放次數、完播率與收藏權重計算",
+  "setStatsCatRankEmpty": "尚無足夠觀影與分類資料",
+  "setStatsCatMatchPct": "{pct}% 符合",
+  "@setStatsCatMatchPct": {
+    "placeholders": {
+      "pct": {
+        "type": "String"
+      }
+    }
+  },
+  "setStatsTagRankTitle": "高頻偏好標籤 Top 8",
+  "setStatsTagRankEmpty": "尚無標籤觀影記錄",
+  "setStatsTagCount": "#{tag} ({count} 部)",
+  "@setStatsTagCount": {
+    "placeholders": {
+      "tag": {
+        "type": "String"
+      },
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "setStatsUngrouped": "未分組",
+  "setStatsRowMeta": "播放 {plays} 次 · 耗時 {watch} · 完播 {completion}% · {size}",
+  "@setStatsRowMeta": {
+    "placeholders": {
+      "plays": {
+        "type": "String"
+      },
+      "watch": {
+        "type": "String"
+      },
+      "completion": {
+        "type": "String"
+      },
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "setPinSaveFailedSnack": "PIN 碼儲存失敗，請檢查系統安全儲存權限",
+  "setPinSavedSnack": "已加密儲存 PIN 碼並開啟應用程式鎖",
+  "setLlmTestingStatus": "正在測試介面連通性…",
+  "setUpdateUpToDateSnack": "已是最新版本（{version}）",
+  "@setUpdateUpToDateSnack": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "setUpdateNetworkRetryFallback": "網路異常，請稍後重試",
+  "setLangSectionTop20": "常用語言（前 20 · 精校）",
+  "setLangSectionExtended": "更多語言（擴充支援）",
+  "setGestureShortClassic": "經典刷片",
+  "setGestureShortDouyin": "抖音精選",
+  "setStartupTabTitle": "預設啟動頁面",
+  "setStartupTabSub": "下次啟動 App 時預設開啟：{tab}",
+  "@setStartupTabSub": {
+    "placeholders": {
+      "tab": {
+        "type": "String"
+      }
+    }
+  },
+  "setFeedSourceAllSummary": "全部影片（本機 + 網路）",
+  "setFeedSourceCustomEmpty": "自訂（未勾選）",
+  "setFeedSourceCustomFolders": "自訂（{sources} 來源 · {folders} 資料夾）",
+  "@setFeedSourceCustomFolders": {
+    "placeholders": {
+      "sources": {
+        "type": "String"
+      },
+      "folders": {
+        "type": "String"
+      }
+    }
+  },
+  "setFeedSourceCustomCount": "自訂（已選 {sources} 來源）",
+  "@setFeedSourceCustomCount": {
+    "placeholders": {
+      "sources": {
+        "type": "String"
+      }
+    }
+  },
+  "setFeedSourceCustomNames": "自訂：{names}",
+  "@setFeedSourceCustomNames": {
+    "placeholders": {
+      "names": {
+        "type": "String"
+      }
+    }
+  },
+  "setFeedSourceCustomNamesMore": "自訂：{names} 等 {count} 來源",
+  "@setFeedSourceCustomNamesMore": {
+    "placeholders": {
+      "names": {
+        "type": "String"
+      },
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "setAiHelpTitle": "支援的協定與模型說明",
+  "setAiHelpS1Title": "1. 介面協定",
+  "setAiHelpS1Body": "使用標準 OpenAI 相容 Chat Completions 協定：\n• 測試連通性：GET <Base URL>/models\n• 識片/搜片/推薦：POST <Base URL>/chat/completions\n• 驗證方式：Authorization: Bearer <API Key>（本機服務可留空）",
+  "setAiHelpS2Title": "2. 模型要求（重要）",
+  "setAiHelpS2Body": "AI 識片透過 image_url（data:image/jpeg;base64,...）提交關鍵影格，因此必須填寫支援圖片辨識（Vision / 多模態）的模型；純文字模型僅可用於語意搜片與推薦，無法辨識影片畫面。",
+  "setAiHelpS3Title": "3. 常見 Base URL 範例",
+  "setAiHelpS3Body": "• Ollama（本機/區域網路）：http://192.168.1.100:11434/v1\n  常用視覺模型：qwen2.5-vl:7b、gemma3\n• LM Studio：http://192.168.1.100:1234/v1\n• Google AI Studio（Gemini 相容端點）：\n  https://generativelanguage.googleapis.com/v1beta/openai\n• 其他相容服務（vLLM、OpenAI、OpenRouter、矽基流動、通義千問相容模式等）：填寫以 /v1 結尾的 Base URL、對應 API Key 及視覺模型名稱。",
+  "setAiHelpS4Title": "4. 隱私說明",
+  "setAiHelpS4Body": "僅在你主動觸發 AI 識片、搜片或推薦時，才會向你填寫的介面傳送擷取畫面或中繼資料；使用區域網路位址時資料不會上傳公網。",
+  "setThemeLockedFeatureName": "{name} 主題",
+  "@setThemeLockedFeatureName": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "setThemeLockedProDesc": "免費版內建「iOS 深色 / iOS 淺色 / 極光青」3 套基礎主題；其餘 7 套精選高顏值主題將在 Pro 版本中開放。",
+  "setSectionAdvanced": "進階功能",
+  "setAutoPlayEnterFeedTitle": "進入刷片自動播放",
+  "setAutoPlayEnterFeedSub": "關閉後進入或切回刷片頁時保持暫停，防止公共場合突然出聲",
+  "setFeedSourceTitle": "刷片內容來源",
+  "setGestureEntrySub": "直向 {portrait} · 全螢幕 {landscape}",
+  "@setGestureEntrySub": {
+    "placeholders": {
+      "portrait": {
+        "type": "String"
+      },
+      "landscape": {
+        "type": "String"
+      }
+    }
+  },
+  "setPlaybackImmersivePrefix": "沉浸全螢幕 · ",
+  "setPlaybackClearPrefix": "清屏 {label}",
+  "@setPlaybackClearPrefix": {
+    "placeholders": {
+      "label": {
+        "type": "String"
+      }
+    }
+  },
+  "setPlaybackResumeMinShort": "續播 ≥{min} 分鐘",
+  "@setPlaybackResumeMinShort": {
+    "placeholders": {
+      "min": {
+        "type": "String"
+      }
+    }
+  },
+  "setPlaybackResumeAnyShort": "續播 不限時長",
+  "setPlaybackResumeOffShort": "已關閉續播",
+  "setNetCacheEntrySub": "已佔用 {size} · {strategy} · {retention}",
+  "@setNetCacheEntrySub": {
+    "placeholders": {
+      "size": {
+        "type": "String"
+      },
+      "strategy": {
+        "type": "String"
+      },
+      "retention": {
+        "type": "String"
+      }
+    }
+  },
+  "setSectionNetworkSources": "網路來源與擴充指令碼",
+  "setNetFeedEntrySub": "M3U/JSON 預設請求標頭與每 {hours} 小時重新整理",
+  "@setNetFeedEntrySub": {
+    "placeholders": {
+      "hours": {
+        "type": "String"
+      }
+    }
+  },
+  "setSectionStats": "觀影統計與偏好",
+  "setStatsEntryTitle": "觀影偏好與時長報告",
+  "setStatsEntrySub": "查看累計觀影時長、完播率、最愛分類與高頻標籤排行",
+  "setStatsProFeatureName": "觀影偏好與時長統計報告",
+  "setStatsProDesc": "累計觀影時長、偏好排行與片庫資料分析報告將在 Pro 版本中開放。",
+  "setAiHelpEntrySub": "查看 OpenAI 相容協定、視覺模型要求與常見 Base URL 範例",
+  "setAiModelLabel": "模型名稱",
+  "setAiApiKeyLabel": "API Key（可選）",
+  "setAiTmdbKeyLabel": "TMDB API Key（可選 · 優先刮削影視海報與標籤）",
+  "setAiTmdbKeyHint": "留空則優先讀取本機 .nfo，未命中時走 AI 識片",
+  "setAiStrategyTitle": "AI 分類與標籤策略",
+  "setAiCategoryMgrTitle": "分類與標籤管理",
+  "setAiCategoryMgrSub": "{cats} 個分類 · {tags} 個 AI 可用標籤（支援批次建立）",
+  "@setAiCategoryMgrSub": {
+    "placeholders": {
+      "cats": {
+        "type": "String"
+      },
+      "tags": {
+        "type": "String"
+      }
+    }
+  },
+  "setSectionCommunityPro": "交流群與 Pro 授權",
+  "setProActivatedTileTitle": "AIxPlayer Pro · 已啟用",
+  "setProActivateTileTitle": "啟用 AIxPlayer Pro",
+  "setProActivatedTileSub": "{tier}（編號 {id}）",
+  "@setProActivatedTileSub": {
+    "placeholders": {
+      "tier": {
+        "type": "String"
+      },
+      "id": {
+        "type": "String"
+      }
+    }
+  },
+  "setProActivateTileSub": "輸入離線啟用碼（AIX-...），解鎖全部進階功能",
+  "setQqGroupTitle": "AIxPlayer 官方 QQ 群",
+  "setQqGroupSub": "群號：{group}（回報、交流、取得 Pro 啟用碼）",
+  "@setQqGroupSub": {
+    "placeholders": {
+      "group": {
+        "type": "String"
+      }
+    }
+  },
+  "setVersionLoading": "正在讀取版本資訊…",
+  "setLicenseProLabel": "Pro（{tier}）",
+  "@setLicenseProLabel": {
+    "placeholders": {
+      "tier": {
+        "type": "String"
+      }
+    }
+  },
+  "setLicenseProDebug": "Pro（開發偵錯）",
+  "setLicenseFree": "免費版",
+  "setAppVersionTitle": "軟體版本",
+  "setVersionCopiedSnack": "已複製版本與環境資訊",
+  "setCheckUpdateTitle": "檢查更新",
+  "setCheckUpdateChecking": "正在檢查最新版本…",
+  "setCheckUpdateIdle": "自動背景檢查失敗靜默，僅手動檢查提示",
+  "setPinDialogTitle": "設定應用程式隱私 PIN 碼",
+  "setPinDialogLabel": "輸入 4～6 位數字 PIN",
+  "setPinDialogMinErr": "請輸入至少 4 位數字 PIN",
+  "libSizeFilterLabel": "大小",
+  "libSizeUnlimited": "不限",
+  "libSizeFilterTitle": "篩選檔案大小",
+  "libSizeRangeInvalid": "範圍無效",
+  "libSizeMatchedCount": "命中 {matched} / {total}",
+  "@libSizeMatchedCount": {
+    "placeholders": {
+      "matched": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "libSizeQuickRanges": "快捷範圍",
+  "libSizeDragToAdjust": "拖曳調整範圍",
+  "libSizeNoLimit": "不限大小",
+  "libSizeExactInputHint": "精確輸入（留空表示不限）",
+  "libSizeMin": "最小",
+  "libSizeMax": "最大",
+  "libSizeMinGreaterThanMax": "最小值不能大於最大值",
+  "libSizeIncludeUnknown": "包含大小未知的影片",
+  "libSizeIncludeUnknownSub": "啟用大小範圍時，是否保留體積資訊為 0 的項目",
+  "libSizeApplyMatched": "套用（命中 {matched}）",
+  "@libSizeApplyMatched": {
+    "placeholders": {
+      "matched": {
+        "type": "String"
+      }
+    }
+  },
+  "libSizeApplyUnlimited": "套用（不限）",
+  "libColdExportLine": "{path}  # {size} | 播放{count}次",
+  "@libColdExportLine": {
+    "placeholders": {
+      "path": {
+        "type": "String"
+      },
+      "size": {
+        "type": "String"
+      },
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libColdExportCopied": "已複製 {count} 筆待 H.265 壓縮檔案路徑至剪貼簿",
+  "@libColdExportCopied": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libColdConfirmMoveTitle": "確認移至回收桶",
+  "libColdConfirmMoveBody": "你已勾選 {count} 部影片（共 {size}）。\n移至回收桶後仍可從待清理篩選中復原，確定執行？",
+  "@libColdConfirmMoveBody": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      },
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "libColdConfirmMoveBtn": "確認移入",
+  "libColdConfirmEmptyTitle": "確認清空回收桶",
+  "libColdConfirmEmptyBody": "清空回收桶將永久刪除其中所有影片檔案，操作無法復原！確定繼續？",
+  "libColdEmptyConfirmBtn": "永久清空",
+  "libColdSelectedSummary": "已勾選 {selected} / {total} 部（{size}）",
+  "@libColdSelectedSummary": {
+    "placeholders": {
+      "selected": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      },
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "libColdEmptyState": "暫無長期吃灰的大體積影片，硬碟很健康！",
+  "libColdItemSub": "{size} · 播放 {count} 次 · {path}",
+  "@libColdItemSub": {
+    "placeholders": {
+      "size": {
+        "type": "String"
+      },
+      "count": {
+        "type": "String"
+      },
+      "path": {
+        "type": "String"
+      }
+    }
+  },
+  "libDupNoneFound": "未發現重複影片",
+  "libDupSummary": "精確重複 {exact} 組（可省 {reclaim}）· 疑似 {suspected} 組",
+  "@libDupSummary": {
+    "placeholders": {
+      "exact": {
+        "type": "String"
+      },
+      "reclaim": {
+        "type": "String"
+      },
+      "suspected": {
+        "type": "String"
+      }
+    }
+  },
+  "libDupSelectExtras": "一鍵勾選多餘副本",
+  "libDupEmptyState": "太棒了，暫未掃描到重複影片！",
+  "libDupExactBadge": "精確重複",
+  "libDupSuspectedBadge": "疑似同片",
+  "libDupGroupMeta": "{reason} · {count} 份",
+  "@libDupGroupMeta": {
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      },
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libDupRecommendedKeep": "建議保留",
+  "libDupItemSub": "{size} · 播放{count}次 · {path}",
+  "@libDupItemSub": {
+    "placeholders": {
+      "size": {
+        "type": "String"
+      },
+      "count": {
+        "type": "String"
+      },
+      "path": {
+        "type": "String"
+      }
+    }
+  },
+  "libCleanupAssistantTitle": "硬碟瘦身助手",
+  "libColdEmptyTrashBtn": "清空回收桶",
+  "libCleanupTabCold": "冷門大檔案（{count}）",
+  "@libCleanupTabCold": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libCleanupTabDup": "重複影片（{count}）",
+  "@libCleanupTabDup": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libColdExportBtn": "匯出轉碼清單",
+  "libCleanupMoveToTrashBtn": "移至回收桶 ({count})",
+  "@libCleanupMoveToTrashBtn": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libFolderGoUp": "返回上一層",
+  "libFolderSubInfoWithSubs": "{videos} 部影片 · {subs} 個子資料夾 · {size}",
+  "@libFolderSubInfoWithSubs": {
+    "placeholders": {
+      "videos": {
+        "type": "String"
+      },
+      "subs": {
+        "type": "String"
+      },
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "libFolderSubInfo": "{videos} 部影片 · {size}",
+  "@libFolderSubInfo": {
+    "placeholders": {
+      "videos": {
+        "type": "String"
+      },
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "libFolderAppOnlyBadge": "僅本App可見",
+  "libFolderActions": "資料夾操作",
+  "libFolderOpen": "開啟資料夾",
+  "libFolderPlayAll": "播放此資料夾全部影片",
+  "libFolderUnhideMenu": "取消隱藏（恢復相簿可見）",
+  "libFolderHideMenu": "鎖定隱藏（僅本 App 可見）",
+  "libAiSearchEx1": "最近看過的收藏影片",
+  "libAiSearchEx2": "超過10分鐘的科幻或動作片",
+  "libAiSearchEx3": "NAS裡適合下飯的搞笑影片",
+  "libAiSearchEx4": "畫質高且帶海邊或旅行標籤的影片",
+  "libAiSearchFailed": "AI 搜片失敗：{error}",
+  "@libAiSearchFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "libAiSearchAllIndexed": "目前範圍影片皆已建立索引",
+  "libAiSearchBackfillDone": "已完成 {count} 部影片索引補全",
+  "@libAiSearchBackfillDone": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libAiSearchBackfillInterrupted": "補全中斷：{error}",
+  "@libAiSearchBackfillInterrupted": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "libAiSearchTitle": "AI 語意搜片",
+  "libAiSearchPlayAll": "連播 ({count})",
+  "@libAiSearchPlayAll": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libAiSearchHint": "用自然語言描述你想找的影片…",
+  "libAiSearchSubmit": "搜片",
+  "libAiSearchScopeAll": "全部片庫",
+  "libAiSearchScopeLocal": "僅本機庫",
+  "libAiSearchScopeNetwork": "僅網路庫 (NAS)",
+  "libAiSearchTryLabel": "試試這樣搜：",
+  "libAiSearchIntentLlm": "AI 語意解析 · 命中 {count} 部",
+  "@libAiSearchIntentLlm": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libAiSearchIntentOffline": "本機離線意圖解析 · 命中 {count} 部",
+  "@libAiSearchIntentOffline": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libAiSearchBackfilling": "正在靜默補全索引 ({done}/{total})…",
+  "@libAiSearchBackfilling": {
+    "placeholders": {
+      "done": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "libAiSearchUnindexedHint": "還有 {count} 部影片無簡介/標籤索引",
+  "@libAiSearchUnindexedHint": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libAiSearchBackfillBtn": "補全前10部",
+  "libAiSearchEmpty": "找不到符合的影片，可以換個描述或先補全索引",
+  "libBadgeLocal": "本機",
+  "libCachePromoteSuccess": "已轉存至 {dest}（永久保存）",
+  "@libCachePromoteSuccess": {
+    "placeholders": {
+      "dest": {
+        "type": "String"
+      }
+    }
+  },
+  "libCachePromoteFailed": "轉存失敗，快取檔案可能已失效",
+  "libCacheTasksTitle": "下載與快取任務",
+  "libCacheClearFinished": "清除已完成",
+  "libCacheTabDownloadsActive": "下載 ({total}) · {active} 進行中",
+  "@libCacheTabDownloadsActive": {
+    "placeholders": {
+      "total": {
+        "type": "String"
+      },
+      "active": {
+        "type": "String"
+      }
+    }
+  },
+  "libCacheTabDownloads": "下載 ({total})",
+  "@libCacheTabDownloads": {
+    "placeholders": {
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "libCacheTabCachesActive": "快取 ({total}) · {active} 進行中",
+  "@libCacheTabCachesActive": {
+    "placeholders": {
+      "total": {
+        "type": "String"
+      },
+      "active": {
+        "type": "String"
+      }
+    }
+  },
+  "libCacheTabCaches": "快取 ({total})",
+  "@libCacheTabCaches": {
+    "placeholders": {
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "libCountAll": "全部 ({count})",
+  "@libCountAll": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libCacheFilterActive": "進行中 ({count})",
+  "@libCacheFilterActive": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libCacheFilterCompleted": "已完成 ({count})",
+  "@libCacheFilterCompleted": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libCacheEmptyDownloadsAll": "尚無永久下載任務\n影片儲存在 Movies/AIxPlayer，不受快取自動清理影響",
+  "libCacheEmptyDownloadsActive": "目前沒有進行中的下載任務",
+  "libCacheEmptyDownloadsCompleted": "尚無已完成的下載任務",
+  "libCacheEmptyCachesAll": "尚無暫存快取任務\n播放網路影片或長按「快取至本機」後將在此顯示即時進度",
+  "libCacheEmptyCachesActive": "目前沒有進行中的快取任務",
+  "libCacheEmptyCachesCompleted": "尚無已完成的快取任務",
+  "libCacheStatusQueued": "排隊等待中…",
+  "libCacheStatusDownloadingUnknown": "已下載 {received}…",
+  "@libCacheStatusDownloadingUnknown": {
+    "placeholders": {
+      "received": {
+        "type": "String"
+      }
+    }
+  },
+  "libCacheStatusPaused": "已暫停 · {received} / {total} · {pct}%",
+  "@libCacheStatusPaused": {
+    "placeholders": {
+      "received": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      },
+      "pct": {
+        "type": "String"
+      }
+    }
+  },
+  "libCacheStatusPausedUnknown": "已暫停 · 已下載 {received}",
+  "@libCacheStatusPausedUnknown": {
+    "placeholders": {
+      "received": {
+        "type": "String"
+      }
+    }
+  },
+  "libCacheStatusCompleted": "已完成 · {received}",
+  "@libCacheStatusCompleted": {
+    "placeholders": {
+      "received": {
+        "type": "String"
+      }
+    }
+  },
+  "libCacheStatusCancelled": "已取消",
+  "libCacheStatusFailed": "失敗：{error}",
+  "@libCacheStatusFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "libCacheUnknownError": "未知錯誤",
+  "libCacheTooltipPause": "暫停下載",
+  "libCacheTooltipResume": "繼續下載",
+  "libCacheTooltipCancel": "取消下載",
+  "libCacheTooltipDeleteTask": "刪除任務",
+  "libCacheTooltipPromote": "轉為永久下載",
+  "libCacheTooltipPlayDownload": "播放下載影片",
+  "libCacheTooltipPlayCache": "播放快取影片",
+  "libTagBatchCreateCatsTitle": "批次建立分類組",
+  "libTagBatchCreateCatsSub": "支援換行、逗號或頓號分隔，一次建立多個分類組：",
+  "libTagBatchCreateCatsHint": "例如：題材, 風格, 人物\n或每行一個分類名稱",
+  "libTagCreateAction": "建立",
+  "libTagBatchCreatedCatsSnack": "已批次新增 {count} 個分類組",
+  "@libTagBatchCreatedCatsSnack": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libTagBatchAddToCatTitle": "批次新增標籤至「{category}」",
+  "@libTagBatchAddToCatTitle": {
+    "placeholders": {
+      "category": {
+        "type": "String"
+      }
+    }
+  },
+  "libTagBatchAddToCatSub": "支援逗號、頓號、#號或換行分隔，一次匯入多個標籤（原在其他分類的標籤將自動移動至本分類）：",
+  "libTagBatchAddToCatHint": "例如：動作, 科幻, 懸疑\n或 #劇情 #高畫質",
+  "libTagBatchAddedToCatSnack": "已新增 {count} 個標籤至「{category}」",
+  "@libTagBatchAddedToCatSnack": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      },
+      "category": {
+        "type": "String"
+      }
+    }
+  },
+  "libTagRenameCatTitle": "重新命名分類",
+  "libTagCatNameLabel": "分類名稱",
+  "libTagPickColorTitle": "選擇「{category}」色標",
+  "@libTagPickColorTitle": {
+    "placeholders": {
+      "category": {
+        "type": "String"
+      }
+    }
+  },
+  "libTagApplyTplTitle": "套用分類範本",
+  "libTagAiGenTplBtn": "AI 產生範本",
+  "libTagTplMergeTitle": "追加合併至現有分類（推薦）",
+  "libTagTplMergeOnSub": "保留現有分類和標籤，僅補充範本中的新項目",
+  "libTagTplMergeOffSub": "將清空目前自訂分類並替換為所選範本",
+  "libTagTplAppliedSnack": "已套用「{title}」範本",
+  "@libTagTplAppliedSnack": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "libTagTplApplyBtn": "套用",
+  "libTagAiGenTplProName": "AI 一鍵產生分類範本",
+  "libTagAiGenTplProDesc": "AI 根據片庫內容智慧產生分類範本將在 Pro 版本中開放。內建範本與手動分類/標籤管理維持免費使用。",
+  "libTagAiGenTplDoneSnack": "已透過 AI 產生並合併 {count} 個分類組",
+  "@libTagAiGenTplDoneSnack": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libTagNeedAtLeastOneCat": "請先建立至少一個分類組",
+  "libTagMoveSelectedTitle": "將選取的 {count} 個標籤移動至",
+  "@libTagMoveSelectedTitle": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libTagCatExistingCount": "已有 {count} 個標籤",
+  "@libTagCatExistingCount": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libTagMovedCountSnack": "已移動 {count} 個標籤",
+  "@libTagMovedCountSnack": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libTagNeedTwoToMerge": "請至少選取 2 個標籤再合併",
+  "libTagMergedSnack": "已將 {count} 個標籤合併為 #{target}",
+  "@libTagMergedSnack": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      },
+      "target": {
+        "type": "String"
+      }
+    }
+  },
+  "libTagBatchDeleteTitle": "確認批次刪除標籤",
+  "libTagBatchDeleteBody": "將從分類和所有影片中移除選取的 {count} 個標籤（不會刪除影片檔案本身）。確定繼續？",
+  "@libTagBatchDeleteBody": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libTagRemoveBtn": "移除",
+  "libTagBatchDeletedSnack": "已清理 {count} 個標籤",
+  "@libTagBatchDeletedSnack": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libTagUngrouped": "未分組",
+  "libTagSingleActionSub": "目前分類：{category} · 關聯 {count} 部影片",
+  "@libTagSingleActionSub": {
+    "placeholders": {
+      "category": {
+        "type": "String"
+      },
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libTagMoveToOtherCat": "移動至其他分類",
+  "libTagRenameSyncAll": "重新命名（同步所有影片）",
+  "libTagRemoveFromCatKeepUngrouped": "移出目前分類（保留在未分組）",
+  "libTagDeleteFromAllVideos": "從所有影片徹底移除",
+  "libTagRenameTitle": "重新命名標籤",
+  "libTagNewNameLabel": "新標籤名",
+  "libTagRenamedSnack": "已將 #{oldTag} 重新命名為 #{newTag}",
+  "@libTagRenamedSnack": {
+    "placeholders": {
+      "oldTag": {
+        "type": "String"
+      },
+      "newTag": {
+        "type": "String"
+      }
+    }
+  },
+  "libTagUngroupedSnack": "已將 #{tag} 移出分類",
+  "@libTagUngroupedSnack": {
+    "placeholders": {
+      "tag": {
+        "type": "String"
+      }
+    }
+  },
+  "libTagDeletedSnack": "已從所有影片移除 #{tag}",
+  "@libTagDeletedSnack": {
+    "placeholders": {
+      "tag": {
+        "type": "String"
+      }
+    }
+  },
+  "libTagAiPolicyTitle": "AI 識片分類策略",
+  "libTagAiBuildTplShort": "AI 建範本",
+  "libTagCatGroupHeader": "分類組 ({count})",
+  "@libTagCatGroupHeader": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libTagTemplatesBtn": "範本",
+  "libTagBatchCreateShort": "批次新建",
+  "libTagCatCardCollapse": "{count} 個標籤 · 點選收合",
+  "@libTagCatCardCollapse": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libTagCatCardExpand": "{count} 個標籤 · 點選展開",
+  "@libTagCatCardExpand": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libTagCatDeletedSnack": "已刪除分類「{category}」",
+  "@libTagCatDeletedSnack": {
+    "placeholders": {
+      "category": {
+        "type": "String"
+      }
+    }
+  },
+  "libTagBatchAddTagsMenu": "批次新增標籤",
+  "libTagDeleteCatMenu": "刪除分類",
+  "libTagCatEmptyHint": "尚無標籤，點選下方按鈕批次新增",
+  "libTagBatchAddShort": "批次加標籤",
+  "libTagSearchHint": "搜尋標籤名…",
+  "libTagFilterUngrouped": "未分組 ({count})",
+  "@libTagFilterUngrouped": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libTagFilterUnused": "0影片空標籤 ({count})",
+  "@libTagFilterUnused": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libTagSelectAllVisible": "全選目前",
+  "libTagEmptyFilter": "目前篩選下沒有標籤",
+  "libTagPoolItemSub": "{category} · {count} 部影片",
+  "@libTagPoolItemSub": {
+    "placeholders": {
+      "category": {
+        "type": "String"
+      },
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libTagSelectedCount": "已選 {count} 個",
+  "@libTagSelectedCount": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libTagManagerTitle": "分類與標籤",
+  "libTagMultiSelectTooltip": "多選整理",
+  "libTagPoolTab": "標籤庫（{count}）",
+  "@libTagPoolTab": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libTagMoveCatBtn": "移動分類",
+  "libTagMergeBtn": "合併",
+  "libTagCleanupBtn": "清理",
+  "libTagParsedCount": "辨識到 {count} 項：",
+  "@libTagParsedCount": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libTagMergeDialogTitle": "合併 {count} 個標籤",
+  "@libTagMergeDialogTitle": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libTagMergeDialogSub": "以下標籤將合併為一個統一標籤，並同步更新所有影片記錄：",
+  "libTagMergeTargetLabel": "合併後的目標標籤名",
+  "libTagMergeConfirmBtn": "確認合併",
+  "libTagAiTplEmptyErr": "AI 未回傳有效分類結構，請補充描述後重試",
+  "libTagAiTplGenFailed": "產生失敗：{error}",
+  "@libTagAiTplGenFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "libTagAiTplDialogTitle": "AI 智慧產生分類方案",
+  "libTagAiTplDialogSub": "輸入你的片庫類型或偏好（可留空，AI 會結合現有影片標題和標籤自動設計分類組與標籤）：",
+  "libTagAiTplDialogHint": "例如：二次元動畫與MMD、戶外露營Vlog、歐美科幻電影…",
+  "libTagAiTplGenerating": "產生中…",
+  "libTagAiTplGenAndMerge": "產生並合併",
+  "libSrcPasswordSavedKeep": "密碼（已儲存，留空保留）",
+  "libSrcPasswordKeepOrig": "密碼（留空保留原密碼）",
+  "libSrcPasswordKeep": "密碼（留空保留）",
+  "libSrcPasswordOptional": "密碼（可選）",
+  "libSrcNeedHost": "請先填寫主機 / IP 位址",
+  "libSrcFetchingShares": "正在取得共用資料夾清單…",
+  "libSrcNoSharesFound": "連線成功，但未發現可見共用資料夾，請手動輸入或檢查帳號權限",
+  "libSrcSharesFound": "發現 {count} 個共用資料夾，請勾選",
+  "@libSrcSharesFound": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libSrcHostMultiSharesName": "{host} ({count}個共用)",
+  "@libSrcHostMultiSharesName": {
+    "placeholders": {
+      "host": {
+        "type": "String"
+      },
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libSrcSelectedOneShare": "已選擇共用：{share}",
+  "@libSrcSelectedOneShare": {
+    "placeholders": {
+      "share": {
+        "type": "String"
+      }
+    }
+  },
+  "libSrcSelectedMultiShares": "已選擇 {count} 個共用：{shares}",
+  "@libSrcSelectedMultiShares": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      },
+      "shares": {
+        "type": "String"
+      }
+    }
+  },
+  "libSrcFetchSharesFailed": "取得共用清單失敗：{error}",
+  "@libSrcFetchSharesFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "libSrcFetchingExports": "正在取得 NFS 匯出清單…",
+  "libSrcNoExportsFound": "連線成功，但未發現可見匯出路徑，請手動輸入（如 /volume1/video）",
+  "libSrcExportsFound": "發現 {count} 個匯出路徑，請選擇",
+  "@libSrcExportsFound": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libSrcPickNfsExportTitle": "選擇 NFS 匯出路徑（{host}）",
+  "@libSrcPickNfsExportTitle": {
+    "placeholders": {
+      "host": {
+        "type": "String"
+      }
+    }
+  },
+  "libSrcSelectedExport": "已選擇匯出：{exportPath}",
+  "@libSrcSelectedExport": {
+    "placeholders": {
+      "exportPath": {
+        "type": "String"
+      }
+    }
+  },
+  "libSrcFetchExportsFailed": "取得匯出清單失敗：{error}",
+  "@libSrcFetchExportsFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "libSrcNeedHostAndExport": "請先填寫主機位址和匯出路徑",
+  "libSrcNeedExportPath": "請先填寫或瀏覽選擇匯出路徑",
+  "libSrcTestingNfs": "正在測試 NFS 連線…",
+  "libSrcTestNfsOk": "連線成功，NFS 匯出目錄可存取",
+  "libSrcTestFailed": "連線失敗：{error}",
+  "@libSrcTestFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "libSrcNeedWebDavUrl": "請先填寫 WebDAV 位址",
+  "libSrcTestingWebDav": "正在測試 WebDAV 連線…",
+  "libSrcDefaultWebDavName": "WebDAV 雲端硬碟",
+  "libSrcTestWebDavOk": "連線成功，WebDAV 目錄可存取",
+  "libSrcCloudGuideTitle": "115 / 夸克 / 阿里雲端硬碟掛載步驟",
+  "libSrcCloudGuideStep1": "1. 在電腦、NAS 或軟路由上部署 OpenList（AList）或 CloudDrive2，並登入你的 115 / 夸克 / 阿里雲端硬碟 / 百度網盤帳號。",
+  "libSrcCloudGuideStep2": "2. 開啟 WebDAV 服務（OpenList 建議開啟「302 重定向」播放，直連雲端 CDN 不佔伺服器頻寬）。",
+  "libSrcCloudGuideStep3": "3. 回到本視窗填入 http://區域網路IP:連接埠/dav 及 WebDAV 帳號密碼，點選「測試連線」驗證後儲存即可刷片。",
+  "libSrcCloudGuideNote": "註：115 官方開放平台 API 目前暫停服務，透過 WebDAV 掛載是最穩定、無封號風險的方式。",
+  "libSrcNeedHostAndShare": "請先填寫主機位址並選擇共用資料夾",
+  "libSrcTestingConn": "正在測試連線…",
+  "libSrcTestSmbOk": "連線成功，共用目錄可存取",
+  "libSrcWebDemoDir": "Web 示範目錄",
+  "libSrcPickLocalDirTitle": "選擇本機影片資料夾",
+  "libSrcDefaultLocalFolder": "本機資料夾",
+  "libSrcDefaultLocalDirName": "本機目錄",
+  "libSrcDefaultFeedName": "網路訂閱源",
+  "libSrcNeedNfsExport": "請先填寫或瀏覽選擇 NFS 匯出路徑",
+  "libSrcNeedSmbShare": "請先填寫或勾選共用資料夾",
+  "libSrcEditLocalTitle": "編輯本機目錄",
+  "libSrcEditNetworkTitle": "編輯網路資源",
+  "libAddLocalDir": "新增本機目錄",
+  "libAddNetworkResource": "新增網路資源",
+  "libSrcAddTitle": "新增資料來源",
+  "libSrcLocalFolderSeg": "本機資料夾",
+  "libSrcProtocolLabel": "協定類型",
+  "libSrcProtoWebDav": "WebDAV（含雲端硬碟掛載）",
+  "libSrcProtoFeed": "M3U / JSON 訂閱",
+  "libSrcDisplayNameLabel": "顯示名稱（可選）",
+  "libSrcWebDavUrlLabel": "WebDAV 位址",
+  "libSrcUserOptionalLabel": "使用者名稱（可選）",
+  "libSrcCloudHintTitle": "看 115 / 夸克 / 阿里雲端硬碟 / 百度網盤？",
+  "libSrcCloudGuideBtn": "掛載說明",
+  "libSrcCloudHintSub": "透過 OpenList / AList / CloudDrive2 掛載為 WebDAV 後填入上方網址（支援 302 直連播放）。",
+  "libSrcOpenListName": "OpenList 雲端硬碟",
+  "libSrcCloudDrive2Name": "CloudDrive2 雲端硬碟",
+  "libSrcHostRequiredLabel": "主機 / IP 位址 *",
+  "libSrcPortLabel": "連接埠",
+  "libSrcExportPathRequiredLabel": "匯出路徑 *",
+  "libSrcNfsExportHelper": "NAS 需開啟「非特權連接埠」(insecure)；刪除/回收桶需 rw 權限",
+  "libSrcBrowseBtn": "瀏覽",
+  "libSrcSubdirOptionalLabel": "子目錄（可選）",
+  "libSrcFeedUrlLabel": "訂閱 URL",
+  "libSrcFeedFormatLabel": "訂閱格式",
+  "libSrcFeedFormatAuto": "自動辨識 (M3U/JSON)",
+  "libSrcFeedFormatM3u": "M3U / M3U8 清單",
+  "libSrcFeedFormatJson": "標準 JSON / 蘋果 CMS",
+  "libSrcRefererOptionalLabel": "Referer（可選）",
+  "libSrcAllLocalVideosChip": "本機全部影片",
+  "libSrcLocalLibraryShort": "本機媒體庫",
+  "libSrcDirPathLabel": "目錄路徑",
+  "libSrcPickBtn": "選擇",
+  "libSrcSmbUserLabel": "使用者名稱（匿名留空）",
+  "libSrcShareRequiredLabel": "共用資料夾 *",
+  "libSrcShareHint": "movies 或點右側多選",
+  "libSrcShareHelper": "點「瀏覽」可勾選多個共用，勿含 /",
+  "libSrcMultiShareRootHelper": "多共用模式下預設掃描各共用根目錄",
+  "libSrcDomainOptionalLabel": "工作群組 / 網域（可選）",
+  "libSrcTestConnBtn": "測試連線",
+  "libSrcSaveAndScanBtn": "儲存並掃描",
+  "libSrcPickSmbSharesTitle": "選擇共用資料夾（{host}）",
+  "@libSrcPickSmbSharesTitle": {
+    "placeholders": {
+      "host": {
+        "type": "String"
+      }
+    }
+  },
+  "libSrcSelectedSharesCount": "已選 {selected} / {total}",
+  "@libSrcSelectedSharesCount": {
+    "placeholders": {
+      "selected": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "libSrcConfirmCountBtn": "確定 ({count})",
+  "@libSrcConfirmCountBtn": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libWebDemoLibrary": "Web 示範媒體庫",
+  "libOfflineSourcesSuffix": "（共 {count} 個網路來源暫時離線）",
+  "@libOfflineSourcesSuffix": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libBatchEnrichDone": "已完成 {count} 部影片的 AI 識片/刮削",
+  "@libBatchEnrichDone": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libBatchEnrichFailed": "識片/刮削失敗：{error}",
+  "@libBatchEnrichFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "libBatchCacheDone": "已快取 {count} 部網路影片至本機",
+  "@libBatchCacheDone": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libBatchCacheFailed": "快取失敗：{error}",
+  "@libBatchCacheFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "libBatchClearCacheDone": "已清除 {count} 個本機快取",
+  "@libBatchClearCacheDone": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libBatchRestoreInterestedDone": "已恢復 {count} 部影片",
+  "@libBatchRestoreInterestedDone": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libBatchRestoreTrashDone": "已從回收桶復原 {count} 部影片",
+  "@libBatchRestoreTrashDone": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libBatchRestoreTrashPartial": "已復原 {restored} 部，{failed} 部未復原，請檢查原目錄或同名檔案",
+  "@libBatchRestoreTrashPartial": {
+    "placeholders": {
+      "restored": {
+        "type": "String"
+      },
+      "failed": {
+        "type": "String"
+      }
+    }
+  },
+  "libRestoreCancelled": "已取消復原",
+  "libRestoreFailed": "復原失敗：{error}",
+  "@libRestoreFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "libBatchDeletePermTitle": "確認永久刪除",
+  "libBatchDeletePermBody": "確定要永久刪除選取的 {count} 部影片（共 {size}）嗎？此操作無法復原。",
+  "@libBatchDeletePermBody": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      },
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "libPermDeleteBtn": "永久刪除",
+  "libBatchDeletedPermSnack": "已永久刪除 {count} 部影片",
+  "@libBatchDeletedPermSnack": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libBatchMovedTrashSnack": "已移至回收桶：{count} 部影片",
+  "@libBatchMovedTrashSnack": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libCleanupCancelled": "已取消清理",
+  "libDeleteSourceTitle": "刪除資料來源",
+  "libDeleteSourceBody": "確定要移除資料來源「{name}」嗎？\n這將清除該來源在媒體庫中的索引記錄，不會刪除裝置或 NAS 上的原始影片檔案。",
+  "@libDeleteSourceBody": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "libSourceRemovedSnack": "已移除資料來源「{name}」",
+  "@libSourceRemovedSnack": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "libSourceEditConfig": "修改設定",
+  "libSourceRescan": "重新掃描",
+  "libSourceSpeedTest": "網路測速",
+  "libScanCancelledNote": "（已手動停止，保留已掃描內容）",
+  "libScanLimitNote": "（已達單次掃描上限，建議指定子目錄精準掃描）",
+  "libScanSkippedNote": "，略過 {count} 個異常目錄",
+  "@libScanSkippedNote": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libScanRemovedNote": "，已清理 {count} 個失效記錄",
+  "@libScanRemovedNote": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libScanDoneRemote": "掃描完成：在「{name}」發現 {count} 部影片{removed}{skipped}{limit}{cancelled}",
+  "@libScanDoneRemote": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "count": {
+        "type": "String"
+      },
+      "removed": {
+        "type": "String"
+      },
+      "skipped": {
+        "type": "String"
+      },
+      "limit": {
+        "type": "String"
+      },
+      "cancelled": {
+        "type": "String"
+      }
+    }
+  },
+  "libScanDoneLocalRemoved": "掃描完成：在「{name}」發現 {count} 部影片，已清理 {removed} 個失效記錄",
+  "@libScanDoneLocalRemoved": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "count": {
+        "type": "String"
+      },
+      "removed": {
+        "type": "String"
+      }
+    }
+  },
+  "libScanDoneLocal": "掃描完成：在「{name}」發現 {count} 部影片",
+  "@libScanDoneLocal": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libScanFailed": "掃描失敗：{error}",
+  "@libScanFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "libAllFilesAccessTitle": "開啟「所有檔案存取權限」",
+  "libAllFilesAccessBody": "首次隱藏資料夾需要開啟「所有檔案存取權限」，僅需開啟一次，之後即可一鍵自動隱藏/復原任意資料夾。",
+  "libAllFilesAccessGrantBtn": "去開啟",
+  "libAllFilesAccessDeniedSnack": "未開啟「所有檔案存取權限」，已取消隱藏",
+  "libMigrateLegacyTitle": "遷移舊版私密影片？",
+  "libMigrateLegacyBody": "遷移後可從資源庫和刷片中直接播放，僅受現有應用程式鎖保護，不再單獨驗證身分。",
+  "libMigrateLegacyDone": "已遷移 {count} 部影片至私密下載",
+  "@libMigrateLegacyDone": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libMigrateLegacyFailed": "遷移未完成：{error}",
+  "@libMigrateLegacyFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "libContinueBtn": "繼續",
+  "libLockHideShort": "鎖定隱藏",
+  "libIosMoveProDesc": "將相簿影片移至應用程式私有目錄。",
+  "libIosFilesAppName": "「檔案」App",
+  "libIosRestoreTitle": "復原 {count} 部影片至{dest}？",
+  "@libIosRestoreTitle": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      },
+      "dest": {
+        "type": "String"
+      }
+    }
+  },
+  "libIosLockTitle": "鎖定隱藏 {count} 部影片？",
+  "@libIosLockTitle": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libIosRestoreFilesBody": "復原後影片會在{dest} 中可見。",
+  "@libIosRestoreFilesBody": {
+    "placeholders": {
+      "dest": {
+        "type": "String"
+      }
+    }
+  },
+  "libIosRestorePhotosBody": "復原後影片會在{dest} 中可見。相簿將建立新的影片項目。",
+  "@libIosRestorePhotosBody": {
+    "placeholders": {
+      "dest": {
+        "type": "String"
+      }
+    }
+  },
+  "libIosLockBody": "將匯入約 {size} 的影片，校驗成功後由系統確認刪除原片。這也會影響 iCloud 和其他同步裝置。解除安裝 AIxPlayer 會刪除私密影片，請先備份。可取消後多選部分影片。",
+  "@libIosLockBody": {
+    "placeholders": {
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "libIosRestoredSnack": "已復原至{dest}",
+  "@libIosRestoredSnack": {
+    "placeholders": {
+      "dest": {
+        "type": "String"
+      }
+    }
+  },
+  "libIosMovedPrivateSnack": "已移至私密相簿，僅 AIxPlayer 可見",
+  "libIosMoveFailedSnack": "操作未完成，請重新整理資源庫核對：{error}",
+  "@libIosMoveFailedSnack": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "libIosLockFolderTitle": "鎖定隱藏整個資料夾？",
+  "libIosLockFolderBody": "資料夾中的所有檔案都會從「檔案」App 移至 AIxPlayer，解除安裝應用程式會刪除這些檔案。請先備份。",
+  "libToggleFolderVisFailed": "切換資料夾可見性失敗",
+  "libFolderHiddenSnack": "已鎖定隱藏「{name}」（僅本 App 可見）",
+  "@libFolderHiddenSnack": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "libFolderUnhiddenSnack": "已取消隱藏「{name}」（已通知系統相簿重新掃描）",
+  "@libFolderUnhiddenSnack": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "libLocalRefreshedNew": "已重新整理，新發現 {count} 部本機影片",
+  "@libLocalRefreshedNew": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libLocalRefreshedUpToDate": "本機媒體庫已是最新（共 {count} 部影片）",
+  "@libLocalRefreshedUpToDate": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libNetRefreshFailed": "網路庫重新整理失敗，請檢查網路連線後重試",
+  "libNetRefreshFailNote": "，{count} 個來源重新整理失敗",
+  "@libNetRefreshFailNote": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libNetRefreshed": "網路庫已重新整理（共 {count} 部影片{removed}{failed}）",
+  "@libNetRefreshed": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      },
+      "removed": {
+        "type": "String"
+      },
+      "failed": {
+        "type": "String"
+      }
+    }
+  },
+  "libCleanupProName": "重複影片偵測與硬碟瘦身助手",
+  "libCleanupProDesc": "冷門大檔案分析與重複影片指紋查重清理將在 Pro 版本中開放。日常刪除與回收桶維持免費使用。",
+  "libCleanupFailed": "清理失敗：{error}",
+  "@libCleanupFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "libIosUnknownLocalSource": "無法確認本機影片來源",
+  "libIosDeletedCount": "已刪除 {count} 部影片",
+  "@libIosDeletedCount": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libIosDeletedPartial": "已刪除 {count} 部，{failed} 部未刪除，已保留記錄",
+  "@libIosDeletedPartial": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      },
+      "failed": {
+        "type": "String"
+      }
+    }
+  },
+  "libLocalTrashEmpty": "本機回收桶為空",
+  "libEmptyLocalTrashTitle": "清空本機回收桶？",
+  "libEmptyLocalTrashPhotosBody": "將刪除全部本機待清理影片（共 {count} 部，{size}），包括目前篩選未顯示的項目。App 內檔案刪除後無法復原。系統會先確認相簿刪除，取消將停止本次全部清空。",
+  "@libEmptyLocalTrashPhotosBody": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      },
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "libEmptyLocalTrashBody": "將刪除全部本機待清理影片（共 {count} 部，{size}），包括目前篩選未顯示的項目。App 內檔案刪除後無法復原。",
+  "@libEmptyLocalTrashBody": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      },
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "libConfirmEmptyBtn": "確認清空",
+  "libEmptyTrashCancelled": "已取消本次清空，所有影片皆已保留",
+  "libEmptyTrashFailed": "清空未完成：{error}",
+  "@libEmptyTrashFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "libEmptiedSwipeTrash": "已清空 .swipe_trash，共釋放 {count} 個檔案",
+  "@libEmptiedSwipeTrash": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libRestoredItemSnack": "已復原：{title}",
+  "@libRestoredItemSnack": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "libAiSearchProName": "AI 自然語言語意搜片",
+  "libAiSearchProDesc": "跨庫 AI 語意搜片與重排將在 Pro 版本中開放。標題關鍵字搜尋與分類/標籤篩選皆維持免費使用。",
+  "libViewSwitchedSnack": "檢視已切換：{mode}",
+  "@libViewSwitchedSnack": {
+    "placeholders": {
+      "mode": {
+        "type": "String"
+      }
+    }
+  },
+  "libPickBrowseModeTitle": "選擇影片檢視配置",
+  "libSortNewestShort": "最近更新",
+  "libSortOldestShort": "最早更新",
+  "libSortNameAscShort": "名稱 A-Z",
+  "libSortNameDescShort": "名稱 Z-A",
+  "libSortSizeDescShort": "體積最大",
+  "libSortSizeAscShort": "體積最小",
+  "libSortDurationDescShort": "時長最長",
+  "libSortDurationAscShort": "時長最短",
+  "libSortLastPlayed": "最近觀看",
+  "libSortPlayCountDescShort": "瀏覽最多",
+  "libSortPlayCountAscShort": "瀏覽最少",
+  "libSortColdLargeShort": "冷門大檔案",
+  "libEmptyTrashIos": "回收桶為空",
+  "libEmptyTrashSwipe": "回收桶（.swipe_trash）為空",
+  "libEmptyUnwatched": "暫無未看過的影片",
+  "libEmptyDisliked": "暫無「不感興趣」的影片",
+  "libEmptyCached": "暫無已快取的網路影片",
+  "libEmptySizeFilter": "沒有符合目前檔案大小範圍（{range}）的影片",
+  "@libEmptySizeFilter": {
+    "placeholders": {
+      "range": {
+        "type": "String"
+      }
+    }
+  },
+  "libEmptyTagFilter": "沒有符合目前分類/標籤篩選的影片",
+  "libEmptyNetwork": "暫無網路影片，支援 SMB / NFS / WebDAV（含雲端硬碟掛載）",
+  "libEmptyLocal": "暫無本機影片，點選右上角掃描或新增本機資料夾",
+  "libTagFilterSheetTitle": "分類與標籤篩選",
+  "libManageCatsBtn": "管理分類",
+  "libSearchCatOrTagHint": "搜尋分類或標籤…",
+  "libCatGroupSelected": "已選整組",
+  "libFilterWholeCat": "依整組篩選",
+  "libCatTagFilterChip": "分類/標籤",
+  "libCatTagFilterChipCount": "分類/標籤({count})",
+  "@libCatTagFilterChipCount": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libSortNewestOpt": "最近更新（日期倒序）",
+  "libSortOldestOpt": "最早更新（日期順序）",
+  "libSortSizeDescOpt": "體積由大至小",
+  "libSortSizeAscOpt": "體積由小至大",
+  "libSortNameAscOpt": "依名稱 A-Z",
+  "libSortNameDescOpt": "依名稱 Z-A",
+  "libSortDurationDescOpt": "時長由長至短",
+  "libSortDurationAscOpt": "時長由短至長",
+  "libSortPlayCountDescOpt": "最常看優先",
+  "libSortPlayCountAscOpt": "播放次數由少至多",
+  "libSortColdLargeOpt": "冷門大檔案優先",
+  "libCloseSortMenu": "關閉排序選單",
+  "libOfflineBannerSummaryMulti": "{first}（共 {count} 個網路來源離線）",
+  "@libOfflineBannerSummaryMulti": {
+    "placeholders": {
+      "first": {
+        "type": "String"
+      },
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libOfflineBannerBody": "{summary}\n目前顯示本機快取記錄，已快取影片仍可播放。",
+  "@libOfflineBannerBody": {
+    "placeholders": {
+      "summary": {
+        "type": "String"
+      }
+    }
+  },
+  "libCheckingSourcesBtn": "檢測中",
+  "libSortModeTooltip": "排序方式",
+  "libClearFiltersBtn": "清除篩選",
+  "libRestoreToPhotosBtn": "復原至相簿",
+  "libRestoreBtn": "復原",
+  "libBatchClearCacheBtn": "清除快取",
+  "libBatchCacheSelectedBtn": "快取選取",
+  "libBatchAiEnrichBtn": "AI 刮削",
+  "libIosMovingBanner": "正在遷移並校驗影片，請保持應用程式在前景",
+  "libBrowseModeTooltip": "{mode}（點選切換 · 長按選配置）",
+  "@libBrowseModeTooltip": {
+    "placeholders": {
+      "mode": {
+        "type": "String"
+      }
+    }
+  },
+  "libSearchVideosHint": "搜尋影片…",
+  "libClearSearchTooltip": "清空搜尋",
+  "libMoreActionsTooltip": "更多操作",
+  "libScanAllLocalDone": "本機媒體庫掃描完成：發現 {count} 部影片",
+  "@libScanAllLocalDone": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libMigrateLegacyMenu": "遷移舊版私密影片",
+  "libScanAllLocalMenu": "掃描本機全部影片",
+  "libCacheTasksMenu": "快取任務與進度",
+  "libManageSourceTooltip": "管理資料來源",
+  "libFilterUnwatched": "未看過",
+  "libFilterCached": "已快取",
+  "libEmptyLocalTrashTooltip": "清空本機回收桶",
+  "libScanProgressWebDav": "正在掃描 WebDAV：已掃 {dirs} 個目錄 · 發現 {videos} 部影片 · 並行 {concurrency}",
+  "@libScanProgressWebDav": {
+    "placeholders": {
+      "dirs": {
+        "type": "String"
+      },
+      "videos": {
+        "type": "String"
+      },
+      "concurrency": {
+        "type": "String"
+      }
+    }
+  },
+  "libScanProgressOther": "正在掃描 {protocol}：已掃 {dirs} 個目錄 · 發現 {videos} 部影片{skipped}",
+  "@libScanProgressOther": {
+    "placeholders": {
+      "protocol": {
+        "type": "String"
+      },
+      "dirs": {
+        "type": "String"
+      },
+      "videos": {
+        "type": "String"
+      },
+      "skipped": {
+        "type": "String"
+      }
+    }
+  },
+  "libScanProgressSkippedSuffix": " · 略過 {count}",
+  "@libScanProgressSkippedSuffix": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libStopBtn": "停止",
+  "libAddNetworkSourceBtn": "新增網路來源",
+  "libCurrentFolderEmpty": "目前資料夾暫無影片",
+  "libBackToRootBtn": "返回根目錄",
+  "libFolderLockProName": "鎖定隱藏資料夾",
+  "libFolderLockProDesc": "鎖定後該資料夾內的影片僅在 AIxPlayer 內可見，不會出現在手機系統相簿中。啟用 Pro 即可解鎖使用。",
+  "libSpeedTestTitle": "網路測速 · {name}",
+  "@libSpeedTestTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "libSpeedTestRunning": "正在測試連線延遲與實際讀取速度…",
+  "libSpeedTestLatency": "連線延遲：{ms} ms",
+  "@libSpeedTestLatency": {
+    "placeholders": {
+      "ms": {
+        "type": "String"
+      }
+    }
+  },
+  "libSpeedTestReadSpeed": "讀取速度：{mbps} MB/s（{bits} Mbps）",
+  "@libSpeedTestReadSpeed": {
+    "placeholders": {
+      "mbps": {
+        "type": "String"
+      },
+      "bits": {
+        "type": "String"
+      }
+    }
+  },
+  "libSpeedTestSample": "採樣：{mb} MB / {sec} 秒",
+  "@libSpeedTestSample": {
+    "placeholders": {
+      "mb": {
+        "type": "String"
+      },
+      "sec": {
+        "type": "String"
+      }
+    }
+  },
+  "libSpeedTestNoVideos": "目前來源暫無影片，未進行吞吐測速",
+  "libSpeedTestNoSample": "未能採樣到有效吞吐資料",
+  "libSpeedTestQuality": "流暢度評估：{quality}",
+  "@libSpeedTestQuality": {
+    "placeholders": {
+      "quality": {
+        "type": "String"
+      }
+    }
+  },
+  "libSpeedTestFailed": "測速失敗",
+  "libSpeedTestRetestBtn": "重新測速",
+  "libCardViewsBadge": "👁 {count} 次",
+  "@libCardViewsBadge": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libListPlaysCount": "{count} 次播放",
+  "@libListPlaysCount": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "setNetCachePlaybackSection": "播放緩衝與預載入",
+  "setNetCacheBufferCapTitle": "播放器緩衝上限",
+  "setNetCacheBufferCapSheetTitle": "選擇播放器緩衝上限",
+  "setNetCachePreloadModeTitle": "相鄰影片預載入",
+  "setNetCachePreloadModeSheetTitle": "選擇相鄰影片預載入策略",
+  "playerBufferAdaptiveAuto": "智慧自適應（推薦）",
+  "playerBufferAdaptiveAutoDesc": "依據即時網速、延遲與影片碼率動態調整緩衝上限、拉流視窗與預載入預算",
+  "playerBufferLight8Mb": "8 MB（極速省流）",
+  "playerBufferLight8MbDesc": "最低記憶體佔用、起播零負擔，適合低記憶體裝置或遠端低速網路",
+  "playerBufferBalanced32Mb": "32 MB（均衡推薦）",
+  "playerBufferBalanced32MbDesc": "兼顧秒開速度與拖曳回看體驗（相鄰預載入自動保持輕量 4 MB）",
+  "playerBufferLarge64Mb": "64 MB（大快取）",
+  "playerBufferLarge64MbDesc": "更大的前後向預讀記憶體，適合高碼率 4K NAS 影片頻繁拖曳回看",
+  "playerBufferUltra128Mb": "128 MB（超大快取）",
+  "playerBufferUltra128MbDesc": "最大緩衝上限，適合高速區域網路與大記憶體旗艦機型",
+  "feedPreloadOff": "關閉",
+  "feedPreloadOffDesc": "僅載入目前正在播放的影片，零額外 NAS 並行與背景頻寬佔用",
+  "feedPreloadLight": "輕量預載入（推薦）",
+  "feedPreloadLightDesc": "等目前影片穩定出幀後再預讀下一部 4 MB / 2 秒，兼顧切集秒開與頻寬",
+  "feedPreloadAggressive": "積極預載入",
+  "feedPreloadAggressiveDesc": "目前影片起播後雙向預讀相鄰影片，適合高速區域網路快速來回切換",
+  "libBatchMoveBtn": "移動",
+  "moveToFolderSheetTitle": "移動到資料夾",
+  "moveToFolderSummaryCount": "將實體移動 {count} 部影片",
+  "@moveToFolderSummaryCount": {
+    "placeholders": {
+      "count": { "type": "String" }
+    }
+  },
+  "moveToFolderHintBanner": "檔案將實體移動到目標資料夾（其他裝置在 NAS 上也可直接看到）；收藏、標籤、觀看進度與封面會自動保留。",
+  "moveToFolderConfirmBtn": "移動到此處",
+  "moveToFolderLocalRootLabel": "儲存根目錄",
+  "moveToFolderNewFolderTitle": "新增資料夾",
+  "moveToFolderNewFolderHint": "輸入資料夾名稱（如 收藏）",
+  "moveToFolderMultiSourceError": "所選影片來自多個不同資料來源，請先篩選單一資料來源後再批次移動。",
+  "moveToFolderUnsupportedSource": "目前資料來源暫不支援移動檔案。",
+  "moveToFolderCrossShareUnsupported": "暫不支援跨 SMB 共用根目錄移動檔案。",
+  "moveToFolderWebDavUnsupported": "目前 WebDAV 伺服器不支援伺服器端移動（MOVE）。",
+  "moveToFolderNeedPermissionTitle": "需要檔案管理權限",
+  "moveToFolderNeedPermissionBody": "Android 11+ 將本機影片移動到其他資料夾需要「所有檔案存取權限」，是否前往開啟？",
+  "moveToFolderProgress": "正在移動 {current}/{total}…",
+  "@moveToFolderProgress": {
+    "placeholders": {
+      "current": { "type": "String" },
+      "total": { "type": "String" }
+    }
+  },
+  "moveToFolderDoneSummary": "移動完成：成功 {moved} 部，略過 {skipped} 部，失敗 {failed} 部",
+  "@moveToFolderDoneSummary": {
+    "placeholders": {
+      "moved": { "type": "String" },
+      "skipped": { "type": "String" },
+      "failed": { "type": "String" }
+    }
+  },
+  "debugLogTitle": "除錯日誌",
+  "debugLogEntrySubOff": "已停用 · 僅在排查問題時開啟",
+  "debugLogEntrySubOn": "已啟用 · {count} 筆記錄",
+  "@debugLogEntrySubOn": {
+    "placeholders": {
+      "count": { "type": "String" }
+    }
+  },
+  "debugLogSearchHint": "搜尋日誌內容…",
+  "debugLogPrevMatch": "上一筆符合",
+  "debugLogNextMatch": "下一筆符合",
+  "debugLogFilterAll": "全部",
+  "debugLogFilterError": "錯誤",
+  "debugLogFilterWarn": "警告",
+  "debugLogFilterPerf": "效能",
+  "debugLogFilterInfo": "資訊",
+  "debugLogEmptyDisabled": "除錯日誌已關閉。\n在下方開啟開關後重現卡頓或異常，即可自動採集診斷日誌。",
+  "debugLogEmptyNoMatches": "目前篩選或搜尋條件下沒有符合的日誌。",
+  "debugLogEmptyWaiting": "已開啟記錄，等待新的日誌輸出…\n（切換到影片播放頁面操作即可看到耗時與狀態）",
+  "debugLogCopyBtn": "複製日誌",
+  "debugLogExportBtn": "下載 / 匯出",
+  "debugLogFeedbackBtn": "複製群組回報範本",
+  "debugLogCopiedSnack": "已複製除錯日誌（共 {count} 筆，已自動去識別化）",
+  "@debugLogCopiedSnack": {
+    "placeholders": {
+      "count": { "type": "String" }
+    }
+  },
+  "debugLogLineCopiedSnack": "已複製該筆日誌",
+  "debugLogFeedbackCopiedSnack": "已複製回報範本，貼到群組補上現象即可",
+  "debugLogExportedSnack": "日誌已匯出為檔案",
+  "debugLogExportFallbackSnack": "未選擇儲存位置，已改為複製日誌到剪貼簿",
+  "debugLogExportDialogTitle": "匯出除錯日誌",
+  "debugLogSwitchTitle": "啟用除錯日誌",
+  "debugLogSwitchSubOn": "僅存本機 · 已記錄 {count} 筆",
+  "@debugLogSwitchSubOn": {
+    "placeholders": {
+      "count": { "type": "String" }
+    }
+  },
+  "debugLogSwitchSubOff": "預設關閉零開銷 · 關閉時僅保留最近異常",
+  "debugLogMaxLinesTitle": "最大日誌行數",
+  "debugLogMaxLinesSub": "目前 {current} 行（預設 5000）",
+  "@debugLogMaxLinesSub": {
+    "placeholders": {
+      "current": { "type": "String" }
+    }
+  },
+  "debugLogMaskPathsTitle": "匯出時隱藏檔名與路徑",
+  "debugLogMaskPathsSub": "密碼、Token 與啟用碼始終自動遮罩",
+  "debugLogClearTitle": "清空全部日誌",
+  "debugLogClearSub": "同時清除記憶體與本機日誌檔",
+  "debugLogClearConfirmTitle": "清空除錯日誌？",
+  "debugLogClearConfirmBody": "將刪除目前儲存的全部日誌記錄，此操作無法復原。",
+  "debugLogClearedSnack": "已清空全部除錯日誌",
+  "debugLogPrivacyNotice": "純本機儲存 · 絕不自動上傳 · 僅在你點擊複製或匯出時才會輸出",
+  "debugLogJumpBottomTooltip": "捲動到最新日誌",
+  "debugLogClearTooltip": "清空日誌"
+}

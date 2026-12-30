@@ -1,9 +1,11 @@
 import 'dart:convert';
 
 import 'package:drift/drift.dart';
+import 'package:flutter/foundation.dart' show TargetPlatform, defaultTargetPlatform, kIsWeb;
 
 import '../models/media_item.dart';
 import '../models/source_config.dart';
+import '../sources/media_source.dart';
 import '../storage/media_stats_repository.dart';
 
 part 'app_database.g.dart';
@@ -36,6 +38,7 @@ class MediaSources extends Table {
 @TableIndex(name: 'idx_media_items_favorite', columns: {#isFavorite})
 @TableIndex(name: 'idx_media_items_disliked', columns: {#isDisliked})
 @TableIndex(name: 'idx_media_items_trashed', columns: {#isTrashed})
+@TableIndex(name: 'idx_media_items_file_modified_at', columns: {#fileModifiedAt})
 @DataClassName('MediaItemData')
 class MediaItems extends Table {
   TextColumn get id => text()();
@@ -59,6 +62,7 @@ class MediaItems extends Table {
   TextColumn get thumbnailPath => text().nullable()();
   TextColumn get posterUrl => text().nullable()();
   TextColumn get headersJson => text().withDefault(const Constant('{}'))();
+  DateTimeColumn get fileModifiedAt => dateTime().nullable()();
   DateTimeColumn get updatedAt => dateTime().withDefault(currentDateAndTime)();
 
   @override
@@ -70,7 +74,7 @@ class AppDatabase extends _$AppDatabase {
   AppDatabase(super.executor);
 
   @override
-  int get schemaVersion => 3;
+  int get schemaVersion => 4;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -83,6 +87,13 @@ class AppDatabase extends _$AppDatabase {
             await m.addColumn(mediaSources, mediaSources.extraConfigJson);
             await m.addColumn(mediaItems, mediaItems.posterUrl);
             await m.addColumn(mediaItems, mediaItems.headersJson);
+          }
+          if (from < 4) {
+            await m.addColumn(mediaItems, mediaItems.fileModifiedAt);
+            await customStatement(
+              'UPDATE media_items SET file_modified_at = updated_at '
+              'WHERE file_modified_at IS NULL',
+            );
           }
         },
       );
@@ -137,6 +148,18 @@ class DriftMediaStatsRepository implements MediaStatsRepository {
     if (items.isEmpty) return;
     final now = DateTime.now();
     await _db.transaction(() async {
+      final mobile = !kIsWeb && (defaultTargetPlatform == TargetPlatform.iOS ||
+          defaultTargetPlatform == TargetPlatform.android);
+      final pendingUris = <String>{};
+      if (mobile && items.any((item) => item.sourceType == MediaSourceType.local)) {
+        final table = _db.mediaItems;
+        final pending = await (_db.selectOnly(table)
+              ..addColumns([table.uri])
+              ..where(table.isTrashed.equals(true) &
+                  table.sourceType.equals(MediaSourceType.local.name)))
+            .get();
+        pendingUris.addAll(pending.map((row) => row.read(table.uri)!).where((uri) => uri.isNotEmpty));
+      }
       for (final item in items) {
         final existing = await (_db.select(_db.mediaItems)
               ..where((t) => t.id.equals(item.id)))
@@ -159,16 +182,24 @@ class DriftMediaStatsRepository implements MediaStatsRepository {
                   completionRate: Value(item.completionRate),
                   isFavorite: Value(item.isFavorite),
                   isDisliked: Value(item.isDisliked),
-                  isTrashed: Value(item.isTrashed),
+                  isTrashed: Value(item.isTrashed ||
+                      (item.sourceType == MediaSourceType.local && pendingUris.contains(item.uri))),
                   aiSummary: Value(item.aiSummary),
                   aiTagsJson: Value(jsonEncode(item.tags)),
                   thumbnailPath: Value(item.thumbnailPath),
                   posterUrl: Value(item.posterUrl),
                   headersJson: Value(item.headersJson),
+                  fileModifiedAt: Value(
+                    item.fileModifiedAt ?? item.updatedAt ?? now,
+                  ),
                   updatedAt: Value(item.updatedAt ?? now),
                 ),
               );
         } else {
+          // Keep the original size and path for legacy recovery and purge checks.
+          if (mobile && existing.isTrashed && item.sourceType == MediaSourceType.local) {
+            continue;
+          }
           // Preserve playback stats, favorite, disliked, trash status, and AI tags.
           await (_db.update(_db.mediaItems)..where((t) => t.id.equals(item.id)))
               .write(
@@ -210,6 +241,9 @@ class DriftMediaStatsRepository implements MediaStatsRepository {
                 item.headersJson.isNotEmpty && item.headersJson != '{}'
                     ? item.headersJson
                     : existing.headersJson,
+              ),
+              fileModifiedAt: Value(
+                item.fileModifiedAt ?? existing.fileModifiedAt,
               ),
               updatedAt: Value(now),
             ),
@@ -279,7 +313,25 @@ class DriftMediaStatsRepository implements MediaStatsRepository {
     required bool isTrashed,
     String? trashedUri,
   }) async {
-    await (_db.update(_db.mediaItems)..where((t) => t.id.equals(itemId))).write(
+    // Match the pre-move path, including when a filesystem fallback renamed it.
+    String? previousUri;
+    if (!kIsWeb && (defaultTargetPlatform == TargetPlatform.android ||
+        defaultTargetPlatform == TargetPlatform.iOS)) {
+      final table = _db.mediaItems;
+      final row = await (_db.selectOnly(table)
+            ..addColumns([table.uri])
+            ..where(table.id.equals(itemId) &
+                table.sourceType.equals(MediaSourceType.local.name)))
+          .getSingleOrNull();
+      previousUri = row?.read(table.uri);
+    }
+    final localUri = previousUri;
+    await (_db.update(_db.mediaItems)..where((t) {
+      final byId = t.id.equals(itemId);
+      if (localUri == null || localUri.isEmpty) return byId;
+      return byId | (t.sourceType.equals(MediaSourceType.local.name) &
+          t.uri.equals(localUri));
+    })).write(
       MediaItemsCompanion(
         isTrashed: Value(isTrashed),
         uri: trashedUri != null ? Value(trashedUri) : const Value.absent(),
@@ -371,6 +423,79 @@ class DriftMediaStatsRepository implements MediaStatsRepository {
   }
 
   @override
+  Future<MediaItem> migrateMovedItem({
+    required MediaItem oldItem,
+    required String newRelativePath,
+    required String newUri,
+    required String newTitle,
+  }) async {
+    final normRel = newRelativePath.replaceAll('\\', '/');
+    final newId = computeMediaId(oldItem.sourceId, normRel);
+    final now = DateTime.now();
+
+    return _db.transaction(() async {
+      final sourceRow = await (_db.select(_db.mediaItems)
+            ..where((t) => t.id.equals(oldItem.id)))
+          .getSingleOrNull();
+      final meta = sourceRow != null ? _itemFromRow(sourceRow) : oldItem;
+
+      final migrated = meta.copyWith(
+        id: newId,
+        relativePath: normRel,
+        uri: newUri,
+        title: newTitle,
+        updatedAt: now,
+      );
+
+      if (newId == oldItem.id) {
+        await (_db.update(_db.mediaItems)..where((t) => t.id.equals(newId)))
+            .write(
+          MediaItemsCompanion(
+            relativePath: Value(migrated.relativePath),
+            uri: Value(migrated.uri),
+            title: Value(migrated.title),
+            updatedAt: Value(now),
+          ),
+        );
+        return migrated;
+      }
+
+      await _db.into(_db.mediaItems).insertOnConflictUpdate(
+            MediaItemsCompanion.insert(
+              id: migrated.id,
+              sourceId: migrated.sourceId,
+              sourceType: migrated.sourceType.name,
+              relativePath: migrated.relativePath,
+              title: migrated.title,
+              uri: migrated.uri,
+              sizeBytes: Value(migrated.sizeBytes),
+              durationMs: Value(migrated.durationMs),
+              codec: Value(migrated.codec),
+              playCount: Value(migrated.playCount),
+              lastPlayedAt: Value(migrated.lastPlayedAt),
+              lastPositionMs: Value(migrated.lastPositionMs),
+              completionRate: Value(migrated.completionRate),
+              isFavorite: Value(migrated.isFavorite),
+              isDisliked: Value(migrated.isDisliked),
+              isTrashed: Value(migrated.isTrashed),
+              aiSummary: Value(migrated.aiSummary),
+              aiTagsJson: Value(jsonEncode(migrated.tags)),
+              thumbnailPath: Value(migrated.thumbnailPath),
+              posterUrl: Value(migrated.posterUrl),
+              headersJson: Value(migrated.headersJson),
+              fileModifiedAt: Value(
+                migrated.fileModifiedAt ?? migrated.updatedAt ?? now,
+              ),
+              updatedAt: Value(now),
+            ),
+          );
+      await (_db.delete(_db.mediaItems)..where((t) => t.id.equals(oldItem.id)))
+          .go();
+      return migrated;
+    });
+  }
+
+  @override
   Future<List<MediaItem>> queryLibrary({
     String? sourceId,
     MediaSourceType? sourceType,
@@ -459,11 +584,31 @@ class DriftMediaStatsRepository implements MediaStatsRepository {
   ) {
     switch (sort) {
       case LibrarySort.newestAdded:
-        return [(t) => OrderingTerm.desc(t.updatedAt)];
+        return [
+          (t) => OrderingTerm.desc(
+                coalesce<DateTime>([t.fileModifiedAt, t.updatedAt]),
+              ),
+          (t) => OrderingTerm.desc(t.id),
+        ];
+      case LibrarySort.oldestAdded:
+        return [
+          (t) => OrderingTerm.asc(
+                coalesce<DateTime>([t.fileModifiedAt, t.updatedAt]),
+              ),
+          (t) => OrderingTerm.asc(t.id),
+        ];
       case LibrarySort.nameAsc:
         return [(t) => OrderingTerm.asc(t.title)];
+      case LibrarySort.nameDesc:
+        return [(t) => OrderingTerm.desc(t.title)];
       case LibrarySort.sizeDesc:
         return [(t) => OrderingTerm.desc(t.sizeBytes)];
+      case LibrarySort.sizeAsc:
+        return [(t) => OrderingTerm.asc(t.sizeBytes)];
+      case LibrarySort.durationDesc:
+        return [(t) => OrderingTerm.desc(t.durationMs)];
+      case LibrarySort.durationAsc:
+        return [(t) => OrderingTerm.asc(t.durationMs)];
       case LibrarySort.playCountAsc:
         return [
           (t) => OrderingTerm.asc(t.playCount),
@@ -535,6 +680,7 @@ class DriftMediaStatsRepository implements MediaStatsRepository {
       thumbnailPath: row.thumbnailPath,
       posterUrl: row.posterUrl,
       headersJson: row.headersJson,
+      fileModifiedAt: row.fileModifiedAt,
       updatedAt: row.updatedAt,
     );
   }

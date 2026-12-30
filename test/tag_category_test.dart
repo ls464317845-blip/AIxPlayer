@@ -106,8 +106,9 @@ void main() {
         classificationMode: AiClassificationMode.strict,
         allowedCategories: allowed,
       );
-      expect(prompt, contains('绝对禁止创造列表之外的新标签'));
+      expect(prompt, contains('Never invent new tags.'));
       expect(prompt, contains('【题材】：动作、SciFi'));
+      expect(prompt, contains('Simplified Chinese'));
     });
   });
 

@@ -1,0 +1,10 @@
+services:
+  nfs-lab:
+    build: .
+    restart: "no"
+    ports:
+      - "11111:111/tcp"
+      - "12049:2049/tcp"
+      - "12048:2048/tcp"
+    volumes:
+      - "D:/nas_test_videos:/data_ro:ro"

@@ -54,11 +54,9 @@ class DownloadForegroundService : Service() {
             ACTION_START_OR_UPDATE, null -> {
                 ensureChannel()
                 acquireLocks()
-                val title = intent?.getStringExtra(EXTRA_TITLE)?.takeIf { it.isNotBlank() }
-                    ?: "正在下载视频"
                 val progress = intent?.getIntExtra(EXTRA_PROGRESS, -1) ?: -1
-                val activeCount = intent?.getIntExtra(EXTRA_ACTIVE_COUNT, 1) ?: 1
-                val notification = buildNotification(title, progress, activeCount)
+                val activeCount = (intent?.getIntExtra(EXTRA_ACTIVE_COUNT, 1) ?: 1).coerceAtLeast(1)
+                val notification = buildNotification(progress, activeCount)
                 if (!isForegroundStarted) {
                     if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
                         startForeground(
@@ -93,10 +91,10 @@ class DownloadForegroundService : Service() {
             if (manager.getNotificationChannel(CHANNEL_ID) == null) {
                 val channel = NotificationChannel(
                     CHANNEL_ID,
-                    "视频下载与缓存",
+                    "后台任务",
                     NotificationManager.IMPORTANCE_LOW
                 ).apply {
-                    description = "在后台下载视频或缓存媒体时显示进度"
+                    description = "保持后台下载与缓存稳定运行（不显示具体名称）"
                     setShowBadge(false)
                 }
                 manager.createNotificationChannel(channel)
@@ -105,7 +103,6 @@ class DownloadForegroundService : Service() {
     }
 
     private fun buildNotification(
-        title: String,
         progress: Int,
         activeCount: Int
     ): Notification {
@@ -119,22 +116,20 @@ class DownloadForegroundService : Service() {
         }
         val contentIntent = PendingIntent.getActivity(this, 0, launchIntent, pendingFlags)
 
-        val indeterminate = progress < 0 || progress > 100
-        val statusText = if (indeterminate) {
-            "后台下载中（$activeCount 个任务）"
-        } else {
-            "后台下载中（$activeCount 个任务）· $progress%"
-        }
+        // Privacy: never display video titles, filenames, or URLs in the
+        // notification shade; show only the active task count and progress.
+        val statusText = "$activeCount 个任务下载中"
 
         return NotificationCompat.Builder(this, CHANNEL_ID)
             .setSmallIcon(R.mipmap.ic_launcher)
-            .setContentTitle(title)
+            .setContentTitle("后台任务进行中")
             .setContentText(statusText)
             .setOngoing(true)
             .setOnlyAlertOnce(true)
             .setSilent(true)
+            .setVisibility(NotificationCompat.VISIBILITY_SECRET)
             .setContentIntent(contentIntent)
-            .setProgress(100, if (indeterminate) 0 else progress, indeterminate)
+            .setProgress(100, if (progress in 0..100) progress else 0, progress !in 0..100)
             .build()
     }
 

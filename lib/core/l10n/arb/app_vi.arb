@@ -1,0 +1,3248 @@
+{
+  "@@locale": "vi",
+  "tabFeed": "Lướt xem",
+  "tabLibrary": "Thư viện",
+  "tabLocalLibrary": "Cục bộ",
+  "tabNetworkLibrary": "Mạng",
+  "tabBrowser": "Trình duyệt",
+  "tabSettings": "Cài đặt",
+  "settingsTitle": "Cài đặt",
+  "sectionAppearanceLanguage": "Giao diện & Ngôn ngữ",
+  "themeTitle": "Giao diện",
+  "languageTitle": "Ngôn ngữ",
+  "followSystem": "Theo hệ thống (Khuyên dùng)",
+  "followSystemShort": "Hệ thống",
+  "followSystemSubtitle": "Khớp ngôn ngữ thiết bị, bản dịch tinh chỉnh cho 20 ngôn ngữ phổ biến",
+  "searchLanguageHint": "Tìm ngôn ngữ hoặc vùng…",
+  "languagePickerTitle": "Chọn ngôn ngữ (20 ngôn ngữ tinh chỉnh)",
+  "themeIosDark": "iOS Tối",
+  "themeIosLight": "iOS Sáng",
+  "themeObsidian": "Vàng Obsidian",
+  "themeAurora": "Xanh Cực Quang",
+  "themeSakura": "Sương Sakura",
+  "themeCatppuccin": "Catppuccin Mocha",
+  "themeTokyoNight": "Tokyo Night",
+  "themeNordFrost": "Nord Frost",
+  "themeRosePineDawn": "Rosé Pine Dawn",
+  "themeEverforest": "Everforest",
+  "sectionPlaybackStorage": "Xóa & Bộ nhớ đệm",
+  "deleteMoveToTrashTitle": "Chuyển vào .swipe_trash (Khuyên dùng)",
+  "deleteMoveToTrashSubtitle": "Có thể khôi phục hoặc dọn sạch sau trong bộ lọc Thùng rác",
+  "deletePermanentTitle": "Xóa vĩnh viễn sau khi xác nhận",
+  "deletePermanentSubtitle": "Xóa ngay tệp khỏi bộ nhớ máy hoặc NAS (không thể hoàn tác)",
+  "thumbnailCacheTitle": "Bộ nhớ đệm ảnh thu nhỏ",
+  "thumbnailCacheSubtitle": "Ẩn bằng .nomedia · Giới hạn {cap} · Đang dùng {size} MB",
+  "@thumbnailCacheSubtitle": {
+    "placeholders": {
+      "cap": {
+        "type": "String"
+      },
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "clearCacheButton": "Xóa",
+  "cacheClearedSnack": "Đã xóa bộ nhớ đệm ảnh thu nhỏ",
+  "sectionPrivacy": "Quyền riêng tư & Bảo mật",
+  "privacyCurtainTitle": "Làm mờ & Tạm dừng khi chạy nền",
+  "privacyCurtainSubtitle": "Làm mờ màn hình ngay khi rời khỏi ứng dụng",
+  "secureScreenTitle": "Chặn chụp màn hình & xem trước đa nhiệm",
+  "secureScreenSubtitle": "Ẩn khung hình hiện tại trong trình chuyển đổi ứng dụng Android (FLAG_SECURE)",
+  "appLockTitle": "Khóa ứng dụng (PIN)",
+  "appLockSubtitle": "Yêu cầu mở khóa khi mở hoặc quay lại ứng dụng",
+  "biometricTitle": "Cho phép mở khóa sinh trắc học",
+  "sectionAiEngine": "Phân tích AI & Mô hình",
+  "aiSubtitle": "Hỗ trợ mô hình đa phương thức có thị giác (cục bộ hoặc API đám mây) để tự động tóm tắt, gắn thẻ và tìm kiếm ngữ nghĩa.",
+  "saveAndTestConnection": "Lưu & Kiểm tra",
+  "testingConnection": "Đang kiểm tra…",
+  "favorite": "Yêu thích",
+  "favorited": "Đã thích",
+  "notInterested": "Không quan tâm",
+  "undoNotInterested": "Hoàn tác Không quan tâm",
+  "markedNotInterestedSnack": "Đã đánh dấu không quan tâm",
+  "undoAction": "Hoàn tác",
+  "manageTags": "Quản lý thẻ",
+  "tagInputHint": "Nhập thẻ (cách nhau bằng dấu phẩy)…",
+  "addTagButton": "Thêm",
+  "saveButton": "Lưu",
+  "existingTagsTitle": "Thẻ hiện có",
+  "enterFullscreen": "Toàn màn hình",
+  "exitFullscreen": "Thoát toàn màn hình",
+  "exitClearScreen": "Hiện điều khiển",
+  "audioOnlyHeader": "Chế độ âm thanh · Đang phát nền",
+  "switchToVideo": "Hiện video",
+  "emptyFeedTitle": "Chưa có video",
+  "emptyFeedSubtitle": "Vào Thư viện để thêm thư mục cục bộ hoặc nguồn NAS (SMB) qua LAN rồi bắt đầu lướt xem.",
+  "scanLocalNow": "Tải video trên máy",
+  "goToLibrary": "Mở Thư viện",
+  "viewsUnit": "lượt xem",
+  "libraryTitle": "Thư viện",
+  "localLibraryTitle": "Cục bộ",
+  "networkLibraryTitle": "Mạng",
+  "allSources": "Tất cả nguồn",
+  "filterAll": "Tất cả",
+  "filterFavorites": "Yêu thích",
+  "filterDisliked": "Không thích",
+  "filterTrash": "Thùng rác",
+  "searchLibraryHint": "Tìm tiêu đề hoặc thẻ…",
+  "tagMatchAny": "Khớp bất kỳ",
+  "tagMatchAll": "Khớp tất cả",
+  "clearTagFilter": "Xóa bộ lọc thẻ",
+  "batchSelect": "Chọn",
+  "exitBatchSelect": "Xong",
+  "selectAll": "Chọn tất cả",
+  "deselectAll": "Bỏ chọn hết",
+  "restoreInterested": "Khôi phục",
+  "deleteSelected": "Xóa",
+  "autoPlayNext": "Tự phát video tiếp",
+  "autoPlayNextHint": "Tự động chuyển khi video kết thúc",
+  "cleanupToTrash": "Chuyển vào Thùng rác",
+  "tagFilterLabel": "Thẻ",
+  "commonCancel": "Hủy",
+  "commonConfirm": "Xác nhận",
+  "commonSave": "Lưu",
+  "commonCopy": "Sao chép",
+  "commonClose": "Đóng",
+  "commonDelete": "Xóa",
+  "commonEdit": "Sửa",
+  "commonAdd": "Thêm",
+  "commonRetry": "Thử lại",
+  "commonDone": "Xong",
+  "commonReset": "Đặt lại",
+  "commonClear": "Xóa",
+  "commonBack": "Quay lại",
+  "commonGotIt": "Đã hiểu",
+  "commonUnknown": "Không rõ",
+  "commonEnabled": "Bật",
+  "commonDisabled": "Tắt",
+  "commonLoading": "Đang tải…",
+  "commonRefresh": "Làm mới",
+  "commonSearch": "Tìm kiếm",
+  "commonMore": "Thêm",
+  "commonOk": "OK",
+  "commonYes": "Có",
+  "commonNo": "Không",
+  "commonNever": "Không bao giờ",
+  "commonSeconds": "{count} giây",
+  "@commonSeconds": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "proBadge": "PRO",
+  "proTitle": "AIxPlayer Pro",
+  "proLifetimeMember": "AIxPlayer Pro Trọn đời",
+  "proHeroSubtitle": "Mua một lần · Dùng ngoại tuyến mọi thiết bị · Bao gồm mọi bản cập nhật",
+  "proActivatedStatus": "Đã kích hoạt: {tier} (ID {id})",
+  "@proActivatedStatus": {
+    "placeholders": {
+      "tier": {
+        "type": "String"
+      },
+      "id": {
+        "type": "String"
+      }
+    }
+  },
+  "proPromoBanner": "Ưu đãi có hạn: ¥4.9 (gốc ¥24.9). Kết thúc sau 3 tháng. Bản quyền trọn đời.",
+  "proBenefitsTitle": "Quyền lợi Pro",
+  "proBenefitVaultTitle": "Thư mục riêng tư ẩn",
+  "proBenefitVaultSub": "Ghi .nomedia để thư mục chỉ hiện trong AIxPlayer, ẩn khỏi bộ sưu tập hệ thống",
+  "proBenefitAiTitle": "Bộ gắn thẻ & tìm kiếm AI",
+  "proBenefitAiSub": "Tự gắn thẻ bằng khung hình, tìm kiếm ngôn ngữ tự nhiên, gợi ý thông minh và mẫu phân loại AI",
+  "proBenefitThemesTitle": "10 chủ đề tinh chọn & biểu tượng riêng",
+  "proBenefitThemesSub": "Mở khóa Catppuccin, Tokyo Night, Nord, Rosé Pine và biểu tượng yêu thích tùy chỉnh",
+  "proBenefitDownloadsTitle": "Tải xuống nhanh không giới hạn",
+  "proBenefitDownloadsSub": "Bỏ giới hạn 3 lượt/ngày, hỗ trợ tải đa luồng và tiếp tục tải khi gián đoạn",
+  "proBenefitStatsTitle": "Thống kê sâu & dọn dung lượng",
+  "proBenefitStatsSub": "Tìm video trùng bằng dấu vân tay, dọn tệp lớn ít xem và báo cáo ngày/tuần/tháng/năm",
+  "proBenefitPriorityTitle": "Hỗ trợ ưu tiên & trải nghiệm sớm",
+  "proBenefitPrioritySub": "Ưu tiên các tính năng được yêu cầu nhiều và dùng sớm bản cập nhật mới",
+  "proPromoSectionTitle": "Giá ưu đãi ra mắt",
+  "proPromoSectionSub": "Ưu đãi có hạn 3 tháng. Bản quyền đã mua có hiệu lực vĩnh viễn, không phí phát sinh.",
+  "proPromoTag": "ƯU ĐÃI",
+  "proPromoPermanentNote": "Bản quyền trọn đời · Về giá ¥24.9 sau 3 tháng",
+  "proPromoOriginalPrice": "Gốc ¥24.9",
+  "proHowToBuyTitle": "Cách nhận mã kích hoạt",
+  "proHowToBuyStepsZh": "1. Sao chép số nhóm QQ chính thức bên dưới và tham gia\n2. Liên hệ quản trị viên để nhận mã kích hoạt (AIX-...)\n3. Dán lại vào ứng dụng để mở khóa mọi tính năng Pro ngoại tuyến",
+  "proOfficialQqGroup": "Nhóm QQ chính thức: {group}",
+  "@proOfficialQqGroup": {
+    "placeholders": {
+      "group": {
+        "type": "String"
+      }
+    }
+  },
+  "proCopiedQqGroup": "Đã sao chép nhóm QQ: {group}",
+  "@proCopiedQqGroup": {
+    "placeholders": {
+      "group": {
+        "type": "String"
+      }
+    }
+  },
+  "proCopiedQqGroupGuide": "Đã sao chép nhóm QQ {group}. Tìm trong QQ để tham gia và liên hệ quản trị viên.",
+  "@proCopiedQqGroupGuide": {
+    "placeholders": {
+      "group": {
+        "type": "String"
+      }
+    }
+  },
+  "proCopyQqBuyBtn": "Sao chép nhóm QQ để mua",
+  "proHowToBuyStepsIntl": "1. Sao chép hoặc truy cập kho GitHub chính thức bên dưới\n2. Mở Issue để liên hệ tác giả và yêu cầu mã Pro (AIX-...)\n3. Dán mã vào ứng dụng để mở khóa toàn bộ tính năng Pro ngoại tuyến",
+  "proOfficialGithubLabel": "GitHub: {url}",
+  "@proOfficialGithubLabel": {
+    "placeholders": {
+      "url": {
+        "type": "String"
+      }
+    }
+  },
+  "proCopiedGithubGuide": "Đã sao chép liên kết GitHub: {url}",
+  "@proCopiedGithubGuide": {
+    "placeholders": {
+      "url": {
+        "type": "String"
+      }
+    }
+  },
+  "proCopyGithubBtn": "Sao chép GitHub để liên hệ tác giả",
+  "proEnterExistingKeyBtn": "Tôi đã có mã · Kích hoạt ngay",
+  "proFeatureDialogTitle": "{feature} (Pro)",
+  "@proFeatureDialogTitle": {
+    "placeholders": {
+      "feature": {
+        "type": "String"
+      }
+    }
+  },
+  "proFeatureDialogDefaultDesc": "\"{feature}\" là tính năng Pro. Phát video cơ bản, gắn thẻ thủ công, đọc .nfo cục bộ, chủ đề cơ bản và 3 lượt tải/ngày vẫn miễn phí.",
+  "@proFeatureDialogDefaultDesc": {
+    "placeholders": {
+      "feature": {
+        "type": "String"
+      }
+    }
+  },
+  "proFeatureDialogPromo": "Ưu đãi trọn đời có hạn:\n· Giá ưu đãi ¥4.9 (gốc ¥24.9)\n· Kết thúc sau 3 tháng rồi về giá gốc",
+  "proFeatureDialogContactZh": "Nhận mã kích hoạt:\nNhóm QQ: {group}",
+  "@proFeatureDialogContactZh": {
+    "placeholders": {
+      "group": {
+        "type": "String"
+      }
+    }
+  },
+  "proFeatureDialogContactIntl": "Liên hệ trên GitHub để nhận mã kích hoạt:\n{url}",
+  "@proFeatureDialogContactIntl": {
+    "placeholders": {
+      "url": {
+        "type": "String"
+      }
+    }
+  },
+  "proEnterCodeBtn": "Nhập mã",
+  "proBuyCodeBtn": "Mua Pro",
+  "proActivateDialogTitle": "Kích hoạt AIxPlayer Pro",
+  "proActivateDesc": "Dán mã kích hoạt ngoại tuyến bắt đầu bằng AIX- để mở khóa mọi tính năng Pro mà không cần mạng.",
+  "proActivateEmptyErr": "Vui lòng nhập mã kích hoạt bắt đầu bằng AIX-",
+  "proActivateInvalidErr": "Mã không hợp lệ, đã hết hạn hoặc sai định dạng. Vui lòng kiểm tra và thử lại.",
+  "proActivatedSnack": "Đã kích hoạt {tier} (ID {id})",
+  "@proActivatedSnack": {
+    "placeholders": {
+      "tier": {
+        "type": "String"
+      },
+      "id": {
+        "type": "String"
+      }
+    }
+  },
+  "proActivatePromoHintZh": "Chưa có mã? Ưu đãi trọn đời ¥4.9 (gốc ¥24.9, hết hạn sau 3 tháng). Vào nhóm QQ chính thức {group} để nhận mã.",
+  "@proActivatePromoHintZh": {
+    "placeholders": {
+      "group": {
+        "type": "String"
+      }
+    }
+  },
+  "proActivatePromoHintIntl": "Chưa có mã? Liên hệ tác giả qua GitHub ({url}) để yêu cầu mã kích hoạt Pro trọn đời.",
+  "@proActivatePromoHintIntl": {
+    "placeholders": {
+      "url": {
+        "type": "String"
+      }
+    }
+  },
+  "proActivateBuyRowBtn": "Nhận mã · Xem quyền lợi & giá Pro",
+  "proClearLicenseBtn": "Xóa bản quyền",
+  "proActivateNowBtn": "Kích hoạt",
+  "proTierFounder50": "Thành viên Sáng lập",
+  "proTierEarly100": "Sáng lập Đặt sớm",
+  "proTierEarly300": "Trọn đời Đặt sớm",
+  "proTierEarly500": "Trọn đời Trải nghiệm sớm",
+  "proTierDefault": "Pro Trọn đời",
+  "speedQualityLatencyOnly": "Chỉ kiểm tra độ trễ",
+  "speedQualityUltra": "Siêu nhanh (mượt 4K remux)",
+  "speedQualitySmooth": "Mượt (tốt cho 1080p / 4K)",
+  "speedQualityGood": "Tốt (mượt 1080p)",
+  "speedQualitySlow": "Chậm (bitrate cao dễ giật)",
+  "cacheStrategyInstant": "Lưu đệm ngay",
+  "cacheStrategyBalanced": "Cân bằng thông minh",
+  "cacheStrategyDeepWatch": "Xem sâu (Mặc định)",
+  "cacheStrategyDisabled": "Chỉ phát trực tiếp (Không lưu đệm)",
+  "cacheStrategyInstantDesc": "Lưu đệm toàn bộ video ở nền ngay khi bắt đầu phát; hợp khi dùng Wi-Fi nhanh",
+  "cacheStrategyBalancedDesc": "Lưu đệm sau khi xem ≥ 5 giây hoặc ≥ 30% để tránh tốn bộ nhớ khi lướt nhanh",
+  "cacheStrategyDeepWatchDesc": "Lưu đệm sau khi xem ≥ 15 giây hoặc ≥ 60% để tiết kiệm dung lượng",
+  "cacheStrategyDisabledDesc": "Phát trực tiếp không lưu tệp đệm cục bộ",
+  "cacheRetention1Day": "1 ngày",
+  "cacheRetention3Days": "3 ngày",
+  "cacheRetention7Days": "7 ngày (Mặc định)",
+  "cacheRetention30Days": "30 ngày",
+  "cacheRetentionForever": "Mãi mãi",
+  "cacheMaxSize2GbDefault": "2 GB (Mặc định)",
+  "cacheTriggerAuto": "Tự lưu đệm",
+  "cacheTriggerManual": "Lưu đệm thủ công",
+  "cachePausedDownload": "Đã tạm dừng",
+  "cacheCanceledDownload": "Đã hủy",
+  "aiModeStrict": "Nghiêm ngặt (Chỉ thẻ sẵn có)",
+  "aiModePreferExisting": "Ưu tiên thẻ sẵn + Ít thẻ mới",
+  "aiModeFree": "Tạo tự do",
+  "aiModeStrictDesc": "Chỉ gán thẻ có sẵn từ các danh mục đã chọn; không tự bịa thẻ mới.",
+  "aiModePreferExistingDesc": "Khớp thẻ sẵn có trước, chỉ thêm 1–2 thẻ mới khi thực sự cần.",
+  "aiModeFreeDesc": "Cho phép AI tự do tạo thẻ từ khung hình và tiêu đề.",
+  "portraitAutoClear1s": "1 giây",
+  "portraitAutoClear3s": "3 giây (Mặc định)",
+  "portraitAutoClear5s": "5 giây",
+  "portraitAutoClear10s": "10 giây",
+  "portraitAutoClearNever": "Không bao giờ",
+  "favIconHeart": "Trái tim mềm",
+  "favIconStar": "Ngôi sao bo tròn",
+  "favIconBookmark": "Dải đánh dấu",
+  "favIconDiamond": "Kim cương sáng",
+  "favIconSparkle": "Lấp lánh",
+  "favIconCustom": "Biểu tượng tùy chỉnh",
+  "favIconHidden": "Ẩn",
+  "edgeSpeedTiered": "Thanh phân nấc (Khuyên dùng)",
+  "edgeSpeedCapsule": "Thanh con nhộng Apple",
+  "edgeSpeedTieredDesc": "Hiển thị rõ các mức 2x / 1.5x / 1.25x / 1x / 0.75x dễ chỉnh không cần nhìn",
+  "edgeSpeedCapsuleDesc": "Thanh mảnh bán trong suốt ít che màn hình; tự mờ sau 1 giây",
+  "edgeActionVariableSpeed": "Thanh nhiều tốc độ",
+  "edgeActionFixed2xLock": "Cố định 2x (Trượt xuống để khóa)",
+  "edgeActionMenu": "Mở menu phát lại",
+  "edgeActionDeleteSlide": "Xóa video (Trượt để xác nhận)",
+  "edgeActionFixed2xLockShort": "Cố định 2x",
+  "edgeActionMenuShort": "Menu",
+  "edgeActionDeleteSlideShort": "Trượt xóa",
+  "edgeActionVariableSpeedDesc": "Nhấn giữ để mở thanh tốc độ 5 mức; trượt lên/xuống và thả để áp dụng",
+  "edgeActionFixed2xLockDesc": "Nhấn giữ để tua 2x, trượt xuống biểu tượng khóa để giữ nguyên; thả tại chỗ để về 1x",
+  "edgeActionMenuDesc": "Mở menu tùy chọn phát lại từ hai cạnh màn hình",
+  "edgeActionDeleteSlideDesc": "Hiện bong bóng xóa cạnh ngón cái; trượt vào và thả để xóa",
+  "videoFitContain": "Vừa khung",
+  "videoFitCover": "Lấp đầy màn hình",
+  "videoFitFill": "Kéo giãn",
+  "libBrowseFolder": "Thư mục",
+  "libBrowseGrid2": "Lưới 2 cột",
+  "libBrowseGrid3": "Lưới 3 cột",
+  "libBrowseList": "Danh sách",
+  "feedSourceAll": "Tất cả video",
+  "feedSourceLocalOnly": "Chỉ cục bộ",
+  "feedSourceNetworkOnly": "Chỉ mạng",
+  "feedSourceCustom": "Nguồn tùy chọn",
+  "feedSourceAllDesc": "Trộn video từ cả thư viện cục bộ và mạng",
+  "feedSourceLocalOnlyDesc": "Chỉ video trên thiết bị và thư mục cục bộ",
+  "feedSourceNetworkOnlyDesc": "Chỉ video từ SMB / WebDAV / NFS / nguồn từ xa",
+  "feedSourceCustomDesc": "Chỉ video từ các nguồn và thư mục đã chọn",
+  "netThumbAlways": "Luôn trích xuất",
+  "netThumbCachedOnly": "Theo nhu cầu (Khuyên dùng)",
+  "netThumbDisabled": "Tắt",
+  "netThumbAlwaysDesc": "Tự động trích xuất ảnh bìa hiển thị khi duyệt và khi phát",
+  "netThumbCachedOnlyDesc": "Không tải nền khi duyệt; chỉ lưu ảnh bìa khi lưu đệm, tải về hoặc phát 3 giây",
+  "netThumbDisabledDesc": "Không trích xuất hay lưu ảnh bìa video mạng; chỉ hiện ảnh giữ chỗ",
+  "thumbCacheCap1GbDefault": "1 GB (Mặc định)",
+  "iosDestAsk": "Hỏi mỗi lần",
+  "iosDestAskDesc": "Chọn nơi lưu trước mỗi lần tải",
+  "iosDestPhotos": "Ảnh",
+  "iosDestPhotosDesc": "Video đã lưu xuất hiện trực tiếp trong ứng dụng Ảnh của iPhone",
+  "iosDestFiles": "Tệp · AIxPlayer",
+  "iosDestFilesDesc": "Lưu trong thư mục Tệp của ứng dụng mà không thêm vào Ảnh",
+  "iosDestPrivate": "Chỉ AIxPlayer",
+  "iosDestPrivateDesc": "Lưu riêng tư trong ứng dụng; sẽ mất nếu gỡ cài đặt",
+  "iosDestDialogTitle": "Chọn nơi lưu tải xuống",
+  "iosDestRemember": "Ghi nhớ lựa chọn",
+  "dupReasonFingerprint": "Cùng kích thước và dấu vân tay đầu/cuối",
+  "dupReasonNameSize": "Cùng tên tệp và kích thước",
+  "dupReasonSimilarTitle": "Tiêu đề chuẩn hóa trùng khớp (có thể khác chất lượng)",
+  "updateErrRateLimited": "Đã đạt giới hạn GitHub. Vui lòng thử lại sau.",
+  "updateErrHttp": "Kiểm tra thất bại (HTTP {code})",
+  "@updateErrHttp": {
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "updateErrNoVersion": "Không đọc được phiên bản từ xa",
+  "updateErrTimeout": "Hết thời gian kết nối. Có thể không truy cập được GitHub.",
+  "updateErrParse": "Không phân tích được thông tin phiên bản",
+  "updateErrNetwork": "Lỗi mạng. Có thể không truy cập được GitHub.",
+  "updateUnknownVersion": "Phiên bản không rõ",
+  "updateDlUnsupported": "Nền tảng này không hỗ trợ cập nhật APK trong ứng dụng",
+  "updateDlUnsupportedWeb": "Bản Web không hỗ trợ cập nhật APK trong ứng dụng",
+  "updateDlFailedHttp": "Tải thất bại (HTTP {code})",
+  "@updateDlFailedHttp": {
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "updateDlEmptyFile": "Tệp tải về bị trống",
+  "updateDlCanceled": "Đã hủy tải xuống",
+  "privacyBiometricReason": "Xác thực để mở khóa AIxPlayer",
+  "privacyLockTitle": "AIxPlayer đang khóa",
+  "privacyLockSubtitle": "Nhập mã PIN hoặc dùng sinh trắc học để mở khóa",
+  "privacyPinHint": "Nhập PIN",
+  "privacyPinWrong": "Sai mã PIN. Vui lòng thử lại.",
+  "privacyUnlockBtn": "Mở khóa",
+  "privacyBiometricBtn": "Dùng sinh trắc học",
+  "privacyVaultUnavailableWeb": "Bản xem trước Web không hỗ trợ thư mục ẩn",
+  "defaultLocalSourceName": "Thư viện thiết bị (Mặc định)",
+  "defaultBrowserDownloadTag": "Tải từ trình duyệt",
+  "folderHideInvalidPath": "Đường dẫn thư mục không hợp lệ",
+  "folderHideWebUnsupported": "Không thể đổi hiển thị bộ sưu tập trên bản Web",
+  "folderHideSimulated": "Đã đánh dấu ẩn (mô phỏng trên nền tảng không phải di động)",
+  "folderUnhideDone": "Đã bỏ ẩn",
+  "folderHideCleared": "Đã xóa trạng thái ẩn",
+  "folderHideNoNativeResult": "Cầu nối gốc không trả về kết quả",
+  "folderHideIosHint": "iOS không hỗ trợ ẩn Ảnh bằng .nomedia. Hãy bật Khóa ứng dụng (Face ID) trong Cài đặt.",
+  "folderHideRecorded": "Đã ghi nhận thư mục ẩn",
+  "folderUnhideRecorded": "Đã xóa bản ghi thư mục ẩn",
+  "folderHideFailed": "Không thể cập nhật trạng thái hiển thị thư mục",
+  "llmTestConnected": "Đã kết nối (HTTP {code})",
+  "@llmTestConnected": {
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "llmTestBadStatus": "Trạng thái bất thường: HTTP {code}",
+  "@llmTestBadStatus": {
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "llmTestFailed": "Kết nối thất bại: {error}",
+  "@llmTestFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "errNetworkOpenStream": "Không thể mở luồng video mạng",
+  "errNetworkEmptyStream": "Luồng video trống",
+  "errSmbConnectFailed": "Kết nối SMB thất bại: {detail}",
+  "@errSmbConnectFailed": {
+    "placeholders": {
+      "detail": {
+        "type": "String"
+      }
+    }
+  },
+  "errSmbAuthFailed": "Xác thực SMB thất bại. Kiểm tra tên người dùng và mật khẩu.",
+  "errSmbShareNotFound": "Không tìm thấy thư mục chia sẻ SMB",
+  "errWebdavConnectFailed": "Kết nối WebDAV thất bại: {detail}",
+  "@errWebdavConnectFailed": {
+    "placeholders": {
+      "detail": {
+        "type": "String"
+      }
+    }
+  },
+  "errWebdavAuthFailed": "Xác thực WebDAV thất bại. Kiểm tra thông tin đăng nhập hoặc token.",
+  "errWebdavNotFound": "Không tìm thấy đường dẫn WebDAV (HTTP 404)",
+  "errNfsConnectFailed": "Kết nối NFS thất bại: {detail}",
+  "@errNfsConnectFailed": {
+    "placeholders": {
+      "detail": {
+        "type": "String"
+      }
+    }
+  },
+  "errNfsMountFailed": "Gắn kết NFS thất bại. Kiểm tra đường dẫn xuất và quyền truy cập.",
+  "errSourceTimeout": "Hết thời gian kết nối. Kiểm tra mạng hoặc địa chỉ máy chủ.",
+  "errGenericFailed": "Thao tác thất bại: {detail}",
+  "@errGenericFailed": {
+    "placeholders": {
+      "detail": {
+        "type": "String"
+      }
+    }
+  },
+  "brwSiteBingSearch": "Bing Tìm kiếm",
+  "brwSiteBilibili": "Bilibili",
+  "brwBookmarkRemoved": "Đã xóa dấu trang",
+  "brwBookmarkAdded": "Đã thêm dấu trang",
+  "brwBookmarkAddedToFolder": "Đã thêm vào \"{folder}\"",
+  "@brwBookmarkAddedToFolder": {
+    "placeholders": {
+      "folder": {
+        "type": "String"
+      }
+    }
+  },
+  "brwSniffedTag": "Đã bắt",
+  "brwSniffedSourceName": "Video web đã bắt",
+  "brwSavedToNetworkLib": "Đã lưu vào Thư viện → Mạng",
+  "brwDailyLimitTitle": "Đã đạt giới hạn tải hằng ngày",
+  "brwDailyLimitBody": "Bản miễn phí cho phép tải {limit} lần/ngày (hôm nay đã dùng {usedToday}/{limit}), đặt lại lúc 00:00. Xem trực tuyến và lưu vào Thư viện Mạng không giới hạn. Nâng cấp Pro để tải không giới hạn.",
+  "@brwDailyLimitBody": {
+    "placeholders": {
+      "limit": {
+        "type": "String"
+      },
+      "usedToday": {
+        "type": "String"
+      }
+    }
+  },
+  "brwViewProBenefits": "Xem quyền lợi Pro",
+  "brwDownloadStartedTo": "Đang tải về {target}…",
+  "@brwDownloadStartedTo": {
+    "placeholders": {
+      "target": {
+        "type": "String"
+      }
+    }
+  },
+  "brwViewProgress": "Xem tiến độ",
+  "brwDownloadedTo": "Đã tải về {target}",
+  "@brwDownloadedTo": {
+    "placeholders": {
+      "target": {
+        "type": "String"
+      }
+    }
+  },
+  "brwPlayNow": "Phát",
+  "brwDownloadInterrupted": "Tải bị gián đoạn (tiếp tục trong Tác vụ): {error}",
+  "@brwDownloadInterrupted": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "brwExportBookmarksDialogTitle": "Xuất dấu trang Chrome",
+  "brwBookmarksExported": "Đã xuất dấu trang (tương thích Chrome/Edge)",
+  "brwBookmarksCopiedHtml": "Đã sao chép HTML dấu trang Chrome vào bộ nhớ tạm",
+  "brwImportBookmarksDialogTitle": "Nhập HTML dấu trang Chrome / Edge",
+  "brwImportNoValidBookmarks": "Không tìm thấy dấu trang hợp lệ trong tệp",
+  "brwBookmarksImportedCount": "Đã nhập {count} dấu trang mới",
+  "@brwBookmarksImportedCount": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "brwBookmarksSheetTitle": "Dấu trang ({count})",
+  "@brwBookmarksSheetTitle": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "brwImportBtn": "Nhập",
+  "brwExportChromeBtn": "Xuất",
+  "brwAllCount": "Tất cả ({count})",
+  "@brwAllCount": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "brwUngrouped": "Chưa phân nhóm",
+  "brwBookmarksEmpty": "Chưa có dấu trang. Nhấn biểu tượng ngôi sao trên thanh địa chỉ để lưu trang.",
+  "brwBookmarkFolderEmpty": "Không có dấu trang nào trong thư mục này",
+  "brwMoveFolderTooltip": "Chuyển vào thư mục",
+  "brwHistorySheetTitle": "Lịch sử ({count})",
+  "@brwHistorySheetTitle": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "brwClearAll": "Xóa hết",
+  "brwHistoryEmpty": "Chưa có lịch sử duyệt web",
+  "brwErudaExecFailed": "[AIxPlayer] Lỗi Eruda: {error}",
+  "@brwErudaExecFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "brwOpenPageFirstForScript": "Hãy mở một trang web trước khi chạy kịch bản",
+  "brwScriptRanOnPage": "Đã chạy \"{name}\" trên trang hiện tại",
+  "@brwScriptRanOnPage": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "brwHome": "Trang chủ",
+  "brwHomeSearchHint": "Tìm kiếm hoặc nhập URL",
+  "brwGoTooltip": "Đi",
+  "brwFrequentSites": "Truy cập nhanh",
+  "brwMyBookmarks": "Dấu trang của tôi",
+  "brwManageExport": "Quản lý / Xuất",
+  "brwNavBack": "Lùi",
+  "brwNavForward": "Tiến",
+  "brwStopLoading": "Dừng",
+  "brwMenuTooltip": "Menu trình duyệt",
+  "brwMenuBookmarks": "Dấu trang",
+  "brwMenuHistory": "Lịch sử",
+  "brwMenuDownloads": "Tải xuống",
+  "brwMenuUserscripts": "Kịch bản người dùng",
+  "brwAdblockOn": "Chặn quảng cáo: Bật",
+  "brwAdblockOff": "Chặn quảng cáo: Tắt",
+  "brwAddBookmark": "Thêm dấu trang",
+  "brwReloadPage": "Tải lại",
+  "brwBackToHome": "Trang chủ",
+  "brwAddressBarHint": "Nhập URL hoặc từ khóa tìm kiếm",
+  "brwUnbookmarkTooltip": "Xóa dấu trang",
+  "brwBookmarkTooltip": "Lưu dấu trang",
+  "brwDownloadingBannerPct": "Đang tải ({count}): {title} · {pct}%",
+  "@brwDownloadingBannerPct": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      },
+      "title": {
+        "type": "String"
+      },
+      "pct": {
+        "type": "String"
+      }
+    }
+  },
+  "brwDownloadingBannerSize": "Đang tải ({count}): {title} · {size}",
+  "@brwDownloadingBannerSize": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      },
+      "title": {
+        "type": "String"
+      },
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "brwView": "Xem",
+  "brwPageLoadFailed": "Tải thất bại: {desc} ({type})",
+  "@brwPageLoadFailed": {
+    "placeholders": {
+      "desc": {
+        "type": "String"
+      },
+      "type": {
+        "type": "String"
+      }
+    }
+  },
+  "brwReturnHome": "Về trang chủ",
+  "brwFoundVideosCount": "Tìm thấy {count} video",
+  "@brwFoundVideosCount": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "brwSniffedVideosCount": "Phát hiện {count} video",
+  "@brwSniffedVideosCount": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "brwProbingDurationSize": "Đang dò thời lượng & kích thước…",
+  "brwNoSniffedVideos": "Chưa phát hiện video có thể tải về",
+  "brwRenameFileTooltip": "Đổi tên tệp",
+  "brwProbing": "Đang dò…",
+  "brwVariantHighest": "{label} (Cao nhất)",
+  "@brwVariantHighest": {
+    "placeholders": {
+      "label": {
+        "type": "String"
+      }
+    }
+  },
+  "brwPlay": "Phát",
+  "brwDownload": "Tải về",
+  "brwCustomFileNameTitle": "Tên tệp tùy chỉnh",
+  "brwDownloadFileNameLabel": "Tên tệp (không kèm phần mở rộng)",
+  "brwSelectedFileEmpty": "Tệp đã chọn bị trống",
+  "brwScriptImported": "Đã nhập kịch bản: {name}",
+  "@brwScriptImported": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "brwImportFailed": "Nhập thất bại: {error}",
+  "@brwImportFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "brwUserscriptSheetTitle": "Kịch bản ({count})",
+  "@brwUserscriptSheetTitle": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "brwErudaTitle": "Trình gỡ lỗi web (Eruda)",
+  "brwErudaSubtitle": "Tải từ CDN khi cần (không tăng dung lượng ứng dụng)",
+  "brwRun": "Chạy",
+  "brwPasteUserscriptLabel": "Dán kịch bản JS (hỗ trợ // ==UserScript==)",
+  "brwImportFile": "Nhập tệp",
+  "brwAddScript": "Thêm kịch bản",
+  "brwConsoleLogsTitle": "Nhật ký Console ({count})",
+  "@brwConsoleLogsTitle": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "brwConsoleLogsEmpty": "Chưa có nhật ký (kết quả console và lỗi kịch bản sẽ hiện ở đây)",
+  "brwEditScriptTitle": "Sửa kịch bản",
+  "brwScriptNameLabel": "Tên kịch bản",
+  "brwScriptMatchesLabel": "Mẫu khớp (cách nhau dấu phẩy, vd: *://*/*)",
+  "brwScriptCodeLabel": "Mã JS",
+  "brwNameLabel": "Tên",
+  "brwFolderInputLabel": "Thư mục (để trống nếu chưa phân nhóm)",
+  "brwMoveBookmarkFolderTitle": "Chuyển thư mục dấu trang",
+  "brwFolderNameInputLabel": "Tên thư mục (để trống nếu chưa phân nhóm)",
+  "brwOpenWindowTitle": "Mở cửa sổ",
+  "brwCloseWindowTooltip": "Đóng cửa sổ",
+  "feedModeSequential": "Tuần tự",
+  "feedModeListLoop": "Lặp danh sách",
+  "feedModeSingleLoop": "Lặp một video",
+  "feedModeShuffleNoRepeat": "Ngẫu nhiên",
+  "feedModeSmartRecommend": "Đề xuất AI",
+  "feedModeUnwatchedRecommend": "Ưu tiên chưa xem",
+  "feedDefaultLocalSourceName": "Thư viện thiết bị (Mặc định)",
+  "feedAiNotConfiguredTitle": "Chưa cấu hình AI",
+  "feedAiNotConfiguredContent": "AI chưa được cấu hình. Vui lòng thiết lập trong Cài đặt trước.",
+  "feedAiGoToSettingsBtn": "Mở Cài đặt",
+  "feedIntroTitle": "Mẹo nhanh",
+  "feedIntroContent": "· Nhấn giữ bất kỳ đâu để chọn Nguồn phát (đến tận thư mục cục bộ hoặc NAS), tốc độ, chi tiết video, độ sáng và tăng âm 200%.\n· Nhấn giữ để tua nhanh và trượt đến biểu tượng khóa phía dưới để khóa/mở khóa tốc độ.",
+  "feedIntroDontShowAgain": "Không hiện lại",
+  "feedIntroConfirm": "OK",
+  "feedLocalCacheDeleted": "Đã xóa bộ nhớ đệm cục bộ",
+  "feedLocalCacheStarted": "Đang lưu đệm cục bộ ở nền",
+  "feedAlreadyDownloadedPermanent": "Đã lưu vĩnh viễn trên thiết bị",
+  "feedPromotingCacheToDownload": "Đang chuyển bộ đệm thành tải vĩnh viễn…",
+  "feedPromotedToDestination": "Đã lưu vào {dest}",
+  "@feedPromotedToDestination": {
+    "placeholders": {
+      "dest": {
+        "type": "String"
+      }
+    }
+  },
+  "feedPromoteFailedRetry": "Lưu thất bại. Vui lòng thử lại.",
+  "feedPermanentDownloadStarted": "Đang tải vĩnh viễn về {dest}",
+  "@feedPermanentDownloadStarted": {
+    "placeholders": {
+      "dest": {
+        "type": "String"
+      }
+    }
+  },
+  "feedResumedAtPosition": "Tiếp tục tại {time}",
+  "@feedResumedAtPosition": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "feedProSmartRecommendTitle": "Đề xuất thông minh AI",
+  "feedProSmartRecommendDesc": "Đề xuất thông minh AI là tính năng Pro. Tuần tự, Lặp danh sách, Lặp một và Ngẫu nhiên vẫn miễn phí.",
+  "feedProAiEnrichTitle": "Gắn thẻ hình ảnh AI",
+  "feedProAiEnrichDesc": "Gắn thẻ khung hình đa phương thức bằng AI là tính năng Pro. Gắn thẻ thủ công và đọc .nfo vẫn miễn phí.",
+  "feedCastSystemHint": "Mở Màn hình không dây / Phản chiếu màn hình trong cài đặt hệ thống để truyền",
+  "feedAiEnriching": "Đang phân tích & tạo thẻ…",
+  "feedAiEnrichSuccess": "{source} hoàn tất: đã tạo {count} thẻ",
+  "@feedAiEnrichSuccess": {
+    "placeholders": {
+      "source": {
+        "type": "String"
+      },
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "feedAiEnrichFailed": "Phân tích thất bại: {error}",
+  "@feedAiEnrichFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "feedDeletePermanentTitle": "Xóa vĩnh viễn?",
+  "feedDeletePermanentContent": "Xóa vĩnh viễn \"{title}\"? Xóa trên SMB từ xa sẽ bỏ qua Thùng rác và không thể hoàn tác.",
+  "@feedDeletePermanentContent": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "feedDeletePermanentConfirmBtn": "Xóa vĩnh viễn",
+  "feedDeleteMissingCleaned": "Tệp không tồn tại; đã dọn bản ghi: {title}",
+  "@feedDeleteMissingCleaned": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "feedDeleteMissingOrNoPerm": "Xóa thất bại: tệp thiếu hoặc không đủ quyền",
+  "feedDeletePermanentDone": "Đã xóa vĩnh viễn: {title}",
+  "@feedDeletePermanentDone": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "feedDeleteFailed": "Xóa thất bại: {error}",
+  "@feedDeleteFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "feedTrashCanceled": "Đã hủy. Video chưa bị di chuyển.",
+  "feedTrashFailed": "Chuyển vào Thùng rác thất bại: {error}",
+  "@feedTrashFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "feedMovedToTrash": "Đã chuyển vào Thùng rác: {title}",
+  "@feedMovedToTrash": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "feedUndoTrashFailed": "Hoàn tác thất bại: {error}",
+  "@feedUndoTrashFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "feedUnfavoritedToast": "Đã bỏ yêu thích",
+  "feedNetworkSlowWithSpeed": "Mạng chậm (~{speed}). Nhấn giữ để lưu đệm.",
+  "@feedNetworkSlowWithSpeed": {
+    "placeholders": {
+      "speed": {
+        "type": "String"
+      }
+    }
+  },
+  "feedNetworkSlowGeneric": "Mạng chậm. Hãy thử mạng nhanh hơn hoặc nhấn giữ để lưu đệm.",
+  "feedVideoLoadFailed": "Không tải được video",
+  "feedVideoLoadFailedDetail": "Không tải được video: {error}",
+  "@feedVideoLoadFailedDetail": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "feedNetworkPlayFailed": "Không thể phát video mạng. Kiểm tra kết nối hoặc trạng thái máy chủ.",
+  "feedReloadVideo": "Tải lại",
+  "feedUnlockScreenTooltip": "Mở khóa màn hình",
+  "feedLockScreenTooltip": "Khóa màn hình",
+  "feedSpeedLabel": "Tốc độ",
+  "feedAiRecommendBadge": "Đề xuất AI · {reason}",
+  "@feedAiRecommendBadge": {
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "feedNoPlayableVideo": "Không có video phát được",
+  "feedSourceSummaryAll": "Tất cả video (Cục bộ + Mạng)",
+  "feedSourceSummaryCustomEmpty": "Tùy chọn (chưa chọn gì)",
+  "feedSourceSummaryCustomSourcesFolders": "Tùy chọn ({sources} nguồn · {folders} thư mục)",
+  "@feedSourceSummaryCustomSourcesFolders": {
+    "placeholders": {
+      "sources": {
+        "type": "String"
+      },
+      "folders": {
+        "type": "String"
+      }
+    }
+  },
+  "feedSourceSummaryCustomSelectedCount": "Tùy chọn ({count} nguồn)",
+  "@feedSourceSummaryCustomSelectedCount": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "feedSourceSummaryCustomNames": "Tùy chọn: {names}",
+  "@feedSourceSummaryCustomNames": {
+    "placeholders": {
+      "names": {
+        "type": "String"
+      }
+    }
+  },
+  "feedSourceSummaryCustomNamesMore": "Tùy chọn: {names} +{count} nữa",
+  "@feedSourceSummaryCustomNamesMore": {
+    "placeholders": {
+      "names": {
+        "type": "String"
+      },
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "feedSourceListSeparator": ", ",
+  "feedFolderRootName": "(Gốc)",
+  "feedSourceSheetTitle": "Nguồn phát",
+  "feedSourcePickHeader": "Nguồn & Thư mục ({selected}/{total})",
+  "@feedSourcePickHeader": {
+    "placeholders": {
+      "selected": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "feedSourceDeselectAll": "Bỏ chọn hết",
+  "feedSourceNoConfigured": "Chưa có nguồn nào. Vào Thư viện để quét video trên máy hoặc thêm nguồn mạng.",
+  "feedSourceAllFoldersSubtitle": "{type} · Tất cả thư mục",
+  "@feedSourceAllFoldersSubtitle": {
+    "placeholders": {
+      "type": {
+        "type": "String"
+      }
+    }
+  },
+  "feedSourceLimitedFoldersSubtitle": "{type} · Đã chọn {count} thư mục",
+  "@feedSourceLimitedFoldersSubtitle": {
+    "placeholders": {
+      "type": {
+        "type": "String"
+      },
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "feedSourceCollapseFoldersTooltip": "Thu gọn thư mục",
+  "feedSourceExpandFoldersTooltip": "Chọn thư mục từ cây",
+  "feedSourceCollapseAll": "Thu gọn hết",
+  "feedSourceExpandAll": "Mở rộng hết",
+  "feedSourceRestoreAllFolders": "Khôi phục tất cả thư mục",
+  "feedOptFavoriteTapToCancel": "Nhấn để bỏ",
+  "feedOptNotFavorited": "Chưa lưu",
+  "feedOptAiEnrichTitle": "Phân tích AI / Lấy thẻ",
+  "feedOptCachedDeleteTitle": "Đã lưu đệm · Xóa bộ đệm",
+  "feedOptCacheToLocalTitle": "Lưu đệm cục bộ",
+  "feedOptCachedBadge": "Đã lưu đệm",
+  "feedOptTempCleanableBadge": "Tạm thời",
+  "feedOptDownloadedTitle": "Đã lưu vào Thư viện ảnh",
+  "feedOptDownloadingTitle": "Đang lưu vào Thư viện ảnh…",
+  "feedOptPromoteCacheTitle": "Giữ bộ đệm vĩnh viễn",
+  "feedOptDownloadPermanentTitle": "Tải vào Thư viện ảnh (Vĩnh viễn)",
+  "feedOptDownloadedBadge": "Đã lưu",
+  "feedOptDownloadingBadge": "Đang tải",
+  "feedOptQuickPromoteBadge": "Tức thì",
+  "feedOptExemptCleanBadge": "Bảo vệ",
+  "feedOptVideoDetailsTitle": "Chi tiết video",
+  "feedOptVideoDetailsTrailing": "Codec / Độ phân giải / Bitrate",
+  "feedOptBrightnessTitle": "Độ sáng",
+  "feedOptResetDefault": "Đặt lại",
+  "feedOptVolumeTitle": "Âm lượng",
+  "feedOptVolumeBoostBadge": "{percent}% (Tăng)",
+  "@feedOptVolumeBoostBadge": {
+    "placeholders": {
+      "percent": {
+        "type": "String"
+      }
+    }
+  },
+  "feedOptVolumeBoostLabel": "tăng {percent}%",
+  "@feedOptVolumeBoostLabel": {
+    "placeholders": {
+      "percent": {
+        "type": "String"
+      }
+    }
+  },
+  "feedOptVideoFitTitle": "Tỉ lệ khung hình",
+  "feedOptVideoZoomTitle": "Thu phóng màn hình",
+  "feedOptPlaybackOrderTitle": "Thứ tự phát",
+  "feedOptCastTitle": "Truyền hình",
+  "feedOptCastTrailing": "Màn hình không dây",
+  "feedOptAudioOnlyTitle": "Chế độ âm thanh",
+  "feedOptAudioOnlyOnTrailing": "Bật (nhấn để tắt)",
+  "feedOptAudioOnlyOffTrailing": "Âm thanh nền",
+  "feedOptClearScreenTitle": "Giao diện sạch",
+  "feedOptRotateScreenTitle": "Xoay màn hình",
+  "feedOptClearScreenOffTrailing": "Ẩn nút & chữ",
+  "feedDetailsSourceLocal": "Thư viện cục bộ",
+  "feedDetailsSourceSmb": "Chia sẻ SMB",
+  "feedDetailsSourceWebdav": "WebDAV",
+  "feedDetailsSourceNfs": "Chia sẻ NFS",
+  "feedDetailsSourceRemoteFeed": "Nguồn từ xa / Luồng",
+  "feedDetailsSourceScript": "Nguồn tiện ích",
+  "feedDetailsVideoBitrate": "Video {rate}",
+  "@feedDetailsVideoBitrate": {
+    "placeholders": {
+      "rate": {
+        "type": "String"
+      }
+    }
+  },
+  "feedDetailsAudioBitrate": "Âm thanh {rate}",
+  "@feedDetailsAudioBitrate": {
+    "placeholders": {
+      "rate": {
+        "type": "String"
+      }
+    }
+  },
+  "feedDetailsFieldTitle": "Tiêu đề",
+  "feedDetailsFieldContainer": "Định dạng",
+  "feedDetailsFieldVideoCodec": "Codec video",
+  "feedDetailsFieldAudioCodec": "Codec âm thanh",
+  "feedDetailsFieldResolution": "Độ phân giải",
+  "feedDetailsFieldFps": "Tốc độ khung hình",
+  "feedDetailsFieldBitrate": "Bitrate",
+  "feedDetailsFieldDuration": "Thời lượng",
+  "feedDetailsFieldSize": "Dung lượng",
+  "feedDetailsFieldSource": "Nguồn",
+  "feedDetailsFieldPath": "Đường dẫn / URL",
+  "feedSpeedPickerTitle": "Tốc độ phát",
+  "feedSpeedNormal1x": "1.0x Bình thường",
+  "feedZoomRestoredToast": "Đã đặt lại thu phóng",
+  "feedZoomPercentToast": "Thu phóng {pct}%",
+  "@feedZoomPercentToast": {
+    "placeholders": {
+      "pct": {
+        "type": "String"
+      }
+    }
+  },
+  "feedSpeedRestored1xToast": "Đã về tốc độ 1x",
+  "feedSpeedLocked2xToast": "Đã khóa 2x",
+  "feedSpeedSwitchedToast": "Đã chỉnh tốc độ {speed}",
+  "@feedSpeedSwitchedToast": {
+    "placeholders": {
+      "speed": {
+        "type": "String"
+      }
+    }
+  },
+  "feedZoomResetButton": "Đặt lại",
+  "feedDeleteReleaseConfirm": "Thả để xóa",
+  "feedDeleteSlideInHint": "Trượt để xóa",
+  "feedSpeedReleaseRestore1x": "Thả để về 1x",
+  "feedSpeedReleaseLock2x": "Thả để khóa 2x",
+  "feedSpeedSlideDownLock2x": "Trượt xuống để khóa 2x",
+  "feedSpeedSlideSelectHint": "Trượt để chọn · Thả dùng {speed}",
+  "@feedSpeedSlideSelectHint": {
+    "placeholders": {
+      "speed": {
+        "type": "String"
+      }
+    }
+  },
+  "setFavIconTitle": "Biểu tượng yêu thích",
+  "setFavIconBuiltinSection": "Biểu tượng có sẵn",
+  "setFavIconCustomSection": "Biểu tượng tùy chỉnh",
+  "setFavIconCustomFeatureName": "Biểu tượng yêu thích tùy chỉnh",
+  "setFavIconCustomProDesc": "Nhập ảnh riêng làm biểu tượng yêu thích là tính năng Pro. Các biểu tượng có sẵn vẫn miễn phí.",
+  "setFavIconWebUnsupported": "Bản xem trước Web không hỗ trợ nhập ảnh",
+  "setFavIconPickerTitle": "Chọn biểu tượng yêu thích riêng",
+  "setFavIconImportedSnack": "Đã áp dụng biểu tượng yêu thích riêng",
+  "setFavIconImportRowTitle": "Nhập từ Ảnh (PNG / JPG)",
+  "setFavIconImportSelectedSub": "Đang dùng biểu tượng riêng · Nhấn để thay",
+  "setFavIconImportEmptySub": "Khuyên dùng PNG nền trong suốt",
+  "setFavIconClearRestore": "Xóa biểu tượng riêng",
+  "setFavIconDisplayModeSection": "Chế độ hiển thị",
+  "setFavIconHiddenSub": "Ẩn nút trên trình phát; trạng thái vẫn hiện trong menu nhấn giữ và thông báo chạm đúp",
+  "setGestureTitle": "Cử chỉ",
+  "setGesturePortraitSection": "Lướt dọc",
+  "setGestureLandscapeSection": "Toàn màn hình ngang",
+  "setGestureVerticalSection": "Vuốt dọc (1/4 Trái / Phải)",
+  "setGestureLeftBrightnessTitle": "Vuốt trái chỉnh độ sáng",
+  "setGestureLeftBrightnessSub": "Vuốt lên/xuống ở góc trái 1/4 (5%–100%)",
+  "setGestureRightVolumeTitle": "Vuốt phải chỉnh âm lượng",
+  "setGestureRightVolumeSub": "Vuốt lên/xuống ở góc phải 1/4 (0%–200%)",
+  "setGestureEdgeSection": "Nhấn giữ cạnh (Cổ điển · 1/4 Trái / Phải)",
+  "setGestureLeftEdgeTitle": "Nhấn giữ cạnh trái",
+  "setGestureLeftEdgeSheetTitle": "Hành động nhấn giữ cạnh trái",
+  "setGestureRightEdgeTitle": "Nhấn giữ cạnh phải",
+  "setGestureRightEdgeSheetTitle": "Hành động nhấn giữ cạnh phải",
+  "setGestureQuickBothVariable": "Cả hai nhiều tốc độ",
+  "setGestureQuickBothFixed2x": "Cả hai cố định 2x",
+  "setGestureSpeedBarSection": "Kiểu thanh tốc độ cạnh",
+  "setGestureClassicTitle": "Lướt cổ điển",
+  "setGestureClassicSub": "Chạm để tạm dừng/phát · Chạm đúp để thích · Nhấn giữ mở menu",
+  "setGestureDouyinTitle": "Chế độ video ngắn",
+  "setGestureDouyinSub": "Chạm ẩn/hiện giao diện · Chạm đúp tạm dừng/phát · Nhấn giữ tăng tốc",
+  "setVideoFitTitle": "Tỉ lệ & Thu phóng hình",
+  "setVideoFitLandscapeSection": "Toàn màn hình ngang (Khuyên dùng: Lấp đầy)",
+  "setVideoFitPortraitSection": "Lướt dọc (Khuyên dùng: Vừa khung)",
+  "setVideoFitContainTitle": "Vừa khung (Tỉ lệ gốc)",
+  "setVideoFitContainSub": "Hiển thị toàn bộ khung hình; có thể có viền đen",
+  "setVideoFitCoverTitle": "Lấp đầy màn hình (Cắt)",
+  "setVideoFitCoverSub": "Phóng tỉ lệ để bỏ viền đen, cắt nhẹ phần rìa",
+  "setVideoFitFillTitle": "Kéo giãn (Khớp màn hình)",
+  "setVideoFitFillSub": "Lấp đầy không cắt; có thể hơi méo tỉ lệ",
+  "setNetFeedTitle": "Cài đặt Nguồn & WebDAV",
+  "setNetFeedSavedSnack": "Đã lưu cài đặt Nguồn & WebDAV",
+  "setNetFeedIntro": "Đặt tiêu đề mặc định và chu kỳ làm mới chung cho nguồn M3U/JSON. Từng nguồn riêng lẻ có thể ghi đè.",
+  "setNetFeedUaLabel": "User-Agent mặc định (tùy chọn)",
+  "setNetFeedRefererLabel": "Referer mặc định (tùy chọn)",
+  "setNetFeedRefreshTitle": "Chu kỳ tự làm mới",
+  "setNetFeedRefreshSub": "Kiểm tra cập nhật mỗi {hours} giờ",
+  "@setNetFeedRefreshSub": {
+    "placeholders": {
+      "hours": {
+        "type": "String"
+      }
+    }
+  },
+  "setNetFeedHoursUnit": "{hours} giờ",
+  "@setNetFeedHoursUnit": {
+    "placeholders": {
+      "hours": {
+        "type": "String"
+      }
+    }
+  },
+  "setNetFeedDaysUnit": "{days} ngày",
+  "@setNetFeedDaysUnit": {
+    "placeholders": {
+      "days": {
+        "type": "String"
+      }
+    }
+  },
+  "setNetCacheTitle": "Bộ nhớ đệm mạng",
+  "setNetCacheThumbClearedSnack": "Đã xóa bộ nhớ đệm ảnh thu nhỏ",
+  "setNetCacheClearedSnack": "Đã xóa bộ nhớ đệm video mạng",
+  "setNetCacheStrategySheetTitle": "Chính sách lưu đệm",
+  "setNetCacheThumbPolicySheetTitle": "Trích xuất ảnh bìa mạng",
+  "setNetCacheRetentionSheetTitle": "Thời gian lưu đệm",
+  "setNetCacheThumbCapSheetTitle": "Giới hạn ảnh thu nhỏ",
+  "setNetCacheRemoteFolderUpdatedSnack": "Đã cập nhật thư mục con xem trước. Quét lại thư viện mạng để áp dụng.",
+  "setNetCacheMaxSizeSheetTitle": "Giới hạn dung lượng đệm",
+  "setNetCacheIosLocTitle": "Vị trí tải xuống iOS",
+  "setNetCacheStorageSection": "Lưu trữ & Dọn dẹp",
+  "setNetCacheUsageTitle": "Bộ nhớ đệm video mạng",
+  "setNetCacheUsageSub": "Đang dùng {size} ({count} video) · Giới hạn {cap}",
+  "@setNetCacheUsageSub": {
+    "placeholders": {
+      "size": {
+        "type": "String"
+      },
+      "count": {
+        "type": "String"
+      },
+      "cap": {
+        "type": "String"
+      }
+    }
+  },
+  "setNetCacheTasksTitle": "Tác vụ lưu đệm & Tiến độ",
+  "setNetCacheTasksActive": "{count} đang chạy",
+  "@setNetCacheTasksActive": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "setNetCacheTasksViewList": "Xem danh sách",
+  "setNetCachePolicySection": "Tự lưu đệm & Giữ lại",
+  "setNetCacheStrategyTitle": "Kích hoạt lưu đệm",
+  "setNetCacheRetentionTitle": "Thời gian giữ",
+  "setNetCacheMaxSizeTitle": "Giới hạn đệm",
+  "setNetCacheThumbPolicyTitle": "Trích xuất ảnh bìa mạng",
+  "setNetCacheSidecarTitle": "Ưu tiên ảnh xem trước NAS",
+  "setNetCacheSidecarSub": "Khớp ảnh cùng tên trong cùng thư mục hoặc thư mục con trước khi tự trích xuất",
+  "setNetCacheRemoteFolderTitle": "Tên thư mục con xem trước",
+  "setNetCacheThumbCurrentSize": "Đang dùng {size}",
+  "@setNetCacheThumbCurrentSize": {
+    "placeholders": {
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "setNetCacheRemoteFolderDesc": "Các tên thư mục cách nhau bằng dấu phẩy. Ảnh JPG/PNG/WebP trùng khớp sẽ được ưu tiên dùng trước.",
+  "setNetCacheRestoreDefault": "Đặt lại mặc định",
+  "setPlaybackTitle": "Phát lại & Hiển thị",
+  "setPlaybackImmersiveSection": "Toàn màn hình đắm chìm",
+  "setPlaybackImmersiveTitle": "Ẩn thanh trạng thái khi xem",
+  "setPlaybackImmersiveSub": "Ẩn giờ và pin khi xem; vuốt từ cạnh trên để xem nhanh",
+  "setPlaybackAutoClearSection": "Tự ẩn giao diện (Chế độ cổ điển)",
+  "setPlaybackAutoClearDesc": "Tự ẩn nút và thanh tab dưới khi không thao tác ở chế độ cổ điển. Chạm để hiện lại.",
+  "setPlaybackAutoClearCustomChip": "Độ trễ tùy chỉnh",
+  "setPlaybackAutoClearDelayLabel": "Độ trễ tự ẩn",
+  "setPlaybackAutoClearDelayHint": "vd. 3",
+  "setPlaybackSecondsSuffix": "giây",
+  "setPlaybackAutoClearDelayHelper": "Phạm vi: 1–600 giây (mặc định 3 giây)",
+  "setPlaybackHideBottomBarTitle": "Ẩn thanh tab dưới khi lướt",
+  "setPlaybackHideBottomBarSub": "Ẩn 4 tab dưới trong mục Lướt xem để chuyển video ổn định hơn",
+  "setPlaybackBottomBarWakeLabel": "Hiện thanh tab dưới khi",
+  "setPlaybackWakeBackOnly": "Chỉ phím Quay lại",
+  "setPlaybackWakeTapOrBack": "Chạm hoặc phím Quay lại",
+  "setPlaybackWakeBackOnlyDesc": "Chạm tạm dừng/phát vẫn giữ ẩn tab; nhấn Quay lại để hiện 4 tab.",
+  "setPlaybackWakeTapOrBackDesc": "Chạm hiện điều khiển hoặc nhấn Quay lại đều hiện 4 tab.",
+  "setPlaybackAutoResumeSection": "Tự phát tiếp",
+  "setPlaybackAutoResumeTitle": "Tiếp tục vị trí cũ",
+  "setPlaybackAutoResumeSub": "Tự động tua đến vị trí xem gần nhất",
+  "setPlaybackResumeMinLabel": "Độ dài video tối thiểu",
+  "setPlaybackMinutesSuffix": "phút",
+  "setPlaybackResumeMinHelper": "0 = không giới hạn (mặc định ≥ 3 phút để bỏ qua clip ngắn)",
+  "setPlaybackResumeToastTitle": "Hiện thông báo tiếp tục",
+  "setPlaybackResumeToastSub": "Hiện dòng nhỏ \"Tiếp tục tại XX:XX\" ở góc dưới bên phải",
+  "setPlaybackResumeSafeRule": "Quy tắc an toàn: chỉ phát tiếp khi đã xem ≥ 10 giây và còn ≥ 15 giây (< 95%).",
+  "setPlaybackInfoSection": "Thông tin trên màn hình",
+  "setPlaybackResBadgeTitle": "Nhãn độ phân giải",
+  "setPlaybackResBadgeSub": "Hiện nhanh độ phân giải (vd. 1920 x 1080) ở trên cùng trong 3 giây khi bắt đầu video",
+  "setPlaybackZoomResetTitle": "Nút đặt lại thu phóng",
+  "setPlaybackZoomResetSub": "Hiện nút Đặt lại khi đang phóng to; chạm hai ngón cũng đặt lại",
+  "setPlaybackVisualSection": "Hiển thị & Biểu tượng",
+  "setPlaybackVideoFitSub": "Dọc {portrait} · Ngang {landscape}",
+  "@setPlaybackVideoFitSub": {
+    "placeholders": {
+      "portrait": {
+        "type": "String"
+      },
+      "landscape": {
+        "type": "String"
+      }
+    }
+  },
+  "setUpdateCopiedUrlSnack": "Đã sao chép liên kết tải. Hãy mở bằng trình duyệt.",
+  "setUpdateAvailableTitle": "Phiên bản mới {tag}",
+  "@setUpdateAvailableTitle": {
+    "placeholders": {
+      "tag": {
+        "type": "String"
+      }
+    }
+  },
+  "setUpdateCurrentVersion": "Hiện tại: {version}{sizeSuffix}",
+  "@setUpdateCurrentVersion": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      },
+      "sizeSuffix": {
+        "type": "String"
+      }
+    }
+  },
+  "setUpdateDefaultNotes": "Đã có bản phát hành mới. Cài đè lên bản hiện tại để giữ thư viện, thẻ và dấu trang.",
+  "setUpdateIgnoreBtn": "Bỏ qua",
+  "setUpdateLaterBtn": "Để sau",
+  "setUpdateNowBtn": "Cập nhật",
+  "setUpdateCheckFailedTitle": "Kiểm tra cập nhật thất bại",
+  "setUpdateCheckFailedBody": "{message}\n\nThử lại sau, hoặc tải từ GitHub Releases / trang gương, hoặc tệp trong nhóm QQ.",
+  "@setUpdateCheckFailedBody": {
+    "placeholders": {
+      "message": {
+        "type": "String"
+      }
+    }
+  },
+  "setUpdateGithubDlBtn": "GitHub",
+  "setUpdateMirrorDlBtn": "Bản gương",
+  "setUpdateInstallLaunchFailed": "Không mở được trình cài đặt hệ thống. Vui lòng tải và cài qua trình duyệt.",
+  "setUpdateDownloadingPct": "Đang tải…",
+  "setUpdateDownloadingTitle": "Đang tải {tag}",
+  "@setUpdateDownloadingTitle": {
+    "placeholders": {
+      "tag": {
+        "type": "String"
+      }
+    }
+  },
+  "setUpdateNeedsPermTitle": "Cần quyền cài đặt",
+  "setUpdateDlFailedTitle": "Tải bản cập nhật thất bại",
+  "setUpdateNeedsPermBody": "Đã tải xong tệp APK.\n\nCho phép AIxPlayer cài ứng dụng không rõ nguồn trong cài đặt hệ thống, rồi nhấn Thử cài lại.",
+  "setUpdateDlFailedBody": "{error}\n\nBạn cũng có thể mở trang tải bằng trình duyệt.",
+  "@setUpdateDlFailedBody": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "setUpdateNetworkErrorFallback": "Lỗi mạng",
+  "setUpdateRetryInstallBtn": "Thử cài lại",
+  "setStatsTitle": "Thống kê & Thói quen xem",
+  "setStatsPeriodDay": "Ngày",
+  "setStatsPeriodWeek": "Tuần",
+  "setStatsPeriodMonth": "Tháng",
+  "setStatsPeriodYear": "Năm",
+  "setStatsPeriodCustom": "Tùy chọn",
+  "setStatsWindowAll": "Tất cả",
+  "setStatsWindowYear": "{year}",
+  "@setStatsWindowYear": {
+    "placeholders": {
+      "year": {
+        "type": "String"
+      }
+    }
+  },
+  "setStatsWindowCustom": "Khoảng tùy chọn",
+  "setStatsAdvFilterTitle": "Bộ lọc ngày nâng cao",
+  "setStatsQuickRanges": "Khoảng nhanh",
+  "setStatsYesterday": "Hôm qua",
+  "setStatsLast7Days": "7 ngày qua",
+  "setStatsLast30Days": "30 ngày qua",
+  "setStatsLastMonth": "Tháng trước",
+  "setStatsLastYear": "Năm trước",
+  "setStatsDatePickerHelp": "Chọn khoảng ngày bất kỳ",
+  "setStatsCustomRangeBtn": "Chọn khoảng ngày",
+  "setStatsDurZeroMin": "0 phút",
+  "setStatsDurMin": "{mins} phút",
+  "@setStatsDurMin": {
+    "placeholders": {
+      "mins": {
+        "type": "String"
+      }
+    }
+  },
+  "setStatsDurHours": "{hours} giờ",
+  "@setStatsDurHours": {
+    "placeholders": {
+      "hours": {
+        "type": "String"
+      }
+    }
+  },
+  "setStatsDurHoursMin": "{hours} giờ {mins} phút",
+  "@setStatsDurHoursMin": {
+    "placeholders": {
+      "hours": {
+        "type": "String"
+      },
+      "mins": {
+        "type": "String"
+      }
+    }
+  },
+  "setStatsAdvFilterTooltip": "Bộ lọc nâng cao (khoảng ngày tùy chọn)",
+  "setStatsPeriodHint": "Nhóm theo ngày xem gần nhất · Nhấn vào ngày để lọc tùy chọn",
+  "setStatsHeroAllLabel": "Ước tính tổng thời gian xem",
+  "setStatsHeroPeriodLabel": "Thời gian xem ({period})",
+  "@setStatsHeroPeriodLabel": {
+    "placeholders": {
+      "period": {
+        "type": "String"
+      }
+    }
+  },
+  "setStatsMetricPlays": "Lượt xem",
+  "setStatsMetricPlaysVal": "{count}",
+  "@setStatsMetricPlaysVal": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "setStatsMetricCompletion": "Hoàn thành TB",
+  "setStatsMetricFavRatio": "Yêu thích",
+  "setStatsRankTitle": "Video nổi bật (Nhấn để phát)",
+  "setStatsRankRewatched": "Xem lại nhiều",
+  "setStatsRankLongest": "Xem lâu nhất",
+  "setStatsRankRecent": "Xem gần đây",
+  "setStatsRankEmptyAll": "Chưa có lịch sử xem. Hãy xem vài video để thấy thống kê.",
+  "setStatsRankEmptyPeriod": "Không có lịch sử xem trong {period}",
+  "@setStatsRankEmptyPeriod": {
+    "placeholders": {
+      "period": {
+        "type": "String"
+      }
+    }
+  },
+  "setStatsRankPlayerTitle": "Video nổi bật",
+  "setStatsLibraryTitle": "Phân bổ thư viện",
+  "setStatsNetworkLibLabel": "Mạng (NAS)",
+  "setStatsStorageVal": "{count} video · {size}",
+  "@setStatsStorageVal": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      },
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "setStatsCatRankTitle": "Danh mục hàng đầu",
+  "setStatsCatRankSub": "Tính theo lượt xem, tỉ lệ hoàn thành và lượt thích",
+  "setStatsCatRankEmpty": "Chưa đủ dữ liệu xem và danh mục",
+  "setStatsCatMatchPct": "khớp {pct}%",
+  "@setStatsCatMatchPct": {
+    "placeholders": {
+      "pct": {
+        "type": "String"
+      }
+    }
+  },
+  "setStatsTagRankTitle": "Top 8 thẻ",
+  "setStatsTagRankEmpty": "Chưa có lịch sử xem có gắn thẻ",
+  "setStatsTagCount": "#{tag} ({count})",
+  "@setStatsTagCount": {
+    "placeholders": {
+      "tag": {
+        "type": "String"
+      },
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "setStatsUngrouped": "Chưa phân nhóm",
+  "setStatsRowMeta": "{plays} lượt · {watch} · xong {completion}% · {size}",
+  "@setStatsRowMeta": {
+    "placeholders": {
+      "plays": {
+        "type": "String"
+      },
+      "watch": {
+        "type": "String"
+      },
+      "completion": {
+        "type": "String"
+      },
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "setPinSaveFailedSnack": "Lưu PIN thất bại. Kiểm tra quyền bộ nhớ bảo mật.",
+  "setPinSavedSnack": "Đã mã hóa PIN và bật Khóa ứng dụng",
+  "setLlmTestingStatus": "Đang kiểm tra kết nối…",
+  "setUpdateUpToDateSnack": "Bạn đang dùng bản mới nhất ({version})",
+  "@setUpdateUpToDateSnack": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "setUpdateNetworkRetryFallback": "Lỗi mạng. Vui lòng thử lại sau.",
+  "setLangSectionTop20": "Ngôn ngữ phổ biến (Top 20 · Tinh chỉnh)",
+  "setLangSectionExtended": "Ngôn ngữ khác (Mở rộng)",
+  "setGestureShortClassic": "Cổ điển",
+  "setGestureShortDouyin": "Video ngắn",
+  "setStartupTabTitle": "Tab khởi động",
+  "setStartupTabSub": "Tab mặc định khi mở: {tab}",
+  "@setStartupTabSub": {
+    "placeholders": {
+      "tab": {
+        "type": "String"
+      }
+    }
+  },
+  "setFeedSourceAllSummary": "Tất cả video (Cục bộ + Mạng)",
+  "setFeedSourceCustomEmpty": "Tùy chọn (chưa chọn gì)",
+  "setFeedSourceCustomFolders": "Tùy chọn ({sources} nguồn · {folders} thư mục)",
+  "@setFeedSourceCustomFolders": {
+    "placeholders": {
+      "sources": {
+        "type": "String"
+      },
+      "folders": {
+        "type": "String"
+      }
+    }
+  },
+  "setFeedSourceCustomCount": "Tùy chọn ({sources} nguồn)",
+  "@setFeedSourceCustomCount": {
+    "placeholders": {
+      "sources": {
+        "type": "String"
+      }
+    }
+  },
+  "setFeedSourceCustomNames": "Tùy chọn: {names}",
+  "@setFeedSourceCustomNames": {
+    "placeholders": {
+      "names": {
+        "type": "String"
+      }
+    }
+  },
+  "setFeedSourceCustomNamesMore": "Tùy chọn: {names} +{count} nữa",
+  "@setFeedSourceCustomNamesMore": {
+    "placeholders": {
+      "names": {
+        "type": "String"
+      },
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "setAiHelpTitle": "Giao thức & Mô hình hỗ trợ",
+  "setAiHelpS1Title": "1. Giao thức API",
+  "setAiHelpS1Body": "Sử dụng Chat Completions tương thích OpenAI:\n• Kiểm tra: GET <Base URL>/models\n• Phân tích / Tìm / Đề xuất: POST <Base URL>/chat/completions\n• Xác thực: Authorization: Bearer <API Key> (tùy chọn với máy chủ nội bộ)",
+  "setAiHelpS2Title": "2. Yêu cầu mô hình (Quan trọng)",
+  "setAiHelpS2Body": "Phân tích khung hình gửi image_url (data:image/jpeg;base64,...), nên cần mô hình thị giác/đa phương thức. Mô hình chỉ văn bản chỉ dùng được cho tìm kiếm ngữ nghĩa và đề xuất.",
+  "setAiHelpS3Title": "3. Ví dụ Base URL",
+  "setAiHelpS3Body": "• Ollama (cục bộ/LAN): http://192.168.1.100:11434/v1\n  Mô hình thị giác: qwen2.5-vl:7b, gemma3\n• LM Studio: http://192.168.1.100:1234/v1\n• Google AI Studio (tương thích Gemini):\n  https://generativelanguage.googleapis.com/v1beta/openai\n• API tương thích khác (vLLM, OpenAI, OpenRouter…): nhập Base URL kết thúc bằng /v1, API key và ID mô hình thị giác.",
+  "setAiHelpS4Title": "4. Quyền riêng tư",
+  "setAiHelpS4Body": "Khung hình và siêu dữ liệu chỉ được gửi khi bạn chủ động dùng phân tích, tìm kiếm hoặc đề xuất AI. Địa chỉ LAN không bao giờ gửi dữ liệu ra internet.",
+  "setThemeLockedFeatureName": "Chủ đề {name}",
+  "@setThemeLockedFeatureName": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "setThemeLockedProDesc": "Bản miễn phí gồm 3 chủ đề (iOS Tối, iOS Sáng, Xanh Cực Quang). 7 chủ đề tinh chọn còn lại mở khóa với Pro.",
+  "setSectionAdvanced": "Nâng cao",
+  "setAutoPlayEnterFeedTitle": "Tự phát khi vào Lướt xem",
+  "setAutoPlayEnterFeedSub": "Khi tắt, mục Lướt xem sẽ tạm dừng lúc mở để tránh phát tiếng bất ngờ",
+  "setFeedSourceTitle": "Nguồn phát",
+  "setGestureEntrySub": "Dọc {portrait} · Ngang {landscape}",
+  "@setGestureEntrySub": {
+    "placeholders": {
+      "portrait": {
+        "type": "String"
+      },
+      "landscape": {
+        "type": "String"
+      }
+    }
+  },
+  "setPlaybackImmersivePrefix": "Đắm chìm · ",
+  "setPlaybackClearPrefix": "Ẩn {label}",
+  "@setPlaybackClearPrefix": {
+    "placeholders": {
+      "label": {
+        "type": "String"
+      }
+    }
+  },
+  "setPlaybackResumeMinShort": "Tiếp tục ≥{min} phút",
+  "@setPlaybackResumeMinShort": {
+    "placeholders": {
+      "min": {
+        "type": "String"
+      }
+    }
+  },
+  "setPlaybackResumeAnyShort": "Luôn tiếp tục",
+  "setPlaybackResumeOffShort": "Tắt tiếp tục",
+  "setNetCacheEntrySub": "Đang dùng {size} · {strategy} · {retention}",
+  "@setNetCacheEntrySub": {
+    "placeholders": {
+      "size": {
+        "type": "String"
+      },
+      "strategy": {
+        "type": "String"
+      },
+      "retention": {
+        "type": "String"
+      }
+    }
+  },
+  "setSectionNetworkSources": "Nguồn mạng & Kịch bản",
+  "setNetFeedEntrySub": "Tiêu đề mặc định M3U/JSON · làm mới mỗi {hours} giờ",
+  "@setNetFeedEntrySub": {
+    "placeholders": {
+      "hours": {
+        "type": "String"
+      }
+    }
+  },
+  "setSectionStats": "Thống kê & Tùy chọn",
+  "setStatsEntryTitle": "Báo cáo thống kê xem",
+  "setStatsEntrySub": "Thời gian xem, tỉ lệ hoàn thành, danh mục & thẻ hàng đầu",
+  "setStatsProFeatureName": "Báo cáo thống kê xem",
+  "setStatsProDesc": "Tổng thời gian xem, bảng xếp hạng sở thích và phân tích thư viện được mở khóa với Pro.",
+  "setAiHelpEntrySub": "Giao thức OpenAI, yêu cầu thị giác & ví dụ URL",
+  "setAiModelLabel": "Tên mô hình",
+  "setAiApiKeyLabel": "API Key (tùy chọn)",
+  "setAiTmdbKeyLabel": "TMDB API Key (tùy chọn · áp phích & thẻ)",
+  "setAiTmdbKeyHint": "Để trống để ưu tiên .nfo cục bộ, sau đó chuyển sang phân tích AI",
+  "setAiStrategyTitle": "Chính sách gắn thẻ AI",
+  "setAiCategoryMgrTitle": "Danh mục & Thẻ",
+  "setAiCategoryMgrSub": "{cats} danh mục · {tags} thẻ AI (hỗ trợ tạo hàng loạt)",
+  "@setAiCategoryMgrSub": {
+    "placeholders": {
+      "cats": {
+        "type": "String"
+      },
+      "tags": {
+        "type": "String"
+      }
+    }
+  },
+  "setSectionCommunityPro": "Cộng đồng & Bản quyền Pro",
+  "setProActivatedTileTitle": "AIxPlayer Pro · Đã kích hoạt",
+  "setProActivateTileTitle": "Kích hoạt AIxPlayer Pro",
+  "setProActivatedTileSub": "{tier} (ID {id})",
+  "@setProActivatedTileSub": {
+    "placeholders": {
+      "tier": {
+        "type": "String"
+      },
+      "id": {
+        "type": "String"
+      }
+    }
+  },
+  "setProActivateTileSub": "Nhập mã ngoại tuyến (AIX-...) để mở khóa mọi tính năng Pro",
+  "setQqGroupTitle": "Nhóm QQ AIxPlayer",
+  "setQqGroupSub": "Nhóm: {group} (góp ý, hỗ trợ & mã Pro)",
+  "@setQqGroupSub": {
+    "placeholders": {
+      "group": {
+        "type": "String"
+      }
+    }
+  },
+  "setVersionLoading": "Đang đọc phiên bản…",
+  "setLicenseProLabel": "Pro ({tier})",
+  "@setLicenseProLabel": {
+    "placeholders": {
+      "tier": {
+        "type": "String"
+      }
+    }
+  },
+  "setLicenseProDebug": "Pro (Debug)",
+  "setLicenseFree": "Miễn phí",
+  "setAppVersionTitle": "Phiên bản ứng dụng",
+  "setVersionCopiedSnack": "Đã sao chép thông tin phiên bản và môi trường",
+  "setCheckUpdateTitle": "Kiểm tra cập nhật",
+  "setCheckUpdateChecking": "Đang kiểm tra bản mới nhất…",
+  "setCheckUpdateIdle": "Kiểm tra nền sẽ im lặng; kiểm tra thủ công sẽ thông báo",
+  "setPinDialogTitle": "Đặt mã PIN riêng tư",
+  "setPinDialogLabel": "Nhập 4–6 chữ số",
+  "setPinDialogMinErr": "Nhập ít nhất 4 chữ số",
+  "libSizeFilterLabel": "Dung lượng",
+  "libSizeUnlimited": "Bất kỳ",
+  "libSizeFilterTitle": "Lọc theo dung lượng tệp",
+  "libSizeRangeInvalid": "Phạm vi không hợp lệ",
+  "libSizeMatchedCount": "Khớp {matched} / {total}",
+  "@libSizeMatchedCount": {
+    "placeholders": {
+      "matched": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "libSizeQuickRanges": "Mức sẵn",
+  "libSizeDragToAdjust": "Kéo để chỉnh",
+  "libSizeNoLimit": "Không giới hạn",
+  "libSizeExactInputHint": "Giá trị chính xác (trống = không giới hạn)",
+  "libSizeMin": "Tối thiểu",
+  "libSizeMax": "Tối đa",
+  "libSizeMinGreaterThanMax": "Tối thiểu không thể lớn hơn Tối đa",
+  "libSizeIncludeUnknown": "Gồm tệp không rõ dung lượng",
+  "libSizeIncludeUnknownSub": "Giữ lại các mục có dung lượng báo bằng 0 khi lọc",
+  "libSizeApplyMatched": "Áp dụng ({matched})",
+  "@libSizeApplyMatched": {
+    "placeholders": {
+      "matched": {
+        "type": "String"
+      }
+    }
+  },
+  "libSizeApplyUnlimited": "Áp dụng (Tất cả)",
+  "libColdExportLine": "{path}  # {size} | {count} lượt xem",
+  "@libColdExportLine": {
+    "placeholders": {
+      "path": {
+        "type": "String"
+      },
+      "size": {
+        "type": "String"
+      },
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libColdExportCopied": "Đã sao chép {count} đường dẫn để chuyển mã H.265",
+  "@libColdExportCopied": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libColdConfirmMoveTitle": "Chuyển vào Thùng rác?",
+  "libColdConfirmMoveBody": "Đã chọn {count} video ({size}).\nBạn vẫn có thể khôi phục từ Thùng rác. Tiếp tục?",
+  "@libColdConfirmMoveBody": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      },
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "libColdConfirmMoveBtn": "Chuyển",
+  "libColdConfirmEmptyTitle": "Dọn sạch Thùng rác?",
+  "libColdConfirmEmptyBody": "Tất cả video trong Thùng rác sẽ bị xóa vĩnh viễn. Không thể hoàn tác.",
+  "libColdEmptyConfirmBtn": "Xóa vĩnh viễn",
+  "libColdSelectedSummary": "Đã chọn {selected} / {total} ({size})",
+  "@libColdSelectedSummary": {
+    "placeholders": {
+      "selected": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      },
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "libColdEmptyState": "Không có video lớn ít xem. Bộ nhớ đang rất gọn!",
+  "libColdItemSub": "{size} · {count} lượt · {path}",
+  "@libColdItemSub": {
+    "placeholders": {
+      "size": {
+        "type": "String"
+      },
+      "count": {
+        "type": "String"
+      },
+      "path": {
+        "type": "String"
+      }
+    }
+  },
+  "libDupNoneFound": "Không tìm thấy video trùng",
+  "libDupSummary": "{exact} nhóm trùng khớp (tiết kiệm {reclaim}) · {suspected} tương tự",
+  "@libDupSummary": {
+    "placeholders": {
+      "exact": {
+        "type": "String"
+      },
+      "reclaim": {
+        "type": "String"
+      },
+      "suspected": {
+        "type": "String"
+      }
+    }
+  },
+  "libDupSelectExtras": "Chọn bản dư",
+  "libDupEmptyState": "Tuyệt! Không phát hiện video trùng lặp.",
+  "libDupExactBadge": "Trùng khớp",
+  "libDupSuspectedBadge": "Tương tự",
+  "libDupGroupMeta": "{reason} · {count} bản",
+  "@libDupGroupMeta": {
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      },
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libDupRecommendedKeep": "Giữ lại",
+  "libDupItemSub": "{size} · {count} lượt · {path}",
+  "@libDupItemSub": {
+    "placeholders": {
+      "size": {
+        "type": "String"
+      },
+      "count": {
+        "type": "String"
+      },
+      "path": {
+        "type": "String"
+      }
+    }
+  },
+  "libCleanupAssistantTitle": "Dọn dẹp bộ nhớ",
+  "libColdEmptyTrashBtn": "Dọn Thùng rác",
+  "libCleanupTabCold": "Tệp lớn ít xem ({count})",
+  "@libCleanupTabCold": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libCleanupTabDup": "Trùng lặp ({count})",
+  "@libCleanupTabDup": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libColdExportBtn": "Xuất danh sách",
+  "libCleanupMoveToTrashBtn": "Thùng rác ({count})",
+  "@libCleanupMoveToTrashBtn": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libFolderGoUp": "Lên một cấp",
+  "libFolderSubInfoWithSubs": "{videos} video · {subs} thư mục · {size}",
+  "@libFolderSubInfoWithSubs": {
+    "placeholders": {
+      "videos": {
+        "type": "String"
+      },
+      "subs": {
+        "type": "String"
+      },
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "libFolderSubInfo": "{videos} video · {size}",
+  "@libFolderSubInfo": {
+    "placeholders": {
+      "videos": {
+        "type": "String"
+      },
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "libFolderAppOnlyBadge": "Chỉ ứng dụng",
+  "libFolderActions": "Thao tác thư mục",
+  "libFolderOpen": "Mở thư mục",
+  "libFolderPlayAll": "Phát tất cả trong thư mục",
+  "libFolderUnhideMenu": "Bỏ ẩn (Hiện trong Bộ sưu tập)",
+  "libFolderHideMenu": "Khóa & Ẩn (Chỉ ứng dụng)",
+  "libAiSearchEx1": "Video yêu thích xem gần đây",
+  "libAiSearchEx2": "Khoa học viễn tưởng hoặc hành động trên 10 phút",
+  "libAiSearchEx3": "Clip NAS vui nhộn xem giờ trưa",
+  "libAiSearchEx4": "Video biển hoặc du lịch HD",
+  "libAiSearchFailed": "Tìm kiếm AI thất bại: {error}",
+  "@libAiSearchFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "libAiSearchAllIndexed": "Mọi video trong phạm vi đã được lập chỉ mục",
+  "libAiSearchBackfillDone": "Đã lập chỉ mục {count} video",
+  "@libAiSearchBackfillDone": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libAiSearchBackfillInterrupted": "Lập chỉ mục bị gián đoạn: {error}",
+  "@libAiSearchBackfillInterrupted": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "libAiSearchTitle": "Tìm kiếm ngữ nghĩa AI",
+  "libAiSearchPlayAll": "Phát ({count})",
+  "@libAiSearchPlayAll": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libAiSearchHint": "Mô tả nội dung bạn muốn xem…",
+  "libAiSearchSubmit": "Tìm",
+  "libAiSearchScopeAll": "Tất cả",
+  "libAiSearchScopeLocal": "Cục bộ",
+  "libAiSearchScopeNetwork": "Mạng (NAS)",
+  "libAiSearchTryLabel": "Gợi ý thử:",
+  "libAiSearchIntentLlm": "Ý định AI · {count} kết quả",
+  "@libAiSearchIntentLlm": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libAiSearchIntentOffline": "Ý định ngoại tuyến · {count} kết quả",
+  "@libAiSearchIntentOffline": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libAiSearchBackfilling": "Đang lập chỉ mục ngầm ({done}/{total})…",
+  "@libAiSearchBackfilling": {
+    "placeholders": {
+      "done": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "libAiSearchUnindexedHint": "{count} video chưa có tóm tắt/chỉ mục thẻ",
+  "@libAiSearchUnindexedHint": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libAiSearchBackfillBtn": "Lập chỉ mục 10 tiếp",
+  "libAiSearchEmpty": "Không tìm thấy kết quả. Thử diễn đạt khác hoặc lập chỉ mục thêm.",
+  "libBadgeLocal": "Cục bộ",
+  "libCachePromoteSuccess": "Đã lưu vĩnh viễn vào {dest}",
+  "@libCachePromoteSuccess": {
+    "placeholders": {
+      "dest": {
+        "type": "String"
+      }
+    }
+  },
+  "libCachePromoteFailed": "Lưu thất bại. Có thể tệp bộ đệm đã bị thiếu.",
+  "libCacheTasksTitle": "Tải xuống & Bộ nhớ đệm",
+  "libCacheClearFinished": "Xóa mục đã xong",
+  "libCacheTabDownloadsActive": "Tải xuống ({total}) · {active} đang chạy",
+  "@libCacheTabDownloadsActive": {
+    "placeholders": {
+      "total": {
+        "type": "String"
+      },
+      "active": {
+        "type": "String"
+      }
+    }
+  },
+  "libCacheTabDownloads": "Tải xuống ({total})",
+  "@libCacheTabDownloads": {
+    "placeholders": {
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "libCacheTabCachesActive": "Bộ đệm ({total}) · {active} đang chạy",
+  "@libCacheTabCachesActive": {
+    "placeholders": {
+      "total": {
+        "type": "String"
+      },
+      "active": {
+        "type": "String"
+      }
+    }
+  },
+  "libCacheTabCaches": "Bộ đệm ({total})",
+  "@libCacheTabCaches": {
+    "placeholders": {
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "libCountAll": "Tất cả ({count})",
+  "@libCountAll": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libCacheFilterActive": "Đang chạy ({count})",
+  "@libCacheFilterActive": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libCacheFilterCompleted": "Đã xong ({count})",
+  "@libCacheFilterCompleted": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libCacheEmptyDownloadsAll": "Chưa có tải xuống vĩnh viễn\nLưu tại Movies/AIxPlayer và không bị tự xóa bộ đệm",
+  "libCacheEmptyDownloadsActive": "Không có tải xuống đang chạy",
+  "libCacheEmptyDownloadsCompleted": "Không có tải xuống hoàn tất",
+  "libCacheEmptyCachesAll": "Chưa có bộ đệm tạm\nPhát video mạng hoặc nhấn Lưu đệm cục bộ để xem tiến độ",
+  "libCacheEmptyCachesActive": "Không có tác vụ lưu đệm đang chạy",
+  "libCacheEmptyCachesCompleted": "Không có tác vụ lưu đệm hoàn tất",
+  "libCacheStatusQueued": "Đang chờ…",
+  "libCacheStatusDownloadingUnknown": "Đã tải {received}…",
+  "@libCacheStatusDownloadingUnknown": {
+    "placeholders": {
+      "received": {
+        "type": "String"
+      }
+    }
+  },
+  "libCacheStatusPaused": "Tạm dừng · {received} / {total} · {pct}%",
+  "@libCacheStatusPaused": {
+    "placeholders": {
+      "received": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      },
+      "pct": {
+        "type": "String"
+      }
+    }
+  },
+  "libCacheStatusPausedUnknown": "Tạm dừng · {received}",
+  "@libCacheStatusPausedUnknown": {
+    "placeholders": {
+      "received": {
+        "type": "String"
+      }
+    }
+  },
+  "libCacheStatusCompleted": "Xong · {received}",
+  "@libCacheStatusCompleted": {
+    "placeholders": {
+      "received": {
+        "type": "String"
+      }
+    }
+  },
+  "libCacheStatusCancelled": "Đã hủy",
+  "libCacheStatusFailed": "Thất bại: {error}",
+  "@libCacheStatusFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "libCacheUnknownError": "Lỗi không rõ",
+  "libCacheTooltipPause": "Tạm dừng",
+  "libCacheTooltipResume": "Tiếp tục",
+  "libCacheTooltipCancel": "Hủy",
+  "libCacheTooltipDeleteTask": "Xóa tác vụ",
+  "libCacheTooltipPromote": "Lưu vĩnh viễn",
+  "libCacheTooltipPlayDownload": "Phát bản tải",
+  "libCacheTooltipPlayCache": "Phát bản đệm",
+  "libTagBatchCreateCatsTitle": "Tạo nhiều danh mục",
+  "libTagBatchCreateCatsSub": "Phân tách bằng xuống dòng hoặc dấu phẩy để tạo nhiều danh mục cùng lúc:",
+  "libTagBatchCreateCatsHint": "vd. Thể loại, Phong cách, Diễn viên\nhoặc mỗi dòng một mục",
+  "libTagCreateAction": "Tạo",
+  "libTagBatchCreatedCatsSnack": "Đã tạo {count} danh mục",
+  "@libTagBatchCreatedCatsSnack": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libTagBatchAddToCatTitle": "Thêm thẻ vào \"{category}\"",
+  "@libTagBatchAddToCatTitle": {
+    "placeholders": {
+      "category": {
+        "type": "String"
+      }
+    }
+  },
+  "libTagBatchAddToCatSub": "Phân tách bằng dấu phẩy, # hoặc xuống dòng (thẻ ở danh mục khác sẽ chuyển về đây):",
+  "libTagBatchAddToCatHint": "vd. Hành động, Viễn tưởng, Bí ẩn\nhoặc #ChínhKịch #HD",
+  "libTagBatchAddedToCatSnack": "Đã thêm {count} thẻ vào \"{category}\"",
+  "@libTagBatchAddedToCatSnack": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      },
+      "category": {
+        "type": "String"
+      }
+    }
+  },
+  "libTagRenameCatTitle": "Đổi tên danh mục",
+  "libTagCatNameLabel": "Tên danh mục",
+  "libTagPickColorTitle": "Chọn màu cho \"{category}\"",
+  "@libTagPickColorTitle": {
+    "placeholders": {
+      "category": {
+        "type": "String"
+      }
+    }
+  },
+  "libTagApplyTplTitle": "Áp dụng mẫu",
+  "libTagAiGenTplBtn": "Tạo bằng AI",
+  "libTagTplMergeTitle": "Gộp với hiện có (Khuyên dùng)",
+  "libTagTplMergeOnSub": "Giữ danh mục & thẻ hiện tại; chỉ thêm phần còn thiếu",
+  "libTagTplMergeOffSub": "Thay thế danh mục tùy chỉnh hiện tại bằng mẫu đã chọn",
+  "libTagTplAppliedSnack": "Đã áp dụng mẫu \"{title}\"",
+  "@libTagTplAppliedSnack": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "libTagTplApplyBtn": "Áp dụng",
+  "libTagAiGenTplProName": "Trình tạo mẫu danh mục AI",
+  "libTagAiGenTplProDesc": "Tạo mẫu danh mục từ thư viện bằng AI là tính năng Pro. Các mẫu sẵn có vẫn miễn phí.",
+  "libTagAiGenTplDoneSnack": "Đã tạo và gộp {count} danh mục",
+  "@libTagAiGenTplDoneSnack": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libTagNeedAtLeastOneCat": "Hãy tạo ít nhất một danh mục trước",
+  "libTagMoveSelectedTitle": "Chuyển {count} thẻ đã chọn đến",
+  "@libTagMoveSelectedTitle": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libTagCatExistingCount": "{count} thẻ",
+  "@libTagCatExistingCount": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libTagMovedCountSnack": "Đã chuyển {count} thẻ",
+  "@libTagMovedCountSnack": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libTagNeedTwoToMerge": "Chọn ít nhất 2 thẻ để gộp",
+  "libTagMergedSnack": "Đã gộp {count} thẻ thành #{target}",
+  "@libTagMergedSnack": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      },
+      "target": {
+        "type": "String"
+      }
+    }
+  },
+  "libTagBatchDeleteTitle": "Xóa các thẻ đã chọn?",
+  "libTagBatchDeleteBody": "Gỡ {count} thẻ khỏi danh mục và mọi video (không xóa tệp video).",
+  "@libTagBatchDeleteBody": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libTagRemoveBtn": "Gỡ",
+  "libTagBatchDeletedSnack": "Đã gỡ {count} thẻ",
+  "@libTagBatchDeletedSnack": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libTagUngrouped": "Chưa phân nhóm",
+  "libTagSingleActionSub": "Danh mục: {category} · {count} video",
+  "@libTagSingleActionSub": {
+    "placeholders": {
+      "category": {
+        "type": "String"
+      },
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libTagMoveToOtherCat": "Chuyển sang danh mục",
+  "libTagRenameSyncAll": "Đổi tên (mọi video)",
+  "libTagRemoveFromCatKeepUngrouped": "Gỡ khỏi danh mục (giữ chưa phân nhóm)",
+  "libTagDeleteFromAllVideos": "Xóa khỏi mọi video",
+  "libTagRenameTitle": "Đổi tên thẻ",
+  "libTagNewNameLabel": "Tên thẻ mới",
+  "libTagRenamedSnack": "Đã đổi #{oldTag} thành #{newTag}",
+  "@libTagRenamedSnack": {
+    "placeholders": {
+      "oldTag": {
+        "type": "String"
+      },
+      "newTag": {
+        "type": "String"
+      }
+    }
+  },
+  "libTagUngroupedSnack": "Đã gỡ #{tag} khỏi danh mục",
+  "@libTagUngroupedSnack": {
+    "placeholders": {
+      "tag": {
+        "type": "String"
+      }
+    }
+  },
+  "libTagDeletedSnack": "Đã xóa #{tag} khỏi mọi video",
+  "@libTagDeletedSnack": {
+    "placeholders": {
+      "tag": {
+        "type": "String"
+      }
+    }
+  },
+  "libTagAiPolicyTitle": "Chính sách gắn thẻ AI",
+  "libTagAiBuildTplShort": "Mẫu AI",
+  "libTagCatGroupHeader": "Danh mục ({count})",
+  "@libTagCatGroupHeader": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libTagTemplatesBtn": "Mẫu",
+  "libTagBatchCreateShort": "Tạo loạt",
+  "libTagCatCardCollapse": "{count} thẻ · Nhấn để thu gọn",
+  "@libTagCatCardCollapse": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libTagCatCardExpand": "{count} thẻ · Nhấn để mở rộng",
+  "@libTagCatCardExpand": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libTagCatDeletedSnack": "Đã xóa danh mục \"{category}\"",
+  "@libTagCatDeletedSnack": {
+    "placeholders": {
+      "category": {
+        "type": "String"
+      }
+    }
+  },
+  "libTagBatchAddTagsMenu": "Thêm thẻ hàng loạt",
+  "libTagDeleteCatMenu": "Xóa danh mục",
+  "libTagCatEmptyHint": "Chưa có thẻ. Nhấn bên dưới để thêm hàng loạt.",
+  "libTagBatchAddShort": "Thêm thẻ",
+  "libTagSearchHint": "Tìm thẻ…",
+  "libTagFilterUngrouped": "Chưa nhóm ({count})",
+  "@libTagFilterUngrouped": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libTagFilterUnused": "Chưa dùng ({count})",
+  "@libTagFilterUnused": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libTagSelectAllVisible": "Chọn đang hiện",
+  "libTagEmptyFilter": "Không có thẻ khớp",
+  "libTagPoolItemSub": "{category} · {count} video",
+  "@libTagPoolItemSub": {
+    "placeholders": {
+      "category": {
+        "type": "String"
+      },
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libTagSelectedCount": "Đã chọn {count}",
+  "@libTagSelectedCount": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libTagManagerTitle": "Danh mục & Thẻ",
+  "libTagMultiSelectTooltip": "Chọn nhiều",
+  "libTagPoolTab": "Tất cả thẻ ({count})",
+  "@libTagPoolTab": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libTagMoveCatBtn": "Chuyển",
+  "libTagMergeBtn": "Gộp",
+  "libTagCleanupBtn": "Gỡ",
+  "libTagParsedCount": "Phát hiện {count}:",
+  "@libTagParsedCount": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libTagMergeDialogTitle": "Gộp {count} thẻ",
+  "@libTagMergeDialogTitle": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libTagMergeDialogSub": "Các thẻ này sẽ gộp thành một thẻ trên mọi video:",
+  "libTagMergeTargetLabel": "Tên thẻ đích",
+  "libTagMergeConfirmBtn": "Gộp",
+  "libTagAiTplEmptyErr": "AI không trả về danh mục hợp lệ. Hãy thêm mô tả và thử lại.",
+  "libTagAiTplGenFailed": "Tạo thất bại: {error}",
+  "@libTagAiTplGenFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "libTagAiTplDialogTitle": "Trình tạo danh mục AI",
+  "libTagAiTplDialogSub": "Mô tả loại thư viện hoặc sở thích của bạn (tùy chọn; AI cũng xem tiêu đề & thẻ sẵn có):",
+  "libTagAiTplDialogHint": "vd. Anime & MMD, Vlog cắm trại, Phim viễn tưởng…",
+  "libTagAiTplGenerating": "Đang tạo…",
+  "libTagAiTplGenAndMerge": "Tạo & Gộp",
+  "libSrcPasswordSavedKeep": "Mật khẩu (đã lưu · để trống để giữ)",
+  "libSrcPasswordKeepOrig": "Mật khẩu (để trống để giữ hiện tại)",
+  "libSrcPasswordKeep": "Mật khẩu (để trống để giữ)",
+  "libSrcPasswordOptional": "Mật khẩu (tùy chọn)",
+  "libSrcNeedHost": "Hãy nhập máy chủ hoặc địa chỉ IP trước",
+  "libSrcFetchingShares": "Đang lấy danh sách chia sẻ SMB…",
+  "libSrcNoSharesFound": "Đã kết nối nhưng không thấy chia sẻ nào. Hãy nhập thủ công hoặc kiểm tra quyền.",
+  "libSrcSharesFound": "Tìm thấy {count} chia sẻ. Chọn để thêm.",
+  "@libSrcSharesFound": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libSrcHostMultiSharesName": "{host} ({count} chia sẻ)",
+  "@libSrcHostMultiSharesName": {
+    "placeholders": {
+      "host": {
+        "type": "String"
+      },
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libSrcSelectedOneShare": "Đã chọn chia sẻ: {share}",
+  "@libSrcSelectedOneShare": {
+    "placeholders": {
+      "share": {
+        "type": "String"
+      }
+    }
+  },
+  "libSrcSelectedMultiShares": "Đã chọn {count} chia sẻ: {shares}",
+  "@libSrcSelectedMultiShares": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      },
+      "shares": {
+        "type": "String"
+      }
+    }
+  },
+  "libSrcFetchSharesFailed": "Không lấy được chia sẻ: {error}",
+  "@libSrcFetchSharesFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "libSrcFetchingExports": "Đang lấy đường dẫn xuất NFS…",
+  "libSrcNoExportsFound": "Đã kết nối nhưng không thấy đường dẫn xuất. Nhập thủ công (vd. /volume1/video).",
+  "libSrcExportsFound": "Tìm thấy {count} đường dẫn xuất. Chọn một mục.",
+  "@libSrcExportsFound": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libSrcPickNfsExportTitle": "Chọn đường dẫn xuất NFS ({host})",
+  "@libSrcPickNfsExportTitle": {
+    "placeholders": {
+      "host": {
+        "type": "String"
+      }
+    }
+  },
+  "libSrcSelectedExport": "Đã chọn đường dẫn xuất: {exportPath}",
+  "@libSrcSelectedExport": {
+    "placeholders": {
+      "exportPath": {
+        "type": "String"
+      }
+    }
+  },
+  "libSrcFetchExportsFailed": "Không lấy được đường dẫn xuất: {error}",
+  "@libSrcFetchExportsFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "libSrcNeedHostAndExport": "Hãy nhập máy chủ và đường dẫn xuất trước",
+  "libSrcNeedExportPath": "Hãy nhập hoặc duyệt đường dẫn xuất trước",
+  "libSrcTestingNfs": "Đang kiểm tra kết nối NFS…",
+  "libSrcTestNfsOk": "Đã kết nối. Có thể truy cập đường dẫn xuất NFS.",
+  "libSrcTestFailed": "Kết nối thất bại: {error}",
+  "@libSrcTestFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "libSrcNeedWebDavUrl": "Hãy nhập URL WebDAV trước",
+  "libSrcTestingWebDav": "Đang kiểm tra kết nối WebDAV…",
+  "libSrcDefaultWebDavName": "Ổ WebDAV",
+  "libSrcTestWebDavOk": "Đã kết nối. Có thể truy cập thư mục WebDAV.",
+  "libSrcCloudGuideTitle": "Gắn ổ đám mây qua WebDAV",
+  "libSrcCloudGuideStep1": "1. Chạy OpenList (AList) hoặc CloudDrive2 trên PC, NAS hoặc router rồi đăng nhập tài khoản đám mây.",
+  "libSrcCloudGuideStep2": "2. Bật WebDAV (khuyên dùng chuyển hướng 302 trên OpenList để phát trực tiếp CDN).",
+  "libSrcCloudGuideStep3": "3. Nhập http://<LAN-IP>:<port>/dav và thông tin đăng nhập tại đây, nhấn Kiểm tra rồi lưu.",
+  "libSrcCloudGuideNote": "Lưu ý: Gắn qua WebDAV là cách ổn định và an toàn nhất cho tài khoản khi API đám mây chính thức bị hạn chế.",
+  "libSrcNeedHostAndShare": "Hãy nhập máy chủ và chọn một chia sẻ trước",
+  "libSrcTestingConn": "Đang kiểm tra kết nối…",
+  "libSrcTestSmbOk": "Đã kết nối. Có thể truy cập chia sẻ.",
+  "libSrcWebDemoDir": "Thư mục Demo Web",
+  "libSrcPickLocalDirTitle": "Chọn thư mục video cục bộ",
+  "libSrcDefaultLocalFolder": "Thư mục cục bộ",
+  "libSrcDefaultLocalDirName": "Thư mục cục bộ",
+  "libSrcDefaultFeedName": "Nguồn từ xa",
+  "libSrcNeedNfsExport": "Hãy nhập hoặc chọn đường dẫn xuất NFS trước",
+  "libSrcNeedSmbShare": "Hãy nhập hoặc chọn chia sẻ SMB trước",
+  "libSrcEditLocalTitle": "Sửa thư mục cục bộ",
+  "libSrcEditNetworkTitle": "Sửa nguồn mạng",
+  "libAddLocalDir": "Thêm thư mục cục bộ",
+  "libAddNetworkResource": "Thêm nguồn mạng",
+  "libSrcAddTitle": "Thêm nguồn",
+  "libSrcLocalFolderSeg": "Thư mục cục bộ",
+  "libSrcProtocolLabel": "Giao thức",
+  "libSrcProtoWebDav": "WebDAV (gồm ổ đám mây)",
+  "libSrcProtoFeed": "Nguồn M3U / JSON",
+  "libSrcDisplayNameLabel": "Tên hiển thị (tùy chọn)",
+  "libSrcWebDavUrlLabel": "URL WebDAV",
+  "libSrcUserOptionalLabel": "Tên người dùng (tùy chọn)",
+  "libSrcCloudHintTitle": "Phát từ ổ đám mây?",
+  "libSrcCloudGuideBtn": "Hướng dẫn",
+  "libSrcCloudHintSub": "Gắn qua OpenList / AList / CloudDrive2 dưới dạng WebDAV rồi nhập URL ở trên (hỗ trợ 302).",
+  "libSrcOpenListName": "Ổ OpenList",
+  "libSrcCloudDrive2Name": "Ổ CloudDrive2",
+  "libSrcHostRequiredLabel": "Máy chủ / IP *",
+  "libSrcPortLabel": "Cổng",
+  "libSrcExportPathRequiredLabel": "Đường dẫn xuất *",
+  "libSrcNfsExportHelper": "Bật cổng không bảo mật trên NAS; cần quyền rw để xóa/thùng rác",
+  "libSrcBrowseBtn": "Duyệt",
+  "libSrcSubdirOptionalLabel": "Thư mục con (tùy chọn)",
+  "libSrcFeedUrlLabel": "URL nguồn",
+  "libSrcFeedFormatLabel": "Định dạng",
+  "libSrcFeedFormatAuto": "Tự động (M3U/JSON)",
+  "libSrcFeedFormatM3u": "Danh sách M3U / M3U8",
+  "libSrcFeedFormatJson": "JSON / MacCMS",
+  "libSrcRefererOptionalLabel": "Referer (tùy chọn)",
+  "libSrcAllLocalVideosChip": "Tất cả video trên máy",
+  "libSrcLocalLibraryShort": "Thư viện thiết bị",
+  "libSrcDirPathLabel": "Đường dẫn thư mục",
+  "libSrcPickBtn": "Duyệt",
+  "libSrcSmbUserLabel": "Tên người dùng (trống = khách)",
+  "libSrcShareRequiredLabel": "Chia sẻ *",
+  "libSrcShareHint": "movies hoặc duyệt",
+  "libSrcShareHelper": "Nhấn Duyệt để chọn nhiều chia sẻ; bỏ dấu /",
+  "libSrcMultiShareRootHelper": "Quét thư mục gốc của từng chia sẻ đã chọn",
+  "libSrcDomainOptionalLabel": "Nhóm làm việc / Miền (tùy chọn)",
+  "libSrcTestConnBtn": "Kiểm tra",
+  "libSrcSaveAndScanBtn": "Lưu & Quét",
+  "libSrcPickSmbSharesTitle": "Chọn chia sẻ ({host})",
+  "@libSrcPickSmbSharesTitle": {
+    "placeholders": {
+      "host": {
+        "type": "String"
+      }
+    }
+  },
+  "libSrcSelectedSharesCount": "Đã chọn {selected} / {total}",
+  "@libSrcSelectedSharesCount": {
+    "placeholders": {
+      "selected": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "libSrcConfirmCountBtn": "OK ({count})",
+  "@libSrcConfirmCountBtn": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libWebDemoLibrary": "Thư viện Demo Web",
+  "libOfflineSourcesSuffix": " ({count} ngoại tuyến)",
+  "@libOfflineSourcesSuffix": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libBatchEnrichDone": "Đã phân tích {count} video",
+  "@libBatchEnrichDone": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libBatchEnrichFailed": "Phân tích thất bại: {error}",
+  "@libBatchEnrichFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "libBatchCacheDone": "Đã lưu đệm {count} video cục bộ",
+  "@libBatchCacheDone": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libBatchCacheFailed": "Lưu đệm thất bại: {error}",
+  "@libBatchCacheFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "libBatchClearCacheDone": "Đã xóa {count} bộ đệm cục bộ",
+  "@libBatchClearCacheDone": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libBatchRestoreInterestedDone": "Đã khôi phục {count} video",
+  "@libBatchRestoreInterestedDone": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libBatchRestoreTrashDone": "Đã khôi phục {count} video từ Thùng rác",
+  "@libBatchRestoreTrashDone": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libBatchRestoreTrashPartial": "Đã khôi phục {restored}, thất bại {failed}. Kiểm tra thư mục gốc hoặc trùng tên tệp.",
+  "@libBatchRestoreTrashPartial": {
+    "placeholders": {
+      "restored": {
+        "type": "String"
+      },
+      "failed": {
+        "type": "String"
+      }
+    }
+  },
+  "libRestoreCancelled": "Đã hủy khôi phục",
+  "libRestoreFailed": "Khôi phục thất bại: {error}",
+  "@libRestoreFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "libBatchDeletePermTitle": "Xóa vĩnh viễn?",
+  "libBatchDeletePermBody": "Xóa vĩnh viễn {count} video đã chọn ({size})? Không thể hoàn tác.",
+  "@libBatchDeletePermBody": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      },
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "libPermDeleteBtn": "Xóa vĩnh viễn",
+  "libBatchDeletedPermSnack": "Đã xóa vĩnh viễn {count} video",
+  "@libBatchDeletedPermSnack": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libBatchMovedTrashSnack": "Đã chuyển {count} video vào Thùng rác",
+  "@libBatchMovedTrashSnack": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libCleanupCancelled": "Đã hủy",
+  "libDeleteSourceTitle": "Xóa nguồn",
+  "libDeleteSourceBody": "Xóa \"{name}\"?\nThao tác này chỉ xóa mục trong thư viện, không xóa tệp gốc trên thiết bị hay NAS.",
+  "@libDeleteSourceBody": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "libSourceRemovedSnack": "Đã xóa \"{name}\"",
+  "@libSourceRemovedSnack": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "libSourceEditConfig": "Sửa",
+  "libSourceRescan": "Quét lại",
+  "libSourceSpeedTest": "Đo tốc độ",
+  "libScanCancelledNote": " (đã dừng sớm; giữ lại mục đã quét)",
+  "libScanLimitNote": " (đạt giới hạn quét; hãy thử thư mục con)",
+  "libScanSkippedNote": ", bỏ qua {count} thư mục lỗi",
+  "@libScanSkippedNote": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libScanRemovedNote": ", dọn {count} mục cũ",
+  "@libScanRemovedNote": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libScanDoneRemote": "Quét xong: {count} video trong \"{name}\"{removed}{skipped}{limit}{cancelled}",
+  "@libScanDoneRemote": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "count": {
+        "type": "String"
+      },
+      "removed": {
+        "type": "String"
+      },
+      "skipped": {
+        "type": "String"
+      },
+      "limit": {
+        "type": "String"
+      },
+      "cancelled": {
+        "type": "String"
+      }
+    }
+  },
+  "libScanDoneLocalRemoved": "Quét xong: {count} video trong \"{name}\", dọn {removed} mục cũ",
+  "@libScanDoneLocalRemoved": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "count": {
+        "type": "String"
+      },
+      "removed": {
+        "type": "String"
+      }
+    }
+  },
+  "libScanDoneLocal": "Quét xong: {count} video trong \"{name}\"",
+  "@libScanDoneLocal": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libScanFailed": "Quét thất bại: {error}",
+  "@libScanFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "libAllFilesAccessTitle": "Cấp quyền truy cập mọi tệp",
+  "libAllFilesAccessBody": "Ẩn thư mục cần quyền truy cập mọi tệp một lần. Sau đó ẩn/hiện chỉ cần một chạm.",
+  "libAllFilesAccessGrantBtn": "Cấp quyền",
+  "libAllFilesAccessDeniedSnack": "Bị từ chối quyền mọi tệp. Đã hủy ẩn thư mục.",
+  "libMigrateLegacyTitle": "Di chuyển video riêng tư cũ?",
+  "libMigrateLegacyBody": "Video đã di chuyển phát trực tiếp trong Thư viện và Lướt xem dưới Khóa ứng dụng, không cần hỏi lại.",
+  "libMigrateLegacyDone": "Đã di chuyển {count} video vào tải xuống riêng tư",
+  "@libMigrateLegacyDone": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libMigrateLegacyFailed": "Di chuyển chưa hoàn tất: {error}",
+  "@libMigrateLegacyFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "libContinueBtn": "Tiếp tục",
+  "libLockHideShort": "Khóa & Ẩn",
+  "libIosMoveProDesc": "Chuyển video từ Ảnh vào bộ nhớ riêng tư của ứng dụng.",
+  "libIosFilesAppName": "Tệp",
+  "libIosRestoreTitle": "Khôi phục {count} video về {dest}?",
+  "@libIosRestoreTitle": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      },
+      "dest": {
+        "type": "String"
+      }
+    }
+  },
+  "libIosLockTitle": "Khóa & ẩn {count} video?",
+  "@libIosLockTitle": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libIosRestoreFilesBody": "Video đã khôi phục sẽ hiện trong {dest}.",
+  "@libIosRestoreFilesBody": {
+    "placeholders": {
+      "dest": {
+        "type": "String"
+      }
+    }
+  },
+  "libIosRestorePhotosBody": "Video đã khôi phục sẽ hiện trong {dest} như mục mới.",
+  "@libIosRestorePhotosBody": {
+    "placeholders": {
+      "dest": {
+        "type": "String"
+      }
+    }
+  },
+  "libIosLockBody": "Sẽ nhập khoảng {size}; iOS sẽ hỏi xóa bản gốc sau khi xác minh. Ảnh hưởng iCloud & thiết bị đồng bộ. Gỡ AIxPlayer sẽ mất video riêng tư—hãy sao lưu trước.",
+  "@libIosLockBody": {
+    "placeholders": {
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "libIosRestoredSnack": "Đã khôi phục về {dest}",
+  "@libIosRestoredSnack": {
+    "placeholders": {
+      "dest": {
+        "type": "String"
+      }
+    }
+  },
+  "libIosMovedPrivateSnack": "Đã chuyển vào bộ nhớ riêng (chỉ AIxPlayer)",
+  "libIosMoveFailedSnack": "Chưa hoàn tất. Làm mới Thư viện để kiểm tra: {error}",
+  "@libIosMoveFailedSnack": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "libIosLockFolderTitle": "Khóa & Ẩn toàn bộ thư mục?",
+  "libIosLockFolderBody": "Toàn bộ tệp được chuyển từ Tệp vào AIxPlayer và sẽ mất nếu gỡ ứng dụng. Hãy sao lưu trước.",
+  "libToggleFolderVisFailed": "Không đổi được hiển thị thư mục",
+  "libFolderHiddenSnack": "Đã ẩn \"{name}\" (chỉ ứng dụng)",
+  "@libFolderHiddenSnack": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "libFolderUnhiddenSnack": "Đã hiện \"{name}\" (đang quét lại bộ sưu tập)",
+  "@libFolderUnhiddenSnack": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "libLocalRefreshedNew": "Đã làm mới: {count} video cục bộ mới",
+  "@libLocalRefreshedNew": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libLocalRefreshedUpToDate": "Thư viện cục bộ đã mới nhất ({count} video)",
+  "@libLocalRefreshedUpToDate": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libNetRefreshFailed": "Làm mới mạng thất bại. Kiểm tra kết nối.",
+  "libNetRefreshFailNote": ", {count} nguồn lỗi",
+  "@libNetRefreshFailNote": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libNetRefreshed": "Đã làm mới mạng ({count} video{removed}{failed})",
+  "@libNetRefreshed": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      },
+      "removed": {
+        "type": "String"
+      },
+      "failed": {
+        "type": "String"
+      }
+    }
+  },
+  "libCleanupProName": "Trùng lặp & Dọn bộ nhớ",
+  "libCleanupProDesc": "Phân tích tệp lớn ít xem và dọn trùng bằng dấu vân tay là tính năng Pro. Xóa thường và Thùng rác vẫn miễn phí.",
+  "libCleanupFailed": "Dọn dẹp thất bại: {error}",
+  "@libCleanupFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "libIosUnknownLocalSource": "Không xác minh được nguồn video cục bộ",
+  "libIosDeletedCount": "Đã xóa {count} video",
+  "@libIosDeletedCount": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libIosDeletedPartial": "Đã xóa {count}, lỗi {failed} (giữ lại bản ghi)",
+  "@libIosDeletedPartial": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      },
+      "failed": {
+        "type": "String"
+      }
+    }
+  },
+  "libLocalTrashEmpty": "Thùng rác cục bộ trống",
+  "libEmptyLocalTrashTitle": "Dọn sạch Thùng rác cục bộ?",
+  "libEmptyLocalTrashPhotosBody": "Xóa tất cả video trong Thùng rác cục bộ ({count}, {size}), kể cả mục đang bị lọc. Tệp trong app không thể khôi phục. Hủy lời nhắc Ảnh sẽ dừng toàn bộ thao tác.",
+  "@libEmptyLocalTrashPhotosBody": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      },
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "libEmptyLocalTrashBody": "Xóa tất cả video trong Thùng rác cục bộ ({count}, {size}), kể cả mục đang bị lọc. Tệp trong app không thể khôi phục.",
+  "@libEmptyLocalTrashBody": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      },
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "libConfirmEmptyBtn": "Dọn sạch",
+  "libEmptyTrashCancelled": "Đã hủy. Mọi video được giữ lại.",
+  "libEmptyTrashFailed": "Chưa hoàn tất: {error}",
+  "@libEmptyTrashFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "libEmptiedSwipeTrash": "Đã dọn .swipe_trash (giải phóng {count} tệp)",
+  "@libEmptiedSwipeTrash": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libRestoredItemSnack": "Đã khôi phục: {title}",
+  "@libRestoredItemSnack": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "libAiSearchProName": "Tìm kiếm ngữ nghĩa AI",
+  "libAiSearchProDesc": "Tìm kiếm ngữ nghĩa AI xuyên thư viện và xếp hạng lại là tính năng Pro. Tìm từ khóa và lọc thẻ vẫn miễn phí.",
+  "libViewSwitchedSnack": "Bố cục: {mode}",
+  "@libViewSwitchedSnack": {
+    "placeholders": {
+      "mode": {
+        "type": "String"
+      }
+    }
+  },
+  "libPickBrowseModeTitle": "Chọn bố cục xem",
+  "libSortNewestShort": "Mới nhất",
+  "libSortOldestShort": "Cũ nhất",
+  "libSortNameAscShort": "Tên A–Z",
+  "libSortNameDescShort": "Tên Z–A",
+  "libSortSizeDescShort": "Lớn nhất",
+  "libSortSizeAscShort": "Nhỏ nhất",
+  "libSortDurationDescShort": "Dài nhất",
+  "libSortDurationAscShort": "Ngắn nhất",
+  "libSortLastPlayed": "Xem gần đây",
+  "libSortPlayCountDescShort": "Xem nhiều",
+  "libSortPlayCountAscShort": "Xem ít",
+  "libSortColdLargeShort": "Lớn ít xem",
+  "libEmptyTrashIos": "Thùng rác trống",
+  "libEmptyTrashSwipe": "Thùng rác (.swipe_trash) trống",
+  "libEmptyUnwatched": "Không có video chưa xem",
+  "libEmptyDisliked": "Không có video không thích",
+  "libEmptyCached": "Không có video mạng đã lưu đệm",
+  "libEmptySizeFilter": "Không có video khớp dung lượng ({range})",
+  "@libEmptySizeFilter": {
+    "placeholders": {
+      "range": {
+        "type": "String"
+      }
+    }
+  },
+  "libEmptyTagFilter": "Không có video khớp danh mục/thẻ đã chọn",
+  "libEmptyNetwork": "Chưa có video mạng. Hỗ trợ SMB / NFS / WebDAV.",
+  "libEmptyLocal": "Chưa có video cục bộ. Quét máy hoặc thêm thư mục.",
+  "libTagFilterSheetTitle": "Lọc theo Danh mục & Thẻ",
+  "libManageCatsBtn": "Quản lý",
+  "libSearchCatOrTagHint": "Tìm danh mục hoặc thẻ…",
+  "libCatGroupSelected": "Đã chọn nhóm",
+  "libFilterWholeCat": "Lọc cả nhóm",
+  "libCatTagFilterChip": "Thẻ",
+  "libCatTagFilterChipCount": "Thẻ ({count})",
+  "@libCatTagFilterChipCount": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libSortNewestOpt": "Mới nhất trước",
+  "libSortOldestOpt": "Cũ nhất trước",
+  "libSortSizeDescOpt": "Dung lượng: Lớn → Nhỏ",
+  "libSortSizeAscOpt": "Dung lượng: Nhỏ → Lớn",
+  "libSortNameAscOpt": "Tên: A–Z",
+  "libSortNameDescOpt": "Tên: Z–A",
+  "libSortDurationDescOpt": "Thời lượng: Dài → Ngắn",
+  "libSortDurationAscOpt": "Thời lượng: Ngắn → Dài",
+  "libSortPlayCountDescOpt": "Xem nhiều nhất trước",
+  "libSortPlayCountAscOpt": "Xem ít nhất trước",
+  "libSortColdLargeOpt": "Tệp lớn ít xem trước",
+  "libCloseSortMenu": "Đóng menu sắp xếp",
+  "libOfflineBannerSummaryMulti": "{first} ({count} ngoại tuyến)",
+  "@libOfflineBannerSummaryMulti": {
+    "placeholders": {
+      "first": {
+        "type": "String"
+      },
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libOfflineBannerBody": "{summary}\nĐang hiển thị bản đã lưu; video đã lưu đệm vẫn phát được.",
+  "@libOfflineBannerBody": {
+    "placeholders": {
+      "summary": {
+        "type": "String"
+      }
+    }
+  },
+  "libCheckingSourcesBtn": "Đang kiểm tra",
+  "libSortModeTooltip": "Sắp xếp",
+  "libClearFiltersBtn": "Xóa bộ lọc",
+  "libRestoreToPhotosBtn": "Khôi phục về Ảnh",
+  "libRestoreBtn": "Khôi phục",
+  "libBatchClearCacheBtn": "Xóa đệm",
+  "libBatchCacheSelectedBtn": "Lưu đệm",
+  "libBatchAiEnrichBtn": "Thẻ AI",
+  "libIosMovingBanner": "Đang chuyển & xác minh video. Giữ ứng dụng mở.",
+  "libBrowseModeTooltip": "{mode} (nhấn để đổi · giữ để chọn)",
+  "@libBrowseModeTooltip": {
+    "placeholders": {
+      "mode": {
+        "type": "String"
+      }
+    }
+  },
+  "libSearchVideosHint": "Tìm video…",
+  "libClearSearchTooltip": "Xóa tìm kiếm",
+  "libMoreActionsTooltip": "Thêm",
+  "libScanAllLocalDone": "Quét máy xong: tìm thấy {count} video",
+  "@libScanAllLocalDone": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libMigrateLegacyMenu": "Di chuyển video riêng tư cũ",
+  "libScanAllLocalMenu": "Quét mọi video trên máy",
+  "libCacheTasksMenu": "Tải xuống & Bộ nhớ đệm",
+  "libManageSourceTooltip": "Tùy chọn nguồn",
+  "libFilterUnwatched": "Chưa xem",
+  "libFilterCached": "Đã đệm",
+  "libEmptyLocalTrashTooltip": "Dọn Thùng rác cục bộ",
+  "libScanProgressWebDav": "Đang quét WebDAV: {dirs} thư mục · {videos} video · {concurrency}×",
+  "@libScanProgressWebDav": {
+    "placeholders": {
+      "dirs": {
+        "type": "String"
+      },
+      "videos": {
+        "type": "String"
+      },
+      "concurrency": {
+        "type": "String"
+      }
+    }
+  },
+  "libScanProgressOther": "Đang quét {protocol}: {dirs} thư mục · {videos} video{skipped}",
+  "@libScanProgressOther": {
+    "placeholders": {
+      "protocol": {
+        "type": "String"
+      },
+      "dirs": {
+        "type": "String"
+      },
+      "videos": {
+        "type": "String"
+      },
+      "skipped": {
+        "type": "String"
+      }
+    }
+  },
+  "libScanProgressSkippedSuffix": " · bỏ qua {count}",
+  "@libScanProgressSkippedSuffix": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libStopBtn": "Dừng",
+  "libAddNetworkSourceBtn": "Thêm nguồn mạng",
+  "libCurrentFolderEmpty": "Không có video trong thư mục này",
+  "libBackToRootBtn": "Về thư mục gốc",
+  "libFolderLockProName": "Thư mục riêng tư ẩn",
+  "libFolderLockProDesc": "Thư mục bị khóa chỉ hiện trong AIxPlayer và ẩn khỏi bộ sưu tập hệ thống. Nâng cấp Pro để mở khóa.",
+  "libSpeedTestTitle": "Đo tốc độ · {name}",
+  "@libSpeedTestTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "libSpeedTestRunning": "Đang đo độ trễ và tốc độ đọc…",
+  "libSpeedTestLatency": "Độ trễ: {ms} ms",
+  "@libSpeedTestLatency": {
+    "placeholders": {
+      "ms": {
+        "type": "String"
+      }
+    }
+  },
+  "libSpeedTestReadSpeed": "Tốc độ đọc: {mbps} MB/s ({bits} Mbps)",
+  "@libSpeedTestReadSpeed": {
+    "placeholders": {
+      "mbps": {
+        "type": "String"
+      },
+      "bits": {
+        "type": "String"
+      }
+    }
+  },
+  "libSpeedTestSample": "Mẫu: {mb} MB / {sec} giây",
+  "@libSpeedTestSample": {
+    "placeholders": {
+      "mb": {
+        "type": "String"
+      },
+      "sec": {
+        "type": "String"
+      }
+    }
+  },
+  "libSpeedTestNoVideos": "Không có video trong nguồn này để đo tốc độ",
+  "libSpeedTestNoSample": "Không đo được tốc độ đọc",
+  "libSpeedTestQuality": "Đánh giá phát: {quality}",
+  "@libSpeedTestQuality": {
+    "placeholders": {
+      "quality": {
+        "type": "String"
+      }
+    }
+  },
+  "libSpeedTestFailed": "Đo tốc độ thất bại",
+  "libSpeedTestRetestBtn": "Đo lại",
+  "libCardViewsBadge": "👁 {count}",
+  "@libCardViewsBadge": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libListPlaysCount": "{count} lượt xem",
+  "@libListPlaysCount": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  }
+}

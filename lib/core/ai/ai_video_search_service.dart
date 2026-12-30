@@ -409,8 +409,12 @@ class AiVideoSearchService {
   int _compareHits(AiSearchHit a, AiSearchHit b, String sort) {
     switch (sort) {
       case 'newest':
-        final at = a.item.updatedAt ?? DateTime.fromMillisecondsSinceEpoch(0);
-        final bt = b.item.updatedAt ?? DateTime.fromMillisecondsSinceEpoch(0);
+        final at = a.item.fileModifiedAt ??
+            a.item.updatedAt ??
+            DateTime.fromMillisecondsSinceEpoch(0);
+        final bt = b.item.fileModifiedAt ??
+            b.item.updatedAt ??
+            DateTime.fromMillisecondsSinceEpoch(0);
         return bt.compareTo(at);
       case 'mostPlayed':
         return b.item.playCount.compareTo(a.item.playCount);

@@ -1,0 +1,3248 @@
+{
+  "@@locale": "de",
+  "tabFeed": "Feed",
+  "tabLibrary": "Mediathek",
+  "tabLocalLibrary": "Lokal",
+  "tabNetworkLibrary": "Netzwerk",
+  "tabBrowser": "Browser",
+  "tabSettings": "Optionen",
+  "settingsTitle": "Einstellungen",
+  "sectionAppearanceLanguage": "Design & Sprache",
+  "themeTitle": "App-Design",
+  "languageTitle": "App-Sprache",
+  "followSystem": "Systemsprache (Standard)",
+  "followSystemShort": "System",
+  "followSystemSubtitle": "Passt sich automatisch der Gerätesprache an (Top 20 optimiert)",
+  "searchLanguageHint": "Land oder Sprache suchen…",
+  "languagePickerTitle": "Sprache wählen (Top 20 optimiert)",
+  "themeIosDark": "iOS Dunkel",
+  "themeIosLight": "iOS Hell",
+  "themeObsidian": "Kino Schwarzgold",
+  "themeAurora": "Aurora Cyan",
+  "themeSakura": "Sakura Nebel",
+  "themeCatppuccin": "Catppuccin Mocha",
+  "themeTokyoNight": "Tokyo Night",
+  "themeNordFrost": "Nord Frost",
+  "themeRosePineDawn": "Rosé Pine Dawn",
+  "themeEverforest": "Everforest",
+  "sectionPlaybackStorage": "Löschen & Cache",
+  "deleteMoveToTrashTitle": "In .swipe_trash verschieben (empfohlen)",
+  "deleteMoveToTrashSubtitle": "Im Papierkorb wiederherstellbar oder endgültig leerbar",
+  "deletePermanentTitle": "Nach Bestätigung endgültig löschen",
+  "deletePermanentSubtitle": "Direkt lokal oder auf dem NAS löschen (unwiderruflich)",
+  "thumbnailCacheTitle": "Vorschaubild-Cache",
+  "thumbnailCacheSubtitle": ".nomedia-isoliert · Limit {cap} · Belegt {size} MB",
+  "@thumbnailCacheSubtitle": {
+    "placeholders": {
+      "cap": {
+        "type": "String"
+      },
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "clearCacheButton": "Leeren",
+  "cacheClearedSnack": "Vorschaubild-Cache geleert",
+  "sectionPrivacy": "Datenschutz & Sicherheit",
+  "privacyCurtainTitle": "Im Hintergrund weichzeichnen & pausieren",
+  "privacyCurtainSubtitle": "Verbirgt den Bildschirm sofort beim Verlassen der App",
+  "secureScreenTitle": "Screenshots & Vorschau blockieren",
+  "secureScreenSubtitle": "Blendet Inhalte im Android-App-Umschalter aus",
+  "appLockTitle": "App-Sperre (PIN)",
+  "appLockSubtitle": "Entsperren beim Start oder bei Rückkehr erforderlich",
+  "biometricTitle": "Fingerabdruck / Face ID erlauben",
+  "sectionAiEngine": "KI-Erkennung & Modell",
+  "aiSubtitle": "Unterstützt multimodale Vision-Modelle (lokal oder Online-API) für Beschreibungen, Tags und semantische Suche.",
+  "saveAndTestConnection": "Speichern & testen",
+  "testingConnection": "Teste…",
+  "favorite": "Favorit",
+  "favorited": "Favorisiert",
+  "notInterested": "Kein Interesse",
+  "undoNotInterested": "Interesse wiederherstellen",
+  "markedNotInterestedSnack": "Als „Kein Interesse“ markiert",
+  "undoAction": "Rückgängig",
+  "manageTags": "Tags verwalten",
+  "tagInputHint": "Tags eingeben (mit Komma trennen)…",
+  "addTagButton": "Hinzufügen",
+  "saveButton": "Speichern",
+  "existingTagsTitle": "Vorhandene Tags",
+  "enterFullscreen": "Vollbild",
+  "exitFullscreen": "Vollbild beenden",
+  "exitClearScreen": "Klarsicht beenden",
+  "audioOnlyHeader": "Audio-Modus · Hintergrundwiedergabe",
+  "switchToVideo": "Zum Video",
+  "emptyFeedTitle": "Noch keine Videos im Feed",
+  "emptyFeedSubtitle": "Füge unter „Mediathek“ lokale Ordner oder NAS-Freigaben (SMB) hinzu.",
+  "scanLocalNow": "Lokale Videos laden",
+  "goToLibrary": "Zur Mediathek",
+  "viewsUnit": "Aufrufe",
+  "libraryTitle": "Mediathek",
+  "localLibraryTitle": "Lokal",
+  "networkLibraryTitle": "Netzwerk",
+  "allSources": "Alle Quellen",
+  "filterAll": "Alle",
+  "filterFavorites": "Favoriten",
+  "filterDisliked": "Ignoriert",
+  "filterTrash": "Papierkorb",
+  "searchLibraryHint": "Titel oder Tag suchen…",
+  "tagMatchAny": "Mind. eins",
+  "tagMatchAll": "Alle",
+  "clearTagFilter": "Tag-Filter löschen",
+  "batchSelect": "Auswahl",
+  "exitBatchSelect": "Auswahl beenden",
+  "selectAll": "Alle",
+  "deselectAll": "Keine",
+  "restoreInterested": "Wiederherst.",
+  "deleteSelected": "Löschen",
+  "autoPlayNext": "Autoplay",
+  "autoPlayNextHint": "Automatisch zum nächsten Video wechseln",
+  "cleanupToTrash": "In den Papierkorb",
+  "tagFilterLabel": "Tags",
+  "commonCancel": "Abbrechen",
+  "commonConfirm": "Bestätigen",
+  "commonSave": "Speichern",
+  "commonCopy": "Kopieren",
+  "commonClose": "Schließen",
+  "commonDelete": "Löschen",
+  "commonEdit": "Bearbeiten",
+  "commonAdd": "Hinzufügen",
+  "commonRetry": "Erneut",
+  "commonDone": "Fertig",
+  "commonReset": "Zurücksetzen",
+  "commonClear": "Leeren",
+  "commonBack": "Zurück",
+  "commonGotIt": "Verstanden",
+  "commonUnknown": "Unbekannt",
+  "commonEnabled": "Aktiv",
+  "commonDisabled": "Aus",
+  "commonLoading": "Lädt…",
+  "commonRefresh": "Aktualisieren",
+  "commonSearch": "Suche",
+  "commonMore": "Mehr",
+  "commonOk": "OK",
+  "commonYes": "Ja",
+  "commonNo": "Nein",
+  "commonNever": "Nie",
+  "commonSeconds": "{count} Sek.",
+  "@commonSeconds": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "proBadge": "PRO",
+  "proTitle": "AIxPlayer Pro",
+  "proLifetimeMember": "AIxPlayer Pro Lifetime",
+  "proHeroSubtitle": "Einmalzahlung · Offline auf allen Geräten · Alle Updates inkl.",
+  "proActivatedStatus": "Aktiviert: {tier} (Nr. {id})",
+  "@proActivatedStatus": {
+    "placeholders": {
+      "tier": {
+        "type": "String"
+      },
+      "id": {
+        "type": "String"
+      }
+    }
+  },
+  "proPromoBanner": "Aktion: ¥4.9 (statt ¥24.9), gültig 3 Monate, lebenslange Lizenz.",
+  "proBenefitsTitle": "Pro-Vorteile",
+  "proBenefitVaultTitle": "Ordner privat verstecken",
+  "proBenefitVaultSub": "Schreibt .nomedia: nur in AIxPlayer sichtbar, nicht in der Galerie",
+  "proBenefitAiTitle": "KI-Sortierung & Suche",
+  "proBenefitAiSub": "Auto-Tags per Vision, semantische Suche, KI-Feed & Vorlagen",
+  "proBenefitThemesTitle": "10 Designs & eigene Icons",
+  "proBenefitThemesSub": "Catppuccin, Tokyo Night, Nord, Rosé Pine & eigenes Favoriten-Icon",
+  "proBenefitDownloadsTitle": "Unbegrenzte Downloads",
+  "proBenefitDownloadsSub": "Hebt das Limit von 3/Tag auf: Multi-Thread & Fortsetzen",
+  "proBenefitStatsTitle": "Statistiken & Aufräumhilfe",
+  "proBenefitStatsSub": "Duplikatsuche, große Altdateien & Tag-/Wochen-/Monats-/Jahresberichte",
+  "proBenefitPriorityTitle": "Priorität & frühe Betas",
+  "proBenefitPrioritySub": "Schnellere Umsetzung von Wünschen und Vorabzugang zu Features",
+  "proPromoSectionTitle": "Lifetime-Einführungsaktion",
+  "proPromoSectionSub": "Aktionsphase läuft 3 Monate. Käufer behalten Pro lebenslang ohne Aufpreis.",
+  "proPromoTag": "Aktion",
+  "proPromoPermanentNote": "Einmalzahlung · Danach regulär ¥24.9",
+  "proPromoOriginalPrice": "Regulär ¥24.9",
+  "proHowToBuyTitle": "Lizenzschlüssel erhalten",
+  "proHowToBuyStepsZh": "1. Offizielle QQ-Gruppennummer kopieren und beitreten\n2. Admin kontaktieren, um einen Key (AIX-...) zu erhalten\n3. Key in der App einfügen und Pro offline freischalten",
+  "proOfficialQqGroup": "Offizielle QQ-Gruppe: {group}",
+  "@proOfficialQqGroup": {
+    "placeholders": {
+      "group": {
+        "type": "String"
+      }
+    }
+  },
+  "proCopiedQqGroup": "QQ-Gruppe kopiert: {group}",
+  "@proCopiedQqGroup": {
+    "placeholders": {
+      "group": {
+        "type": "String"
+      }
+    }
+  },
+  "proCopiedQqGroupGuide": "QQ-Gruppe {group} kopiert. In QQ suchen und Admin kontaktieren.",
+  "@proCopiedQqGroupGuide": {
+    "placeholders": {
+      "group": {
+        "type": "String"
+      }
+    }
+  },
+  "proCopyQqBuyBtn": "QQ-Gruppe zum Kauf kopieren",
+  "proHowToBuyStepsIntl": "1. Offizielles GitHub-Repository unten kopieren oder öffnen\n2. Issue öffnen und einen Pro-Lizenzschlüssel (AIX-...) anfragen\n3. Schlüssel in der App einfügen und Pro offline freischalten",
+  "proOfficialGithubLabel": "GitHub: {url}",
+  "@proOfficialGithubLabel": {
+    "placeholders": {
+      "url": {
+        "type": "String"
+      }
+    }
+  },
+  "proCopiedGithubGuide": "GitHub-Link kopiert: {url}",
+  "@proCopiedGithubGuide": {
+    "placeholders": {
+      "url": {
+        "type": "String"
+      }
+    }
+  },
+  "proCopyGithubBtn": "GitHub-Link kopieren",
+  "proEnterExistingKeyBtn": "Ich habe einen Key, aktivieren",
+  "proFeatureDialogTitle": "{feature} (Pro)",
+  "@proFeatureDialogTitle": {
+    "placeholders": {
+      "feature": {
+        "type": "String"
+      }
+    }
+  },
+  "proFeatureDialogDefaultDesc": "„{feature}“ ist eine Pro-Funktion. Wiedergabe, manuelle Tags, lokale .nfo, Basis-Designs und 3 Downloads/Tag bleiben kostenlos.",
+  "@proFeatureDialogDefaultDesc": {
+    "placeholders": {
+      "feature": {
+        "type": "String"
+      }
+    }
+  },
+  "proFeatureDialogPromo": "Lifetime-Aktionsangebot:\n· Aktion ¥4.9 (regulär ¥24.9)\n· Endet in 3 Monaten",
+  "proFeatureDialogContactZh": "Kontakt für Lizenzschlüssel:\nQQ-Gruppe: {group}",
+  "@proFeatureDialogContactZh": {
+    "placeholders": {
+      "group": {
+        "type": "String"
+      }
+    }
+  },
+  "proFeatureDialogContactIntl": "Auf GitHub nach einem Lizenzschlüssel fragen:\n{url}",
+  "@proFeatureDialogContactIntl": {
+    "placeholders": {
+      "url": {
+        "type": "String"
+      }
+    }
+  },
+  "proEnterCodeBtn": "Key eingeben",
+  "proBuyCodeBtn": "Key kaufen",
+  "proActivateDialogTitle": "AIxPlayer Pro aktivieren",
+  "proActivateDesc": "Offline-Schlüssel beginnend mit AIX- einfügen, um alle Pro-Funktionen ohne Internet zu aktivieren.",
+  "proActivateEmptyErr": "Bitte Key eingeben (beginnt mit AIX-)",
+  "proActivateInvalidErr": "Key ungültig, abgelaufen oder falsches Format. Bitte prüfen.",
+  "proActivatedSnack": "{tier} aktiviert (Nr. {id})",
+  "@proActivatedSnack": {
+    "placeholders": {
+      "tier": {
+        "type": "String"
+      },
+      "id": {
+        "type": "String"
+      }
+    }
+  },
+  "proActivatePromoHintZh": "Noch kein Key? Aktion ¥4.9 (regulär ¥24.9, noch 3 Monate). QQ-Gruppe: {group}.",
+  "@proActivatePromoHintZh": {
+    "placeholders": {
+      "group": {
+        "type": "String"
+      }
+    }
+  },
+  "proActivatePromoHintIntl": "Noch kein Key? Kontaktiere den Autor über GitHub ({url}) für eine Lifetime-Lizenz.",
+  "@proActivatePromoHintIntl": {
+    "placeholders": {
+      "url": {
+        "type": "String"
+      }
+    }
+  },
+  "proActivateBuyRowBtn": "Kaufen · Pro-Vorteile & Preise ansehen",
+  "proClearLicenseBtn": "Lizenz löschen",
+  "proActivateNowBtn": "Aktivieren",
+  "proTierFounder50": "Gründer-Mitglied",
+  "proTierEarly100": "Early-Bird-Gründer",
+  "proTierEarly300": "Early-Bird Lifetime",
+  "proTierEarly500": "Pionier Lifetime",
+  "proTierDefault": "Pro Lifetime",
+  "speedQualityLatencyOnly": "Nur Latenztest",
+  "speedQualityUltra": "Ultraschnell (4K nativ flüssig)",
+  "speedQualitySmooth": "Flüssig (1080p / 4K problemlos)",
+  "speedQualityGood": "Gut (1080p flüssig)",
+  "speedQualitySlow": "Langsam (hohe Bitraten ruckeln)",
+  "cacheStrategyInstant": "Sofort cachen",
+  "cacheStrategyBalanced": "Ausgewogen",
+  "cacheStrategyDeepWatch": "Nach Ansehen (Standard)",
+  "cacheStrategyDisabled": "Nur Streaming",
+  "cacheStrategyInstantDesc": "Lädt sofort beim Start komplett (ideal bei schnellem WLAN)",
+  "cacheStrategyBalancedDesc": "Cached ab ≥ 5 Sek. oder ≥ 30 %, spart Speicher",
+  "cacheStrategyDeepWatchDesc": "Cached ab ≥ 15 Sek. oder ≥ 60 %, sehr sparsam",
+  "cacheStrategyDisabledDesc": "Nur Live-Streaming ohne lokalen Cache",
+  "cacheRetention1Day": "1 Tag",
+  "cacheRetention3Days": "3 Tage",
+  "cacheRetention7Days": "7 Tage (Standard)",
+  "cacheRetention30Days": "30 Tage",
+  "cacheRetentionForever": "Dauerhaft",
+  "cacheMaxSize2GbDefault": "2 GB (Standard)",
+  "cacheTriggerAuto": "Auto-Cache",
+  "cacheTriggerManual": "Manuell",
+  "cachePausedDownload": "Download pausiert",
+  "cacheCanceledDownload": "Download abgebrochen",
+  "aiModeStrict": "Strikt (vorhandene)",
+  "aiModePreferExisting": "Vorhandene + leicht ergänzen",
+  "aiModeFree": "Frei generieren",
+  "aiModeStrictDesc": "Nutzt nur ausgewählte Tags; erfindet niemals neue.",
+  "aiModePreferExistingDesc": "Bevorzugt vorhandene Tags, ergänzt max. 1–2 neue.",
+  "aiModeFreeDesc": "KI generiert frei Tags anhand von Bild und Titel.",
+  "portraitAutoClear1s": "1 Sek.",
+  "portraitAutoClear3s": "3 Sek. (Standard)",
+  "portraitAutoClear5s": "5 Sek.",
+  "portraitAutoClear10s": "10 Sek.",
+  "portraitAutoClearNever": "Nie",
+  "favIconHeart": "Sanftes Herz",
+  "favIconStar": "Runder Stern",
+  "favIconBookmark": "Lesezeichen",
+  "favIconDiamond": "Diamant",
+  "favIconSparkle": "Funkeln",
+  "favIconCustom": "Eigenes Icon",
+  "favIconHidden": "Ausblenden",
+  "edgeSpeedTiered": "Stufenleiste (empf.)",
+  "edgeSpeedCapsule": "Dicke Kapsel",
+  "edgeSpeedTieredDesc": "Zeigt 2x / 1.5x / 1.25x / 1x / 0.75x übersichtlich an",
+  "edgeSpeedCapsuleDesc": "Schmale halbtransparente Kapsel, verschwindet nach 1 Sek.",
+  "edgeActionVariableSpeed": "Stufen-Tempo",
+  "edgeActionFixed2xLock": "Fest 2x (wischen sperren)",
+  "edgeActionMenu": "Wiedergabemenü",
+  "edgeActionDeleteSlide": "Löschen (wischen bestät.)",
+  "edgeActionFixed2xLockShort": "Fest 2x",
+  "edgeActionMenuShort": "Menü",
+  "edgeActionDeleteSlideShort": "Wisch-Löschen",
+  "edgeActionVariableSpeedDesc": "Lang drücken: 5 Stufen, hoch/runter wählen, loslassen aktiviert",
+  "edgeActionFixed2xLockDesc": "Lang drücken: 2x, zum Schloss wischen zum Sperren",
+  "edgeActionMenuDesc": "Öffnet an beiden Rändern das Wiedergabemenü",
+  "edgeActionDeleteSlideDesc": "Zeigt Lösch-Blase; hineinwischen und loslassen zum Löschen",
+  "videoFitContain": "Einpassen",
+  "videoFitCover": "Ausfüllen",
+  "videoFitFill": "Strecken",
+  "libBrowseFolder": "Ordner",
+  "libBrowseGrid2": "2er-Raster",
+  "libBrowseGrid3": "3er-Raster",
+  "libBrowseList": "Liste",
+  "feedSourceAll": "Alle Videos",
+  "feedSourceLocalOnly": "Nur lokal",
+  "feedSourceNetworkOnly": "Nur Netzwerk",
+  "feedSourceCustom": "Benutzerdef.",
+  "feedSourceAllDesc": "Mischt alle lokalen und Netzwerk-Videos",
+  "feedSourceLocalOnlyDesc": "Zeigt nur lokale Videos auf dem Gerät",
+  "feedSourceNetworkOnlyDesc": "Zeigt nur SMB / WebDAV / Feeds",
+  "feedSourceCustomDesc": "Zeigt nur ausgewählte Quellen",
+  "netThumbAlways": "Immer auto",
+  "netThumbCachedOnly": "Bei Bedarf (empf.)",
+  "netThumbDisabled": "Aus",
+  "netThumbAlwaysDesc": "Erstellt automatisch Vorschauen beim Durchsuchen",
+  "netThumbCachedOnlyDesc": "Speichert Vorschau erst bei Cache oder ab 3 Sek. Wiedergabe",
+  "netThumbDisabledDesc": "Keine Netzwerk-Vorschauen, nur Platzhalter",
+  "thumbCacheCap1GbDefault": "1 GB (Standard)",
+  "iosDestAsk": "Jedes Mal fragen",
+  "iosDestAskDesc": "Speicherort vor jedem Download wählen",
+  "iosDestPhotos": "Fotos-App",
+  "iosDestPhotosDesc": "Direkt in der iPhone-Fotos-App sichtbar",
+  "iosDestFiles": "Dateien · AIxPlayer",
+  "iosDestFilesDesc": "Im App-Ordner gespeichert, nicht in Fotos",
+  "iosDestPrivate": "Nur in AIxPlayer",
+  "iosDestPrivateDesc": "Privater App-Ordner (wird bei Deinstallation gelöscht)",
+  "iosDestDialogTitle": "Speicherort wählen",
+  "iosDestRemember": "Auswahl merken",
+  "dupReasonFingerprint": "Größe & Kopf-/End-Fingerabdruck identisch",
+  "dupReasonNameSize": "Dateiname & Größe identisch",
+  "dupReasonSimilarTitle": "Normalisierter Titel gleich (evtl. andere Qualität)",
+  "updateErrRateLimited": "Zu viele GitHub-Anfragen, später erneut versuchen",
+  "updateErrHttp": "Prüfung fehlgeschlagen (HTTP {code})",
+  "@updateErrHttp": {
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "updateErrNoVersion": "Keine Remote-Version gefunden",
+  "updateErrTimeout": "Zeitüberschreitung: GitHub ggf. nicht erreichbar",
+  "updateErrParse": "Versionsinfos konnten nicht gelesen werden",
+  "updateErrNetwork": "Netzwerkfehler: GitHub ggf. nicht erreichbar",
+  "updateUnknownVersion": "Unbekannte Version",
+  "updateDlUnsupported": "In-App-APK-Installation hier nicht unterstützt",
+  "updateDlUnsupportedWeb": "Im Web nicht unterstützt",
+  "updateDlFailedHttp": "Download fehlgeschlagen (HTTP {code})",
+  "@updateDlFailedHttp": {
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "updateDlEmptyFile": "Heruntergeladene Datei ist leer",
+  "updateDlCanceled": "Download abgebrochen",
+  "privacyBiometricReason": "Authentifizieren, um AIxPlayer zu entsperren",
+  "privacyLockTitle": "AIxPlayer ist gesperrt",
+  "privacyLockSubtitle": "PIN eingeben oder Biometrie nutzen",
+  "privacyPinHint": "PIN eingeben",
+  "privacyPinWrong": "Falsche PIN, erneut versuchen",
+  "privacyUnlockBtn": "Entsperren",
+  "privacyBiometricBtn": "Biometrie",
+  "privacyVaultUnavailableWeb": "Ordner ausblenden ist im Web nicht verfügbar",
+  "defaultLocalSourceName": "Lokale Mediathek (Standard)",
+  "defaultBrowserDownloadTag": "Browser-Download",
+  "folderHideInvalidPath": "Ungültiger Ordnerpfad",
+  "folderHideWebUnsupported": "Galerie-Sichtbarkeit im Web nicht unterstützt",
+  "folderHideSimulated": "Als versteckt markiert (Simulation)",
+  "folderUnhideDone": "Wieder sichtbar",
+  "folderHideCleared": "Versteckt-Status entfernt",
+  "folderHideNoNativeResult": "Keine Antwort vom nativen Kanal",
+  "folderHideIosHint": "iOS unterstützt kein .nomedia. Aktiviere Face ID in den Einstellungen.",
+  "folderHideRecorded": "Versteckter Ordner gespeichert",
+  "folderUnhideRecorded": "Versteckt-Status aufgehoben",
+  "folderHideFailed": "Ordnersichtbarkeit konnte nicht geändert werden",
+  "llmTestConnected": "Verbunden (HTTP {code})",
+  "@llmTestConnected": {
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "llmTestBadStatus": "Unerwarteter Statuscode: HTTP {code}",
+  "@llmTestBadStatus": {
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "llmTestFailed": "Verbindung fehlgeschlagen: {error}",
+  "@llmTestFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "errNetworkOpenStream": "Videostream konnte nicht geöffnet werden",
+  "errNetworkEmptyStream": "Leerer Videostream",
+  "errSmbConnectFailed": "SMB-Fehler: {detail}",
+  "@errSmbConnectFailed": {
+    "placeholders": {
+      "detail": {
+        "type": "String"
+      }
+    }
+  },
+  "errSmbAuthFailed": "SMB-Anmeldung fehlgeschlagen: Zugangsdaten prüfen",
+  "errSmbShareNotFound": "SMB-Freigabe nicht gefunden",
+  "errWebdavConnectFailed": "WebDAV-Fehler: {detail}",
+  "@errWebdavConnectFailed": {
+    "placeholders": {
+      "detail": {
+        "type": "String"
+      }
+    }
+  },
+  "errWebdavAuthFailed": "WebDAV-Anmeldung fehlgeschlagen: Zugangsdaten prüfen",
+  "errWebdavNotFound": "WebDAV-Pfad nicht gefunden (HTTP 404)",
+  "errNfsConnectFailed": "NFS-Fehler: {detail}",
+  "@errNfsConnectFailed": {
+    "placeholders": {
+      "detail": {
+        "type": "String"
+      }
+    }
+  },
+  "errNfsMountFailed": "NFS-Mount fehlgeschlagen: Export & Rechte prüfen",
+  "errSourceTimeout": "Zeitüberschreitung: Netzwerk oder Server prüfen",
+  "errGenericFailed": "Fehlgeschlagen: {detail}",
+  "@errGenericFailed": {
+    "placeholders": {
+      "detail": {
+        "type": "String"
+      }
+    }
+  },
+  "brwSiteBingSearch": "Bing",
+  "brwSiteBilibili": "Bilibili",
+  "brwBookmarkRemoved": "Lesezeichen entfernt",
+  "brwBookmarkAdded": "Zu Lesezeichen hinzugefügt",
+  "brwBookmarkAddedToFolder": "Zu „{folder}“ hinzugefügt",
+  "@brwBookmarkAddedToFolder": {
+    "placeholders": {
+      "folder": {
+        "type": "String"
+      }
+    }
+  },
+  "brwSniffedTag": "Erkannt",
+  "brwSniffedSourceName": "Erkannte Videos",
+  "brwSavedToNetworkLib": "In „Mediathek → Netzwerk“ gespeichert",
+  "brwDailyLimitTitle": "Tageslimit erreicht",
+  "brwDailyLimitBody": "Gratis-Version: {limit} Downloads/Tag ({usedToday}/{limit} genutzt). Reset um 0:00 Uhr. Streaming & Netzwerk-Favoriten bleiben unbegrenzt. Upgrade auf Pro für unbegrenzte Downloads.",
+  "@brwDailyLimitBody": {
+    "placeholders": {
+      "limit": {
+        "type": "String"
+      },
+      "usedToday": {
+        "type": "String"
+      }
+    }
+  },
+  "brwViewProBenefits": "Pro ansehen",
+  "brwDownloadStartedTo": "Download nach {target} gestartet…",
+  "@brwDownloadStartedTo": {
+    "placeholders": {
+      "target": {
+        "type": "String"
+      }
+    }
+  },
+  "brwViewProgress": "Fortschritt",
+  "brwDownloadedTo": "Gespeichert in {target}",
+  "@brwDownloadedTo": {
+    "placeholders": {
+      "target": {
+        "type": "String"
+      }
+    }
+  },
+  "brwPlayNow": "Abspielen",
+  "brwDownloadInterrupted": "Unterbrochen (Fortsetzen in Aufgaben): {error}",
+  "@brwDownloadInterrupted": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "brwExportBookmarksDialogTitle": "Chrome-Lesezeichen exportieren",
+  "brwBookmarksExported": "Lesezeichen exportiert (Chrome/Edge-kompatibel)",
+  "brwBookmarksCopiedHtml": "Lesezeichen-HTML in Zwischenablage kopiert",
+  "brwImportBookmarksDialogTitle": "Chrome-/Edge-Lesezeichen importieren (HTML)",
+  "brwImportNoValidBookmarks": "Keine gültigen Lesezeichen gefunden",
+  "brwBookmarksImportedCount": "{count} neue Lesezeichen importiert",
+  "@brwBookmarksImportedCount": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "brwBookmarksSheetTitle": "Lesezeichen ({count})",
+  "@brwBookmarksSheetTitle": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "brwImportBtn": "Import",
+  "brwExportChromeBtn": "Export Chrome",
+  "brwAllCount": "Alle ({count})",
+  "@brwAllCount": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "brwUngrouped": "Ohne Ordner",
+  "brwBookmarksEmpty": "Keine Lesezeichen. Stern in der Adressleiste antippen.",
+  "brwBookmarkFolderEmpty": "Keine Lesezeichen in diesem Ordner",
+  "brwMoveFolderTooltip": "Verschieben",
+  "brwHistorySheetTitle": "Verlauf ({count})",
+  "@brwHistorySheetTitle": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "brwClearAll": "Alle löschen",
+  "brwHistoryEmpty": "Kein Verlauf",
+  "brwErudaExecFailed": "[AIxPlayer] Eruda-Fehler: {error}",
+  "@brwErudaExecFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "brwOpenPageFirstForScript": "Öffne zuerst eine Webseite, um ein Skript auszuführen",
+  "brwScriptRanOnPage": "„{name}“ ausgeführt",
+  "@brwScriptRanOnPage": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "brwHome": "Start",
+  "brwHomeSearchHint": "Suchen oder URL eingeben",
+  "brwGoTooltip": "Los",
+  "brwFrequentSites": "Häufige Seiten",
+  "brwMyBookmarks": "Meine Lesezeichen",
+  "brwManageExport": "Verwalten / Export",
+  "brwNavBack": "Zurück",
+  "brwNavForward": "Vor",
+  "brwStopLoading": "Stopp",
+  "brwMenuTooltip": "Menü",
+  "brwMenuBookmarks": "Lesezeichen",
+  "brwMenuHistory": "Verlauf",
+  "brwMenuDownloads": "Downloads",
+  "brwMenuUserscripts": "Via-Skripte",
+  "brwAdblockOn": "Werbeblocker: EIN",
+  "brwAdblockOff": "Werbeblocker: AUS",
+  "brwAddBookmark": "Lesezeichen",
+  "brwReloadPage": "Neu laden",
+  "brwBackToHome": "Startseite",
+  "brwAddressBarHint": "URL oder Suche",
+  "brwUnbookmarkTooltip": "Entfernen",
+  "brwBookmarkTooltip": "Merken",
+  "brwDownloadingBannerPct": "Lade ({count}): {title} · {pct}%",
+  "@brwDownloadingBannerPct": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      },
+      "title": {
+        "type": "String"
+      },
+      "pct": {
+        "type": "String"
+      }
+    }
+  },
+  "brwDownloadingBannerSize": "Lade ({count}): {title} · {size}",
+  "@brwDownloadingBannerSize": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      },
+      "title": {
+        "type": "String"
+      },
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "brwView": "Öffnen",
+  "brwPageLoadFailed": "Laden fehlgeschlagen: {desc} ({type})",
+  "@brwPageLoadFailed": {
+    "placeholders": {
+      "desc": {
+        "type": "String"
+      },
+      "type": {
+        "type": "String"
+      }
+    }
+  },
+  "brwReturnHome": "Zur Startseite",
+  "brwFoundVideosCount": "{count} Video(s) gefunden",
+  "@brwFoundVideosCount": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "brwSniffedVideosCount": "{count} Video(s) erkannt",
+  "@brwSniffedVideosCount": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "brwProbingDurationSize": "Prüfe Dauer & Größe…",
+  "brwNoSniffedVideos": "Keine herunterladbaren Videos erkannt",
+  "brwRenameFileTooltip": "Umbenennen",
+  "brwProbing": "Prüfe…",
+  "brwVariantHighest": "{label} (Max.)",
+  "@brwVariantHighest": {
+    "placeholders": {
+      "label": {
+        "type": "String"
+      }
+    }
+  },
+  "brwPlay": "Abspielen",
+  "brwDownload": "Laden",
+  "brwCustomFileNameTitle": "Dateiname anpassen",
+  "brwDownloadFileNameLabel": "Dateiname (ohne Endung)",
+  "brwSelectedFileEmpty": "Gewählte Datei ist leer",
+  "brwScriptImported": "Skript importiert: {name}",
+  "@brwScriptImported": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "brwImportFailed": "Import fehlgeschlagen: {error}",
+  "@brwImportFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "brwUserscriptSheetTitle": "Via- / Userskripte ({count})",
+  "@brwUserscriptSheetTitle": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "brwErudaTitle": "Seiten-Debugger (Eruda)",
+  "brwErudaSubtitle": "CDN bei Bedarf (0 MB App-Größe), schwebendes Debug-Icon",
+  "brwRun": "Start",
+  "brwPasteUserscriptLabel": "JS-Skript einfügen (unterstützt // ==UserScript==)",
+  "brwImportFile": "Datei import.",
+  "brwAddScript": "Hinzufügen",
+  "brwConsoleLogsTitle": "Konsolen-Logs ({count})",
+  "@brwConsoleLogsTitle": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "brwConsoleLogsEmpty": "Keine Logs (console-Ausgaben & JS-Fehler erscheinen hier)",
+  "brwEditScriptTitle": "Skript bearbeiten",
+  "brwScriptNameLabel": "Skriptname",
+  "brwScriptMatchesLabel": "URL-Muster (Komma, z. B. *://*/*)",
+  "brwScriptCodeLabel": "JS-Code",
+  "brwNameLabel": "Name",
+  "brwFolderInputLabel": "Ordner (leer = ohne Ordner)",
+  "brwMoveBookmarkFolderTitle": "Lesezeichen verschieben",
+  "brwFolderNameInputLabel": "Ordnername (leer = ohne Ordner)",
+  "brwOpenWindowTitle": "Fenster öffnen",
+  "brwCloseWindowTooltip": "Fenster schließen",
+  "feedModeSequential": "Reihenfolge",
+  "feedModeListLoop": "Liste wiederh.",
+  "feedModeSingleLoop": "Video wiederh.",
+  "feedModeShuffleNoRepeat": "Zufall (ohne Wdh.)",
+  "feedModeSmartRecommend": "KI-Empfehlung",
+  "feedModeUnwatchedRecommend": "Ungesehen",
+  "feedDefaultLocalSourceName": "Lokale Mediathek (Std.)",
+  "feedAiNotConfiguredTitle": "KI nicht konfiguriert",
+  "feedAiNotConfiguredContent": "Bitte richte zuerst die KI in den Einstellungen ein.",
+  "feedAiGoToSettingsBtn": "Einrichten",
+  "feedIntroTitle": "Feed-Tipps",
+  "feedIntroContent": "· Lang drücken für Quelle (lokale/NAS-Ordner), Tempo, Details, Helligkeit & 200% Lautstärke.\n· Zum Beschleunigen halten und nach unten zum Schloss ziehen, um das Tempo zu sperren.",
+  "feedIntroDontShowAgain": "Nicht mehr zeigen",
+  "feedIntroConfirm": "OK",
+  "feedLocalCacheDeleted": "Lokaler Cache gelöscht",
+  "feedLocalCacheStarted": "Hintergrund-Caching gestartet",
+  "feedAlreadyDownloadedPermanent": "Video bereits dauerhaft heruntergeladen",
+  "feedPromotingCacheToDownload": "Wandle Cache in dauerhaften Download um…",
+  "feedPromotedToDestination": "Gespeichert in {dest}",
+  "@feedPromotedToDestination": {
+    "placeholders": {
+      "dest": {
+        "type": "String"
+      }
+    }
+  },
+  "feedPromoteFailedRetry": "Umwandlung fehlgeschlagen, erneut versuchen",
+  "feedPermanentDownloadStarted": "Dauerhafter Download nach {dest}",
+  "@feedPermanentDownloadStarted": {
+    "placeholders": {
+      "dest": {
+        "type": "String"
+      }
+    }
+  },
+  "feedResumedAtPosition": "Fortgesetzt bei {time}",
+  "@feedResumedAtPosition": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "feedProSmartRecommendTitle": "KI-Empfehlungen",
+  "feedProSmartRecommendDesc": "KI-Empfehlungen sind in Pro verfügbar. Reihenfolge, Schleife und Zufall bleiben kostenlos.",
+  "feedProAiEnrichTitle": "KI-Erkennung & Auto-Tags",
+  "feedProAiEnrichDesc": "KI-Vision-Tagging ist in Pro verfügbar. Manuelle Tags & lokale .nfo bleiben kostenlos.",
+  "feedCastSystemHint": "Aktiviere „Drahtlose Übertragung / Bildschirmspiegelung“ in den Systemeinstellungen",
+  "feedAiEnriching": "Erkenne Inhalt & erstelle Tags…",
+  "feedAiEnrichSuccess": "{source} fertig: {count} Tag(s) erstellt",
+  "@feedAiEnrichSuccess": {
+    "placeholders": {
+      "source": {
+        "type": "String"
+      },
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "feedAiEnrichFailed": "Fehler: {error}",
+  "@feedAiEnrichFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "feedDeletePermanentTitle": "Endgültig löschen?",
+  "feedDeletePermanentContent": "„{title}“ wird dauerhaft gelöscht (SMB ohne Papierkorb). Unwiderruflich.",
+  "@feedDeletePermanentContent": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "feedDeletePermanentConfirmBtn": "Löschen",
+  "feedDeleteMissingCleaned": "Datei fehlt, Eintrag bereinigt: {title}",
+  "@feedDeleteMissingCleaned": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "feedDeleteMissingOrNoPerm": "Fehler: Datei fehlt oder keine Berechtigung",
+  "feedDeletePermanentDone": "Gelöscht: {title}",
+  "@feedDeletePermanentDone": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "feedDeleteFailed": "Löschen fehlgeschlagen: {error}",
+  "@feedDeleteFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "feedTrashCanceled": "Abgebrochen, Video behalten",
+  "feedTrashFailed": "Fehler: {error}",
+  "@feedTrashFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "feedMovedToTrash": "Im Papierkorb: {title}",
+  "@feedMovedToTrash": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "feedUndoTrashFailed": "Rückgängig fehlgeschlagen: {error}",
+  "@feedUndoTrashFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "feedUnfavoritedToast": "Aus Favoriten entfernt",
+  "feedNetworkSlowWithSpeed": "Langsames Netz · ~{speed}, lang drücken zum Cachen",
+  "@feedNetworkSlowWithSpeed": {
+    "placeholders": {
+      "speed": {
+        "type": "String"
+      }
+    }
+  },
+  "feedNetworkSlowGeneric": "Langsames Netz · WLAN wechseln oder cachen",
+  "feedVideoLoadFailed": "Video konnte nicht geladen werden",
+  "feedVideoLoadFailedDetail": "Ladefehler: {error}",
+  "@feedVideoLoadFailedDetail": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "feedNetworkPlayFailed": "Netzwerkvideo nicht abspielbar. Verbindung und Server prüfen.",
+  "feedReloadVideo": "Neu laden",
+  "feedUnlockScreenTooltip": "Entsperren",
+  "feedLockScreenTooltip": "Sperren",
+  "feedSpeedLabel": "Tempo",
+  "feedAiRecommendBadge": "KI · {reason}",
+  "@feedAiRecommendBadge": {
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "feedNoPlayableVideo": "Keine abspielbaren Videos",
+  "feedSourceSummaryAll": "Alle (lokal + Netzwerk)",
+  "feedSourceSummaryCustomEmpty": "Eigene (keine gewählt)",
+  "feedSourceSummaryCustomSourcesFolders": "Eigene ({sources} Q. · {folders} Ord.)",
+  "@feedSourceSummaryCustomSourcesFolders": {
+    "placeholders": {
+      "sources": {
+        "type": "String"
+      },
+      "folders": {
+        "type": "String"
+      }
+    }
+  },
+  "feedSourceSummaryCustomSelectedCount": "Eigene ({count} Quellen)",
+  "@feedSourceSummaryCustomSelectedCount": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "feedSourceSummaryCustomNames": "Eigene: {names}",
+  "@feedSourceSummaryCustomNames": {
+    "placeholders": {
+      "names": {
+        "type": "String"
+      }
+    }
+  },
+  "feedSourceSummaryCustomNamesMore": "Eigene: {names} +{count}",
+  "@feedSourceSummaryCustomNamesMore": {
+    "placeholders": {
+      "names": {
+        "type": "String"
+      },
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "feedSourceListSeparator": ", ",
+  "feedFolderRootName": "(Stammordner)",
+  "feedSourceSheetTitle": "Feed-Quellen",
+  "feedSourcePickHeader": "Quellen & Ordner ({selected}/{total})",
+  "@feedSourcePickHeader": {
+    "placeholders": {
+      "selected": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "feedSourceDeselectAll": "Keine",
+  "feedSourceNoConfigured": "Keine Quellen vorhanden. In „Mediathek“ scannen oder hinzufügen.",
+  "feedSourceAllFoldersSubtitle": "{type} · Alle Ordner",
+  "@feedSourceAllFoldersSubtitle": {
+    "placeholders": {
+      "type": {
+        "type": "String"
+      }
+    }
+  },
+  "feedSourceLimitedFoldersSubtitle": "{type} · {count} Ordner gewählt",
+  "@feedSourceLimitedFoldersSubtitle": {
+    "placeholders": {
+      "type": {
+        "type": "String"
+      },
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "feedSourceCollapseFoldersTooltip": "Ordner einklappen",
+  "feedSourceExpandFoldersTooltip": "Ordner im Baum wählen",
+  "feedSourceCollapseAll": "Alle zuklappen",
+  "feedSourceExpandAll": "Alle aufklappen",
+  "feedSourceRestoreAllFolders": "Alle Ordner",
+  "feedOptFavoriteTapToCancel": "Tippen zum Entfernen",
+  "feedOptNotFavorited": "Kein Favorit",
+  "feedOptAiEnrichTitle": "KI-Vision / Scraper",
+  "feedOptCachedDeleteTitle": "Im Cache · Cache löschen",
+  "feedOptCacheToLocalTitle": "Lokal cachen",
+  "feedOptCachedBadge": "Gecached",
+  "feedOptTempCleanableBadge": "Temporär",
+  "feedOptDownloadedTitle": "Dauerhaft gespeichert",
+  "feedOptDownloadingTitle": "Wird heruntergeladen…",
+  "feedOptPromoteCacheTitle": "Cache dauerhaft speichern",
+  "feedOptDownloadPermanentTitle": "Laden (dauerhaft)",
+  "feedOptDownloadedBadge": "Geladen",
+  "feedOptDownloadingBadge": "Lädt",
+  "feedOptQuickPromoteBadge": "Sofort",
+  "feedOptExemptCleanBadge": "Geschützt",
+  "feedOptVideoDetailsTitle": "Videodetails",
+  "feedOptVideoDetailsTrailing": "Codec / Aufl. / Bitrate",
+  "feedOptBrightnessTitle": "Helligkeit",
+  "feedOptResetDefault": "Standard",
+  "feedOptVolumeTitle": "Lautstärke",
+  "feedOptVolumeBoostBadge": "{percent}% (Boost)",
+  "@feedOptVolumeBoostBadge": {
+    "placeholders": {
+      "percent": {
+        "type": "String"
+      }
+    }
+  },
+  "feedOptVolumeBoostLabel": "{percent}% Boost",
+  "@feedOptVolumeBoostLabel": {
+    "placeholders": {
+      "percent": {
+        "type": "String"
+      }
+    }
+  },
+  "feedOptVideoFitTitle": "Bildformat",
+  "feedOptVideoZoomTitle": "Bildzoom",
+  "feedOptPlaybackOrderTitle": "Reihenfolge",
+  "feedOptCastTitle": "Casten",
+  "feedOptCastTrailing": "Drahtlose Übertragung",
+  "feedOptAudioOnlyTitle": "Nur Audio",
+  "feedOptAudioOnlyOnTrailing": "An (tippen aus)",
+  "feedOptAudioOnlyOffTrailing": "Display aus / Hintergrund",
+  "feedOptClearScreenTitle": "Klarsicht",
+  "feedOptRotateScreenTitle": "Bildschirm drehen",
+  "feedOptClearScreenOffTrailing": "Buttons & Text ausblenden",
+  "feedDetailsSourceLocal": "Lokale Mediathek",
+  "feedDetailsSourceSmb": "SMB-Netzwerkfreigabe",
+  "feedDetailsSourceWebdav": "WebDAV-Server",
+  "feedDetailsSourceNfs": "NFS-Netzwerkfreigabe",
+  "feedDetailsSourceRemoteFeed": "Feed / Erkannter Stream",
+  "feedDetailsSourceScript": "Erweiterung",
+  "feedDetailsVideoBitrate": "Video {rate}",
+  "@feedDetailsVideoBitrate": {
+    "placeholders": {
+      "rate": {
+        "type": "String"
+      }
+    }
+  },
+  "feedDetailsAudioBitrate": "Audio {rate}",
+  "@feedDetailsAudioBitrate": {
+    "placeholders": {
+      "rate": {
+        "type": "String"
+      }
+    }
+  },
+  "feedDetailsFieldTitle": "Titel",
+  "feedDetailsFieldContainer": "Container",
+  "feedDetailsFieldVideoCodec": "Videocodec",
+  "feedDetailsFieldAudioCodec": "Audiocodec",
+  "feedDetailsFieldResolution": "Auflösung",
+  "feedDetailsFieldFps": "FPS",
+  "feedDetailsFieldBitrate": "Bitrate",
+  "feedDetailsFieldDuration": "Dauer",
+  "feedDetailsFieldSize": "Dateigröße",
+  "feedDetailsFieldSource": "Quelle",
+  "feedDetailsFieldPath": "Pfad / URL",
+  "feedSpeedPickerTitle": "Wiedergabetempo",
+  "feedSpeedNormal1x": "1.0x Normal",
+  "feedZoomRestoredToast": "Zoom zurückgesetzt",
+  "feedZoomPercentToast": "Zoom {pct}%",
+  "@feedZoomPercentToast": {
+    "placeholders": {
+      "pct": {
+        "type": "String"
+      }
+    }
+  },
+  "feedSpeedRestored1xToast": "Tempo 1x wiederhergestellt",
+  "feedSpeedLocked2xToast": "Tempo 2x gesperrt",
+  "feedSpeedSwitchedToast": "Tempo: {speed}",
+  "@feedSpeedSwitchedToast": {
+    "placeholders": {
+      "speed": {
+        "type": "String"
+      }
+    }
+  },
+  "feedZoomResetButton": "Reset",
+  "feedDeleteReleaseConfirm": "Loslassen zum Löschen",
+  "feedDeleteSlideInHint": "Zum Löschen wischen",
+  "feedSpeedReleaseRestore1x": "Loslassen für 1x",
+  "feedSpeedReleaseLock2x": "Loslassen zum Sperren (2x)",
+  "feedSpeedSlideDownLock2x": "Hierher ziehen für 2x-Sperre",
+  "feedSpeedSlideSelectHint": "Ziehen für Wahl · Loslassen: {speed}",
+  "@feedSpeedSlideSelectHint": {
+    "placeholders": {
+      "speed": {
+        "type": "String"
+      }
+    }
+  },
+  "setFavIconTitle": "Favoriten-Icon",
+  "setFavIconBuiltinSection": "Integrierte Icons",
+  "setFavIconCustomSection": "Eigenes Icon",
+  "setFavIconCustomFeatureName": "Eigenes Favoriten-Icon",
+  "setFavIconCustomProDesc": "Eigene Bilder als Favoriten-Icon sind in Pro verfügbar. Integrierte Icons bleiben kostenlos.",
+  "setFavIconWebUnsupported": "Bildimport im Web nicht unterstützt",
+  "setFavIconPickerTitle": "Eigenes Icon wählen",
+  "setFavIconImportedSnack": "Eigenes Icon übernommen",
+  "setFavIconImportRowTitle": "Aus Galerie importieren (PNG / JPG)",
+  "setFavIconImportSelectedSub": "Eigenes Icon aktiv, tippen zum Ändern",
+  "setFavIconImportEmptySub": "Transparentes PNG empfohlen",
+  "setFavIconClearRestore": "Eigenes Icon entfernen",
+  "setFavIconDisplayModeSection": "Anzeige",
+  "setFavIconHiddenSub": "Kein Icon im Player; Status im Menü und per Doppeltipp",
+  "setGestureTitle": "Gesten",
+  "setGesturePortraitSection": "Hochformat-Feed",
+  "setGestureLandscapeSection": "Querformat-Vollbild",
+  "setGestureVerticalSection": "Vertikal wischen (linkes / rechtes Viertel)",
+  "setGestureLeftBrightnessTitle": "Links wischen: Helligkeit",
+  "setGestureLeftBrightnessSub": "Linkes Viertel hoch/runter (5%~100%)",
+  "setGestureRightVolumeTitle": "Rechts wischen: Lautstärke",
+  "setGestureRightVolumeSub": "Rechtes Viertel hoch/runter (0%~200%)",
+  "setGestureEdgeSection": "Rand lang drücken (Klassisch · 1/4 L / R)",
+  "setGestureLeftEdgeTitle": "Linker Rand lang",
+  "setGestureLeftEdgeSheetTitle": "Aktion linker Rand",
+  "setGestureRightEdgeTitle": "Rechter Rand lang",
+  "setGestureRightEdgeSheetTitle": "Aktion rechter Rand",
+  "setGestureQuickBothVariable": "Beide Stufen-Tempo",
+  "setGestureQuickBothFixed2x": "Beide fest 2x",
+  "setGestureSpeedBarSection": "Tempoleisten-Stil",
+  "setGestureClassicTitle": "Klassische Gesten",
+  "setGestureClassicSub": "Tipp: Pause/Play · Doppeltipp: Favorit · Lang: Menü",
+  "setGestureDouyinTitle": "Douyin-/TikTok-Modus",
+  "setGestureDouyinSub": "Tipp: Steuerung · Doppeltipp: Pause/Play · Lang: Tempo",
+  "setVideoFitTitle": "Bildformat & Skalierung",
+  "setVideoFitLandscapeSection": "Querformat (empfohlen: Ausfüllen)",
+  "setVideoFitPortraitSection": "Hochformat (empfohlen: Einpassen)",
+  "setVideoFitContainTitle": "Einpassen (Originalformat)",
+  "setVideoFitContainSub": "Komplettes Bild, evtl. schwarze Balken",
+  "setVideoFitCoverTitle": "Ausfüllen (proportional)",
+  "setVideoFitCoverSub": "Keine Balken, Ränder leicht beschnitten",
+  "setVideoFitFillTitle": "Strecken (erzwungen)",
+  "setVideoFitFillSub": "Kein Beschnitt, ggf. leichte Verzerrung",
+  "setNetFeedTitle": "Feeds & WebDAV",
+  "setNetFeedSavedSnack": "Feed- & WebDAV-Einstellungen gespeichert",
+  "setNetFeedIntro": "Standard-Header & Aktualisierung für M3U/JSON-Feeds. Pro Quelle überschreibbar.",
+  "setNetFeedUaLabel": "Standard-User-Agent (optional)",
+  "setNetFeedRefererLabel": "Standard-Referer (optional)",
+  "setNetFeedRefreshTitle": "Auto-Aktualisierung",
+  "setNetFeedRefreshSub": "Alle {hours} Std. prüfen",
+  "@setNetFeedRefreshSub": {
+    "placeholders": {
+      "hours": {
+        "type": "String"
+      }
+    }
+  },
+  "setNetFeedHoursUnit": "{hours} Std.",
+  "@setNetFeedHoursUnit": {
+    "placeholders": {
+      "hours": {
+        "type": "String"
+      }
+    }
+  },
+  "setNetFeedDaysUnit": "{days} Tage",
+  "@setNetFeedDaysUnit": {
+    "placeholders": {
+      "days": {
+        "type": "String"
+      }
+    }
+  },
+  "setNetCacheTitle": "Netzwerk-Cache",
+  "setNetCacheThumbClearedSnack": "Vorschaubild-Cache geleert",
+  "setNetCacheClearedSnack": "Netzwerk-Video-Cache geleert",
+  "setNetCacheStrategySheetTitle": "Cache-Strategie",
+  "setNetCacheThumbPolicySheetTitle": "Netzwerk-Vorschaubilder",
+  "setNetCacheRetentionSheetTitle": "Cache-Aufbewahrung",
+  "setNetCacheThumbCapSheetTitle": "Limit Vorschaubild-Cache",
+  "setNetCacheRemoteFolderUpdatedSnack": "Unterordner gespeichert (Netzwerk neu scannen)",
+  "setNetCacheMaxSizeSheetTitle": "Max. Cache-Größe",
+  "setNetCacheIosLocTitle": "iOS-Speicherort",
+  "setNetCacheStorageSection": "Speicher & Bereinigung",
+  "setNetCacheUsageTitle": "Video-Cache belegt",
+  "setNetCacheUsageSub": "{size} ({count} Videos) · Limit {cap}",
+  "@setNetCacheUsageSub": {
+    "placeholders": {
+      "size": {
+        "type": "String"
+      },
+      "count": {
+        "type": "String"
+      },
+      "cap": {
+        "type": "String"
+      }
+    }
+  },
+  "setNetCacheTasksTitle": "Aufgaben & Fortschritt",
+  "setNetCacheTasksActive": "{count} aktiv",
+  "@setNetCacheTasksActive": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "setNetCacheTasksViewList": "Liste öffnen",
+  "setNetCachePolicySection": "Auto-Cache-Regeln",
+  "setNetCacheStrategyTitle": "Cache-Auslöser",
+  "setNetCacheRetentionTitle": "Aufbewahrungsdauer",
+  "setNetCacheMaxSizeTitle": "Speicherlimit",
+  "setNetCacheThumbPolicyTitle": "Netzwerk-Vorschauen",
+  "setNetCacheSidecarTitle": "NAS-Vorschaubilder bevorzugen",
+  "setNetCacheSidecarSub": "Nutzt gleichnamige Bilder im Ordner & Vorschau-Unterordnern",
+  "setNetCacheRemoteFolderTitle": "Vorschau-Unterordner",
+  "setNetCacheThumbCurrentSize": "Belegt: {size}",
+  "@setNetCacheThumbCurrentSize": {
+    "placeholders": {
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "setNetCacheRemoteFolderDesc": "Kommagetrennt. Sucht JPG/PNG/WebP mit gleichem Namen im Ordner und diesen Unterordnern.",
+  "setNetCacheRestoreDefault": "Standard",
+  "setPlaybackTitle": "Wiedergabe & Anzeige",
+  "setPlaybackImmersiveSection": "Immersives Vollbild",
+  "setPlaybackImmersiveTitle": "Statusleiste ausblenden",
+  "setPlaybackImmersiveSub": "Verbirgt Uhr & Akku beim Abspielen; von oben wischen zum Zeigen",
+  "setPlaybackAutoClearSection": "Auto-Ausblenden (Hochformat)",
+  "setPlaybackAutoClearDesc": "Blendet Bedienelemente bei Inaktivität aus; tippen zum Einblenden.",
+  "setPlaybackAutoClearCustomChip": "Auto-Timer",
+  "setPlaybackAutoClearDelayLabel": "Verzögerung",
+  "setPlaybackAutoClearDelayHint": "z. B. 3",
+  "setPlaybackSecondsSuffix": "Sek.",
+  "setPlaybackAutoClearDelayHelper": "1–600 Sek. (Standard: 3 Sek.)",
+  "setPlaybackHideBottomBarTitle": "Navigationsleiste ausblenden",
+  "setPlaybackHideBottomBarSub": "Verbirgt die 4 Tabs im Feed für ruhigeres Wischen",
+  "setPlaybackBottomBarWakeLabel": "Leiste einblenden",
+  "setPlaybackWakeBackOnly": "Nur Zurück-Taste",
+  "setPlaybackWakeTapOrBack": "Tippen / Zurück",
+  "setPlaybackWakeBackOnlyDesc": "Tippen blendet Tabs nicht ein; nur Zurück zeigt sie.",
+  "setPlaybackWakeTapOrBackDesc": "Tippen oder Zurück zeigt die 4 Tabs an.",
+  "setPlaybackAutoResumeSection": "Auto-Fortsetzen",
+  "setPlaybackAutoResumeTitle": "Position merken",
+  "setPlaybackAutoResumeSub": "Springt beim Öffnen zur letzten Wiedergabeposition",
+  "setPlaybackResumeMinLabel": "Mindestdauer für Fortsetzen",
+  "setPlaybackMinutesSuffix": "Min.",
+  "setPlaybackResumeMinHelper": "0 = alle (Standard ≥ 3 Min., um kurze Clips zu überspringen)",
+  "setPlaybackResumeToastTitle": "Kurzer Hinweis bei Fortsetzung",
+  "setPlaybackResumeToastSub": "Zeigt unten rechts „Fortgesetzt bei XX:XX“",
+  "setPlaybackResumeSafeRule": "Regel: aktiv bei ≥ 10 Sek. gespielt & ≥ 15 Sek. übrig (< 95%).",
+  "setPlaybackInfoSection": "Bildinfos",
+  "setPlaybackResBadgeTitle": "Auflösung anzeigen",
+  "setPlaybackResBadgeSub": "Zeigt Auflösung (z. B. 1920 x 1080) für 3 Sek. beim Start",
+  "setPlaybackZoomResetTitle": "Zoom-Reset-Button",
+  "setPlaybackZoomResetSub": "Zeigt „Reset“ nach Zoom; 2-Finger-Doppeltipp klappt immer",
+  "setPlaybackVisualSection": "Bild & Icons",
+  "setPlaybackVideoFitSub": "Hoch {portrait} · Quer {landscape}",
+  "@setPlaybackVideoFitSub": {
+    "placeholders": {
+      "portrait": {
+        "type": "String"
+      },
+      "landscape": {
+        "type": "String"
+      }
+    }
+  },
+  "setUpdateCopiedUrlSnack": "Link kopiert, im Browser öffnen",
+  "setUpdateAvailableTitle": "Neue Version {tag}",
+  "@setUpdateAvailableTitle": {
+    "placeholders": {
+      "tag": {
+        "type": "String"
+      }
+    }
+  },
+  "setUpdateCurrentVersion": "Aktuell: {version}{sizeSuffix}",
+  "@setUpdateCurrentVersion": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      },
+      "sizeSuffix": {
+        "type": "String"
+      }
+    }
+  },
+  "setUpdateDefaultNotes": "Update verfügbar. Drüberinstallieren behält Mediathek, Tags & Lesezeichen.",
+  "setUpdateIgnoreBtn": "Ignorieren",
+  "setUpdateLaterBtn": "Später",
+  "setUpdateNowBtn": "Aktualisieren",
+  "setUpdateCheckFailedTitle": "Prüfung fehlgeschlagen",
+  "setUpdateCheckFailedBody": "{message}\n\nSpäter erneut versuchen oder über Pgyer / GitHub Releases / QQ-Gruppe laden.",
+  "@setUpdateCheckFailedBody": {
+    "placeholders": {
+      "message": {
+        "type": "String"
+      }
+    }
+  },
+  "setUpdateGithubDlBtn": "GitHub",
+  "setUpdateMirrorDlBtn": "CN-Spiegel",
+  "setUpdateInstallLaunchFailed": "Installer konnte nicht gestartet werden. Bitte im Browser laden.",
+  "setUpdateDownloadingPct": "Lädt…",
+  "setUpdateDownloadingTitle": "Lade {tag}",
+  "@setUpdateDownloadingTitle": {
+    "placeholders": {
+      "tag": {
+        "type": "String"
+      }
+    }
+  },
+  "setUpdateNeedsPermTitle": "Berechtigung nötig",
+  "setUpdateDlFailedTitle": "Download fehlgeschlagen",
+  "setUpdateNeedsPermBody": "APK geladen.\n\nErlaube „Unbekannte Apps installieren“ für AIxPlayer und tippe dann „Erneut“.",
+  "setUpdateDlFailedBody": "{error}\n\nAlternativ im Browser öffnen.",
+  "@setUpdateDlFailedBody": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "setUpdateNetworkErrorFallback": "Netzwerkfehler",
+  "setUpdateRetryInstallBtn": "Erneut",
+  "setStatsTitle": "Statistik & Vorlieben",
+  "setStatsPeriodDay": "Tag",
+  "setStatsPeriodWeek": "Wo.",
+  "setStatsPeriodMonth": "Mon.",
+  "setStatsPeriodYear": "Jahr",
+  "setStatsPeriodCustom": "Eigen",
+  "setStatsWindowAll": "Gesamter Verlauf",
+  "setStatsWindowYear": "Jahr {year}",
+  "@setStatsWindowYear": {
+    "placeholders": {
+      "year": {
+        "type": "String"
+      }
+    }
+  },
+  "setStatsWindowCustom": "Eigener Zeitraum",
+  "setStatsAdvFilterTitle": "Erweiterter Datumsfilter",
+  "setStatsQuickRanges": "Schnellauswahl",
+  "setStatsYesterday": "Gestern",
+  "setStatsLast7Days": "Letzte 7 Tage",
+  "setStatsLast30Days": "Letzte 30 Tage",
+  "setStatsLastMonth": "Letzter Monat",
+  "setStatsLastYear": "Letztes Jahr",
+  "setStatsDatePickerHelp": "Tage, Wochen oder Monate wählen",
+  "setStatsCustomRangeBtn": "Eigener Datumsbereich",
+  "setStatsDurZeroMin": "0 Min.",
+  "setStatsDurMin": "{mins} Min.",
+  "@setStatsDurMin": {
+    "placeholders": {
+      "mins": {
+        "type": "String"
+      }
+    }
+  },
+  "setStatsDurHours": "{hours} Std.",
+  "@setStatsDurHours": {
+    "placeholders": {
+      "hours": {
+        "type": "String"
+      }
+    }
+  },
+  "setStatsDurHoursMin": "{hours} Std. {mins} Min.",
+  "@setStatsDurHoursMin": {
+    "placeholders": {
+      "hours": {
+        "type": "String"
+      },
+      "mins": {
+        "type": "String"
+      }
+    }
+  },
+  "setStatsAdvFilterTooltip": "Erweitert (eigener Zeitraum)",
+  "setStatsPeriodHint": "Nach letztem Aufruf · Datum für Filter antippen",
+  "setStatsHeroAllLabel": "Geschätzte Wiedergabezeit",
+  "setStatsHeroPeriodLabel": "Zeitraum ({period})",
+  "@setStatsHeroPeriodLabel": {
+    "placeholders": {
+      "period": {
+        "type": "String"
+      }
+    }
+  },
+  "setStatsMetricPlays": "Aufrufe",
+  "setStatsMetricPlaysVal": "{count}",
+  "@setStatsMetricPlaysVal": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "setStatsMetricCompletion": "Ø Abschluss",
+  "setStatsMetricFavRatio": "Favoritenanteil",
+  "setStatsRankTitle": "Top-Videos (tippen zum Start)",
+  "setStatsRankRewatched": "Oft gesehen",
+  "setStatsRankLongest": "Längste Zeit",
+  "setStatsRankRecent": "Kürzlich",
+  "setStatsRankEmptyAll": "Noch kein Verlauf. Schau erst ein paar Videos.",
+  "setStatsRankEmptyPeriod": "Keine Aufrufe in: {period}",
+  "@setStatsRankEmptyPeriod": {
+    "placeholders": {
+      "period": {
+        "type": "String"
+      }
+    }
+  },
+  "setStatsRankPlayerTitle": "Rangliste",
+  "setStatsLibraryTitle": "Mediathek & Speicher",
+  "setStatsNetworkLibLabel": "Netzwerk (NAS)",
+  "setStatsStorageVal": "{count} · {size}",
+  "@setStatsStorageVal": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      },
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "setStatsCatRankTitle": "Lieblingskategorien",
+  "setStatsCatRankSub": "Aus Aufrufen, Abschlussrate & Favoriten",
+  "setStatsCatRankEmpty": "Noch nicht genug Daten",
+  "setStatsCatMatchPct": "{pct}% Treffer",
+  "@setStatsCatMatchPct": {
+    "placeholders": {
+      "pct": {
+        "type": "String"
+      }
+    }
+  },
+  "setStatsTagRankTitle": "Top 8 häufige Tags",
+  "setStatsTagRankEmpty": "Keine Tag-Daten",
+  "setStatsTagCount": "#{tag} ({count})",
+  "@setStatsTagCount": {
+    "placeholders": {
+      "tag": {
+        "type": "String"
+      },
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "setStatsUngrouped": "Ohne Gruppe",
+  "setStatsRowMeta": "{plays}× · {watch} · {completion}% · {size}",
+  "@setStatsRowMeta": {
+    "placeholders": {
+      "plays": {
+        "type": "String"
+      },
+      "watch": {
+        "type": "String"
+      },
+      "completion": {
+        "type": "String"
+      },
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "setPinSaveFailedSnack": "PIN konnte nicht gespeichert werden",
+  "setPinSavedSnack": "PIN verschlüsselt gespeichert & Sperre aktiv",
+  "setLlmTestingStatus": "Teste API-Verbindung…",
+  "setUpdateUpToDateSnack": "Aktuell ({version})",
+  "@setUpdateUpToDateSnack": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "setUpdateNetworkRetryFallback": "Netzwerkfehler, später erneut versuchen",
+  "setLangSectionTop20": "Häufige Sprachen (Top 20 · optimiert)",
+  "setLangSectionExtended": "Weitere Sprachen (erweitert)",
+  "setGestureShortClassic": "Klassisch",
+  "setGestureShortDouyin": "Douyin",
+  "setStartupTabTitle": "Start-Tab",
+  "setStartupTabSub": "Beim Start öffnen: {tab}",
+  "@setStartupTabSub": {
+    "placeholders": {
+      "tab": {
+        "type": "String"
+      }
+    }
+  },
+  "setFeedSourceAllSummary": "Alle (lokal + Netzwerk)",
+  "setFeedSourceCustomEmpty": "Eigene (keine gewählt)",
+  "setFeedSourceCustomFolders": "Eigene ({sources} Q. · {folders} Ord.)",
+  "@setFeedSourceCustomFolders": {
+    "placeholders": {
+      "sources": {
+        "type": "String"
+      },
+      "folders": {
+        "type": "String"
+      }
+    }
+  },
+  "setFeedSourceCustomCount": "Eigene ({sources} Quellen)",
+  "@setFeedSourceCustomCount": {
+    "placeholders": {
+      "sources": {
+        "type": "String"
+      }
+    }
+  },
+  "setFeedSourceCustomNames": "Eigene: {names}",
+  "@setFeedSourceCustomNames": {
+    "placeholders": {
+      "names": {
+        "type": "String"
+      }
+    }
+  },
+  "setFeedSourceCustomNamesMore": "Eigene: {names} +{count}",
+  "@setFeedSourceCustomNamesMore": {
+    "placeholders": {
+      "names": {
+        "type": "String"
+      },
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "setAiHelpTitle": "Unterstützte Protokolle & Modelle",
+  "setAiHelpS1Title": "1. API-Protokoll",
+  "setAiHelpS1Body": "OpenAI-kompatible Chat Completions:\n• Test: GET <Base URL>/models\n• Vision/Suche/Empf.: POST <Base URL>/chat/completions\n• Auth: Authorization: Bearer <API Key> (lokal optional)",
+  "setAiHelpS2Title": "2. Modellanforderung (wichtig)",
+  "setAiHelpS2Body": "Bilder werden als image_url (data:image/jpeg;base64,...) gesendet. Bitte ein Vision-/Multimodal-Modell wählen; reine Textmodelle helfen nur bei Suche & Empfehlung.",
+  "setAiHelpS3Title": "3. Base-URL-Beispiele",
+  "setAiHelpS3Body": "• Ollama (lokal/LAN): http://192.168.1.100:11434/v1\n  Vision-Modelle: qwen2.5-vl:7b, gemma3\n• LM Studio: http://192.168.1.100:1234/v1\n• Google AI Studio (Gemini-kompatibel):\n  https://generativelanguage.googleapis.com/v1beta/openai\n• Andere (vLLM, OpenAI, OpenRouter, SiliconFlow, Qwen…): Base URL auf /v1, API Key & Vision-Modell.",
+  "setAiHelpS4Title": "4. Datenschutz",
+  "setAiHelpS4Body": "Frames/Metadaten werden nur bei aktiver KI-Aktion gesendet. Bei LAN-Adressen verlässt nichts dein Heimnetz.",
+  "setThemeLockedFeatureName": "Design {name}",
+  "@setThemeLockedFeatureName": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "setThemeLockedProDesc": "Gratis: 3 Basis-Designs (iOS Dunkel / Hell / Aurora Cyan). Die 7 weiteren sind Pro vorbehalten.",
+  "setSectionAdvanced": "Erweitert",
+  "setAutoPlayEnterFeedTitle": "Autoplay im Feed",
+  "setAutoPlayEnterFeedSub": "Aus = beim Öffnen pausiert, verhindert Ton in der Öffentlichkeit",
+  "setFeedSourceTitle": "Feed-Quellen",
+  "setGestureEntrySub": "Hoch {portrait} · Quer {landscape}",
+  "@setGestureEntrySub": {
+    "placeholders": {
+      "portrait": {
+        "type": "String"
+      },
+      "landscape": {
+        "type": "String"
+      }
+    }
+  },
+  "setPlaybackImmersivePrefix": "Immersiv · ",
+  "setPlaybackClearPrefix": "Klarsicht {label}",
+  "@setPlaybackClearPrefix": {
+    "placeholders": {
+      "label": {
+        "type": "String"
+      }
+    }
+  },
+  "setPlaybackResumeMinShort": "Fortsetzen ≥{min} Min.",
+  "@setPlaybackResumeMinShort": {
+    "placeholders": {
+      "min": {
+        "type": "String"
+      }
+    }
+  },
+  "setPlaybackResumeAnyShort": "Fortsetzen immer",
+  "setPlaybackResumeOffShort": "Fortsetzen aus",
+  "setNetCacheEntrySub": "{size} · {strategy} · {retention}",
+  "@setNetCacheEntrySub": {
+    "placeholders": {
+      "size": {
+        "type": "String"
+      },
+      "strategy": {
+        "type": "String"
+      },
+      "retention": {
+        "type": "String"
+      }
+    }
+  },
+  "setSectionNetworkSources": "Netzwerk & Skripte",
+  "setNetFeedEntrySub": "M3U/JSON-Header & alle {hours} Std. aktualisieren",
+  "@setNetFeedEntrySub": {
+    "placeholders": {
+      "hours": {
+        "type": "String"
+      }
+    }
+  },
+  "setSectionStats": "Statistik & Vorlieben",
+  "setStatsEntryTitle": "Statistikbericht",
+  "setStatsEntrySub": "Wiedergabezeit, Abschlussrate, Kategorien & Top-Tags",
+  "setStatsProFeatureName": "Wiedergabe-Statistiken",
+  "setStatsProDesc": "Ausführliche Statistiken und Ranglisten sind in Pro enthalten.",
+  "setAiHelpEntrySub": "OpenAI-Protokoll, Vision-Modelle & Base-URL-Beispiele",
+  "setAiModelLabel": "Modellname",
+  "setAiApiKeyLabel": "API Key (optional)",
+  "setAiTmdbKeyLabel": "TMDB API Key (optional · Poster & Tags)",
+  "setAiTmdbKeyHint": "Leer = lokale .nfo zuerst, dann KI",
+  "setAiStrategyTitle": "KI-Tagging-Strategie",
+  "setAiCategoryMgrTitle": "Kategorien & Tags",
+  "setAiCategoryMgrSub": "{cats} Kategorien · {tags} KI-Tags (Stapelerstellung)",
+  "@setAiCategoryMgrSub": {
+    "placeholders": {
+      "cats": {
+        "type": "String"
+      },
+      "tags": {
+        "type": "String"
+      }
+    }
+  },
+  "setSectionCommunityPro": "Community & Pro",
+  "setProActivatedTileTitle": "AIxPlayer Pro · Aktiv",
+  "setProActivateTileTitle": "AIxPlayer Pro aktivieren",
+  "setProActivatedTileSub": "{tier} (Nr. {id})",
+  "@setProActivatedTileSub": {
+    "placeholders": {
+      "tier": {
+        "type": "String"
+      },
+      "id": {
+        "type": "String"
+      }
+    }
+  },
+  "setProActivateTileSub": "Offline-Key (AIX-...) eingeben, um alles freizuschalten",
+  "setQqGroupTitle": "Offizielle QQ-Gruppe",
+  "setQqGroupSub": "Gruppe: {group} (Feedback, Support & Pro-Keys)",
+  "@setQqGroupSub": {
+    "placeholders": {
+      "group": {
+        "type": "String"
+      }
+    }
+  },
+  "setVersionLoading": "Lese Version…",
+  "setLicenseProLabel": "Pro ({tier})",
+  "@setLicenseProLabel": {
+    "placeholders": {
+      "tier": {
+        "type": "String"
+      }
+    }
+  },
+  "setLicenseProDebug": "Pro (Debug)",
+  "setLicenseFree": "Gratis",
+  "setAppVersionTitle": "App-Version",
+  "setVersionCopiedSnack": "Versions- & Systeminfos kopiert",
+  "setCheckUpdateTitle": "Nach Updates suchen",
+  "setCheckUpdateChecking": "Prüfe…",
+  "setCheckUpdateIdle": "Auto-Prüfung still bei Fehler; Meldung nur manuell",
+  "setPinDialogTitle": "App-PIN festlegen",
+  "setPinDialogLabel": "4–6-stellige PIN",
+  "setPinDialogMinErr": "Mindestens 4 Ziffern eingeben",
+  "libSizeFilterLabel": "Größe",
+  "libSizeUnlimited": "Alle",
+  "libSizeFilterTitle": "Nach Größe filtern",
+  "libSizeRangeInvalid": "Ungültiger Bereich",
+  "libSizeMatchedCount": "{matched} / {total} Treffer",
+  "@libSizeMatchedCount": {
+    "placeholders": {
+      "matched": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "libSizeQuickRanges": "Schnellwahl",
+  "libSizeDragToAdjust": "Ziehen zum Anpassen",
+  "libSizeNoLimit": "Kein Limit",
+  "libSizeExactInputHint": "Genaue Eingabe (leer = kein Limit)",
+  "libSizeMin": "Min.",
+  "libSizeMax": "Max.",
+  "libSizeMinGreaterThanMax": "Min. darf nicht größer als Max. sein",
+  "libSizeIncludeUnknown": "Unbekannte Größe einbeziehen",
+  "libSizeIncludeUnknownSub": "Einträge mit Größe 0 behalten",
+  "libSizeApplyMatched": "Anwenden ({matched})",
+  "@libSizeApplyMatched": {
+    "placeholders": {
+      "matched": {
+        "type": "String"
+      }
+    }
+  },
+  "libSizeApplyUnlimited": "Anwenden (alle)",
+  "libColdExportLine": "{path}  # {size} | {count}×",
+  "@libColdExportLine": {
+    "placeholders": {
+      "path": {
+        "type": "String"
+      },
+      "size": {
+        "type": "String"
+      },
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libColdExportCopied": "{count} H.265-Pfade kopiert",
+  "@libColdExportCopied": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libColdConfirmMoveTitle": "In den Papierkorb?",
+  "libColdConfirmMoveBody": "{count} Video(s) ({size}) in den Papierkorb verschieben? Wiederherstellung möglich.",
+  "@libColdConfirmMoveBody": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      },
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "libColdConfirmMoveBtn": "Verschieben",
+  "libColdConfirmEmptyTitle": "Papierkorb leeren?",
+  "libColdConfirmEmptyBody": "Alle Videos im Papierkorb werden unwiderruflich gelöscht. Fortfahren?",
+  "libColdEmptyConfirmBtn": "Leeren",
+  "libColdSelectedSummary": "{selected} / {total} gewählt ({size})",
+  "@libColdSelectedSummary": {
+    "placeholders": {
+      "selected": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      },
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "libColdEmptyState": "Keine großen ungesehenen Videos. Alles sauber!",
+  "libColdItemSub": "{size} · {count}× · {path}",
+  "@libColdItemSub": {
+    "placeholders": {
+      "size": {
+        "type": "String"
+      },
+      "count": {
+        "type": "String"
+      },
+      "path": {
+        "type": "String"
+      }
+    }
+  },
+  "libDupNoneFound": "Keine Duplikate gefunden",
+  "libDupSummary": "{exact} exakte ({reclaim} sparbar) · {suspected} mögliche",
+  "@libDupSummary": {
+    "placeholders": {
+      "exact": {
+        "type": "String"
+      },
+      "reclaim": {
+        "type": "String"
+      },
+      "suspected": {
+        "type": "String"
+      }
+    }
+  },
+  "libDupSelectExtras": "Übrige Kopien wählen",
+  "libDupEmptyState": "Super, keine Duplikate gefunden!",
+  "libDupExactBadge": "Exakt",
+  "libDupSuspectedBadge": "Möglich",
+  "libDupGroupMeta": "{reason} · {count} Dateien",
+  "@libDupGroupMeta": {
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      },
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libDupRecommendedKeep": "Behalten",
+  "libDupItemSub": "{size} · {count}× · {path}",
+  "@libDupItemSub": {
+    "placeholders": {
+      "size": {
+        "type": "String"
+      },
+      "count": {
+        "type": "String"
+      },
+      "path": {
+        "type": "String"
+      }
+    }
+  },
+  "libCleanupAssistantTitle": "Aufräumhilfe",
+  "libColdEmptyTrashBtn": "Papierkorb leeren",
+  "libCleanupTabCold": "Große Altdateien ({count})",
+  "@libCleanupTabCold": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libCleanupTabDup": "Duplikate ({count})",
+  "@libCleanupTabDup": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libColdExportBtn": "Liste kopieren",
+  "libCleanupMoveToTrashBtn": "Papierkorb ({count})",
+  "@libCleanupMoveToTrashBtn": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libFolderGoUp": "Nach oben",
+  "libFolderSubInfoWithSubs": "{videos} Videos · {subs} Unterordner · {size}",
+  "@libFolderSubInfoWithSubs": {
+    "placeholders": {
+      "videos": {
+        "type": "String"
+      },
+      "subs": {
+        "type": "String"
+      },
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "libFolderSubInfo": "{videos} Videos · {size}",
+  "@libFolderSubInfo": {
+    "placeholders": {
+      "videos": {
+        "type": "String"
+      },
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "libFolderAppOnlyBadge": "Nur App",
+  "libFolderActions": "Ordneraktionen",
+  "libFolderOpen": "Ordner öffnen",
+  "libFolderPlayAll": "Alle abspielen",
+  "libFolderUnhideMenu": "Einblenden (Galerie)",
+  "libFolderHideMenu": "Verstecken (nur App)",
+  "libAiSearchEx1": "Kürzlich gesehene Favoriten",
+  "libAiSearchEx2": "Sci-Fi oder Action über 10 Min.",
+  "libAiSearchEx3": "Lustige Videos auf dem NAS",
+  "libAiSearchEx4": "HD-Videos mit Strand oder Reise",
+  "libAiSearchFailed": "KI-Suche fehlgeschlagen: {error}",
+  "@libAiSearchFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "libAiSearchAllIndexed": "Alle Videos in diesem Bereich sind indexiert",
+  "libAiSearchBackfillDone": "{count} Video(s) indexiert",
+  "@libAiSearchBackfillDone": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libAiSearchBackfillInterrupted": "Unterbrochen: {error}",
+  "@libAiSearchBackfillInterrupted": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "libAiSearchTitle": "KI-Suche",
+  "libAiSearchPlayAll": "Alle ({count})",
+  "@libAiSearchPlayAll": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libAiSearchHint": "Gesuchtes Video beschreiben…",
+  "libAiSearchSubmit": "Suchen",
+  "libAiSearchScopeAll": "Alle",
+  "libAiSearchScopeLocal": "Lokal",
+  "libAiSearchScopeNetwork": "Netzwerk (NAS)",
+  "libAiSearchTryLabel": "Beispiele:",
+  "libAiSearchIntentLlm": "KI-Analyse · {count} Treffer",
+  "@libAiSearchIntentLlm": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libAiSearchIntentOffline": "Offline-Analyse · {count} Treffer",
+  "@libAiSearchIntentOffline": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libAiSearchBackfilling": "Indexiere ({done}/{total})…",
+  "@libAiSearchBackfilling": {
+    "placeholders": {
+      "done": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "libAiSearchUnindexedHint": "{count} Video(s) ohne Beschreibung/Tags",
+  "@libAiSearchUnindexedHint": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libAiSearchBackfillBtn": "10 indexieren",
+  "libAiSearchEmpty": "Keine Treffer. Anders formulieren oder erst indexieren.",
+  "libBadgeLocal": "Lokal",
+  "libCachePromoteSuccess": "In {dest} gespeichert (dauerhaft)",
+  "@libCachePromoteSuccess": {
+    "placeholders": {
+      "dest": {
+        "type": "String"
+      }
+    }
+  },
+  "libCachePromoteFailed": "Fehlgeschlagen: Cache-Datei ggf. abgelaufen",
+  "libCacheTasksTitle": "Downloads & Cache",
+  "libCacheClearFinished": "Fertige löschen",
+  "libCacheTabDownloadsActive": "Downloads ({total}) · {active} aktiv",
+  "@libCacheTabDownloadsActive": {
+    "placeholders": {
+      "total": {
+        "type": "String"
+      },
+      "active": {
+        "type": "String"
+      }
+    }
+  },
+  "libCacheTabDownloads": "Downloads ({total})",
+  "@libCacheTabDownloads": {
+    "placeholders": {
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "libCacheTabCachesActive": "Cache ({total}) · {active} aktiv",
+  "@libCacheTabCachesActive": {
+    "placeholders": {
+      "total": {
+        "type": "String"
+      },
+      "active": {
+        "type": "String"
+      }
+    }
+  },
+  "libCacheTabCaches": "Cache ({total})",
+  "@libCacheTabCaches": {
+    "placeholders": {
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "libCountAll": "Alle ({count})",
+  "@libCountAll": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libCacheFilterActive": "Aktiv ({count})",
+  "@libCacheFilterActive": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libCacheFilterCompleted": "Fertig ({count})",
+  "@libCacheFilterCompleted": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libCacheEmptyDownloadsAll": "Keine dauerhaften Downloads\nGespeichert in Movies/AIxPlayer (vom Auto-Leeren ausgenommen)",
+  "libCacheEmptyDownloadsActive": "Keine aktiven Downloads",
+  "libCacheEmptyDownloadsCompleted": "Keine abgeschlossenen Downloads",
+  "libCacheEmptyCachesAll": "Kein temporärer Cache\nNetzwerkvideo abspielen oder cachen für Live-Fortschritt",
+  "libCacheEmptyCachesActive": "Keine aktiven Cache-Aufgaben",
+  "libCacheEmptyCachesCompleted": "Keine fertigen Cache-Aufgaben",
+  "libCacheStatusQueued": "In Warteschlange…",
+  "libCacheStatusDownloadingUnknown": "{received} geladen…",
+  "@libCacheStatusDownloadingUnknown": {
+    "placeholders": {
+      "received": {
+        "type": "String"
+      }
+    }
+  },
+  "libCacheStatusPaused": "Pause · {received} / {total} · {pct}%",
+  "@libCacheStatusPaused": {
+    "placeholders": {
+      "received": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      },
+      "pct": {
+        "type": "String"
+      }
+    }
+  },
+  "libCacheStatusPausedUnknown": "Pause · {received} geladen",
+  "@libCacheStatusPausedUnknown": {
+    "placeholders": {
+      "received": {
+        "type": "String"
+      }
+    }
+  },
+  "libCacheStatusCompleted": "Fertig · {received}",
+  "@libCacheStatusCompleted": {
+    "placeholders": {
+      "received": {
+        "type": "String"
+      }
+    }
+  },
+  "libCacheStatusCancelled": "Abgebrochen",
+  "libCacheStatusFailed": "Fehler: {error}",
+  "@libCacheStatusFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "libCacheUnknownError": "Unbekannter Fehler",
+  "libCacheTooltipPause": "Pause",
+  "libCacheTooltipResume": "Fortsetzen",
+  "libCacheTooltipCancel": "Abbrechen",
+  "libCacheTooltipDeleteTask": "Entfernen",
+  "libCacheTooltipPromote": "Dauerhaft speichern",
+  "libCacheTooltipPlayDownload": "Video abspielen",
+  "libCacheTooltipPlayCache": "Cache abspielen",
+  "libTagBatchCreateCatsTitle": "Kategorien erstellen",
+  "libTagBatchCreateCatsSub": "Durch Komma oder Zeilenumbruch trennen:",
+  "libTagBatchCreateCatsHint": "z. B. Genre, Stil, Person\noder ein Name pro Zeile",
+  "libTagCreateAction": "Erstellen",
+  "libTagBatchCreatedCatsSnack": "{count} Kategorie(n) erstellt",
+  "@libTagBatchCreatedCatsSnack": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libTagBatchAddToCatTitle": "Tags zu „{category}“ hinzufügen",
+  "@libTagBatchAddToCatTitle": {
+    "placeholders": {
+      "category": {
+        "type": "String"
+      }
+    }
+  },
+  "libTagBatchAddToCatSub": "Durch Komma, # oder Umbruch trennen (bestehende werden verschoben):",
+  "libTagBatchAddToCatHint": "z. B. Action, Sci-Fi, Thriller\noder #Drama #HD",
+  "libTagBatchAddedToCatSnack": "{count} Tag(s) zu „{category}“ hinzugefügt",
+  "@libTagBatchAddedToCatSnack": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      },
+      "category": {
+        "type": "String"
+      }
+    }
+  },
+  "libTagRenameCatTitle": "Kategorie umbenennen",
+  "libTagCatNameLabel": "Kategoriename",
+  "libTagPickColorTitle": "Farbe für „{category}“",
+  "@libTagPickColorTitle": {
+    "placeholders": {
+      "category": {
+        "type": "String"
+      }
+    }
+  },
+  "libTagApplyTplTitle": "Vorlage anwenden",
+  "libTagAiGenTplBtn": "KI-Vorlage",
+  "libTagTplMergeTitle": "Mit bestehenden zusammenführen (empf.)",
+  "libTagTplMergeOnSub": "Behält Vorhandenes, ergänzt nur Neues",
+  "libTagTplMergeOffSub": "Ersetzt alle Kategorien durch die Vorlage",
+  "libTagTplAppliedSnack": "Vorlage „{title}“ angewendet",
+  "@libTagTplAppliedSnack": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "libTagTplApplyBtn": "Anwenden",
+  "libTagAiGenTplProName": "KI-Kategorievorlagen",
+  "libTagAiGenTplProDesc": "KI-generierte Vorlagen sind in Pro enthalten. Integrierte Vorlagen & manuelle Pflege bleiben gratis.",
+  "libTagAiGenTplDoneSnack": "{count} KI-Kategorie(n) übernommen",
+  "@libTagAiGenTplDoneSnack": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libTagNeedAtLeastOneCat": "Erst mindestens eine Kategorie erstellen",
+  "libTagMoveSelectedTitle": "{count} Tag(s) verschieben nach",
+  "@libTagMoveSelectedTitle": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libTagCatExistingCount": "{count} Tag(s)",
+  "@libTagCatExistingCount": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libTagMovedCountSnack": "{count} Tag(s) verschoben",
+  "@libTagMovedCountSnack": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libTagNeedTwoToMerge": "Mindestens 2 Tags zum Zusammenführen wählen",
+  "libTagMergedSnack": "{count} Tags als #{target} zusammengeführt",
+  "@libTagMergedSnack": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      },
+      "target": {
+        "type": "String"
+      }
+    }
+  },
+  "libTagBatchDeleteTitle": "Tags entfernen?",
+  "libTagBatchDeleteBody": "Entfernt {count} Tag(s) von allen Videos (Dateien bleiben erhalten). Fortfahren?",
+  "@libTagBatchDeleteBody": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libTagRemoveBtn": "Entfernen",
+  "libTagBatchDeletedSnack": "{count} Tag(s) entfernt",
+  "@libTagBatchDeletedSnack": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libTagUngrouped": "Ohne Kategorie",
+  "libTagSingleActionSub": "Kategorie: {category} · {count} Video(s)",
+  "@libTagSingleActionSub": {
+    "placeholders": {
+      "category": {
+        "type": "String"
+      },
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libTagMoveToOtherCat": "Verschieben nach…",
+  "libTagRenameSyncAll": "Überall umbenennen",
+  "libTagRemoveFromCatKeepUngrouped": "Aus Kategorie lösen",
+  "libTagDeleteFromAllVideos": "Überall entfernen",
+  "libTagRenameTitle": "Tag umbenennen",
+  "libTagNewNameLabel": "Neuer Name",
+  "libTagRenamedSnack": "#{oldTag} in #{newTag} umbenannt",
+  "@libTagRenamedSnack": {
+    "placeholders": {
+      "oldTag": {
+        "type": "String"
+      },
+      "newTag": {
+        "type": "String"
+      }
+    }
+  },
+  "libTagUngroupedSnack": "#{tag} aus Kategorie gelöst",
+  "@libTagUngroupedSnack": {
+    "placeholders": {
+      "tag": {
+        "type": "String"
+      }
+    }
+  },
+  "libTagDeletedSnack": "#{tag} überall entfernt",
+  "@libTagDeletedSnack": {
+    "placeholders": {
+      "tag": {
+        "type": "String"
+      }
+    }
+  },
+  "libTagAiPolicyTitle": "KI-Richtlinie",
+  "libTagAiBuildTplShort": "KI-Vorlage",
+  "libTagCatGroupHeader": "Kategorien ({count})",
+  "@libTagCatGroupHeader": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libTagTemplatesBtn": "Vorlagen",
+  "libTagBatchCreateShort": "Stapel",
+  "libTagCatCardCollapse": "{count} Tags · einklappen",
+  "@libTagCatCardCollapse": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libTagCatCardExpand": "{count} Tags · ausklappen",
+  "@libTagCatCardExpand": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libTagCatDeletedSnack": "Kategorie „{category}“ gelöscht",
+  "@libTagCatDeletedSnack": {
+    "placeholders": {
+      "category": {
+        "type": "String"
+      }
+    }
+  },
+  "libTagBatchAddTagsMenu": "Tags per Stapel",
+  "libTagDeleteCatMenu": "Kategorie löschen",
+  "libTagCatEmptyHint": "Noch keine Tags. Unten hinzufügen.",
+  "libTagBatchAddShort": "Tags hinzu",
+  "libTagSearchHint": "Tag suchen…",
+  "libTagFilterUngrouped": "Ohne Kat. ({count})",
+  "@libTagFilterUngrouped": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libTagFilterUnused": "Ungenutzt ({count})",
+  "@libTagFilterUnused": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libTagSelectAllVisible": "Alle",
+  "libTagEmptyFilter": "Keine Tags für diesen Filter",
+  "libTagPoolItemSub": "{category} · {count} Video(s)",
+  "@libTagPoolItemSub": {
+    "placeholders": {
+      "category": {
+        "type": "String"
+      },
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libTagSelectedCount": "{count} gewählt",
+  "@libTagSelectedCount": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libTagManagerTitle": "Kategorien & Tags",
+  "libTagMultiSelectTooltip": "Mehrfachauswahl",
+  "libTagPoolTab": "Tags ({count})",
+  "@libTagPoolTab": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libTagMoveCatBtn": "Verschieben",
+  "libTagMergeBtn": "Vereinen",
+  "libTagCleanupBtn": "Entfernen",
+  "libTagParsedCount": "{count} erkannt:",
+  "@libTagParsedCount": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libTagMergeDialogTitle": "{count} Tags zusammenführen",
+  "@libTagMergeDialogTitle": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libTagMergeDialogSub": "Diese Tags werden überall zu einem zusammengeführt:",
+  "libTagMergeTargetLabel": "Ziel-Tagname",
+  "libTagMergeConfirmBtn": "Vereinen",
+  "libTagAiTplEmptyErr": "Keine gültige Struktur von KI erhalten, bitte präzisieren",
+  "libTagAiTplGenFailed": "Fehler: {error}",
+  "@libTagAiTplGenFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "libTagAiTplDialogTitle": "KI-Kategorien generieren",
+  "libTagAiTplDialogSub": "Beschreibe deine Mediathek (optional: KI nutzt vorhandene Titel & Tags):",
+  "libTagAiTplDialogHint": "z. B. Anime & MMD, Camping-Vlog, Sci-Fi-Filme…",
+  "libTagAiTplGenerating": "Erstelle…",
+  "libTagAiTplGenAndMerge": "Erstellen & einfügen",
+  "libSrcPasswordSavedKeep": "Passwort (gespeichert, leer lassen)",
+  "libSrcPasswordKeepOrig": "Passwort (leer = behalten)",
+  "libSrcPasswordKeep": "Passwort (leer = behalten)",
+  "libSrcPasswordOptional": "Passwort (optional)",
+  "libSrcNeedHost": "Bitte zuerst Host / IP eingeben",
+  "libSrcFetchingShares": "Lade Freigaben…",
+  "libSrcNoSharesFound": "Verbunden, keine sichtbaren Freigaben. Manuell eingeben.",
+  "libSrcSharesFound": "{count} Freigabe(n) gefunden",
+  "@libSrcSharesFound": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libSrcHostMultiSharesName": "{host} ({count} Freigaben)",
+  "@libSrcHostMultiSharesName": {
+    "placeholders": {
+      "host": {
+        "type": "String"
+      },
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libSrcSelectedOneShare": "Freigabe: {share}",
+  "@libSrcSelectedOneShare": {
+    "placeholders": {
+      "share": {
+        "type": "String"
+      }
+    }
+  },
+  "libSrcSelectedMultiShares": "{count} Freigaben: {shares}",
+  "@libSrcSelectedMultiShares": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      },
+      "shares": {
+        "type": "String"
+      }
+    }
+  },
+  "libSrcFetchSharesFailed": "Fehler beim Laden: {error}",
+  "@libSrcFetchSharesFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "libSrcFetchingExports": "Lade NFS-Exporte…",
+  "libSrcNoExportsFound": "Verbunden, keine Exporte sichtbar. Pfad eingeben (z. B. /volume1/video).",
+  "libSrcExportsFound": "{count} Export(e) gefunden",
+  "@libSrcExportsFound": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libSrcPickNfsExportTitle": "NFS-Export wählen ({host})",
+  "@libSrcPickNfsExportTitle": {
+    "placeholders": {
+      "host": {
+        "type": "String"
+      }
+    }
+  },
+  "libSrcSelectedExport": "Export: {exportPath}",
+  "@libSrcSelectedExport": {
+    "placeholders": {
+      "exportPath": {
+        "type": "String"
+      }
+    }
+  },
+  "libSrcFetchExportsFailed": "Export-Liste fehlgeschlagen: {error}",
+  "@libSrcFetchExportsFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "libSrcNeedHostAndExport": "Host und Export-Pfad eingeben",
+  "libSrcNeedExportPath": "Export-Pfad eingeben oder wählen",
+  "libSrcTestingNfs": "Teste NFS-Verbindung…",
+  "libSrcTestNfsOk": "Verbunden: NFS-Export erreichbar",
+  "libSrcTestFailed": "Verbindung fehlgeschlagen: {error}",
+  "@libSrcTestFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "libSrcNeedWebDavUrl": "WebDAV-URL eingeben",
+  "libSrcTestingWebDav": "Teste WebDAV-Verbindung…",
+  "libSrcDefaultWebDavName": "WebDAV-Cloud",
+  "libSrcTestWebDavOk": "Verbunden: WebDAV erreichbar",
+  "libSrcCloudGuideTitle": "115 / Quark / Aliyun Drive einbinden",
+  "libSrcCloudGuideStep1": "1. OpenList (AList) oder CloudDrive2 auf PC, NAS oder Router starten und Cloud anmelden.",
+  "libSrcCloudGuideStep2": "2. WebDAV aktivieren (302-Weiterleitung in OpenList empfohlen für Direktstream).",
+  "libSrcCloudGuideStep3": "3. Hier http://LAN-IP:Port/dav & Zugangsdaten eintragen, testen & speichern.",
+  "libSrcCloudGuideNote": "Hinweis: Die offizielle 115-API ist pausiert; WebDAV ist stabil und sicher.",
+  "libSrcNeedHostAndShare": "Host eingeben und Freigabe wählen",
+  "libSrcTestingConn": "Teste Verbindung…",
+  "libSrcTestSmbOk": "Verbunden: Freigabe erreichbar",
+  "libSrcWebDemoDir": "Web-Demo-Ordner",
+  "libSrcPickLocalDirTitle": "Lokalen Videoordner wählen",
+  "libSrcDefaultLocalFolder": "Lokaler Ordner",
+  "libSrcDefaultLocalDirName": "Lokales Verzeichnis",
+  "libSrcDefaultFeedName": "Netzwerk-Feed",
+  "libSrcNeedNfsExport": "NFS-Export eingeben oder wählen",
+  "libSrcNeedSmbShare": "Freigabe eingeben oder wählen",
+  "libSrcEditLocalTitle": "Lokalen Ordner bearbeiten",
+  "libSrcEditNetworkTitle": "Netzwerkquelle bearbeiten",
+  "libAddLocalDir": "Lokaler Ordner",
+  "libAddNetworkResource": "Netzwerkquelle",
+  "libSrcAddTitle": "Quelle hinzufügen",
+  "libSrcLocalFolderSeg": "Lokaler Ordner",
+  "libSrcProtocolLabel": "Protokoll",
+  "libSrcProtoWebDav": "WebDAV (inkl. Cloud)",
+  "libSrcProtoFeed": "M3U / JSON-Feed",
+  "libSrcDisplayNameLabel": "Anzeigename (optional)",
+  "libSrcWebDavUrlLabel": "WebDAV-URL",
+  "libSrcUserOptionalLabel": "Benutzer (optional)",
+  "libSrcCloudHintTitle": "115 / Quark / Aliyun / Baidu nutzen?",
+  "libSrcCloudGuideBtn": "Anleitung",
+  "libSrcCloudHintSub": "Per OpenList / AList / CloudDrive2 als WebDAV einbinden (inkl. 302).",
+  "libSrcOpenListName": "OpenList-Cloud",
+  "libSrcCloudDrive2Name": "CloudDrive2-Cloud",
+  "libSrcHostRequiredLabel": "Host / IP *",
+  "libSrcPortLabel": "Port",
+  "libSrcExportPathRequiredLabel": "Export-Pfad *",
+  "libSrcNfsExportHelper": "Auf NAS „insecure“ aktivieren; rw für Löschen/Papierkorb nötig",
+  "libSrcBrowseBtn": "Durchsuchen",
+  "libSrcSubdirOptionalLabel": "Unterordner (optional)",
+  "libSrcFeedUrlLabel": "Feed-URL",
+  "libSrcFeedFormatLabel": "Format",
+  "libSrcFeedFormatAuto": "Auto (M3U/JSON)",
+  "libSrcFeedFormatM3u": "M3U / M3U8-Liste",
+  "libSrcFeedFormatJson": "Standard-JSON / Apple CMS",
+  "libSrcRefererOptionalLabel": "Referer (optional)",
+  "libSrcAllLocalVideosChip": "Alle lokalen Videos",
+  "libSrcLocalLibraryShort": "Lokale Mediathek",
+  "libSrcDirPathLabel": "Ordnerpfad",
+  "libSrcPickBtn": "Wählen",
+  "libSrcSmbUserLabel": "Benutzer (leer = anonym)",
+  "libSrcShareRequiredLabel": "Freigabe *",
+  "libSrcShareHint": "movies oder mehrfach wählen",
+  "libSrcShareHelper": "„Durchsuchen“ für Mehrfachwahl, ohne /",
+  "libSrcMultiShareRootHelper": "Scannt den Stammordner jeder Freigabe",
+  "libSrcDomainOptionalLabel": "Arbeitsgruppe / Domäne (opt.)",
+  "libSrcTestConnBtn": "Testen",
+  "libSrcSaveAndScanBtn": "Speichern & scannen",
+  "libSrcPickSmbSharesTitle": "Freigaben wählen ({host})",
+  "@libSrcPickSmbSharesTitle": {
+    "placeholders": {
+      "host": {
+        "type": "String"
+      }
+    }
+  },
+  "libSrcSelectedSharesCount": "{selected} / {total} gewählt",
+  "@libSrcSelectedSharesCount": {
+    "placeholders": {
+      "selected": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "libSrcConfirmCountBtn": "OK ({count})",
+  "@libSrcConfirmCountBtn": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libWebDemoLibrary": "Web-Demo-Mediathek",
+  "libOfflineSourcesSuffix": "({count} Quelle(n) offline)",
+  "@libOfflineSourcesSuffix": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libBatchEnrichDone": "{count} Video(s) analysiert/gescrapt",
+  "@libBatchEnrichDone": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libBatchEnrichFailed": "Fehler: {error}",
+  "@libBatchEnrichFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "libBatchCacheDone": "{count} Video(s) gecached",
+  "@libBatchCacheDone": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libBatchCacheFailed": "Caching fehlgeschlagen: {error}",
+  "@libBatchCacheFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "libBatchClearCacheDone": "{count} Cache(s) geleert",
+  "@libBatchClearCacheDone": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libBatchRestoreInterestedDone": "{count} Video(s) wiederhergestellt",
+  "@libBatchRestoreInterestedDone": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libBatchRestoreTrashDone": "{count} Video(s) aus Papierkorb wiederhergestellt",
+  "@libBatchRestoreTrashDone": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libBatchRestoreTrashPartial": "{restored} wiederherst., {failed} fehlgeschlagen",
+  "@libBatchRestoreTrashPartial": {
+    "placeholders": {
+      "restored": {
+        "type": "String"
+      },
+      "failed": {
+        "type": "String"
+      }
+    }
+  },
+  "libRestoreCancelled": "Wiederherstellung abgebrochen",
+  "libRestoreFailed": "Fehler: {error}",
+  "@libRestoreFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "libBatchDeletePermTitle": "Endgültig löschen?",
+  "libBatchDeletePermBody": "{count} Video(s) ({size}) unwiderruflich löschen?",
+  "@libBatchDeletePermBody": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      },
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "libPermDeleteBtn": "Löschen",
+  "libBatchDeletedPermSnack": "{count} Video(s) endgültig gelöscht",
+  "@libBatchDeletedPermSnack": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libBatchMovedTrashSnack": "{count} Video(s) im Papierkorb",
+  "@libBatchMovedTrashSnack": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libCleanupCancelled": "Abgebrochen",
+  "libDeleteSourceTitle": "Quelle entfernen",
+  "libDeleteSourceBody": "„{name}“ entfernen?\nNur der Index wird gelöscht, Originaldateien bleiben erhalten.",
+  "@libDeleteSourceBody": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "libSourceRemovedSnack": "Quelle „{name}“ entfernt",
+  "@libSourceRemovedSnack": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "libSourceEditConfig": "Bearbeiten",
+  "libSourceRescan": "Neu scannen",
+  "libSourceSpeedTest": "Tempo-Test",
+  "libScanCancelledNote": " (gestoppt, Teilergebnis behalten)",
+  "libScanLimitNote": " (Limit erreicht, Unterordner angeben)",
+  "libScanSkippedNote": ", {count} Ordner übersprungen",
+  "@libScanSkippedNote": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libScanRemovedNote": ", {count} veraltete Einträge entfernt",
+  "@libScanRemovedNote": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libScanDoneRemote": "Fertig: {count} Video(s) in „{name}“{removed}{skipped}{limit}{cancelled}",
+  "@libScanDoneRemote": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "count": {
+        "type": "String"
+      },
+      "removed": {
+        "type": "String"
+      },
+      "skipped": {
+        "type": "String"
+      },
+      "limit": {
+        "type": "String"
+      },
+      "cancelled": {
+        "type": "String"
+      }
+    }
+  },
+  "libScanDoneLocalRemoved": "Fertig: {count} Video(s) in „{name}“, {removed} entfernt",
+  "@libScanDoneLocalRemoved": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "count": {
+        "type": "String"
+      },
+      "removed": {
+        "type": "String"
+      }
+    }
+  },
+  "libScanDoneLocal": "Fertig: {count} Video(s) in „{name}“",
+  "@libScanDoneLocal": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libScanFailed": "Scan fehlgeschlagen: {error}",
+  "@libScanFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "libAllFilesAccessTitle": "Dateizugriff erlauben",
+  "libAllFilesAccessBody": "Einmalig nötig, um Ordner automatisch zu verstecken/zeigen.",
+  "libAllFilesAccessGrantBtn": "Erlauben",
+  "libAllFilesAccessDeniedSnack": "Zugriff verweigert, abgebrochen",
+  "libMigrateLegacyTitle": "Alte Privatvideos migrieren?",
+  "libMigrateLegacyBody": "Danach direkt in Mediathek & Feed abspielbar, geschützt durch App-Sperre.",
+  "libMigrateLegacyDone": "{count} Video(s) migriert",
+  "@libMigrateLegacyDone": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libMigrateLegacyFailed": "Migration unvollständig: {error}",
+  "@libMigrateLegacyFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "libContinueBtn": "Weiter",
+  "libLockHideShort": "Verstecken",
+  "libIosMoveProDesc": "Verschiebt Fotos-Videos in den privaten App-Ordner.",
+  "libIosFilesAppName": "Dateien-App",
+  "libIosRestoreTitle": "{count} Video(s) nach {dest} wiederherstellen?",
+  "@libIosRestoreTitle": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      },
+      "dest": {
+        "type": "String"
+      }
+    }
+  },
+  "libIosLockTitle": "{count} Video(s) verstecken?",
+  "@libIosLockTitle": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libIosRestoreFilesBody": "Videos sind danach wieder in {dest} sichtbar.",
+  "@libIosRestoreFilesBody": {
+    "placeholders": {
+      "dest": {
+        "type": "String"
+      }
+    }
+  },
+  "libIosRestorePhotosBody": "Videos sind in {dest} sichtbar (neue Einträge).",
+  "@libIosRestorePhotosBody": {
+    "placeholders": {
+      "dest": {
+        "type": "String"
+      }
+    }
+  },
+  "libIosLockBody": "Ca. {size} werden importiert. Danach fragt das System, ob Originale gelöscht werden (betrifft iCloud). Deinstallation löscht Privatvideos – vorher sichern!",
+  "@libIosLockBody": {
+    "placeholders": {
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "libIosRestoredSnack": "Wiederhergestellt in {dest}",
+  "@libIosRestoredSnack": {
+    "placeholders": {
+      "dest": {
+        "type": "String"
+      }
+    }
+  },
+  "libIosMovedPrivateSnack": "In privaten Bereich verschoben",
+  "libIosMoveFailedSnack": "Unvollständig, Mediathek aktualisieren: {error}",
+  "@libIosMoveFailedSnack": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "libIosLockFolderTitle": "Ganzen Ordner verstecken?",
+  "libIosLockFolderBody": "Alle Dateien werden nach AIxPlayer verschoben (bei Deinstallation gelöscht). Vorher sichern!",
+  "libToggleFolderVisFailed": "Umschalten fehlgeschlagen",
+  "libFolderHiddenSnack": "„{name}“ versteckt (nur App)",
+  "@libFolderHiddenSnack": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "libFolderUnhiddenSnack": "„{name}“ wieder sichtbar",
+  "@libFolderUnhiddenSnack": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "libLocalRefreshedNew": "Aktualisiert: {count} neue Videos",
+  "@libLocalRefreshedNew": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libLocalRefreshedUpToDate": "Aktuell ({count} lokale Videos)",
+  "@libLocalRefreshedUpToDate": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libNetRefreshFailed": "Aktualisierung fehlgeschlagen, Verbindung prüfen",
+  "libNetRefreshFailNote": ", {count} Quelle(n) fehlerhaft",
+  "@libNetRefreshFailNote": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libNetRefreshed": "Netzwerk aktualisiert ({count} Videos{removed}{failed})",
+  "@libNetRefreshed": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      },
+      "removed": {
+        "type": "String"
+      },
+      "failed": {
+        "type": "String"
+      }
+    }
+  },
+  "libCleanupProName": "Duplikate & Aufräumhilfe",
+  "libCleanupProDesc": "Duplikat- und Altdatei-Analyse ist in Pro verfügbar. Papierkorb bleibt gratis.",
+  "libCleanupFailed": "Fehler: {error}",
+  "@libCleanupFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "libIosUnknownLocalSource": "Lokale Quelle unbekannt",
+  "libIosDeletedCount": "{count} Video(s) gelöscht",
+  "@libIosDeletedCount": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libIosDeletedPartial": "{count} gelöscht, {failed} behalten",
+  "@libIosDeletedPartial": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      },
+      "failed": {
+        "type": "String"
+      }
+    }
+  },
+  "libLocalTrashEmpty": "Lokaler Papierkorb ist leer",
+  "libEmptyLocalTrashTitle": "Lokalen Papierkorb leeren?",
+  "libEmptyLocalTrashPhotosBody": "Löscht {count} Video(s) ({size}) unwiderruflich (auch gefilterte). System fragt für Fotos-Bestätigung.",
+  "@libEmptyLocalTrashPhotosBody": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      },
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "libEmptyLocalTrashBody": "Löscht {count} Video(s) ({size}) unwiderruflich (auch gefilterte).",
+  "@libEmptyLocalTrashBody": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      },
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "libConfirmEmptyBtn": "Leeren",
+  "libEmptyTrashCancelled": "Abgebrochen, alle Videos behalten",
+  "libEmptyTrashFailed": "Fehler: {error}",
+  "@libEmptyTrashFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "libEmptiedSwipeTrash": ".swipe_trash geleert ({count} Dateien)",
+  "@libEmptiedSwipeTrash": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libRestoredItemSnack": "Wiederhergestellt: {title}",
+  "@libRestoredItemSnack": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "libAiSearchProName": "KI-Suche",
+  "libAiSearchProDesc": "Semantische KI-Suche ist in Pro verfügbar. Titelsuche & Filter bleiben gratis.",
+  "libViewSwitchedSnack": "Ansicht: {mode}",
+  "@libViewSwitchedSnack": {
+    "placeholders": {
+      "mode": {
+        "type": "String"
+      }
+    }
+  },
+  "libPickBrowseModeTitle": "Ansicht wählen",
+  "libSortNewestShort": "Neueste",
+  "libSortOldestShort": "Älteste",
+  "libSortNameAscShort": "Name A-Z",
+  "libSortNameDescShort": "Name Z-A",
+  "libSortSizeDescShort": "Größte",
+  "libSortSizeAscShort": "Kleinste",
+  "libSortDurationDescShort": "Längste",
+  "libSortDurationAscShort": "Kürzeste",
+  "libSortLastPlayed": "Zuletzt",
+  "libSortPlayCountDescShort": "Meiste",
+  "libSortPlayCountAscShort": "Wenigste",
+  "libSortColdLargeShort": "Alt & groß",
+  "libEmptyTrashIos": "Papierkorb ist leer",
+  "libEmptyTrashSwipe": "Papierkorb (.swipe_trash) leer",
+  "libEmptyUnwatched": "Keine ungesehenen Videos",
+  "libEmptyDisliked": "Keine ignorierten Videos",
+  "libEmptyCached": "Keine gecachten Netzwerkvideos",
+  "libEmptySizeFilter": "Keine Videos im Bereich ({range})",
+  "@libEmptySizeFilter": {
+    "placeholders": {
+      "range": {
+        "type": "String"
+      }
+    }
+  },
+  "libEmptyTagFilter": "Keine Treffer für diese Filter",
+  "libEmptyNetwork": "Keine Netzwerkvideos (SMB / NFS / WebDAV)",
+  "libEmptyLocal": "Keine lokalen Videos. Scannen oder Ordner wählen.",
+  "libTagFilterSheetTitle": "Nach Kategorie / Tag filtern",
+  "libManageCatsBtn": "Verwalten",
+  "libSearchCatOrTagHint": "Kategorie oder Tag suchen…",
+  "libCatGroupSelected": "Gruppe gewählt",
+  "libFilterWholeCat": "Ganze Gruppe",
+  "libCatTagFilterChip": "Kategorien",
+  "libCatTagFilterChipCount": "Kategorien ({count})",
+  "@libCatTagFilterChipCount": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libSortNewestOpt": "Neueste zuerst",
+  "libSortOldestOpt": "Älteste zuerst",
+  "libSortSizeDescOpt": "Größe absteigend",
+  "libSortSizeAscOpt": "Größe aufsteigend",
+  "libSortNameAscOpt": "Name A-Z",
+  "libSortNameDescOpt": "Name Z-A",
+  "libSortDurationDescOpt": "Dauer absteigend",
+  "libSortDurationAscOpt": "Dauer aufsteigend",
+  "libSortPlayCountDescOpt": "Meistgesehen zuerst",
+  "libSortPlayCountAscOpt": "Selten gesehen zuerst",
+  "libSortColdLargeOpt": "Große Altdateien zuerst",
+  "libCloseSortMenu": "Sortierung schließen",
+  "libOfflineBannerSummaryMulti": "{first} ({count} Quellen offline)",
+  "@libOfflineBannerSummaryMulti": {
+    "placeholders": {
+      "first": {
+        "type": "String"
+      },
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libOfflineBannerBody": "{summary}\nLokaler Cache angezeigt; gecachte Videos bleiben abspielbar.",
+  "@libOfflineBannerBody": {
+    "placeholders": {
+      "summary": {
+        "type": "String"
+      }
+    }
+  },
+  "libCheckingSourcesBtn": "Prüfe…",
+  "libSortModeTooltip": "Sortieren",
+  "libClearFiltersBtn": "Filter löschen",
+  "libRestoreToPhotosBtn": "Nach Fotos",
+  "libRestoreBtn": "Wiederherst.",
+  "libBatchClearCacheBtn": "Cache leeren",
+  "libBatchCacheSelectedBtn": "Cachen",
+  "libBatchAiEnrichBtn": "KI-Scraper",
+  "libIosMovingBanner": "Migriere & prüfe… App geöffnet lassen",
+  "libBrowseModeTooltip": "{mode} (tippen: wechseln · lang: wählen)",
+  "@libBrowseModeTooltip": {
+    "placeholders": {
+      "mode": {
+        "type": "String"
+      }
+    }
+  },
+  "libSearchVideosHint": "Suchen…",
+  "libClearSearchTooltip": "Löschen",
+  "libMoreActionsTooltip": "Mehr",
+  "libScanAllLocalDone": "Scan fertig: {count} Video(s)",
+  "@libScanAllLocalDone": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libMigrateLegacyMenu": "Privatvideos migrieren",
+  "libScanAllLocalMenu": "Alle lokalen scannen",
+  "libCacheTasksMenu": "Downloads & Cache",
+  "libManageSourceTooltip": "Quellen verwalten",
+  "libFilterUnwatched": "Ungesehen",
+  "libFilterCached": "Gecached",
+  "libEmptyLocalTrashTooltip": "Papierkorb leeren",
+  "libScanProgressWebDav": "Scanne WebDAV: {dirs} Ord. · {videos} Videos · {concurrency} parallel",
+  "@libScanProgressWebDav": {
+    "placeholders": {
+      "dirs": {
+        "type": "String"
+      },
+      "videos": {
+        "type": "String"
+      },
+      "concurrency": {
+        "type": "String"
+      }
+    }
+  },
+  "libScanProgressOther": "Scanne {protocol}: {dirs} Ord. · {videos} Videos{skipped}",
+  "@libScanProgressOther": {
+    "placeholders": {
+      "protocol": {
+        "type": "String"
+      },
+      "dirs": {
+        "type": "String"
+      },
+      "videos": {
+        "type": "String"
+      },
+      "skipped": {
+        "type": "String"
+      }
+    }
+  },
+  "libScanProgressSkippedSuffix": " · {count} überspr.",
+  "@libScanProgressSkippedSuffix": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libStopBtn": "Stopp",
+  "libAddNetworkSourceBtn": "Quelle hinzu",
+  "libCurrentFolderEmpty": "Dieser Ordner ist leer",
+  "libBackToRootBtn": "Zum Stammordner",
+  "libFolderLockProName": "Ordner verstecken",
+  "libFolderLockProDesc": "Versteckte Ordner sind nur in AIxPlayer sichtbar. Aktiviere Pro zum Freischalten.",
+  "libSpeedTestTitle": "Tempo-Test · {name}",
+  "@libSpeedTestTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "libSpeedTestRunning": "Teste Latenz & Lesegeschwindigkeit…",
+  "libSpeedTestLatency": "Latenz: {ms} ms",
+  "@libSpeedTestLatency": {
+    "placeholders": {
+      "ms": {
+        "type": "String"
+      }
+    }
+  },
+  "libSpeedTestReadSpeed": "Lesetempo: {mbps} MB/s ({bits} Mbps)",
+  "@libSpeedTestReadSpeed": {
+    "placeholders": {
+      "mbps": {
+        "type": "String"
+      },
+      "bits": {
+        "type": "String"
+      }
+    }
+  },
+  "libSpeedTestSample": "Probe: {mb} MB / {sec} Sek.",
+  "@libSpeedTestSample": {
+    "placeholders": {
+      "mb": {
+        "type": "String"
+      },
+      "sec": {
+        "type": "String"
+      }
+    }
+  },
+  "libSpeedTestNoVideos": "Keine Videos für Durchsatztest",
+  "libSpeedTestNoSample": "Keine brauchbaren Durchsatzdaten",
+  "libSpeedTestQuality": "Einschätzung: {quality}",
+  "@libSpeedTestQuality": {
+    "placeholders": {
+      "quality": {
+        "type": "String"
+      }
+    }
+  },
+  "libSpeedTestFailed": "Test fehlgeschlagen",
+  "libSpeedTestRetestBtn": "Neu testen",
+  "libCardViewsBadge": "👁 {count}",
+  "@libCardViewsBadge": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libListPlaysCount": "{count}×",
+  "@libListPlaysCount": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  }
+}

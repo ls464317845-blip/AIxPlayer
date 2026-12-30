@@ -1,5 +1,6 @@
 import 'dart:convert';
 
+import '../l10n/app_localizations.dart';
 import '../storage/media_stats_repository.dart';
 
 /// Controls how AI tagging interacts with user-defined categories and tags.
@@ -27,6 +28,18 @@ extension AiClassificationModeX on AiClassificationMode {
         AiClassificationMode.preferExisting =>
           '优先匹配已有分类与标签，仅在明显缺失时补充 1~2 个新标签。',
         AiClassificationMode.free => '完全由 AI 根据画面和标题自由总结生成标签。',
+      };
+
+  String localizedLabel(AppLocalizations l10n) => switch (this) {
+        AiClassificationMode.strict => l10n.s.aiModeStrict,
+        AiClassificationMode.preferExisting => l10n.s.aiModePreferExisting,
+        AiClassificationMode.free => l10n.s.aiModeFree,
+      };
+
+  String localizedDescription(AppLocalizations l10n) => switch (this) {
+        AiClassificationMode.strict => l10n.s.aiModeStrictDesc,
+        AiClassificationMode.preferExisting => l10n.s.aiModePreferExistingDesc,
+        AiClassificationMode.free => l10n.s.aiModeFreeDesc,
       };
 }
 

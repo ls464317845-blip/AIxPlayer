@@ -16,6 +16,8 @@
 
 <p><a href="README_EN.md">English</a> · 简体中文</p>
 
+<p><strong>AIxPlayer</strong> 是一款免费、开源、无广告、离线优先的<strong>本地短视频播放器（私人版抖音 / NAS 短视频播放器）</strong>。无需搭建额外媒体服务器，即可通过<strong>上下滑动切换视频</strong>的方式流畅浏览手机相册、自定义本地文件夹、局域网 <strong>SMB / WebDAV</strong> NAS 及 M3U 订阅源，内置隐私保护、视频嗅探下载、重复视频查重与本地 AI 识片搜片功能。</p>
+
 <br />
 
 <table>
@@ -50,6 +52,8 @@
 </table>
 
 <p><code>无广告</code> · <code>无病毒</code> · <code>数据仅留本地</code></p>
+
+<p><a href="https://www.bilibili.com/video/BV1DdU9z5Eh4/">▶ 在 B 站观看视频介绍</a></p>
 
 </div>
 
@@ -183,9 +187,12 @@
 
 ## 下载安装与自动发版
 
-- GitHub Releases：[最新版本下载](https://github.com/youppos/AIxPlayer/releases/latest)（`AIxPlayer-v*-arm64-v8a.apk`，Android 7.0+）
+- Android：[最新版本下载](https://github.com/youppos/AIxPlayer/releases/latest)（`AIxPlayer-v*-arm64-v8a.apk`，Android 7.0+，正式签名可直接覆盖升级）
+- iOS（Beta · 未签名）：[最新版本下载](https://github.com/youppos/AIxPlayer/releases/latest)（`AIxPlayer-v*-ios-unsigned.ipa`，`arm64`，iOS 15.0+，已在 iPhone 14 Pro Max · iOS 26.3.1 真机实测）
+  - 自签有效期：免费 Apple ID 自签（Sideloadly / AltStore / SideStore）有效期为 7 天，到期后重新续签即可继续使用，App 内数据与视频不会丢失；SideStore 在首次配对后支持手机端 Wi-Fi 免电脑续签；iOS 15.0 ～ 16.6.1 / 16.7 RC / 17.0 可使用 TrollStore 永久免签。
+  - 首次打开：请在「设置 → 通用 → VPN 与设备管理」信任证书；iOS 16+ 需在「设置 → 隐私与安全性 → 开发者模式」开启后重启一次手机。
 - 国内直连：如需网盘分流，请加入上方 QQ 群（`1080525648`）获取群文件最新版。
-- 自动发版：推送 `v*` 标签后由 [.github/workflows/build-apk.yml](.github/workflows/build-apk.yml) 自动执行代码生成、静态分析、单元测试、正式签名构建与 SHA-256 发布。
+- 自动发版：推送 `v*` 标签后由 [.github/workflows/build-apk.yml](.github/workflows/build-apk.yml) 自动执行代码生成、静态分析、单元测试、正式签名构建与 SHA-256 发布；iOS 未签名 IPA 由 [.github/workflows/build-ios.yml](.github/workflows/build-ios.yml) 按需手动触发构建。
 
 ## Star 与下载量趋势
 

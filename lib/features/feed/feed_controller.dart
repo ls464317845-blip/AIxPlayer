@@ -5,6 +5,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/ai/hybrid_recommend_service.dart';
+import '../../core/l10n/app_localizations.dart';
 import '../../core/models/media_item.dart';
 import '../../core/models/source_config.dart';
 import '../../core/providers/app_providers.dart';
@@ -18,10 +19,20 @@ enum FeedPlaybackMode {
   listLoop('列表循环'),
   singleLoop('单片循环'),
   shuffleNoRepeat('无重复随机'),
-  smartRecommend('智能推荐');
+  smartRecommend('智能推荐'),
+  unwatchedRecommend('未看推荐');
 
   const FeedPlaybackMode(this.label);
   final String label;
+
+  String localizedLabel(AppLocalizations l10n) => switch (this) {
+        FeedPlaybackMode.sequential => l10n.s.feedModeSequential,
+        FeedPlaybackMode.listLoop => l10n.s.feedModeListLoop,
+        FeedPlaybackMode.singleLoop => l10n.s.feedModeSingleLoop,
+        FeedPlaybackMode.shuffleNoRepeat => l10n.s.feedModeShuffleNoRepeat,
+        FeedPlaybackMode.smartRecommend => l10n.s.feedModeSmartRecommend,
+        FeedPlaybackMode.unwatchedRecommend => l10n.s.feedModeUnwatchedRecommend,
+      };
 }
 
 /// Immutable state for the vertical swipe feed.
@@ -182,7 +193,9 @@ class FeedController extends Notifier<FeedState> {
     final defaultConfig = existingDefault ??
         SourceConfig(
           id: kDefaultDeviceMediaSourceId,
-          name: '本机媒体库 (默认)',
+          name: AppLocalizations.fromLocaleCode(
+            ref.read(appPreferencesProvider).localeCode,
+          ).s.feedDefaultLocalSourceName,
           type: MediaSourceType.local,
           rootPath: kDefaultDeviceMediaRoot,
           createdAt: DateTime.now(),
@@ -247,7 +260,9 @@ class FeedController extends Notifier<FeedState> {
       if (localSources.isEmpty) {
         final defaultConfig = SourceConfig(
           id: kDefaultDeviceMediaSourceId,
-          name: '本机媒体库 (默认)',
+          name: AppLocalizations.fromLocaleCode(
+            ref.read(appPreferencesProvider).localeCode,
+          ).s.feedDefaultLocalSourceName,
           type: MediaSourceType.local,
           rootPath: kDefaultDeviceMediaRoot,
           createdAt: now,
@@ -330,8 +345,17 @@ class FeedController extends Notifier<FeedState> {
           addedCount++;
           toUpsert.add(item);
         } else if (!existing.isTrashed &&
-            ((item.sizeBytes > 0 && item.sizeBytes != existing.sizeBytes) ||
-                (item.durationMs > 0 && existing.durationMs == 0))) {
+            (item.uri != existing.uri ||
+                item.relativePath != existing.relativePath ||
+                (item.sizeBytes > 0 && item.sizeBytes != existing.sizeBytes) ||
+                (item.durationMs > 0 && existing.durationMs == 0) ||
+                (item.fileModifiedAt != null &&
+                    (existing.fileModifiedAt == null ||
+                        item.fileModifiedAt!
+                                .difference(existing.fileModifiedAt!)
+                                .inSeconds
+                                .abs() >=
+                            2)))) {
           updatedCount++;
           toUpsert.add(item);
         }
@@ -340,6 +364,7 @@ class FeedController extends Notifier<FeedState> {
       final discoveredIds = <String>{for (final item in discovered) item.id};
       final removedIds = <String>[];
       for (final existing in [...existingLocal, ...existingTrashed]) {
+        if (_preserveMobileTrash(existing)) continue;
         if (failedSourceIds.contains(existing.sourceId)) continue;
         if (discoveredIds.contains(existing.id)) continue;
         final exists = await probeLocalFileExists(existing.uri);
@@ -349,7 +374,7 @@ class FeedController extends Notifier<FeedState> {
       }
 
       if (removedIds.isNotEmpty) {
-        await deleteItemRecords(removedIds, removeFromFeedState: false);
+        await _removeVerifiedRows(removedIds.toSet(), removeFromFeedState: false);
       }
 
       if (toUpsert.isNotEmpty) {
@@ -445,7 +470,8 @@ class FeedController extends Notifier<FeedState> {
       isLoading: false,
       aiRecommendReasons: _reasonsFromCache(_aiCache),
     );
-    if (state.playbackMode == FeedPlaybackMode.smartRecommend) {
+    if (state.playbackMode == FeedPlaybackMode.smartRecommend ||
+        state.playbackMode == FeedPlaybackMode.unwatchedRecommend) {
       unawaited(refreshAiRecommendations(force: false));
     }
   }
@@ -501,7 +527,8 @@ class FeedController extends Notifier<FeedState> {
       currentIndex: ordered.isEmpty ? 0 : nextIndex,
       queueRevision: state.queueRevision + 1,
     );
-    if (mode == FeedPlaybackMode.smartRecommend) {
+    if (mode == FeedPlaybackMode.smartRecommend ||
+        mode == FeedPlaybackMode.unwatchedRecommend) {
       unawaited(refreshAiRecommendations(force: false));
     }
   }
@@ -520,11 +547,13 @@ class FeedController extends Notifier<FeedState> {
     if (cache == null) return 0;
     _aiCache = cache;
     final reasons = _reasonsFromCache(cache);
-    if (state.playbackMode == FeedPlaybackMode.smartRecommend && force) {
+    if ((state.playbackMode == FeedPlaybackMode.smartRecommend ||
+            state.playbackMode == FeedPlaybackMode.unwatchedRecommend) &&
+        force) {
       final current = state.currentItem;
       final ordered = _applyOrder(
         _rawItems,
-        FeedPlaybackMode.smartRecommend,
+        state.playbackMode,
         keepFirstId: current?.id,
       );
       final nextIndex = current == null
@@ -612,8 +641,25 @@ class FeedController extends Notifier<FeedState> {
     Iterable<String> itemIds, {
     bool removeFromFeedState = true,
   }) async {
-    final ids = itemIds.toList(growable: false);
+    final ids = itemIds.toSet();
     if (ids.isEmpty) return;
+    final repo = ref.read(mediaStatsRepositoryProvider);
+    final localItems = [
+      ...await repo.queryLibrary(sourceType: MediaSourceType.local),
+      ...await repo.queryLibrary(sourceType: MediaSourceType.local, trashedOnly: true),
+    ];
+    final deletedUris = localItems.where((item) => ids.contains(item.id) && item.uri.isNotEmpty)
+        .map((item) => item.uri).toSet();
+    ids.addAll(localItems.where((item) => deletedUris.contains(item.uri))
+        .map((item) => item.id));
+    await _removeVerifiedRows(ids, removeFromFeedState: removeFromFeedState);
+  }
+
+  // A scan only proves absence for the rows it checked. Expanding by URI
+  // here could also discard a recoverable MediaStore row or a failed source.
+  Future<void> _removeVerifiedRows(Set<String> ids, {
+    required bool removeFromFeedState,
+  }) async {
     final repo = ref.read(mediaStatsRepositoryProvider);
     for (final id in ids) {
       await repo.removeItem(id);
@@ -624,16 +670,17 @@ class FeedController extends Notifier<FeedState> {
       // Ignore thumbnail cache cleanup errors in headless/test environments.
     }
     if (removeFromFeedState) {
-      final idSet = ids.toSet();
-      _rawItems =
-          _rawItems.where((e) => !idSet.contains(e.id)).toList(growable: false);
-      final updated =
-          state.items.where((e) => !idSet.contains(e.id)).toList(growable: false);
-      final nextIndex =
-          updated.isEmpty ? 0 : state.currentIndex.clamp(0, updated.length - 1);
-      state = state.copyWith(items: updated, currentIndex: nextIndex);
+      _removeMatching((item) => ids.contains(item.id));
     }
   }
+
+  // MediaStore renames trashed files. iOS sandbox paths can also change.
+  // Neither original path is reliable evidence of a permanent deletion.
+  bool _preserveMobileTrash(MediaItem item) =>
+      !kIsWeb && item.isTrashed &&
+      (defaultTargetPlatform == TargetPlatform.iOS ||
+          (defaultTargetPlatform == TargetPlatform.android &&
+              !item.uri.contains('/$kSwipeTrashFolderName/')));
 
   /// Removes DB records and cached thumbnails for local items under [sourceId]
   /// whose physical files definitively no longer exist on disk.
@@ -657,6 +704,7 @@ class FeedController extends Notifier<FeedState> {
     );
     final removedIds = <String>[];
     for (final item in [...existingLocal, ...existingTrashed]) {
+      if (_preserveMobileTrash(item)) continue;
       if (skipIds.contains(item.id)) continue;
       final exists = await probeLocalFileExists(item.uri);
       if (exists == false) {
@@ -664,20 +712,82 @@ class FeedController extends Notifier<FeedState> {
       }
     }
     if (removedIds.isNotEmpty) {
-      await deleteItemRecords(removedIds);
+      await _removeVerifiedRows(removedIds.toSet(), removeFromFeedState: true);
       ref.read(localLibraryRevisionProvider.notifier).bump();
     }
     return removedIds.length;
   }
 
+  /// Removes DB records, cached thumbnails, and active feed entries for
+  /// non-trashed items of a full-tree remote [sourceId] (SMB / NFS / WebDAV)
+  /// that were absent from a completed scan.
+  ///
+  /// Items under any prefix in [skippedDirPrefixes] are preserved so a
+  /// transient error on one subdirectory never deletes its indexed videos.
+  Future<int> pruneMissingRemoteItems({
+    required String sourceId,
+    required MediaSourceType sourceType,
+    required Set<String> discoveredIds,
+    Set<String> skippedDirPrefixes = const {},
+  }) async {
+    if (sourceType != MediaSourceType.smb &&
+        sourceType != MediaSourceType.nfs &&
+        sourceType != MediaSourceType.webdav) {
+      return 0;
+    }
+    final repo = ref.read(mediaStatsRepositoryProvider);
+    final existing = await repo.queryLibrary(
+      sourceId: sourceId,
+      sourceType: sourceType,
+      trashedOnly: false,
+      excludeDisliked: false,
+    );
+    final normalizedSkipped = skippedDirPrefixes
+        .map((p) => p.replaceAll('\\', '/').replaceAll(RegExp(r'^/+|/+$'), ''))
+        .toSet();
+    // An empty prefix indicates the root or an unknown subtree failed.
+    if (normalizedSkipped.contains('')) return 0;
+
+    final staleIds = <String>{};
+    for (final item in existing) {
+      if (discoveredIds.contains(item.id)) continue;
+      final rel = item.relativePath
+          .replaceAll('\\', '/')
+          .replaceAll(RegExp(r'^/+|/+$'), '');
+      final underSkippedDir = normalizedSkipped.any(
+        (prefix) => rel == prefix || rel.startsWith('$prefix/'),
+      );
+      if (underSkippedDir) continue;
+      staleIds.add(item.id);
+    }
+    if (staleIds.isNotEmpty) {
+      await _removeVerifiedRows(staleIds, removeFromFeedState: true);
+      ref.read(localLibraryRevisionProvider.notifier).bump();
+    }
+    return staleIds.length;
+  }
+
   /// Removes an item from the active feed list (after trashing or deleting).
   void removeFromFeed(String itemId) {
-    _rawItems = _rawItems.where((e) => e.id != itemId).toList(growable: false);
-    final updated =
-        state.items.where((e) => e.id != itemId).toList(growable: false);
-    final nextIndex =
-        updated.isEmpty ? 0 : state.currentIndex.clamp(0, updated.length - 1);
-    state = state.copyWith(items: updated, currentIndex: nextIndex);
+    _removeMatching((item) => item.id == itemId);
+  }
+
+  void onItemTrashed(MediaItem item) {
+    final local = item.sourceType == MediaSourceType.local;
+    _removeMatching((other) => other.id == item.id ||
+        (local && item.uri.isNotEmpty &&
+            other.sourceType == MediaSourceType.local && other.uri == item.uri));
+    if (local) ref.read(localLibraryRevisionProvider.notifier).bump();
+  }
+
+  void _removeMatching(bool Function(MediaItem) matches) {
+    final currentId = state.currentItem?.id;
+    _rawItems = _rawItems.where((e) => !matches(e)).toList(growable: false);
+    final updated = state.items.where((e) => !matches(e)).toList(growable: false);
+    if (updated.length == state.items.length) return;
+    final kept = updated.indexWhere((item) => item.id == currentId);
+    final fallback = updated.isEmpty ? 0 : state.currentIndex.clamp(0, updated.length - 1);
+    state = state.copyWith(items: updated, currentIndex: kept >= 0 ? kept : fallback);
   }
 
   void _updateLocalItem(
@@ -718,6 +828,19 @@ class FeedController extends Notifier<FeedState> {
       case FeedPlaybackMode.smartRecommend:
         final sorted = HybridRecommendService.sortRecommended(
           copy,
+          aiCache: _aiCache,
+          rng: _rng,
+        );
+        copy
+          ..clear()
+          ..addAll(sorted);
+        break;
+      case FeedPlaybackMode.unwatchedRecommend:
+        final unwatched =
+            copy.where((e) => e.playCount == 0).toList(growable: false);
+        final pool = unwatched.isNotEmpty ? unwatched : copy;
+        final sorted = HybridRecommendService.sortRecommended(
+          pool,
           aiCache: _aiCache,
           rng: _rng,
         );

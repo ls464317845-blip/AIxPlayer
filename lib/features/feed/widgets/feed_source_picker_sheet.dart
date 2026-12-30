@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../core/l10n/app_localizations.dart';
 import '../../../core/models/source_config.dart';
 import '../../../core/providers/app_providers.dart';
 import '../../../core/theme/app_themes.dart';
@@ -12,32 +13,45 @@ import '../feed_controller.dart';
 String formatFeedSourceSummary(
   AppPreferences prefs, {
   List<SourceConfig> knownSources = const [],
+  AppLocalizations? l10n,
 }) {
+  final effective = l10n ?? AppLocalizations.fromLocaleCode(prefs.localeCode);
+  final s = effective.s;
   switch (prefs.feedSourceMode) {
     case FeedSourceMode.all:
-      return '全部视频（本地 + 网络）';
+      return s.feedSourceSummaryAll;
     case FeedSourceMode.localOnly:
-      return '仅本地库';
+      return s.feedSourceLocalOnly;
     case FeedSourceMode.networkOnly:
-      return '仅网络库';
+      return s.feedSourceNetworkOnly;
     case FeedSourceMode.customSources:
       final ids = prefs.feedSelectedSourceIds;
-      if (ids.isEmpty) return '自定义（未勾选）';
+      if (ids.isEmpty) return s.feedSourceSummaryCustomEmpty;
       final folderCount = prefs.feedSelectedFolderPrefixes.length;
       if (folderCount > 0) {
-        return '自定义（${ids.length} 源 · $folderCount 文件夹）';
+        return s.feedSourceSummaryCustomSourcesFolders(
+          ids.length.toString(),
+          folderCount.toString(),
+        );
       }
       if (knownSources.isEmpty) {
-        return '自定义（已选 ${ids.length} 源）';
+        return s.feedSourceSummaryCustomSelectedCount(ids.length.toString());
       }
       final names = knownSources
-          .where((s) => ids.contains(s.id))
-          .map((s) => s.name)
+          .where((src) => ids.contains(src.id))
+          .map((src) => src.name)
           .toList(growable: false);
-      if (names.isEmpty) return '自定义（已选 ${ids.length} 源）';
+      if (names.isEmpty) {
+        return s.feedSourceSummaryCustomSelectedCount(ids.length.toString());
+      }
       return names.length <= 2
-          ? '自定义：${names.join('、')}'
-          : '自定义：${names.take(2).join('、')} 等 ${names.length} 源';
+          ? s.feedSourceSummaryCustomNames(
+              names.join(s.feedSourceListSeparator),
+            )
+          : s.feedSourceSummaryCustomNamesMore(
+              names.take(2).join(s.feedSourceListSeparator),
+              names.length.toString(),
+            );
   }
 }
 
@@ -98,8 +112,9 @@ class FolderTreeNode {
 /// Intermediate directories (e.g. `Download/QuarkDownloads` when only
 /// `Download/QuarkDownloads/Cloud` contains videos) are automatically created.
 List<FolderTreeNode> buildFolderTree(
-  Map<String, int> videoCountsByFolder,
-) {
+  Map<String, int> videoCountsByFolder, {
+  String rootName = '（根目录）',
+}) {
   FolderTreeNode? rootFileNode;
   final nodeByPath = <String, FolderTreeNode>{};
 
@@ -109,7 +124,7 @@ List<FolderTreeNode> buildFolderTree(
         .trim()
         .replaceAll(RegExp(r'^/+|/+$'), '');
     if (cleanPath.isEmpty) {
-      rootFileNode ??= FolderTreeNode(fullPath: '', name: '（根目录）');
+      rootFileNode ??= FolderTreeNode(fullPath: '', name: rootName);
       rootFileNode.directVideoCount += entry.value;
       continue;
     }
@@ -309,9 +324,10 @@ Future<void> showFeedSourcePickerSheet({
     map[folder] = (map[folder] ?? 0) + 1;
   }
 
+  final rootName = AppLocalizations.of(context).s.feedFolderRootName;
   final treesBySource = <String, List<FolderTreeNode>>{
     for (final entry in countsBySourceAndFolder.entries)
-      entry.key: buildFolderTree(entry.value),
+      entry.key: buildFolderTree(entry.value, rootName: rootName),
   };
 
   await showModalBottomSheet<void>(
@@ -368,6 +384,7 @@ class _FeedSourcePickerSheetContentState
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
     final prefs = ref.watch(appPreferencesProvider);
     final notifier = ref.read(appPreferencesProvider.notifier);
     final tokens = AppThemeTokens.of(context);
@@ -402,10 +419,10 @@ class _FeedSourcePickerSheetContentState
                   color: accent,
                 ),
                 const SizedBox(width: 10),
-                const Expanded(
+                Expanded(
                   child: Text(
-                    '刷片内容来源',
-                    style: TextStyle(fontSize: 17, fontWeight: FontWeight.w700),
+                    l10n.s.feedSourceSheetTitle,
+                    style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w700),
                   ),
                 ),
                 IconButton(
@@ -439,14 +456,14 @@ class _FeedSourcePickerSheetContentState
                           prefs.feedSourceMode == mode ? accent : tokens.mutedText,
                     ),
                     title: Text(
-                      mode.label,
+                      mode.localizedLabel(l10n),
                       style: const TextStyle(
                         fontSize: 15,
                         fontWeight: FontWeight.w600,
                       ),
                     ),
                     subtitle: Text(
-                      mode.description,
+                      mode.localizedDescription(l10n),
                       style: TextStyle(fontSize: 12, color: tokens.mutedText),
                     ),
                     trailing: Icon(
@@ -476,7 +493,10 @@ class _FeedSourcePickerSheetContentState
                       children: [
                         Expanded(
                           child: Text(
-                            '选择数据源与文件夹（${selectedIds.length}/${widget.sources.length}）',
+                            l10n.s.feedSourcePickHeader(
+                              selectedIds.length.toString(),
+                              widget.sources.length.toString(),
+                            ),
                             style: TextStyle(
                               fontSize: 12.5,
                               fontWeight: FontWeight.w600,
@@ -501,8 +521,8 @@ class _FeedSourcePickerSheetContentState
                             },
                             child: Text(
                               selectedIds.length == widget.sources.length
-                                  ? '全不选'
-                                  : '全选',
+                                  ? l10n.s.feedSourceDeselectAll
+                                  : l10n.selectAll,
                             ),
                           ),
                       ],
@@ -515,13 +535,14 @@ class _FeedSourcePickerSheetContentState
                         vertical: 16,
                       ),
                       child: Text(
-                        '暂无已配置的数据源，请先前往「资源库」扫描本机或添加网络源。',
+                        l10n.s.feedSourceNoConfigured,
                         style: TextStyle(fontSize: 13, color: tokens.mutedText),
                       ),
                     )
                   else
                     for (final source in widget.sources)
                       _buildSourceTile(
+                        l10n: l10n,
                         source: source,
                         selected: selectedIds.contains(source.id),
                         selectedIds: selectedIds,
@@ -540,6 +561,7 @@ class _FeedSourcePickerSheetContentState
   }
 
   Widget _buildSourceTile({
+    required AppLocalizations l10n,
     required SourceConfig source,
     required bool selected,
     required Set<String> selectedIds,
@@ -571,7 +593,7 @@ class _FeedSourcePickerSheetContentState
               child: CheckboxListTile(
                 key: Key('feed_custom_source_${source.id}'),
                 dense: true,
-                contentPadding: const EdgeInsets.only(left: 4, right: 0),
+                contentPadding: const EdgeInsetsDirectional.only(start: 4, end: 0),
                 controlAffinity: ListTileControlAffinity.leading,
                 title: Text(
                   source.name,
@@ -584,8 +606,13 @@ class _FeedSourcePickerSheetContentState
                 ),
                 subtitle: Text(
                   sourceFolderKeys.isEmpty
-                      ? '${source.type.name.toUpperCase()} · 全部文件夹'
-                      : '${source.type.name.toUpperCase()} · 已限定 ${sourceFolderKeys.length} 个文件夹',
+                      ? l10n.s.feedSourceAllFoldersSubtitle(
+                          source.type.name.toUpperCase(),
+                        )
+                      : l10n.s.feedSourceLimitedFoldersSubtitle(
+                          source.type.name.toUpperCase(),
+                          sourceFolderKeys.length.toString(),
+                        ),
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                   style: TextStyle(fontSize: 11.5, color: tokens.mutedText),
@@ -613,7 +640,9 @@ class _FeedSourcePickerSheetContentState
             if (selected && treeRoots.isNotEmpty)
               IconButton(
                 key: Key('feed_source_expand_folders_${source.id}'),
-                tooltip: expanded ? '收起文件夹' : '按树状目录多选文件夹',
+                tooltip: expanded
+                    ? l10n.s.feedSourceCollapseFoldersTooltip
+                    : l10n.s.feedSourceExpandFoldersTooltip,
                 onPressed: () {
                   setState(() {
                     if (expanded) {
@@ -670,7 +699,9 @@ class _FeedSourcePickerSheetContentState
                             size: 16,
                           ),
                           label: Text(
-                            hasAnyExpanded ? '全部收起' : '全部展开',
+                            hasAnyExpanded
+                                ? l10n.s.feedSourceCollapseAll
+                                : l10n.s.feedSourceExpandAll,
                             style: const TextStyle(fontSize: 12),
                           ),
                         ),
@@ -689,9 +720,9 @@ class _FeedSourcePickerSheetContentState
                             );
                             _reloadFeed();
                           },
-                          child: const Text(
-                            '恢复全部文件夹',
-                            style: TextStyle(fontSize: 12),
+                          child: Text(
+                            l10n.s.feedSourceRestoreAllFolders,
+                            style: const TextStyle(fontSize: 12),
                           ),
                         ),
                     ],
@@ -699,6 +730,7 @@ class _FeedSourcePickerSheetContentState
                 ),
                 for (final node in treeRoots)
                   ..._buildTreeRows(
+                    l10n: l10n,
                     sourceId: source.id,
                     treeRoots: treeRoots,
                     node: node,
@@ -716,6 +748,7 @@ class _FeedSourcePickerSheetContentState
   }
 
   List<Widget> _buildTreeRows({
+    required AppLocalizations l10n,
     required String sourceId,
     required List<FolderTreeNode> treeRoots,
     required FolderTreeNode node,
@@ -734,7 +767,7 @@ class _FeedSourcePickerSheetContentState
     final isExpanded = _expandedFolderKeys.contains(key);
 
     final row = Padding(
-      padding: EdgeInsets.only(left: depth * 18.0, right: 6),
+      padding: EdgeInsetsDirectional.only(start: depth * 18.0, end: 6),
       child: Row(
         children: [
           if (node.hasChildren)
@@ -827,7 +860,7 @@ class _FeedSourcePickerSheetContentState
                     const SizedBox(width: 6),
                     Expanded(
                       child: Text(
-                        node.name,
+                        node.isRoot ? l10n.s.feedFolderRootName : node.name,
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
                         style: TextStyle(
@@ -860,6 +893,7 @@ class _FeedSourcePickerSheetContentState
       for (final child in node.children) {
         widgets.addAll(
           _buildTreeRows(
+            l10n: l10n,
             sourceId: sourceId,
             treeRoots: treeRoots,
             node: child,

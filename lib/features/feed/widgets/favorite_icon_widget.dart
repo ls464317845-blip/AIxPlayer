@@ -75,6 +75,10 @@ class FavoriteIconWidget extends StatelessWidget {
           isFavorite ? Icons.auto_awesome_rounded : Icons.auto_awesome_outlined,
           const Color(0xFFFFD479),
         ),
+      FavoriteIconStyle.hidden => (
+          Icons.visibility_off_outlined,
+          Colors.white.withValues(alpha: 0.78),
+        ),
     };
 
     final inactiveColor =

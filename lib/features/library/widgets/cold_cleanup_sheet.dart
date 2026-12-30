@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
+import '../../../core/l10n/app_localizations.dart';
 import '../../../core/models/media_item.dart';
 import '../../../core/storage/duplicate_video_finder.dart';
 
@@ -19,6 +20,7 @@ class ColdCleanupSheet extends StatefulWidget {
     this.readLocalFingerprints = true,
     required this.onMoveSelectedToTrash,
     required this.onEmptyAllTrash,
+    this.confirmInParent = false,
   });
 
   final List<MediaItem> coldItems;
@@ -26,6 +28,7 @@ class ColdCleanupSheet extends StatefulWidget {
   final bool readLocalFingerprints;
   final Future<void> Function(List<MediaItem> selected) onMoveSelectedToTrash;
   final Future<void> Function() onEmptyAllTrash;
+  final bool confirmInParent;
 
   @override
   State<ColdCleanupSheet> createState() => _ColdCleanupSheetState();
@@ -104,20 +107,32 @@ class _ColdCleanupSheetState extends State<ColdCleanupSheet>
     return '${(bytes / 1024).toStringAsFixed(0)} KB';
   }
 
+  String _localizeDuplicateReason(String raw, AppLocalizations l10n) =>
+      switch (raw) {
+        '大小与头尾指纹完全一致' => l10n.s.dupReasonFingerprint,
+        '文件大小与名称完全一致' => l10n.s.dupReasonNameSize,
+        '标准化片名相同（可能为不同清晰度或副本）' => l10n.s.dupReasonSimilarTitle,
+        _ => raw,
+      };
+
   Future<void> _exportTranscodeList() async {
     final targets = _selectedColdItems;
     if (targets.isEmpty) return;
+    final l10n = AppLocalizations.of(context);
     final lines = targets
         .map(
-          (e) =>
-              '${e.relativePath}  # ${_formatSize(e.sizeBytes)} | 播放${e.playCount}次',
+          (e) => l10n.s.libColdExportLine(
+            e.relativePath,
+            _formatSize(e.sizeBytes),
+            '${e.playCount}',
+          ),
         )
         .join('\n');
     await Clipboard.setData(ClipboardData(text: lines));
     if (!mounted) return;
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
-        content: Text('已复制 ${targets.length} 条待 H.265 压缩文件路径到剪贴板'),
+        content: Text(l10n.s.libColdExportCopied('${targets.length}')),
       ),
     );
   }
@@ -127,23 +142,28 @@ class _ColdCleanupSheetState extends State<ColdCleanupSheet>
     if (targets.isEmpty || _busy) return;
     final confirmed = await showDialog<bool>(
       context: context,
-      builder: (ctx) => AlertDialog(
-        title: const Text('确认移入待清理箱'),
-        content: Text(
-          '你已勾选 ${targets.length} 个视频（共 ${_formatSize(_activeSelectedBytes)}）。\n'
-          '移入待清理箱后仍可从待清理筛选中恢复，确定执行？',
-        ),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.of(ctx).pop(false),
-            child: const Text('取消'),
+      builder: (ctx) {
+        final l10n = AppLocalizations.of(ctx);
+        return AlertDialog(
+          title: Text(l10n.s.libColdConfirmMoveTitle),
+          content: Text(
+            l10n.s.libColdConfirmMoveBody(
+              '${targets.length}',
+              _formatSize(_activeSelectedBytes),
+            ),
           ),
-          FilledButton(
-            onPressed: () => Navigator.of(ctx).pop(true),
-            child: const Text('确认移入'),
-          ),
-        ],
-      ),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.of(ctx).pop(false),
+              child: Text(l10n.s.commonCancel),
+            ),
+            FilledButton(
+              onPressed: () => Navigator.of(ctx).pop(true),
+              child: Text(l10n.s.libColdConfirmMoveBtn),
+            ),
+          ],
+        );
+      },
     );
     if (confirmed != true || !mounted) return;
 
@@ -158,28 +178,38 @@ class _ColdCleanupSheetState extends State<ColdCleanupSheet>
 
   Future<void> _confirmAndEmptyTrash() async {
     if (_busy) return;
+    if (widget.confirmInParent) {
+      setState(() => _busy = true);
+      try {
+        await widget.onEmptyAllTrash();
+      } finally {
+        if (mounted) setState(() => _busy = false);
+      }
+      return;
+    }
     final confirmed = await showDialog<bool>(
       context: context,
-      builder: (ctx) => AlertDialog(
-        title: const Text('确认清空待清理箱'),
-        content: const Text(
-          '清空待清理箱将永久删除其中所有视频文件，操作不可恢复！确定继续？',
-        ),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.of(ctx).pop(false),
-            child: const Text('取消'),
-          ),
-          FilledButton(
-            style: FilledButton.styleFrom(
-              backgroundColor: Theme.of(ctx).colorScheme.error,
-              foregroundColor: Theme.of(ctx).colorScheme.onError,
+      builder: (ctx) {
+        final l10n = AppLocalizations.of(ctx);
+        return AlertDialog(
+          title: Text(l10n.s.libColdConfirmEmptyTitle),
+          content: Text(l10n.s.libColdConfirmEmptyBody),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.of(ctx).pop(false),
+              child: Text(l10n.s.commonCancel),
             ),
-            onPressed: () => Navigator.of(ctx).pop(true),
-            child: const Text('永久清空'),
-          ),
-        ],
-      ),
+            FilledButton(
+              style: FilledButton.styleFrom(
+                backgroundColor: Theme.of(ctx).colorScheme.error,
+                foregroundColor: Theme.of(ctx).colorScheme.onError,
+              ),
+              onPressed: () => Navigator.of(ctx).pop(true),
+              child: Text(l10n.s.libColdEmptyConfirmBtn),
+            ),
+          ],
+        );
+      },
     );
     if (confirmed != true || !mounted) return;
     await widget.onEmptyAllTrash();
@@ -199,7 +229,7 @@ class _ColdCleanupSheetState extends State<ColdCleanupSheet>
     });
   }
 
-  Widget _buildColdTab(BuildContext context) {
+  Widget _buildColdTab(BuildContext context, AppLocalizations l10n) {
     final allSelected = widget.coldItems.isNotEmpty &&
         _coldSelectedIds.length == widget.coldItems.length;
     return Column(
@@ -209,7 +239,11 @@ class _ColdCleanupSheetState extends State<ColdCleanupSheet>
           children: [
             Expanded(
               child: Text(
-                '已勾选 ${_selectedColdItems.length} / ${widget.coldItems.length} 个（${_formatSize(_activeSelectedBytes)}）',
+                l10n.s.libColdSelectedSummary(
+                  '${_selectedColdItems.length}',
+                  '${widget.coldItems.length}',
+                  _formatSize(_activeSelectedBytes),
+                ),
                 style: Theme.of(context).textTheme.bodyMedium,
               ),
             ),
@@ -225,14 +259,14 @@ class _ColdCleanupSheetState extends State<ColdCleanupSheet>
                     }
                   });
                 },
-                child: Text(allSelected ? '取消全选' : '全选'),
+                child: Text(allSelected ? l10n.deselectAll : l10n.selectAll),
               ),
           ],
         ),
         const SizedBox(height: 6),
         Expanded(
           child: widget.coldItems.isEmpty
-              ? const Center(child: Text('暂无长期吃灰的大体积视频，硬盘很健康！'))
+              ? Center(child: Text(l10n.s.libColdEmptyState))
               : ListView.builder(
                   itemCount: widget.coldItems.length,
                   itemBuilder: (context, index) {
@@ -257,7 +291,11 @@ class _ColdCleanupSheetState extends State<ColdCleanupSheet>
                         overflow: TextOverflow.ellipsis,
                       ),
                       subtitle: Text(
-                        '${_formatSize(item.sizeBytes)} · 播放 ${item.playCount} 次 · ${item.relativePath}',
+                        l10n.s.libColdItemSub(
+                          _formatSize(item.sizeBytes),
+                          '${item.playCount}',
+                          item.relativePath,
+                        ),
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
                       ),
@@ -269,7 +307,7 @@ class _ColdCleanupSheetState extends State<ColdCleanupSheet>
     );
   }
 
-  Widget _buildDuplicatesTab(BuildContext context) {
+  Widget _buildDuplicatesTab(BuildContext context, AppLocalizations l10n) {
     if (_scanningDuplicates) {
       return const Center(child: CircularProgressIndicator());
     }
@@ -289,8 +327,12 @@ class _ColdCleanupSheetState extends State<ColdCleanupSheet>
             Expanded(
               child: Text(
                 _duplicateGroups.isEmpty
-                    ? '未发现重复视频'
-                    : '精确重复 $exactCount 组（可省 ${_formatSize(exactReclaim)}）· 疑似 $suspectedCount 组',
+                    ? l10n.s.libDupNoneFound
+                    : l10n.s.libDupSummary(
+                        '$exactCount',
+                        _formatSize(exactReclaim),
+                        '$suspectedCount',
+                      ),
                 style: Theme.of(context).textTheme.bodyMedium,
               ),
             ),
@@ -298,14 +340,14 @@ class _ColdCleanupSheetState extends State<ColdCleanupSheet>
               TextButton(
                 key: const Key('dup_select_extra_button'),
                 onPressed: _selectExtraExactDuplicates,
-                child: const Text('一键勾选多余副本'),
+                child: Text(l10n.s.libDupSelectExtras),
               ),
           ],
         ),
         const SizedBox(height: 6),
         Expanded(
           child: _duplicateGroups.isEmpty
-              ? const Center(child: Text('太棒了，暂未扫描到重复视频！'))
+              ? Center(child: Text(l10n.s.libDupEmptyState))
               : ListView.builder(
                   itemCount: _duplicateGroups.length,
                   itemBuilder: (context, index) {
@@ -334,7 +376,9 @@ class _ColdCleanupSheetState extends State<ColdCleanupSheet>
                                     borderRadius: BorderRadius.circular(6),
                                   ),
                                   child: Text(
-                                    isExact ? '精确重复' : '疑似同片',
+                                    isExact
+                                        ? l10n.s.libDupExactBadge
+                                        : l10n.s.libDupSuspectedBadge,
                                     style: TextStyle(
                                       fontSize: 11,
                                       fontWeight: FontWeight.w700,
@@ -347,7 +391,13 @@ class _ColdCleanupSheetState extends State<ColdCleanupSheet>
                                 const SizedBox(width: 8),
                                 Expanded(
                                   child: Text(
-                                    '${group.reason} · ${group.items.length} 份',
+                                    l10n.s.libDupGroupMeta(
+                                      _localizeDuplicateReason(
+                                        group.reason,
+                                        l10n,
+                                      ),
+                                      '${group.items.length}',
+                                    ),
                                     style: const TextStyle(
                                       fontSize: 12,
                                       fontWeight: FontWeight.w600,
@@ -385,7 +435,9 @@ class _ColdCleanupSheetState extends State<ColdCleanupSheet>
                                     ),
                                     if (item.id == group.recommendedKeepId)
                                       Container(
-                                        margin: const EdgeInsets.only(left: 6),
+                                        margin: const EdgeInsetsDirectional.only(
+                                          start: 6,
+                                        ),
                                         padding: const EdgeInsets.symmetric(
                                           horizontal: 6,
                                           vertical: 1,
@@ -396,9 +448,9 @@ class _ColdCleanupSheetState extends State<ColdCleanupSheet>
                                           borderRadius:
                                               BorderRadius.circular(6),
                                         ),
-                                        child: const Text(
-                                          '建议保留',
-                                          style: TextStyle(
+                                        child: Text(
+                                          l10n.s.libDupRecommendedKeep,
+                                          style: const TextStyle(
                                             fontSize: 10.5,
                                             color: Colors.tealAccent,
                                           ),
@@ -407,7 +459,11 @@ class _ColdCleanupSheetState extends State<ColdCleanupSheet>
                                   ],
                                 ),
                                 subtitle: Text(
-                                  '${_formatSize(item.sizeBytes)} · 播放${item.playCount}次 · ${item.relativePath}',
+                                  l10n.s.libDupItemSub(
+                                    _formatSize(item.sizeBytes),
+                                    '${item.playCount}',
+                                    item.relativePath,
+                                  ),
                                   maxLines: 1,
                                   overflow: TextOverflow.ellipsis,
                                   style: const TextStyle(fontSize: 11),
@@ -426,6 +482,7 @@ class _ColdCleanupSheetState extends State<ColdCleanupSheet>
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
     final activeItems = _activeSelectedItems;
     return SafeArea(
       child: SizedBox(
@@ -439,10 +496,10 @@ class _ColdCleanupSheetState extends State<ColdCleanupSheet>
                 children: [
                   const Icon(Icons.cleaning_services_outlined),
                   const SizedBox(width: 8),
-                  const Expanded(
+                  Expanded(
                     child: Text(
-                      '硬盘瘦身助手',
-                      style: TextStyle(
+                      l10n.s.libCleanupAssistantTitle,
+                      style: const TextStyle(
                         fontSize: 18,
                         fontWeight: FontWeight.w600,
                       ),
@@ -451,15 +508,20 @@ class _ColdCleanupSheetState extends State<ColdCleanupSheet>
                   TextButton.icon(
                     onPressed: _busy ? null : _confirmAndEmptyTrash,
                     icon: const Icon(Icons.delete_forever_outlined),
-                    label: const Text('清空待清理箱'),
+                    label: Text(l10n.s.libColdEmptyTrashBtn),
                   ),
                 ],
               ),
               TabBar(
                 controller: _tabCtrl,
                 tabs: [
-                  Tab(text: '冷门大文件 (${widget.coldItems.length})'),
-                  Tab(text: '重复视频 (${_duplicateGroups.length})'),
+                  Tab(
+                    text: l10n.s.libCleanupTabCold('${widget.coldItems.length}'),
+                  ),
+                  Tab(
+                    text:
+                        l10n.s.libCleanupTabDup('${_duplicateGroups.length}'),
+                  ),
                 ],
               ),
               const SizedBox(height: 10),
@@ -467,8 +529,8 @@ class _ColdCleanupSheetState extends State<ColdCleanupSheet>
                 child: TabBarView(
                   controller: _tabCtrl,
                   children: [
-                    _buildColdTab(context),
-                    _buildDuplicatesTab(context),
+                    _buildColdTab(context, l10n),
+                    _buildDuplicatesTab(context, l10n),
                   ],
                 ),
               ),
@@ -483,7 +545,7 @@ class _ColdCleanupSheetState extends State<ColdCleanupSheet>
                                 ? null
                                 : _exportTranscodeList,
                         icon: const Icon(Icons.compress),
-                        label: const Text('导出转码清单'),
+                        label: Text(l10n.s.libColdExportBtn),
                       ),
                     ),
                     const SizedBox(width: 12),
@@ -495,7 +557,9 @@ class _ColdCleanupSheetState extends State<ColdCleanupSheet>
                           ? null
                           : _confirmAndMoveSelected,
                       icon: const Icon(Icons.delete_outline),
-                      label: Text('移入待清理箱 (${activeItems.length})'),
+                      label: Text(
+                        l10n.s.libCleanupMoveToTrashBtn('${activeItems.length}'),
+                      ),
                     ),
                   ),
                 ],

@@ -2,11 +2,13 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:path/path.dart' as p;
+import 'package:path_provider/path_provider.dart';
 
 import '../../metadata/nfo_parser.dart';
 import '../../models/media_item.dart';
 import '../../models/source_config.dart';
 import '../media_source.dart';
+import 'ios_local_trash.dart';
 import 'local_media_bridge.dart';
 
 /// Local filesystem [MediaSource] scanning either the whole device's default
@@ -87,10 +89,13 @@ class LocalFolderSource implements MediaSource {
     final results = <MediaItem>[];
 
     // 1. Query Android MediaStore first (handles Scoped Storage & DCIM/Movies/Download).
-    final mediaStoreItems = await LocalMediaBridge.queryMediaStoreVideos(
-      sourceId: id,
-      folderPath: _isDeviceDefault ? null : _resolvedRootPath,
-    );
+    // The PhotoKit channel returns the entire library, irrespective of folder.
+    final mediaStoreItems = Platform.isIOS && !_isDeviceDefault
+        ? const <MediaItem>[]
+        : await LocalMediaBridge.queryMediaStoreVideos(
+            sourceId: id,
+            folderPath: _isDeviceDefault ? null : _resolvedRootPath,
+          );
     for (final item in mediaStoreItems) {
       if (seenUris.add(item.uri)) {
         results.add(item);
@@ -100,7 +105,21 @@ class LocalFolderSource implements MediaSource {
     // 2. Also walk filesystem directly when scanning an explicit folder path
     //    (covers desktop platforms, unit tests, and non-indexed files).
     if (!_isDeviceDefault && await _rootDir.exists()) {
-      await _walkDirectory(_rootDir, results, seenUris);
+      await _walkDirectory(_rootDir, results, seenUris, baseRoot: _resolvedRootPath);
+    } else if (_isDeviceDefault && Platform.isIOS) {
+      // On iOS, scan the app's user-visible Documents/ sandbox folder
+      // (Files app -> On My iPhone -> AIxPlayer, plus browser downloads).
+      try {
+        final docsDir = await getApplicationDocumentsDirectory();
+        if (await docsDir.exists()) {
+          await _walkDirectory(
+            docsDir,
+            results,
+            seenUris,
+            baseRoot: docsDir.path,
+          );
+        }
+      } catch (_) {}
     }
 
     // 3. Merge videos from hidden (`.nomedia`) folders that MediaStore omits.
@@ -122,8 +141,9 @@ class LocalFolderSource implements MediaSource {
   Future<void> _walkDirectory(
     Directory dir,
     List<MediaItem> out,
-    Set<String> seenUris,
-  ) async {
+    Set<String> seenUris, {
+    required String baseRoot,
+  }) async {
     try {
       final entities = await dir.list(followLinks: false).toList();
       final siblingFiles = <String, File>{};
@@ -146,7 +166,7 @@ class LocalFolderSource implements MediaSource {
         if (!seenUris.add(file.path)) continue;
         try {
           final stat = await file.stat();
-          final relativePath = p.relative(file.path, from: _resolvedRootPath);
+          final relativePath = p.relative(file.path, from: baseRoot);
 
           var title = p.basenameWithoutExtension(base);
           var summary = '';
@@ -182,6 +202,7 @@ class LocalFolderSource implements MediaSource {
               aiSummary: summary,
               tags: tags,
               thumbnailPath: posterPath,
+              fileModifiedAt: stat.modified,
               updatedAt: stat.modified,
             ),
           );
@@ -191,7 +212,7 @@ class LocalFolderSource implements MediaSource {
       }
 
       for (final sub in subDirs) {
-        await _walkDirectory(sub, out, seenUris);
+        await _walkDirectory(sub, out, seenUris, baseRoot: baseRoot);
       }
     } on FileSystemException {
       // Skip restricted subdirectory (e.g. Android/data or .tmfs).
@@ -202,6 +223,12 @@ class LocalFolderSource implements MediaSource {
   Future<Uri> resolvePlayableUri(MediaItem item) async {
     if (item.uri.startsWith('content://')) {
       return Uri.parse(item.uri);
+    }
+    if (item.uri.startsWith('phasset://')) {
+      final resolved = await LocalMediaBridge.resolvePhotoAssetPath(item.uri);
+      if (resolved != null && resolved.isNotEmpty) {
+        return Uri.file(resolved);
+      }
     }
     return Uri.file(item.uri);
   }
@@ -215,6 +242,7 @@ class LocalFolderSource implements MediaSource {
   @override
   Future<Map<String, String>> moveManyToTrash(List<MediaItem> items) async {
     if (items.isEmpty) return const {};
+    if (Platform.isIOS) return const IosLocalTrash().mark(items);
     // Android 11+: scoped storage forbids renaming media owned by other apps,
     // so batch via MediaStore.createTrashRequest (1 system confirmation dialog).
     final system = await LocalMediaBridge.trashMediaItems(
@@ -265,6 +293,10 @@ class LocalFolderSource implements MediaSource {
 
   @override
   Future<String> restoreFromTrash(MediaItem item) async {
+    if (Platform.isIOS) {
+      return const IosLocalTrash().restore(item,
+          customRoot: _isDeviceDefault ? null : _resolvedRootPath);
+    }
     final restored = await restoreManyFromTrash([item]);
     return restored[item.id] ?? item.uri;
   }
@@ -274,6 +306,17 @@ class LocalFolderSource implements MediaSource {
     List<MediaItem> items,
   ) async {
     if (items.isEmpty) return const {};
+    if (Platform.isIOS) {
+      final restored = <String, String>{};
+      for (final item in items) {
+        try {
+          restored[item.id] = await restoreFromTrash(item);
+        } on FileSystemException {
+          // Preserve failed rows without losing already restored files.
+        }
+      }
+      return restored;
+    }
     final system = await LocalMediaBridge.trashMediaItems(
       items.map((e) => e.uri).toList(growable: false),
       trash: false,
@@ -309,6 +352,7 @@ class LocalFolderSource implements MediaSource {
 
   @override
   Future<int> emptyTrash() async {
+    if (Platform.isIOS) return 0; // Purge only the confirmed database selection.
     if (!await _trashDir.exists()) return 0;
     var removed = 0;
     await for (final entity in _trashDir.list(followLinks: false)) {
@@ -330,6 +374,7 @@ class LocalFolderSource implements MediaSource {
   @override
   Future<Set<String>> deleteManyPermanently(List<MediaItem> items) async {
     if (items.isEmpty) return const {};
+    if (Platform.isIOS) return const IosLocalTrash().purge(items);
     final system = await LocalMediaBridge.deleteMediaItems(
       items.map((e) => e.uri).toList(growable: false),
     );

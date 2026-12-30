@@ -1,0 +1,3248 @@
+{
+  "@@locale": "tr",
+  "tabFeed": "Akış",
+  "tabLibrary": "Kitaplık",
+  "tabLocalLibrary": "Yerel",
+  "tabNetworkLibrary": "Ağ",
+  "tabBrowser": "Tarayıcı",
+  "tabSettings": "Ayarlar",
+  "settingsTitle": "Ayarlar",
+  "sectionAppearanceLanguage": "Görünüm ve Dil",
+  "themeTitle": "Tema",
+  "languageTitle": "Dil",
+  "followSystem": "Sistemi İzle (Önerilen)",
+  "followSystemShort": "Sistem",
+  "followSystemSubtitle": "Cihaz dilini kullanır; ilk 20 dil için özenle hazırlanmış çeviri",
+  "searchLanguageHint": "Dil veya bölge ara…",
+  "languagePickerTitle": "Dil Seçin (İlk 20 Özenli)",
+  "themeIosDark": "iOS Koyu",
+  "themeIosLight": "iOS Açık",
+  "themeObsidian": "Obsidyen Altın",
+  "themeAurora": "Aurora Camgöbeği",
+  "themeSakura": "Sakura Sisi",
+  "themeCatppuccin": "Catppuccin Mocha",
+  "themeTokyoNight": "Tokyo Night",
+  "themeNordFrost": "Nord Frost",
+  "themeRosePineDawn": "Rosé Pine Dawn",
+  "themeEverforest": "Everforest",
+  "sectionPlaybackStorage": "Silme ve Önbellek",
+  "deleteMoveToTrashTitle": ".swipe_trash'a Taşı (Önerilen)",
+  "deleteMoveToTrashSubtitle": "Daha sonra Çöp Kutusu filtresinden geri yükleyin veya boşaltın",
+  "deletePermanentTitle": "Onaydan Sonra Kalıcı Sil",
+  "deletePermanentSubtitle": "Dosyaları yerel depolama veya NAS'tan hemen siler (geri alınamaz)",
+  "thumbnailCacheTitle": "Küçük Resim Önbelleği",
+  "thumbnailCacheSubtitle": ".nomedia ile gizli · Sınır {cap} · Kullanılan {size} MB",
+  "@thumbnailCacheSubtitle": {
+    "placeholders": {
+      "cap": {
+        "type": "String"
+      },
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "clearCacheButton": "Temizle",
+  "cacheClearedSnack": "Küçük resim önbelleği temizlendi",
+  "sectionPrivacy": "Gizlilik ve Güvenlik",
+  "privacyCurtainTitle": "Arka Planda Bulanıklaştır ve Duraklat",
+  "privacyCurtainSubtitle": "Uygulamadan çıkınca ekranı hemen bulanıklaştırır",
+  "secureScreenTitle": "Ekran Görüntüsü ve Önizlemeyi Engelle",
+  "secureScreenSubtitle": "Android son uygulamalar ekranında kareyi gizler (FLAG_SECURE)",
+  "appLockTitle": "Uygulama Kilidi (PIN)",
+  "appLockSubtitle": "Açılışta veya dönüşte kilit açma iste",
+  "biometricTitle": "Biyometrik Kilit Açmaya İzin Ver",
+  "sectionAiEngine": "Yapay Zeka Analizi ve Model",
+  "aiSubtitle": "Otomatik özet, etiketleme ve anlamsal arama için görsel çok modlu modelleri (yerel veya bulut API) destekler.",
+  "saveAndTestConnection": "Kaydet ve Test Et",
+  "testingConnection": "Test ediliyor…",
+  "favorite": "Favori",
+  "favorited": "Favorilerde",
+  "notInterested": "İlgilenmiyorum",
+  "undoNotInterested": "İlgilenmiyorum'u Geri Al",
+  "markedNotInterestedSnack": "İlgilenilmiyor olarak işaretlendi",
+  "undoAction": "Geri Al",
+  "manageTags": "Etiketleri Yönet",
+  "tagInputHint": "Etiket girin (virgülle ayırın)…",
+  "addTagButton": "Ekle",
+  "saveButton": "Kaydet",
+  "existingTagsTitle": "Mevcut Etiketler",
+  "enterFullscreen": "Tam Ekran",
+  "exitFullscreen": "Tam Ekrandan Çık",
+  "exitClearScreen": "Kontrolleri Göster",
+  "audioOnlyHeader": "Ses Modu · Arka planda oynatılıyor",
+  "switchToVideo": "Videoyu Göster",
+  "emptyFeedTitle": "Henüz Video Yok",
+  "emptyFeedSubtitle": "Yerel klasör veya yerel ağ NAS (SMB) paylaşımı eklemek için Kitaplık'a gidin ve kaydırmaya başlayın.",
+  "scanLocalNow": "Cihaz Videolarını Yükle",
+  "goToLibrary": "Kitaplığı Aç",
+  "viewsUnit": "izlenme",
+  "libraryTitle": "Kitaplık",
+  "localLibraryTitle": "Yerel",
+  "networkLibraryTitle": "Ağ",
+  "allSources": "Tüm Kaynaklar",
+  "filterAll": "Tümü",
+  "filterFavorites": "Favoriler",
+  "filterDisliked": "Beğenilmeyen",
+  "filterTrash": "Çöp Kutusu",
+  "searchLibraryHint": "Başlık veya etiket ara…",
+  "tagMatchAny": "Herhangi Biri",
+  "tagMatchAll": "Tümü",
+  "clearTagFilter": "Etiket Filtresini Temizle",
+  "batchSelect": "Seç",
+  "exitBatchSelect": "Bitti",
+  "selectAll": "Tümünü Seç",
+  "deselectAll": "Seçimi Kaldır",
+  "restoreInterested": "Geri Yükle",
+  "deleteSelected": "Sil",
+  "autoPlayNext": "Sonrakini Otomatik Oynat",
+  "autoPlayNextHint": "Video bitince otomatik olarak sonrakine geç",
+  "cleanupToTrash": "Çöp Kutusuna Taşı",
+  "tagFilterLabel": "Etiketler",
+  "commonCancel": "İptal",
+  "commonConfirm": "Onayla",
+  "commonSave": "Kaydet",
+  "commonCopy": "Kopyala",
+  "commonClose": "Kapat",
+  "commonDelete": "Sil",
+  "commonEdit": "Düzenle",
+  "commonAdd": "Ekle",
+  "commonRetry": "Yeniden Dene",
+  "commonDone": "Bitti",
+  "commonReset": "Sıfırla",
+  "commonClear": "Temizle",
+  "commonBack": "Geri",
+  "commonGotIt": "Anladım",
+  "commonUnknown": "Bilinmiyor",
+  "commonEnabled": "Açık",
+  "commonDisabled": "Kapalı",
+  "commonLoading": "Yükleniyor…",
+  "commonRefresh": "Yenile",
+  "commonSearch": "Ara",
+  "commonMore": "Daha Fazla",
+  "commonOk": "Tamam",
+  "commonYes": "Evet",
+  "commonNo": "Hayır",
+  "commonNever": "Asla",
+  "commonSeconds": "{count} sn",
+  "@commonSeconds": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "proBadge": "PRO",
+  "proTitle": "AIxPlayer Pro",
+  "proLifetimeMember": "AIxPlayer Pro Ömür Boyu",
+  "proHeroSubtitle": "Tek seferlik ödeme · Cihazlar arası çevrimdışı · Tüm gelecek güncellemeler dahil",
+  "proActivatedStatus": "Etkin: {tier} (ID {id})",
+  "@proActivatedStatus": {
+    "placeholders": {
+      "tier": {
+        "type": "String"
+      },
+      "id": {
+        "type": "String"
+      }
+    }
+  },
+  "proPromoBanner": "Sınırlı süreli fırsat: ¥4.9 (normal ¥24.9). 3 ay sonra biter. Ömür boyu lisans.",
+  "proBenefitsTitle": "Pro Avantajları",
+  "proBenefitVaultTitle": "Gizli Özel Klasörler",
+  "proBenefitVaultSub": ".nomedia yazar; klasörler yalnızca AIxPlayer içinde görünür, sistem galerisinde gizlenir",
+  "proBenefitAiTitle": "Yapay Zeka Etiket ve Arama Paketi",
+  "proBenefitAiSub": "Kare tabanlı otomatik etiketleme, doğal dil araması, akıllı öneriler ve AI kategori şablonları",
+  "proBenefitThemesTitle": "10 Seçkin Tema ve Özel Simgeler",
+  "proBenefitThemesSub": "Catppuccin, Tokyo Night, Nord, Rosé Pine ve özel favori simgelerinin kilidini açar",
+  "proBenefitDownloadsTitle": "Sınırsız Hızlı İndirme",
+  "proBenefitDownloadsSub": "Günlük 3 indirme sınırını kaldırır; çoklu iş parçacığı ve kaldığı yerden devam desteği sunar",
+  "proBenefitStatsTitle": "Derin İstatistik ve Disk Temizliği",
+  "proBenefitStatsSub": "Yinelenen dosya parmak izi bulucu, soğuk büyük dosya temizliği ve günlük/haftalık/aylık/yıllık raporlar",
+  "proBenefitPriorityTitle": "Öncelikli Destek ve Erken Erişim",
+  "proBenefitPrioritySub": "Yaygın özellik istekleri önceliklendirilir, yeni sürümlere erken erişim sağlanır",
+  "proPromoSectionTitle": "Lansman Fırsat Fiyatı",
+  "proPromoSectionSub": "3 aylık sınırlı süreli kampanya. Alınan lisanslar ek ücret olmadan sonsuza kadar geçerlidir.",
+  "proPromoTag": "FIRSAT",
+  "proPromoPermanentNote": "Ömür boyu lisans · 3 ay sonra ¥24.9 olur",
+  "proPromoOriginalPrice": "Normal ¥24.9",
+  "proHowToBuyTitle": "Lisans Anahtarı Nasıl Alınır",
+  "proHowToBuyStepsZh": "1. Aşağıdaki resmi QQ grup numarasını kopyalayın ve katılın\n2. Lisans anahtarınızı (AIX-...) almak için yöneticiyle iletişime geçin\n3. Tüm Pro özelliklerini çevrimdışı açmak için uygulamaya yapıştırın",
+  "proOfficialQqGroup": "Resmi QQ Grubu: {group}",
+  "@proOfficialQqGroup": {
+    "placeholders": {
+      "group": {
+        "type": "String"
+      }
+    }
+  },
+  "proCopiedQqGroup": "QQ grubu kopyalandı: {group}",
+  "@proCopiedQqGroup": {
+    "placeholders": {
+      "group": {
+        "type": "String"
+      }
+    }
+  },
+  "proCopiedQqGroupGuide": "QQ grubu {group} kopyalandı. Katılmak için QQ'da arayın ve yöneticiye ulaşın.",
+  "@proCopiedQqGroupGuide": {
+    "placeholders": {
+      "group": {
+        "type": "String"
+      }
+    }
+  },
+  "proCopyQqBuyBtn": "Satın Almak İçin QQ Grubunu Kopyala",
+  "proHowToBuyStepsIntl": "1. Aşağıdaki resmi GitHub deposunu kopyalayın veya ziyaret edin\n2. Geliştiriciye ulaşıp Pro lisans anahtarı (AIX-...) istemek için bir Issue açın\n3. Tüm Pro özelliklerini çevrimdışı açmak için anahtarı uygulamaya yapıştırın",
+  "proOfficialGithubLabel": "GitHub: {url}",
+  "@proOfficialGithubLabel": {
+    "placeholders": {
+      "url": {
+        "type": "String"
+      }
+    }
+  },
+  "proCopiedGithubGuide": "GitHub bağlantısı kopyalandı: {url}",
+  "@proCopiedGithubGuide": {
+    "placeholders": {
+      "url": {
+        "type": "String"
+      }
+    }
+  },
+  "proCopyGithubBtn": "Yazara Ulaşmak İçin GitHub Bağlantısını Kopyala",
+  "proEnterExistingKeyBtn": "Anahtarım Var · Şimdi Etkinleştir",
+  "proFeatureDialogTitle": "{feature} (Pro)",
+  "@proFeatureDialogTitle": {
+    "placeholders": {
+      "feature": {
+        "type": "String"
+      }
+    }
+  },
+  "proFeatureDialogDefaultDesc": "\"{feature}\" bir Pro özelliğidir. Temel oynatma, manuel etiketler, yerel .nfo okuma, temel temalar ve günde 3 yakalanan indirme ücretsiz kalır.",
+  "@proFeatureDialogDefaultDesc": {
+    "placeholders": {
+      "feature": {
+        "type": "String"
+      }
+    }
+  },
+  "proFeatureDialogPromo": "Sınırlı süreli ömür boyu fırsat:\n· Fırsat fiyatı ¥4.9 (normal ¥24.9)\n· 3 ay sonra biter ve normal fiyata döner",
+  "proFeatureDialogContactZh": "Lisans anahtarı alın:\nQQ Grubu: {group}",
+  "@proFeatureDialogContactZh": {
+    "placeholders": {
+      "group": {
+        "type": "String"
+      }
+    }
+  },
+  "proFeatureDialogContactIntl": "Lisans anahtarı almak için GitHub üzerinden ulaşın:\n{url}",
+  "@proFeatureDialogContactIntl": {
+    "placeholders": {
+      "url": {
+        "type": "String"
+      }
+    }
+  },
+  "proEnterCodeBtn": "Anahtar Gir",
+  "proBuyCodeBtn": "Pro Al",
+  "proActivateDialogTitle": "AIxPlayer Pro'yu Etkinleştir",
+  "proActivateDesc": "Tüm Pro özelliklerini internet olmadan açmak için AIX- ile başlayan çevrimdışı lisans anahtarınızı yapıştırın.",
+  "proActivateEmptyErr": "Lütfen AIX- ile başlayan bir lisans anahtarı girin",
+  "proActivateInvalidErr": "Geçersiz, süresi dolmuş veya hatalı lisans anahtarı. Lütfen kontrol edip tekrar deneyin.",
+  "proActivatedSnack": "{tier} etkinleştirildi (ID {id})",
+  "@proActivatedSnack": {
+    "placeholders": {
+      "tier": {
+        "type": "String"
+      },
+      "id": {
+        "type": "String"
+      }
+    }
+  },
+  "proActivatePromoHintZh": "Henüz lisans anahtarınız yok mu? Ömür boyu fırsat ¥4.9 (normal ¥24.9, 3 ay sonra biter). Almak için resmi QQ grubu {group}'a katılın.",
+  "@proActivatePromoHintZh": {
+    "placeholders": {
+      "group": {
+        "type": "String"
+      }
+    }
+  },
+  "proActivatePromoHintIntl": "Henüz lisans anahtarınız yok mu? Ömür boyu Pro anahtarı istemek için GitHub ({url}) üzerinden geliştiriciyle iletişime geçin.",
+  "@proActivatePromoHintIntl": {
+    "placeholders": {
+      "url": {
+        "type": "String"
+      }
+    }
+  },
+  "proActivateBuyRowBtn": "Anahtar Al · Pro Avantajlarını ve Fiyatı Gör",
+  "proClearLicenseBtn": "Lisansı Kaldır",
+  "proActivateNowBtn": "Etkinleştir",
+  "proTierFounder50": "Kurucu Üye",
+  "proTierEarly100": "Erken Kuş Kurucu",
+  "proTierEarly300": "Erken Kuş Ömür Boyu",
+  "proTierEarly500": "Erken Erişim Ömür Boyu",
+  "proTierDefault": "Pro Ömür Boyu",
+  "speedQualityLatencyOnly": "Yalnızca gecikme testi",
+  "speedQualityUltra": "Ultra (akıcı 4K remux)",
+  "speedQualitySmooth": "Akıcı (rahat 1080p / 4K)",
+  "speedQualityGood": "İyi (akıcı 1080p)",
+  "speedQualitySlow": "Yavaş (yüksek bit hızı takılabilir)",
+  "cacheStrategyInstant": "Hemen Önbellekle",
+  "cacheStrategyBalanced": "Akıllı Dengeli",
+  "cacheStrategyDeepWatch": "Derin İzleme (Varsayılan)",
+  "cacheStrategyDisabled": "Yalnızca Akış (Önbellek Yok)",
+  "cacheStrategyInstantDesc": "Oynatma başlar başlamaz videoyu arka planda tamamen önbellekler; hızlı Wi-Fi için idealdir",
+  "cacheStrategyBalancedDesc": "Hızlı geçilen videolarda yer harcamamak için ≥ 5 sn veya ≥ %30 izlenince önbellekler",
+  "cacheStrategyDeepWatchDesc": "Depolamadan tasarruf etmek için ≥ 15 sn veya ≥ %60 izlenince önbellekler",
+  "cacheStrategyDisabledDesc": "Yerel önbellek dosyası kaydetmeden gerçek zamanlı akış yapar",
+  "cacheRetention1Day": "1 gün",
+  "cacheRetention3Days": "3 gün",
+  "cacheRetention7Days": "7 gün (Varsayılan)",
+  "cacheRetention30Days": "30 gün",
+  "cacheRetentionForever": "Sonsuza kadar",
+  "cacheMaxSize2GbDefault": "2 GB (Varsayılan)",
+  "cacheTriggerAuto": "Otomatik önbellek",
+  "cacheTriggerManual": "Manuel önbellek",
+  "cachePausedDownload": "Duraklatıldı",
+  "cacheCanceledDownload": "İptal edildi",
+  "aiModeStrict": "Katı (Yalnızca Mevcutlar)",
+  "aiModePreferExisting": "Önce Mevcut + Az Yeni",
+  "aiModeFree": "Serbest Üretim",
+  "aiModeStrictDesc": "Yalnızca seçili kategorilerdeki hazır etiketleri atar; yeni etiket uydurmaz.",
+  "aiModePreferExistingDesc": "Önce mevcut etiketleri eşleştirir, yalnızca gerektiğinde 1–2 yeni etiket ekler.",
+  "aiModeFreeDesc": "Yapay zekanın kare ve başlıklardan serbestçe etiket üretmesine izin verir.",
+  "portraitAutoClear1s": "1 sn",
+  "portraitAutoClear3s": "3 sn (Varsayılan)",
+  "portraitAutoClear5s": "5 sn",
+  "portraitAutoClear10s": "10 sn",
+  "portraitAutoClearNever": "Asla",
+  "favIconHeart": "Yumuşak Kalp",
+  "favIconStar": "Yuvarlak Yıldız",
+  "favIconBookmark": "Yer İmi Kurdelesi",
+  "favIconDiamond": "Parlak Elmas",
+  "favIconSparkle": "Parıltı",
+  "favIconCustom": "Özel Simge",
+  "favIconHidden": "Gizli",
+  "edgeSpeedTiered": "Kademeli Çubuk (Önerilen)",
+  "edgeSpeedCapsule": "Apple Kapsül Çubuğu",
+  "edgeSpeedTieredDesc": "Göz kapalı kontrol için 2x / 1.5x / 1.25x / 1x / 0.75x kademelerini net gösterir",
+  "edgeSpeedCapsuleDesc": "Daha az yer kaplayan ince yarı saydam dolum çubuğu; 1 sn sonra kaybolur",
+  "edgeActionVariableSpeed": "Çok Hızlı Çubuk",
+  "edgeActionFixed2xLock": "Sabit 2x (Kilitlemek İçin Aşağı Kaydır)",
+  "edgeActionMenu": "Oynatma Menüsünü Aç",
+  "edgeActionDeleteSlide": "Videoyu Sil (Onay İçin Kaydır)",
+  "edgeActionFixed2xLockShort": "Sabit 2x",
+  "edgeActionMenuShort": "Menü",
+  "edgeActionDeleteSlideShort": "Kaydır Sil",
+  "edgeActionVariableSpeedDesc": "5 kademeli hız çubuğunu açmak için basılı tutun; yukarı/aşağı kaydırıp bırakın",
+  "edgeActionFixed2xLockDesc": "2x için basılı tutun, kilitlemek için kilit simgesine kaydırın; yerinde bırakırsanız normale döner",
+  "edgeActionMenuDesc": "Her iki kenardan oynatma seçenekleri menüsünü açar",
+  "edgeActionDeleteSlideDesc": "Başparmağınızın yanında silme balonu gösterir; içeri kaydırıp bırakınca siler",
+  "videoFitContain": "Sığdır",
+  "videoFitCover": "Ekranı Doldur",
+  "videoFitFill": "Esnet",
+  "libBrowseFolder": "Klasörler",
+  "libBrowseGrid2": "2 Sütun Izgara",
+  "libBrowseGrid3": "3 Sütun Izgara",
+  "libBrowseList": "Liste",
+  "feedSourceAll": "Tüm Videolar",
+  "feedSourceLocalOnly": "Yalnızca Yerel",
+  "feedSourceNetworkOnly": "Yalnızca Ağ",
+  "feedSourceCustom": "Özel Kaynaklar",
+  "feedSourceAllDesc": "Yerel ve ağ kitaplıklarındaki videoları karıştır",
+  "feedSourceLocalOnlyDesc": "Yalnızca bu cihazdaki ve yerel klasörlerdeki videolar",
+  "feedSourceNetworkOnlyDesc": "Yalnızca SMB / WebDAV / NFS / uzak akış videoları",
+  "feedSourceCustomDesc": "Yalnızca seçili kaynak ve klasörlerdeki videolar",
+  "netThumbAlways": "Her Zaman Çıkar",
+  "netThumbCachedOnly": "İsteğe Bağlı (Önerilen)",
+  "netThumbDisabled": "Kapalı",
+  "netThumbAlwaysDesc": "Gezinirken ve oynatırken görünür kapakları otomatik çıkarır",
+  "netThumbCachedOnlyDesc": "Gezinirken arka plan akışı yapmaz; önbellek, indirme veya 3 sn oynatmada kapak kaydeder",
+  "netThumbDisabledDesc": "Ağ video kapaklarını çıkarma veya kaydetme; yalnızca yer tutucu göster",
+  "thumbCacheCap1GbDefault": "1 GB (Varsayılan)",
+  "iosDestAsk": "Her Seferinde Sor",
+  "iosDestAskDesc": "Her indirmeden önce nereye kaydedileceğini seç",
+  "iosDestPhotos": "Fotoğraflar",
+  "iosDestPhotosDesc": "İndirilen videolar doğrudan iPhone Fotoğraflar uygulamasında görünür",
+  "iosDestFiles": "Dosyalar · AIxPlayer",
+  "iosDestFilesDesc": "Fotoğraflar'a eklemeden uygulamanın Dosyalar klasörüne kaydeder",
+  "iosDestPrivate": "Yalnızca AIxPlayer",
+  "iosDestPrivateDesc": "Uygulama içinde özel saklanır; silerseniz videolar da silinir",
+  "iosDestDialogTitle": "İndirme Konumunu Seçin",
+  "iosDestRemember": "Seçimimi hatırla",
+  "dupReasonFingerprint": "Aynı boyut ve baş/son parmak izi",
+  "dupReasonNameSize": "Aynı dosya adı ve boyut",
+  "dupReasonSimilarTitle": "Benzer normalize başlık (kalite farklı olabilir)",
+  "updateErrRateLimited": "GitHub hız sınırına ulaşıldı. Lütfen daha sonra tekrar deneyin.",
+  "updateErrHttp": "Kontrol başarısız (HTTP {code})",
+  "@updateErrHttp": {
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "updateErrNoVersion": "Uzak sürüm okunamadı",
+  "updateErrTimeout": "Bağlantı zaman aşımına uğradı. GitHub'a ulaşılamıyor olabilir.",
+  "updateErrParse": "Sürüm bilgisi ayrıştırılamadı",
+  "updateErrNetwork": "Ağ hatası. GitHub'a ulaşılamıyor olabilir.",
+  "updateUnknownVersion": "Bilinmeyen sürüm",
+  "updateDlUnsupported": "Uygulama içi APK güncellemesi bu platformda desteklenmiyor",
+  "updateDlUnsupportedWeb": "Uygulama içi APK güncellemesi Web'de desteklenmiyor",
+  "updateDlFailedHttp": "İndirme başarısız (HTTP {code})",
+  "@updateDlFailedHttp": {
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "updateDlEmptyFile": "İndirilen dosya boş",
+  "updateDlCanceled": "İndirme iptal edildi",
+  "privacyBiometricReason": "AIxPlayer kilidini açmak için doğrulayın",
+  "privacyLockTitle": "AIxPlayer Kilitli",
+  "privacyLockSubtitle": "Kilidi açmak için PIN girin veya biyometri kullanın",
+  "privacyPinHint": "PIN Girin",
+  "privacyPinWrong": "Yanlış PIN. Tekrar deneyin.",
+  "privacyUnlockBtn": "Kilidi Aç",
+  "privacyBiometricBtn": "Biyometri Kullan",
+  "privacyVaultUnavailableWeb": "Gizli klasörler Web önizlemesinde desteklenmiyor",
+  "defaultLocalSourceName": "Cihaz Kitaplığı (Varsayılan)",
+  "defaultBrowserDownloadTag": "Tarayıcı İndirmesi",
+  "folderHideInvalidPath": "Geçersiz klasör yolu",
+  "folderHideWebUnsupported": "Web önizlemesinde galeri görünürlüğü değiştirilemez",
+  "folderHideSimulated": "Gizli işaretlendi (mobil dışı platformda simüle edildi)",
+  "folderUnhideDone": "Gizleme kaldırıldı",
+  "folderHideCleared": "Gizli durum temizlendi",
+  "folderHideNoNativeResult": "Yerel köprüden sonuç alınamadı",
+  "folderHideIosHint": "iOS, .nomedia ile Fotoğraflar gizlemeyi desteklemez. Bunun yerine Ayarlar'dan Uygulama Kilidi'ni (Face ID) açın.",
+  "folderHideRecorded": "Gizli klasör kaydedildi",
+  "folderUnhideRecorded": "Gizli klasör kaydı kaldırıldı",
+  "folderHideFailed": "Klasör görünürlüğü güncellenemedi",
+  "llmTestConnected": "Bağlandı (HTTP {code})",
+  "@llmTestConnected": {
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "llmTestBadStatus": "Beklenmeyen durum: HTTP {code}",
+  "@llmTestBadStatus": {
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "llmTestFailed": "Bağlantı başarısız: {error}",
+  "@llmTestFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "errNetworkOpenStream": "Ağ video akışı açılamıyor",
+  "errNetworkEmptyStream": "Boş video akışı",
+  "errSmbConnectFailed": "SMB bağlantısı başarısız: {detail}",
+  "@errSmbConnectFailed": {
+    "placeholders": {
+      "detail": {
+        "type": "String"
+      }
+    }
+  },
+  "errSmbAuthFailed": "SMB kimlik doğrulama başarısız. Kullanıcı adı ve şifreyi kontrol edin.",
+  "errSmbShareNotFound": "SMB paylaşımı bulunamadı",
+  "errWebdavConnectFailed": "WebDAV bağlantısı başarısız: {detail}",
+  "@errWebdavConnectFailed": {
+    "placeholders": {
+      "detail": {
+        "type": "String"
+      }
+    }
+  },
+  "errWebdavAuthFailed": "WebDAV kimlik doğrulama başarısız. Bilgileri veya belirteci kontrol edin.",
+  "errWebdavNotFound": "WebDAV yolu bulunamadı (HTTP 404)",
+  "errNfsConnectFailed": "NFS bağlantısı başarısız: {detail}",
+  "@errNfsConnectFailed": {
+    "placeholders": {
+      "detail": {
+        "type": "String"
+      }
+    }
+  },
+  "errNfsMountFailed": "NFS bağlama başarısız. Dışa aktarma yolunu ve izinleri kontrol edin.",
+  "errSourceTimeout": "Bağlantı zaman aşımına uğradı. Ağ veya sunucu adresini kontrol edin.",
+  "errGenericFailed": "İşlem başarısız: {detail}",
+  "@errGenericFailed": {
+    "placeholders": {
+      "detail": {
+        "type": "String"
+      }
+    }
+  },
+  "brwSiteBingSearch": "Bing Arama",
+  "brwSiteBilibili": "Bilibili",
+  "brwBookmarkRemoved": "Yer imi kaldırıldı",
+  "brwBookmarkAdded": "Yer imine eklendi",
+  "brwBookmarkAddedToFolder": "\"{folder}\" klasörüne eklendi",
+  "@brwBookmarkAddedToFolder": {
+    "placeholders": {
+      "folder": {
+        "type": "String"
+      }
+    }
+  },
+  "brwSniffedTag": "Yakalandı",
+  "brwSniffedSourceName": "Yakalanan Web Videoları",
+  "brwSavedToNetworkLib": "Kitaplık → Ağ bölümüne kaydedildi",
+  "brwDailyLimitTitle": "Günlük İndirme Sınırına Ulaşıldı",
+  "brwDailyLimitBody": "Ücretsiz sürümde günde {limit} indirme hakkınız var (bugün {usedToday}/{limit} kullanıldı), 00:00'da sıfırlanır. Çevrimiçi oynatma ve Ağ Kitaplığı'na kaydetme sınırsızdır. Sınırsız indirme için Pro'ya geçin.",
+  "@brwDailyLimitBody": {
+    "placeholders": {
+      "limit": {
+        "type": "String"
+      },
+      "usedToday": {
+        "type": "String"
+      }
+    }
+  },
+  "brwViewProBenefits": "Pro Avantajlarını Gör",
+  "brwDownloadStartedTo": "{target} konumuna indiriliyor…",
+  "@brwDownloadStartedTo": {
+    "placeholders": {
+      "target": {
+        "type": "String"
+      }
+    }
+  },
+  "brwViewProgress": "İlerlemeyi Gör",
+  "brwDownloadedTo": "{target} konumuna indirildi",
+  "@brwDownloadedTo": {
+    "placeholders": {
+      "target": {
+        "type": "String"
+      }
+    }
+  },
+  "brwPlayNow": "Oynat",
+  "brwDownloadInterrupted": "İndirme kesildi (Görevler'den devam edin): {error}",
+  "@brwDownloadInterrupted": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "brwExportBookmarksDialogTitle": "Chrome Yer İmlerini Dışa Aktar",
+  "brwBookmarksExported": "Yer imleri dışa aktarıldı (Chrome/Edge uyumlu)",
+  "brwBookmarksCopiedHtml": "Chrome yer imi HTML'si panoya kopyalandı",
+  "brwImportBookmarksDialogTitle": "Chrome / Edge Yer İmleri HTML İçe Aktar",
+  "brwImportNoValidBookmarks": "Dosyada geçerli yer imi bulunamadı",
+  "brwBookmarksImportedCount": "{count} yeni yer imi içe aktarıldı",
+  "@brwBookmarksImportedCount": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "brwBookmarksSheetTitle": "Yer İmleri ({count})",
+  "@brwBookmarksSheetTitle": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "brwImportBtn": "İçe Aktar",
+  "brwExportChromeBtn": "Dışa Aktar",
+  "brwAllCount": "Tümü ({count})",
+  "@brwAllCount": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "brwUngrouped": "Gruplanmamış",
+  "brwBookmarksEmpty": "Henüz yer imi yok. Bir sayfayı kaydetmek için adres çubuğundaki yıldıza dokunun.",
+  "brwBookmarkFolderEmpty": "Bu klasörde yer imi yok",
+  "brwMoveFolderTooltip": "Klasöre Taşı",
+  "brwHistorySheetTitle": "Geçmiş ({count})",
+  "@brwHistorySheetTitle": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "brwClearAll": "Tümünü Temizle",
+  "brwHistoryEmpty": "Henüz gezinme geçmişi yok",
+  "brwErudaExecFailed": "[AIxPlayer] Eruda hatası: {error}",
+  "@brwErudaExecFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "brwOpenPageFirstForScript": "Betik çalıştırmadan önce bir web sayfası açın",
+  "brwScriptRanOnPage": "\"{name}\" mevcut sayfada çalıştırıldı",
+  "@brwScriptRanOnPage": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "brwHome": "Ana Sayfa",
+  "brwHomeSearchHint": "Ara veya URL gir",
+  "brwGoTooltip": "Git",
+  "brwFrequentSites": "Hızlı Erişim",
+  "brwMyBookmarks": "Yer İmlerim",
+  "brwManageExport": "Yönet / Dışa Aktar",
+  "brwNavBack": "Geri",
+  "brwNavForward": "İleri",
+  "brwStopLoading": "Durdur",
+  "brwMenuTooltip": "Tarayıcı Menüsü",
+  "brwMenuBookmarks": "Yer İmleri",
+  "brwMenuHistory": "Geçmiş",
+  "brwMenuDownloads": "İndirilenler",
+  "brwMenuUserscripts": "Kullanıcı Betikleri",
+  "brwAdblockOn": "Reklam Engelleyici: Açık",
+  "brwAdblockOff": "Reklam Engelleyici: Kapalı",
+  "brwAddBookmark": "Yer İmi Ekle",
+  "brwReloadPage": "Yenile",
+  "brwBackToHome": "Ana Sayfa",
+  "brwAddressBarHint": "URL veya arama terimi girin",
+  "brwUnbookmarkTooltip": "Yer İmini Kaldır",
+  "brwBookmarkTooltip": "Sayfayı Yer İmine Ekle",
+  "brwDownloadingBannerPct": "İndiriliyor ({count}): {title} · %{pct}",
+  "@brwDownloadingBannerPct": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      },
+      "title": {
+        "type": "String"
+      },
+      "pct": {
+        "type": "String"
+      }
+    }
+  },
+  "brwDownloadingBannerSize": "İndiriliyor ({count}): {title} · {size}",
+  "@brwDownloadingBannerSize": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      },
+      "title": {
+        "type": "String"
+      },
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "brwView": "Gör",
+  "brwPageLoadFailed": "Yüklenemedi: {desc} ({type})",
+  "@brwPageLoadFailed": {
+    "placeholders": {
+      "desc": {
+        "type": "String"
+      },
+      "type": {
+        "type": "String"
+      }
+    }
+  },
+  "brwReturnHome": "Ana Sayfaya Dön",
+  "brwFoundVideosCount": "{count} video bulundu",
+  "@brwFoundVideosCount": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "brwSniffedVideosCount": "{count} video algılandı",
+  "@brwSniffedVideosCount": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "brwProbingDurationSize": "Süre ve boyut kontrol ediliyor…",
+  "brwNoSniffedVideos": "Henüz indirilebilir video algılanmadı",
+  "brwRenameFileTooltip": "Dosyayı Yeniden Adlandır",
+  "brwProbing": "Kontrol ediliyor…",
+  "brwVariantHighest": "{label} (En İyi)",
+  "@brwVariantHighest": {
+    "placeholders": {
+      "label": {
+        "type": "String"
+      }
+    }
+  },
+  "brwPlay": "Oynat",
+  "brwDownload": "İndir",
+  "brwCustomFileNameTitle": "Özel Dosya Adı",
+  "brwDownloadFileNameLabel": "Dosya adı (uzantısız)",
+  "brwSelectedFileEmpty": "Seçilen dosya boş",
+  "brwScriptImported": "Betik içe aktarıldı: {name}",
+  "@brwScriptImported": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "brwImportFailed": "İçe aktarma başarısız: {error}",
+  "@brwImportFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "brwUserscriptSheetTitle": "Kullanıcı Betikleri ({count})",
+  "@brwUserscriptSheetTitle": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "brwErudaTitle": "Web Hata Ayıklayıcı (Eruda)",
+  "brwErudaSubtitle": "Gerektiğinde CDN'den yüklenir (uygulama boyutu artmaz)",
+  "brwRun": "Çalıştır",
+  "brwPasteUserscriptLabel": "JS kullanıcı betiği yapıştır (// ==UserScript== destekler)",
+  "brwImportFile": "Dosya İçe Aktar",
+  "brwAddScript": "Betik Ekle",
+  "brwConsoleLogsTitle": "Konsol Günlükleri ({count})",
+  "@brwConsoleLogsTitle": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "brwConsoleLogsEmpty": "Henüz günlük yok (konsol çıktıları ve betik hataları burada görünür)",
+  "brwEditScriptTitle": "Betiği Düzenle",
+  "brwScriptNameLabel": "Betik adı",
+  "brwScriptMatchesLabel": "Eşleşme kalıpları (virgülle ayırın, örn. *://*/*)",
+  "brwScriptCodeLabel": "JS kodu",
+  "brwNameLabel": "Ad",
+  "brwFolderInputLabel": "Klasör (gruplanmamış için boş bırakın)",
+  "brwMoveBookmarkFolderTitle": "Yer İmi Klasörünü Taşı",
+  "brwFolderNameInputLabel": "Klasör adı (gruplanmamış için boş bırakın)",
+  "brwOpenWindowTitle": "Pencere Aç",
+  "brwCloseWindowTooltip": "Pencereyi Kapat",
+  "feedModeSequential": "Sıralı",
+  "feedModeListLoop": "Listeyi Döngüye Al",
+  "feedModeSingleLoop": "Tek Video Döngüsü",
+  "feedModeShuffleNoRepeat": "Karıştır",
+  "feedModeSmartRecommend": "Akıllı Seçimler",
+  "feedModeUnwatchedRecommend": "Önce İzlenmeyenler",
+  "feedDefaultLocalSourceName": "Cihaz Kitaplığı (Varsayılan)",
+  "feedAiNotConfiguredTitle": "AI Yapılandırılmadı",
+  "feedAiNotConfiguredContent": "Yapay zeka henüz yapılandırılmadı. Lütfen önce Ayarlar'dan kurulum yapın.",
+  "feedAiGoToSettingsBtn": "Ayarları Aç",
+  "feedIntroTitle": "Hızlı İpuçları",
+  "feedIntroContent": "· Akış Kaynakları (yerel veya NAS klasörlerine kadar), hız, video ayrıntıları, parlaklık ve %200 ses artışı için herhangi bir yere uzun basın.\n· Hızlandırmak için basılı tutun ve hızı kilitlemek/açmak için alttaki kilit simgesine kaydırın.",
+  "feedIntroDontShowAgain": "Bir Daha Gösterme",
+  "feedIntroConfirm": "Tamam",
+  "feedLocalCacheDeleted": "Yerel önbellek silindi",
+  "feedLocalCacheStarted": "Arka planda yerel olarak önbellekleniyor",
+  "feedAlreadyDownloadedPermanent": "Cihazda zaten kalıcı olarak kayıtlı",
+  "feedPromotingCacheToDownload": "Önbellek kalıcı indirme olarak kaydediliyor…",
+  "feedPromotedToDestination": "{dest} konumuna kaydedildi",
+  "@feedPromotedToDestination": {
+    "placeholders": {
+      "dest": {
+        "type": "String"
+      }
+    }
+  },
+  "feedPromoteFailedRetry": "Kaydetme başarısız. Lütfen tekrar deneyin.",
+  "feedPermanentDownloadStarted": "{dest} konumuna kalıcı olarak indiriliyor",
+  "@feedPermanentDownloadStarted": {
+    "placeholders": {
+      "dest": {
+        "type": "String"
+      }
+    }
+  },
+  "feedResumedAtPosition": "{time} noktasından devam edildi",
+  "@feedResumedAtPosition": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "feedProSmartRecommendTitle": "AI Akıllı Seçimler",
+  "feedProSmartRecommendDesc": "AI Akıllı Seçimler bir Pro özelliğidir. Sıralı, Liste Döngüsü, Tek Video Döngüsü ve Karıştır ücretsiz kalır.",
+  "feedProAiEnrichTitle": "AI Görsel Etiketleme",
+  "feedProAiEnrichDesc": "Çok modlu AI kare etiketleme bir Pro özelliğidir. Manuel etiketler ve yerel .nfo okuma ücretsiz kalır.",
+  "feedCastSystemHint": "Yansıtmak için sistem ayarlarından Kablosuz Ekran / Ekran Yansıtma'yı açın",
+  "feedAiEnriching": "Analiz ediliyor ve etiketler oluşturuluyor…",
+  "feedAiEnrichSuccess": "{source} tamamlandı: {count} etiket oluşturuldu",
+  "@feedAiEnrichSuccess": {
+    "placeholders": {
+      "source": {
+        "type": "String"
+      },
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "feedAiEnrichFailed": "Analiz başarısız: {error}",
+  "@feedAiEnrichFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "feedDeletePermanentTitle": "Kalıcı Olarak Silinsin mi?",
+  "feedDeletePermanentContent": "\"{title}\" kalıcı olarak silinsin mi? Uzak SMB silmeleri Çöp Kutusu'nu atlar ve geri alınamaz.",
+  "@feedDeletePermanentContent": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "feedDeletePermanentConfirmBtn": "Sonsuza Dek Sil",
+  "feedDeleteMissingCleaned": "Dosya eksik; kayıt temizlendi: {title}",
+  "@feedDeleteMissingCleaned": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "feedDeleteMissingOrNoPerm": "Silme başarısız: dosya eksik veya izin yok",
+  "feedDeletePermanentDone": "Kalıcı olarak silindi: {title}",
+  "@feedDeletePermanentDone": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "feedDeleteFailed": "Silme başarısız: {error}",
+  "@feedDeleteFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "feedTrashCanceled": "İptal edildi. Video taşınmadı.",
+  "feedTrashFailed": "Çöp Kutusuna taşıma başarısız: {error}",
+  "@feedTrashFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "feedMovedToTrash": "Çöp Kutusuna taşındı: {title}",
+  "@feedMovedToTrash": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "feedUndoTrashFailed": "Geri alma başarısız: {error}",
+  "@feedUndoTrashFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "feedUnfavoritedToast": "Favorilerden kaldırıldı",
+  "feedNetworkSlowWithSpeed": "Yavaş ağ (~{speed}). Önbelleklemek için uzun basın.",
+  "@feedNetworkSlowWithSpeed": {
+    "placeholders": {
+      "speed": {
+        "type": "String"
+      }
+    }
+  },
+  "feedNetworkSlowGeneric": "Yavaş ağ. Daha hızlı bağlantı deneyin veya önbelleklemek için uzun basın.",
+  "feedVideoLoadFailed": "Video yüklenemedi",
+  "feedVideoLoadFailedDetail": "Video yüklenemedi: {error}",
+  "@feedVideoLoadFailedDetail": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "feedNetworkPlayFailed": "Ağ videosu oynatılamıyor. Bağlantınızı veya sunucu durumunu kontrol edin.",
+  "feedReloadVideo": "Yeniden Yükle",
+  "feedUnlockScreenTooltip": "Ekran Kilidini Aç",
+  "feedLockScreenTooltip": "Ekranı Kilitle",
+  "feedSpeedLabel": "Hız",
+  "feedAiRecommendBadge": "AI Seçimi · {reason}",
+  "@feedAiRecommendBadge": {
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "feedNoPlayableVideo": "Oynatılabilir video yok",
+  "feedSourceSummaryAll": "Tüm videolar (Yerel + Ağ)",
+  "feedSourceSummaryCustomEmpty": "Özel (hiçbiri seçilmedi)",
+  "feedSourceSummaryCustomSourcesFolders": "Özel ({sources} kaynak · {folders} klasör)",
+  "@feedSourceSummaryCustomSourcesFolders": {
+    "placeholders": {
+      "sources": {
+        "type": "String"
+      },
+      "folders": {
+        "type": "String"
+      }
+    }
+  },
+  "feedSourceSummaryCustomSelectedCount": "Özel ({count} kaynak)",
+  "@feedSourceSummaryCustomSelectedCount": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "feedSourceSummaryCustomNames": "Özel: {names}",
+  "@feedSourceSummaryCustomNames": {
+    "placeholders": {
+      "names": {
+        "type": "String"
+      }
+    }
+  },
+  "feedSourceSummaryCustomNamesMore": "Özel: {names} +{count} daha",
+  "@feedSourceSummaryCustomNamesMore": {
+    "placeholders": {
+      "names": {
+        "type": "String"
+      },
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "feedSourceListSeparator": ", ",
+  "feedFolderRootName": "(Kök)",
+  "feedSourceSheetTitle": "Akış Kaynakları",
+  "feedSourcePickHeader": "Kaynaklar ve Klasörler ({selected}/{total})",
+  "@feedSourcePickHeader": {
+    "placeholders": {
+      "selected": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "feedSourceDeselectAll": "Tümünü Temizle",
+  "feedSourceNoConfigured": "Henüz kaynak yapılandırılmadı. Cihaz videolarını taramak veya ağ kaynağı eklemek için Kitaplık'a gidin.",
+  "feedSourceAllFoldersSubtitle": "{type} · Tüm klasörler",
+  "@feedSourceAllFoldersSubtitle": {
+    "placeholders": {
+      "type": {
+        "type": "String"
+      }
+    }
+  },
+  "feedSourceLimitedFoldersSubtitle": "{type} · {count} klasör seçili",
+  "@feedSourceLimitedFoldersSubtitle": {
+    "placeholders": {
+      "type": {
+        "type": "String"
+      },
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "feedSourceCollapseFoldersTooltip": "Klasörleri daralt",
+  "feedSourceExpandFoldersTooltip": "Ağaçtan klasör seç",
+  "feedSourceCollapseAll": "Tümünü Daralt",
+  "feedSourceExpandAll": "Tümünü Genişlet",
+  "feedSourceRestoreAllFolders": "Tüm Klasörleri Geri Yükle",
+  "feedOptFavoriteTapToCancel": "Kaldırmak için dokun",
+  "feedOptNotFavorited": "Kaydedilmedi",
+  "feedOptAiEnrichTitle": "AI Analiz / Etiket Kazıma",
+  "feedOptCachedDeleteTitle": "Yerelde Önbellekli · Önbelleği Sil",
+  "feedOptCacheToLocalTitle": "Yerelde Önbellekle",
+  "feedOptCachedBadge": "Önbellekli",
+  "feedOptTempCleanableBadge": "Geçici",
+  "feedOptDownloadedTitle": "Galeriye Kaydedildi",
+  "feedOptDownloadingTitle": "Galeriye Kaydediliyor…",
+  "feedOptPromoteCacheTitle": "Önbelleği Kalıcı Yap",
+  "feedOptDownloadPermanentTitle": "Galeriye İndir (Kalıcı)",
+  "feedOptDownloadedBadge": "Kaydedildi",
+  "feedOptDownloadingBadge": "İndiriliyor",
+  "feedOptQuickPromoteBadge": "Anında",
+  "feedOptExemptCleanBadge": "Korumalı",
+  "feedOptVideoDetailsTitle": "Video Ayrıntıları",
+  "feedOptVideoDetailsTrailing": "Kodek / Çözünürlük / Bit Hızı",
+  "feedOptBrightnessTitle": "Parlaklık",
+  "feedOptResetDefault": "Sıfırla",
+  "feedOptVolumeTitle": "Ses",
+  "feedOptVolumeBoostBadge": "%{percent} (Artış)",
+  "@feedOptVolumeBoostBadge": {
+    "placeholders": {
+      "percent": {
+        "type": "String"
+      }
+    }
+  },
+  "feedOptVolumeBoostLabel": "%{percent} artış",
+  "@feedOptVolumeBoostLabel": {
+    "placeholders": {
+      "percent": {
+        "type": "String"
+      }
+    }
+  },
+  "feedOptVideoFitTitle": "En-Boy Oranı",
+  "feedOptVideoZoomTitle": "Ekran Yakınlaştırma",
+  "feedOptPlaybackOrderTitle": "Oynatma Sırası",
+  "feedOptCastTitle": "Yansıt",
+  "feedOptCastTrailing": "Kablosuz Ekran",
+  "feedOptAudioOnlyTitle": "Ses Modu",
+  "feedOptAudioOnlyOnTrailing": "Açık (kapatmak için dokun)",
+  "feedOptAudioOnlyOffTrailing": "Arka plan sesi",
+  "feedOptClearScreenTitle": "Temiz Görünüm",
+  "feedOptRotateScreenTitle": "Ekranı Döndür",
+  "feedOptClearScreenOffTrailing": "Düğme ve metni gizle",
+  "feedDetailsSourceLocal": "Yerel Kitaplık",
+  "feedDetailsSourceSmb": "SMB Paylaşımı",
+  "feedDetailsSourceWebdav": "WebDAV",
+  "feedDetailsSourceNfs": "NFS Paylaşımı",
+  "feedDetailsSourceRemoteFeed": "Uzak Akış / Yayın",
+  "feedDetailsSourceScript": "Uzantı Kaynağı",
+  "feedDetailsVideoBitrate": "Video {rate}",
+  "@feedDetailsVideoBitrate": {
+    "placeholders": {
+      "rate": {
+        "type": "String"
+      }
+    }
+  },
+  "feedDetailsAudioBitrate": "Ses {rate}",
+  "@feedDetailsAudioBitrate": {
+    "placeholders": {
+      "rate": {
+        "type": "String"
+      }
+    }
+  },
+  "feedDetailsFieldTitle": "Başlık",
+  "feedDetailsFieldContainer": "Kapsayıcı",
+  "feedDetailsFieldVideoCodec": "Video Kodeği",
+  "feedDetailsFieldAudioCodec": "Ses Kodeği",
+  "feedDetailsFieldResolution": "Çözünürlük",
+  "feedDetailsFieldFps": "Kare Hızı",
+  "feedDetailsFieldBitrate": "Bit Hızı",
+  "feedDetailsFieldDuration": "Süre",
+  "feedDetailsFieldSize": "Dosya Boyutu",
+  "feedDetailsFieldSource": "Kaynak",
+  "feedDetailsFieldPath": "Yol / URL",
+  "feedSpeedPickerTitle": "Oynatma Hızı",
+  "feedSpeedNormal1x": "1.0x Normal",
+  "feedZoomRestoredToast": "Yakınlaştırma sıfırlandı",
+  "feedZoomPercentToast": "Yakınlaştırma %{pct}",
+  "@feedZoomPercentToast": {
+    "placeholders": {
+      "pct": {
+        "type": "String"
+      }
+    }
+  },
+  "feedSpeedRestored1xToast": "Hız 1x'e sıfırlandı",
+  "feedSpeedLocked2xToast": "2x'te kilitlendi",
+  "feedSpeedSwitchedToast": "Hız {speed} yapıldı",
+  "@feedSpeedSwitchedToast": {
+    "placeholders": {
+      "speed": {
+        "type": "String"
+      }
+    }
+  },
+  "feedZoomResetButton": "Sıfırla",
+  "feedDeleteReleaseConfirm": "Silmek İçin Bırak",
+  "feedDeleteSlideInHint": "Silmek İçin Kaydır",
+  "feedSpeedReleaseRestore1x": "1x için bırak",
+  "feedSpeedReleaseLock2x": "2x kilitlemek için bırak",
+  "feedSpeedSlideDownLock2x": "2x kilitlemek için aşağı kaydır",
+  "feedSpeedSlideSelectHint": "Seçmek için kaydır · {speed} için bırak",
+  "@feedSpeedSlideSelectHint": {
+    "placeholders": {
+      "speed": {
+        "type": "String"
+      }
+    }
+  },
+  "setFavIconTitle": "Favori Simgesi",
+  "setFavIconBuiltinSection": "Yerleşik Simgeler",
+  "setFavIconCustomSection": "Özel Simge",
+  "setFavIconCustomFeatureName": "Özel Favori Simgesi",
+  "setFavIconCustomProDesc": "Özel bir görseli favori simgesi yapmak Pro özelliğidir. Yerleşik simgeler ücretsiz kalır.",
+  "setFavIconWebUnsupported": "Web önizlemesinde görsel içe aktarma desteklenmiyor",
+  "setFavIconPickerTitle": "Özel Favori Simgesi Seç",
+  "setFavIconImportedSnack": "Özel favori simgesi uygulandı",
+  "setFavIconImportRowTitle": "Fotoğraflardan İçe Aktar (PNG / JPG)",
+  "setFavIconImportSelectedSub": "Özel simge etkin · Değiştirmek için dokun",
+  "setFavIconImportEmptySub": "Şeffaf PNG önerilir",
+  "setFavIconClearRestore": "Özel Simgeyi Temizle",
+  "setFavIconDisplayModeSection": "Görünüm Modu",
+  "setFavIconHiddenSub": "Oynatıcıdaki düğmeyi gizler; durum uzun basma menüsünde ve çift dokunuş bildiriminde görünür",
+  "setGestureTitle": "Hareketler",
+  "setGesturePortraitSection": "Dikey Akış",
+  "setGestureLandscapeSection": "Yatay Tam Ekran",
+  "setGestureVerticalSection": "Dikey Kaydırma (Sol / Sağ 1/4)",
+  "setGestureLeftBrightnessTitle": "Parlaklık İçin Sol Kaydırma",
+  "setGestureLeftBrightnessSub": "Sol çeyrekte yukarı/aşağı kaydır (%5–%100)",
+  "setGestureRightVolumeTitle": "Ses İçin Sağ Kaydırma",
+  "setGestureRightVolumeSub": "Sağ çeyrekte yukarı/aşağı kaydır (%0–%200)",
+  "setGestureEdgeSection": "Kenar Uzun Basma (Klasik · Sol / Sağ 1/4)",
+  "setGestureLeftEdgeTitle": "Sol Kenar Basılı Tutma",
+  "setGestureLeftEdgeSheetTitle": "Sol Kenar Basılı Tutma Eylemi",
+  "setGestureRightEdgeTitle": "Sağ Kenar Basılı Tutma",
+  "setGestureRightEdgeSheetTitle": "Sağ Kenar Basılı Tutma Eylemi",
+  "setGestureQuickBothVariable": "İkisi de Çok Hızlı",
+  "setGestureQuickBothFixed2x": "İkisi de Sabit 2x",
+  "setGestureSpeedBarSection": "Kenar Hız Çubuğu Stili",
+  "setGestureClassicTitle": "Klasik Kaydırma",
+  "setGestureClassicSub": "Duraklat/oynat: dokun · Favori: çift dokun · Menü: basılı tut",
+  "setGestureDouyinTitle": "Kısa Video Modu",
+  "setGestureDouyinSub": "Arayüz: dokun · Duraklat/oynat: çift dokun · Hız: basılı tut",
+  "setVideoFitTitle": "En-Boy Oranı ve Ölçekleme",
+  "setVideoFitLandscapeSection": "Yatay Tam Ekran (Önerilen: Doldur)",
+  "setVideoFitPortraitSection": "Dikey Akış (Önerilen: Sığdır)",
+  "setVideoFitContainTitle": "Sığdır (Orijinal Oran)",
+  "setVideoFitContainSub": "Tüm kareyi gösterir; siyah çubuklar oluşabilir",
+  "setVideoFitCoverTitle": "Ekranı Doldur (Kırp)",
+  "setVideoFitCoverSub": "Siyah çubukları kaldırmak için orantılı büyütür; kenarlardan hafif kırpabilir",
+  "setVideoFitFillTitle": "Esnet (Tam Sığdır)",
+  "setVideoFitFillSub": "Kırpmadan ekranı doldurur; oranı hafif bozabilir",
+  "setNetFeedTitle": "Akış ve WebDAV Ayarları",
+  "setNetFeedSavedSnack": "Akış ve WebDAV ayarları kaydedildi",
+  "setNetFeedIntro": "M3U/JSON akışları ve yayınlar için genel varsayılan başlıkları ve yenileme aralıklarını ayarlayın. Kaynak bazında geçersiz kılınabilir.",
+  "setNetFeedUaLabel": "Varsayılan User-Agent (isteğe bağlı)",
+  "setNetFeedRefererLabel": "Varsayılan Referer (isteğe bağlı)",
+  "setNetFeedRefreshTitle": "Otomatik Yenileme Aralığı",
+  "setNetFeedRefreshSub": "Her {hours} saatte bir güncelleme kontrol et",
+  "@setNetFeedRefreshSub": {
+    "placeholders": {
+      "hours": {
+        "type": "String"
+      }
+    }
+  },
+  "setNetFeedHoursUnit": "{hours} sa",
+  "@setNetFeedHoursUnit": {
+    "placeholders": {
+      "hours": {
+        "type": "String"
+      }
+    }
+  },
+  "setNetFeedDaysUnit": "{days} g",
+  "@setNetFeedDaysUnit": {
+    "placeholders": {
+      "days": {
+        "type": "String"
+      }
+    }
+  },
+  "setNetCacheTitle": "Ağ Önbelleği",
+  "setNetCacheThumbClearedSnack": "Küçük resim önbelleği temizlendi",
+  "setNetCacheClearedSnack": "Ağ video önbelleği temizlendi",
+  "setNetCacheStrategySheetTitle": "Önbellek Tetikleme İlkesi",
+  "setNetCacheThumbPolicySheetTitle": "Ağ Kapağı Çıkarma",
+  "setNetCacheRetentionSheetTitle": "Önbellek Saklama Süresi",
+  "setNetCacheThumbCapSheetTitle": "Küçük Resim Önbellek Sınırı",
+  "setNetCacheRemoteFolderUpdatedSnack": "Önizleme alt klasörleri güncellendi. Uygulamak için ağ kitaplığını yeniden tarayın.",
+  "setNetCacheMaxSizeSheetTitle": "Önbellek Boyut Sınırı",
+  "setNetCacheIosLocTitle": "iOS İndirme Konumu",
+  "setNetCacheStorageSection": "Depolama ve Temizlik",
+  "setNetCacheUsageTitle": "Ağ Video Önbelleği",
+  "setNetCacheUsageSub": "Kullanılan {size} ({count} video) · Sınır {cap}",
+  "@setNetCacheUsageSub": {
+    "placeholders": {
+      "size": {
+        "type": "String"
+      },
+      "count": {
+        "type": "String"
+      },
+      "cap": {
+        "type": "String"
+      }
+    }
+  },
+  "setNetCacheTasksTitle": "Önbellek Görevleri ve İlerleme",
+  "setNetCacheTasksActive": "{count} etkin",
+  "@setNetCacheTasksActive": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "setNetCacheTasksViewList": "Listeyi Gör",
+  "setNetCachePolicySection": "Otomatik Önbellek ve Saklama",
+  "setNetCacheStrategyTitle": "Önbellek Tetikleyici",
+  "setNetCacheRetentionTitle": "Saklama Süresi",
+  "setNetCacheMaxSizeTitle": "Önbellek Sınırı",
+  "setNetCacheThumbPolicyTitle": "Ağ Kapağı Çıkarma",
+  "setNetCacheSidecarTitle": "NAS Önizleme Görsellerini Tercih Et",
+  "setNetCacheSidecarSub": "Yedeklemeden önce aynı klasör veya önizleme alt klasörlerindeki aynı adlı görselleri eşleştirir",
+  "setNetCacheRemoteFolderTitle": "Önizleme Alt Klasör Adları",
+  "setNetCacheThumbCurrentSize": "Kullanılan {size}",
+  "@setNetCacheThumbCurrentSize": {
+    "placeholders": {
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "setNetCacheRemoteFolderDesc": "Virgülle ayrılmış klasör adları. Aynı klasör veya bu alt klasörlerdeki eşleşen JPG/PNG/WebP görselleri önce kullanılır.",
+  "setNetCacheRestoreDefault": "Varsayılanlara Sıfırla",
+  "setPlaybackTitle": "Oynatma ve Ekran",
+  "setPlaybackImmersiveSection": "Sürükleyici Tam Ekran",
+  "setPlaybackImmersiveTitle": "Videoda Durum Çubuğunu Gizle",
+  "setPlaybackImmersiveSub": "İzlerken saat ve pili gizler; görmek için üst kenardan kaydırın",
+  "setPlaybackAutoClearSection": "Arayüzü Otomatik Gizle (Klasik Mod)",
+  "setPlaybackAutoClearDesc": "Klasik modda hareketsizlik sonrası kontrolleri ve alt sekmeleri gizler. Geri getirmek için dokunun.",
+  "setPlaybackAutoClearCustomChip": "Özel Gecikme",
+  "setPlaybackAutoClearDelayLabel": "Otomatik gizleme gecikmesi",
+  "setPlaybackAutoClearDelayHint": "örn. 3",
+  "setPlaybackSecondsSuffix": "sn",
+  "setPlaybackAutoClearDelayHelper": "Aralık: 1–600 saniye (varsayılan 3 sn)",
+  "setPlaybackHideBottomBarTitle": "Akışta Alt Sekmeleri Gizle",
+  "setPlaybackHideBottomBarSub": "Video değiştirirken sabit kalması için Akış içinde 4 sekmeyi gizler",
+  "setPlaybackBottomBarWakeLabel": "Alt Sekmeleri Şöyle Göster",
+  "setPlaybackWakeBackOnly": "Yalnızca Geri Tuşu",
+  "setPlaybackWakeTapOrBack": "Dokunma veya Geri Tuşu",
+  "setPlaybackWakeBackOnlyDesc": "Duraklat/oynat dokunuşunda sekmeler gizli kalır; 4 sekmeyi göstermek için Geri'ye basın.",
+  "setPlaybackWakeTapOrBackDesc": "Kontrolleri göstermek için dokunmak veya Geri'ye basmak 4 sekmeyi açar.",
+  "setPlaybackAutoResumeSection": "Kaldığı Yerden Devam Et",
+  "setPlaybackAutoResumeTitle": "Son Konumdan Devam Et",
+  "setPlaybackAutoResumeSub": "Otomatik olarak kaldığınız yere atlar",
+  "setPlaybackResumeMinLabel": "En kısa video süresi",
+  "setPlaybackMinutesSuffix": "dk",
+  "setPlaybackResumeMinHelper": "0 = sınır yok (kısa klipleri atlamak için varsayılan ≥ 3 dk)",
+  "setPlaybackResumeToastTitle": "Devam Bildirimi Göster",
+  "setPlaybackResumeToastSub": "Sağ alt köşede kısa bir \"XX:XX noktasından devam edildi\" ipucu gösterir",
+  "setPlaybackResumeSafeRule": "Güvenlik kuralı: yalnızca ≥ 10 sn izlendiyse ve ≥ 15 sn kaldıysa (< %95 ilerleme) devam eder.",
+  "setPlaybackInfoSection": "Ekran Üstü Bilgi",
+  "setPlaybackResBadgeTitle": "Çözünürlük Rozeti",
+  "setPlaybackResBadgeSub": "Video başladığında üstte 3 sn boyunca çözünürlüğü (örn. 1920 x 1080) gösterir",
+  "setPlaybackZoomResetTitle": "Yakınlaştırma Sıfırlama Düğmesi",
+  "setPlaybackZoomResetSub": "Yakınlaştırıldığında Sıfırla düğmesini gösterir; iki parmakla dokunma da sıfırlar",
+  "setPlaybackVisualSection": "Görünüm ve Simgeler",
+  "setPlaybackVideoFitSub": "Dikey {portrait} · Yatay {landscape}",
+  "@setPlaybackVideoFitSub": {
+    "placeholders": {
+      "portrait": {
+        "type": "String"
+      },
+      "landscape": {
+        "type": "String"
+      }
+    }
+  },
+  "setUpdateCopiedUrlSnack": "İndirme bağlantısı kopyalandı. Tarayıcınızda açın.",
+  "setUpdateAvailableTitle": "Yeni Sürüm {tag}",
+  "@setUpdateAvailableTitle": {
+    "placeholders": {
+      "tag": {
+        "type": "String"
+      }
+    }
+  },
+  "setUpdateCurrentVersion": "Mevcut: {version}{sizeSuffix}",
+  "@setUpdateCurrentVersion": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      },
+      "sizeSuffix": {
+        "type": "String"
+      }
+    }
+  },
+  "setUpdateDefaultNotes": "Yeni bir sürüm mevcut. Kitaplık, etiketler ve yer imlerinizi korumak için üzerine kurun.",
+  "setUpdateIgnoreBtn": "Yoksay",
+  "setUpdateLaterBtn": "Sonra",
+  "setUpdateNowBtn": "Güncelle",
+  "setUpdateCheckFailedTitle": "Güncelleme Kontrolü Başarısız",
+  "setUpdateCheckFailedBody": "{message}\n\nDaha sonra tekrar deneyin veya GitHub Releases / ayna sayfasından ya da QQ grup dosyalarından indirin.",
+  "@setUpdateCheckFailedBody": {
+    "placeholders": {
+      "message": {
+        "type": "String"
+      }
+    }
+  },
+  "setUpdateGithubDlBtn": "GitHub",
+  "setUpdateMirrorDlBtn": "Ayna",
+  "setUpdateInstallLaunchFailed": "Sistem yükleyicisi başlatılamadı. Lütfen tarayıcıdan indirip kurun.",
+  "setUpdateDownloadingPct": "İndiriliyor…",
+  "setUpdateDownloadingTitle": "{tag} indiriliyor",
+  "@setUpdateDownloadingTitle": {
+    "placeholders": {
+      "tag": {
+        "type": "String"
+      }
+    }
+  },
+  "setUpdateNeedsPermTitle": "Kurulum İzni Gerekli",
+  "setUpdateDlFailedTitle": "Güncelleme İndirilemedi",
+  "setUpdateNeedsPermBody": "APK indirmesi tamamlandı.\n\nSistem ayarlarından AIxPlayer'a bilinmeyen uygulama kurma izni verin ve Kurulumu Yeniden Dene'ye dokunun.",
+  "setUpdateDlFailedBody": "{error}\n\nİndirme sayfasını tarayıcınızda da açabilirsiniz.",
+  "@setUpdateDlFailedBody": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "setUpdateNetworkErrorFallback": "Ağ hatası",
+  "setUpdateRetryInstallBtn": "Kurulumu Yeniden Dene",
+  "setStatsTitle": "İzleme İstatistikleri ve İçgörüler",
+  "setStatsPeriodDay": "Gün",
+  "setStatsPeriodWeek": "Hafta",
+  "setStatsPeriodMonth": "Ay",
+  "setStatsPeriodYear": "Yıl",
+  "setStatsPeriodCustom": "Özel",
+  "setStatsWindowAll": "Tüm Zamanlar",
+  "setStatsWindowYear": "{year}",
+  "@setStatsWindowYear": {
+    "placeholders": {
+      "year": {
+        "type": "String"
+      }
+    }
+  },
+  "setStatsWindowCustom": "Özel Aralık",
+  "setStatsAdvFilterTitle": "Gelişmiş Tarih Filtresi",
+  "setStatsQuickRanges": "Hızlı Aralıklar",
+  "setStatsYesterday": "Dün",
+  "setStatsLast7Days": "Son 7 Gün",
+  "setStatsLast30Days": "Son 30 Gün",
+  "setStatsLastMonth": "Geçen Ay",
+  "setStatsLastYear": "Geçen Yıl",
+  "setStatsDatePickerHelp": "Herhangi bir tarih aralığı seçin",
+  "setStatsCustomRangeBtn": "Özel Tarih Aralığı",
+  "setStatsDurZeroMin": "0 dk",
+  "setStatsDurMin": "{mins} dk",
+  "@setStatsDurMin": {
+    "placeholders": {
+      "mins": {
+        "type": "String"
+      }
+    }
+  },
+  "setStatsDurHours": "{hours} sa",
+  "@setStatsDurHours": {
+    "placeholders": {
+      "hours": {
+        "type": "String"
+      }
+    }
+  },
+  "setStatsDurHoursMin": "{hours} sa {mins} dk",
+  "@setStatsDurHoursMin": {
+    "placeholders": {
+      "hours": {
+        "type": "String"
+      },
+      "mins": {
+        "type": "String"
+      }
+    }
+  },
+  "setStatsAdvFilterTooltip": "Gelişmiş filtre (özel tarih aralığı)",
+  "setStatsPeriodHint": "Son izleme tarihine göre gruplanır · Özel filtre için tarihe dokunun",
+  "setStatsHeroAllLabel": "Tahmini Toplam İzleme Süresi",
+  "setStatsHeroPeriodLabel": "İzleme Süresi ({period})",
+  "@setStatsHeroPeriodLabel": {
+    "placeholders": {
+      "period": {
+        "type": "String"
+      }
+    }
+  },
+  "setStatsMetricPlays": "İzlenme",
+  "setStatsMetricPlaysVal": "{count}",
+  "@setStatsMetricPlaysVal": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "setStatsMetricCompletion": "Ort. Tamamlama",
+  "setStatsMetricFavRatio": "Favoriler",
+  "setStatsRankTitle": "En İyi Videolar (Oynatmak için Dokun)",
+  "setStatsRankRewatched": "En Çok Tekrarlanan",
+  "setStatsRankLongest": "En Uzun İzlenen",
+  "setStatsRankRecent": "Son İzlenenler",
+  "setStatsRankEmptyAll": "Henüz izleme geçmişi yok. İstatistikleri görmek için birkaç video izleyin.",
+  "setStatsRankEmptyPeriod": "{period} içinde izleme geçmişi yok",
+  "@setStatsRankEmptyPeriod": {
+    "placeholders": {
+      "period": {
+        "type": "String"
+      }
+    }
+  },
+  "setStatsRankPlayerTitle": "En İyi Videolar",
+  "setStatsLibraryTitle": "Kitaplık Dağılımı",
+  "setStatsNetworkLibLabel": "Ağ (NAS)",
+  "setStatsStorageVal": "{count} video · {size}",
+  "@setStatsStorageVal": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      },
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "setStatsCatRankTitle": "En İyi Kategoriler",
+  "setStatsCatRankSub": "Oynatma sayısı, tamamlama oranı ve favorilere göre ağırlıklı",
+  "setStatsCatRankEmpty": "Henüz yeterli izleme ve kategori verisi yok",
+  "setStatsCatMatchPct": "%{pct} uyum",
+  "@setStatsCatMatchPct": {
+    "placeholders": {
+      "pct": {
+        "type": "String"
+      }
+    }
+  },
+  "setStatsTagRankTitle": "İlk 8 Etiket",
+  "setStatsTagRankEmpty": "Henüz etiketli izleme geçmişi yok",
+  "setStatsTagCount": "#{tag} ({count})",
+  "@setStatsTagCount": {
+    "placeholders": {
+      "tag": {
+        "type": "String"
+      },
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "setStatsUngrouped": "Gruplanmamış",
+  "setStatsRowMeta": "{plays} oynatma · {watch} · %{completion} bitti · {size}",
+  "@setStatsRowMeta": {
+    "placeholders": {
+      "plays": {
+        "type": "String"
+      },
+      "watch": {
+        "type": "String"
+      },
+      "completion": {
+        "type": "String"
+      },
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "setPinSaveFailedSnack": "PIN kaydedilemedi. Güvenli depolama izinlerini kontrol edin.",
+  "setPinSavedSnack": "PIN şifrelendi ve Uygulama Kilidi etkinleştirildi",
+  "setLlmTestingStatus": "Bağlantı test ediliyor…",
+  "setUpdateUpToDateSnack": "Güncelsiniz ({version})",
+  "@setUpdateUpToDateSnack": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "setUpdateNetworkRetryFallback": "Ağ hatası. Lütfen daha sonra tekrar deneyin.",
+  "setLangSectionTop20": "Popüler Diller (İlk 20 · Özenli)",
+  "setLangSectionExtended": "Diğer Diller (Genişletilmiş)",
+  "setGestureShortClassic": "Klasik",
+  "setGestureShortDouyin": "Kısa Video",
+  "setStartupTabTitle": "Açılış Sekmesi",
+  "setStartupTabSub": "Açılışta varsayılan sekme: {tab}",
+  "@setStartupTabSub": {
+    "placeholders": {
+      "tab": {
+        "type": "String"
+      }
+    }
+  },
+  "setFeedSourceAllSummary": "Tüm videolar (Yerel + Ağ)",
+  "setFeedSourceCustomEmpty": "Özel (hiçbiri seçilmedi)",
+  "setFeedSourceCustomFolders": "Özel ({sources} kaynak · {folders} klasör)",
+  "@setFeedSourceCustomFolders": {
+    "placeholders": {
+      "sources": {
+        "type": "String"
+      },
+      "folders": {
+        "type": "String"
+      }
+    }
+  },
+  "setFeedSourceCustomCount": "Özel ({sources} kaynak)",
+  "@setFeedSourceCustomCount": {
+    "placeholders": {
+      "sources": {
+        "type": "String"
+      }
+    }
+  },
+  "setFeedSourceCustomNames": "Özel: {names}",
+  "@setFeedSourceCustomNames": {
+    "placeholders": {
+      "names": {
+        "type": "String"
+      }
+    }
+  },
+  "setFeedSourceCustomNamesMore": "Özel: {names} +{count} daha",
+  "@setFeedSourceCustomNamesMore": {
+    "placeholders": {
+      "names": {
+        "type": "String"
+      },
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "setAiHelpTitle": "Desteklenen Protokoller ve Modeller",
+  "setAiHelpS1Title": "1. API Protokolü",
+  "setAiHelpS1Body": "OpenAI uyumlu Chat Completions kullanır:\n• Test: GET <Base URL>/models\n• Analiz / Arama / Seçim: POST <Base URL>/chat/completions\n• Kimlik Doğrulama: Authorization: Bearer <API Key> (yerel sunucular için isteğe bağlı)",
+  "setAiHelpS2Title": "2. Model Gereksinimi (Önemli)",
+  "setAiHelpS2Body": "Kare analizi image_url (data:image/jpeg;base64,...) gönderir; bu nedenle görsel/çok modlu bir model gerekir. Yalnızca metin modelleri sadece anlamsal arama ve öneriler için çalışır.",
+  "setAiHelpS3Title": "3. Örnek Base URL'ler",
+  "setAiHelpS3Body": "• Ollama (yerel/LAN): http://192.168.1.100:11434/v1\n  Görsel modeller: qwen2.5-vl:7b, gemma3\n• LM Studio: http://192.168.1.100:1234/v1\n• Google AI Studio (Gemini uyumlu):\n  https://generativelanguage.googleapis.com/v1beta/openai\n• Diğer uyumlu API'ler (vLLM, OpenAI, OpenRouter vb.): /v1 ile biten bir Base URL, API anahtarı ve görsel model kimliği girin.",
+  "setAiHelpS4Title": "4. Gizlilik",
+  "setAiHelpS4Body": "Kareler ve meta veriler yalnızca siz AI analizini, aramayı veya önerileri başlattığınızda gönderilir. LAN uç noktaları verileri asla genel internete göndermez.",
+  "setThemeLockedFeatureName": "{name} Teması",
+  "@setThemeLockedFeatureName": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "setThemeLockedProDesc": "Ücretsiz sürüm 3 tema içerir (iOS Koyu, iOS Açık, Aurora Camgöbeği). Diğer 7 seçkin tema Pro ile açılır.",
+  "setSectionAdvanced": "Gelişmiş",
+  "setAutoPlayEnterFeedTitle": "Akışa Girince Otomatik Oynat",
+  "setAutoPlayEnterFeedSub": "Kapalıysa Akış açıldığında duraklatılmış kalır; ses beklenmedik anda çalmaz",
+  "setFeedSourceTitle": "Akış Kaynakları",
+  "setGestureEntrySub": "Dikey {portrait} · Yatay {landscape}",
+  "@setGestureEntrySub": {
+    "placeholders": {
+      "portrait": {
+        "type": "String"
+      },
+      "landscape": {
+        "type": "String"
+      }
+    }
+  },
+  "setPlaybackImmersivePrefix": "Sürükleyici · ",
+  "setPlaybackClearPrefix": "Gizle {label}",
+  "@setPlaybackClearPrefix": {
+    "placeholders": {
+      "label": {
+        "type": "String"
+      }
+    }
+  },
+  "setPlaybackResumeMinShort": "Devam ≥{min} dk",
+  "@setPlaybackResumeMinShort": {
+    "placeholders": {
+      "min": {
+        "type": "String"
+      }
+    }
+  },
+  "setPlaybackResumeAnyShort": "Her zaman devam",
+  "setPlaybackResumeOffShort": "Devam kapalı",
+  "setNetCacheEntrySub": "Kullanılan {size} · {strategy} · {retention}",
+  "@setNetCacheEntrySub": {
+    "placeholders": {
+      "size": {
+        "type": "String"
+      },
+      "strategy": {
+        "type": "String"
+      },
+      "retention": {
+        "type": "String"
+      }
+    }
+  },
+  "setSectionNetworkSources": "Ağ Kaynakları ve Betikler",
+  "setNetFeedEntrySub": "M3U/JSON varsayılan başlıklar · her {hours} sa yenile",
+  "@setNetFeedEntrySub": {
+    "placeholders": {
+      "hours": {
+        "type": "String"
+      }
+    }
+  },
+  "setSectionStats": "İstatistikler ve Tercihler",
+  "setStatsEntryTitle": "İzleme İstatistik Raporu",
+  "setStatsEntrySub": "İzleme süresi, tamamlama oranı, en iyi kategoriler ve etiketler",
+  "setStatsProFeatureName": "İzleme İstatistik Raporu",
+  "setStatsProDesc": "Toplam izleme süresi, tercih sıralamaları ve kitaplık analizleri Pro ile açılır.",
+  "setAiHelpEntrySub": "OpenAI uyumlu protokoller, görsel gereksinimler ve URL örnekleri",
+  "setAiModelLabel": "Model Adı",
+  "setAiApiKeyLabel": "API Anahtarı (isteğe bağlı)",
+  "setAiTmdbKeyLabel": "TMDB API Anahtarı (isteğe bağlı · afiş ve etiket)",
+  "setAiTmdbKeyHint": "Yerel .nfo'yu tercih etmek için boş bırakın; gerekirse AI'ya döner",
+  "setAiStrategyTitle": "AI Etiketleme İlkesi",
+  "setAiCategoryMgrTitle": "Kategoriler ve Etiketler",
+  "setAiCategoryMgrSub": "{cats} kategori · {tags} AI etiketi (toplu oluşturma destekli)",
+  "@setAiCategoryMgrSub": {
+    "placeholders": {
+      "cats": {
+        "type": "String"
+      },
+      "tags": {
+        "type": "String"
+      }
+    }
+  },
+  "setSectionCommunityPro": "Topluluk ve Pro Lisans",
+  "setProActivatedTileTitle": "AIxPlayer Pro · Etkin",
+  "setProActivateTileTitle": "AIxPlayer Pro'yu Etkinleştir",
+  "setProActivatedTileSub": "{tier} (ID {id})",
+  "@setProActivatedTileSub": {
+    "placeholders": {
+      "tier": {
+        "type": "String"
+      },
+      "id": {
+        "type": "String"
+      }
+    }
+  },
+  "setProActivateTileSub": "Tüm Pro özelliklerini açmak için çevrimdışı anahtar (AIX-...) girin",
+  "setQqGroupTitle": "AIxPlayer QQ Grubu",
+  "setQqGroupSub": "Grup: {group} (geri bildirim, destek ve Pro anahtarları)",
+  "@setQqGroupSub": {
+    "placeholders": {
+      "group": {
+        "type": "String"
+      }
+    }
+  },
+  "setVersionLoading": "Sürüm okunuyor…",
+  "setLicenseProLabel": "Pro ({tier})",
+  "@setLicenseProLabel": {
+    "placeholders": {
+      "tier": {
+        "type": "String"
+      }
+    }
+  },
+  "setLicenseProDebug": "Pro (Hata Ayıklama)",
+  "setLicenseFree": "Ücretsiz",
+  "setAppVersionTitle": "Uygulama Sürümü",
+  "setVersionCopiedSnack": "Sürüm ve ortam bilgisi kopyalandı",
+  "setCheckUpdateTitle": "Güncellemeleri Kontrol Et",
+  "setCheckUpdateChecking": "En son sürüm kontrol ediliyor…",
+  "setCheckUpdateIdle": "Arka plan kontrolleri sessizdir; manuel kontrol bildirir",
+  "setPinDialogTitle": "Gizlilik PIN'i Belirle",
+  "setPinDialogLabel": "4–6 rakam girin",
+  "setPinDialogMinErr": "En az 4 rakam girin",
+  "libSizeFilterLabel": "Boyut",
+  "libSizeUnlimited": "Tümü",
+  "libSizeFilterTitle": "Dosya Boyutuna Göre Filtrele",
+  "libSizeRangeInvalid": "Geçersiz aralık",
+  "libSizeMatchedCount": "{matched} / {total} eşleşti",
+  "@libSizeMatchedCount": {
+    "placeholders": {
+      "matched": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "libSizeQuickRanges": "Hazır Aralıklar",
+  "libSizeDragToAdjust": "Ayarlamak için sürükleyin",
+  "libSizeNoLimit": "Sınır yok",
+  "libSizeExactInputHint": "Tam değer (boş = sınırsız)",
+  "libSizeMin": "En Az",
+  "libSizeMax": "En Çok",
+  "libSizeMinGreaterThanMax": "En Az, En Çok değerinden büyük olamaz",
+  "libSizeIncludeUnknown": "Bilinmeyen boyutları dahil et",
+  "libSizeIncludeUnknownSub": "Filtrelerken boyutu 0 bildirilen öğeleri koru",
+  "libSizeApplyMatched": "Uygula ({matched})",
+  "@libSizeApplyMatched": {
+    "placeholders": {
+      "matched": {
+        "type": "String"
+      }
+    }
+  },
+  "libSizeApplyUnlimited": "Uygula (Tümü)",
+  "libColdExportLine": "{path}  # {size} | {count} oynatma",
+  "@libColdExportLine": {
+    "placeholders": {
+      "path": {
+        "type": "String"
+      },
+      "size": {
+        "type": "String"
+      },
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libColdExportCopied": "H.265 dönüştürme için {count} yol kopyalandı",
+  "@libColdExportCopied": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libColdConfirmMoveTitle": "Çöp Kutusuna Taşınsın mı?",
+  "libColdConfirmMoveBody": "{count} video seçildi ({size}).\nBunları Çöp Kutusu'ndan geri yükleyebilirsiniz. Devam edilsin mi?",
+  "@libColdConfirmMoveBody": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      },
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "libColdConfirmMoveBtn": "Taşı",
+  "libColdConfirmEmptyTitle": "Çöp Kutusu Boşaltılsın mı?",
+  "libColdConfirmEmptyBody": "Çöp Kutusu'ndaki tüm videolar kalıcı olarak silinecek. Bu işlem geri alınamaz.",
+  "libColdEmptyConfirmBtn": "Sonsuza Dek Boşalt",
+  "libColdSelectedSummary": "{selected} / {total} seçili ({size})",
+  "@libColdSelectedSummary": {
+    "placeholders": {
+      "selected": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      },
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "libColdEmptyState": "Büyük izlenmeyen video bulunamadı. Depolama harika durumda!",
+  "libColdItemSub": "{size} · {count} oynatma · {path}",
+  "@libColdItemSub": {
+    "placeholders": {
+      "size": {
+        "type": "String"
+      },
+      "count": {
+        "type": "String"
+      },
+      "path": {
+        "type": "String"
+      }
+    }
+  },
+  "libDupNoneFound": "Yinelenen video bulunamadı",
+  "libDupSummary": "{exact} kesin grup ({reclaim} kazanç) · {suspected} benzer",
+  "@libDupSummary": {
+    "placeholders": {
+      "exact": {
+        "type": "String"
+      },
+      "reclaim": {
+        "type": "String"
+      },
+      "suspected": {
+        "type": "String"
+      }
+    }
+  },
+  "libDupSelectExtras": "Fazlaları Seç",
+  "libDupEmptyState": "Harika! Yinelenen video algılanmadı.",
+  "libDupExactBadge": "Kesin",
+  "libDupSuspectedBadge": "Benzer",
+  "libDupGroupMeta": "{reason} · {count} kopya",
+  "@libDupGroupMeta": {
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      },
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libDupRecommendedKeep": "Sakla",
+  "libDupItemSub": "{size} · {count} oynatma · {path}",
+  "@libDupItemSub": {
+    "placeholders": {
+      "size": {
+        "type": "String"
+      },
+      "count": {
+        "type": "String"
+      },
+      "path": {
+        "type": "String"
+      }
+    }
+  },
+  "libCleanupAssistantTitle": "Depolama Temizliği",
+  "libColdEmptyTrashBtn": "Çöpü Boşalt",
+  "libCleanupTabCold": "Büyük Soğuk ({count})",
+  "@libCleanupTabCold": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libCleanupTabDup": "Yinelenen ({count})",
+  "@libCleanupTabDup": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libColdExportBtn": "Listeyi Dışa Aktar",
+  "libCleanupMoveToTrashBtn": "Çöp ({count})",
+  "@libCleanupMoveToTrashBtn": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libFolderGoUp": "Bir Üst Klasör",
+  "libFolderSubInfoWithSubs": "{videos} video · {subs} klasör · {size}",
+  "@libFolderSubInfoWithSubs": {
+    "placeholders": {
+      "videos": {
+        "type": "String"
+      },
+      "subs": {
+        "type": "String"
+      },
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "libFolderSubInfo": "{videos} video · {size}",
+  "@libFolderSubInfo": {
+    "placeholders": {
+      "videos": {
+        "type": "String"
+      },
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "libFolderAppOnlyBadge": "Yalnızca Uygulama",
+  "libFolderActions": "Klasör İşlemleri",
+  "libFolderOpen": "Klasörü Aç",
+  "libFolderPlayAll": "Klasördekilerin Tümünü Oynat",
+  "libFolderUnhideMenu": "Gizlemeyi Kaldır (Galeride Göster)",
+  "libFolderHideMenu": "Kilitle ve Gizle (Yalnızca Uygulama)",
+  "libAiSearchEx1": "Yakın zamanda izlediğim favoriler",
+  "libAiSearchEx2": "10 dk üzeri bilim kurgu veya aksiyon",
+  "libAiSearchEx3": "Öğle arası için komik NAS klipleri",
+  "libAiSearchEx4": "HD plaj veya seyahat videoları",
+  "libAiSearchFailed": "AI araması başarısız: {error}",
+  "@libAiSearchFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "libAiSearchAllIndexed": "Kapsamdaki tüm videolar dizinlendi",
+  "libAiSearchBackfillDone": "{count} video dizinlendi",
+  "@libAiSearchBackfillDone": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libAiSearchBackfillInterrupted": "Dizinleme kesildi: {error}",
+  "@libAiSearchBackfillInterrupted": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "libAiSearchTitle": "AI Anlamsal Arama",
+  "libAiSearchPlayAll": "Oynat ({count})",
+  "@libAiSearchPlayAll": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libAiSearchHint": "Ne izlemek istediğinizi tarif edin…",
+  "libAiSearchSubmit": "Ara",
+  "libAiSearchScopeAll": "Tümü",
+  "libAiSearchScopeLocal": "Yerel",
+  "libAiSearchScopeNetwork": "Ağ (NAS)",
+  "libAiSearchTryLabel": "Şunu deneyin:",
+  "libAiSearchIntentLlm": "AI niyeti · {count} eşleşme",
+  "@libAiSearchIntentLlm": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libAiSearchIntentOffline": "Çevrimdışı niyet · {count} eşleşme",
+  "@libAiSearchIntentOffline": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libAiSearchBackfilling": "Sessizce dizinleniyor ({done}/{total})…",
+  "@libAiSearchBackfilling": {
+    "placeholders": {
+      "done": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "libAiSearchUnindexedHint": "{count} videonun henüz özet/etiket dizini yok",
+  "@libAiSearchUnindexedHint": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libAiSearchBackfillBtn": "Sonraki 10'u Dizinle",
+  "libAiSearchEmpty": "Eşleşme bulunamadı. Farklı ifade deneyin veya daha fazla video dizinleyin.",
+  "libBadgeLocal": "Yerel",
+  "libCachePromoteSuccess": "{dest} konumuna kalıcı olarak kaydedildi",
+  "@libCachePromoteSuccess": {
+    "placeholders": {
+      "dest": {
+        "type": "String"
+      }
+    }
+  },
+  "libCachePromoteFailed": "Kaydetme başarısız. Önbellek dosyası eksik olabilir.",
+  "libCacheTasksTitle": "İndirmeler ve Önbellek",
+  "libCacheClearFinished": "Bitenleri Temizle",
+  "libCacheTabDownloadsActive": "İndirmeler ({total}) · {active} etkin",
+  "@libCacheTabDownloadsActive": {
+    "placeholders": {
+      "total": {
+        "type": "String"
+      },
+      "active": {
+        "type": "String"
+      }
+    }
+  },
+  "libCacheTabDownloads": "İndirmeler ({total})",
+  "@libCacheTabDownloads": {
+    "placeholders": {
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "libCacheTabCachesActive": "Önbellek ({total}) · {active} etkin",
+  "@libCacheTabCachesActive": {
+    "placeholders": {
+      "total": {
+        "type": "String"
+      },
+      "active": {
+        "type": "String"
+      }
+    }
+  },
+  "libCacheTabCaches": "Önbellek ({total})",
+  "@libCacheTabCaches": {
+    "placeholders": {
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "libCountAll": "Tümü ({count})",
+  "@libCountAll": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libCacheFilterActive": "Etkin ({count})",
+  "@libCacheFilterActive": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libCacheFilterCompleted": "Biten ({count})",
+  "@libCacheFilterCompleted": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libCacheEmptyDownloadsAll": "Henüz kalıcı indirme yok\nMovies/AIxPlayer klasörüne kaydedilir ve önbellek temizliğinden muaftır",
+  "libCacheEmptyDownloadsActive": "Etkin indirme yok",
+  "libCacheEmptyDownloadsCompleted": "Tamamlanan indirme yok",
+  "libCacheEmptyCachesAll": "Henüz geçici önbellek yok\nİlerlemeyi görmek için bir ağ videosu oynatın veya Yerelde Önbellekle'ye dokunun",
+  "libCacheEmptyCachesActive": "Etkin önbellek görevi yok",
+  "libCacheEmptyCachesCompleted": "Tamamlanan önbellek görevi yok",
+  "libCacheStatusQueued": "Sırada…",
+  "libCacheStatusDownloadingUnknown": "{received} indirildi…",
+  "@libCacheStatusDownloadingUnknown": {
+    "placeholders": {
+      "received": {
+        "type": "String"
+      }
+    }
+  },
+  "libCacheStatusPaused": "Duraklatıldı · {received} / {total} · %{pct}",
+  "@libCacheStatusPaused": {
+    "placeholders": {
+      "received": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      },
+      "pct": {
+        "type": "String"
+      }
+    }
+  },
+  "libCacheStatusPausedUnknown": "Duraklatıldı · {received}",
+  "@libCacheStatusPausedUnknown": {
+    "placeholders": {
+      "received": {
+        "type": "String"
+      }
+    }
+  },
+  "libCacheStatusCompleted": "Bitti · {received}",
+  "@libCacheStatusCompleted": {
+    "placeholders": {
+      "received": {
+        "type": "String"
+      }
+    }
+  },
+  "libCacheStatusCancelled": "İptal edildi",
+  "libCacheStatusFailed": "Başarısız: {error}",
+  "@libCacheStatusFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "libCacheUnknownError": "Bilinmeyen hata",
+  "libCacheTooltipPause": "Duraklat",
+  "libCacheTooltipResume": "Devam Et",
+  "libCacheTooltipCancel": "İptal Et",
+  "libCacheTooltipDeleteTask": "Görevi Kaldır",
+  "libCacheTooltipPromote": "Kalıcı Kaydet",
+  "libCacheTooltipPlayDownload": "İndirileni Oynat",
+  "libCacheTooltipPlayCache": "Önbelleği Oynat",
+  "libTagBatchCreateCatsTitle": "Toplu Kategori Oluştur",
+  "libTagBatchCreateCatsSub": "Birden çok kategori oluşturmak için satır sonu veya virgülle ayırın:",
+  "libTagBatchCreateCatsHint": "örn. Tür, Stil, Oyuncu\nveya her satıra bir tane",
+  "libTagCreateAction": "Oluştur",
+  "libTagBatchCreatedCatsSnack": "{count} kategori oluşturuldu",
+  "@libTagBatchCreatedCatsSnack": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libTagBatchAddToCatTitle": "\"{category}\" Kategorisine Etiket Ekle",
+  "@libTagBatchAddToCatTitle": {
+    "placeholders": {
+      "category": {
+        "type": "String"
+      }
+    }
+  },
+  "libTagBatchAddToCatSub": "Virgül, # veya satır sonuyla ayırın (diğer kategorilerdekiler buraya taşınır):",
+  "libTagBatchAddToCatHint": "örn. Aksiyon, Bilim Kurgu, Gizem\nveya #Dram #HD",
+  "libTagBatchAddedToCatSnack": "\"{category}\" kategorisine {count} etiket eklendi",
+  "@libTagBatchAddedToCatSnack": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      },
+      "category": {
+        "type": "String"
+      }
+    }
+  },
+  "libTagRenameCatTitle": "Kategoriyi Yeniden Adlandır",
+  "libTagCatNameLabel": "Kategori adı",
+  "libTagPickColorTitle": "\"{category}\" İçin Renk Seç",
+  "@libTagPickColorTitle": {
+    "placeholders": {
+      "category": {
+        "type": "String"
+      }
+    }
+  },
+  "libTagApplyTplTitle": "Şablon Uygula",
+  "libTagAiGenTplBtn": "AI Oluştur",
+  "libTagTplMergeTitle": "Mevcutlarla birleştir (Önerilen)",
+  "libTagTplMergeOnSub": "Mevcut kategori ve etiketleri korur; yalnızca eksikleri ekler",
+  "libTagTplMergeOffSub": "Mevcut özel kategorileri seçilen şablonla değiştirir",
+  "libTagTplAppliedSnack": "\"{title}\" şablonu uygulandı",
+  "@libTagTplAppliedSnack": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "libTagTplApplyBtn": "Uygula",
+  "libTagAiGenTplProName": "AI Kategori Şablonu Oluşturucu",
+  "libTagAiGenTplProDesc": "Kitaplığınızdan AI ile kategori şablonu oluşturmak Pro özelliğidir. Yerleşik şablonlar ücretsiz kalır.",
+  "libTagAiGenTplDoneSnack": "{count} kategori oluşturuldu ve birleştirildi",
+  "@libTagAiGenTplDoneSnack": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libTagNeedAtLeastOneCat": "Önce en az bir kategori oluşturun",
+  "libTagMoveSelectedTitle": "Seçili {count} Etiketi Taşı",
+  "@libTagMoveSelectedTitle": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libTagCatExistingCount": "{count} etiket",
+  "@libTagCatExistingCount": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libTagMovedCountSnack": "{count} etiket taşındı",
+  "@libTagMovedCountSnack": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libTagNeedTwoToMerge": "Birleştirmek için en az 2 etiket seçin",
+  "libTagMergedSnack": "{count} etiket #{target} altında birleştirildi",
+  "@libTagMergedSnack": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      },
+      "target": {
+        "type": "String"
+      }
+    }
+  },
+  "libTagBatchDeleteTitle": "Seçili Etiketler Silinsin mi?",
+  "libTagBatchDeleteBody": "{count} etiketi kategorilerden ve tüm videolardan kaldırır (video dosyaları silinmez).",
+  "@libTagBatchDeleteBody": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libTagRemoveBtn": "Kaldır",
+  "libTagBatchDeletedSnack": "{count} etiket kaldırıldı",
+  "@libTagBatchDeletedSnack": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libTagUngrouped": "Gruplanmamış",
+  "libTagSingleActionSub": "Kategori: {category} · {count} video",
+  "@libTagSingleActionSub": {
+    "placeholders": {
+      "category": {
+        "type": "String"
+      },
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libTagMoveToOtherCat": "Kategoriye Taşı",
+  "libTagRenameSyncAll": "Yeniden Adlandır (tüm videolar)",
+  "libTagRemoveFromCatKeepUngrouped": "Kategoriden Çıkar (gruplanmamış bırak)",
+  "libTagDeleteFromAllVideos": "Tüm Videolardan Sil",
+  "libTagRenameTitle": "Etiketi Yeniden Adlandır",
+  "libTagNewNameLabel": "Yeni etiket adı",
+  "libTagRenamedSnack": "#{oldTag}, #{newTag} olarak yeniden adlandırıldı",
+  "@libTagRenamedSnack": {
+    "placeholders": {
+      "oldTag": {
+        "type": "String"
+      },
+      "newTag": {
+        "type": "String"
+      }
+    }
+  },
+  "libTagUngroupedSnack": "#{tag} kategoriden çıkarıldı",
+  "@libTagUngroupedSnack": {
+    "placeholders": {
+      "tag": {
+        "type": "String"
+      }
+    }
+  },
+  "libTagDeletedSnack": "#{tag} tüm videolardan silindi",
+  "@libTagDeletedSnack": {
+    "placeholders": {
+      "tag": {
+        "type": "String"
+      }
+    }
+  },
+  "libTagAiPolicyTitle": "AI Etiketleme İlkesi",
+  "libTagAiBuildTplShort": "AI Şablon",
+  "libTagCatGroupHeader": "Kategoriler ({count})",
+  "@libTagCatGroupHeader": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libTagTemplatesBtn": "Şablonlar",
+  "libTagBatchCreateShort": "Toplu Ekle",
+  "libTagCatCardCollapse": "{count} etiket · Daraltmak için dokun",
+  "@libTagCatCardCollapse": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libTagCatCardExpand": "{count} etiket · Genişletmek için dokun",
+  "@libTagCatCardExpand": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libTagCatDeletedSnack": "\"{category}\" kategorisi silindi",
+  "@libTagCatDeletedSnack": {
+    "placeholders": {
+      "category": {
+        "type": "String"
+      }
+    }
+  },
+  "libTagBatchAddTagsMenu": "Toplu Etiket Ekle",
+  "libTagDeleteCatMenu": "Kategoriyi Sil",
+  "libTagCatEmptyHint": "Henüz etiket yok. Toplu eklemek için aşağı dokunun.",
+  "libTagBatchAddShort": "Etiket Ekle",
+  "libTagSearchHint": "Etiket ara…",
+  "libTagFilterUngrouped": "Gruplanmamış ({count})",
+  "@libTagFilterUngrouped": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libTagFilterUnused": "Kullanılmayan ({count})",
+  "@libTagFilterUnused": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libTagSelectAllVisible": "Görünürleri Seç",
+  "libTagEmptyFilter": "Eşleşen etiket yok",
+  "libTagPoolItemSub": "{category} · {count} video",
+  "@libTagPoolItemSub": {
+    "placeholders": {
+      "category": {
+        "type": "String"
+      },
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libTagSelectedCount": "{count} seçili",
+  "@libTagSelectedCount": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libTagManagerTitle": "Kategoriler ve Etiketler",
+  "libTagMultiSelectTooltip": "Çoklu Seçim",
+  "libTagPoolTab": "Tüm Etiketler ({count})",
+  "@libTagPoolTab": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libTagMoveCatBtn": "Taşı",
+  "libTagMergeBtn": "Birleştir",
+  "libTagCleanupBtn": "Kaldır",
+  "libTagParsedCount": "{count} algılandı:",
+  "@libTagParsedCount": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libTagMergeDialogTitle": "{count} Etiketi Birleştir",
+  "@libTagMergeDialogTitle": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libTagMergeDialogSub": "Bu etiketler tüm videolarda tek bir etikette birleşecek:",
+  "libTagMergeTargetLabel": "Hedef etiket adı",
+  "libTagMergeConfirmBtn": "Birleştir",
+  "libTagAiTplEmptyErr": "AI geçerli kategori döndürmedi. Açıklama ekleyip tekrar deneyin.",
+  "libTagAiTplGenFailed": "Oluşturma başarısız: {error}",
+  "@libTagAiTplGenFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "libTagAiTplDialogTitle": "AI Kategori Oluşturucu",
+  "libTagAiTplDialogSub": "Kitaplık türünüzü veya tercihlerinizi tarif edin (isteğe bağlı; AI mevcut başlık ve etiketleri de inceler):",
+  "libTagAiTplDialogHint": "örn. Anime ve MMD, Kamp vlogları, Bilim kurgu filmleri…",
+  "libTagAiTplGenerating": "Oluşturuluyor…",
+  "libTagAiTplGenAndMerge": "Oluştur ve Birleştir",
+  "libSrcPasswordSavedKeep": "Şifre (kayıtlı · korumak için boş bırakın)",
+  "libSrcPasswordKeepOrig": "Şifre (mevcudu korumak için boş bırakın)",
+  "libSrcPasswordKeep": "Şifre (korumak için boş bırakın)",
+  "libSrcPasswordOptional": "Şifre (isteğe bağlı)",
+  "libSrcNeedHost": "Önce bir ana makine veya IP adresi girin",
+  "libSrcFetchingShares": "SMB paylaşımları alınıyor…",
+  "libSrcNoSharesFound": "Bağlandı ancak görünür paylaşım bulunamadı. Manuel girin veya izinleri kontrol edin.",
+  "libSrcSharesFound": "{count} paylaşım bulundu. Eklemek için seçin.",
+  "@libSrcSharesFound": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libSrcHostMultiSharesName": "{host} ({count} paylaşım)",
+  "@libSrcHostMultiSharesName": {
+    "placeholders": {
+      "host": {
+        "type": "String"
+      },
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libSrcSelectedOneShare": "Seçilen paylaşım: {share}",
+  "@libSrcSelectedOneShare": {
+    "placeholders": {
+      "share": {
+        "type": "String"
+      }
+    }
+  },
+  "libSrcSelectedMultiShares": "{count} paylaşım seçildi: {shares}",
+  "@libSrcSelectedMultiShares": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      },
+      "shares": {
+        "type": "String"
+      }
+    }
+  },
+  "libSrcFetchSharesFailed": "Paylaşımlar alınamadı: {error}",
+  "@libSrcFetchSharesFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "libSrcFetchingExports": "NFS dışa aktarmaları alınıyor…",
+  "libSrcNoExportsFound": "Bağlandı ancak görünür dışa aktarma yok. Manuel girin (örn. /volume1/video).",
+  "libSrcExportsFound": "{count} dışa aktarma bulundu. Birini seçin.",
+  "@libSrcExportsFound": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libSrcPickNfsExportTitle": "NFS Dışa Aktarması Seç ({host})",
+  "@libSrcPickNfsExportTitle": {
+    "placeholders": {
+      "host": {
+        "type": "String"
+      }
+    }
+  },
+  "libSrcSelectedExport": "Seçilen dışa aktarma: {exportPath}",
+  "@libSrcSelectedExport": {
+    "placeholders": {
+      "exportPath": {
+        "type": "String"
+      }
+    }
+  },
+  "libSrcFetchExportsFailed": "Dışa aktarmalar alınamadı: {error}",
+  "@libSrcFetchExportsFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "libSrcNeedHostAndExport": "Önce ana makine ve dışa aktarma yolunu girin",
+  "libSrcNeedExportPath": "Önce bir dışa aktarma yolu girin veya göz atın",
+  "libSrcTestingNfs": "NFS bağlantısı test ediliyor…",
+  "libSrcTestNfsOk": "Bağlandı. NFS dışa aktarmasına erişilebilir.",
+  "libSrcTestFailed": "Bağlantı başarısız: {error}",
+  "@libSrcTestFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "libSrcNeedWebDavUrl": "Önce WebDAV URL'sini girin",
+  "libSrcTestingWebDav": "WebDAV bağlantısı test ediliyor…",
+  "libSrcDefaultWebDavName": "WebDAV Sürücüsü",
+  "libSrcTestWebDavOk": "Bağlandı. WebDAV dizinine erişilebilir.",
+  "libSrcCloudGuideTitle": "WebDAV Üzerinden Bulut Sürücü Bağlama",
+  "libSrcCloudGuideStep1": "1. PC, NAS veya yönlendiricinizde OpenList (AList) ya da CloudDrive2 çalıştırıp bulut hesabınıza giriş yapın.",
+  "libSrcCloudGuideStep2": "2. WebDAV'ı etkinleştirin (doğrudan CDN akışı için OpenList'te 302 yönlendirmesi önerilir).",
+  "libSrcCloudGuideStep3": "3. Buraya http://<LAN-IP>:<port>/dav ve bilgilerinizi girin, Test'e dokunun ve kaydedin.",
+  "libSrcCloudGuideNote": "Not: Resmi bulut API'leri kısıtlandığında WebDAV üzerinden bağlamak en kararlı ve hesap güvenli yöntemdir.",
+  "libSrcNeedHostAndShare": "Önce ana makine girin ve bir paylaşım seçin",
+  "libSrcTestingConn": "Bağlantı test ediliyor…",
+  "libSrcTestSmbOk": "Bağlandı. Paylaşıma erişilebilir.",
+  "libSrcWebDemoDir": "Web Demo Klasörü",
+  "libSrcPickLocalDirTitle": "Yerel Video Klasörü Seç",
+  "libSrcDefaultLocalFolder": "Yerel Klasör",
+  "libSrcDefaultLocalDirName": "Yerel Dizin",
+  "libSrcDefaultFeedName": "Uzak Akış",
+  "libSrcNeedNfsExport": "Önce bir NFS dışa aktarma yolu girin veya seçin",
+  "libSrcNeedSmbShare": "Önce bir SMB paylaşımı girin veya seçin",
+  "libSrcEditLocalTitle": "Yerel Klasörü Düzenle",
+  "libSrcEditNetworkTitle": "Ağ Kaynağını Düzenle",
+  "libAddLocalDir": "Yerel Klasör Ekle",
+  "libAddNetworkResource": "Ağ Kaynağı Ekle",
+  "libSrcAddTitle": "Kaynak Ekle",
+  "libSrcLocalFolderSeg": "Yerel Klasör",
+  "libSrcProtocolLabel": "Protokol",
+  "libSrcProtoWebDav": "WebDAV (Bulut Bağlantıları dahil)",
+  "libSrcProtoFeed": "M3U / JSON Akışı",
+  "libSrcDisplayNameLabel": "Görünen Ad (isteğe bağlı)",
+  "libSrcWebDavUrlLabel": "WebDAV URL",
+  "libSrcUserOptionalLabel": "Kullanıcı Adı (isteğe bağlı)",
+  "libSrcCloudHintTitle": "Bulut Sürücüden mi İzliyorsunuz?",
+  "libSrcCloudGuideBtn": "Rehber",
+  "libSrcCloudHintSub": "OpenList / AList / CloudDrive2 ile WebDAV olarak bağlayıp URL'yi yukarı girin (302 yönlendirme destekli).",
+  "libSrcOpenListName": "OpenList Sürücüsü",
+  "libSrcCloudDrive2Name": "CloudDrive2 Sürücüsü",
+  "libSrcHostRequiredLabel": "Ana Makine / IP *",
+  "libSrcPortLabel": "Port",
+  "libSrcExportPathRequiredLabel": "Dışa Aktarma Yolu *",
+  "libSrcNfsExportHelper": "NAS'ta güvenli olmayan portları açın; silme/çöp için rw gerekir",
+  "libSrcBrowseBtn": "Göz At",
+  "libSrcSubdirOptionalLabel": "Alt Klasör (isteğe bağlı)",
+  "libSrcFeedUrlLabel": "Akış URL",
+  "libSrcFeedFormatLabel": "Biçim",
+  "libSrcFeedFormatAuto": "Otomatik (M3U/JSON)",
+  "libSrcFeedFormatM3u": "M3U / M3U8 Oynatma Listesi",
+  "libSrcFeedFormatJson": "JSON / MacCMS",
+  "libSrcRefererOptionalLabel": "Referer (isteğe bağlı)",
+  "libSrcAllLocalVideosChip": "Tüm Cihaz Videoları",
+  "libSrcLocalLibraryShort": "Cihaz Kitaplığı",
+  "libSrcDirPathLabel": "Klasör Yolu",
+  "libSrcPickBtn": "Göz At",
+  "libSrcSmbUserLabel": "Kullanıcı Adı (boş = misafir)",
+  "libSrcShareRequiredLabel": "Paylaşım *",
+  "libSrcShareHint": "movies veya göz at",
+  "libSrcShareHelper": "Çoklu paylaşım için Göz At'a dokunun; / yazmayın",
+  "libSrcMultiShareRootHelper": "Seçilen her paylaşımın kökünü tarar",
+  "libSrcDomainOptionalLabel": "Çalışma Grubu / Etki Alanı (isteğe bağlı)",
+  "libSrcTestConnBtn": "Test Et",
+  "libSrcSaveAndScanBtn": "Kaydet ve Tara",
+  "libSrcPickSmbSharesTitle": "Paylaşım Seç ({host})",
+  "@libSrcPickSmbSharesTitle": {
+    "placeholders": {
+      "host": {
+        "type": "String"
+      }
+    }
+  },
+  "libSrcSelectedSharesCount": "{selected} / {total} seçili",
+  "@libSrcSelectedSharesCount": {
+    "placeholders": {
+      "selected": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "libSrcConfirmCountBtn": "Tamam ({count})",
+  "@libSrcConfirmCountBtn": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libWebDemoLibrary": "Web Demo Kitaplığı",
+  "libOfflineSourcesSuffix": " ({count} çevrimdışı)",
+  "@libOfflineSourcesSuffix": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libBatchEnrichDone": "{count} video analiz edildi",
+  "@libBatchEnrichDone": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libBatchEnrichFailed": "Analiz başarısız: {error}",
+  "@libBatchEnrichFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "libBatchCacheDone": "{count} video yerelde önbelleklendi",
+  "@libBatchCacheDone": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libBatchCacheFailed": "Önbellekleme başarısız: {error}",
+  "@libBatchCacheFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "libBatchClearCacheDone": "{count} yerel önbellek temizlendi",
+  "@libBatchClearCacheDone": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libBatchRestoreInterestedDone": "{count} video geri yüklendi",
+  "@libBatchRestoreInterestedDone": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libBatchRestoreTrashDone": "Çöp Kutusundan {count} video geri yüklendi",
+  "@libBatchRestoreTrashDone": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libBatchRestoreTrashPartial": "{restored} geri yüklendi, {failed} başarısız. Orijinal klasör veya dosya adı çakışmalarını kontrol edin.",
+  "@libBatchRestoreTrashPartial": {
+    "placeholders": {
+      "restored": {
+        "type": "String"
+      },
+      "failed": {
+        "type": "String"
+      }
+    }
+  },
+  "libRestoreCancelled": "Geri yükleme iptal edildi",
+  "libRestoreFailed": "Geri yükleme başarısız: {error}",
+  "@libRestoreFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "libBatchDeletePermTitle": "Kalıcı Olarak Silinsin mi?",
+  "libBatchDeletePermBody": "Seçili {count} video ({size}) kalıcı olarak silinsin mi? Bu işlem geri alınamaz.",
+  "@libBatchDeletePermBody": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      },
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "libPermDeleteBtn": "Sonsuza Dek Sil",
+  "libBatchDeletedPermSnack": "{count} video kalıcı olarak silindi",
+  "@libBatchDeletedPermSnack": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libBatchMovedTrashSnack": "{count} video Çöp Kutusuna taşındı",
+  "@libBatchMovedTrashSnack": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libCleanupCancelled": "İptal edildi",
+  "libDeleteSourceTitle": "Kaynağı Kaldır",
+  "libDeleteSourceBody": "\"{name}\" kaldırılsın mı?\nBu işlem cihaz veya NAS'taki orijinal dosyaları silmeden kitaplık kayıtlarını temizler.",
+  "@libDeleteSourceBody": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "libSourceRemovedSnack": "\"{name}\" kaldırıldı",
+  "@libSourceRemovedSnack": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "libSourceEditConfig": "Düzenle",
+  "libSourceRescan": "Yeniden Tara",
+  "libSourceSpeedTest": "Hız Testi",
+  "libScanCancelledNote": " (erken durduruldu; tarananlar korundu)",
+  "libScanLimitNote": " (tarama sınırına ulaşıldı; alt klasör deneyin)",
+  "libScanSkippedNote": ", {count} başarısız dizin atlandı",
+  "@libScanSkippedNote": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libScanRemovedNote": ", {count} eski kayıt temizlendi",
+  "@libScanRemovedNote": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libScanDoneRemote": "Tarama bitti: \"{name}\" içinde {count} video{removed}{skipped}{limit}{cancelled}",
+  "@libScanDoneRemote": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "count": {
+        "type": "String"
+      },
+      "removed": {
+        "type": "String"
+      },
+      "skipped": {
+        "type": "String"
+      },
+      "limit": {
+        "type": "String"
+      },
+      "cancelled": {
+        "type": "String"
+      }
+    }
+  },
+  "libScanDoneLocalRemoved": "Tarama bitti: \"{name}\" içinde {count} video, {removed} eski kayıt temizlendi",
+  "@libScanDoneLocalRemoved": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "count": {
+        "type": "String"
+      },
+      "removed": {
+        "type": "String"
+      }
+    }
+  },
+  "libScanDoneLocal": "Tarama bitti: \"{name}\" içinde {count} video",
+  "@libScanDoneLocal": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libScanFailed": "Tarama başarısız: {error}",
+  "@libScanFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "libAllFilesAccessTitle": "Tüm Dosyalara Erişime İzin Ver",
+  "libAllFilesAccessBody": "Klasör gizlemek için bir kez Tüm Dosyalara Erişim gerekir. Sonrasında gizleme ve geri yükleme tek dokunuşla çalışır.",
+  "libAllFilesAccessGrantBtn": "İzin Ver",
+  "libAllFilesAccessDeniedSnack": "Tüm Dosyalara Erişim reddedildi. Klasör gizleme iptal edildi.",
+  "libMigrateLegacyTitle": "Eski Özel Videolar Taşınsın mı?",
+  "libMigrateLegacyBody": "Taşınan videolar, ayrı bir istem olmadan Uygulama Kilidiniz altında doğrudan Kitaplık ve Akışta oynatılır.",
+  "libMigrateLegacyDone": "{count} video özel indirmelere taşındı",
+  "@libMigrateLegacyDone": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libMigrateLegacyFailed": "Taşıma tamamlanamadı: {error}",
+  "@libMigrateLegacyFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "libContinueBtn": "Devam Et",
+  "libLockHideShort": "Kilitle ve Gizle",
+  "libIosMoveProDesc": "Fotoğraflar videolarını özel uygulama depolamasına taşır.",
+  "libIosFilesAppName": "Dosyalar",
+  "libIosRestoreTitle": "{count} video {dest} konumuna geri yüklensin mi?",
+  "@libIosRestoreTitle": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      },
+      "dest": {
+        "type": "String"
+      }
+    }
+  },
+  "libIosLockTitle": "{count} video kilitlenip gizlensin mi?",
+  "@libIosLockTitle": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libIosRestoreFilesBody": "Geri yüklenen videolar {dest} içinde görünecek.",
+  "@libIosRestoreFilesBody": {
+    "placeholders": {
+      "dest": {
+        "type": "String"
+      }
+    }
+  },
+  "libIosRestorePhotosBody": "Geri yüklenen videolar {dest} içinde yeni öğeler olarak görünecek.",
+  "@libIosRestorePhotosBody": {
+    "placeholders": {
+      "dest": {
+        "type": "String"
+      }
+    }
+  },
+  "libIosLockBody": "Yaklaşık {size} içe aktarılacak; doğrulamadan sonra iOS orijinalleri silmeyi soracak. iCloud ve eşitlenen cihazları etkiler. AIxPlayer silinirse özel videolar da silinir—önce yedekleyin.",
+  "@libIosLockBody": {
+    "placeholders": {
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "libIosRestoredSnack": "{dest} konumuna geri yüklendi",
+  "@libIosRestoredSnack": {
+    "placeholders": {
+      "dest": {
+        "type": "String"
+      }
+    }
+  },
+  "libIosMovedPrivateSnack": "Özel depolamaya taşındı (yalnızca AIxPlayer)",
+  "libIosMoveFailedSnack": "Tamamlanamadı. Kontrol etmek için Kitaplığı yenileyin: {error}",
+  "@libIosMoveFailedSnack": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "libIosLockFolderTitle": "Tüm Klasör Kilitlenip Gizlensin mi?",
+  "libIosLockFolderBody": "Tüm dosyalar Dosyalar'dan AIxPlayer'a taşınır ve uygulama kaldırılırsa silinir. Önce yedekleyin.",
+  "libToggleFolderVisFailed": "Klasör görünürlüğü değiştirilemedi",
+  "libFolderHiddenSnack": "\"{name}\" gizlendi (yalnızca uygulama)",
+  "@libFolderHiddenSnack": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "libFolderUnhiddenSnack": "\"{name}\" görünür yapıldı (galeri yeniden taranıyor)",
+  "@libFolderUnhiddenSnack": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "libLocalRefreshedNew": "Yenilendi: {count} yeni yerel video",
+  "@libLocalRefreshedNew": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libLocalRefreshedUpToDate": "Yerel kitaplık güncel ({count} video)",
+  "@libLocalRefreshedUpToDate": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libNetRefreshFailed": "Ağ yenileme başarısız. Bağlantınızı kontrol edin.",
+  "libNetRefreshFailNote": ", {count} kaynak başarısız",
+  "@libNetRefreshFailNote": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libNetRefreshed": "Ağ yenilendi ({count} video{removed}{failed})",
+  "@libNetRefreshed": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      },
+      "removed": {
+        "type": "String"
+      },
+      "failed": {
+        "type": "String"
+      }
+    }
+  },
+  "libCleanupProName": "Yinelenenler ve Depolama Temizliği",
+  "libCleanupProDesc": "Soğuk büyük dosya analizi ve yinelenen parmak izi temizliği Pro özellikleridir. Normal silme ve Çöp Kutusu ücretsiz kalır.",
+  "libCleanupFailed": "Temizlik başarısız: {error}",
+  "@libCleanupFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "libIosUnknownLocalSource": "Yerel video kaynağı doğrulanamadı",
+  "libIosDeletedCount": "{count} video silindi",
+  "@libIosDeletedCount": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libIosDeletedPartial": "{count} silindi, {failed} başarısız (kayıtlar korundu)",
+  "@libIosDeletedPartial": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      },
+      "failed": {
+        "type": "String"
+      }
+    }
+  },
+  "libLocalTrashEmpty": "Yerel Çöp Kutusu boş",
+  "libEmptyLocalTrashTitle": "Yerel Çöp Kutusu Boşaltılsın mı?",
+  "libEmptyLocalTrashPhotosBody": "Filtrelenmiş öğeler dahil tüm yerel Çöp videolarını ({count}, {size}) siler. Uygulama içi dosyalar kurtarılamaz. Fotoğraflar istemini iptal etmek tüm işlemi durdurur.",
+  "@libEmptyLocalTrashPhotosBody": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      },
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "libEmptyLocalTrashBody": "Filtrelenmiş öğeler dahil tüm yerel Çöp videolarını ({count}, {size}) siler. Uygulama içi dosyalar kurtarılamaz.",
+  "@libEmptyLocalTrashBody": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      },
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "libConfirmEmptyBtn": "Boşalt",
+  "libEmptyTrashCancelled": "İptal edildi. Tüm videolar korundu.",
+  "libEmptyTrashFailed": "Tamamlanamadı: {error}",
+  "@libEmptyTrashFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "libEmptiedSwipeTrash": ".swipe_trash boşaltıldı ({count} dosya silindi)",
+  "@libEmptiedSwipeTrash": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libRestoredItemSnack": "Geri yüklendi: {title}",
+  "@libRestoredItemSnack": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "libAiSearchProName": "AI Anlamsal Arama",
+  "libAiSearchProDesc": "Kitaplıklar arası AI anlamsal arama ve yeniden sıralama Pro özellikleridir. Anahtar kelime araması ve etiket filtreleri ücretsiz kalır.",
+  "libViewSwitchedSnack": "Düzen: {mode}",
+  "@libViewSwitchedSnack": {
+    "placeholders": {
+      "mode": {
+        "type": "String"
+      }
+    }
+  },
+  "libPickBrowseModeTitle": "Görünüm Düzeni Seç",
+  "libSortNewestShort": "En Yeni",
+  "libSortOldestShort": "En Eski",
+  "libSortNameAscShort": "Ad A–Z",
+  "libSortNameDescShort": "Ad Z–A",
+  "libSortSizeDescShort": "En Büyük",
+  "libSortSizeAscShort": "En Küçük",
+  "libSortDurationDescShort": "En Uzun",
+  "libSortDurationAscShort": "En Kısa",
+  "libSortLastPlayed": "Son Oynatılan",
+  "libSortPlayCountDescShort": "En Çok Oynatılan",
+  "libSortPlayCountAscShort": "En Az Oynatılan",
+  "libSortColdLargeShort": "Soğuk ve Büyük",
+  "libEmptyTrashIos": "Çöp Kutusu boş",
+  "libEmptyTrashSwipe": "Çöp Kutusu (.swipe_trash) boş",
+  "libEmptyUnwatched": "İzlenmeyen video yok",
+  "libEmptyDisliked": "Beğenilmeyen video yok",
+  "libEmptyCached": "Önbellekli ağ videosu yok",
+  "libEmptySizeFilter": "Boyut aralığıyla ({range}) eşleşen video yok",
+  "@libEmptySizeFilter": {
+    "placeholders": {
+      "range": {
+        "type": "String"
+      }
+    }
+  },
+  "libEmptyTagFilter": "Seçili kategori/etiketle eşleşen video yok",
+  "libEmptyNetwork": "Henüz ağ videosu yok. SMB / NFS / WebDAV desteklenir.",
+  "libEmptyLocal": "Henüz yerel video yok. Cihazı tarayın veya klasör ekleyin.",
+  "libTagFilterSheetTitle": "Kategori ve Etikete Göre Filtrele",
+  "libManageCatsBtn": "Yönet",
+  "libSearchCatOrTagHint": "Kategori veya etiket ara…",
+  "libCatGroupSelected": "Grup seçildi",
+  "libFilterWholeCat": "Grubu Filtrele",
+  "libCatTagFilterChip": "Etiketler",
+  "libCatTagFilterChipCount": "Etiketler ({count})",
+  "@libCatTagFilterChipCount": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libSortNewestOpt": "Önce En Yeni",
+  "libSortOldestOpt": "Önce En Eski",
+  "libSortSizeDescOpt": "Boyut: Önce En Büyük",
+  "libSortSizeAscOpt": "Boyut: Önce En Küçük",
+  "libSortNameAscOpt": "Ad: A–Z",
+  "libSortNameDescOpt": "Ad: Z–A",
+  "libSortDurationDescOpt": "Süre: Önce En Uzun",
+  "libSortDurationAscOpt": "Süre: Önce En Kısa",
+  "libSortPlayCountDescOpt": "Önce En Çok Oynatılan",
+  "libSortPlayCountAscOpt": "Önce En Az Oynatılan",
+  "libSortColdLargeOpt": "Önce Soğuk Büyük Dosyalar",
+  "libCloseSortMenu": "Sıralama Menüsünü Kapat",
+  "libOfflineBannerSummaryMulti": "{first} ({count} çevrimdışı)",
+  "@libOfflineBannerSummaryMulti": {
+    "placeholders": {
+      "first": {
+        "type": "String"
+      },
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libOfflineBannerBody": "{summary}\nÖnbellekli kayıtlar gösteriliyor; önbellekli videolar oynatılabilir.",
+  "@libOfflineBannerBody": {
+    "placeholders": {
+      "summary": {
+        "type": "String"
+      }
+    }
+  },
+  "libCheckingSourcesBtn": "Kontrol Ediliyor",
+  "libSortModeTooltip": "Sırala",
+  "libClearFiltersBtn": "Filtreleri Temizle",
+  "libRestoreToPhotosBtn": "Fotoğraflara Geri Yükle",
+  "libRestoreBtn": "Geri Yükle",
+  "libBatchClearCacheBtn": "Önbelleği Temizle",
+  "libBatchCacheSelectedBtn": "Önbellekle",
+  "libBatchAiEnrichBtn": "AI Etiket",
+  "libIosMovingBanner": "Videolar taşınıyor ve doğrulanıyor. Uygulamayı açık tutun.",
+  "libBrowseModeTooltip": "{mode} (değiştirmek için dokun · seçmek için basılı tut)",
+  "@libBrowseModeTooltip": {
+    "placeholders": {
+      "mode": {
+        "type": "String"
+      }
+    }
+  },
+  "libSearchVideosHint": "Video ara…",
+  "libClearSearchTooltip": "Aramayı temizle",
+  "libMoreActionsTooltip": "Daha Fazla",
+  "libScanAllLocalDone": "Cihaz taraması bitti: {count} video bulundu",
+  "@libScanAllLocalDone": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libMigrateLegacyMenu": "Eski Özel Videoları Taşı",
+  "libScanAllLocalMenu": "Tüm Cihaz Videolarını Tara",
+  "libCacheTasksMenu": "İndirmeler ve Önbellek",
+  "libManageSourceTooltip": "Kaynak Seçenekleri",
+  "libFilterUnwatched": "İzlenmeyen",
+  "libFilterCached": "Önbellekli",
+  "libEmptyLocalTrashTooltip": "Yerel Çöpü Boşalt",
+  "libScanProgressWebDav": "WebDAV taranıyor: {dirs} dizin · {videos} video · {concurrency}×",
+  "@libScanProgressWebDav": {
+    "placeholders": {
+      "dirs": {
+        "type": "String"
+      },
+      "videos": {
+        "type": "String"
+      },
+      "concurrency": {
+        "type": "String"
+      }
+    }
+  },
+  "libScanProgressOther": "{protocol} taranıyor: {dirs} dizin · {videos} video{skipped}",
+  "@libScanProgressOther": {
+    "placeholders": {
+      "protocol": {
+        "type": "String"
+      },
+      "dirs": {
+        "type": "String"
+      },
+      "videos": {
+        "type": "String"
+      },
+      "skipped": {
+        "type": "String"
+      }
+    }
+  },
+  "libScanProgressSkippedSuffix": " · {count} atlandı",
+  "@libScanProgressSkippedSuffix": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libStopBtn": "Durdur",
+  "libAddNetworkSourceBtn": "Ağ Kaynağı Ekle",
+  "libCurrentFolderEmpty": "Bu klasörde video yok",
+  "libBackToRootBtn": "Köke Dön",
+  "libFolderLockProName": "Gizli Özel Klasörler",
+  "libFolderLockProDesc": "Kilitli klasörler yalnızca AIxPlayer içinde görünür ve sistem galerisinden gizlenir. Açmak için Pro'ya geçin.",
+  "libSpeedTestTitle": "Hız Testi · {name}",
+  "@libSpeedTestTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "libSpeedTestRunning": "Gecikme ve okuma hızı test ediliyor…",
+  "libSpeedTestLatency": "Gecikme: {ms} ms",
+  "@libSpeedTestLatency": {
+    "placeholders": {
+      "ms": {
+        "type": "String"
+      }
+    }
+  },
+  "libSpeedTestReadSpeed": "Okuma hızı: {mbps} MB/s ({bits} Mbps)",
+  "@libSpeedTestReadSpeed": {
+    "placeholders": {
+      "mbps": {
+        "type": "String"
+      },
+      "bits": {
+        "type": "String"
+      }
+    }
+  },
+  "libSpeedTestSample": "Örnek: {mb} MB / {sec} sn",
+  "@libSpeedTestSample": {
+    "placeholders": {
+      "mb": {
+        "type": "String"
+      },
+      "sec": {
+        "type": "String"
+      }
+    }
+  },
+  "libSpeedTestNoVideos": "Hız testi için bu kaynakta video yok",
+  "libSpeedTestNoSample": "Okuma hızı ölçülemedi",
+  "libSpeedTestQuality": "Oynatma puanı: {quality}",
+  "@libSpeedTestQuality": {
+    "placeholders": {
+      "quality": {
+        "type": "String"
+      }
+    }
+  },
+  "libSpeedTestFailed": "Hız testi başarısız",
+  "libSpeedTestRetestBtn": "Yeniden Test Et",
+  "libCardViewsBadge": "👁 {count}",
+  "@libCardViewsBadge": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libListPlaysCount": "{count} oynatma",
+  "@libListPlaysCount": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  }
+}

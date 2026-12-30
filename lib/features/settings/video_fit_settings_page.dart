@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../core/l10n/app_localizations.dart';
 import '../../core/providers/app_providers.dart';
 import '../../core/theme/app_themes.dart';
 
@@ -11,20 +12,21 @@ class VideoFitSettingsPage extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = AppLocalizations.of(context);
     final prefs = ref.watch(appPreferencesProvider);
     final notifier = ref.read(appPreferencesProvider.notifier);
     final tokens = AppThemeTokens.of(context);
     final accent = Theme.of(context).colorScheme.primary;
 
     return Scaffold(
-      appBar: AppBar(title: const Text('画面比例与铺满')),
+      appBar: AppBar(title: Text(l10n.s.setVideoFitTitle)),
       body: ListView(
         padding: const EdgeInsets.fromLTRB(16, 12, 16, 36),
         children: [
           Padding(
             padding: const EdgeInsets.fromLTRB(4, 0, 4, 8),
             child: Text(
-              '全屏横屏模式（默认推荐：铺满全屏）',
+              l10n.s.setVideoFitLandscapeSection,
               style: TextStyle(
                 fontSize: 13,
                 fontWeight: FontWeight.w600,
@@ -33,6 +35,7 @@ class VideoFitSettingsPage extends ConsumerWidget {
             ),
           ),
           _FitCard(
+            l10n: l10n,
             tokens: tokens,
             accent: accent,
             selected: prefs.landscapeVideoFit,
@@ -42,7 +45,7 @@ class VideoFitSettingsPage extends ConsumerWidget {
           Padding(
             padding: const EdgeInsets.fromLTRB(4, 0, 4, 8),
             child: Text(
-              '竖屏刷片模式（默认推荐：适应画面）',
+              l10n.s.setVideoFitPortraitSection,
               style: TextStyle(
                 fontSize: 13,
                 fontWeight: FontWeight.w600,
@@ -51,6 +54,7 @@ class VideoFitSettingsPage extends ConsumerWidget {
             ),
           ),
           _FitCard(
+            l10n: l10n,
             tokens: tokens,
             accent: accent,
             selected: prefs.portraitVideoFit,
@@ -64,37 +68,39 @@ class VideoFitSettingsPage extends ConsumerWidget {
 
 class _FitCard extends StatelessWidget {
   const _FitCard({
+    required this.l10n,
     required this.tokens,
     required this.accent,
     required this.selected,
     required this.onSelect,
   });
 
+  final AppLocalizations l10n;
   final AppThemeTokens tokens;
   final Color accent;
   final VideoFitMode selected;
   final ValueChanged<VideoFitMode> onSelect;
 
-  static const _options = [
-    (
-      mode: VideoFitMode.contain,
-      title: '适应画面（原始比例）',
-      subtitle: '完整保留画面内容，比例不匹配时可能留黑边',
-    ),
-    (
-      mode: VideoFitMode.cover,
-      title: '铺满全屏（等比裁剪）',
-      subtitle: '等比放大填满屏幕消除黑边，边缘会轻微裁剪',
-    ),
-    (
-      mode: VideoFitMode.fill,
-      title: '拉伸铺满（强制填满）',
-      subtitle: '画面无裁剪铺满屏幕，比例不同时可能轻微变形',
-    ),
-  ];
-
   @override
   Widget build(BuildContext context) {
+    final options = [
+      (
+        mode: VideoFitMode.contain,
+        title: l10n.s.setVideoFitContainTitle,
+        subtitle: l10n.s.setVideoFitContainSub,
+      ),
+      (
+        mode: VideoFitMode.cover,
+        title: l10n.s.setVideoFitCoverTitle,
+        subtitle: l10n.s.setVideoFitCoverSub,
+      ),
+      (
+        mode: VideoFitMode.fill,
+        title: l10n.s.setVideoFitFillTitle,
+        subtitle: l10n.s.setVideoFitFillSub,
+      ),
+    ];
+
     return Container(
       decoration: BoxDecoration(
         color: tokens.cardBackground,
@@ -103,11 +109,11 @@ class _FitCard extends StatelessWidget {
       ),
       child: Column(
         children: [
-          for (var i = 0; i < _options.length; i++) ...[
+          for (var i = 0; i < options.length; i++) ...[
             if (i > 0)
               Divider(height: 1, indent: 16, color: tokens.hairlineSeparator),
             InkWell(
-              onTap: () => onSelect(_options[i].mode),
+              onTap: () => onSelect(options[i].mode),
               borderRadius: BorderRadius.circular(14),
               child: Padding(
                 padding: const EdgeInsets.symmetric(
@@ -121,7 +127,7 @@ class _FitCard extends StatelessWidget {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Text(
-                            _options[i].title,
+                            options[i].title,
                             style: const TextStyle(
                               fontSize: 15,
                               fontWeight: FontWeight.w500,
@@ -129,7 +135,7 @@ class _FitCard extends StatelessWidget {
                           ),
                           const SizedBox(height: 3),
                           Text(
-                            _options[i].subtitle,
+                            options[i].subtitle,
                             style: TextStyle(
                               fontSize: 12,
                               color: tokens.mutedText,
@@ -139,7 +145,7 @@ class _FitCard extends StatelessWidget {
                       ),
                     ),
                     const SizedBox(width: 12),
-                    if (selected == _options[i].mode)
+                    if (selected == options[i].mode)
                       Icon(Icons.check_rounded, size: 20, color: accent)
                     else
                       const SizedBox(width: 20),

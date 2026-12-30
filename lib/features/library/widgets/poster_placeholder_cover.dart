@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:path/path.dart' as p;
 
 import '../../../core/models/media_item.dart';
+import '../../../core/sources/media_source.dart';
 import '../../../core/theme/app_themes.dart';
 
 /// Theme-adaptive "cinema poster" placeholder cover shown when a video has no
@@ -46,11 +47,12 @@ class PosterPlaceholderCover extends StatelessWidget {
       isDark ? 0.14 : 0.10,
     )!;
 
-    final ext = p
-        .extension(item.relativePath)
-        .replaceFirst('.', '')
-        .toUpperCase();
-    final formatLabel = ext.isNotEmpty ? ext : 'VIDEO';
+    final cleanedPath = Uri.tryParse(item.relativePath)?.path ??
+        item.relativePath.split('?').first.split('#').first;
+    final rawExt = p.extension(cleanedPath).toLowerCase();
+    final formatLabel = kSupportedVideoExtensions.contains(rawExt)
+        ? rawExt.replaceFirst('.', '').toUpperCase()
+        : 'VIDEO';
     final glowAlign = Alignment(
       ((hash & 0xF) / 15.0) * 1.4 - 0.7,
       (((hash >> 4) & 0xF) / 15.0) * 1.2 - 0.7,

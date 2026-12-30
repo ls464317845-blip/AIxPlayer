@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../core/l10n/app_localizations.dart';
 import '../../core/providers/app_providers.dart';
 import '../../core/ui/quick_snackbar.dart';
 
@@ -44,59 +45,58 @@ class _NetworkFeedSettingsPageState
     ref.read(appPreferencesProvider.notifier).setNetworkFeedSettings(next);
     showQuickFeedbackSnackBar(
       ScaffoldMessenger.of(context),
-      message: '网络订阅与 WebDAV 设置已保存',
+      message: AppLocalizations.of(context).s.setNetFeedSavedSnack,
     );
   }
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
     return Scaffold(
       appBar: AppBar(
-        title: const Text('网络订阅与 WebDAV 设置'),
+        title: Text(l10n.s.setNetFeedTitle),
         actions: [
           TextButton(
             onPressed: _save,
-            child: const Text('保存'),
+            child: Text(l10n.s.commonSave),
           ),
         ],
       ),
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: [
-          const Text(
-            '为 M3U/JSON 订阅源与远程流媒体配置全局默认请求头与刷新策略。单个源可独立覆盖这些参数。',
-          ),
+          Text(l10n.s.setNetFeedIntro),
           const SizedBox(height: 16),
           TextField(
             controller: _uaCtrl,
-            decoration: const InputDecoration(
-              labelText: '默认 User-Agent（可选）',
+            decoration: InputDecoration(
+              labelText: l10n.s.setNetFeedUaLabel,
               hintText: 'Mozilla/5.0 ...',
-              border: OutlineInputBorder(),
+              border: const OutlineInputBorder(),
             ),
           ),
           const SizedBox(height: 14),
           TextField(
             controller: _refererCtrl,
-            decoration: const InputDecoration(
-              labelText: '默认 Referer（防盗链，可选）',
+            decoration: InputDecoration(
+              labelText: l10n.s.setNetFeedRefererLabel,
               hintText: 'https://example.com/',
-              border: OutlineInputBorder(),
+              border: const OutlineInputBorder(),
             ),
           ),
           const SizedBox(height: 18),
           ListTile(
             contentPadding: EdgeInsets.zero,
-            title: const Text('订阅自动刷新周期'),
-            subtitle: Text('每 $_refreshHours 小时检查更新'),
+            title: Text(l10n.s.setNetFeedRefreshTitle),
+            subtitle: Text(l10n.s.setNetFeedRefreshSub('$_refreshHours')),
             trailing: DropdownButton<int>(
               value: _refreshHours,
-              items: const [
-                DropdownMenuItem(value: 1, child: Text('1 小时')),
-                DropdownMenuItem(value: 6, child: Text('6 小时')),
-                DropdownMenuItem(value: 12, child: Text('12 小时')),
-                DropdownMenuItem(value: 24, child: Text('24 小时')),
-                DropdownMenuItem(value: 72, child: Text('3 天')),
+              items: [
+                DropdownMenuItem(value: 1, child: Text(l10n.s.setNetFeedHoursUnit('1'))),
+                DropdownMenuItem(value: 6, child: Text(l10n.s.setNetFeedHoursUnit('6'))),
+                DropdownMenuItem(value: 12, child: Text(l10n.s.setNetFeedHoursUnit('12'))),
+                DropdownMenuItem(value: 24, child: Text(l10n.s.setNetFeedHoursUnit('24'))),
+                DropdownMenuItem(value: 72, child: Text(l10n.s.setNetFeedDaysUnit('3'))),
               ],
               onChanged: (v) {
                 if (v != null) setState(() => _refreshHours = v);

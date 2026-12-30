@@ -1,11 +1,14 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../l10n/app_localizations.dart';
 import '../providers/app_providers.dart';
 import '../theme/app_themes.dart';
 import '../ui/quick_snackbar.dart';
 import '../../features/settings/pro_purchase_page.dart';
+import 'app_update_service.dart';
 import 'pro_license.dart';
 
 /// Master compile-time flag to enable Pro-only features in release builds
@@ -37,17 +40,39 @@ const int kFreeDailyDownloadLimit = int.fromEnvironment(
   defaultValue: 3,
 );
 
-/// Official community QQ group for feedback, updates, and Pro license requests.
+/// Official community QQ group for after-sales support, discussion, feedback,
+/// and custom feature requests.
 const String kCommunityQqGroup = String.fromEnvironment(
   'COMMUNITY_QQ_GROUP',
   defaultValue: '1080525648',
 );
 
-/// Built-in themes always available in the Free release.
+/// Master compile-time switch for showing an external storefront purchase
+/// button. Defaults to `false` (official QQ group flow) until a reliable
+/// storefront URL is supplied via `--dart-define=ENABLE_MALL_PURCHASE=true`
+/// and `--dart-define=MALL_PRODUCT_URL=<url>`.
+const bool kEnableMallPurchase = bool.fromEnvironment(
+  'ENABLE_MALL_PURCHASE',
+  defaultValue: false,
+);
+
+/// Optional external storefront URL for automated offline Pro key delivery.
+const String kMallProductUrl = String.fromEnvironment(
+  'MALL_PRODUCT_URL',
+  defaultValue: '',
+);
+
+/// Returns `true` when external storefront purchase links are enabled and
+/// configured.
+bool get hasStorePurchaseLink =>
+    kEnableMallPurchase && kMallProductUrl.trim().isNotEmpty;
+
+/// Built-in themes always available in the Free release (4 presets).
 const Set<AppThemePreset> kFreeThemePresets = {
   AppThemePreset.iosDark,
   AppThemePreset.iosLight,
   AppThemePreset.auroraTeal,
+  AppThemePreset.obsidianGold, // Nebula Violet (星云紫曜)
 };
 
 /// Returns `true` when [preset] requires Pro entitlement.
@@ -78,6 +103,7 @@ class ProEntitlement {
     this.canUseCustomFavoriteIcon = false,
     this.canUseCleanupAndDuplicates = false,
     this.canUseViewingStats = false,
+    this.canUploadToNas = false,
     this.dailyDownloadLimit,
   });
 
@@ -95,6 +121,7 @@ class ProEntitlement {
       canUseCustomFavoriteIcon: unlockedPro,
       canUseCleanupAndDuplicates: unlockedPro,
       canUseViewingStats: unlockedPro,
+      canUploadToNas: unlockedPro,
       dailyDownloadLimit: unlockedPro ? null : kFreeDailyDownloadLimit,
     );
   }
@@ -108,7 +135,8 @@ class ProEntitlement {
         canUseProThemes = false,
         canUseCustomFavoriteIcon = false,
         canUseCleanupAndDuplicates = false,
-        canUseViewingStats = false;
+        canUseViewingStats = false,
+        canUploadToNas = false;
 
   /// Convenience preset representing an unlocked Pro build.
   const ProEntitlement.pro()
@@ -119,6 +147,7 @@ class ProEntitlement {
         canUseCustomFavoriteIcon = true,
         canUseCleanupAndDuplicates = true,
         canUseViewingStats = true,
+        canUploadToNas = true,
         dailyDownloadLimit = null;
 
   final bool isPro;
@@ -128,6 +157,7 @@ class ProEntitlement {
   final bool canUseCustomFavoriteIcon;
   final bool canUseCleanupAndDuplicates;
   final bool canUseViewingStats;
+  final bool canUploadToNas;
 
   /// Maximum number of browser/stream downloads allowed per local calendar day.
   /// `null` means unlimited (Debug & Pro builds).
@@ -210,64 +240,66 @@ Future<void> showProFeatureDialog(
 }) {
   return showDialog<void>(
     context: context,
-    builder: (ctx) => AlertDialog(
-      title: Row(
-        children: [
-          const Icon(Icons.workspace_premium_rounded, color: Colors.amber),
-          const SizedBox(width: 8),
-          Expanded(child: Text('$featureName（Pro 功能）')),
-        ],
-      ),
-      content: SingleChildScrollView(
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.start,
+    builder: (ctx) {
+      final l10n = AppLocalizations.of(ctx);
+      final s = l10n.s;
+      return AlertDialog(
+        title: Row(
           children: [
-            Text(
-              description ??
-                  '「$featureName」为 Pro 专属功能。基础播放、手动标签、本地 .nfo 解析、基础主题与每日 3 次嗅探下载均保持免费使用。',
-            ),
-            const SizedBox(height: 12),
-            const Text(
-              '推广期永久买断优惠：\n'
-              '· 优惠价 ¥4.9（原价 ¥24.9）\n'
-              '· 活动 3 个月后结束，恢复原价',
-              style: TextStyle(fontSize: 12.5, height: 1.45),
-            ),
-            const SizedBox(height: 10),
-            Text(
-              '联系获取激活码：\n'
-              'QQ 交流群：$kCommunityQqGroup',
-              style: const TextStyle(fontSize: 12.5, height: 1.45),
-            ),
+            const Icon(Icons.workspace_premium_rounded, color: Colors.amber),
+            const SizedBox(width: 8),
+            Expanded(child: Text(s.proFeatureDialogTitle(featureName))),
           ],
         ),
-      ),
-      actions: [
-        TextButton(
-          onPressed: () {
-            Navigator.of(ctx).pop();
-            showProActivationDialog(context);
-          },
-          child: const Text('输入激活码'),
-        ),
-        TextButton(
-          onPressed: () {
-            Navigator.of(ctx).pop();
-            Navigator.of(context).push(
-              MaterialPageRoute<void>(
-                builder: (_) => const ProPurchasePage(),
+        content: SingleChildScrollView(
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                description ?? s.proFeatureDialogDefaultDesc(featureName),
               ),
-            );
-          },
-          child: const Text('购买激活码'),
+              const SizedBox(height: 12),
+              Text(
+                s.proFeatureDialogPromo,
+                style: const TextStyle(fontSize: 12.5, height: 1.45),
+              ),
+              const SizedBox(height: 10),
+              Text(
+                l10n.isChinese
+                    ? s.proFeatureDialogContactZh(kCommunityQqGroup)
+                    : s.proFeatureDialogContactIntl(kGithubLicenseContactUrl),
+                style: const TextStyle(fontSize: 12.5, height: 1.45),
+              ),
+            ],
+          ),
         ),
-        FilledButton(
-          onPressed: () => Navigator.of(ctx).pop(),
-          child: const Text('知道了'),
-        ),
-      ],
-    ),
+        actions: [
+          TextButton(
+            onPressed: () {
+              Navigator.of(ctx).pop();
+              showProActivationDialog(context);
+            },
+            child: Text(s.proEnterCodeBtn),
+          ),
+          TextButton(
+            onPressed: () {
+              Navigator.of(ctx).pop();
+              Navigator.of(context).push(
+                MaterialPageRoute<void>(
+                  builder: (_) => const ProPurchasePage(),
+                ),
+              );
+            },
+            child: Text(s.proBuyCodeBtn),
+          ),
+          FilledButton(
+            onPressed: () => Navigator.of(ctx).pop(),
+            child: Text(s.commonGotIt),
+          ),
+        ],
+      );
+    },
   );
 }
 
@@ -300,9 +332,10 @@ class _ProActivationDialogState extends ConsumerState<_ProActivationDialog> {
   }
 
   Future<void> _submit() async {
+    final l10n = AppLocalizations.of(context);
     final raw = _ctrl.text.trim();
     if (raw.isEmpty) {
-      setState(() => _error = '请输入激活码（以 AIX- 开头）');
+      setState(() => _error = l10n.s.proActivateEmptyErr);
       return;
     }
     setState(() {
@@ -316,7 +349,7 @@ class _ProActivationDialogState extends ConsumerState<_ProActivationDialog> {
     if (verified == null) {
       setState(() {
         _verifying = false;
-        _error = '激活码无效、已过期或格式不正确，请核对后重试';
+        _error = l10n.s.proActivateInvalidErr;
       });
       return;
     }
@@ -325,122 +358,342 @@ class _ProActivationDialogState extends ConsumerState<_ProActivationDialog> {
     if (messenger != null) {
       showQuickFeedbackSnackBar(
         messenger,
-        message: '已激活 ${verified.tierDisplayName}（编号 ${verified.id}）',
+        message: l10n.s.proActivatedSnack(
+          verified.localizedTierDisplayName(l10n),
+          verified.id,
+        ),
       );
+    }
+  }
+
+  Future<void> _pasteFromClipboard() async {
+    final data = await Clipboard.getData(Clipboard.kTextPlain);
+    final text = data?.text?.trim() ?? '';
+    if (!mounted || text.isEmpty) return;
+    _ctrl.text = text;
+    _ctrl.selection = TextSelection.collapsed(offset: text.length);
+    if (_error != null) {
+      setState(() => _error = null);
     }
   }
 
   @override
   Widget build(BuildContext context) {
-    final existing = ref.watch(appPreferencesProvider).verifiedProLicense;
+    final l10n = AppLocalizations.of(context);
+    final s = l10n.s;
+    final theme = Theme.of(context);
+    final colorScheme = theme.colorScheme;
+    final tokens = AppThemeTokens.of(context);
+    final prefs = ref.watch(appPreferencesProvider);
+    final existing = prefs.verifiedProLicense;
+    final clockTampered = prefs.proLicenseClockTampered;
+    final expireDate = existing?.formattedExpireDate();
+    final remainingDays = existing?.remainingDaysAt(DateTime.now());
+
     return AlertDialog(
-      title: const Text('激活 AIxPlayer Pro'),
-      content: Column(
-        mainAxisSize: MainAxisSize.min,
-        crossAxisAlignment: CrossAxisAlignment.start,
+      insetPadding: const EdgeInsets.symmetric(horizontal: 20, vertical: 24),
+      titlePadding: const EdgeInsets.fromLTRB(22, 22, 22, 8),
+      contentPadding: const EdgeInsets.fromLTRB(22, 8, 22, 12),
+      actionsPadding: const EdgeInsets.fromLTRB(16, 4, 20, 16),
+      title: Row(
         children: [
-          if (existing != null)
-            Padding(
-              padding: const EdgeInsets.only(bottom: 10),
-              child: Text(
-                '当前已激活：${existing.tierDisplayName}（编号 ${existing.id}）',
+          Container(
+            padding: const EdgeInsets.all(7),
+            decoration: BoxDecoration(
+              color: Colors.amber.withValues(alpha: 0.18),
+              shape: BoxShape.circle,
+            ),
+            child: const Icon(
+              Icons.workspace_premium_rounded,
+              color: Colors.amber,
+              size: 20,
+            ),
+          ),
+          const SizedBox(width: 10),
+          Expanded(
+            child: Text(
+              s.proActivateDialogTitle,
+              style: const TextStyle(fontSize: 19, fontWeight: FontWeight.w700),
+            ),
+          ),
+        ],
+      ),
+      content: ConstrainedBox(
+        constraints: const BoxConstraints(maxWidth: 420),
+        child: SingleChildScrollView(
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              if (clockTampered)
+                Padding(
+                  padding: const EdgeInsets.only(bottom: 12),
+                  child: Container(
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 12,
+                      vertical: 9,
+                    ),
+                    decoration: BoxDecoration(
+                      color: Colors.redAccent.withValues(alpha: 0.14),
+                      borderRadius: BorderRadius.circular(12),
+                      border: Border.all(
+                        color: Colors.redAccent.withValues(alpha: 0.45),
+                        width: 0.8,
+                      ),
+                    ),
+                    child: Text(
+                      s.proClockRollbackWarning,
+                      style: const TextStyle(fontSize: 12, height: 1.45),
+                    ),
+                  ),
+                ),
+              if (existing != null)
+                Padding(
+                  padding: const EdgeInsets.only(bottom: 12),
+                  child: Container(
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 12,
+                      vertical: 9,
+                    ),
+                    decoration: BoxDecoration(
+                      color: colorScheme.primary.withValues(alpha: 0.12),
+                      borderRadius: BorderRadius.circular(12),
+                      border: Border.all(
+                        color: colorScheme.primary.withValues(alpha: 0.35),
+                        width: 0.8,
+                      ),
+                    ),
+                    child: Text(
+                      (expireDate != null && remainingDays != null)
+                          ? s.proActivatedStatusWithExpiry(
+                              existing.localizedTierDisplayName(l10n),
+                              existing.id,
+                              expireDate,
+                              remainingDays,
+                            )
+                          : s.proActivatedStatus(
+                              existing.localizedTierDisplayName(l10n),
+                              existing.id,
+                            ),
+                      style: TextStyle(
+                        fontSize: 12.5,
+                        height: 1.45,
+                        fontWeight: FontWeight.w600,
+                        color: colorScheme.primary,
+                      ),
+                    ),
+                  ),
+                ),
+              Text(
+                s.proActivateDesc,
                 style: TextStyle(
                   fontSize: 13,
-                  fontWeight: FontWeight.w600,
-                  color: Theme.of(context).colorScheme.primary,
+                  height: 1.45,
+                  color: tokens.mutedText,
                 ),
               ),
-            ),
-          const Text(
-            '粘贴以 AIX- 开头的离线激活码，无需联网即可验证解锁全部 Pro 功能。',
-            style: TextStyle(fontSize: 12.5),
-          ),
-          const SizedBox(height: 10),
-          Container(
-            padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
-            decoration: BoxDecoration(
-              color: Colors.amber.withValues(alpha: 0.12),
-              borderRadius: BorderRadius.circular(10),
-              border: Border.all(
-                color: Colors.amber.withValues(alpha: 0.35),
-                width: 0.8,
-              ),
-            ),
-            child: const Text(
-              '还没有激活码？推广期永久买断优惠 ¥4.9（原价 ¥24.9，活动 3 个月后结束），加入官方 QQ 群 $kCommunityQqGroup 联系群主即可获取。',
-              style: TextStyle(fontSize: 12, height: 1.4),
-            ),
-          ),
-          const SizedBox(height: 12),
-          TextField(
-            key: const Key('pro_license_input'),
-            controller: _ctrl,
-            minLines: 2,
-            maxLines: 4,
-            decoration: InputDecoration(
-              hintText: 'AIX-...',
-              errorText: _error,
-              border: const OutlineInputBorder(),
-            ),
-          ),
-          const SizedBox(height: 12),
-          SizedBox(
-            width: double.infinity,
-            child: OutlinedButton(
-              key: const Key('pro_activation_buy_button'),
-              style: OutlinedButton.styleFrom(
-                padding: const EdgeInsets.symmetric(
-                  horizontal: 14,
-                  vertical: 12,
+              const SizedBox(height: 12),
+              TextField(
+                key: const Key('pro_license_input'),
+                controller: _ctrl,
+                minLines: 2,
+                maxLines: 3,
+                style: const TextStyle(fontSize: 13.5, height: 1.4),
+                decoration: InputDecoration(
+                  hintText: 'AIX-...',
+                  errorText: _error,
+                  filled: true,
+                  fillColor: tokens.secondaryFill.withValues(alpha: 0.65),
+                  contentPadding: const EdgeInsets.fromLTRB(14, 12, 8, 12),
+                  border: OutlineInputBorder(
+                    borderRadius: BorderRadius.circular(12),
+                    borderSide: BorderSide(
+                      color: tokens.hairlineSeparator,
+                    ),
+                  ),
+                  enabledBorder: OutlineInputBorder(
+                    borderRadius: BorderRadius.circular(12),
+                    borderSide: BorderSide(
+                      color: tokens.hairlineSeparator,
+                    ),
+                  ),
+                  focusedBorder: OutlineInputBorder(
+                    borderRadius: BorderRadius.circular(12),
+                    borderSide: BorderSide(
+                      color: colorScheme.primary,
+                      width: 1.4,
+                    ),
+                  ),
+                  suffixIcon: IconButton(
+                    tooltip: s.proPasteKeyTooltip,
+                    onPressed: _verifying ? null : _pasteFromClipboard,
+                    icon: const Icon(Icons.content_paste_rounded, size: 18),
+                  ),
                 ),
+              ),
+              const SizedBox(height: 14),
+              Material(
+                color: Colors.amber.withValues(alpha: 0.10),
                 shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(12),
+                  borderRadius: BorderRadius.circular(14),
+                  side: BorderSide(
+                    color: Colors.amber.withValues(alpha: 0.38),
+                    width: 0.9,
+                  ),
                 ),
-                side: BorderSide(
-                  color: Theme.of(context)
-                      .colorScheme
-                      .primary
-                      .withValues(alpha: 0.45),
+                clipBehavior: Clip.antiAlias,
+                child: InkWell(
+                  key: const Key('pro_activation_buy_button'),
+                  onTap: () {
+                    final navigator = Navigator.of(context);
+                    navigator.pop();
+                    navigator.push(
+                      MaterialPageRoute<void>(
+                        builder: (_) => const ProPurchasePage(),
+                      ),
+                    );
+                  },
+                  child: Padding(
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 14,
+                      vertical: 12,
+                    ),
+                    child: Row(
+                      children: [
+                        const Icon(
+                          Icons.storefront_outlined,
+                          size: 20,
+                          color: Colors.amber,
+                        ),
+                        const SizedBox(width: 10),
+                        Expanded(
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text(
+                                s.proActivateBuyCardTitle,
+                                style: const TextStyle(
+                                  fontSize: 13.5,
+                                  fontWeight: FontWeight.w700,
+                                ),
+                              ),
+                              const SizedBox(height: 2),
+                              Text(
+                                l10n.isChinese
+                                    ? s.proActivateBuyCardSubZh
+                                    : s.proActivateBuyCardSubIntl,
+                                style: TextStyle(
+                                  fontSize: 11.5,
+                                  height: 1.35,
+                                  color: tokens.mutedText,
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                        const SizedBox(width: 6),
+                        const Icon(
+                          Icons.chevron_right_rounded,
+                          size: 20,
+                          color: Colors.amber,
+                        ),
+                      ],
+                    ),
+                  ),
                 ),
-                backgroundColor: Theme.of(context)
-                    .colorScheme
-                    .primary
-                    .withValues(alpha: 0.08),
               ),
-              onPressed: () {
-                final navigator = Navigator.of(context);
-                navigator.pop();
-                navigator.push(
-                  MaterialPageRoute<void>(
-                    builder: (_) => const ProPurchasePage(),
-                  ),
-                );
-              },
-              child: const Row(
-                children: [
-                  Icon(
-                    Icons.workspace_premium_rounded,
-                    size: 18,
-                    color: Colors.amber,
-                  ),
-                  SizedBox(width: 8),
-                  Expanded(
-                    child: Text(
-                      '购买激活码 · 查看 Pro 权益与价格',
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      style: TextStyle(
-                        fontSize: 13,
+              if (!l10n.isChinese || hasStorePurchaseLink) ...[
+                const SizedBox(height: 10),
+                SizedBox(
+                  width: double.infinity,
+                  child: OutlinedButton.icon(
+                    key: const Key('pro_activation_open_mall_button'),
+                    style: OutlinedButton.styleFrom(
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 14,
+                        vertical: 11,
+                      ),
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(12),
+                      ),
+                      side: BorderSide(
+                        color: colorScheme.primary.withValues(alpha: 0.45),
+                      ),
+                    ),
+                    onPressed: () async {
+                      final url = l10n.isChinese
+                          ? kMallProductUrl.trim()
+                          : kGithubLicenseContactUrl;
+                      final opened = await openExternalUpdateUrl(url);
+                      if (opened || !context.mounted) return;
+                      await Clipboard.setData(ClipboardData(text: url));
+                      if (!context.mounted) return;
+                      showQuickFeedbackSnackBar(
+                        ScaffoldMessenger.of(context),
+                        message: l10n.isChinese
+                            ? s.proCopiedMallUrlGuide
+                            : s.proCopiedGithubGuide(kGithubLicenseContactUrl),
+                      );
+                    },
+                    icon: const Icon(Icons.open_in_new_rounded, size: 17),
+                    label: Text(
+                      l10n.isChinese ? s.proOpenMallBuyBtn : s.proOpenGithubBtn,
+                      style: const TextStyle(
+                        fontSize: 13.5,
                         fontWeight: FontWeight.w600,
                       ),
                     ),
                   ),
-                  Icon(Icons.chevron_right_rounded, size: 18),
-                ],
-              ),
-            ),
+                ),
+              ],
+              if (l10n.isChinese) ...[
+                const SizedBox(height: 10),
+                InkWell(
+                  borderRadius: BorderRadius.circular(8),
+                  onTap: () {
+                    Clipboard.setData(
+                      const ClipboardData(text: kCommunityQqGroup),
+                    );
+                    showQuickFeedbackSnackBar(
+                      ScaffoldMessenger.of(context),
+                      message: s.proCopiedQqGroup(kCommunityQqGroup),
+                    );
+                  },
+                  child: Padding(
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 4,
+                      vertical: 4,
+                    ),
+                    child: Row(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        Icon(
+                          Icons.forum_outlined,
+                          size: 13.5,
+                          color: tokens.mutedText,
+                        ),
+                        const SizedBox(width: 5),
+                        Flexible(
+                          child: Text(
+                            hasStorePurchaseLink
+                                ? s.proActivateSupportQqLine(kCommunityQqGroup)
+                                : s.proActivateSupportQqBuyLine(
+                                    kCommunityQqGroup,
+                                  ),
+                            style: TextStyle(
+                              fontSize: 11.5,
+                              color: tokens.mutedText,
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+              ],
+            ],
           ),
-        ],
+        ),
       ),
       actions: [
         if (existing != null)
@@ -455,11 +708,11 @@ class _ProActivationDialogState extends ConsumerState<_ProActivationDialog> {
                       Navigator.of(context).pop();
                     }
                   },
-            child: const Text('清除授权'),
+            child: Text(s.proClearLicenseBtn),
           ),
         TextButton(
           onPressed: _verifying ? null : () => Navigator.of(context).pop(),
-          child: const Text('取消'),
+          child: Text(s.commonCancel),
         ),
         FilledButton(
           key: const Key('pro_license_submit'),
@@ -470,7 +723,7 @@ class _ProActivationDialogState extends ConsumerState<_ProActivationDialog> {
                   height: 16,
                   child: CircularProgressIndicator(strokeWidth: 2),
                 )
-              : const Text('立即激活'),
+              : Text(s.proActivateNowBtn),
         ),
       ],
     );

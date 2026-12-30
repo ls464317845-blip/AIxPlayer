@@ -1,0 +1,3248 @@
+{
+  "@@locale": "ja",
+  "tabFeed": "フィード",
+  "tabLibrary": "ライブラリ",
+  "tabLocalLibrary": "ローカル",
+  "tabNetworkLibrary": "ネットワーク",
+  "tabBrowser": "ブラウザ",
+  "tabSettings": "設定",
+  "settingsTitle": "設定",
+  "sectionAppearanceLanguage": "外観と言語",
+  "themeTitle": "テーマ",
+  "languageTitle": "言語",
+  "followSystem": "システムに従う（推奨）",
+  "followSystemShort": "システム",
+  "followSystemSubtitle": "端末の言語に自動対応（主要 20 言語を精査済み）",
+  "searchLanguageHint": "言語・地域を検索…",
+  "languagePickerTitle": "言語を選択（主要 20 言語対応）",
+  "themeIosDark": "iOS ダーク",
+  "themeIosLight": "iOS ライト",
+  "themeObsidian": "シネマ黒金",
+  "themeAurora": "オーロラシアン",
+  "themeSakura": "さくらミスト",
+  "themeCatppuccin": "Catppuccin モカ",
+  "themeTokyoNight": "Tokyo Night",
+  "themeNordFrost": "Nord フロスト",
+  "themeRosePineDawn": "Rosé Pine 夜明け",
+  "themeEverforest": "Everforest",
+  "sectionPlaybackStorage": "削除ポリシーとキャッシュ",
+  "deleteMoveToTrashTitle": ".swipe_trash へ移動（誤削除防止）",
+  "deleteMoveToTrashSubtitle": "後でゴミ箱から復元または一括削除できます",
+  "deletePermanentTitle": "確認後に完全削除",
+  "deletePermanentSubtitle": "端末や NAS から直接削除します（復元不可）",
+  "thumbnailCacheTitle": "サムネイルキャッシュ",
+  "thumbnailCacheSubtitle": ".nomedia で隔離 · 上限 {cap} · 使用中 {size} MB",
+  "@thumbnailCacheSubtitle": {
+    "placeholders": {
+      "cap": {
+        "type": "String"
+      },
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "clearCacheButton": "消去",
+  "cacheClearedSnack": "サムネイルキャッシュを消去しました",
+  "sectionPrivacy": "プライバシーとセキュリティ",
+  "privacyCurtainTitle": "バックグラウンドでぼかして停止",
+  "privacyCurtainSubtitle": "アプリを離れた瞬間に画面をぼかします",
+  "secureScreenTitle": "スクショ防止と履歴プレビュー非表示",
+  "secureScreenSubtitle": "Android のタスク一覧で画面を隠します",
+  "appLockTitle": "アプリロック（PIN）",
+  "appLockSubtitle": "起動時や復帰時にロック解除を要求します",
+  "biometricTitle": "生体認証（指紋・顔）を許可",
+  "sectionAiEngine": "AI 解析とモデル設定",
+  "aiSubtitle": "画像認識対応のマルチモーダルモデル（ローカル／API）で要約・タグ付け・意味検索を行います。",
+  "saveAndTestConnection": "保存して接続テスト",
+  "testingConnection": "テスト中…",
+  "favorite": "お気に入り",
+  "favorited": "お気に入り済み",
+  "notInterested": "興味なし",
+  "undoNotInterested": "興味なしを解除",
+  "markedNotInterestedSnack": "興味なしに設定しました",
+  "undoAction": "元に戻す",
+  "manageTags": "タグ管理",
+  "tagInputHint": "タグを入力（カンマ区切り）…",
+  "addTagButton": "追加",
+  "saveButton": "保存",
+  "existingTagsTitle": "既存のタグ",
+  "enterFullscreen": "全画面",
+  "exitFullscreen": "全画面を終了",
+  "exitClearScreen": "操作を表示",
+  "audioOnlyHeader": "音声モード · バックグラウンド再生中",
+  "switchToVideo": "映像に戻す",
+  "emptyFeedTitle": "動画がありません",
+  "emptyFeedSubtitle": "「ライブラリ」からローカルフォルダや NAS（SMB）を追加してください。",
+  "scanLocalNow": "端末の動画を読み込む",
+  "goToLibrary": "ライブラリを開く",
+  "viewsUnit": "回",
+  "libraryTitle": "ライブラリ",
+  "localLibraryTitle": "ローカル",
+  "networkLibraryTitle": "ネットワーク",
+  "allSources": "すべて",
+  "filterAll": "すべて",
+  "filterFavorites": "お気に入り",
+  "filterDisliked": "興味なし",
+  "filterTrash": "ゴミ箱",
+  "searchLibraryHint": "タイトル・タグを検索…",
+  "tagMatchAny": "いずれか",
+  "tagMatchAll": "すべて一致",
+  "clearTagFilter": "タグ絞り込み解除",
+  "batchSelect": "複数選択",
+  "exitBatchSelect": "完了",
+  "selectAll": "すべて選択",
+  "deselectAll": "選択解除",
+  "restoreInterested": "復元",
+  "deleteSelected": "選択を削除",
+  "autoPlayNext": "連続再生",
+  "autoPlayNextHint": "終了後に次の動画を自動再生",
+  "cleanupToTrash": "ゴミ箱へ移動",
+  "tagFilterLabel": "タグ",
+  "commonCancel": "キャンセル",
+  "commonConfirm": "確認",
+  "commonSave": "保存",
+  "commonCopy": "コピー",
+  "commonClose": "閉じる",
+  "commonDelete": "削除",
+  "commonEdit": "編集",
+  "commonAdd": "追加",
+  "commonRetry": "再試行",
+  "commonDone": "完了",
+  "commonReset": "リセット",
+  "commonClear": "消去",
+  "commonBack": "戻る",
+  "commonGotIt": "OK",
+  "commonUnknown": "不明",
+  "commonEnabled": "オン",
+  "commonDisabled": "オフ",
+  "commonLoading": "読み込み中…",
+  "commonRefresh": "更新",
+  "commonSearch": "検索",
+  "commonMore": "その他",
+  "commonOk": "OK",
+  "commonYes": "はい",
+  "commonNo": "いいえ",
+  "commonNever": "しない",
+  "commonSeconds": "{count} 秒",
+  "@commonSeconds": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "proBadge": "PRO",
+  "proTitle": "AIxPlayer Pro",
+  "proLifetimeMember": "AIxPlayer Pro 買い切り版",
+  "proHeroSubtitle": "買い切り · オフライン認証 · 今後の機能も追加費用なし",
+  "proActivatedStatus": "有効化済み：{tier}（ID：{id}）",
+  "@proActivatedStatus": {
+    "placeholders": {
+      "tier": {
+        "type": "String"
+      },
+      "id": {
+        "type": "String"
+      }
+    }
+  },
+  "proPromoBanner": "キャンペーン価格 ¥4.9（通常 ¥24.9）。3 か月後に終了します。永久利用可。",
+  "proBenefitsTitle": "Pro 限定特典",
+  "proBenefitVaultTitle": "フォルダの非表示ロック",
+  "proBenefitVaultSub": ".nomedia で端末の写真アプリから隠し、AIxPlayer 内のみで表示します",
+  "proBenefitAiTitle": "AI タグ付け＆検索スイート",
+  "proBenefitAiSub": "フレーム自動タグ付け、自然言語検索、AI おすすめ、分類テンプレート生成",
+  "proBenefitThemesTitle": "厳選 10 テーマ＆カスタムアイコン",
+  "proBenefitThemesSub": "Catppuccin、Tokyo Night、Nord、Rosé Pine などと独自のお気に入りアイコン",
+  "proBenefitDownloadsTitle": "無制限・高速ダウンロード",
+  "proBenefitDownloadsSub": "1 日 3 回の制限を解除し、並列ダウンロードとレジュームに対応",
+  "proBenefitStatsTitle": "詳細レポート＆容量整理",
+  "proBenefitStatsSub": "重複動画の指紋検出、未視聴の大容量ファイル整理、日・週・月・年別レポート",
+  "proBenefitPriorityTitle": "優先リクエスト＆先行テスト",
+  "proBenefitPrioritySub": "要望の優先検討と新バージョンの先行体験",
+  "proPromoSectionTitle": "期間限定キャンペーン",
+  "proPromoSectionSub": "3 か月後に終了します。購入済みライセンスは永久に有効です。",
+  "proPromoTag": "特価",
+  "proPromoPermanentNote": "買い切り · 3 か月後は通常価格 ¥24.9",
+  "proPromoOriginalPrice": "通常 ¥24.9",
+  "proHowToBuyTitle": "ライセンスキーの入手方法",
+  "proHowToBuyStepsZh": "1. 下の公式 QQ グループ番号をコピーして参加\n2. 管理者に連絡してキー（AIX-...）を入手\n3. アプリに貼り付けてオフラインで有効化",
+  "proOfficialQqGroup": "公式 QQ グループ：{group}",
+  "@proOfficialQqGroup": {
+    "placeholders": {
+      "group": {
+        "type": "String"
+      }
+    }
+  },
+  "proCopiedQqGroup": "QQ グループ番号をコピーしました：{group}",
+  "@proCopiedQqGroup": {
+    "placeholders": {
+      "group": {
+        "type": "String"
+      }
+    }
+  },
+  "proCopiedQqGroupGuide": "QQ グループ {group} をコピーしました。QQ で検索して参加してください。",
+  "@proCopiedQqGroupGuide": {
+    "placeholders": {
+      "group": {
+        "type": "String"
+      }
+    }
+  },
+  "proCopyQqBuyBtn": "QQ グループ番号をコピー",
+  "proHowToBuyStepsIntl": "1. 下の公式 GitHub リポジトリをコピーまたは開く\n2. Issue から作者に連絡し、Pro ライセンスキー（AIX-...）を依頼\n3. アプリに貼り付けてオフラインで全機能を有効化",
+  "proOfficialGithubLabel": "GitHub：{url}",
+  "@proOfficialGithubLabel": {
+    "placeholders": {
+      "url": {
+        "type": "String"
+      }
+    }
+  },
+  "proCopiedGithubGuide": "GitHub URL をコピーしました：{url}",
+  "@proCopiedGithubGuide": {
+    "placeholders": {
+      "url": {
+        "type": "String"
+      }
+    }
+  },
+  "proCopyGithubBtn": "GitHub URL をコピーして連絡",
+  "proEnterExistingKeyBtn": "キーをお持ちの方・今すぐ有効化",
+  "proFeatureDialogTitle": "{feature}（Pro 機能）",
+  "@proFeatureDialogTitle": {
+    "placeholders": {
+      "feature": {
+        "type": "String"
+      }
+    }
+  },
+  "proFeatureDialogDefaultDesc": "「{feature}」は Pro 限定機能です。基本再生、手動タグ、.nfo 解析、基本テーマ、1 日 3 回のダウンロードは引き続き無料で使えます。",
+  "@proFeatureDialogDefaultDesc": {
+    "placeholders": {
+      "feature": {
+        "type": "String"
+      }
+    }
+  },
+  "proFeatureDialogPromo": "期間限定買い切り特価：\n· 特価 ¥4.9（通常 ¥24.9）\n· 3 か月後に通常価格へ戻ります",
+  "proFeatureDialogContactZh": "キーの取得先：\nQQ グループ：{group}",
+  "@proFeatureDialogContactZh": {
+    "placeholders": {
+      "group": {
+        "type": "String"
+      }
+    }
+  },
+  "proFeatureDialogContactIntl": "ライセンスキーの取得はこちら（GitHub）：\n{url}",
+  "@proFeatureDialogContactIntl": {
+    "placeholders": {
+      "url": {
+        "type": "String"
+      }
+    }
+  },
+  "proEnterCodeBtn": "キーを入力",
+  "proBuyCodeBtn": "Pro を入手",
+  "proActivateDialogTitle": "AIxPlayer Pro を有効化",
+  "proActivateDesc": "AIX- で始まるオフラインライセンスキーを貼り付けて、全機能を有効化します。",
+  "proActivateEmptyErr": "AIX- で始まるライセンスキーを入力してください",
+  "proActivateInvalidErr": "キーが無効、期限切れ、または形式が正しくありません",
+  "proActivatedSnack": "{tier} を有効化しました（ID：{id}）",
+  "@proActivatedSnack": {
+    "placeholders": {
+      "tier": {
+        "type": "String"
+      },
+      "id": {
+        "type": "String"
+      }
+    }
+  },
+  "proActivatePromoHintZh": "キーをお持ちでないですか？キャンペーン特価 ¥4.9（通常 ¥24.9・3 か月後終了）。公式 QQ グループ {group} へご参加ください。",
+  "@proActivatePromoHintZh": {
+    "placeholders": {
+      "group": {
+        "type": "String"
+      }
+    }
+  },
+  "proActivatePromoHintIntl": "キーをお持ちでないですか？GitHub（{url}）から作者に連絡して永久 Pro キーを取得できます。",
+  "@proActivatePromoHintIntl": {
+    "placeholders": {
+      "url": {
+        "type": "String"
+      }
+    }
+  },
+  "proActivateBuyRowBtn": "キーを購入 · Pro の特典と価格を見る",
+  "proClearLicenseBtn": "認証を解除",
+  "proActivateNowBtn": "有効化",
+  "proTierFounder50": "創設メンバー",
+  "proTierEarly100": "アーリーバード創設",
+  "proTierEarly300": "アーリーバード永久",
+  "proTierEarly500": "先行アクセス永久",
+  "proTierDefault": "Pro 永久版",
+  "speedQualityLatencyOnly": "遅延測定のみ完了",
+  "speedQualityUltra": "超高速（4K も快適）",
+  "speedQualitySmooth": "快適（1080p／4K 対応）",
+  "speedQualityGood": "良好（1080p 快適）",
+  "speedQualitySlow": "低速（高ビットレートは遅延の可能性）",
+  "cacheStrategyInstant": "すぐキャッシュ",
+  "cacheStrategyBalanced": "バランス",
+  "cacheStrategyDeepWatch": "しっかり視聴後（標準）",
+  "cacheStrategyDisabled": "キャッシュしない",
+  "cacheStrategyInstantDesc": "再生開始と同時に全体を保存します（高速 Wi-Fi 向け）",
+  "cacheStrategyBalancedDesc": "5 秒以上または 30% 以上視聴で保存し、誤スワイプを防ぎます",
+  "cacheStrategyDeepWatchDesc": "15 秒以上または 60% 以上視聴で保存し、容量を節約します",
+  "cacheStrategyDisabledDesc": "ストリーミング再生のみ行い、端末に保存しません",
+  "cacheRetention1Day": "1 日",
+  "cacheRetention3Days": "3 日",
+  "cacheRetention7Days": "7 日（標準）",
+  "cacheRetention30Days": "30 日",
+  "cacheRetentionForever": "永久保存",
+  "cacheMaxSize2GbDefault": "2 GB（標準）",
+  "cacheTriggerAuto": "自動キャッシュ",
+  "cacheTriggerManual": "手動キャッシュ",
+  "cachePausedDownload": "一時停止中",
+  "cacheCanceledDownload": "キャンセル済み",
+  "aiModeStrict": "既存タグのみ（厳格）",
+  "aiModePreferExisting": "既存優先＋少量追加",
+  "aiModeFree": "自由生成",
+  "aiModeStrictDesc": "選択した分類の既存タグのみを使用します。該当なし時は付けません。",
+  "aiModePreferExistingDesc": "既存タグを優先し、不足時のみ 1〜2 個追加します。",
+  "aiModeFreeDesc": "映像とタイトルから AI が自由にタグを生成します。",
+  "portraitAutoClear1s": "1 秒",
+  "portraitAutoClear3s": "3 秒（標準）",
+  "portraitAutoClear5s": "5 秒",
+  "portraitAutoClear10s": "10 秒",
+  "portraitAutoClearNever": "常に表示",
+  "favIconHeart": "ハート",
+  "favIconStar": "スター",
+  "favIconBookmark": "ブックマーク",
+  "favIconDiamond": "ダイヤ",
+  "favIconSparkle": "スパークル",
+  "favIconCustom": "カスタム",
+  "favIconHidden": "非表示",
+  "edgeSpeedTiered": "段階バー（推奨）",
+  "edgeSpeedCapsule": "カプセルバー",
+  "edgeSpeedTieredDesc": "2x／1.5x／1.25x／1x／0.75x を大きく表示し、直感的に選べます",
+  "edgeSpeedCapsuleDesc": "半透明の細いバーで画面を遮りにくく、1 秒後に自動で消えます",
+  "edgeActionVariableSpeed": "多段階倍速バー",
+  "edgeActionFixed2xLock": "固定 2 倍速（下スワイプでロック）",
+  "edgeActionMenu": "再生メニューを開く",
+  "edgeActionDeleteSlide": "動画を削除（スライド確認）",
+  "edgeActionFixed2xLockShort": "固定 2x",
+  "edgeActionMenuShort": "メニュー",
+  "edgeActionDeleteSlideShort": "スライド削除",
+  "edgeActionVariableSpeedDesc": "長押しで 5 段階バーを表示し、上下に滑らせて離すと反映します",
+  "edgeActionFixed2xLockDesc": "長押しで一時 2x、下の鍵アイコンまで滑らせてロックします",
+  "edgeActionMenuDesc": "左右どちらも再生オプションメニューを開きます",
+  "edgeActionDeleteSlideDesc": "親指の横に削除アイコンを表示し、滑らせて離すと削除します",
+  "videoFitContain": "全体表示",
+  "videoFitCover": "画面に合わせる",
+  "videoFitFill": "引き伸ばす",
+  "libBrowseFolder": "フォルダ階層",
+  "libBrowseGrid2": "2 列グリッド",
+  "libBrowseGrid3": "3 列グリッド",
+  "libBrowseList": "リスト",
+  "feedSourceAll": "すべての動画",
+  "feedSourceLocalOnly": "ローカルのみ",
+  "feedSourceNetworkOnly": "ネットワークのみ",
+  "feedSourceCustom": "カスタム",
+  "feedSourceAllDesc": "ローカルとネットワークの全動画をまとめて表示",
+  "feedSourceLocalOnlyDesc": "端末とローカルフォルダの動画のみ表示",
+  "feedSourceNetworkOnlyDesc": "SMB／WebDAV／NFS／購読ソースのみ表示",
+  "feedSourceCustomDesc": "選択したソースとフォルダのみ表示",
+  "netThumbAlways": "常に自動取得",
+  "netThumbCachedOnly": "必要時のみ（推奨）",
+  "netThumbDisabled": "オフ",
+  "netThumbAlwaysDesc": "一覧表示中と再生中に自動でサムネイルを取得します",
+  "netThumbCachedOnlyDesc": "一覧では通信せず、保存済みまたは 3 秒再生後に取得します",
+  "netThumbDisabledDesc": "ネットワーク動画のサムネイルを取得しません",
+  "thumbCacheCap1GbDefault": "1 GB（標準）",
+  "iosDestAsk": "毎回確認する",
+  "iosDestAskDesc": "ダウンロードのたびに保存先を選びます",
+  "iosDestPhotos": "写真アプリ",
+  "iosDestPhotosDesc": "iPhone の「写真」アプリに直接保存します",
+  "iosDestFiles": "ファイル · AIxPlayer",
+  "iosDestFilesDesc": "アプリのフォルダに保存します（写真には追加しません）",
+  "iosDestPrivate": "AIxPlayer 内のみ",
+  "iosDestPrivateDesc": "アプリ専用領域に保存します（アンインストールで削除）",
+  "iosDestDialogTitle": "保存先を選択",
+  "iosDestRemember": "この選択を記憶",
+  "dupReasonFingerprint": "サイズと先頭・末尾の指紋が完全一致",
+  "dupReasonNameSize": "ファイル名とサイズが完全一致",
+  "dupReasonSimilarTitle": "タイトルが類似（画質違いやコピーの可能性）",
+  "updateErrRateLimited": "GitHub へのアクセス制限中です。しばらくして再試行してください",
+  "updateErrHttp": "確認失敗（HTTP {code}）",
+  "@updateErrHttp": {
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "updateErrNoVersion": "最新バージョンを取得できませんでした",
+  "updateErrTimeout": "接続がタイムアウトしました（GitHub に接続できない可能性）",
+  "updateErrParse": "バージョン情報の解析に失敗しました",
+  "updateErrNetwork": "通信エラー（GitHub に接続できない可能性）",
+  "updateUnknownVersion": "不明なバージョン",
+  "updateDlUnsupported": "この環境ではアプリ内 APK 更新に対応していません",
+  "updateDlUnsupportedWeb": "Web 版ではアプリ内 APK 更新に対応していません",
+  "updateDlFailedHttp": "ダウンロード失敗（HTTP {code}）",
+  "@updateDlFailedHttp": {
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "updateDlEmptyFile": "ダウンロードされたファイルが空です",
+  "updateDlCanceled": "ダウンロードをキャンセルしました",
+  "privacyBiometricReason": "認証して AIxPlayer のロックを解除",
+  "privacyLockTitle": "AIxPlayer はロック中",
+  "privacyLockSubtitle": "PIN または生体認証でロックを解除してください",
+  "privacyPinHint": "PIN を入力",
+  "privacyPinWrong": "PIN が正しくありません",
+  "privacyUnlockBtn": "解除",
+  "privacyBiometricBtn": "生体認証で解除",
+  "privacyVaultUnavailableWeb": "Web プレビューではフォルダ非表示に対応していません",
+  "defaultLocalSourceName": "端末ライブラリ（標準）",
+  "defaultBrowserDownloadTag": "ブラウザ保存",
+  "folderHideInvalidPath": "無効なフォルダパスです",
+  "folderHideWebUnsupported": "Web プレビューでは写真アプリの表示設定を変更できません",
+  "folderHideSimulated": "非表示として記録しました（非モバイル模擬）",
+  "folderUnhideDone": "非表示を解除しました",
+  "folderHideCleared": "非表示状態を解除しました",
+  "folderHideNoNativeResult": "ネイティブ処理から結果が返りませんでした",
+  "folderHideIosHint": "iOS では .nomedia 非表示に対応していません。設定でアプリロック（Face ID）を有効にしてください。",
+  "folderHideRecorded": "非表示フォルダを記録しました",
+  "folderUnhideRecorded": "非表示フォルダの記録を解除しました",
+  "folderHideFailed": "フォルダの表示状態を変更できませんでした",
+  "llmTestConnected": "接続成功（HTTP {code}）",
+  "@llmTestConnected": {
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "llmTestBadStatus": "異常なステータスコード：HTTP {code}",
+  "@llmTestBadStatus": {
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "llmTestFailed": "接続失敗：{error}",
+  "@llmTestFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "errNetworkOpenStream": "ネットワーク動画ストリームを開けません",
+  "errNetworkEmptyStream": "空の動画ストリームです",
+  "errSmbConnectFailed": "SMB 接続失敗：{detail}",
+  "@errSmbConnectFailed": {
+    "placeholders": {
+      "detail": {
+        "type": "String"
+      }
+    }
+  },
+  "errSmbAuthFailed": "SMB 認証に失敗しました。ユーザー名とパスワードを確認してください",
+  "errSmbShareNotFound": "指定された SMB 共有が見つかりません",
+  "errWebdavConnectFailed": "WebDAV 接続失敗：{detail}",
+  "@errWebdavConnectFailed": {
+    "placeholders": {
+      "detail": {
+        "type": "String"
+      }
+    }
+  },
+  "errWebdavAuthFailed": "WebDAV 認証に失敗しました。認証情報を確認してください",
+  "errWebdavNotFound": "WebDAV パスが見つかりません（HTTP 404）",
+  "errNfsConnectFailed": "NFS 接続失敗：{detail}",
+  "@errNfsConnectFailed": {
+    "placeholders": {
+      "detail": {
+        "type": "String"
+      }
+    }
+  },
+  "errNfsMountFailed": "NFS マウント失敗。エクスポートパスと権限を確認してください",
+  "errSourceTimeout": "接続タイムアウト。通信環境とアドレスを確認してください",
+  "errGenericFailed": "操作失敗：{detail}",
+  "@errGenericFailed": {
+    "placeholders": {
+      "detail": {
+        "type": "String"
+      }
+    }
+  },
+  "brwSiteBingSearch": "Bing 検索",
+  "brwSiteBilibili": "ビリビリ",
+  "brwBookmarkRemoved": "ブックマークを削除しました",
+  "brwBookmarkAdded": "ブックマークに追加しました",
+  "brwBookmarkAddedToFolder": "「{folder}」に追加しました",
+  "@brwBookmarkAddedToFolder": {
+    "placeholders": {
+      "folder": {
+        "type": "String"
+      }
+    }
+  },
+  "brwSniffedTag": "検出動画",
+  "brwSniffedSourceName": "ブラウザ検出動画",
+  "brwSavedToNetworkLib": "「ライブラリ → ネットワーク」に保存しました",
+  "brwDailyLimitTitle": "本日のダウンロード上限に達しました",
+  "brwDailyLimitBody": "無料版は 1 日 {limit} 回まで保存できます（本日 {usedToday}/{limit} 回使用・0:00 リセット）。オンライン再生やライブラリ追加は無制限です。Pro で無制限に解除できます。",
+  "@brwDailyLimitBody": {
+    "placeholders": {
+      "limit": {
+        "type": "String"
+      },
+      "usedToday": {
+        "type": "String"
+      }
+    }
+  },
+  "brwViewProBenefits": "Pro の特典を見る",
+  "brwDownloadStartedTo": "{target} へダウンロード開始…",
+  "@brwDownloadStartedTo": {
+    "placeholders": {
+      "target": {
+        "type": "String"
+      }
+    }
+  },
+  "brwViewProgress": "進捗を見る",
+  "brwDownloadedTo": "{target} に保存しました",
+  "@brwDownloadedTo": {
+    "placeholders": {
+      "target": {
+        "type": "String"
+      }
+    }
+  },
+  "brwPlayNow": "再生",
+  "brwDownloadInterrupted": "ダウンロード中断（タスク画面から再開可）：{error}",
+  "@brwDownloadInterrupted": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "brwExportBookmarksDialogTitle": "Chrome 形式でブックマークを書き出し",
+  "brwBookmarksExported": "書き出しました（Chrome／Edge に読み込み可）",
+  "brwBookmarksCopiedHtml": "Chrome ブックマーク HTML をコピーしました",
+  "brwImportBookmarksDialogTitle": "Chrome／Edge ブックマーク HTML を読み込み",
+  "brwImportNoValidBookmarks": "有効なブックマークが見つかりませんでした",
+  "brwBookmarksImportedCount": "{count} 件のブックマークを読み込みました",
+  "@brwBookmarksImportedCount": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "brwBookmarksSheetTitle": "ブックマーク（{count}）",
+  "@brwBookmarksSheetTitle": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "brwImportBtn": "読込",
+  "brwExportChromeBtn": "書出",
+  "brwAllCount": "すべて（{count}）",
+  "@brwAllCount": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "brwUngrouped": "未分類",
+  "brwBookmarksEmpty": "ブックマークはありません。アドレスバーの星アイコンから追加できます",
+  "brwBookmarkFolderEmpty": "このフォルダにブックマークはありません",
+  "brwMoveFolderTooltip": "フォルダ移動",
+  "brwHistorySheetTitle": "閲覧履歴（{count}）",
+  "@brwHistorySheetTitle": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "brwClearAll": "すべて消去",
+  "brwHistoryEmpty": "閲覧履歴はありません",
+  "brwErudaExecFailed": "[AIxPlayer] Eruda 実行エラー：{error}",
+  "@brwErudaExecFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "brwOpenPageFirstForScript": "先に Web ページを開いてから実行してください",
+  "brwScriptRanOnPage": "「{name}」を実行しました",
+  "@brwScriptRanOnPage": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "brwHome": "ホーム",
+  "brwHomeSearchHint": "検索または URL を入力",
+  "brwGoTooltip": "移動",
+  "brwFrequentSites": "よく使うサイト",
+  "brwMyBookmarks": "ブックマーク",
+  "brwManageExport": "管理・書出",
+  "brwNavBack": "戻る",
+  "brwNavForward": "進む",
+  "brwStopLoading": "停止",
+  "brwMenuTooltip": "メニュー",
+  "brwMenuBookmarks": "ブックマーク",
+  "brwMenuHistory": "履歴",
+  "brwMenuDownloads": "ダウンロード",
+  "brwMenuUserscripts": "スクリプト",
+  "brwAdblockOn": "広告ブロック：オン",
+  "brwAdblockOff": "広告ブロック：オフ",
+  "brwAddBookmark": "ブックマーク追加",
+  "brwReloadPage": "再読み込み",
+  "brwBackToHome": "ホームへ",
+  "brwAddressBarHint": "URL または検索語を入力",
+  "brwUnbookmarkTooltip": "ブックマーク解除",
+  "brwBookmarkTooltip": "ブックマーク追加",
+  "brwDownloadingBannerPct": "ダウンロード中（{count}）：{title} · {pct}%",
+  "@brwDownloadingBannerPct": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      },
+      "title": {
+        "type": "String"
+      },
+      "pct": {
+        "type": "String"
+      }
+    }
+  },
+  "brwDownloadingBannerSize": "ダウンロード中（{count}）：{title} · {size}",
+  "@brwDownloadingBannerSize": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      },
+      "title": {
+        "type": "String"
+      },
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "brwView": "表示",
+  "brwPageLoadFailed": "読み込み失敗：{desc}（{type}）",
+  "@brwPageLoadFailed": {
+    "placeholders": {
+      "desc": {
+        "type": "String"
+      },
+      "type": {
+        "type": "String"
+      }
+    }
+  },
+  "brwReturnHome": "ホームに戻る",
+  "brwFoundVideosCount": "{count} 件の動画を発見",
+  "@brwFoundVideosCount": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "brwSniffedVideosCount": "{count} 件の動画を検出",
+  "@brwSniffedVideosCount": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "brwProbingDurationSize": "時間とサイズを取得中…",
+  "brwNoSniffedVideos": "ダウンロード可能な動画は検出されていません",
+  "brwRenameFileTooltip": "ファイル名変更",
+  "brwProbing": "取得中…",
+  "brwVariantHighest": "{label}（最高画質）",
+  "@brwVariantHighest": {
+    "placeholders": {
+      "label": {
+        "type": "String"
+      }
+    }
+  },
+  "brwPlay": "再生",
+  "brwDownload": "保存",
+  "brwCustomFileNameTitle": "ファイル名を変更",
+  "brwDownloadFileNameLabel": "ファイル名（拡張子なし）",
+  "brwSelectedFileEmpty": "選択したファイルが空です",
+  "brwScriptImported": "スクリプトを読み込みました：{name}",
+  "@brwScriptImported": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "brwImportFailed": "読み込み失敗：{error}",
+  "@brwImportFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "brwUserscriptSheetTitle": "ユーザースクリプト管理（{count}）",
+  "@brwUserscriptSheetTitle": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "brwErudaTitle": "Web デバッガ（Eruda）",
+  "brwErudaSubtitle": "CDN から必要時のみ読込（アプリ容量増加なし）",
+  "brwRun": "実行",
+  "brwPasteUserscriptLabel": "JS スクリプトを貼り付け（// ==UserScript== 対応）",
+  "brwImportFile": "ファイル読込",
+  "brwAddScript": "スクリプト追加",
+  "brwConsoleLogsTitle": "コンソールログ（{count}）",
+  "@brwConsoleLogsTitle": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "brwConsoleLogsEmpty": "ログはまだありません（console 出力とエラーがここに表示されます）",
+  "brwEditScriptTitle": "スクリプト編集",
+  "brwScriptNameLabel": "スクリプト名",
+  "brwScriptMatchesLabel": "一致ルール（カンマ区切り、例：*://*/*）",
+  "brwScriptCodeLabel": "JS コード",
+  "brwNameLabel": "名前",
+  "brwFolderInputLabel": "フォルダ（空欄で未分類、または新規名を入力）",
+  "brwMoveBookmarkFolderTitle": "ブックマークのフォルダ移動",
+  "brwFolderNameInputLabel": "フォルダ名（空欄で未分類）",
+  "brwOpenWindowTitle": "ウィンドウを開く",
+  "brwCloseWindowTooltip": "閉じる",
+  "feedModeSequential": "順番再生",
+  "feedModeListLoop": "リストループ",
+  "feedModeSingleLoop": "1 曲リピート",
+  "feedModeShuffleNoRepeat": "シャッフル",
+  "feedModeSmartRecommend": "AI おすすめ",
+  "feedModeUnwatchedRecommend": "未視聴優先",
+  "feedDefaultLocalSourceName": "端末ライブラリ（標準）",
+  "feedAiNotConfiguredTitle": "AI 未設定",
+  "feedAiNotConfiguredContent": "AI が設定されていません。先に設定画面で構成してください。",
+  "feedAiGoToSettingsBtn": "設定へ",
+  "feedIntroTitle": "操作のヒント",
+  "feedIntroContent": "· 画面を長押しすると「再生ソース」（ローカル／NAS フォルダ指定可）、倍速、詳細、明るさ、200% 音量ブーストを変更できます。\n· 長押し加速のまま下の鍵アイコンへ滑らせると倍速をロックできます。",
+  "feedIntroDontShowAgain": "今後表示しない",
+  "feedIntroConfirm": "OK",
+  "feedLocalCacheDeleted": "ローカルキャッシュを削除しました",
+  "feedLocalCacheStarted": "バックグラウンドでキャッシュを開始しました",
+  "feedAlreadyDownloadedPermanent": "この動画はすでに永久保存済みです",
+  "feedPromotingCacheToDownload": "キャッシュを永久保存へ変換中…",
+  "feedPromotedToDestination": "{dest} に保存しました",
+  "@feedPromotedToDestination": {
+    "placeholders": {
+      "dest": {
+        "type": "String"
+      }
+    }
+  },
+  "feedPromoteFailedRetry": "保存に失敗しました。再試行してください",
+  "feedPermanentDownloadStarted": "{dest} へ永久保存を開始しました",
+  "@feedPermanentDownloadStarted": {
+    "placeholders": {
+      "dest": {
+        "type": "String"
+      }
+    }
+  },
+  "feedResumedAtPosition": "{time} から再開しました",
+  "@feedResumedAtPosition": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "feedProSmartRecommendTitle": "AI おすすめフィード",
+  "feedProSmartRecommendDesc": "AI おすすめは Pro 限定機能です。順番・ループ・シャッフル再生は引き続き無料です。",
+  "feedProAiEnrichTitle": "AI 映像解析・自動タグ付け",
+  "feedProAiEnrichDesc": "マルチモーダル AI タグ付けは Pro 限定機能です。手動タグと .nfo 解析は引き続き無料です。",
+  "feedCastSystemHint": "端末設定の「ワイヤレスディスプレイ／画面ミラーリング」からキャストしてください",
+  "feedAiEnriching": "解析してタグを生成中…",
+  "feedAiEnrichSuccess": "{source}完了：{count} 件のタグを生成",
+  "@feedAiEnrichSuccess": {
+    "placeholders": {
+      "source": {
+        "type": "String"
+      },
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "feedAiEnrichFailed": "解析・取得失敗：{error}",
+  "@feedAiEnrichFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "feedDeletePermanentTitle": "完全に削除しますか？",
+  "feedDeletePermanentContent": "「{title}」を完全削除します。SMB 上の削除はゴミ箱を経由せず復元できません。",
+  "@feedDeletePermanentContent": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "feedDeletePermanentConfirmBtn": "完全削除",
+  "feedDeleteMissingCleaned": "ファイルが存在しないため記録を削除しました：{title}",
+  "@feedDeleteMissingCleaned": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "feedDeleteMissingOrNoPerm": "削除失敗：ファイルがないか権限がありません",
+  "feedDeletePermanentDone": "完全削除しました：{title}",
+  "@feedDeletePermanentDone": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "feedDeleteFailed": "削除失敗：{error}",
+  "@feedDeleteFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "feedTrashCanceled": "キャンセルしました。動画は移動されていません",
+  "feedTrashFailed": "ゴミ箱への移動に失敗：{error}",
+  "@feedTrashFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "feedMovedToTrash": "ゴミ箱に移動：{title}",
+  "@feedMovedToTrash": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "feedUndoTrashFailed": "元に戻せませんでした：{error}",
+  "@feedUndoTrashFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "feedUnfavoritedToast": "お気に入りを解除しました",
+  "feedNetworkSlowWithSpeed": "回線が低速です（約 {speed}）。長押しでキャッシュ推奨",
+  "@feedNetworkSlowWithSpeed": {
+    "placeholders": {
+      "speed": {
+        "type": "String"
+      }
+    }
+  },
+  "feedNetworkSlowGeneric": "回線が低速です。通信環境を切り替えるか長押しでキャッシュしてください",
+  "feedVideoLoadFailed": "動画を読み込めません",
+  "feedVideoLoadFailedDetail": "動画読込失敗：{error}",
+  "@feedVideoLoadFailedDetail": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "feedNetworkPlayFailed": "ネットワーク動画を再生できません。回線やサーバー状態を確認してください",
+  "feedReloadVideo": "再読み込み",
+  "feedUnlockScreenTooltip": "ロック解除",
+  "feedLockScreenTooltip": "画面ロック",
+  "feedSpeedLabel": "倍速",
+  "feedAiRecommendBadge": "AI 推奨 · {reason}",
+  "@feedAiRecommendBadge": {
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "feedNoPlayableVideo": "再生できる動画がありません",
+  "feedSourceSummaryAll": "すべての動画（ローカル＋ネットワーク）",
+  "feedSourceSummaryCustomEmpty": "カスタム（未選択）",
+  "feedSourceSummaryCustomSourcesFolders": "カスタム（{sources} ソース · {folders} フォルダ）",
+  "@feedSourceSummaryCustomSourcesFolders": {
+    "placeholders": {
+      "sources": {
+        "type": "String"
+      },
+      "folders": {
+        "type": "String"
+      }
+    }
+  },
+  "feedSourceSummaryCustomSelectedCount": "カスタム（{count} ソース選択）",
+  "@feedSourceSummaryCustomSelectedCount": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "feedSourceSummaryCustomNames": "カスタム：{names}",
+  "@feedSourceSummaryCustomNames": {
+    "placeholders": {
+      "names": {
+        "type": "String"
+      }
+    }
+  },
+  "feedSourceSummaryCustomNamesMore": "カスタム：{names} ほか {count} 件",
+  "@feedSourceSummaryCustomNamesMore": {
+    "placeholders": {
+      "names": {
+        "type": "String"
+      },
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "feedSourceListSeparator": "、",
+  "feedFolderRootName": "（ルート）",
+  "feedSourceSheetTitle": "フィードのソース",
+  "feedSourcePickHeader": "ソースとフォルダを選択（{selected}/{total}）",
+  "@feedSourcePickHeader": {
+    "placeholders": {
+      "selected": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "feedSourceDeselectAll": "全解除",
+  "feedSourceNoConfigured": "ソースがありません。「ライブラリ」で端末スキャンやネットワーク追加を行ってください。",
+  "feedSourceAllFoldersSubtitle": "{type} · すべてのフォルダ",
+  "@feedSourceAllFoldersSubtitle": {
+    "placeholders": {
+      "type": {
+        "type": "String"
+      }
+    }
+  },
+  "feedSourceLimitedFoldersSubtitle": "{type} · {count} フォルダを指定",
+  "@feedSourceLimitedFoldersSubtitle": {
+    "placeholders": {
+      "type": {
+        "type": "String"
+      },
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "feedSourceCollapseFoldersTooltip": "フォルダを折りたたむ",
+  "feedSourceExpandFoldersTooltip": "フォルダをツリー選択",
+  "feedSourceCollapseAll": "すべて閉じる",
+  "feedSourceExpandAll": "すべて開く",
+  "feedSourceRestoreAllFolders": "全フォルダに戻す",
+  "feedOptFavoriteTapToCancel": "タップで解除",
+  "feedOptNotFavorited": "未登録",
+  "feedOptAiEnrichTitle": "AI 解析／タグ取得",
+  "feedOptCachedDeleteTitle": "キャッシュ済み · 削除",
+  "feedOptCacheToLocalTitle": "端末にキャッシュ",
+  "feedOptCachedBadge": "保存済",
+  "feedOptTempCleanableBadge": "一時保存",
+  "feedOptDownloadedTitle": "写真アプリに保存済み",
+  "feedOptDownloadingTitle": "写真アプリに保存中…",
+  "feedOptPromoteCacheTitle": "キャッシュを永久保存へ",
+  "feedOptDownloadPermanentTitle": "写真アプリへ保存（永久）",
+  "feedOptDownloadedBadge": "保存済",
+  "feedOptDownloadingBadge": "保存中",
+  "feedOptQuickPromoteBadge": "即保存",
+  "feedOptExemptCleanBadge": "保護対象",
+  "feedOptVideoDetailsTitle": "動画の詳細",
+  "feedOptVideoDetailsTrailing": "コーデック／解像度／ビットレート",
+  "feedOptBrightnessTitle": "明るさ",
+  "feedOptResetDefault": "戻す",
+  "feedOptVolumeTitle": "音量",
+  "feedOptVolumeBoostBadge": "{percent}%（ブースト）",
+  "@feedOptVolumeBoostBadge": {
+    "placeholders": {
+      "percent": {
+        "type": "String"
+      }
+    }
+  },
+  "feedOptVolumeBoostLabel": "{percent}% ブースト",
+  "@feedOptVolumeBoostLabel": {
+    "placeholders": {
+      "percent": {
+        "type": "String"
+      }
+    }
+  },
+  "feedOptVideoFitTitle": "画面比率",
+  "feedOptVideoZoomTitle": "画面ズーム",
+  "feedOptPlaybackOrderTitle": "再生順",
+  "feedOptCastTitle": "キャスト",
+  "feedOptCastTrailing": "ワイヤレス表示設定",
+  "feedOptAudioOnlyTitle": "音声モード",
+  "feedOptAudioOnlyOnTrailing": "オン（タップで終了）",
+  "feedOptAudioOnlyOffTrailing": "画面オフ／バックグラウンド再生",
+  "feedOptClearScreenTitle": "クリア表示",
+  "feedOptRotateScreenTitle": "画面を回転",
+  "feedOptClearScreenOffTrailing": "ボタンと文字を隠す",
+  "feedDetailsSourceLocal": "ローカルライブラリ",
+  "feedDetailsSourceSmb": "SMB 共有",
+  "feedDetailsSourceWebdav": "WebDAV",
+  "feedDetailsSourceNfs": "NFS 共有",
+  "feedDetailsSourceRemoteFeed": "購読／検出ストリーム",
+  "feedDetailsSourceScript": "拡張ソース",
+  "feedDetailsVideoBitrate": "映像 {rate}",
+  "@feedDetailsVideoBitrate": {
+    "placeholders": {
+      "rate": {
+        "type": "String"
+      }
+    }
+  },
+  "feedDetailsAudioBitrate": "音声 {rate}",
+  "@feedDetailsAudioBitrate": {
+    "placeholders": {
+      "rate": {
+        "type": "String"
+      }
+    }
+  },
+  "feedDetailsFieldTitle": "タイトル",
+  "feedDetailsFieldContainer": "コンテナ",
+  "feedDetailsFieldVideoCodec": "映像コーデック",
+  "feedDetailsFieldAudioCodec": "音声コーデック",
+  "feedDetailsFieldResolution": "解像度",
+  "feedDetailsFieldFps": "フレームレート",
+  "feedDetailsFieldBitrate": "ビットレート",
+  "feedDetailsFieldDuration": "再生時間",
+  "feedDetailsFieldSize": "ファイルサイズ",
+  "feedDetailsFieldSource": "ソース",
+  "feedDetailsFieldPath": "パス／URL",
+  "feedSpeedPickerTitle": "再生速度",
+  "feedSpeedNormal1x": "1.0x 標準",
+  "feedZoomRestoredToast": "ズーム解除",
+  "feedZoomPercentToast": "ズーム {pct}%",
+  "@feedZoomPercentToast": {
+    "placeholders": {
+      "pct": {
+        "type": "String"
+      }
+    }
+  },
+  "feedSpeedRestored1xToast": "1 倍速に戻しました",
+  "feedSpeedLocked2xToast": "2 倍速にロックしました",
+  "feedSpeedSwitchedToast": "{speed} に切り替えました",
+  "@feedSpeedSwitchedToast": {
+    "placeholders": {
+      "speed": {
+        "type": "String"
+      }
+    }
+  },
+  "feedZoomResetButton": "戻す",
+  "feedDeleteReleaseConfirm": "離して削除",
+  "feedDeleteSlideInHint": "滑らせて削除",
+  "feedSpeedReleaseRestore1x": "離して 1 倍速へ",
+  "feedSpeedReleaseLock2x": "離して 2 倍速固定",
+  "feedSpeedSlideDownLock2x": "下へ滑らせて 2 倍速固定",
+  "feedSpeedSlideSelectHint": "上下に滑らせて選択 · 離して {speed}",
+  "@feedSpeedSlideSelectHint": {
+    "placeholders": {
+      "speed": {
+        "type": "String"
+      }
+    }
+  },
+  "setFavIconTitle": "お気に入りアイコン",
+  "setFavIconBuiltinSection": "内蔵アイコン",
+  "setFavIconCustomSection": "カスタムアイコン",
+  "setFavIconCustomFeatureName": "カスタムお気に入りアイコン",
+  "setFavIconCustomProDesc": "画像を読み込んでアイコンにする機能は Pro 限定です。内蔵アイコンは無料で使えます。",
+  "setFavIconWebUnsupported": "Web プレビューでは画像読込に対応していません",
+  "setFavIconPickerTitle": "カスタムアイコンを選択",
+  "setFavIconImportedSnack": "カスタムアイコンを適用しました",
+  "setFavIconImportRowTitle": "写真から読み込む（PNG／JPG）",
+  "setFavIconImportSelectedSub": "適用済み · タップで変更",
+  "setFavIconImportEmptySub": "背景透過 PNG がおすすめです",
+  "setFavIconClearRestore": "カスタムアイコンを解除して戻す",
+  "setFavIconDisplayModeSection": "表示モード",
+  "setFavIconHiddenSub": "再生画面では非表示にします（長押しメニューとダブルタップ通知で確認可）",
+  "setGestureTitle": "ジェスチャー設定",
+  "setGesturePortraitSection": "縦画面フィード",
+  "setGestureLandscapeSection": "横画面全画面",
+  "setGestureVerticalSection": "縦スワイプ調整（左／右 1/4）",
+  "setGestureLeftBrightnessTitle": "左側スワイプで明るさ調整",
+  "setGestureLeftBrightnessSub": "左 1/4 を上下に滑らせて明るさ調整（5%〜100%）",
+  "setGestureRightVolumeTitle": "右側スワイプで音量調整",
+  "setGestureRightVolumeSub": "右 1/4 を上下に滑らせて音量調整（0%〜200%）",
+  "setGestureEdgeSection": "端の長押し動作（クラシック · 左／右 1/4）",
+  "setGestureLeftEdgeTitle": "左端の長押し",
+  "setGestureLeftEdgeSheetTitle": "左端長押しの機能",
+  "setGestureRightEdgeTitle": "右端の長押し",
+  "setGestureRightEdgeSheetTitle": "右端長押しの機能",
+  "setGestureQuickBothVariable": "両端・多段階倍速",
+  "setGestureQuickBothFixed2x": "両端・固定 2x",
+  "setGestureSpeedBarSection": "端長押しの倍速バー表示",
+  "setGestureClassicTitle": "クラシック",
+  "setGestureClassicSub": "タップで再生/停止 · ダブルタップでお気に入り · 長押しでメニュー",
+  "setGestureDouyinTitle": "ショート動画モード",
+  "setGestureDouyinSub": "タップで UI 表示切替 · ダブルタップで再生/停止 · 長押しで倍速",
+  "setVideoFitTitle": "画面比率と表示サイズ",
+  "setVideoFitLandscapeSection": "横画面全画面（推奨：画面に合わせる）",
+  "setVideoFitPortraitSection": "縦画面フィード（推奨：全体表示）",
+  "setVideoFitContainTitle": "全体表示（元の比率）",
+  "setVideoFitContainSub": "映像をすべて表示します（黒帯が出る場合あり）",
+  "setVideoFitCoverTitle": "画面に合わせる（トリミング）",
+  "setVideoFitCoverSub": "比率を保って黒帯を消し、端をわずかに切り抜きます",
+  "setVideoFitFillTitle": "引き伸ばす（強制フィット）",
+  "setVideoFitFillSub": "切り抜かずに画面全体を埋めます（わずかに歪む場合あり）",
+  "setNetFeedTitle": "購読・WebDAV 設定",
+  "setNetFeedSavedSnack": "購読・WebDAV 設定を保存しました",
+  "setNetFeedIntro": "M3U／JSON 購読とストリームの共通ヘッダーと更新間隔を設定します。各ソースで個別に上書きできます。",
+  "setNetFeedUaLabel": "標準 User-Agent（任意）",
+  "setNetFeedRefererLabel": "標準 Referer（任意）",
+  "setNetFeedRefreshTitle": "自動更新間隔",
+  "setNetFeedRefreshSub": "{hours} 時間ごとに更新を確認",
+  "@setNetFeedRefreshSub": {
+    "placeholders": {
+      "hours": {
+        "type": "String"
+      }
+    }
+  },
+  "setNetFeedHoursUnit": "{hours} 時間",
+  "@setNetFeedHoursUnit": {
+    "placeholders": {
+      "hours": {
+        "type": "String"
+      }
+    }
+  },
+  "setNetFeedDaysUnit": "{days} 日",
+  "@setNetFeedDaysUnit": {
+    "placeholders": {
+      "days": {
+        "type": "String"
+      }
+    }
+  },
+  "setNetCacheTitle": "ネットワークキャッシュ",
+  "setNetCacheThumbClearedSnack": "サムネイルキャッシュを消去しました",
+  "setNetCacheClearedSnack": "ネットワーク動画キャッシュを消去しました",
+  "setNetCacheStrategySheetTitle": "キャッシュの実行条件",
+  "setNetCacheThumbPolicySheetTitle": "サムネイル取得ポリシー",
+  "setNetCacheRetentionSheetTitle": "キャッシュ保持期間",
+  "setNetCacheThumbCapSheetTitle": "サムネイル上限",
+  "setNetCacheRemoteFolderUpdatedSnack": "プレビューフォルダを更新しました（再スキャン後に反映）",
+  "setNetCacheMaxSizeSheetTitle": "キャッシュ容量上限",
+  "setNetCacheIosLocTitle": "iOS 保存先",
+  "setNetCacheStorageSection": "容量と消去",
+  "setNetCacheUsageTitle": "動画キャッシュ使用量",
+  "setNetCacheUsageSub": "使用中 {size}（{count} 件）· 上限 {cap}",
+  "@setNetCacheUsageSub": {
+    "placeholders": {
+      "size": {
+        "type": "String"
+      },
+      "count": {
+        "type": "String"
+      },
+      "cap": {
+        "type": "String"
+      }
+    }
+  },
+  "setNetCacheTasksTitle": "キャッシュタスクと進捗",
+  "setNetCacheTasksActive": "{count} 件進行中",
+  "@setNetCacheTasksActive": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "setNetCacheTasksViewList": "一覧を見る",
+  "setNetCachePolicySection": "自動キャッシュと保持設定",
+  "setNetCacheStrategyTitle": "実行条件",
+  "setNetCacheRetentionTitle": "保持期間",
+  "setNetCacheMaxSizeTitle": "容量上限",
+  "setNetCacheThumbPolicyTitle": "ネットワーク動画サムネイル",
+  "setNetCacheSidecarTitle": "NAS の既存サムネイルを優先",
+  "setNetCacheSidecarSub": "同フォルダやプレビューフォルダの同名画像を優先して使います",
+  "setNetCacheRemoteFolderTitle": "プレビューサブフォルダ名",
+  "setNetCacheThumbCurrentSize": "使用中 {size}",
+  "@setNetCacheThumbCurrentSize": {
+    "placeholders": {
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "setNetCacheRemoteFolderDesc": "カンマ区切りで複数指定できます。同名の JPG／PNG／WebP 画像を優先読込します。",
+  "setNetCacheRestoreDefault": "標準に戻す",
+  "setPlaybackTitle": "再生と表示",
+  "setPlaybackImmersiveSection": "没入型全画面",
+  "setPlaybackImmersiveTitle": "ステータスバーを隠す",
+  "setPlaybackImmersiveSub": "再生中に時刻や電池アイコンを隠し、上端スワイプで一時表示します",
+  "setPlaybackAutoClearSection": "縦画面の自動非表示（クラシック）",
+  "setPlaybackAutoClearDesc": "操作しない時間が続くとボタンや下部バーを自動で隠します。タップで再表示できます。",
+  "setPlaybackAutoClearCustomChip": "自動非表示時間",
+  "setPlaybackAutoClearDelayLabel": "非表示までの時間",
+  "setPlaybackAutoClearDelayHint": "例：3",
+  "setPlaybackSecondsSuffix": "秒",
+  "setPlaybackAutoClearDelayHelper": "1〜600 秒（標準 3 秒）",
+  "setPlaybackHideBottomBarTitle": "フィードで下部バーを隠す",
+  "setPlaybackHideBottomBarSub": "4 つのタブを隠し、動画切り替え時のちらつきを防ぎます",
+  "setPlaybackBottomBarWakeLabel": "下部バーの再表示方法",
+  "setPlaybackWakeBackOnly": "戻る操作のみ",
+  "setPlaybackWakeTapOrBack": "タップ／戻る操作",
+  "setPlaybackWakeBackOnlyDesc": "タップ再生/停止では表示せず、戻る操作でのみ下部バーを表示します。",
+  "setPlaybackWakeTapOrBackDesc": "タップで操作表示、または戻る操作で下部バーを表示します。",
+  "setPlaybackAutoResumeSection": "自動レジューム（前回位置から再開）",
+  "setPlaybackAutoResumeTitle": "自動レジュームを有効化",
+  "setPlaybackAutoResumeSub": "再度開いたときに前回の再生位置へ移動します",
+  "setPlaybackResumeMinLabel": "対象の最短動画時間",
+  "setPlaybackMinutesSuffix": "分",
+  "setPlaybackResumeMinHelper": "0 で無制限（標準 3 分以上・短編の誤移動を防止）",
+  "setPlaybackResumeToastTitle": "再開時に通知を表示",
+  "setPlaybackResumeToastSub": "移動後に右下で「XX:XX から再開しました」と通知します",
+  "setPlaybackResumeSafeRule": "安全条件：10 秒以上視聴済みで残り 15 秒以上（進行度 95% 未満）の時のみ動作します。",
+  "setPlaybackInfoSection": "画面情報表示",
+  "setPlaybackResBadgeTitle": "開始時の解像度表示",
+  "setPlaybackResBadgeSub": "再生開始や切替時に解像度（例：1920 x 1080）を 3 秒間表示します",
+  "setPlaybackZoomResetTitle": "ズームリセットボタン",
+  "setPlaybackZoomResetSub": "ピンチ拡大後に「戻す」ボタンを表示します（2 本指タップでも復元可）",
+  "setPlaybackVisualSection": "画面とアイコン",
+  "setPlaybackVideoFitSub": "縦 {portrait} · 全画面 {landscape}",
+  "@setPlaybackVideoFitSub": {
+    "placeholders": {
+      "portrait": {
+        "type": "String"
+      },
+      "landscape": {
+        "type": "String"
+      }
+    }
+  },
+  "setUpdateCopiedUrlSnack": "ダウンロード URL をコピーしました。ブラウザで開いてください",
+  "setUpdateAvailableTitle": "新バージョン {tag}",
+  "@setUpdateAvailableTitle": {
+    "placeholders": {
+      "tag": {
+        "type": "String"
+      }
+    }
+  },
+  "setUpdateCurrentVersion": "現在：{version}{sizeSuffix}",
+  "@setUpdateCurrentVersion": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      },
+      "sizeSuffix": {
+        "type": "String"
+      }
+    }
+  },
+  "setUpdateDefaultNotes": "新バージョンが公開されました。上書きインストールでデータはそのまま引き継がれます。",
+  "setUpdateIgnoreBtn": "無視",
+  "setUpdateLaterBtn": "あとで",
+  "setUpdateNowBtn": "今すぐ更新",
+  "setUpdateCheckFailedTitle": "更新確認に失敗しました",
+  "setUpdateCheckFailedBody": "{message}\n\n後ほど再試行するか、GitHub Releases・ミラーサイト・QQ グループから入手してください。",
+  "@setUpdateCheckFailedBody": {
+    "placeholders": {
+      "message": {
+        "type": "String"
+      }
+    }
+  },
+  "setUpdateGithubDlBtn": "GitHub",
+  "setUpdateMirrorDlBtn": "ミラー",
+  "setUpdateInstallLaunchFailed": "インストーラを起動できませんでした。ブラウザからダウンロードしてください。",
+  "setUpdateDownloadingPct": "ダウンロード中…",
+  "setUpdateDownloadingTitle": "{tag} をダウンロード中",
+  "@setUpdateDownloadingTitle": {
+    "placeholders": {
+      "tag": {
+        "type": "String"
+      }
+    }
+  },
+  "setUpdateNeedsPermTitle": "インストール権限が必要です",
+  "setUpdateDlFailedTitle": "更新のダウンロードに失敗",
+  "setUpdateNeedsPermBody": "APK のダウンロードが完了しました。\n\n設定で「AIxPlayer による不明なアプリのインストール」を許可し、「再インストール」をタップしてください。",
+  "setUpdateDlFailedBody": "{error}\n\nブラウザからダウンロードページを開くこともできます。",
+  "@setUpdateDlFailedBody": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "setUpdateNetworkErrorFallback": "通信エラー",
+  "setUpdateRetryInstallBtn": "再インストール",
+  "setStatsTitle": "視聴レポートと統計",
+  "setStatsPeriodDay": "日",
+  "setStatsPeriodWeek": "週",
+  "setStatsPeriodMonth": "月",
+  "setStatsPeriodYear": "年",
+  "setStatsPeriodCustom": "指定",
+  "setStatsWindowAll": "全期間",
+  "setStatsWindowYear": "{year} 年",
+  "@setStatsWindowYear": {
+    "placeholders": {
+      "year": {
+        "type": "String"
+      }
+    }
+  },
+  "setStatsWindowCustom": "指定期間",
+  "setStatsAdvFilterTitle": "期間の詳細指定",
+  "setStatsQuickRanges": "クイック選択",
+  "setStatsYesterday": "昨日",
+  "setStatsLast7Days": "過去 7 日",
+  "setStatsLast30Days": "過去 30 日",
+  "setStatsLastMonth": "先月",
+  "setStatsLastYear": "昨年",
+  "setStatsDatePickerHelp": "任意の期間を選択",
+  "setStatsCustomRangeBtn": "日付範囲を指定",
+  "setStatsDurZeroMin": "0 分",
+  "setStatsDurMin": "{mins} 分",
+  "@setStatsDurMin": {
+    "placeholders": {
+      "mins": {
+        "type": "String"
+      }
+    }
+  },
+  "setStatsDurHours": "{hours} 時間",
+  "@setStatsDurHours": {
+    "placeholders": {
+      "hours": {
+        "type": "String"
+      }
+    }
+  },
+  "setStatsDurHoursMin": "{hours} 時間 {mins} 分",
+  "@setStatsDurHoursMin": {
+    "placeholders": {
+      "hours": {
+        "type": "String"
+      },
+      "mins": {
+        "type": "String"
+      }
+    }
+  },
+  "setStatsAdvFilterTooltip": "期間を指定（詳細絞り込み）",
+  "setStatsPeriodHint": "最終視聴日に基づいて集計 · 日付タップで期間指定",
+  "setStatsHeroAllLabel": "累計視聴時間（推定）",
+  "setStatsHeroPeriodLabel": "{period}の視聴時間（推定）",
+  "@setStatsHeroPeriodLabel": {
+    "placeholders": {
+      "period": {
+        "type": "String"
+      }
+    }
+  },
+  "setStatsMetricPlays": "再生回数",
+  "setStatsMetricPlaysVal": "{count} 回",
+  "@setStatsMetricPlaysVal": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "setStatsMetricCompletion": "平均視聴率",
+  "setStatsMetricFavRatio": "お気に入り率",
+  "setStatsRankTitle": "再生ランキング（タップで再生）",
+  "setStatsRankRewatched": "よく見る動画",
+  "setStatsRankLongest": "長時間視聴",
+  "setStatsRankRecent": "最近視聴",
+  "setStatsRankEmptyAll": "まだ視聴履歴がありません",
+  "setStatsRankEmptyPeriod": "{period}の視聴履歴はありません",
+  "@setStatsRankEmptyPeriod": {
+    "placeholders": {
+      "period": {
+        "type": "String"
+      }
+    }
+  },
+  "setStatsRankPlayerTitle": "ランキング",
+  "setStatsLibraryTitle": "ライブラリ構成と容量",
+  "setStatsNetworkLibLabel": "ネットワーク（NAS）",
+  "setStatsStorageVal": "{count} 本 · {size}",
+  "@setStatsStorageVal": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      },
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "setStatsCatRankTitle": "よく見る分類",
+  "setStatsCatRankSub": "再生数・視聴率・お気に入りから算出",
+  "setStatsCatRankEmpty": "十分なデータがありません",
+  "setStatsCatMatchPct": "{pct}% 一致",
+  "@setStatsCatMatchPct": {
+    "placeholders": {
+      "pct": {
+        "type": "String"
+      }
+    }
+  },
+  "setStatsTagRankTitle": "よく見るタグ Top 8",
+  "setStatsTagRankEmpty": "タグ付きの視聴履歴はありません",
+  "setStatsTagCount": "#{tag}（{count} 本）",
+  "@setStatsTagCount": {
+    "placeholders": {
+      "tag": {
+        "type": "String"
+      },
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "setStatsUngrouped": "未分類",
+  "setStatsRowMeta": "再生 {plays} 回 · {watch} · 視聴率 {completion}% · {size}",
+  "@setStatsRowMeta": {
+    "placeholders": {
+      "plays": {
+        "type": "String"
+      },
+      "watch": {
+        "type": "String"
+      },
+      "completion": {
+        "type": "String"
+      },
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "setPinSaveFailedSnack": "PIN の保存に失敗しました。安全な保存領域の権限を確認してください",
+  "setPinSavedSnack": "PIN を暗号化してロックを有効化しました",
+  "setLlmTestingStatus": "接続をテスト中…",
+  "setUpdateUpToDateSnack": "最新バージョンです（{version}）",
+  "@setUpdateUpToDateSnack": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "setUpdateNetworkRetryFallback": "通信エラー。後で再試行してください",
+  "setLangSectionTop20": "主要言語（上位 20 · 精査済み）",
+  "setLangSectionExtended": "その他の言語（拡張対応）",
+  "setGestureShortClassic": "クラシック",
+  "setGestureShortDouyin": "ショート",
+  "setStartupTabTitle": "起動時のタブ",
+  "setStartupTabSub": "次回起動時に開く画面：{tab}",
+  "@setStartupTabSub": {
+    "placeholders": {
+      "tab": {
+        "type": "String"
+      }
+    }
+  },
+  "setFeedSourceAllSummary": "すべての動画（ローカル＋ネットワーク）",
+  "setFeedSourceCustomEmpty": "カスタム（未選択）",
+  "setFeedSourceCustomFolders": "カスタム（{sources} ソース · {folders} フォルダ）",
+  "@setFeedSourceCustomFolders": {
+    "placeholders": {
+      "sources": {
+        "type": "String"
+      },
+      "folders": {
+        "type": "String"
+      }
+    }
+  },
+  "setFeedSourceCustomCount": "カスタム（{sources} ソース選択）",
+  "@setFeedSourceCustomCount": {
+    "placeholders": {
+      "sources": {
+        "type": "String"
+      }
+    }
+  },
+  "setFeedSourceCustomNames": "カスタム：{names}",
+  "@setFeedSourceCustomNames": {
+    "placeholders": {
+      "names": {
+        "type": "String"
+      }
+    }
+  },
+  "setFeedSourceCustomNamesMore": "カスタム：{names} ほか {count} 件",
+  "@setFeedSourceCustomNamesMore": {
+    "placeholders": {
+      "names": {
+        "type": "String"
+      },
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "setAiHelpTitle": "対応プロトコルとモデル",
+  "setAiHelpS1Title": "1. API プロトコル",
+  "setAiHelpS1Body": "OpenAI 互換の Chat Completions に対応：\n• 接続テスト：GET <Base URL>/models\n• 解析・検索・推奨：POST <Base URL>/chat/completions\n• 認証：Authorization: Bearer <API Key>（ローカル時は空欄可）",
+  "setAiHelpS2Title": "2. モデル要件（重要）",
+  "setAiHelpS2Body": "映像解析は image_url（data:image/jpeg;base64,...）でフレームを送信するため、画像認識（Vision／マルチモーダル）対応モデルが必要です。テキスト専用モデルは意味検索とおすすめのみ使えます。",
+  "setAiHelpS3Title": "3. Base URL の例",
+  "setAiHelpS3Body": "• Ollama（ローカル／LAN）：http://192.168.1.100:11434/v1\n  例：qwen2.5-vl:7b、gemma3\n• LM Studio：http://192.168.1.100:1234/v1\n• Google AI Studio（Gemini 互換）：\n  https://generativelanguage.googleapis.com/v1beta/openai\n• その他互換 API（vLLM、OpenAI、OpenRouter など）：/v1 で終わる URL、API キー、Vision モデル名を入力してください。",
+  "setAiHelpS4Title": "4. プライバシー",
+  "setAiHelpS4Body": "フレームや情報は、AI 解析・検索・おすすめを実行した時だけ指定先へ送信されます。LAN 内のサーバーなら外部へ送信されません。",
+  "setThemeLockedFeatureName": "{name} テーマ",
+  "@setThemeLockedFeatureName": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "setThemeLockedProDesc": "無料版では 3 テーマ（iOS ダーク／iOS ライト／オーロラシアン）が使えます。残りの 7 テーマは Pro 限定です。",
+  "setSectionAdvanced": "高度な機能",
+  "setAutoPlayEnterFeedTitle": "フィード表示時に自動再生",
+  "setAutoPlayEnterFeedSub": "オフにすると切替時も一時停止を保ち、不意の音出しを防ぎます",
+  "setFeedSourceTitle": "フィードのソース",
+  "setGestureEntrySub": "縦 {portrait} · 横 {landscape}",
+  "@setGestureEntrySub": {
+    "placeholders": {
+      "portrait": {
+        "type": "String"
+      },
+      "landscape": {
+        "type": "String"
+      }
+    }
+  },
+  "setPlaybackImmersivePrefix": "没入表示 · ",
+  "setPlaybackClearPrefix": "非表示 {label}",
+  "@setPlaybackClearPrefix": {
+    "placeholders": {
+      "label": {
+        "type": "String"
+      }
+    }
+  },
+  "setPlaybackResumeMinShort": "再開 ≥{min} 分",
+  "@setPlaybackResumeMinShort": {
+    "placeholders": {
+      "min": {
+        "type": "String"
+      }
+    }
+  },
+  "setPlaybackResumeAnyShort": "再開 制限なし",
+  "setPlaybackResumeOffShort": "再開 オフ",
+  "setNetCacheEntrySub": "使用中 {size} · {strategy} · {retention}",
+  "@setNetCacheEntrySub": {
+    "placeholders": {
+      "size": {
+        "type": "String"
+      },
+      "strategy": {
+        "type": "String"
+      },
+      "retention": {
+        "type": "String"
+      }
+    }
+  },
+  "setSectionNetworkSources": "ネットワークとスクリプト",
+  "setNetFeedEntrySub": "M3U／JSON 共通設定 · {hours} 時間ごとに更新",
+  "@setNetFeedEntrySub": {
+    "placeholders": {
+      "hours": {
+        "type": "String"
+      }
+    }
+  },
+  "setSectionStats": "視聴統計",
+  "setStatsEntryTitle": "視聴レポート",
+  "setStatsEntrySub": "視聴時間・視聴率・よく見る分類とタグを確認",
+  "setStatsProFeatureName": "視聴統計レポート",
+  "setStatsProDesc": "視聴時間・ランキング・ライブラリ分析は Pro 限定機能です。",
+  "setAiHelpEntrySub": "OpenAI 互換 API・Vision 要件・URL 例を確認",
+  "setAiModelLabel": "モデル名",
+  "setAiApiKeyLabel": "API キー（任意）",
+  "setAiTmdbKeyLabel": "TMDB API キー（任意 · ポスター取得）",
+  "setAiTmdbKeyHint": "空欄時は .nfo を優先し、なければ AI 解析を使用",
+  "setAiStrategyTitle": "AI タグ付けポリシー",
+  "setAiCategoryMgrTitle": "分類とタグ管理",
+  "setAiCategoryMgrSub": "{cats} 分類 · {tags} 個の AI タグ（一括作成可）",
+  "@setAiCategoryMgrSub": {
+    "placeholders": {
+      "cats": {
+        "type": "String"
+      },
+      "tags": {
+        "type": "String"
+      }
+    }
+  },
+  "setSectionCommunityPro": "コミュニティと Pro",
+  "setProActivatedTileTitle": "AIxPlayer Pro · 有効",
+  "setProActivateTileTitle": "AIxPlayer Pro を有効化",
+  "setProActivatedTileSub": "{tier}（ID：{id}）",
+  "@setProActivatedTileSub": {
+    "placeholders": {
+      "tier": {
+        "type": "String"
+      },
+      "id": {
+        "type": "String"
+      }
+    }
+  },
+  "setProActivateTileSub": "オフラインキー（AIX-...）で全機能を解除",
+  "setQqGroupTitle": "AIxPlayer 公式 QQ グループ",
+  "setQqGroupSub": "番号：{group}（ご要望・質問・Pro キー入手）",
+  "@setQqGroupSub": {
+    "placeholders": {
+      "group": {
+        "type": "String"
+      }
+    }
+  },
+  "setVersionLoading": "バージョン情報を取得中…",
+  "setLicenseProLabel": "Pro（{tier}）",
+  "@setLicenseProLabel": {
+    "placeholders": {
+      "tier": {
+        "type": "String"
+      }
+    }
+  },
+  "setLicenseProDebug": "Pro（デバッグ）",
+  "setLicenseFree": "無料版",
+  "setAppVersionTitle": "バージョン",
+  "setVersionCopiedSnack": "バージョンと環境情報をコピーしました",
+  "setCheckUpdateTitle": "更新を確認",
+  "setCheckUpdateChecking": "最新バージョンを確認中…",
+  "setCheckUpdateIdle": "自動確認は静かに行い、手動確認時のみ通知します",
+  "setPinDialogTitle": "プライバシー PIN を設定",
+  "setPinDialogLabel": "4〜6 桁の数字を入力",
+  "setPinDialogMinErr": "4 桁以上の数字を入力してください",
+  "libSizeFilterLabel": "サイズ",
+  "libSizeUnlimited": "指定なし",
+  "libSizeFilterTitle": "ファイルサイズで絞り込み",
+  "libSizeRangeInvalid": "範囲が無効です",
+  "libSizeMatchedCount": "{matched}／{total} 件一致",
+  "@libSizeMatchedCount": {
+    "placeholders": {
+      "matched": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "libSizeQuickRanges": "クイック選択",
+  "libSizeDragToAdjust": "ドラッグで範囲調整",
+  "libSizeNoLimit": "無制限",
+  "libSizeExactInputHint": "直接入力（空欄で無制限）",
+  "libSizeMin": "最小",
+  "libSizeMax": "最大",
+  "libSizeMinGreaterThanMax": "最小値は最大値以下にしてください",
+  "libSizeIncludeUnknown": "サイズ不明の動画を含める",
+  "libSizeIncludeUnknownSub": "範囲指定時にサイズ 0 の動画を残すかどうか",
+  "libSizeApplyMatched": "適用（{matched} 件）",
+  "@libSizeApplyMatched": {
+    "placeholders": {
+      "matched": {
+        "type": "String"
+      }
+    }
+  },
+  "libSizeApplyUnlimited": "適用（指定なし）",
+  "libColdExportLine": "{path}  # {size} | 再生 {count} 回",
+  "@libColdExportLine": {
+    "placeholders": {
+      "path": {
+        "type": "String"
+      },
+      "size": {
+        "type": "String"
+      },
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libColdExportCopied": "H.265 変換用リスト {count} 件をコピーしました",
+  "@libColdExportCopied": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libColdConfirmMoveTitle": "ゴミ箱へ移動しますか？",
+  "libColdConfirmMoveBody": "{count} 件（{size}）を選択中です。\nゴミ箱から後から復元できます。実行しますか？",
+  "@libColdConfirmMoveBody": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      },
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "libColdConfirmMoveBtn": "移動する",
+  "libColdConfirmEmptyTitle": "ゴミ箱を空にしますか？",
+  "libColdConfirmEmptyBody": "ゴミ箱内の全動画が完全削除されます。復元できません。よろしいですか？",
+  "libColdEmptyConfirmBtn": "完全削除",
+  "libColdSelectedSummary": "{selected}／{total} 件選択（{size}）",
+  "@libColdSelectedSummary": {
+    "placeholders": {
+      "selected": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      },
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "libColdEmptyState": "長期間未視聴の大容量動画はありません",
+  "libColdItemSub": "{size} · 再生 {count} 回 · {path}",
+  "@libColdItemSub": {
+    "placeholders": {
+      "size": {
+        "type": "String"
+      },
+      "count": {
+        "type": "String"
+      },
+      "path": {
+        "type": "String"
+      }
+    }
+  },
+  "libDupNoneFound": "重複動画は見つかりませんでした",
+  "libDupSummary": "完全一致 {exact} 組（{reclaim} 節約可）· 類似 {suspected} 組",
+  "@libDupSummary": {
+    "placeholders": {
+      "exact": {
+        "type": "String"
+      },
+      "reclaim": {
+        "type": "String"
+      },
+      "suspected": {
+        "type": "String"
+      }
+    }
+  },
+  "libDupSelectExtras": "余分なコピーを選択",
+  "libDupEmptyState": "重複動画は検出されませんでした",
+  "libDupExactBadge": "完全一致",
+  "libDupSuspectedBadge": "類似動画",
+  "libDupGroupMeta": "{reason} · {count} 件",
+  "@libDupGroupMeta": {
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      },
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libDupRecommendedKeep": "保持推奨",
+  "libDupItemSub": "{size} · 再生 {count} 回 · {path}",
+  "@libDupItemSub": {
+    "placeholders": {
+      "size": {
+        "type": "String"
+      },
+      "count": {
+        "type": "String"
+      },
+      "path": {
+        "type": "String"
+      }
+    }
+  },
+  "libCleanupAssistantTitle": "容量整理アシスタント",
+  "libColdEmptyTrashBtn": "ゴミ箱を空に",
+  "libCleanupTabCold": "未視聴の大容量（{count}）",
+  "@libCleanupTabCold": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libCleanupTabDup": "重複動画（{count}）",
+  "@libCleanupTabDup": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libColdExportBtn": "変換リスト書出",
+  "libCleanupMoveToTrashBtn": "ゴミ箱へ（{count}）",
+  "@libCleanupMoveToTrashBtn": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libFolderGoUp": "上の階層へ",
+  "libFolderSubInfoWithSubs": "{videos} 本 · {subs} フォルダ · {size}",
+  "@libFolderSubInfoWithSubs": {
+    "placeholders": {
+      "videos": {
+        "type": "String"
+      },
+      "subs": {
+        "type": "String"
+      },
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "libFolderSubInfo": "{videos} 本 · {size}",
+  "@libFolderSubInfo": {
+    "placeholders": {
+      "videos": {
+        "type": "String"
+      },
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "libFolderAppOnlyBadge": "アプリ内限定",
+  "libFolderActions": "フォルダ操作",
+  "libFolderOpen": "フォルダを開く",
+  "libFolderPlayAll": "このフォルダを連続再生",
+  "libFolderUnhideMenu": "非表示解除（写真に表示）",
+  "libFolderHideMenu": "ロック非表示（アプリ内のみ）",
+  "libAiSearchEx1": "最近見たお気に入りの動画",
+  "libAiSearchEx2": "10 分以上の SF やアクション",
+  "libAiSearchEx3": "NAS の気楽に見られる面白い動画",
+  "libAiSearchEx4": "高画質で海や旅行のタグ付き動画",
+  "libAiSearchFailed": "AI 検索失敗：{error}",
+  "@libAiSearchFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "libAiSearchAllIndexed": "対象動画はすべてインデックス済みです",
+  "libAiSearchBackfillDone": "{count} 本のインデックスを作成しました",
+  "@libAiSearchBackfillDone": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libAiSearchBackfillInterrupted": "作成中断：{error}",
+  "@libAiSearchBackfillInterrupted": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "libAiSearchTitle": "AI 意味検索",
+  "libAiSearchPlayAll": "連続再生（{count}）",
+  "@libAiSearchPlayAll": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libAiSearchHint": "見たい動画を自然な言葉で入力…",
+  "libAiSearchSubmit": "検索",
+  "libAiSearchScopeAll": "すべて",
+  "libAiSearchScopeLocal": "ローカル",
+  "libAiSearchScopeNetwork": "ネットワーク",
+  "libAiSearchTryLabel": "検索例：",
+  "libAiSearchIntentLlm": "AI 解析 · {count} 件ヒット",
+  "@libAiSearchIntentLlm": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libAiSearchIntentOffline": "オフライン解析 · {count} 件ヒット",
+  "@libAiSearchIntentOffline": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libAiSearchBackfilling": "インデックス作成中（{done}/{total}）…",
+  "@libAiSearchBackfilling": {
+    "placeholders": {
+      "done": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "libAiSearchUnindexedHint": "未解析の動画が {count} 本あります",
+  "@libAiSearchUnindexedHint": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libAiSearchBackfillBtn": "10 本作成",
+  "libAiSearchEmpty": "一致する動画がありません。表現を変えるかインデックスを作成してください",
+  "libBadgeLocal": "ローカル",
+  "libCachePromoteSuccess": "{dest} に永久保存しました",
+  "@libCachePromoteSuccess": {
+    "placeholders": {
+      "dest": {
+        "type": "String"
+      }
+    }
+  },
+  "libCachePromoteFailed": "保存失敗。キャッシュが無効になっている可能性があります",
+  "libCacheTasksTitle": "ダウンロードとキャッシュ",
+  "libCacheClearFinished": "完了済みを消去",
+  "libCacheTabDownloadsActive": "保存（{total}）· {active} 件進行中",
+  "@libCacheTabDownloadsActive": {
+    "placeholders": {
+      "total": {
+        "type": "String"
+      },
+      "active": {
+        "type": "String"
+      }
+    }
+  },
+  "libCacheTabDownloads": "保存（{total}）",
+  "@libCacheTabDownloads": {
+    "placeholders": {
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "libCacheTabCachesActive": "キャッシュ（{total}）· {active} 件進行中",
+  "@libCacheTabCachesActive": {
+    "placeholders": {
+      "total": {
+        "type": "String"
+      },
+      "active": {
+        "type": "String"
+      }
+    }
+  },
+  "libCacheTabCaches": "キャッシュ（{total}）",
+  "@libCacheTabCaches": {
+    "placeholders": {
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "libCountAll": "すべて（{count}）",
+  "@libCountAll": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libCacheFilterActive": "進行中（{count}）",
+  "@libCacheFilterActive": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libCacheFilterCompleted": "完了（{count}）",
+  "@libCacheFilterCompleted": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libCacheEmptyDownloadsAll": "永久ダウンロードはありません\nMovies/AIxPlayer に保存され、自動削除の対象外です",
+  "libCacheEmptyDownloadsActive": "進行中のダウンロードはありません",
+  "libCacheEmptyDownloadsCompleted": "完了したダウンロードはありません",
+  "libCacheEmptyCachesAll": "一時キャッシュはありません\n動画再生や「端末にキャッシュ」で進捗が表示されます",
+  "libCacheEmptyCachesActive": "進行中のキャッシュはありません",
+  "libCacheEmptyCachesCompleted": "完了したキャッシュはありません",
+  "libCacheStatusQueued": "待機中…",
+  "libCacheStatusDownloadingUnknown": "{received} 取得済み…",
+  "@libCacheStatusDownloadingUnknown": {
+    "placeholders": {
+      "received": {
+        "type": "String"
+      }
+    }
+  },
+  "libCacheStatusPaused": "一時停止 · {received}／{total} · {pct}%",
+  "@libCacheStatusPaused": {
+    "placeholders": {
+      "received": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      },
+      "pct": {
+        "type": "String"
+      }
+    }
+  },
+  "libCacheStatusPausedUnknown": "一時停止 · {received} 取得済み",
+  "@libCacheStatusPausedUnknown": {
+    "placeholders": {
+      "received": {
+        "type": "String"
+      }
+    }
+  },
+  "libCacheStatusCompleted": "完了 · {received}",
+  "@libCacheStatusCompleted": {
+    "placeholders": {
+      "received": {
+        "type": "String"
+      }
+    }
+  },
+  "libCacheStatusCancelled": "キャンセル済み",
+  "libCacheStatusFailed": "失敗：{error}",
+  "@libCacheStatusFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "libCacheUnknownError": "不明なエラー",
+  "libCacheTooltipPause": "一時停止",
+  "libCacheTooltipResume": "再開",
+  "libCacheTooltipCancel": "キャンセル",
+  "libCacheTooltipDeleteTask": "タスクを削除",
+  "libCacheTooltipPromote": "永久保存へ変換",
+  "libCacheTooltipPlayDownload": "保存動画を再生",
+  "libCacheTooltipPlayCache": "キャッシュ再生",
+  "libTagBatchCreateCatsTitle": "分類を一括作成",
+  "libTagBatchCreateCatsSub": "改行・カンマ・読点で区切ってまとめて作成できます：",
+  "libTagBatchCreateCatsHint": "例：ジャンル、雰囲気、出演\nまたは 1 行に 1 つ",
+  "libTagCreateAction": "作成",
+  "libTagBatchCreatedCatsSnack": "{count} 個の分類を作成しました",
+  "@libTagBatchCreatedCatsSnack": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libTagBatchAddToCatTitle": "「{category}」にタグを一括追加",
+  "@libTagBatchAddToCatTitle": {
+    "placeholders": {
+      "category": {
+        "type": "String"
+      }
+    }
+  },
+  "libTagBatchAddToCatSub": "カンマ・読点・#・改行区切りで追加（他分類のタグはここへ移動）：",
+  "libTagBatchAddToCatHint": "例：アクション、SF、ミステリー\nまたは #ドラマ #高画質",
+  "libTagBatchAddedToCatSnack": "{count} 個のタグを「{category}」に追加しました",
+  "@libTagBatchAddedToCatSnack": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      },
+      "category": {
+        "type": "String"
+      }
+    }
+  },
+  "libTagRenameCatTitle": "分類名を変更",
+  "libTagCatNameLabel": "分類名",
+  "libTagPickColorTitle": "「{category}」のカラー",
+  "@libTagPickColorTitle": {
+    "placeholders": {
+      "category": {
+        "type": "String"
+      }
+    }
+  },
+  "libTagApplyTplTitle": "テンプレートを適用",
+  "libTagAiGenTplBtn": "AI 生成",
+  "libTagTplMergeTitle": "既存の分類に追加統合（推奨）",
+  "libTagTplMergeOnSub": "既存の分類とタグを残し、足りない項目のみ追加",
+  "libTagTplMergeOffSub": "現在の分類をクリアしてテンプレートで置き換え",
+  "libTagTplAppliedSnack": "「{title}」を適用しました",
+  "@libTagTplAppliedSnack": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "libTagTplApplyBtn": "適用",
+  "libTagAiGenTplProName": "AI 分類テンプレート生成",
+  "libTagAiGenTplProDesc": "ライブラリ内容から AI が分類を自動生成する機能は Pro 限定です。内蔵テンプレートは無料で使えます。",
+  "libTagAiGenTplDoneSnack": "{count} 個の分類を生成して統合しました",
+  "@libTagAiGenTplDoneSnack": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libTagNeedAtLeastOneCat": "先に分類を 1 つ以上作成してください",
+  "libTagMoveSelectedTitle": "選択した {count} 個のタグの移動先",
+  "@libTagMoveSelectedTitle": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libTagCatExistingCount": "{count} 個のタグ",
+  "@libTagCatExistingCount": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libTagMovedCountSnack": "{count} 個のタグを移動しました",
+  "@libTagMovedCountSnack": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libTagNeedTwoToMerge": "統合するには 2 個以上選択してください",
+  "libTagMergedSnack": "{count} 個のタグを #{target} に統合しました",
+  "@libTagMergedSnack": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      },
+      "target": {
+        "type": "String"
+      }
+    }
+  },
+  "libTagBatchDeleteTitle": "タグを一括削除しますか？",
+  "libTagBatchDeleteBody": "選択した {count} 個のタグを全動画から外します（動画ファイルは削除されません）。",
+  "@libTagBatchDeleteBody": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libTagRemoveBtn": "削除",
+  "libTagBatchDeletedSnack": "{count} 個のタグを削除しました",
+  "@libTagBatchDeletedSnack": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libTagUngrouped": "未分類",
+  "libTagSingleActionSub": "分類：{category} · {count} 本の動画",
+  "@libTagSingleActionSub": {
+    "placeholders": {
+      "category": {
+        "type": "String"
+      },
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libTagMoveToOtherCat": "別の分類へ移動",
+  "libTagRenameSyncAll": "名前変更（全動画に反映）",
+  "libTagRemoveFromCatKeepUngrouped": "分類から外す（未分類に残す）",
+  "libTagDeleteFromAllVideos": "全動画から完全削除",
+  "libTagRenameTitle": "タグ名を変更",
+  "libTagNewNameLabel": "新しいタグ名",
+  "libTagRenamedSnack": "#{oldTag} を #{newTag} に変更しました",
+  "@libTagRenamedSnack": {
+    "placeholders": {
+      "oldTag": {
+        "type": "String"
+      },
+      "newTag": {
+        "type": "String"
+      }
+    }
+  },
+  "libTagUngroupedSnack": "#{tag} を分類から外しました",
+  "@libTagUngroupedSnack": {
+    "placeholders": {
+      "tag": {
+        "type": "String"
+      }
+    }
+  },
+  "libTagDeletedSnack": "#{tag} を全動画から削除しました",
+  "@libTagDeletedSnack": {
+    "placeholders": {
+      "tag": {
+        "type": "String"
+      }
+    }
+  },
+  "libTagAiPolicyTitle": "AI 分類ポリシー",
+  "libTagAiBuildTplShort": "AI 作成",
+  "libTagCatGroupHeader": "分類（{count}）",
+  "@libTagCatGroupHeader": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libTagTemplatesBtn": "テンプレ",
+  "libTagBatchCreateShort": "一括作成",
+  "libTagCatCardCollapse": "{count} タグ · タップで閉じる",
+  "@libTagCatCardCollapse": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libTagCatCardExpand": "{count} タグ · タップで開く",
+  "@libTagCatCardExpand": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libTagCatDeletedSnack": "分類「{category}」を削除しました",
+  "@libTagCatDeletedSnack": {
+    "placeholders": {
+      "category": {
+        "type": "String"
+      }
+    }
+  },
+  "libTagBatchAddTagsMenu": "タグを一括追加",
+  "libTagDeleteCatMenu": "分類を削除",
+  "libTagCatEmptyHint": "タグがありません。下から一括追加できます",
+  "libTagBatchAddShort": "タグ追加",
+  "libTagSearchHint": "タグ名を検索…",
+  "libTagFilterUngrouped": "未分類（{count}）",
+  "@libTagFilterUngrouped": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libTagFilterUnused": "未使用（{count}）",
+  "@libTagFilterUnused": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libTagSelectAllVisible": "表示中を全選択",
+  "libTagEmptyFilter": "一致するタグがありません",
+  "libTagPoolItemSub": "{category} · {count} 本",
+  "@libTagPoolItemSub": {
+    "placeholders": {
+      "category": {
+        "type": "String"
+      },
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libTagSelectedCount": "{count} 個選択中",
+  "@libTagSelectedCount": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libTagManagerTitle": "分類とタグ",
+  "libTagMultiSelectTooltip": "複数選択",
+  "libTagPoolTab": "全タグ（{count}）",
+  "@libTagPoolTab": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libTagMoveCatBtn": "移動",
+  "libTagMergeBtn": "統合",
+  "libTagCleanupBtn": "削除",
+  "libTagParsedCount": "{count} 件を認識：",
+  "@libTagParsedCount": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libTagMergeDialogTitle": "{count} 個のタグを統合",
+  "@libTagMergeDialogTitle": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libTagMergeDialogSub": "以下のタグを 1 つに統合し、全動画を更新します：",
+  "libTagMergeTargetLabel": "統合後のタグ名",
+  "libTagMergeConfirmBtn": "統合する",
+  "libTagAiTplEmptyErr": "有効な分類が返りませんでした。説明を補って再試行してください",
+  "libTagAiTplGenFailed": "生成失敗：{error}",
+  "@libTagAiTplGenFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "libTagAiTplDialogTitle": "AI 分類プラン生成",
+  "libTagAiTplDialogSub": "ライブラリの傾向を入力してください（空欄可。既存タイトルとタグから自動設計します）：",
+  "libTagAiTplDialogHint": "例：アニメ・MMD、キャンプ Vlog、SF 映画…",
+  "libTagAiTplGenerating": "生成中…",
+  "libTagAiTplGenAndMerge": "生成して統合",
+  "libSrcPasswordSavedKeep": "パスワード（保存済み・空欄で維持）",
+  "libSrcPasswordKeepOrig": "パスワード（空欄で元のまま維持）",
+  "libSrcPasswordKeep": "パスワード（空欄で維持）",
+  "libSrcPasswordOptional": "パスワード（任意）",
+  "libSrcNeedHost": "ホスト／IP アドレスを入力してください",
+  "libSrcFetchingShares": "共有フォルダ一覧を取得中…",
+  "libSrcNoSharesFound": "接続できましたが共有が見つかりません。手入力するか権限を確認してください",
+  "libSrcSharesFound": "{count} 個の共有が見つかりました。選択してください",
+  "@libSrcSharesFound": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libSrcHostMultiSharesName": "{host}（{count} 共有）",
+  "@libSrcHostMultiSharesName": {
+    "placeholders": {
+      "host": {
+        "type": "String"
+      },
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libSrcSelectedOneShare": "選択済み共有：{share}",
+  "@libSrcSelectedOneShare": {
+    "placeholders": {
+      "share": {
+        "type": "String"
+      }
+    }
+  },
+  "libSrcSelectedMultiShares": "{count} 個の共有を選択：{shares}",
+  "@libSrcSelectedMultiShares": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      },
+      "shares": {
+        "type": "String"
+      }
+    }
+  },
+  "libSrcFetchSharesFailed": "共有一覧の取得失敗：{error}",
+  "@libSrcFetchSharesFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "libSrcFetchingExports": "NFS エクスポート一覧を取得中…",
+  "libSrcNoExportsFound": "接続できましたがエクスポートが見つかりません。手入力してください（例：/volume1/video）",
+  "libSrcExportsFound": "{count} 個のエクスポートが見つかりました",
+  "@libSrcExportsFound": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libSrcPickNfsExportTitle": "NFS エクスポートを選択（{host}）",
+  "@libSrcPickNfsExportTitle": {
+    "placeholders": {
+      "host": {
+        "type": "String"
+      }
+    }
+  },
+  "libSrcSelectedExport": "選択済み：{exportPath}",
+  "@libSrcSelectedExport": {
+    "placeholders": {
+      "exportPath": {
+        "type": "String"
+      }
+    }
+  },
+  "libSrcFetchExportsFailed": "エクスポート取得失敗：{error}",
+  "@libSrcFetchExportsFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "libSrcNeedHostAndExport": "ホストとエクスポートパスを入力してください",
+  "libSrcNeedExportPath": "エクスポートパスを入力または選択してください",
+  "libSrcTestingNfs": "NFS 接続テスト中…",
+  "libSrcTestNfsOk": "接続成功。NFS エクスポートにアクセスできます",
+  "libSrcTestFailed": "接続失敗：{error}",
+  "@libSrcTestFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "libSrcNeedWebDavUrl": "WebDAV URL を入力してください",
+  "libSrcTestingWebDav": "WebDAV 接続テスト中…",
+  "libSrcDefaultWebDavName": "WebDAV ストレージ",
+  "libSrcTestWebDavOk": "接続成功。WebDAV にアクセスできます",
+  "libSrcCloudGuideTitle": "クラウドストレージの WebDAV 接続手順",
+  "libSrcCloudGuideStep1": "1. PC・NAS・ルーターで OpenList（AList）や CloudDrive2 を動かし、各クラウドにログインします。",
+  "libSrcCloudGuideStep2": "2. WebDAV を有効にします（OpenList では 302 リダイレクト推奨）。",
+  "libSrcCloudGuideStep3": "3. http://LAN-IP:ポート/dav と認証情報を入力し、「接続テスト」後に保存します。",
+  "libSrcCloudGuideNote": "注：公式 API が制限されている場合でも、WebDAV 経由は安定して安全です。",
+  "libSrcNeedHostAndShare": "ホストを入力し、共有フォルダを選択してください",
+  "libSrcTestingConn": "接続テスト中…",
+  "libSrcTestSmbOk": "接続成功。共有にアクセスできます",
+  "libSrcWebDemoDir": "Web デモフォルダ",
+  "libSrcPickLocalDirTitle": "ローカル動画フォルダを選択",
+  "libSrcDefaultLocalFolder": "ローカルフォルダ",
+  "libSrcDefaultLocalDirName": "ローカル",
+  "libSrcDefaultFeedName": "購読ソース",
+  "libSrcNeedNfsExport": "NFS エクスポートパスを入力または選択してください",
+  "libSrcNeedSmbShare": "共有フォルダを入力または選択してください",
+  "libSrcEditLocalTitle": "ローカルフォルダを編集",
+  "libSrcEditNetworkTitle": "ネットワークソースを編集",
+  "libAddLocalDir": "ローカルフォルダ追加",
+  "libAddNetworkResource": "ネットワークソース追加",
+  "libSrcAddTitle": "ソースを追加",
+  "libSrcLocalFolderSeg": "ローカル",
+  "libSrcProtocolLabel": "プロトコル",
+  "libSrcProtoWebDav": "WebDAV（クラウド連携含む）",
+  "libSrcProtoFeed": "M3U／JSON 購読",
+  "libSrcDisplayNameLabel": "表示名（任意）",
+  "libSrcWebDavUrlLabel": "WebDAV URL",
+  "libSrcUserOptionalLabel": "ユーザー名（任意）",
+  "libSrcCloudHintTitle": "クラウドストレージを視聴しますか？",
+  "libSrcCloudGuideBtn": "手順",
+  "libSrcCloudHintSub": "OpenList／AList／CloudDrive2 で WebDAV 化して上の欄に入力してください（302 対応）。",
+  "libSrcOpenListName": "OpenList",
+  "libSrcCloudDrive2Name": "CloudDrive2",
+  "libSrcHostRequiredLabel": "ホスト／IP *",
+  "libSrcPortLabel": "ポート",
+  "libSrcExportPathRequiredLabel": "エクスポートパス *",
+  "libSrcNfsExportHelper": "NAS 側で非特権ポートを許可。削除には rw 権限が必要",
+  "libSrcBrowseBtn": "参照",
+  "libSrcSubdirOptionalLabel": "サブフォルダ（任意）",
+  "libSrcFeedUrlLabel": "購読 URL",
+  "libSrcFeedFormatLabel": "形式",
+  "libSrcFeedFormatAuto": "自動判定（M3U／JSON）",
+  "libSrcFeedFormatM3u": "M3U／M3U8 リスト",
+  "libSrcFeedFormatJson": "JSON／MacCMS",
+  "libSrcRefererOptionalLabel": "Referer（任意）",
+  "libSrcAllLocalVideosChip": "端末の全動画",
+  "libSrcLocalLibraryShort": "端末ライブラリ",
+  "libSrcDirPathLabel": "フォルダパス",
+  "libSrcPickBtn": "選択",
+  "libSrcSmbUserLabel": "ユーザー名（空欄でゲスト）",
+  "libSrcShareRequiredLabel": "共有フォルダ *",
+  "libSrcShareHint": "movies または参照",
+  "libSrcShareHelper": "「参照」で複数選択可（/ は不要）",
+  "libSrcMultiShareRootHelper": "複数共有時は各ルートをスキャンします",
+  "libSrcDomainOptionalLabel": "ワークグループ／ドメイン（任意）",
+  "libSrcTestConnBtn": "接続テスト",
+  "libSrcSaveAndScanBtn": "保存してスキャン",
+  "libSrcPickSmbSharesTitle": "共有フォルダを選択（{host}）",
+  "@libSrcPickSmbSharesTitle": {
+    "placeholders": {
+      "host": {
+        "type": "String"
+      }
+    }
+  },
+  "libSrcSelectedSharesCount": "{selected}／{total} 選択済み",
+  "@libSrcSelectedSharesCount": {
+    "placeholders": {
+      "selected": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "libSrcConfirmCountBtn": "決定（{count}）",
+  "@libSrcConfirmCountBtn": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libWebDemoLibrary": "Web デモライブラリ",
+  "libOfflineSourcesSuffix": "（{count} ソースがオフライン）",
+  "@libOfflineSourcesSuffix": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libBatchEnrichDone": "{count} 本の AI 解析／取得を完了",
+  "@libBatchEnrichDone": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libBatchEnrichFailed": "解析・取得失敗：{error}",
+  "@libBatchEnrichFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "libBatchCacheDone": "{count} 本を端末にキャッシュしました",
+  "@libBatchCacheDone": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libBatchCacheFailed": "キャッシュ失敗：{error}",
+  "@libBatchCacheFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "libBatchClearCacheDone": "{count} 件のキャッシュを削除しました",
+  "@libBatchClearCacheDone": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libBatchRestoreInterestedDone": "{count} 本を復元しました",
+  "@libBatchRestoreInterestedDone": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libBatchRestoreTrashDone": "ゴミ箱から {count} 本を復元しました",
+  "@libBatchRestoreTrashDone": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libBatchRestoreTrashPartial": "{restored} 本復元、{failed} 本失敗。元フォルダや同名ファイルを確認してください",
+  "@libBatchRestoreTrashPartial": {
+    "placeholders": {
+      "restored": {
+        "type": "String"
+      },
+      "failed": {
+        "type": "String"
+      }
+    }
+  },
+  "libRestoreCancelled": "復元をキャンセルしました",
+  "libRestoreFailed": "復元失敗：{error}",
+  "@libRestoreFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "libBatchDeletePermTitle": "完全に削除しますか？",
+  "libBatchDeletePermBody": "選択した {count} 本（{size}）を完全削除しますか？元に戻せません。",
+  "@libBatchDeletePermBody": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      },
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "libPermDeleteBtn": "完全削除",
+  "libBatchDeletedPermSnack": "{count} 本を完全削除しました",
+  "@libBatchDeletedPermSnack": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libBatchMovedTrashSnack": "{count} 本をゴミ箱へ移動しました",
+  "@libBatchMovedTrashSnack": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libCleanupCancelled": "キャンセルしました",
+  "libDeleteSourceTitle": "ソースを削除",
+  "libDeleteSourceBody": "「{name}」を削除しますか？\nアプリ内の索引のみ消去され、端末や NAS の元ファイルは削除されません。",
+  "@libDeleteSourceBody": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "libSourceRemovedSnack": "「{name}」を削除しました",
+  "@libSourceRemovedSnack": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "libSourceEditConfig": "設定変更",
+  "libSourceRescan": "再スキャン",
+  "libSourceSpeedTest": "速度測定",
+  "libScanCancelledNote": "（手動停止・取得分は保持）",
+  "libScanLimitNote": "（上限到達・サブフォルダ指定を推奨）",
+  "libScanSkippedNote": "、{count} 個の異常フォルダをスキップ",
+  "@libScanSkippedNote": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libScanRemovedNote": "、{count} 件の無効記録を整理",
+  "@libScanRemovedNote": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libScanDoneRemote": "スキャン完了：「{name}」で {count} 本発見{removed}{skipped}{limit}{cancelled}",
+  "@libScanDoneRemote": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "count": {
+        "type": "String"
+      },
+      "removed": {
+        "type": "String"
+      },
+      "skipped": {
+        "type": "String"
+      },
+      "limit": {
+        "type": "String"
+      },
+      "cancelled": {
+        "type": "String"
+      }
+    }
+  },
+  "libScanDoneLocalRemoved": "スキャン完了：「{name}」で {count} 本発見、{removed} 件の無効記録を整理",
+  "@libScanDoneLocalRemoved": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "count": {
+        "type": "String"
+      },
+      "removed": {
+        "type": "String"
+      }
+    }
+  },
+  "libScanDoneLocal": "スキャン完了：「{name}」で {count} 本発見",
+  "@libScanDoneLocal": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libScanFailed": "スキャン失敗：{error}",
+  "@libScanFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "libAllFilesAccessTitle": "「すべてのファイルへのアクセス」を許可",
+  "libAllFilesAccessBody": "フォルダ非表示の初回設定として 1 度だけ許可が必要です。以降はワンタップで切替できます。",
+  "libAllFilesAccessGrantBtn": "設定を開く",
+  "libAllFilesAccessDeniedSnack": "権限が許可されていないためキャンセルしました",
+  "libMigrateLegacyTitle": "旧形式の非公開動画を移行しますか？",
+  "libMigrateLegacyBody": "移行後はライブラリとフィードから直接再生でき、アプリロックで保護されます。",
+  "libMigrateLegacyDone": "{count} 本を非公開保存へ移行しました",
+  "@libMigrateLegacyDone": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libMigrateLegacyFailed": "移行未完了：{error}",
+  "@libMigrateLegacyFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "libContinueBtn": "続ける",
+  "libLockHideShort": "非表示",
+  "libIosMoveProDesc": "写真アプリの動画をアプリ専用領域へ移動します。",
+  "libIosFilesAppName": "「ファイル」アプリ",
+  "libIosRestoreTitle": "{count} 本を {dest} に戻しますか？",
+  "@libIosRestoreTitle": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      },
+      "dest": {
+        "type": "String"
+      }
+    }
+  },
+  "libIosLockTitle": "{count} 本を非表示にしますか？",
+  "@libIosLockTitle": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libIosRestoreFilesBody": "復元後、{dest} で表示されます。",
+  "@libIosRestoreFilesBody": {
+    "placeholders": {
+      "dest": {
+        "type": "String"
+      }
+    }
+  },
+  "libIosRestorePhotosBody": "復元後、{dest} に新しい項目として保存されます。",
+  "@libIosRestorePhotosBody": {
+    "placeholders": {
+      "dest": {
+        "type": "String"
+      }
+    }
+  },
+  "libIosLockBody": "約 {size} を取り込み、検証後に元動画の削除確認を行います。iCloud や同期端末にも影響します。アプリ削除時に消えるため事前バックアップを推奨します。",
+  "@libIosLockBody": {
+    "placeholders": {
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "libIosRestoredSnack": "{dest} に復元しました",
+  "@libIosRestoredSnack": {
+    "placeholders": {
+      "dest": {
+        "type": "String"
+      }
+    }
+  },
+  "libIosMovedPrivateSnack": "非公開領域へ移動しました（AIxPlayer 内のみ）",
+  "libIosMoveFailedSnack": "未完了です。更新して確認してください：{error}",
+  "@libIosMoveFailedSnack": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "libIosLockFolderTitle": "フォルダ全体を非表示にしますか？",
+  "libIosLockFolderBody": "フォルダ内の全ファイルが「ファイル」からアプリ内へ移動します。アプリ削除で消えるため先にバックアップしてください。",
+  "libToggleFolderVisFailed": "表示切替に失敗しました",
+  "libFolderHiddenSnack": "「{name}」を非表示にしました（アプリ内のみ）",
+  "@libFolderHiddenSnack": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "libFolderUnhiddenSnack": "「{name}」の非表示を解除しました",
+  "@libFolderUnhiddenSnack": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "libLocalRefreshedNew": "更新完了：{count} 本の新規動画を発見",
+  "@libLocalRefreshedNew": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libLocalRefreshedUpToDate": "ローカルは最新です（{count} 本）",
+  "@libLocalRefreshedUpToDate": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libNetRefreshFailed": "ネットワーク更新に失敗。接続を確認してください",
+  "libNetRefreshFailNote": "、{count} ソースが失敗",
+  "@libNetRefreshFailNote": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libNetRefreshed": "ネットワーク更新完了（{count} 本{removed}{failed}）",
+  "@libNetRefreshed": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      },
+      "removed": {
+        "type": "String"
+      },
+      "failed": {
+        "type": "String"
+      }
+    }
+  },
+  "libCleanupProName": "重複検出・容量整理アシスタント",
+  "libCleanupProDesc": "未視聴大容量の分析と重複指紋整理は Pro 限定機能です。通常削除とゴミ箱は無料です。",
+  "libCleanupFailed": "整理失敗：{error}",
+  "@libCleanupFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "libIosUnknownLocalSource": "ローカル動画の元情報を確認できません",
+  "libIosDeletedCount": "{count} 本削除しました",
+  "@libIosDeletedCount": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libIosDeletedPartial": "{count} 本削除、{failed} 本失敗（記録保持）",
+  "@libIosDeletedPartial": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      },
+      "failed": {
+        "type": "String"
+      }
+    }
+  },
+  "libLocalTrashEmpty": "ローカルのゴミ箱は空です",
+  "libEmptyLocalTrashTitle": "ローカルのゴミ箱を空にしますか？",
+  "libEmptyLocalTrashPhotosBody": "絞り込み外の項目を含む全ローカルゴミ箱動画（{count} 本・{size}）を削除します。アプリ内ファイルは復元不可。写真削除をキャンセルすると全体を中止します。",
+  "@libEmptyLocalTrashPhotosBody": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      },
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "libEmptyLocalTrashBody": "絞り込み外の項目を含む全ローカルゴミ箱動画（{count} 本・{size}）を削除します。アプリ内ファイルは復元不可。",
+  "@libEmptyLocalTrashBody": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      },
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "libConfirmEmptyBtn": "空にする",
+  "libEmptyTrashCancelled": "中止しました。すべての動画を保持しています",
+  "libEmptyTrashFailed": "未完了：{error}",
+  "@libEmptyTrashFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "libEmptiedSwipeTrash": ".swipe_trash を空にしました（{count} 件解放）",
+  "@libEmptiedSwipeTrash": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libRestoredItemSnack": "復元しました：{title}",
+  "@libRestoredItemSnack": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "libAiSearchProName": "AI 自然言語検索",
+  "libAiSearchProDesc": "ライブラリ横断の AI 意味検索と再順位付けは Pro 限定です。キーワード検索とタグ絞り込みは無料です。",
+  "libViewSwitchedSnack": "表示切替：{mode}",
+  "@libViewSwitchedSnack": {
+    "placeholders": {
+      "mode": {
+        "type": "String"
+      }
+    }
+  },
+  "libPickBrowseModeTitle": "表示レイアウトを選択",
+  "libSortNewestShort": "新しい順",
+  "libSortOldestShort": "古い順",
+  "libSortNameAscShort": "名前 A-Z",
+  "libSortNameDescShort": "名前 Z-A",
+  "libSortSizeDescShort": "容量 大→小",
+  "libSortSizeAscShort": "容量 小→大",
+  "libSortDurationDescShort": "時間 長→短",
+  "libSortDurationAscShort": "時間 短→長",
+  "libSortLastPlayed": "最近視聴",
+  "libSortPlayCountDescShort": "再生 多→少",
+  "libSortPlayCountAscShort": "再生 少→多",
+  "libSortColdLargeShort": "未視聴大容量",
+  "libEmptyTrashIos": "ゴミ箱は空です",
+  "libEmptyTrashSwipe": "ゴミ箱（.swipe_trash）は空です",
+  "libEmptyUnwatched": "未視聴の動画はありません",
+  "libEmptyDisliked": "「興味なし」の動画はありません",
+  "libEmptyCached": "キャッシュ済みのネットワーク動画はありません",
+  "libEmptySizeFilter": "サイズ条件（{range}）に合う動画はありません",
+  "@libEmptySizeFilter": {
+    "placeholders": {
+      "range": {
+        "type": "String"
+      }
+    }
+  },
+  "libEmptyTagFilter": "選択した分類／タグに合う動画はありません",
+  "libEmptyNetwork": "ネットワーク動画がありません（SMB／NFS／WebDAV 対応）",
+  "libEmptyLocal": "ローカル動画がありません。右上からスキャンまたは追加してください",
+  "libTagFilterSheetTitle": "分類とタグで絞り込み",
+  "libManageCatsBtn": "分類管理",
+  "libSearchCatOrTagHint": "分類・タグを検索…",
+  "libCatGroupSelected": "グループ選択中",
+  "libFilterWholeCat": "グループで絞る",
+  "libCatTagFilterChip": "分類・タグ",
+  "libCatTagFilterChipCount": "分類・タグ（{count}）",
+  "@libCatTagFilterChipCount": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libSortNewestOpt": "新しい順（日付降順）",
+  "libSortOldestOpt": "古い順（日付昇順）",
+  "libSortSizeDescOpt": "サイズが大きい順",
+  "libSortSizeAscOpt": "サイズが小さい順",
+  "libSortNameAscOpt": "名前 A-Z",
+  "libSortNameDescOpt": "名前 Z-A",
+  "libSortDurationDescOpt": "再生時間が長い順",
+  "libSortDurationAscOpt": "再生時間が短い順",
+  "libSortPlayCountDescOpt": "よく見る順",
+  "libSortPlayCountAscOpt": "再生回数が少ない順",
+  "libSortColdLargeOpt": "未視聴の大容量を優先",
+  "libCloseSortMenu": "並び替えを閉じる",
+  "libOfflineBannerSummaryMulti": "{first}（{count} ソースがオフライン）",
+  "@libOfflineBannerSummaryMulti": {
+    "placeholders": {
+      "first": {
+        "type": "String"
+      },
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libOfflineBannerBody": "{summary}\nキャッシュ記録を表示中。保存済み動画は再生できます。",
+  "@libOfflineBannerBody": {
+    "placeholders": {
+      "summary": {
+        "type": "String"
+      }
+    }
+  },
+  "libCheckingSourcesBtn": "確認中",
+  "libSortModeTooltip": "並び替え",
+  "libClearFiltersBtn": "絞り込み解除",
+  "libRestoreToPhotosBtn": "写真へ復元",
+  "libRestoreBtn": "復元",
+  "libBatchClearCacheBtn": "キャッシュ削除",
+  "libBatchCacheSelectedBtn": "キャッシュ",
+  "libBatchAiEnrichBtn": "AI 解析",
+  "libIosMovingBanner": "移行・検証中です。アプリを閉じずにお待ちください",
+  "libBrowseModeTooltip": "{mode}（タップで切替・長押しで選択）",
+  "@libBrowseModeTooltip": {
+    "placeholders": {
+      "mode": {
+        "type": "String"
+      }
+    }
+  },
+  "libSearchVideosHint": "動画を検索…",
+  "libClearSearchTooltip": "検索を消去",
+  "libMoreActionsTooltip": "その他",
+  "libScanAllLocalDone": "端末スキャン完了：{count} 本発見",
+  "@libScanAllLocalDone": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libMigrateLegacyMenu": "旧非公開動画を移行",
+  "libScanAllLocalMenu": "端末の全動画をスキャン",
+  "libCacheTasksMenu": "キャッシュタスクと進捗",
+  "libManageSourceTooltip": "ソース管理",
+  "libFilterUnwatched": "未視聴",
+  "libFilterCached": "保存済",
+  "libEmptyLocalTrashTooltip": "ローカルゴミ箱を空にする",
+  "libScanProgressWebDav": "WebDAV スキャン中：{dirs} フォルダ · {videos} 本発見 · 並列 {concurrency}",
+  "@libScanProgressWebDav": {
+    "placeholders": {
+      "dirs": {
+        "type": "String"
+      },
+      "videos": {
+        "type": "String"
+      },
+      "concurrency": {
+        "type": "String"
+      }
+    }
+  },
+  "libScanProgressOther": "{protocol} スキャン中：{dirs} フォルダ · {videos} 本発見{skipped}",
+  "@libScanProgressOther": {
+    "placeholders": {
+      "protocol": {
+        "type": "String"
+      },
+      "dirs": {
+        "type": "String"
+      },
+      "videos": {
+        "type": "String"
+      },
+      "skipped": {
+        "type": "String"
+      }
+    }
+  },
+  "libScanProgressSkippedSuffix": " · {count} 件スキップ",
+  "@libScanProgressSkippedSuffix": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libStopBtn": "停止",
+  "libAddNetworkSourceBtn": "ネットワーク追加",
+  "libCurrentFolderEmpty": "このフォルダに動画はありません",
+  "libBackToRootBtn": "ルートに戻る",
+  "libFolderLockProName": "フォルダ非表示ロック",
+  "libFolderLockProDesc": "ロックしたフォルダは AIxPlayer 内のみに表示され、写真アプリから隠れます。Pro で解除できます。",
+  "libSpeedTestTitle": "速度測定 · {name}",
+  "@libSpeedTestTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "libSpeedTestRunning": "遅延と読み込み速度を測定中…",
+  "libSpeedTestLatency": "遅延：{ms} ms",
+  "@libSpeedTestLatency": {
+    "placeholders": {
+      "ms": {
+        "type": "String"
+      }
+    }
+  },
+  "libSpeedTestReadSpeed": "読込速度：{mbps} MB/s（{bits} Mbps）",
+  "@libSpeedTestReadSpeed": {
+    "placeholders": {
+      "mbps": {
+        "type": "String"
+      },
+      "bits": {
+        "type": "String"
+      }
+    }
+  },
+  "libSpeedTestSample": "計測：{mb} MB／{sec} 秒",
+  "@libSpeedTestSample": {
+    "placeholders": {
+      "mb": {
+        "type": "String"
+      },
+      "sec": {
+        "type": "String"
+      }
+    }
+  },
+  "libSpeedTestNoVideos": "動画がないため速度計測をスキップしました",
+  "libSpeedTestNoSample": "有効な速度データを取得できませんでした",
+  "libSpeedTestQuality": "快適度：{quality}",
+  "@libSpeedTestQuality": {
+    "placeholders": {
+      "quality": {
+        "type": "String"
+      }
+    }
+  },
+  "libSpeedTestFailed": "測定失敗",
+  "libSpeedTestRetestBtn": "再測定",
+  "libCardViewsBadge": "👁 {count} 回",
+  "@libCardViewsBadge": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libListPlaysCount": "{count} 回再生",
+  "@libListPlaysCount": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  }
+}

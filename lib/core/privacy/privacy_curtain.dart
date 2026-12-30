@@ -2,6 +2,8 @@ import 'dart:ui';
 
 import 'package:flutter/material.dart';
 
+import '../l10n/app_localizations.dart';
+
 /// Top-level privacy wrapper that:
 /// 1. Covers the screen with a dark Gaussian blur curtain whenever the app
 ///    moves to `inactive`, `hidden`, or `paused` lifecycle states.
@@ -91,7 +93,7 @@ class _PrivacyCurtainWrapperState extends State<PrivacyCurtainWrapper>
         _pinError = null;
       });
     } else {
-      setState(() => _pinError = 'PIN 码不正确，请重试');
+      setState(() => _pinError = AppLocalizations.of(context).s.privacyPinWrong);
     }
   }
 
@@ -110,6 +112,7 @@ class _PrivacyCurtainWrapperState extends State<PrivacyCurtainWrapper>
 
   @override
   Widget build(BuildContext context) {
+    final s = AppLocalizations.of(context).s;
     return Stack(
       children: [
         widget.child,
@@ -121,14 +124,14 @@ class _PrivacyCurtainWrapperState extends State<PrivacyCurtainWrapper>
               child: Container(
                 color: Colors.black.withValues(alpha: 0.92),
                 alignment: Alignment.center,
-                child: const Column(
+                child: Column(
                   mainAxisSize: MainAxisSize.min,
                   children: [
-                    Icon(Icons.lock_outline, size: 56, color: Colors.white70),
-                    SizedBox(height: 12),
+                    const Icon(Icons.lock_outline, size: 56, color: Colors.white70),
+                    const SizedBox(height: 12),
                     Text(
-                      '隐私保护已开启',
-                      style: TextStyle(color: Colors.white70, fontSize: 16),
+                      s.privacyCurtainTitle,
+                      style: const TextStyle(color: Colors.white70, fontSize: 16),
                     ),
                   ],
                 ),
@@ -150,9 +153,9 @@ class _PrivacyCurtainWrapperState extends State<PrivacyCurtainWrapper>
                       children: [
                         const Icon(Icons.shield_outlined, size: 52),
                         const SizedBox(height: 12),
-                        const Text(
-                          '应用已锁定',
-                          style: TextStyle(
+                        Text(
+                          s.privacyLockTitle,
+                          style: const TextStyle(
                             fontSize: 20,
                             fontWeight: FontWeight.w600,
                           ),
@@ -164,7 +167,7 @@ class _PrivacyCurtainWrapperState extends State<PrivacyCurtainWrapper>
                           keyboardType: TextInputType.number,
                           maxLength: 6,
                           decoration: InputDecoration(
-                            labelText: '输入 PIN 码',
+                            labelText: s.privacyPinHint,
                             errorText: _pinError,
                             border: const OutlineInputBorder(),
                           ),
@@ -176,14 +179,14 @@ class _PrivacyCurtainWrapperState extends State<PrivacyCurtainWrapper>
                           children: [
                             FilledButton(
                               onPressed: _submitPin,
-                              child: const Text('解锁'),
+                              child: Text(s.privacyUnlockBtn),
                             ),
                             if (widget.onRequestBiometric != null) ...[
                               const SizedBox(width: 12),
                               OutlinedButton.icon(
                                 onPressed: _tryBiometric,
                                 icon: const Icon(Icons.fingerprint),
-                                label: const Text('生物识别'),
+                                label: Text(s.privacyBiometricBtn),
                               ),
                             ],
                           ],

@@ -1,0 +1,80 @@
+# SMB 兼容性实验室：用不同 Samba 配置模拟 NAS（飞牛 / 雷克沙等）。
+# 只读挂载 D:/nas_test_videos，宿主端口 1445-1455（不占用 Windows 自带的 445）。
+# 用法见 README.md。profiles: a=认证/共享名，b=协议/签名/加密，c=老固件。
+x-base: &base
+  restart: "no"
+  volumes:
+    - "D:/nas_test_videos:/data:ro"
+
+services:
+  # ---- A 组：认证方式与共享名 ----
+  a1-anon:
+    <<: *base
+    profiles: [a, all]
+    build: {context: ., args: {ALPINE: "3.19"}}
+    ports: ["1445:445"]
+    environment: {AUTH: anon, SHARE: photo}
+  a2-guest:
+    <<: *base
+    profiles: [a, all]
+    build: {context: ., args: {ALPINE: "3.19"}}
+    ports: ["1446:445"]
+    environment: {AUTH: guest, SHARE: photo}
+  a3-password:
+    <<: *base
+    profiles: [a, all]
+    build: {context: ., args: {ALPINE: "3.19"}}
+    ports: ["1447:445"]
+    environment: {AUTH: user, SMB_USER: test, SMB_PASS: "123456", SHARE: photo}
+  a4-special-password:
+    <<: *base
+    profiles: [a, all]
+    build: {context: ., args: {ALPINE: "3.19"}}
+    ports: ["1448:445"]
+    environment: {AUTH: user, SMB_USER: test, SMB_PASS: "P@ss#1!w0rd%", SHARE: photo}
+  a5-chinese-share:
+    <<: *base
+    profiles: [a, all]
+    build: {context: ., args: {ALPINE: "3.19"}}
+    ports: ["1449:445"]
+    environment: {AUTH: user, SMB_USER: test, SMB_PASS: "123456", SHARE: "单位"}
+
+  # ---- B 组：飞牛式 / 协议、签名、加密 ----
+  b1-strict:
+    <<: *base
+    profiles: [b, all]
+    build: {context: ., args: {ALPINE: "3.19"}}
+    ports: ["1450:445"]
+    environment: {AUTH: user, SMB_USER: test, SMB_PASS: "123456", SHARE: photo, MIN_PROTO: SMB2_02, SIGNING: mandatory, NTLM: ntlmv2-only}
+  b2-smb3-only:
+    <<: *base
+    profiles: [b, all]
+    build: {context: ., args: {ALPINE: "3.19"}}
+    ports: ["1451:445"]
+    environment: {AUTH: user, SMB_USER: test, SMB_PASS: "123456", SHARE: photo, MIN_PROTO: SMB3}
+  b3-smb3-encrypt:
+    <<: *base
+    profiles: [b, all]
+    build: {context: ., args: {ALPINE: "3.19"}}
+    ports: ["1452:445"]
+    environment: {AUTH: user, SMB_USER: test, SMB_PASS: "123456", SHARE: photo, MIN_PROTO: SMB3, ENCRYPT: required}
+
+  # ---- C 组：雷克沙式老固件 ----
+  c1-legacy-anon:
+    <<: *base
+    profiles: [c, all]
+    build: {context: ., args: {ALPINE: "3.14"}}
+    ports: ["1453:445"]
+    environment: {AUTH: anon, SHARE: lexar, MIN_PROTO: NT1, MAX_PROTO: SMB2, SIGNING: disabled, NTLM: "yes"}
+  c2-legacy-password:
+    <<: *base
+    profiles: [c, all]
+    build: {context: ., args: {ALPINE: "3.14"}}
+    ports: ["1454:445"]
+    environment: {AUTH: user, SMB_USER: test, SMB_PASS: "123456", SHARE: lexar, MIN_PROTO: NT1, MAX_PROTO: NT1, SIGNING: disabled, NTLM: "yes"}
+  c3-old-samba:
+    <<: *base
+    profiles: [c, all]
+    build: {context: ., args: {ALPINE: "3.14"}}
+    ports: ["1455:445"]
+    environment: {AUTH: user, SMB_USER: test, SMB_PASS: "123456", SHARE: lexar, MIN_PROTO: SMB2_02, MAX_PROTO: SMB2_10}

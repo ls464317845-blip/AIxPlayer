@@ -72,7 +72,7 @@ class _NoopVideoEngine implements VideoEngine {
 
 void main() {
   group('Pro suite entitlements', () {
-    test('free preset keeps 3 base themes and gates Pro suite capabilities', () {
+    test('free preset keeps 4 base themes and gates Pro suite capabilities', () {
       const free = ProEntitlement.free();
       expect(free.isPro, isFalse);
       expect(free.canUseFolderLock, isFalse);
@@ -85,6 +85,7 @@ void main() {
       expect(free.canUseTheme(AppThemePreset.iosDark), isTrue);
       expect(free.canUseTheme(AppThemePreset.iosLight), isTrue);
       expect(free.canUseTheme(AppThemePreset.auroraTeal), isTrue);
+      expect(free.canUseTheme(AppThemePreset.obsidianGold), isTrue);
 
       for (final preset in AppThemePreset.values) {
         if (!kFreeThemePresets.contains(preset)) {
@@ -135,7 +136,7 @@ void main() {
         );
         await tester.pumpAndSettle();
 
-        // Free base theme works
+        // Free base theme works (auroraTeal & Nebula Violet / obsidianGold)
         await tester.tap(find.byKey(const Key('theme_tile_auroraTeal')));
         await tester.pumpAndSettle();
         expect(
@@ -143,13 +144,30 @@ void main() {
           AppThemePreset.auroraTeal,
         );
 
-        // Pro theme shows dialog and does NOT change preset
+        await tester.drag(
+          find.byKey(const Key('theme_tile_auroraTeal')),
+          const Offset(-160, 0),
+        );
+        await tester.pumpAndSettle();
         await tester.tap(find.byKey(const Key('theme_tile_obsidianGold')));
+        await tester.pumpAndSettle();
+        expect(
+          container.read(appPreferencesProvider).themePreset,
+          AppThemePreset.obsidianGold,
+        );
+
+        // Pro theme shows dialog and does NOT change preset
+        await tester.drag(
+          find.byKey(const Key('theme_tile_obsidianGold')),
+          const Offset(-250, 0),
+        );
+        await tester.pumpAndSettle();
+        await tester.tap(find.byKey(const Key('theme_tile_sakuraVelvet')));
         await tester.pumpAndSettle();
         expect(find.textContaining('Pro 功能'), findsOneWidget);
         expect(
           container.read(appPreferencesProvider).themePreset,
-          AppThemePreset.auroraTeal,
+          AppThemePreset.obsidianGold,
         );
         await tester.tap(find.text('知道了'));
         await tester.pumpAndSettle();

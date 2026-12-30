@@ -3,6 +3,8 @@ import 'dart:convert';
 import 'package:cryptography/cryptography.dart';
 import 'package:flutter/foundation.dart';
 
+import '../l10n/app_localizations.dart';
+
 /// Embedded Ed25519 public key (base64) used to verify offline Pro license keys.
 ///
 /// The matching private key lives ONLY on the developer's machine inside the
@@ -15,6 +17,37 @@ const String kProLicensePublicKeyBase64 = String.fromEnvironment(
 
 /// Optional set of revoked license IDs (e.g., publicly leaked keys).
 const Set<String> kRevokedLicenseIds = <String>{};
+
+/// Pure clock-rollback protection helper for time-limited (`exp > 0`) offline
+/// licenses. Lifetime (`exp == 0`) licenses are never affected.
+class ProLicenseClockGuard {
+  const ProLicenseClockGuard._();
+
+  /// 5-minute tolerance to avoid false positives from NTP clock adjustments.
+  static const int kClockRollbackToleranceSec = 300;
+
+  /// Returns `true` when [nowSec] moved backwards more than
+  /// [kClockRollbackToleranceSec] relative to [highWaterSec].
+  static bool isClockRolledBack({
+    required int nowSec,
+    required int highWaterSec,
+  }) {
+    if (highWaterSec <= 0) return false;
+    return nowSec < highWaterSec - kClockRollbackToleranceSec;
+  }
+
+  /// Returns the updated high-water timestamp when [nowSec] advances beyond
+  /// [currentHighWaterSec] by more than [kClockRollbackToleranceSec].
+  static int nextHighWaterSec({
+    required int nowSec,
+    required int currentHighWaterSec,
+  }) {
+    if (nowSec > currentHighWaterSec + kClockRollbackToleranceSec) {
+      return nowSec;
+    }
+    return currentHighWaterSec;
+  }
+}
 
 /// Parsed and verified payload of an offline Ed25519 Pro license key.
 @immutable
@@ -35,12 +68,59 @@ class VerifiedProLicense {
 
   bool get isLifetime => expiresAtEpochSec == 0;
 
+  /// Returns `true` when this license is time-limited and has expired at [now].
+  bool isExpiredAt(DateTime now) {
+    if (isLifetime) return false;
+    final nowSec = now.toUtc().millisecondsSinceEpoch ~/ 1000;
+    return nowSec > expiresAtEpochSec;
+  }
+
+  /// Remaining whole days (rounded up) at [now], or `null` for lifetime keys.
+  int? remainingDaysAt(DateTime now) {
+    if (isLifetime) return null;
+    final nowSec = now.toUtc().millisecondsSinceEpoch ~/ 1000;
+    final diffSec = expiresAtEpochSec - nowSec;
+    if (diffSec <= 0) return 0;
+    return (diffSec + 86399) ~/ 86400;
+  }
+
+  /// Formats the expiry date in local calendar time as `YYYY-MM-DD`, or `null`
+  /// for lifetime keys.
+  String? formattedExpireDate() {
+    if (isLifetime) return null;
+    final dt = DateTime.fromMillisecondsSinceEpoch(
+      expiresAtEpochSec * 1000,
+      isUtc: true,
+    ).toLocal();
+    final y = dt.year.toString().padLeft(4, '0');
+    final m = dt.month.toString().padLeft(2, '0');
+    final d = dt.day.toString().padLeft(2, '0');
+    return '$y-$m-$d';
+  }
+
   String get tierDisplayName => switch (tier.toLowerCase()) {
+        'year1' => '1 年会员',
+        'year3' => '3 年会员',
+        'year5' => '5 年会员',
+        'lifetime' => 'Pro 永久会员',
         'founder50' => '首发创世会员',
         'early100' => '创世早鸟会员',
         'early300' => '早鸟永久会员',
         'early500' => '抢先永久会员',
         _ => 'Pro 永久会员',
+      };
+
+  String localizedTierDisplayName(AppLocalizations l10n) =>
+      switch (tier.toLowerCase()) {
+        'year1' => l10n.s.proTierYear1,
+        'year3' => l10n.s.proTierYear3,
+        'year5' => l10n.s.proTierYear5,
+        'lifetime' => l10n.s.proTierDefault,
+        'founder50' => l10n.s.proTierFounder50,
+        'early100' => l10n.s.proTierEarly100,
+        'early300' => l10n.s.proTierEarly300,
+        'early500' => l10n.s.proTierEarly500,
+        _ => l10n.s.proTierDefault,
       };
 }
 

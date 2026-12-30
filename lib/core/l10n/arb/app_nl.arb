@@ -1,0 +1,3248 @@
+{
+  "@@locale": "nl",
+  "tabFeed": "Feed",
+  "tabLibrary": "Bibliotheek",
+  "tabLocalLibrary": "Lokaal",
+  "tabNetworkLibrary": "Netwerk",
+  "tabBrowser": "Browser",
+  "tabSettings": "Instellingen",
+  "settingsTitle": "Instellingen",
+  "sectionAppearanceLanguage": "Uiterlijk en taal",
+  "themeTitle": "Thema",
+  "languageTitle": "Taal",
+  "followSystem": "Systeem volgen (Aanbevolen)",
+  "followSystemShort": "Systeem",
+  "followSystemSubtitle": "Volgt de apparaattaal, met verfijnde vertalingen voor de top 20 talen",
+  "searchLanguageHint": "Zoek taal of regio…",
+  "languagePickerTitle": "Kies taal (Top 20)",
+  "themeIosDark": "iOS Donker",
+  "themeIosLight": "iOS Licht",
+  "themeObsidian": "Obsidiaan Goud",
+  "themeAurora": "Aurora Cyaan",
+  "themeSakura": "Sakura Nevel",
+  "themeCatppuccin": "Catppuccin Mocha",
+  "themeTokyoNight": "Tokyo Night",
+  "themeNordFrost": "Nord Frost",
+  "themeRosePineDawn": "Rosé Pine Dawn",
+  "themeEverforest": "Everforest",
+  "sectionPlaybackStorage": "Verwijderen en cache",
+  "deleteMoveToTrashTitle": "Verplaats naar .swipe_trash (Aanbevolen)",
+  "deleteMoveToTrashSubtitle": "Herstel of leeg later via het filter Prullenbak",
+  "deletePermanentTitle": "Definitief verwijderen na bevestiging",
+  "deletePermanentSubtitle": "Verwijdert bestanden direct van opslag of NAS (onomkeerbaar)",
+  "thumbnailCacheTitle": "Miniatuurcache",
+  "thumbnailCacheSubtitle": "Verborgen met .nomedia · Limiet {cap} · In gebruik {size} MB",
+  "@thumbnailCacheSubtitle": {
+    "placeholders": {
+      "cap": {
+        "type": "String"
+      },
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "clearCacheButton": "Wissen",
+  "cacheClearedSnack": "Miniatuurcache gewist",
+  "sectionPrivacy": "Privacy en beveiliging",
+  "privacyCurtainTitle": "Vervagen en pauzeren op achtergrond",
+  "privacyCurtainSubtitle": "Vervaagt het scherm zodra je de app verlaat",
+  "secureScreenTitle": "Blokkeer screenshots en recente preview",
+  "secureScreenSubtitle": "Verbergt het huidige beeld in de Android-appwisselaar (FLAG_SECURE)",
+  "appLockTitle": "App-vergrendeling (PIN)",
+  "appLockSubtitle": "Ontgrendeling vereisen bij openen of hervatten",
+  "biometricTitle": "Biometrisch ontgrendelen toestaan",
+  "sectionAiEngine": "AI-analyse en model",
+  "aiSubtitle": "Ondersteunt multimodale vision-modellen (lokaal of cloud) voor samenvattingen, tags en slim zoeken.",
+  "saveAndTestConnection": "Opslaan & testen",
+  "testingConnection": "Testen…",
+  "favorite": "Favoriet",
+  "favorited": "Favoriet",
+  "notInterested": "Niet interessant",
+  "undoNotInterested": "Ongedaan maken",
+  "markedNotInterestedSnack": "Gemarkeerd als niet interessant",
+  "undoAction": "Ongedaan",
+  "manageTags": "Tags beheren",
+  "tagInputHint": "Voer tags in (kommagescheiden)…",
+  "addTagButton": "Toevoegen",
+  "saveButton": "Opslaan",
+  "existingTagsTitle": "Bestaande tags",
+  "enterFullscreen": "Volledig scherm",
+  "exitFullscreen": "Volledig scherm sluiten",
+  "exitClearScreen": "Bediening tonen",
+  "audioOnlyHeader": "Audiomodus · Speelt op achtergrond",
+  "switchToVideo": "Video tonen",
+  "emptyFeedTitle": "Nog geen video's",
+  "emptyFeedSubtitle": "Ga naar Bibliotheek om lokale mappen of een NAS (SMB)-share toe te voegen en te swipen.",
+  "scanLocalNow": "Lokale video's laden",
+  "goToLibrary": "Open Bibliotheek",
+  "viewsUnit": "weergaven",
+  "libraryTitle": "Bibliotheek",
+  "localLibraryTitle": "Lokaal",
+  "networkLibraryTitle": "Netwerk",
+  "allSources": "Alle bronnen",
+  "filterAll": "Alles",
+  "filterFavorites": "Favorieten",
+  "filterDisliked": "Afgewezen",
+  "filterTrash": "Prullenbak",
+  "searchLibraryHint": "Zoek titel of tags…",
+  "tagMatchAny": "Een van beide",
+  "tagMatchAll": "Alle tags",
+  "clearTagFilter": "Tagfilter wissen",
+  "batchSelect": "Selecteren",
+  "exitBatchSelect": "Klaar",
+  "selectAll": "Alles selecteren",
+  "deselectAll": "Niets selecteren",
+  "restoreInterested": "Herstellen",
+  "deleteSelected": "Verwijderen",
+  "autoPlayNext": "Volgende automatisch",
+  "autoPlayNextHint": "Ga automatisch verder na afloop",
+  "cleanupToTrash": "Naar Prullenbak",
+  "tagFilterLabel": "Tags",
+  "commonCancel": "Annuleren",
+  "commonConfirm": "Bevestigen",
+  "commonSave": "Opslaan",
+  "commonCopy": "Kopiëren",
+  "commonClose": "Sluiten",
+  "commonDelete": "Verwijderen",
+  "commonEdit": "Bewerken",
+  "commonAdd": "Toevoegen",
+  "commonRetry": "Opnieuw",
+  "commonDone": "Klaar",
+  "commonReset": "Resetten",
+  "commonClear": "Wissen",
+  "commonBack": "Terug",
+  "commonGotIt": "Begrepen",
+  "commonUnknown": "Onbekend",
+  "commonEnabled": "Aan",
+  "commonDisabled": "Uit",
+  "commonLoading": "Laden…",
+  "commonRefresh": "Vernieuwen",
+  "commonSearch": "Zoeken",
+  "commonMore": "Meer",
+  "commonOk": "OK",
+  "commonYes": "Ja",
+  "commonNo": "Nee",
+  "commonNever": "Nooit",
+  "commonSeconds": "{count}s",
+  "@commonSeconds": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "proBadge": "PRO",
+  "proTitle": "AIxPlayer Pro",
+  "proLifetimeMember": "AIxPlayer Pro Levenslang",
+  "proHeroSubtitle": "Eenmalige aankoop · Offline op apparaten · Alle toekomstige updates inbegrepen",
+  "proActivatedStatus": "Actief: {tier} (ID {id})",
+  "@proActivatedStatus": {
+    "placeholders": {
+      "tier": {
+        "type": "String"
+      },
+      "id": {
+        "type": "String"
+      }
+    }
+  },
+  "proPromoBanner": "Tijdelijke actie: ¥4.9 (normaal ¥24.9). Eindigt over 3 maanden. Levenslang.",
+  "proBenefitsTitle": "Pro-voordelen",
+  "proBenefitVaultTitle": "Verborgen privémappen",
+  "proBenefitVaultSub": "Schrijft .nomedia zodat mappen alleen in AIxPlayer zichtbaar zijn, niet in de galerij",
+  "proBenefitAiTitle": "AI-tagging en zoeksuite",
+  "proBenefitAiSub": "Keyframe-tags, natuurlijk zoeken, slimme aanbevelingen en AI-categorieën",
+  "proBenefitThemesTitle": "10 thema's en eigen pictogrammen",
+  "proBenefitThemesSub": "Ontgrendelt Catppuccin, Tokyo Night, Nord, Rosé Pine en eigen favorieticonen",
+  "proBenefitDownloadsTitle": "Onbeperkte snelle downloads",
+  "proBenefitDownloadsSub": "Heft de limiet van 3/dag op met multithread-downloads en hervatten",
+  "proBenefitStatsTitle": "Diepe statistieken & opschonen",
+  "proBenefitStatsSub": "Dubbele bestanden via vingerafdruk, oude bestanden opruimen en uitgebreide rapporten",
+  "proBenefitPriorityTitle": "Prioritaire hulp & vroege toegang",
+  "proBenefitPrioritySub": "Populaire functieverzoeken krijgen voorrang plus vroege toegang tot nieuwe versies",
+  "proPromoSectionTitle": "Introductieprijs",
+  "proPromoSectionSub": "Actie van 3 maanden. Gekochte licenties blijven voor altijd geldig zonder extra kosten.",
+  "proPromoTag": "ACTIE",
+  "proPromoPermanentNote": "Levenslange licentie · Daarna terug naar ¥24.9",
+  "proPromoOriginalPrice": "Normaal ¥24.9",
+  "proHowToBuyTitle": "Licentiesleutel verkrijgen",
+  "proHowToBuyStepsZh": "1. Kopieer het officiële QQ-groepsnummer hieronder en word lid\n2. Neem contact op met de beheerder voor je sleutel (AIX-...)\n3. Plak hem in de app om Pro offline te ontgrendelen",
+  "proOfficialQqGroup": "Officiële QQ-groep: {group}",
+  "@proOfficialQqGroup": {
+    "placeholders": {
+      "group": {
+        "type": "String"
+      }
+    }
+  },
+  "proCopiedQqGroup": "QQ-groep gekopieerd: {group}",
+  "@proCopiedQqGroup": {
+    "placeholders": {
+      "group": {
+        "type": "String"
+      }
+    }
+  },
+  "proCopiedQqGroupGuide": "QQ-groep {group} gekopieerd. Zoek in QQ om lid te worden en de beheerder te berichten.",
+  "@proCopiedQqGroupGuide": {
+    "placeholders": {
+      "group": {
+        "type": "String"
+      }
+    }
+  },
+  "proCopyQqBuyBtn": "Kopieer QQ-groep om te kopen",
+  "proHowToBuyStepsIntl": "1. Kopieer of bezoek de officiële GitHub-repo hieronder\n2. Open een Issue om de auteur een Pro-sleutel te vragen (AIX-...)\n3. Plak je sleutel in de app om Pro offline te ontgrendelen",
+  "proOfficialGithubLabel": "GitHub: {url}",
+  "@proOfficialGithubLabel": {
+    "placeholders": {
+      "url": {
+        "type": "String"
+      }
+    }
+  },
+  "proCopiedGithubGuide": "GitHub-URL gekopieerd: {url}",
+  "@proCopiedGithubGuide": {
+    "placeholders": {
+      "url": {
+        "type": "String"
+      }
+    }
+  },
+  "proCopyGithubBtn": "Kopieer GitHub-URL",
+  "proEnterExistingKeyBtn": "Ik heb al een sleutel · Nu activeren",
+  "proFeatureDialogTitle": "{feature} (Pro)",
+  "@proFeatureDialogTitle": {
+    "placeholders": {
+      "feature": {
+        "type": "String"
+      }
+    }
+  },
+  "proFeatureDialogDefaultDesc": "\"{feature}\" is een Pro-functie. Basisweergave, handmatige tags, lokale .nfo, basisthema's en 3 downloads/dag blijven gratis.",
+  "@proFeatureDialogDefaultDesc": {
+    "placeholders": {
+      "feature": {
+        "type": "String"
+      }
+    }
+  },
+  "proFeatureDialogPromo": "Tijdelijke levenslange actie:\n· Actieprijs ¥4.9 (normaal ¥24.9)\n· Eindigt over 3 maanden, daarna normale prijs",
+  "proFeatureDialogContactZh": "Licentiesleutel aanvragen:\nQQ-groep: {group}",
+  "@proFeatureDialogContactZh": {
+    "placeholders": {
+      "group": {
+        "type": "String"
+      }
+    }
+  },
+  "proFeatureDialogContactIntl": "Neem contact op via GitHub voor een sleutel:\n{url}",
+  "@proFeatureDialogContactIntl": {
+    "placeholders": {
+      "url": {
+        "type": "String"
+      }
+    }
+  },
+  "proEnterCodeBtn": "Sleutel invoeren",
+  "proBuyCodeBtn": "Pro nemen",
+  "proActivateDialogTitle": "AIxPlayer Pro activeren",
+  "proActivateDesc": "Plak je offline sleutel beginnend met AIX- om Pro zonder internet te ontgrendelen.",
+  "proActivateEmptyErr": "Voer een licentiesleutel in die begint met AIX-",
+  "proActivateInvalidErr": "Ongeldige, verlopen of foutieve sleutel. Controleer en probeer opnieuw.",
+  "proActivatedSnack": "Geactiveerd: {tier} (ID {id})",
+  "@proActivatedSnack": {
+    "placeholders": {
+      "tier": {
+        "type": "String"
+      },
+      "id": {
+        "type": "String"
+      }
+    }
+  },
+  "proActivatePromoHintZh": "Nog geen sleutel? Levenslange actie ¥4.9 (normaal ¥24.9, nog 3 maanden). Word lid van QQ-groep {group}.",
+  "@proActivatePromoHintZh": {
+    "placeholders": {
+      "group": {
+        "type": "String"
+      }
+    }
+  },
+  "proActivatePromoHintIntl": "Nog geen sleutel? Vraag een levenslange Pro-sleutel aan via GitHub ({url}).",
+  "@proActivatePromoHintIntl": {
+    "placeholders": {
+      "url": {
+        "type": "String"
+      }
+    }
+  },
+  "proActivateBuyRowBtn": "Sleutel aanvragen · Bekijk Pro-voordelen & prijzen",
+  "proClearLicenseBtn": "Licentie wissen",
+  "proActivateNowBtn": "Activeren",
+  "proTierFounder50": "Oprichtend lid",
+  "proTierEarly100": "Vroege oprichter",
+  "proTierEarly300": "Early Bird levenslang",
+  "proTierEarly500": "Vroege toegang levenslang",
+  "proTierDefault": "Pro levenslang",
+  "speedQualityLatencyOnly": "Alleen latentietest",
+  "speedQualityUltra": "Ultra (vloeiende 4K-remux)",
+  "speedQualitySmooth": "Vloeiend (makkelijk 1080p / 4K)",
+  "speedQualityGood": "Goed (vloeiend 1080p)",
+  "speedQualitySlow": "Traag (hoge bitrate kan bufferen)",
+  "cacheStrategyInstant": "Direct cachen",
+  "cacheStrategyBalanced": "Slim gebalanceerd",
+  "cacheStrategyDeepWatch": "Lang kijken (Standaard)",
+  "cacheStrategyDisabled": "Alleen streamen (Geen cache)",
+  "cacheStrategyInstantDesc": "Cachet de hele video op de achtergrond bij starten; ideaal op snelle wifi",
+  "cacheStrategyBalancedDesc": "Cachet na ≥ 5s of ≥ 30% gekeken om ruimte te sparen bij snel skippen",
+  "cacheStrategyDeepWatchDesc": "Cachet na ≥ 15s of ≥ 60% gekeken om opslag te besparen",
+  "cacheStrategyDisabledDesc": "Streamt realtime zonder lokale cachebestanden op te slaan",
+  "cacheRetention1Day": "1 dag",
+  "cacheRetention3Days": "3 dagen",
+  "cacheRetention7Days": "7 dagen (Standaard)",
+  "cacheRetention30Days": "30 dagen",
+  "cacheRetentionForever": "Voor altijd",
+  "cacheMaxSize2GbDefault": "2 GB (Standaard)",
+  "cacheTriggerAuto": "Auto-cache",
+  "cacheTriggerManual": "Handmatige cache",
+  "cachePausedDownload": "Gepauzeerd",
+  "cacheCanceledDownload": "Geannuleerd",
+  "aiModeStrict": "Strikt (Alleen bestaand)",
+  "aiModePreferExisting": "Voorkeur bestaand + weinig nieuw",
+  "aiModeFree": "Vrij genereren",
+  "aiModeStrictDesc": "Gebruikt alleen ingestelde tags uit gekozen categorieën; verzint nooit nieuwe.",
+  "aiModePreferExistingDesc": "Kiest eerst bestaande tags en voegt alleen zo nodig 1–2 nieuwe tags toe.",
+  "aiModeFreeDesc": "Laat AI vrij tags maken op basis van frames en titels.",
+  "portraitAutoClear1s": "1s",
+  "portraitAutoClear3s": "3s (Standaard)",
+  "portraitAutoClear5s": "5s",
+  "portraitAutoClear10s": "10s",
+  "portraitAutoClearNever": "Nooit",
+  "favIconHeart": "Zacht hart",
+  "favIconStar": "Ronde ster",
+  "favIconBookmark": "Bladwijzerlint",
+  "favIconDiamond": "Heldere diamant",
+  "favIconSparkle": "Vonk",
+  "favIconCustom": "Eigen pictogram",
+  "favIconHidden": "Verborgen",
+  "edgeSpeedTiered": "Trappenbalk (Aanbevolen)",
+  "edgeSpeedCapsule": "Apple-capsulebalk",
+  "edgeSpeedTieredDesc": "Toont duidelijk 2x / 1.5x / 1.25x / 1x / 0.75x voor blinde bediening",
+  "edgeSpeedCapsuleDesc": "Slanke doorschijnende balk met minder schermdekking; vervaagt na 1s",
+  "edgeActionVariableSpeed": "Multisnelheidsbalk",
+  "edgeActionFixed2xLock": "Vast 2x (Omlaag om te blokkeren)",
+  "edgeActionMenu": "Open afspeelmenu",
+  "edgeActionDeleteSlide": "Video verwijderen (Schuif)",
+  "edgeActionFixed2xLockShort": "Vast 2x",
+  "edgeActionMenuShort": "Menu",
+  "edgeActionDeleteSlideShort": "Schuif wissen",
+  "edgeActionVariableSpeedDesc": "Houd vast voor 5-stappenbalk; schuif omhoog/omlaag en laat los",
+  "edgeActionFixed2xLockDesc": "Houd vast voor 2x, schuif naar het slot om vast te zetten; laat los voor herstel",
+  "edgeActionMenuDesc": "Opent het afspeelmenu vanaf beide schermranden",
+  "edgeActionDeleteSlideDesc": "Toont een verwijderknop naast je duim; schuif erheen en laat los",
+  "videoFitContain": "Passend",
+  "videoFitCover": "Scherm vullen",
+  "videoFitFill": "Uitrekken",
+  "libBrowseFolder": "Mappen",
+  "libBrowseGrid2": "Raster 2 kol.",
+  "libBrowseGrid3": "Raster 3 kol.",
+  "libBrowseList": "Lijst",
+  "feedSourceAll": "Alle video's",
+  "feedSourceLocalOnly": "Alleen lokaal",
+  "feedSourceNetworkOnly": "Alleen netwerk",
+  "feedSourceCustom": "Aangepaste bronnen",
+  "feedSourceAllDesc": "Mixt video's uit lokale en netwerkbibliotheken",
+  "feedSourceLocalOnlyDesc": "Alleen video's van dit apparaat en lokale mappen",
+  "feedSourceNetworkOnlyDesc": "Alleen video's van SMB / WebDAV / NFS / feeds",
+  "feedSourceCustomDesc": "Alleen video's uit geselecteerde bronnen en mappen",
+  "netThumbAlways": "Altijd ophalen",
+  "netThumbCachedOnly": "Op aanvraag (Aanbevolen)",
+  "netThumbDisabled": "Uit",
+  "netThumbAlwaysDesc": "Haalt automatisch covers op tijdens bladeren en afspelen",
+  "netThumbCachedOnlyDesc": "Geen achtergrondstream; bewaart covers bij cachen, downloaden of 3s kijken",
+  "netThumbDisabledDesc": "Haalt geen netwerkcovers op; toont alleen placeholders",
+  "thumbCacheCap1GbDefault": "1 GB (Standaard)",
+  "iosDestAsk": "Altijd vragen",
+  "iosDestAskDesc": "Kies vóór elke download waar op te slaan",
+  "iosDestPhotos": "Foto's",
+  "iosDestPhotosDesc": "Opgeslagen video's verschijnen direct in de iPhone Foto's-app",
+  "iosDestFiles": "Bestanden · AIxPlayer",
+  "iosDestFilesDesc": "Opgeslagen in de Bestanden-map van de app, niet in Foto's",
+  "iosDestPrivate": "Alleen AIxPlayer",
+  "iosDestPrivateDesc": "Privé opgeslagen in de app; verwijderd bij deïnstallatie",
+  "iosDestDialogTitle": "Kies downloadlocatie",
+  "iosDestRemember": "Mijn keuze onthouden",
+  "dupReasonFingerprint": "Identieke grootte en begin-/eindvingerafdruk",
+  "dupReasonNameSize": "Identieke bestandsnaam en grootte",
+  "dupReasonSimilarTitle": "Gelijke genormaliseerde titel (kwaliteit kan verschillen)",
+  "updateErrRateLimited": "GitHub-limiet bereikt. Probeer later opnieuw.",
+  "updateErrHttp": "Controle mislukt (HTTP {code})",
+  "@updateErrHttp": {
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "updateErrNoVersion": "Kan externe versie niet lezen",
+  "updateErrTimeout": "Time-out. GitHub is mogelijk onbereikbaar.",
+  "updateErrParse": "Versie-info kon niet worden gelezen",
+  "updateErrNetwork": "Netwerkfout. GitHub is mogelijk onbereikbaar.",
+  "updateUnknownVersion": "Onbekende versie",
+  "updateDlUnsupported": "In-app APK-updates worden hier niet ondersteund",
+  "updateDlUnsupportedWeb": "In-app APK-updates worden op het web niet ondersteund",
+  "updateDlFailedHttp": "Download mislukt (HTTP {code})",
+  "@updateDlFailedHttp": {
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "updateDlEmptyFile": "Gedownload bestand is leeg",
+  "updateDlCanceled": "Download geannuleerd",
+  "privacyBiometricReason": "Verifieer om AIxPlayer te ontgrendelen",
+  "privacyLockTitle": "AIxPlayer vergrendeld",
+  "privacyLockSubtitle": "Voer je PIN in of gebruik biometrie om te ontgrendelen",
+  "privacyPinHint": "PIN invoeren",
+  "privacyPinWrong": "Onjuiste PIN. Probeer opnieuw.",
+  "privacyUnlockBtn": "Ontgrendelen",
+  "privacyBiometricBtn": "Biometrie gebruiken",
+  "privacyVaultUnavailableWeb": "Verborgen mappen worden op het web niet ondersteund",
+  "defaultLocalSourceName": "Apparaatbibliotheek (Standaard)",
+  "defaultBrowserDownloadTag": "Browserdownload",
+  "folderHideInvalidPath": "Ongeldig mappad",
+  "folderHideWebUnsupported": "Zichtbaarheid in galerij kan niet worden gewijzigd op het web",
+  "folderHideSimulated": "Als verborgen gemarkeerd (gesimuleerd buiten mobiel)",
+  "folderUnhideDone": "Weer zichtbaar",
+  "folderHideCleared": "Verborgen status gewist",
+  "folderHideNoNativeResult": "Geen resultaat ontvangen van native bridge",
+  "folderHideIosHint": "iOS ondersteunt .nomedia niet voor Foto's. Schakel App-vergrendeling (Face ID) in bij Instellingen.",
+  "folderHideRecorded": "Verborgen map geregistreerd",
+  "folderUnhideRecorded": "Record verborgen map verwijderd",
+  "folderHideFailed": "Kon mapzichtbaarheid niet bijwerken",
+  "llmTestConnected": "Verbonden (HTTP {code})",
+  "@llmTestConnected": {
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "llmTestBadStatus": "Onverwachte status: HTTP {code}",
+  "@llmTestBadStatus": {
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "llmTestFailed": "Verbinding mislukt: {error}",
+  "@llmTestFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "errNetworkOpenStream": "Kan netwerkvideostream niet openen",
+  "errNetworkEmptyStream": "Lege videostream",
+  "errSmbConnectFailed": "SMB-verbinding mislukt: {detail}",
+  "@errSmbConnectFailed": {
+    "placeholders": {
+      "detail": {
+        "type": "String"
+      }
+    }
+  },
+  "errSmbAuthFailed": "SMB-verificatie mislukt. Controleer gebruiker en wachtwoord.",
+  "errSmbShareNotFound": "SMB-share niet gevonden",
+  "errWebdavConnectFailed": "WebDAV-verbinding mislukt: {detail}",
+  "@errWebdavConnectFailed": {
+    "placeholders": {
+      "detail": {
+        "type": "String"
+      }
+    }
+  },
+  "errWebdavAuthFailed": "WebDAV-verificatie mislukt. Controleer gegevens of token.",
+  "errWebdavNotFound": "WebDAV-pad niet gevonden (HTTP 404)",
+  "errNfsConnectFailed": "NFS-verbinding mislukt: {detail}",
+  "@errNfsConnectFailed": {
+    "placeholders": {
+      "detail": {
+        "type": "String"
+      }
+    }
+  },
+  "errNfsMountFailed": "NFS-mount mislukt. Controleer exportpad en rechten.",
+  "errSourceTimeout": "Time-out. Controleer het netwerk of serveradres.",
+  "errGenericFailed": "Bewerking mislukt: {detail}",
+  "@errGenericFailed": {
+    "placeholders": {
+      "detail": {
+        "type": "String"
+      }
+    }
+  },
+  "brwSiteBingSearch": "Bing Zoeken",
+  "brwSiteBilibili": "Bilibili",
+  "brwBookmarkRemoved": "Bladwijzer verwijderd",
+  "brwBookmarkAdded": "Toegevoegd aan bladwijzers",
+  "brwBookmarkAddedToFolder": "Toegevoegd aan \"{folder}\"",
+  "@brwBookmarkAddedToFolder": {
+    "placeholders": {
+      "folder": {
+        "type": "String"
+      }
+    }
+  },
+  "brwSniffedTag": "Gedetecteerd",
+  "brwSniffedSourceName": "Gedetecteerde webvideo's",
+  "brwSavedToNetworkLib": "Opgeslagen in Bibliotheek → Netwerk",
+  "brwDailyLimitTitle": "Dagelijkse downloadlimiet bereikt",
+  "brwDailyLimitBody": "Gratis abonnement biedt {limit} downloads/dag ({usedToday}/{limit} vandaag gebruikt), gereset om 00:00. Online afspelen en opslaan in Netwerk zijn onbeperkt. Upgrade naar Pro voor onbeperkte downloads.",
+  "@brwDailyLimitBody": {
+    "placeholders": {
+      "limit": {
+        "type": "String"
+      },
+      "usedToday": {
+        "type": "String"
+      }
+    }
+  },
+  "brwViewProBenefits": "Bekijk Pro-voordelen",
+  "brwDownloadStartedTo": "Downloaden naar {target}…",
+  "@brwDownloadStartedTo": {
+    "placeholders": {
+      "target": {
+        "type": "String"
+      }
+    }
+  },
+  "brwViewProgress": "Bekijk voortgang",
+  "brwDownloadedTo": "Gedownload naar {target}",
+  "@brwDownloadedTo": {
+    "placeholders": {
+      "target": {
+        "type": "String"
+      }
+    }
+  },
+  "brwPlayNow": "Afspelen",
+  "brwDownloadInterrupted": "Download onderbroken (hervat in Taken): {error}",
+  "@brwDownloadInterrupted": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "brwExportBookmarksDialogTitle": "Chrome-bladwijzers exporteren",
+  "brwBookmarksExported": "Bladwijzers geëxporteerd (compatibel met Chrome/Edge)",
+  "brwBookmarksCopiedHtml": "Chrome-bladwijzer-HTML gekopieerd",
+  "brwImportBookmarksDialogTitle": "Chrome / Edge-bladwijzer-HTML importeren",
+  "brwImportNoValidBookmarks": "Geen geldige bladwijzers gevonden in bestand",
+  "brwBookmarksImportedCount": "{count} nieuwe bladwijzers geïmporteerd",
+  "@brwBookmarksImportedCount": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "brwBookmarksSheetTitle": "Bladwijzers ({count})",
+  "@brwBookmarksSheetTitle": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "brwImportBtn": "Importeren",
+  "brwExportChromeBtn": "Exporteren",
+  "brwAllCount": "Alle ({count})",
+  "@brwAllCount": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "brwUngrouped": "Zonder map",
+  "brwBookmarksEmpty": "Nog geen bladwijzers. Tik op de ster in de adresbalk om een pagina op te slaan.",
+  "brwBookmarkFolderEmpty": "Geen bladwijzers in deze map",
+  "brwMoveFolderTooltip": "Verplaats naar map",
+  "brwHistorySheetTitle": "Geschiedenis ({count})",
+  "@brwHistorySheetTitle": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "brwClearAll": "Alles wissen",
+  "brwHistoryEmpty": "Nog geen browsegeschiedenis",
+  "brwErudaExecFailed": "[AIxPlayer] Eruda-fout: {error}",
+  "@brwErudaExecFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "brwOpenPageFirstForScript": "Open eerst een webpagina om een script uit te voeren",
+  "brwScriptRanOnPage": "\"{name}\" uitgevoerd op huidige pagina",
+  "@brwScriptRanOnPage": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "brwHome": "Home",
+  "brwHomeSearchHint": "Zoek of voer URL in",
+  "brwGoTooltip": "Ga",
+  "brwFrequentSites": "Snelkoppelingen",
+  "brwMyBookmarks": "Mijn bladwijzers",
+  "brwManageExport": "Beheren / Exporteren",
+  "brwNavBack": "Terug",
+  "brwNavForward": "Vooruit",
+  "brwStopLoading": "Stoppen",
+  "brwMenuTooltip": "Browsermenu",
+  "brwMenuBookmarks": "Bladwijzers",
+  "brwMenuHistory": "Geschiedenis",
+  "brwMenuDownloads": "Downloads",
+  "brwMenuUserscripts": "Userscripts",
+  "brwAdblockOn": "Adblock: Aan",
+  "brwAdblockOff": "Adblock: Uit",
+  "brwAddBookmark": "Bladwijzer toevoegen",
+  "brwReloadPage": "Herladen",
+  "brwBackToHome": "Home",
+  "brwAddressBarHint": "Voer URL of zoekterm in",
+  "brwUnbookmarkTooltip": "Bladwijzer verwijderen",
+  "brwBookmarkTooltip": "Pagina opslaan",
+  "brwDownloadingBannerPct": "Downloaden ({count}): {title} · {pct}%",
+  "@brwDownloadingBannerPct": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      },
+      "title": {
+        "type": "String"
+      },
+      "pct": {
+        "type": "String"
+      }
+    }
+  },
+  "brwDownloadingBannerSize": "Downloaden ({count}): {title} · {size}",
+  "@brwDownloadingBannerSize": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      },
+      "title": {
+        "type": "String"
+      },
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "brwView": "Bekijken",
+  "brwPageLoadFailed": "Laden mislukt: {desc} ({type})",
+  "@brwPageLoadFailed": {
+    "placeholders": {
+      "desc": {
+        "type": "String"
+      },
+      "type": {
+        "type": "String"
+      }
+    }
+  },
+  "brwReturnHome": "Naar Home",
+  "brwFoundVideosCount": "{count} video's gevonden",
+  "@brwFoundVideosCount": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "brwSniffedVideosCount": "{count} video's gedetecteerd",
+  "@brwSniffedVideosCount": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "brwProbingDurationSize": "Duur en grootte controleren…",
+  "brwNoSniffedVideos": "Nog geen downloadbare video's gedetecteerd",
+  "brwRenameFileTooltip": "Bestand hernoemen",
+  "brwProbing": "Analyseren…",
+  "brwVariantHighest": "{label} (Beste)",
+  "@brwVariantHighest": {
+    "placeholders": {
+      "label": {
+        "type": "String"
+      }
+    }
+  },
+  "brwPlay": "Afspelen",
+  "brwDownload": "Downloaden",
+  "brwCustomFileNameTitle": "Aangepaste bestandsnaam",
+  "brwDownloadFileNameLabel": "Bestandsnaam (zonder extensie)",
+  "brwSelectedFileEmpty": "Geselecteerd bestand is leeg",
+  "brwScriptImported": "Script geïmporteerd: {name}",
+  "@brwScriptImported": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "brwImportFailed": "Importeren mislukt: {error}",
+  "@brwImportFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "brwUserscriptSheetTitle": "Userscripts ({count})",
+  "@brwUserscriptSheetTitle": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "brwErudaTitle": "Webdebugger (Eruda)",
+  "brwErudaSubtitle": "Laadt op aanvraag via CDN (geen extra appgrootte)",
+  "brwRun": "Uitvoeren",
+  "brwPasteUserscriptLabel": "Plak JS-userscript (ondersteunt // ==UserScript==)",
+  "brwImportFile": "Bestand importeren",
+  "brwAddScript": "Script toevoegen",
+  "brwConsoleLogsTitle": "Consolelogs ({count})",
+  "@brwConsoleLogsTitle": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "brwConsoleLogsEmpty": "Nog geen logs (uitvoer en fouten verschijnen hier)",
+  "brwEditScriptTitle": "Script bewerken",
+  "brwScriptNameLabel": "Scriptnaam",
+  "brwScriptMatchesLabel": "URL-patronen (kommagescheiden, bijv. *://*/*)",
+  "brwScriptCodeLabel": "JS-code",
+  "brwNameLabel": "Naam",
+  "brwFolderInputLabel": "Map (leeg voor geen map)",
+  "brwMoveBookmarkFolderTitle": "Bladwijzermap verplaatsen",
+  "brwFolderNameInputLabel": "Mapnaam (leeg voor geen map)",
+  "brwOpenWindowTitle": "Venster openen",
+  "brwCloseWindowTooltip": "Venster sluiten",
+  "feedModeSequential": "Op volgorde",
+  "feedModeListLoop": "Lijst herhalen",
+  "feedModeSingleLoop": "Eén herhalen",
+  "feedModeShuffleNoRepeat": "Willekeurig",
+  "feedModeSmartRecommend": "Slimme keuze",
+  "feedModeUnwatchedRecommend": "Niet gezien eerst",
+  "feedDefaultLocalSourceName": "Apparaatbibliotheek (Standaard)",
+  "feedAiNotConfiguredTitle": "AI niet ingesteld",
+  "feedAiNotConfiguredContent": "AI is nog niet ingesteld. Configureer het eerst in Instellingen.",
+  "feedAiGoToSettingsBtn": "Open Instellingen",
+  "feedIntroTitle": "Snelle tips",
+  "feedIntroContent": "· Houd lang ingedrukt om Feedbronnen (tot lokale of NAS-mappen), snelheid, details, helderheid en 200% volume te kiezen.\n· Houd vast om te versnellen en schuif naar het slotje onderaan om te vergrendelen.",
+  "feedIntroDontShowAgain": "Niet meer tonen",
+  "feedIntroConfirm": "OK",
+  "feedLocalCacheDeleted": "Lokale cache verwijderd",
+  "feedLocalCacheStarted": "Op achtergrond lokaal cachen",
+  "feedAlreadyDownloadedPermanent": "Al permanent opgeslagen op apparaat",
+  "feedPromotingCacheToDownload": "Cache opslaan als permanente download…",
+  "feedPromotedToDestination": "Opgeslagen in {dest}",
+  "@feedPromotedToDestination": {
+    "placeholders": {
+      "dest": {
+        "type": "String"
+      }
+    }
+  },
+  "feedPromoteFailedRetry": "Opslaan mislukt. Probeer opnieuw.",
+  "feedPermanentDownloadStarted": "Permanent downloaden naar {dest}",
+  "@feedPermanentDownloadStarted": {
+    "placeholders": {
+      "dest": {
+        "type": "String"
+      }
+    }
+  },
+  "feedResumedAtPosition": "Hervat op {time}",
+  "@feedResumedAtPosition": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "feedProSmartRecommendTitle": "AI slimme keuzes",
+  "feedProSmartRecommendDesc": "AI slimme keuzes is een Pro-functie. Op volgorde, Herhalen en Willekeurig blijven gratis.",
+  "feedProAiEnrichTitle": "AI-beeldtags",
+  "feedProAiEnrichDesc": "Multimodale AI-keyframe-tags zijn Pro. Handmatige tags en lokale .nfo blijven gratis.",
+  "feedCastSystemHint": "Open Draadloos scherm / Mirroring in systeeminstellingen om te casten",
+  "feedAiEnriching": "Analyseren en tags genereren…",
+  "feedAiEnrichSuccess": "{source} klaar: {count} tags gemaakt",
+  "@feedAiEnrichSuccess": {
+    "placeholders": {
+      "source": {
+        "type": "String"
+      },
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "feedAiEnrichFailed": "Analyse mislukt: {error}",
+  "@feedAiEnrichFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "feedDeletePermanentTitle": "Definitief verwijderen?",
+  "feedDeletePermanentContent": "\"{title}\" definitief verwijderen? Externe SMB-verwijderingen omzeilen de Prullenbak en zijn onomkeerbaar.",
+  "@feedDeletePermanentContent": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "feedDeletePermanentConfirmBtn": "Altijd verwijderen",
+  "feedDeleteMissingCleaned": "Bestand ontbreekt; record opgeruimd: {title}",
+  "@feedDeleteMissingCleaned": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "feedDeleteMissingOrNoPerm": "Verwijderen mislukt: bestand ontbreekt of geen toegang",
+  "feedDeletePermanentDone": "Definitief verwijderd: {title}",
+  "@feedDeletePermanentDone": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "feedDeleteFailed": "Verwijderen mislukt: {error}",
+  "@feedDeleteFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "feedTrashCanceled": "Geannuleerd. Video is niet verplaatst.",
+  "feedTrashFailed": "Naar Prullenbak mislukt: {error}",
+  "@feedTrashFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "feedMovedToTrash": "Naar Prullenbak: {title}",
+  "@feedMovedToTrash": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "feedUndoTrashFailed": "Ongedaan maken mislukt: {error}",
+  "@feedUndoTrashFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "feedUnfavoritedToast": "Verwijderd uit Favorieten",
+  "feedNetworkSlowWithSpeed": "Traag netwerk (~{speed}). Houd vast om te cachen.",
+  "@feedNetworkSlowWithSpeed": {
+    "placeholders": {
+      "speed": {
+        "type": "String"
+      }
+    }
+  },
+  "feedNetworkSlowGeneric": "Traag netwerk. Gebruik een snellere verbinding of houd vast om te cachen.",
+  "feedVideoLoadFailed": "Kan video niet laden",
+  "feedVideoLoadFailedDetail": "Kan video niet laden: {error}",
+  "@feedVideoLoadFailedDetail": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "feedNetworkPlayFailed": "Kan netwerkvideo niet afspelen. Controleer verbinding of server.",
+  "feedReloadVideo": "Herladen",
+  "feedUnlockScreenTooltip": "Scherm ontgrendelen",
+  "feedLockScreenTooltip": "Scherm vergrendelen",
+  "feedSpeedLabel": "Snelheid",
+  "feedAiRecommendBadge": "AI-tip · {reason}",
+  "@feedAiRecommendBadge": {
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "feedNoPlayableVideo": "Geen afspeelbare video's",
+  "feedSourceSummaryAll": "Alle video's (Lokaal + Netwerk)",
+  "feedSourceSummaryCustomEmpty": "Aangepast (niets gekozen)",
+  "feedSourceSummaryCustomSourcesFolders": "Aangepast ({sources} bronnen · {folders} mappen)",
+  "@feedSourceSummaryCustomSourcesFolders": {
+    "placeholders": {
+      "sources": {
+        "type": "String"
+      },
+      "folders": {
+        "type": "String"
+      }
+    }
+  },
+  "feedSourceSummaryCustomSelectedCount": "Aangepast ({count} bronnen)",
+  "@feedSourceSummaryCustomSelectedCount": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "feedSourceSummaryCustomNames": "Aangepast: {names}",
+  "@feedSourceSummaryCustomNames": {
+    "placeholders": {
+      "names": {
+        "type": "String"
+      }
+    }
+  },
+  "feedSourceSummaryCustomNamesMore": "Aangepast: {names} +{count}",
+  "@feedSourceSummaryCustomNamesMore": {
+    "placeholders": {
+      "names": {
+        "type": "String"
+      },
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "feedSourceListSeparator": ", ",
+  "feedFolderRootName": "(Hoofdmap)",
+  "feedSourceSheetTitle": "Feedbronnen",
+  "feedSourcePickHeader": "Bronnen en mappen ({selected}/{total})",
+  "@feedSourcePickHeader": {
+    "placeholders": {
+      "selected": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "feedSourceDeselectAll": "Alles wissen",
+  "feedSourceNoConfigured": "Nog geen bronnen ingesteld. Ga naar Bibliotheek om te scannen of een bron toe te voegen.",
+  "feedSourceAllFoldersSubtitle": "{type} · Alle mappen",
+  "@feedSourceAllFoldersSubtitle": {
+    "placeholders": {
+      "type": {
+        "type": "String"
+      }
+    }
+  },
+  "feedSourceLimitedFoldersSubtitle": "{type} · {count} mappen gekozen",
+  "@feedSourceLimitedFoldersSubtitle": {
+    "placeholders": {
+      "type": {
+        "type": "String"
+      },
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "feedSourceCollapseFoldersTooltip": "Mappen samenvouwen",
+  "feedSourceExpandFoldersTooltip": "Kies mappen uit boom",
+  "feedSourceCollapseAll": "Alles samenvouwen",
+  "feedSourceExpandAll": "Alles uitvouwen",
+  "feedSourceRestoreAllFolders": "Alle mappen herstellen",
+  "feedOptFavoriteTapToCancel": "Tik om te verwijderen",
+  "feedOptNotFavorited": "Niet opgeslagen",
+  "feedOptAiEnrichTitle": "AI-analyse / Tags",
+  "feedOptCachedDeleteTitle": "In cache · Cache verwijderen",
+  "feedOptCacheToLocalTitle": "Lokaal cachen",
+  "feedOptCachedBadge": "In cache",
+  "feedOptTempCleanableBadge": "Tijdelijk",
+  "feedOptDownloadedTitle": "Opgeslagen in Galerij",
+  "feedOptDownloadingTitle": "Opslaan in Galerij…",
+  "feedOptPromoteCacheTitle": "Cache permanent bewaren",
+  "feedOptDownloadPermanentTitle": "Downloaden naar Galerij (Permanent)",
+  "feedOptDownloadedBadge": "Opgeslagen",
+  "feedOptDownloadingBadge": "Downloaden",
+  "feedOptQuickPromoteBadge": "Direct",
+  "feedOptExemptCleanBadge": "Beschermd",
+  "feedOptVideoDetailsTitle": "Videodetails",
+  "feedOptVideoDetailsTrailing": "Codec / Res / Bitrate",
+  "feedOptBrightnessTitle": "Helderheid",
+  "feedOptResetDefault": "Resetten",
+  "feedOptVolumeTitle": "Volume",
+  "feedOptVolumeBoostBadge": "{percent}% (Boost)",
+  "@feedOptVolumeBoostBadge": {
+    "placeholders": {
+      "percent": {
+        "type": "String"
+      }
+    }
+  },
+  "feedOptVolumeBoostLabel": "{percent}% boost",
+  "@feedOptVolumeBoostLabel": {
+    "placeholders": {
+      "percent": {
+        "type": "String"
+      }
+    }
+  },
+  "feedOptVideoFitTitle": "Beeldverhouding",
+  "feedOptVideoZoomTitle": "Beeldzoom",
+  "feedOptPlaybackOrderTitle": "Volgorde",
+  "feedOptCastTitle": "Casten",
+  "feedOptCastTrailing": "Draadloos scherm",
+  "feedOptAudioOnlyTitle": "Audiomodus",
+  "feedOptAudioOnlyOnTrailing": "Aan (tik om te stoppen)",
+  "feedOptAudioOnlyOffTrailing": "Achtergrondaudio",
+  "feedOptClearScreenTitle": "Schone weergave",
+  "feedOptRotateScreenTitle": "Scherm draaien",
+  "feedOptClearScreenOffTrailing": "Verberg knoppen en tekst",
+  "feedDetailsSourceLocal": "Lokale bibliotheek",
+  "feedDetailsSourceSmb": "SMB-share",
+  "feedDetailsSourceWebdav": "WebDAV",
+  "feedDetailsSourceNfs": "NFS-share",
+  "feedDetailsSourceRemoteFeed": "Externe feed / Stream",
+  "feedDetailsSourceScript": "Extensiebron",
+  "feedDetailsVideoBitrate": "Video {rate}",
+  "@feedDetailsVideoBitrate": {
+    "placeholders": {
+      "rate": {
+        "type": "String"
+      }
+    }
+  },
+  "feedDetailsAudioBitrate": "Audio {rate}",
+  "@feedDetailsAudioBitrate": {
+    "placeholders": {
+      "rate": {
+        "type": "String"
+      }
+    }
+  },
+  "feedDetailsFieldTitle": "Titel",
+  "feedDetailsFieldContainer": "Container",
+  "feedDetailsFieldVideoCodec": "Videocodec",
+  "feedDetailsFieldAudioCodec": "Audiocodec",
+  "feedDetailsFieldResolution": "Resolutie",
+  "feedDetailsFieldFps": "Framerate",
+  "feedDetailsFieldBitrate": "Bitrate",
+  "feedDetailsFieldDuration": "Duur",
+  "feedDetailsFieldSize": "Bestandsgrootte",
+  "feedDetailsFieldSource": "Bron",
+  "feedDetailsFieldPath": "Pad / URL",
+  "feedSpeedPickerTitle": "Snelheid",
+  "feedSpeedNormal1x": "1.0x Normaal",
+  "feedZoomRestoredToast": "Zoom gereset",
+  "feedZoomPercentToast": "Zoom {pct}%",
+  "@feedZoomPercentToast": {
+    "placeholders": {
+      "pct": {
+        "type": "String"
+      }
+    }
+  },
+  "feedSpeedRestored1xToast": "Snelheid terug naar 1x",
+  "feedSpeedLocked2xToast": "Vergrendeld op 2x",
+  "feedSpeedSwitchedToast": "Snelheid: {speed}",
+  "@feedSpeedSwitchedToast": {
+    "placeholders": {
+      "speed": {
+        "type": "String"
+      }
+    }
+  },
+  "feedZoomResetButton": "Resetten",
+  "feedDeleteReleaseConfirm": "Laat los om te verwijderen",
+  "feedDeleteSlideInHint": "Schuif om te verwijderen",
+  "feedSpeedReleaseRestore1x": "Laat los voor 1x",
+  "feedSpeedReleaseLock2x": "Laat los om 2x te vergrendelen",
+  "feedSpeedSlideDownLock2x": "Omlaag om 2x te vergrendelen",
+  "feedSpeedSlideSelectHint": "Schuif · Laat los voor {speed}",
+  "@feedSpeedSlideSelectHint": {
+    "placeholders": {
+      "speed": {
+        "type": "String"
+      }
+    }
+  },
+  "setFavIconTitle": "Favorietpictogram",
+  "setFavIconBuiltinSection": "Ingebouwde pictogrammen",
+  "setFavIconCustomSection": "Eigen pictogram",
+  "setFavIconCustomFeatureName": "Eigen favorietpictogram",
+  "setFavIconCustomProDesc": "Een eigen afbeelding als favorietpictogram is Pro. Ingebouwde pictogrammen blijven gratis.",
+  "setFavIconWebUnsupported": "Afbeeldingen importeren wordt op het web niet ondersteund",
+  "setFavIconPickerTitle": "Kies eigen pictogram",
+  "setFavIconImportedSnack": "Eigen pictogram toegepast",
+  "setFavIconImportRowTitle": "Importeren uit Foto's (PNG / JPG)",
+  "setFavIconImportSelectedSub": "Eigen pictogram actief · Tik om te vervangen",
+  "setFavIconImportEmptySub": "Transparante PNG aanbevolen",
+  "setFavIconClearRestore": "Eigen pictogram wissen",
+  "setFavIconDisplayModeSection": "Weergavemodus",
+  "setFavIconHiddenSub": "Verbergt de knop in de speler; status blijft in menu en dubbele tik",
+  "setGestureTitle": "Gebaren",
+  "setGesturePortraitSection": "Portret-feed",
+  "setGestureLandscapeSection": "Liggend volledig scherm",
+  "setGestureVerticalSection": "Verticaal vegen (Li / Re 1/4)",
+  "setGestureLeftBrightnessTitle": "Helderheid links",
+  "setGestureLeftBrightnessSub": "Veeg omhoog/omlaag op linker kwart (5%–100%)",
+  "setGestureRightVolumeTitle": "Volume rechts",
+  "setGestureRightVolumeSub": "Veeg omhoog/omlaag op rechter kwart (0%–200%)",
+  "setGestureEdgeSection": "Rand lang indrukken (Klassiek · 1/4)",
+  "setGestureLeftEdgeTitle": "Linkerrand",
+  "setGestureLeftEdgeSheetTitle": "Actie linkerrand",
+  "setGestureRightEdgeTitle": "Rechterrand",
+  "setGestureRightEdgeSheetTitle": "Actie rechterrand",
+  "setGestureQuickBothVariable": "Beide multisnelheid",
+  "setGestureQuickBothFixed2x": "Beide vast 2x",
+  "setGestureSpeedBarSection": "Stijl snelheidsbalk",
+  "setGestureClassicTitle": "Klassiek vegen",
+  "setGestureClassicSub": "Tik pauze/afspelen · Dubbel favoriet · Vasthouden menu",
+  "setGestureDouyinTitle": "Korte-videomodus",
+  "setGestureDouyinSub": "Tik wisselt UI · Dubbel pauze/afspelen · Vasthouden snelheid",
+  "setVideoFitTitle": "Beeldverhouding en schaal",
+  "setVideoFitLandscapeSection": "Liggend (Aanbevolen: Vullen)",
+  "setVideoFitPortraitSection": "Staand (Aanbevolen: Passend)",
+  "setVideoFitContainTitle": "Passend (Originele verhouding)",
+  "setVideoFitContainSub": "Toont het hele beeld; soms zwarte balken",
+  "setVideoFitCoverTitle": "Scherm vullen (Bijsnijden)",
+  "setVideoFitCoverSub": "Schaalt om balken te verwijderen met lichte randbijsnijding",
+  "setVideoFitFillTitle": "Uitrekken (Exacte passing)",
+  "setVideoFitFillSub": "Vult zonder bijsnijden; kan verhouding licht vervormen",
+  "setNetFeedTitle": "Feeds en WebDAV",
+  "setNetFeedSavedSnack": "Feed- en WebDAV-instellingen opgeslagen",
+  "setNetFeedIntro": "Stel standaardheaders en verversintervallen in voor M3U/JSON-feeds. Bronnen kunnen dit overschrijven.",
+  "setNetFeedUaLabel": "Standaard User-Agent (optioneel)",
+  "setNetFeedRefererLabel": "Standaard Referer (optioneel)",
+  "setNetFeedRefreshTitle": "Automatisch vernieuwen",
+  "setNetFeedRefreshSub": "Controleer elke {hours} uur op updates",
+  "@setNetFeedRefreshSub": {
+    "placeholders": {
+      "hours": {
+        "type": "String"
+      }
+    }
+  },
+  "setNetFeedHoursUnit": "{hours}u",
+  "@setNetFeedHoursUnit": {
+    "placeholders": {
+      "hours": {
+        "type": "String"
+      }
+    }
+  },
+  "setNetFeedDaysUnit": "{days}d",
+  "@setNetFeedDaysUnit": {
+    "placeholders": {
+      "days": {
+        "type": "String"
+      }
+    }
+  },
+  "setNetCacheTitle": "Netwerkcache",
+  "setNetCacheThumbClearedSnack": "Miniatuurcache gewist",
+  "setNetCacheClearedSnack": "Netwerkvideocache gewist",
+  "setNetCacheStrategySheetTitle": "Cachebeleid",
+  "setNetCacheThumbPolicySheetTitle": "Netwerkcovers ophalen",
+  "setNetCacheRetentionSheetTitle": "Cachebewaartijd",
+  "setNetCacheThumbCapSheetTitle": "Miniatuurlimiet",
+  "setNetCacheRemoteFolderUpdatedSnack": "Voorbeeldsubmappen bijgewerkt. Scan netwerk opnieuw.",
+  "setNetCacheMaxSizeSheetTitle": "Cachelimiet",
+  "setNetCacheIosLocTitle": "iOS-downloadlocatie",
+  "setNetCacheStorageSection": "Opslag en opschonen",
+  "setNetCacheUsageTitle": "Netwerkvideocache",
+  "setNetCacheUsageSub": "In gebruik {size} ({count} video's) · Limiet {cap}",
+  "@setNetCacheUsageSub": {
+    "placeholders": {
+      "size": {
+        "type": "String"
+      },
+      "count": {
+        "type": "String"
+      },
+      "cap": {
+        "type": "String"
+      }
+    }
+  },
+  "setNetCacheTasksTitle": "Cachetaken en voortgang",
+  "setNetCacheTasksActive": "{count} actief",
+  "@setNetCacheTasksActive": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "setNetCacheTasksViewList": "Bekijk lijst",
+  "setNetCachePolicySection": "Auto-cache en bewaren",
+  "setNetCacheStrategyTitle": "Cachetrigger",
+  "setNetCacheRetentionTitle": "Bewaartijd",
+  "setNetCacheMaxSizeTitle": "Cachelimiet",
+  "setNetCacheThumbPolicyTitle": "Netwerkcovers",
+  "setNetCacheSidecarTitle": "Voorkeur voor NAS-voorbeelden",
+  "setNetCacheSidecarSub": "Zoekt gelijknamige afbeeldingen in de map of submappen vóór extraheren",
+  "setNetCacheRemoteFolderTitle": "Voorbeeldsubmappen",
+  "setNetCacheThumbCurrentSize": "In gebruik {size}",
+  "@setNetCacheThumbCurrentSize": {
+    "placeholders": {
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "setNetCacheRemoteFolderDesc": "Kommagescheiden mapnamen. Overeenkomende JPG/PNG/WebP hebben voorrang.",
+  "setNetCacheRestoreDefault": "Standaard herstellen",
+  "setPlaybackTitle": "Afspelen en weergave",
+  "setPlaybackImmersiveSection": "Volledig scherm",
+  "setPlaybackImmersiveTitle": "Statusbalk verbergen bij video",
+  "setPlaybackImmersiveSub": "Verbergt klok en batterij; veeg vanaf bovenrand om te kijken",
+  "setPlaybackAutoClearSection": "UI automatisch verbergen (Klassiek)",
+  "setPlaybackAutoClearDesc": "Verbergt knoppen en tabs na inactiviteit. Tik om terug te brengen.",
+  "setPlaybackAutoClearCustomChip": "Eigen vertraging",
+  "setPlaybackAutoClearDelayLabel": "Vertraging verbergen",
+  "setPlaybackAutoClearDelayHint": "bijv. 3",
+  "setPlaybackSecondsSuffix": "s",
+  "setPlaybackAutoClearDelayHelper": "Bereik: 1–600 seconden (standaard 3s)",
+  "setPlaybackHideBottomBarTitle": "Onderste tabs verbergen in Feed",
+  "setPlaybackHideBottomBarSub": "Verbergt de 4 tabs in Feed zodat swipen rustiger blijft",
+  "setPlaybackBottomBarWakeLabel": "Onderste tabs tonen bij",
+  "setPlaybackWakeBackOnly": "Alleen Terug-knop",
+  "setPlaybackWakeTapOrBack": "Tik of Terug-knop",
+  "setPlaybackWakeBackOnlyDesc": "Tikken om te pauzeren houdt tabs verborgen; druk Terug om te tonen.",
+  "setPlaybackWakeTapOrBackDesc": "Tikken voor bediening of Terug drukken toont de 4 tabs.",
+  "setPlaybackAutoResumeSection": "Automatisch hervatten",
+  "setPlaybackAutoResumeTitle": "Hervat laatste positie",
+  "setPlaybackAutoResumeSub": "Springt automatisch naar waar je gebleven was",
+  "setPlaybackResumeMinLabel": "Minimale videolengte",
+  "setPlaybackMinutesSuffix": "min",
+  "setPlaybackResumeMinHelper": "0 = geen minimum (standaard ≥ 3 min om korte clips over te slaan)",
+  "setPlaybackResumeToastTitle": "Melding tonen bij hervatten",
+  "setPlaybackResumeToastSub": "Toont kort \"Hervat op XX:XX\" rechtsonder",
+  "setPlaybackResumeSafeRule": "Regel: hervat pas na ≥ 10s gekeken en ≥ 15s over (< 95%).",
+  "setPlaybackInfoSection": "Info op scherm",
+  "setPlaybackResBadgeTitle": "Resolutiebadge",
+  "setPlaybackResBadgeSub": "Toont resolutie (bijv. 1920 x 1080) 3s bovenaan bij starten",
+  "setPlaybackZoomResetTitle": "Zoom-resetknop",
+  "setPlaybackZoomResetSub": "Toont Reset bij inzoomen; twee vingers tikken reset ook",
+  "setPlaybackVisualSection": "Weergave en iconen",
+  "setPlaybackVideoFitSub": "Staand {portrait} · Liggend {landscape}",
+  "@setPlaybackVideoFitSub": {
+    "placeholders": {
+      "portrait": {
+        "type": "String"
+      },
+      "landscape": {
+        "type": "String"
+      }
+    }
+  },
+  "setUpdateCopiedUrlSnack": "Downloadlink gekopieerd. Open in je browser.",
+  "setUpdateAvailableTitle": "Nieuwe versie {tag}",
+  "@setUpdateAvailableTitle": {
+    "placeholders": {
+      "tag": {
+        "type": "String"
+      }
+    }
+  },
+  "setUpdateCurrentVersion": "Huidig: {version}{sizeSuffix}",
+  "@setUpdateCurrentVersion": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      },
+      "sizeSuffix": {
+        "type": "String"
+      }
+    }
+  },
+  "setUpdateDefaultNotes": "Nieuwe versie beschikbaar. Installeer eroverheen om bibliotheek, tags en bladwijzers te behouden.",
+  "setUpdateIgnoreBtn": "Negeren",
+  "setUpdateLaterBtn": "Later",
+  "setUpdateNowBtn": "Bijwerken",
+  "setUpdateCheckFailedTitle": "Updatecontrole mislukt",
+  "setUpdateCheckFailedBody": "{message}\n\nProbeer later opnieuw, of download via GitHub Releases / mirror of QQ-groepsbestanden.",
+  "@setUpdateCheckFailedBody": {
+    "placeholders": {
+      "message": {
+        "type": "String"
+      }
+    }
+  },
+  "setUpdateGithubDlBtn": "GitHub",
+  "setUpdateMirrorDlBtn": "Mirror",
+  "setUpdateInstallLaunchFailed": "Kan systeeminstaller niet openen. Download en installeer via de browser.",
+  "setUpdateDownloadingPct": "Downloaden…",
+  "setUpdateDownloadingTitle": "{tag} downloaden",
+  "@setUpdateDownloadingTitle": {
+    "placeholders": {
+      "tag": {
+        "type": "String"
+      }
+    }
+  },
+  "setUpdateNeedsPermTitle": "Installatierechten nodig",
+  "setUpdateDlFailedTitle": "Update downloaden mislukt",
+  "setUpdateNeedsPermBody": "APK is gedownload.\n\nSta AIxPlayer toe onbekende apps te installeren en tik op Opnieuw installeren.",
+  "setUpdateDlFailedBody": "{error}\n\nJe kunt de downloadpagina ook in de browser openen.",
+  "@setUpdateDlFailedBody": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "setUpdateNetworkErrorFallback": "Netwerkfout",
+  "setUpdateRetryInstallBtn": "Opnieuw installeren",
+  "setStatsTitle": "Kijkstatistieken en inzichten",
+  "setStatsPeriodDay": "Dag",
+  "setStatsPeriodWeek": "Week",
+  "setStatsPeriodMonth": "Maand",
+  "setStatsPeriodYear": "Jaar",
+  "setStatsPeriodCustom": "Aangepast",
+  "setStatsWindowAll": "Altijd",
+  "setStatsWindowYear": "{year}",
+  "@setStatsWindowYear": {
+    "placeholders": {
+      "year": {
+        "type": "String"
+      }
+    }
+  },
+  "setStatsWindowCustom": "Eigen bereik",
+  "setStatsAdvFilterTitle": "Geavanceerd datumfilter",
+  "setStatsQuickRanges": "Snel kiezen",
+  "setStatsYesterday": "Gisteren",
+  "setStatsLast7Days": "Laatste 7 dagen",
+  "setStatsLast30Days": "Laatste 30 dagen",
+  "setStatsLastMonth": "Vorige maand",
+  "setStatsLastYear": "Vorig jaar",
+  "setStatsDatePickerHelp": "Selecteer een datumbereik",
+  "setStatsCustomRangeBtn": "Aangepast datumbereik",
+  "setStatsDurZeroMin": "0 min",
+  "setStatsDurMin": "{mins} min",
+  "@setStatsDurMin": {
+    "placeholders": {
+      "mins": {
+        "type": "String"
+      }
+    }
+  },
+  "setStatsDurHours": "{hours} u",
+  "@setStatsDurHours": {
+    "placeholders": {
+      "hours": {
+        "type": "String"
+      }
+    }
+  },
+  "setStatsDurHoursMin": "{hours} u {mins} min",
+  "@setStatsDurHoursMin": {
+    "placeholders": {
+      "hours": {
+        "type": "String"
+      },
+      "mins": {
+        "type": "String"
+      }
+    }
+  },
+  "setStatsAdvFilterTooltip": "Geavanceerd filter (eigen datumbereik)",
+  "setStatsPeriodHint": "Gegroepeerd op laatst bekeken · Tik op datum voor filter",
+  "setStatsHeroAllLabel": "Geschatte totale kijktijd",
+  "setStatsHeroPeriodLabel": "Kijktijd ({period})",
+  "@setStatsHeroPeriodLabel": {
+    "placeholders": {
+      "period": {
+        "type": "String"
+      }
+    }
+  },
+  "setStatsMetricPlays": "Weergaven",
+  "setStatsMetricPlaysVal": "{count}",
+  "@setStatsMetricPlaysVal": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "setStatsMetricCompletion": "Gem. voltooid",
+  "setStatsMetricFavRatio": "Favorieten",
+  "setStatsRankTitle": "Topvideo's (Tik om te spelen)",
+  "setStatsRankRewatched": "Meest herhaald",
+  "setStatsRankLongest": "Langst bekeken",
+  "setStatsRankRecent": "Recent bekeken",
+  "setStatsRankEmptyAll": "Nog geen kijkgeschiedenis. Bekijk wat video's voor statistieken.",
+  "setStatsRankEmptyPeriod": "Geen geschiedenis in {period}",
+  "@setStatsRankEmptyPeriod": {
+    "placeholders": {
+      "period": {
+        "type": "String"
+      }
+    }
+  },
+  "setStatsRankPlayerTitle": "Topvideo's",
+  "setStatsLibraryTitle": "Bibliotheekoverzicht",
+  "setStatsNetworkLibLabel": "Netwerk (NAS)",
+  "setStatsStorageVal": "{count} video's · {size}",
+  "@setStatsStorageVal": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      },
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "setStatsCatRankTitle": "Topcategorieën",
+  "setStatsCatRankSub": "Gewogen op weergaven, voltooiing en favorieten",
+  "setStatsCatRankEmpty": "Nog onvoldoende kijk- en categoriegegevens",
+  "setStatsCatMatchPct": "{pct}% match",
+  "@setStatsCatMatchPct": {
+    "placeholders": {
+      "pct": {
+        "type": "String"
+      }
+    }
+  },
+  "setStatsTagRankTitle": "Top 8 tags",
+  "setStatsTagRankEmpty": "Nog geen geschiedenis met tags",
+  "setStatsTagCount": "#{tag} ({count})",
+  "@setStatsTagCount": {
+    "placeholders": {
+      "tag": {
+        "type": "String"
+      },
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "setStatsUngrouped": "Zonder groep",
+  "setStatsRowMeta": "{plays}× · {watch} · {completion}% · {size}",
+  "@setStatsRowMeta": {
+    "placeholders": {
+      "plays": {
+        "type": "String"
+      },
+      "watch": {
+        "type": "String"
+      },
+      "completion": {
+        "type": "String"
+      },
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "setPinSaveFailedSnack": "PIN opslaan mislukt. Controleer rechten van veilige opslag.",
+  "setPinSavedSnack": "PIN versleuteld en App-vergrendeling aan",
+  "setLlmTestingStatus": "Verbinding testen…",
+  "setUpdateUpToDateSnack": "Je bent up-to-date ({version})",
+  "@setUpdateUpToDateSnack": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "setUpdateNetworkRetryFallback": "Netwerkfout. Probeer later opnieuw.",
+  "setLangSectionTop20": "Populaire talen (Top 20)",
+  "setLangSectionExtended": "Meer talen (Uitgebreid)",
+  "setGestureShortClassic": "Klassiek",
+  "setGestureShortDouyin": "Korte video",
+  "setStartupTabTitle": "Starttabblad",
+  "setStartupTabSub": "Standaardtab bij openen: {tab}",
+  "@setStartupTabSub": {
+    "placeholders": {
+      "tab": {
+        "type": "String"
+      }
+    }
+  },
+  "setFeedSourceAllSummary": "Alle video's (Lokaal + Netwerk)",
+  "setFeedSourceCustomEmpty": "Aangepast (niets gekozen)",
+  "setFeedSourceCustomFolders": "Aangepast ({sources} bronnen · {folders} mappen)",
+  "@setFeedSourceCustomFolders": {
+    "placeholders": {
+      "sources": {
+        "type": "String"
+      },
+      "folders": {
+        "type": "String"
+      }
+    }
+  },
+  "setFeedSourceCustomCount": "Aangepast ({sources} bronnen)",
+  "@setFeedSourceCustomCount": {
+    "placeholders": {
+      "sources": {
+        "type": "String"
+      }
+    }
+  },
+  "setFeedSourceCustomNames": "Aangepast: {names}",
+  "@setFeedSourceCustomNames": {
+    "placeholders": {
+      "names": {
+        "type": "String"
+      }
+    }
+  },
+  "setFeedSourceCustomNamesMore": "Aangepast: {names} +{count}",
+  "@setFeedSourceCustomNamesMore": {
+    "placeholders": {
+      "names": {
+        "type": "String"
+      },
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "setAiHelpTitle": "Ondersteunde protocollen & modellen",
+  "setAiHelpS1Title": "1. API-protocol",
+  "setAiHelpS1Body": "Gebruikt OpenAI-compatibele Chat Completions:\n• Test: GET <Base URL>/models\n• Analyse / Zoeken / Tips: POST <Base URL>/chat/completions\n• Auth: Authorization: Bearer <API Key> (optioneel lokaal)",
+  "setAiHelpS2Title": "2. Modelvereiste (Belangrijk)",
+  "setAiHelpS2Body": "Beeldanalyse stuurt image_url (data:image/jpeg;base64,...), dus een vision-/multimodaal model is vereist. Tekstmodellen werken alleen voor zoeken en tips.",
+  "setAiHelpS3Title": "3. Voorbeelden Base URL",
+  "setAiHelpS3Body": "• Ollama (lokaal/LAN): http://192.168.1.100:11434/v1\n  Vision-modellen: qwen2.5-vl:7b, gemma3\n• LM Studio: http://192.168.1.100:1234/v1\n• Google AI Studio (Gemini-compatibel):\n  https://generativelanguage.googleapis.com/v1beta/openai\n• Andere compatibele API's (vLLM, OpenAI, OpenRouter, enz.): Base URL eindigend op /v1, API-sleutel en vision-model.",
+  "setAiHelpS4Title": "4. Privacy",
+  "setAiHelpS4Body": "Frames en metadata gaan pas weg als je AI-analyse, zoeken of tips start. LAN-endpoints sturen niets naar internet.",
+  "setThemeLockedFeatureName": "{name}-thema",
+  "@setThemeLockedFeatureName": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "setThemeLockedProDesc": "Gratis versie bevat 3 thema's (iOS Donker, iOS Licht, Aurora Cyaan). De overige 7 thema's zijn Pro.",
+  "setSectionAdvanced": "Geavanceerd",
+  "setAutoPlayEnterFeedTitle": "Auto-afspelen bij openen Feed",
+  "setAutoPlayEnterFeedSub": "Indien uit, blijft de Feed gepauzeerd om onverwacht geluid te voorkomen",
+  "setFeedSourceTitle": "Feedbronnen",
+  "setGestureEntrySub": "Staand {portrait} · Liggend {landscape}",
+  "@setGestureEntrySub": {
+    "placeholders": {
+      "portrait": {
+        "type": "String"
+      },
+      "landscape": {
+        "type": "String"
+      }
+    }
+  },
+  "setPlaybackImmersivePrefix": "Volledig · ",
+  "setPlaybackClearPrefix": "Verberg {label}",
+  "@setPlaybackClearPrefix": {
+    "placeholders": {
+      "label": {
+        "type": "String"
+      }
+    }
+  },
+  "setPlaybackResumeMinShort": "Hervat ≥{min}m",
+  "@setPlaybackResumeMinShort": {
+    "placeholders": {
+      "min": {
+        "type": "String"
+      }
+    }
+  },
+  "setPlaybackResumeAnyShort": "Altijd hervatten",
+  "setPlaybackResumeOffShort": "Hervatten uit",
+  "setNetCacheEntrySub": "Gebruik {size} · {strategy} · {retention}",
+  "@setNetCacheEntrySub": {
+    "placeholders": {
+      "size": {
+        "type": "String"
+      },
+      "strategy": {
+        "type": "String"
+      },
+      "retention": {
+        "type": "String"
+      }
+    }
+  },
+  "setSectionNetworkSources": "Netwerkbronnen & scripts",
+  "setNetFeedEntrySub": "M3U/JSON-headers · ververs elke {hours}u",
+  "@setNetFeedEntrySub": {
+    "placeholders": {
+      "hours": {
+        "type": "String"
+      }
+    }
+  },
+  "setSectionStats": "Statistieken & voorkeuren",
+  "setStatsEntryTitle": "Kijkstatistiekenrapport",
+  "setStatsEntrySub": "Kijktijd, voltooiing, categorieën en tags",
+  "setStatsProFeatureName": "Kijkstatistiekenrapport",
+  "setStatsProDesc": "Totale kijktijd, voorkeursranglijsten en bibliotheekanalyse zijn Pro.",
+  "setAiHelpEntrySub": "OpenAI-protocollen, vision-eisen en URL-voorbeelden",
+  "setAiModelLabel": "Modelnaam",
+  "setAiApiKeyLabel": "API-sleutel (optioneel)",
+  "setAiTmdbKeyLabel": "TMDB API-sleutel (optioneel · posters & tags)",
+  "setAiTmdbKeyHint": "Leeg: eerst lokale .nfo, dan AI",
+  "setAiStrategyTitle": "AI-tagbeleid",
+  "setAiCategoryMgrTitle": "Categorieën en tags",
+  "setAiCategoryMgrSub": "{cats} categorieën · {tags} AI-tags (batch mogelijk)",
+  "@setAiCategoryMgrSub": {
+    "placeholders": {
+      "cats": {
+        "type": "String"
+      },
+      "tags": {
+        "type": "String"
+      }
+    }
+  },
+  "setSectionCommunityPro": "Community & Pro-licentie",
+  "setProActivatedTileTitle": "AIxPlayer Pro · Actief",
+  "setProActivateTileTitle": "AIxPlayer Pro activeren",
+  "setProActivatedTileSub": "{tier} (ID {id})",
+  "@setProActivatedTileSub": {
+    "placeholders": {
+      "tier": {
+        "type": "String"
+      },
+      "id": {
+        "type": "String"
+      }
+    }
+  },
+  "setProActivateTileSub": "Voer offline sleutel in (AIX-...) voor alle Pro-functies",
+  "setQqGroupTitle": "AIxPlayer QQ-groep",
+  "setQqGroupSub": "Groep: {group} (hulp, feedback & Pro-sleutels)",
+  "@setQqGroupSub": {
+    "placeholders": {
+      "group": {
+        "type": "String"
+      }
+    }
+  },
+  "setVersionLoading": "Versie lezen…",
+  "setLicenseProLabel": "Pro ({tier})",
+  "@setLicenseProLabel": {
+    "placeholders": {
+      "tier": {
+        "type": "String"
+      }
+    }
+  },
+  "setLicenseProDebug": "Pro (Debug)",
+  "setLicenseFree": "Gratis",
+  "setAppVersionTitle": "App-versie",
+  "setVersionCopiedSnack": "Versie en omgevingsinfo gekopieerd",
+  "setCheckUpdateTitle": "Controleren op updates",
+  "setCheckUpdateChecking": "Zoeken naar nieuwste versie…",
+  "setCheckUpdateIdle": "Automatisch stil; handmatig met melding",
+  "setPinDialogTitle": "Privacy-PIN instellen",
+  "setPinDialogLabel": "Voer 4–6 cijfers in",
+  "setPinDialogMinErr": "Voer minimaal 4 cijfers in",
+  "libSizeFilterLabel": "Grootte",
+  "libSizeUnlimited": "Alle",
+  "libSizeFilterTitle": "Filteren op bestandsgrootte",
+  "libSizeRangeInvalid": "Ongeldig bereik",
+  "libSizeMatchedCount": "{matched} / {total} gevonden",
+  "@libSizeMatchedCount": {
+    "placeholders": {
+      "matched": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "libSizeQuickRanges": "Voorinstellingen",
+  "libSizeDragToAdjust": "Sleep om aan te passen",
+  "libSizeNoLimit": "Geen limiet",
+  "libSizeExactInputHint": "Exacte waarde (leeg = onbeperkt)",
+  "libSizeMin": "Min",
+  "libSizeMax": "Max",
+  "libSizeMinGreaterThanMax": "Min mag niet groter zijn dan Max",
+  "libSizeIncludeUnknown": "Onbekende groottes meenemen",
+  "libSizeIncludeUnknownSub": "Behoud items met grootte 0 bij filteren",
+  "libSizeApplyMatched": "Toepassen ({matched})",
+  "@libSizeApplyMatched": {
+    "placeholders": {
+      "matched": {
+        "type": "String"
+      }
+    }
+  },
+  "libSizeApplyUnlimited": "Toepassen (Alle)",
+  "libColdExportLine": "{path}  # {size} | {count}×",
+  "@libColdExportLine": {
+    "placeholders": {
+      "path": {
+        "type": "String"
+      },
+      "size": {
+        "type": "String"
+      },
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libColdExportCopied": "{count} paden gekopieerd voor H.265-transcodering",
+  "@libColdExportCopied": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libColdConfirmMoveTitle": "Naar Prullenbak?",
+  "libColdConfirmMoveBody": "{count} video's geselecteerd ({size}).\nJe kunt ze nog herstellen uit de Prullenbak. Doorgaan?",
+  "@libColdConfirmMoveBody": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      },
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "libColdConfirmMoveBtn": "Verplaatsen",
+  "libColdConfirmEmptyTitle": "Prullenbak legen?",
+  "libColdConfirmEmptyBody": "Alle video's in de Prullenbak worden definitief verwijderd. Onomkeerbaar.",
+  "libColdEmptyConfirmBtn": "Definitief legen",
+  "libColdSelectedSummary": "{selected} / {total} geselecteerd ({size})",
+  "@libColdSelectedSummary": {
+    "placeholders": {
+      "selected": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      },
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "libColdEmptyState": "Geen grote onbekeken video's. Opslag ziet er goed uit!",
+  "libColdItemSub": "{size} · {count}× · {path}",
+  "@libColdItemSub": {
+    "placeholders": {
+      "size": {
+        "type": "String"
+      },
+      "count": {
+        "type": "String"
+      },
+      "path": {
+        "type": "String"
+      }
+    }
+  },
+  "libDupNoneFound": "Geen duplicaten gevonden",
+  "libDupSummary": "{exact} exacte groepen (bespaar {reclaim}) · {suspected} gelijkend",
+  "@libDupSummary": {
+    "placeholders": {
+      "exact": {
+        "type": "String"
+      },
+      "reclaim": {
+        "type": "String"
+      },
+      "suspected": {
+        "type": "String"
+      }
+    }
+  },
+  "libDupSelectExtras": "Extra's selecteren",
+  "libDupEmptyState": "Top! Geen dubbele video's gedetecteerd.",
+  "libDupExactBadge": "Exact",
+  "libDupSuspectedBadge": "Gelijkend",
+  "libDupGroupMeta": "{reason} · {count} kopieën",
+  "@libDupGroupMeta": {
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      },
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libDupRecommendedKeep": "Bewaren",
+  "libDupItemSub": "{size} · {count}× · {path}",
+  "@libDupItemSub": {
+    "placeholders": {
+      "size": {
+        "type": "String"
+      },
+      "count": {
+        "type": "String"
+      },
+      "path": {
+        "type": "String"
+      }
+    }
+  },
+  "libCleanupAssistantTitle": "Opslag opschonen",
+  "libColdEmptyTrashBtn": "Prullenbak legen",
+  "libCleanupTabCold": "Groot & oud ({count})",
+  "@libCleanupTabCold": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libCleanupTabDup": "Duplicaten ({count})",
+  "@libCleanupTabDup": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libColdExportBtn": "Lijst exporteren",
+  "libCleanupMoveToTrashBtn": "Prullenbak ({count})",
+  "@libCleanupMoveToTrashBtn": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libFolderGoUp": "Niveau omhoog",
+  "libFolderSubInfoWithSubs": "{videos} video's · {subs} mappen · {size}",
+  "@libFolderSubInfoWithSubs": {
+    "placeholders": {
+      "videos": {
+        "type": "String"
+      },
+      "subs": {
+        "type": "String"
+      },
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "libFolderSubInfo": "{videos} video's · {size}",
+  "@libFolderSubInfo": {
+    "placeholders": {
+      "videos": {
+        "type": "String"
+      },
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "libFolderAppOnlyBadge": "Alleen app",
+  "libFolderActions": "Mapacties",
+  "libFolderOpen": "Map openen",
+  "libFolderPlayAll": "Alles afspelen",
+  "libFolderUnhideMenu": "Tonen (in Galerij)",
+  "libFolderHideMenu": "Vergrendelen & verbergen (Alleen app)",
+  "libAiSearchEx1": "Favorieten die ik recent keek",
+  "libAiSearchEx2": "Sci-fi of actie langer dan 10 min",
+  "libAiSearchEx3": "Grappige NAS-clips voor de lunch",
+  "libAiSearchEx4": "HD-strand- of reisvideo's",
+  "libAiSearchFailed": "AI-zoekopdracht mislukt: {error}",
+  "@libAiSearchFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "libAiSearchAllIndexed": "Alle video's in dit bereik zijn geïndexeerd",
+  "libAiSearchBackfillDone": "{count} video's geïndexeerd",
+  "@libAiSearchBackfillDone": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libAiSearchBackfillInterrupted": "Indexeren onderbroken: {error}",
+  "@libAiSearchBackfillInterrupted": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "libAiSearchTitle": "AI semantisch zoeken",
+  "libAiSearchPlayAll": "Afspelen ({count})",
+  "@libAiSearchPlayAll": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libAiSearchHint": "Beschrijf wat je wilt kijken…",
+  "libAiSearchSubmit": "Zoeken",
+  "libAiSearchScopeAll": "Alles",
+  "libAiSearchScopeLocal": "Lokaal",
+  "libAiSearchScopeNetwork": "Netwerk (NAS)",
+  "libAiSearchTryLabel": "Probeer eens:",
+  "libAiSearchIntentLlm": "AI-intentie · {count} resultaten",
+  "@libAiSearchIntentLlm": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libAiSearchIntentOffline": "Offline intentie · {count} resultaten",
+  "@libAiSearchIntentOffline": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libAiSearchBackfilling": "Stil indexeren ({done}/{total})…",
+  "@libAiSearchBackfilling": {
+    "placeholders": {
+      "done": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "libAiSearchUnindexedHint": "{count} video's hebben nog geen samenvatting/tags",
+  "@libAiSearchUnindexedHint": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libAiSearchBackfillBtn": "Volgende 10 indexeren",
+  "libAiSearchEmpty": "Geen resultaten. Probeer anders te zoeken of meer te indexeren.",
+  "libBadgeLocal": "Lokaal",
+  "libCachePromoteSuccess": "Definitief opgeslagen in {dest}",
+  "@libCachePromoteSuccess": {
+    "placeholders": {
+      "dest": {
+        "type": "String"
+      }
+    }
+  },
+  "libCachePromoteFailed": "Opslaan mislukt. Cachebestand ontbreekt mogelijk.",
+  "libCacheTasksTitle": "Downloads & cache",
+  "libCacheClearFinished": "Voltooide wissen",
+  "libCacheTabDownloadsActive": "Downloads ({total}) · {active} actief",
+  "@libCacheTabDownloadsActive": {
+    "placeholders": {
+      "total": {
+        "type": "String"
+      },
+      "active": {
+        "type": "String"
+      }
+    }
+  },
+  "libCacheTabDownloads": "Downloads ({total})",
+  "@libCacheTabDownloads": {
+    "placeholders": {
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "libCacheTabCachesActive": "Cache ({total}) · {active} actief",
+  "@libCacheTabCachesActive": {
+    "placeholders": {
+      "total": {
+        "type": "String"
+      },
+      "active": {
+        "type": "String"
+      }
+    }
+  },
+  "libCacheTabCaches": "Cache ({total})",
+  "@libCacheTabCaches": {
+    "placeholders": {
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "libCountAll": "Alle ({count})",
+  "@libCountAll": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libCacheFilterActive": "Actief ({count})",
+  "@libCacheFilterActive": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libCacheFilterCompleted": "Klaar ({count})",
+  "@libCacheFilterCompleted": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libCacheEmptyDownloadsAll": "Nog geen permanente downloads\nOpgeslagen in Movies/AIxPlayer en uitgesloten van opruimen",
+  "libCacheEmptyDownloadsActive": "Geen actieve downloads",
+  "libCacheEmptyDownloadsCompleted": "Geen voltooide downloads",
+  "libCacheEmptyCachesAll": "Nog geen tijdelijke caches\nSpeel een netwerkvideo af of tik op Lokaal cachen",
+  "libCacheEmptyCachesActive": "Geen actieve cachetaken",
+  "libCacheEmptyCachesCompleted": "Geen voltooide cachetaken",
+  "libCacheStatusQueued": "In wachtrij…",
+  "libCacheStatusDownloadingUnknown": "Gedownload {received}…",
+  "@libCacheStatusDownloadingUnknown": {
+    "placeholders": {
+      "received": {
+        "type": "String"
+      }
+    }
+  },
+  "libCacheStatusPaused": "Gepauzeerd · {received} / {total} · {pct}%",
+  "@libCacheStatusPaused": {
+    "placeholders": {
+      "received": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      },
+      "pct": {
+        "type": "String"
+      }
+    }
+  },
+  "libCacheStatusPausedUnknown": "Gepauzeerd · {received}",
+  "@libCacheStatusPausedUnknown": {
+    "placeholders": {
+      "received": {
+        "type": "String"
+      }
+    }
+  },
+  "libCacheStatusCompleted": "Klaar · {received}",
+  "@libCacheStatusCompleted": {
+    "placeholders": {
+      "received": {
+        "type": "String"
+      }
+    }
+  },
+  "libCacheStatusCancelled": "Geannuleerd",
+  "libCacheStatusFailed": "Mislukt: {error}",
+  "@libCacheStatusFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "libCacheUnknownError": "Onbekende fout",
+  "libCacheTooltipPause": "Pauzeren",
+  "libCacheTooltipResume": "Hervatten",
+  "libCacheTooltipCancel": "Annuleren",
+  "libCacheTooltipDeleteTask": "Taak verwijderen",
+  "libCacheTooltipPromote": "Permanent opslaan",
+  "libCacheTooltipPlayDownload": "Download afspelen",
+  "libCacheTooltipPlayCache": "Cache afspelen",
+  "libTagBatchCreateCatsTitle": "Categorieën in batch maken",
+  "libTagBatchCreateCatsSub": "Scheid met komma's of nieuwe regels:",
+  "libTagBatchCreateCatsHint": "bijv. Genre, Stijl, Cast\nof één per regel",
+  "libTagCreateAction": "Maken",
+  "libTagBatchCreatedCatsSnack": "{count} categorieën gemaakt",
+  "@libTagBatchCreatedCatsSnack": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libTagBatchAddToCatTitle": "Tags toevoegen aan \"{category}\"",
+  "@libTagBatchAddToCatTitle": {
+    "placeholders": {
+      "category": {
+        "type": "String"
+      }
+    }
+  },
+  "libTagBatchAddToCatSub": "Scheid met komma's, # of regels (tags in andere categorieën verhuizen):",
+  "libTagBatchAddToCatHint": "bijv. Actie, Sci-Fi, Mysterie\nof #Drama #HD",
+  "libTagBatchAddedToCatSnack": "{count} tags toegevoegd aan \"{category}\"",
+  "@libTagBatchAddedToCatSnack": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      },
+      "category": {
+        "type": "String"
+      }
+    }
+  },
+  "libTagRenameCatTitle": "Categorie hernoemen",
+  "libTagCatNameLabel": "Categorienaam",
+  "libTagPickColorTitle": "Kies kleur voor \"{category}\"",
+  "@libTagPickColorTitle": {
+    "placeholders": {
+      "category": {
+        "type": "String"
+      }
+    }
+  },
+  "libTagApplyTplTitle": "Sjabloon toepassen",
+  "libTagAiGenTplBtn": "AI-generatie",
+  "libTagTplMergeTitle": "Samenvoegen met bestaand (Aanbevolen)",
+  "libTagTplMergeOnSub": "Behoudt huidige categorieën en tags; voegt alleen ontbrekende toe",
+  "libTagTplMergeOffSub": "Vervangt huidige eigen categorieën door het gekozen sjabloon",
+  "libTagTplAppliedSnack": "Sjabloon \"{title}\" toegepast",
+  "@libTagTplAppliedSnack": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "libTagTplApplyBtn": "Toepassen",
+  "libTagAiGenTplProName": "AI-sjabloongenerator",
+  "libTagAiGenTplProDesc": "Categoriesjablonen genereren met AI is Pro. Ingebouwde sjablonen blijven gratis.",
+  "libTagAiGenTplDoneSnack": "{count} categorieën gemaakt en samengevoegd",
+  "@libTagAiGenTplDoneSnack": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libTagNeedAtLeastOneCat": "Maak eerst minstens één categorie",
+  "libTagMoveSelectedTitle": "{count} geselecteerde tags verplaatsen naar",
+  "@libTagMoveSelectedTitle": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libTagCatExistingCount": "{count} tags",
+  "@libTagCatExistingCount": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libTagMovedCountSnack": "{count} tags verplaatst",
+  "@libTagMovedCountSnack": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libTagNeedTwoToMerge": "Selecteer minimaal 2 tags om samen te voegen",
+  "libTagMergedSnack": "{count} tags samengevoegd tot #{target}",
+  "@libTagMergedSnack": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      },
+      "target": {
+        "type": "String"
+      }
+    }
+  },
+  "libTagBatchDeleteTitle": "Geselecteerde tags verwijderen?",
+  "libTagBatchDeleteBody": "Verwijdert {count} tags uit categorieën en alle video's (videobestanden blijven staan).",
+  "@libTagBatchDeleteBody": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libTagRemoveBtn": "Verwijderen",
+  "libTagBatchDeletedSnack": "{count} tags verwijderd",
+  "@libTagBatchDeletedSnack": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libTagUngrouped": "Zonder groep",
+  "libTagSingleActionSub": "Categorie: {category} · {count} video's",
+  "@libTagSingleActionSub": {
+    "placeholders": {
+      "category": {
+        "type": "String"
+      },
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libTagMoveToOtherCat": "Naar categorie verplaatsen",
+  "libTagRenameSyncAll": "Hernoemen (alle video's)",
+  "libTagRemoveFromCatKeepUngrouped": "Uit categorie halen (zonder groep)",
+  "libTagDeleteFromAllVideos": "Uit alle video's verwijderen",
+  "libTagRenameTitle": "Tag hernoemen",
+  "libTagNewNameLabel": "Nieuwe tagnaam",
+  "libTagRenamedSnack": "#{oldTag} hernoemd naar #{newTag}",
+  "@libTagRenamedSnack": {
+    "placeholders": {
+      "oldTag": {
+        "type": "String"
+      },
+      "newTag": {
+        "type": "String"
+      }
+    }
+  },
+  "libTagUngroupedSnack": "#{tag} uit categorie gehaald",
+  "@libTagUngroupedSnack": {
+    "placeholders": {
+      "tag": {
+        "type": "String"
+      }
+    }
+  },
+  "libTagDeletedSnack": "#{tag} uit alle video's verwijderd",
+  "@libTagDeletedSnack": {
+    "placeholders": {
+      "tag": {
+        "type": "String"
+      }
+    }
+  },
+  "libTagAiPolicyTitle": "AI-tagbeleid",
+  "libTagAiBuildTplShort": "AI-sjabloon",
+  "libTagCatGroupHeader": "Categorieën ({count})",
+  "@libTagCatGroupHeader": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libTagTemplatesBtn": "Sjablonen",
+  "libTagBatchCreateShort": "Batch",
+  "libTagCatCardCollapse": "{count} tags · Tik om samen te vouwen",
+  "@libTagCatCardCollapse": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libTagCatCardExpand": "{count} tags · Tik om uit te vouwen",
+  "@libTagCatCardExpand": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libTagCatDeletedSnack": "Categorie \"{category}\" verwijderd",
+  "@libTagCatDeletedSnack": {
+    "placeholders": {
+      "category": {
+        "type": "String"
+      }
+    }
+  },
+  "libTagBatchAddTagsMenu": "Tags in batch toevoegen",
+  "libTagDeleteCatMenu": "Categorie verwijderen",
+  "libTagCatEmptyHint": "Nog geen tags. Tik onderaan om in batch toe te voegen.",
+  "libTagBatchAddShort": "Tags toevoegen",
+  "libTagSearchHint": "Zoek tags…",
+  "libTagFilterUngrouped": "Zonder groep ({count})",
+  "@libTagFilterUngrouped": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libTagFilterUnused": "Ongebruikt ({count})",
+  "@libTagFilterUnused": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libTagSelectAllVisible": "Zichtbare selecteren",
+  "libTagEmptyFilter": "Geen overeenkomende tags",
+  "libTagPoolItemSub": "{category} · {count} video's",
+  "@libTagPoolItemSub": {
+    "placeholders": {
+      "category": {
+        "type": "String"
+      },
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libTagSelectedCount": "{count} geselecteerd",
+  "@libTagSelectedCount": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libTagManagerTitle": "Categorieën en tags",
+  "libTagMultiSelectTooltip": "Meerdere selecteren",
+  "libTagPoolTab": "Alle tags ({count})",
+  "@libTagPoolTab": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libTagMoveCatBtn": "Verplaats",
+  "libTagMergeBtn": "Voeg samen",
+  "libTagCleanupBtn": "Verwijder",
+  "libTagParsedCount": "{count} gevonden:",
+  "@libTagParsedCount": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libTagMergeDialogTitle": "{count} tags samenvoegen",
+  "@libTagMergeDialogTitle": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libTagMergeDialogSub": "Deze tags worden samengevoegd tot één tag in alle video's:",
+  "libTagMergeTargetLabel": "Doeltagnaam",
+  "libTagMergeConfirmBtn": "Samenvoegen",
+  "libTagAiTplEmptyErr": "AI gaf geen geldige categorieën terug. Voeg een beschrijving toe en probeer opnieuw.",
+  "libTagAiTplGenFailed": "Genereren mislukt: {error}",
+  "@libTagAiTplGenFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "libTagAiTplDialogTitle": "AI-categoriegenerator",
+  "libTagAiTplDialogSub": "Beschrijf je bibliotheek of voorkeuren (optioneel; AI bekijkt ook titels en tags):",
+  "libTagAiTplDialogHint": "bijv. Anime & MMD, Kampeervlogs, Sci-fi films…",
+  "libTagAiTplGenerating": "Genereren…",
+  "libTagAiTplGenAndMerge": "Genereren & samenvoegen",
+  "libSrcPasswordSavedKeep": "Wachtwoord (opgeslagen · leeg behoudt)",
+  "libSrcPasswordKeepOrig": "Wachtwoord (leeg behoudt huidig)",
+  "libSrcPasswordKeep": "Wachtwoord (leeg behoudt)",
+  "libSrcPasswordOptional": "Wachtwoord (optioneel)",
+  "libSrcNeedHost": "Voer eerst een host of IP-adres in",
+  "libSrcFetchingShares": "SMB-shares ophalen…",
+  "libSrcNoSharesFound": "Verbonden, maar geen zichtbare shares. Voer handmatig in of controleer rechten.",
+  "libSrcSharesFound": "{count} shares gevonden. Selecteer om toe te voegen.",
+  "@libSrcSharesFound": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libSrcHostMultiSharesName": "{host} ({count} shares)",
+  "@libSrcHostMultiSharesName": {
+    "placeholders": {
+      "host": {
+        "type": "String"
+      },
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libSrcSelectedOneShare": "Geselecteerde share: {share}",
+  "@libSrcSelectedOneShare": {
+    "placeholders": {
+      "share": {
+        "type": "String"
+      }
+    }
+  },
+  "libSrcSelectedMultiShares": "{count} shares geselecteerd: {shares}",
+  "@libSrcSelectedMultiShares": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      },
+      "shares": {
+        "type": "String"
+      }
+    }
+  },
+  "libSrcFetchSharesFailed": "Shares ophalen mislukt: {error}",
+  "@libSrcFetchSharesFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "libSrcFetchingExports": "NFS-exports ophalen…",
+  "libSrcNoExportsFound": "Verbonden, maar geen zichtbare exports. Voer handmatig in (bijv. /volume1/video).",
+  "libSrcExportsFound": "{count} exports gevonden. Kies er één.",
+  "@libSrcExportsFound": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libSrcPickNfsExportTitle": "Kies NFS-export ({host})",
+  "@libSrcPickNfsExportTitle": {
+    "placeholders": {
+      "host": {
+        "type": "String"
+      }
+    }
+  },
+  "libSrcSelectedExport": "Geselecteerde export: {exportPath}",
+  "@libSrcSelectedExport": {
+    "placeholders": {
+      "exportPath": {
+        "type": "String"
+      }
+    }
+  },
+  "libSrcFetchExportsFailed": "Exports ophalen mislukt: {error}",
+  "@libSrcFetchExportsFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "libSrcNeedHostAndExport": "Voer eerst host en exportpad in",
+  "libSrcNeedExportPath": "Voer eerst een exportpad in of blader",
+  "libSrcTestingNfs": "NFS-verbinding testen…",
+  "libSrcTestNfsOk": "Verbonden. NFS-export is bereikbaar.",
+  "libSrcTestFailed": "Verbinding mislukt: {error}",
+  "@libSrcTestFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "libSrcNeedWebDavUrl": "Voer eerst een WebDAV-URL in",
+  "libSrcTestingWebDav": "WebDAV-verbinding testen…",
+  "libSrcDefaultWebDavName": "WebDAV-schijf",
+  "libSrcTestWebDavOk": "Verbonden. WebDAV-map is bereikbaar.",
+  "libSrcCloudGuideTitle": "Cloudschijven koppelen via WebDAV",
+  "libSrcCloudGuideStep1": "1. Draai OpenList (AList) of CloudDrive2 op je pc, NAS of router en log in op je cloud.",
+  "libSrcCloudGuideStep2": "2. Zet WebDAV aan (302-redirect aanbevolen op OpenList voor directe CDN-streams).",
+  "libSrcCloudGuideStep3": "3. Voer http://<LAN-IP>:<poort>/dav en gegevens in, tik op Testen en sla op.",
+  "libSrcCloudGuideNote": "Tip: Koppelen via WebDAV is het stabielst en veiligst als officiële cloud-API's beperkt zijn.",
+  "libSrcNeedHostAndShare": "Voer host in en kies eerst een share",
+  "libSrcTestingConn": "Verbinding testen…",
+  "libSrcTestSmbOk": "Verbonden. Share is bereikbaar.",
+  "libSrcWebDemoDir": "Web-demomap",
+  "libSrcPickLocalDirTitle": "Selecteer lokale videomap",
+  "libSrcDefaultLocalFolder": "Lokale map",
+  "libSrcDefaultLocalDirName": "Lokale map",
+  "libSrcDefaultFeedName": "Externe feed",
+  "libSrcNeedNfsExport": "Voer eerst een NFS-exportpad in of kies er één",
+  "libSrcNeedSmbShare": "Voer eerst een SMB-share in of kies er één",
+  "libSrcEditLocalTitle": "Lokale map bewerken",
+  "libSrcEditNetworkTitle": "Netwerkbron bewerken",
+  "libAddLocalDir": "Lokale map toevoegen",
+  "libAddNetworkResource": "Netwerkbron toevoegen",
+  "libSrcAddTitle": "Bron toevoegen",
+  "libSrcLocalFolderSeg": "Lokale map",
+  "libSrcProtocolLabel": "Protocol",
+  "libSrcProtoWebDav": "WebDAV (incl. Cloud)",
+  "libSrcProtoFeed": "M3U / JSON-feed",
+  "libSrcDisplayNameLabel": "Weergavenaam (optioneel)",
+  "libSrcWebDavUrlLabel": "WebDAV-URL",
+  "libSrcUserOptionalLabel": "Gebruikersnaam (optioneel)",
+  "libSrcCloudHintTitle": "Cloudschijf streamen?",
+  "libSrcCloudGuideBtn": "Uitleg",
+  "libSrcCloudHintSub": "Koppel via OpenList / AList / CloudDrive2 als WebDAV en vul de URL in (302 ondersteund).",
+  "libSrcOpenListName": "OpenList-schijf",
+  "libSrcCloudDrive2Name": "CloudDrive2-schijf",
+  "libSrcHostRequiredLabel": "Host / IP *",
+  "libSrcPortLabel": "Poort",
+  "libSrcExportPathRequiredLabel": "Exportpad *",
+  "libSrcNfsExportHelper": "Zet onveilige poorten aan op NAS; rw nodig voor verwijderen/Prullenbak",
+  "libSrcBrowseBtn": "Bladeren",
+  "libSrcSubdirOptionalLabel": "Submap (optioneel)",
+  "libSrcFeedUrlLabel": "Feed-URL",
+  "libSrcFeedFormatLabel": "Formaat",
+  "libSrcFeedFormatAuto": "Auto (M3U/JSON)",
+  "libSrcFeedFormatM3u": "M3U / M3U8-afspeellijst",
+  "libSrcFeedFormatJson": "JSON / MacCMS",
+  "libSrcRefererOptionalLabel": "Referer (optioneel)",
+  "libSrcAllLocalVideosChip": "Alle apparaatvideo's",
+  "libSrcLocalLibraryShort": "Apparaatbibliotheek",
+  "libSrcDirPathLabel": "Mappad",
+  "libSrcPickBtn": "Bladeren",
+  "libSrcSmbUserLabel": "Gebruiker (leeg = gast)",
+  "libSrcShareRequiredLabel": "Share *",
+  "libSrcShareHint": "movies of bladeren",
+  "libSrcShareHelper": "Tik op Bladeren om meerdere shares te kiezen; zonder /",
+  "libSrcMultiShareRootHelper": "Scant de hoofdmap van elke gekozen share",
+  "libSrcDomainOptionalLabel": "Werkgroep / Domein (optioneel)",
+  "libSrcTestConnBtn": "Testen",
+  "libSrcSaveAndScanBtn": "Opslaan & scannen",
+  "libSrcPickSmbSharesTitle": "Selecteer shares ({host})",
+  "@libSrcPickSmbSharesTitle": {
+    "placeholders": {
+      "host": {
+        "type": "String"
+      }
+    }
+  },
+  "libSrcSelectedSharesCount": "{selected} / {total} geselecteerd",
+  "@libSrcSelectedSharesCount": {
+    "placeholders": {
+      "selected": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "libSrcConfirmCountBtn": "OK ({count})",
+  "@libSrcConfirmCountBtn": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libWebDemoLibrary": "Web-demobibliotheek",
+  "libOfflineSourcesSuffix": " ({count} offline)",
+  "@libOfflineSourcesSuffix": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libBatchEnrichDone": "{count} video's geanalyseerd",
+  "@libBatchEnrichDone": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libBatchEnrichFailed": "Analyse mislukt: {error}",
+  "@libBatchEnrichFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "libBatchCacheDone": "{count} video's lokaal gecachet",
+  "@libBatchCacheDone": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libBatchCacheFailed": "Cachen mislukt: {error}",
+  "@libBatchCacheFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "libBatchClearCacheDone": "{count} lokale caches gewist",
+  "@libBatchClearCacheDone": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libBatchRestoreInterestedDone": "{count} video's hersteld",
+  "@libBatchRestoreInterestedDone": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libBatchRestoreTrashDone": "{count} video's uit Prullenbak hersteld",
+  "@libBatchRestoreTrashDone": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libBatchRestoreTrashPartial": "{restored} hersteld, {failed} mislukt. Controleer originele map of dubbele namen.",
+  "@libBatchRestoreTrashPartial": {
+    "placeholders": {
+      "restored": {
+        "type": "String"
+      },
+      "failed": {
+        "type": "String"
+      }
+    }
+  },
+  "libRestoreCancelled": "Herstellen geannuleerd",
+  "libRestoreFailed": "Herstellen mislukt: {error}",
+  "@libRestoreFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "libBatchDeletePermTitle": "Definitief verwijderen?",
+  "libBatchDeletePermBody": "{count} geselecteerde video's ({size}) definitief verwijderen? Onomkeerbaar.",
+  "@libBatchDeletePermBody": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      },
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "libPermDeleteBtn": "Definitief wissen",
+  "libBatchDeletedPermSnack": "{count} video's definitief verwijderd",
+  "@libBatchDeletedPermSnack": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libBatchMovedTrashSnack": "{count} video's naar Prullenbak verplaatst",
+  "@libBatchMovedTrashSnack": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libCleanupCancelled": "Geannuleerd",
+  "libDeleteSourceTitle": "Bron verwijderen",
+  "libDeleteSourceBody": "\"{name}\" verwijderen?\nDit wist alleen de vermeldingen in de bibliotheek, niet de originele bestanden.",
+  "@libDeleteSourceBody": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "libSourceRemovedSnack": "\"{name}\" verwijderd",
+  "@libSourceRemovedSnack": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "libSourceEditConfig": "Bewerken",
+  "libSourceRescan": "Opnieuw scannen",
+  "libSourceSpeedTest": "Snelheidstest",
+  "libScanCancelledNote": " (vroeg gestopt; gevonden items bewaard)",
+  "libScanLimitNote": " (limiet bereikt; probeer een submap)",
+  "libScanSkippedNote": ", {count} mislukte mappen overgeslagen",
+  "@libScanSkippedNote": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libScanRemovedNote": ", {count} verouderde items opgeruimd",
+  "@libScanRemovedNote": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libScanDoneRemote": "Scan klaar: {count} video's in \"{name}\"{removed}{skipped}{limit}{cancelled}",
+  "@libScanDoneRemote": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "count": {
+        "type": "String"
+      },
+      "removed": {
+        "type": "String"
+      },
+      "skipped": {
+        "type": "String"
+      },
+      "limit": {
+        "type": "String"
+      },
+      "cancelled": {
+        "type": "String"
+      }
+    }
+  },
+  "libScanDoneLocalRemoved": "Scan klaar: {count} video's in \"{name}\", {removed} verouderde items opgeruimd",
+  "@libScanDoneLocalRemoved": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "count": {
+        "type": "String"
+      },
+      "removed": {
+        "type": "String"
+      }
+    }
+  },
+  "libScanDoneLocal": "Scan klaar: {count} video's in \"{name}\"",
+  "@libScanDoneLocal": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libScanFailed": "Scan mislukt: {error}",
+  "@libScanFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "libAllFilesAccessTitle": "Toegang tot alle bestanden toestaan",
+  "libAllFilesAccessBody": "Mappen verbergen vereist dit eenmalig. Daarna werkt verbergen en herstellen met één tik.",
+  "libAllFilesAccessGrantBtn": "Toestaan",
+  "libAllFilesAccessDeniedSnack": "Toegang geweigerd. Map verbergen geannuleerd.",
+  "libMigrateLegacyTitle": "Oude privévideo's migreren?",
+  "libMigrateLegacyBody": "Gemigreerde video's spelen direct in Bibliotheek en Feed onder je App-vergrendeling.",
+  "libMigrateLegacyDone": "{count} video's gemigreerd naar privédownloads",
+  "@libMigrateLegacyDone": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libMigrateLegacyFailed": "Migratie onvolledig: {error}",
+  "@libMigrateLegacyFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "libContinueBtn": "Doorgaan",
+  "libLockHideShort": "Vergrendel & verberg",
+  "libIosMoveProDesc": "Verplaats Foto's-video's naar privéopslag in de app.",
+  "libIosFilesAppName": "Bestanden",
+  "libIosRestoreTitle": "{count} video's herstellen naar {dest}?",
+  "@libIosRestoreTitle": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      },
+      "dest": {
+        "type": "String"
+      }
+    }
+  },
+  "libIosLockTitle": "{count} video's vergrendelen & verbergen?",
+  "@libIosLockTitle": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libIosRestoreFilesBody": "Herstelde video's verschijnen in {dest}.",
+  "@libIosRestoreFilesBody": {
+    "placeholders": {
+      "dest": {
+        "type": "String"
+      }
+    }
+  },
+  "libIosRestorePhotosBody": "Herstelde video's verschijnen in {dest} als nieuwe items.",
+  "@libIosRestorePhotosBody": {
+    "placeholders": {
+      "dest": {
+        "type": "String"
+      }
+    }
+  },
+  "libIosLockBody": "Ongeveer {size} wordt geïmporteerd; iOS vraagt om originelen te verwijderen na controle. Beïnvloedt iCloud. Verwijderen van AIxPlayer wist privévideo's—maak eerst een back-up.",
+  "@libIosLockBody": {
+    "placeholders": {
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "libIosRestoredSnack": "Hersteld naar {dest}",
+  "@libIosRestoredSnack": {
+    "placeholders": {
+      "dest": {
+        "type": "String"
+      }
+    }
+  },
+  "libIosMovedPrivateSnack": "Verplaatst naar privéopslag (alleen AIxPlayer)",
+  "libIosMoveFailedSnack": "Onvolledig. Vernieuw Bibliotheek om te controleren: {error}",
+  "@libIosMoveFailedSnack": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "libIosLockFolderTitle": "Hele map vergrendelen & verbergen?",
+  "libIosLockFolderBody": "Alle bestanden gaan van Bestanden naar AIxPlayer en worden gewist als je de app verwijdert. Maak een back-up.",
+  "libToggleFolderVisFailed": "Kon mapzichtbaarheid niet wijzigen",
+  "libFolderHiddenSnack": "\"{name}\" verborgen (Alleen app)",
+  "@libFolderHiddenSnack": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "libFolderUnhiddenSnack": "\"{name}\" zichtbaar (galerij gescand)",
+  "@libFolderUnhiddenSnack": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "libLocalRefreshedNew": "Vernieuwd: {count} nieuwe lokale video's",
+  "@libLocalRefreshedNew": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libLocalRefreshedUpToDate": "Lokale bibliotheek is up-to-date ({count} video's)",
+  "@libLocalRefreshedUpToDate": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libNetRefreshFailed": "Netwerk vernieuwen mislukt. Controleer de verbinding.",
+  "libNetRefreshFailNote": ", {count} bronnen mislukt",
+  "@libNetRefreshFailNote": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libNetRefreshed": "Netwerk vernieuwd ({count} video's{removed}{failed})",
+  "@libNetRefreshed": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      },
+      "removed": {
+        "type": "String"
+      },
+      "failed": {
+        "type": "String"
+      }
+    }
+  },
+  "libCleanupProName": "Duplicaten & opslag opschonen",
+  "libCleanupProDesc": "Analyse van grote oude bestanden en dubbele vingerafdrukken is Pro. Normaal verwijderen en Prullenbak blijven gratis.",
+  "libCleanupFailed": "Opschonen mislukt: {error}",
+  "@libCleanupFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "libIosUnknownLocalSource": "Kan lokale videobron niet verifiëren",
+  "libIosDeletedCount": "{count} video's verwijderd",
+  "@libIosDeletedCount": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libIosDeletedPartial": "{count} verwijderd, {failed} mislukt (records bewaard)",
+  "@libIosDeletedPartial": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      },
+      "failed": {
+        "type": "String"
+      }
+    }
+  },
+  "libLocalTrashEmpty": "Lokale Prullenbak is leeg",
+  "libEmptyLocalTrashTitle": "Lokale Prullenbak legen?",
+  "libEmptyLocalTrashPhotosBody": "Verwijdert alle lokale Prullenbak-video's ({count}, {size}), ook weggefilterde. In-app bestanden zijn niet te herstellen. Foto's-prompt annuleren stopt alles.",
+  "@libEmptyLocalTrashPhotosBody": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      },
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "libEmptyLocalTrashBody": "Verwijdert alle lokale Prullenbak-video's ({count}, {size}), ook weggefilterde. In-app bestanden zijn niet te herstellen.",
+  "@libEmptyLocalTrashBody": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      },
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "libConfirmEmptyBtn": "Legen",
+  "libEmptyTrashCancelled": "Geannuleerd. Alle video's bewaard.",
+  "libEmptyTrashFailed": "Onvolledig: {error}",
+  "@libEmptyTrashFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "libEmptiedSwipeTrash": ".swipe_trash geleegd ({count} bestanden vrijgemaakt)",
+  "@libEmptiedSwipeTrash": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libRestoredItemSnack": "Hersteld: {title}",
+  "@libRestoredItemSnack": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "libAiSearchProName": "AI semantisch zoeken",
+  "libAiSearchProDesc": "Semantisch zoeken en herschikken over bibliotheken is Pro. Trefwoordzoeken en tagfilters blijven gratis.",
+  "libViewSwitchedSnack": "Indeling: {mode}",
+  "@libViewSwitchedSnack": {
+    "placeholders": {
+      "mode": {
+        "type": "String"
+      }
+    }
+  },
+  "libPickBrowseModeTitle": "Kies weergave",
+  "libSortNewestShort": "Nieuwste",
+  "libSortOldestShort": "Oudste",
+  "libSortNameAscShort": "Naam A–Z",
+  "libSortNameDescShort": "Naam Z–A",
+  "libSortSizeDescShort": "Grootste",
+  "libSortSizeAscShort": "Kleinste",
+  "libSortDurationDescShort": "Langste",
+  "libSortDurationAscShort": "Kortste",
+  "libSortLastPlayed": "Recent gespeeld",
+  "libSortPlayCountDescShort": "Meest gespeeld",
+  "libSortPlayCountAscShort": "Minst gespeeld",
+  "libSortColdLargeShort": "Groot & oud",
+  "libEmptyTrashIos": "Prullenbak is leeg",
+  "libEmptyTrashSwipe": "Prullenbak (.swipe_trash) is leeg",
+  "libEmptyUnwatched": "Geen onbekeken video's",
+  "libEmptyDisliked": "Geen afgewezen video's",
+  "libEmptyCached": "Geen gecachete netwerkvideo's",
+  "libEmptySizeFilter": "Geen video's in groottebereik ({range})",
+  "@libEmptySizeFilter": {
+    "placeholders": {
+      "range": {
+        "type": "String"
+      }
+    }
+  },
+  "libEmptyTagFilter": "Geen video's voor gekozen categorieën/tags",
+  "libEmptyNetwork": "Nog geen netwerkvideo's. Ondersteunt SMB / NFS / WebDAV.",
+  "libEmptyLocal": "Nog geen lokale video's. Scan apparaat of voeg een map toe.",
+  "libTagFilterSheetTitle": "Filter op categorie & tag",
+  "libManageCatsBtn": "Beheren",
+  "libSearchCatOrTagHint": "Zoek categorieën of tags…",
+  "libCatGroupSelected": "Groep gekozen",
+  "libFilterWholeCat": "Filter groep",
+  "libCatTagFilterChip": "Tags",
+  "libCatTagFilterChipCount": "Tags ({count})",
+  "@libCatTagFilterChipCount": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libSortNewestOpt": "Nieuwste eerst",
+  "libSortOldestOpt": "Oudste eerst",
+  "libSortSizeDescOpt": "Grootte: grootste eerst",
+  "libSortSizeAscOpt": "Grootte: kleinste eerst",
+  "libSortNameAscOpt": "Naam: A–Z",
+  "libSortNameDescOpt": "Naam: Z–A",
+  "libSortDurationDescOpt": "Duur: langste eerst",
+  "libSortDurationAscOpt": "Duur: kortste eerst",
+  "libSortPlayCountDescOpt": "Meest afgespeeld",
+  "libSortPlayCountAscOpt": "Minst afgespeeld",
+  "libSortColdLargeOpt": "Grote oude eerst",
+  "libCloseSortMenu": "Sorteermenu sluiten",
+  "libOfflineBannerSummaryMulti": "{first} ({count} offline)",
+  "@libOfflineBannerSummaryMulti": {
+    "placeholders": {
+      "first": {
+        "type": "String"
+      },
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libOfflineBannerBody": "{summary}\nToont gecachete items; gecachete video's blijven afspeelbaar.",
+  "@libOfflineBannerBody": {
+    "placeholders": {
+      "summary": {
+        "type": "String"
+      }
+    }
+  },
+  "libCheckingSourcesBtn": "Controleren",
+  "libSortModeTooltip": "Sorteren",
+  "libClearFiltersBtn": "Filters wissen",
+  "libRestoreToPhotosBtn": "Herstellen naar Foto's",
+  "libRestoreBtn": "Herstellen",
+  "libBatchClearCacheBtn": "Cache wissen",
+  "libBatchCacheSelectedBtn": "Cache",
+  "libBatchAiEnrichBtn": "AI-tag",
+  "libIosMovingBanner": "Video's verplaatsen en controleren. Houd app open.",
+  "libBrowseModeTooltip": "{mode} (tik wisselt · houd vast kiest)",
+  "@libBrowseModeTooltip": {
+    "placeholders": {
+      "mode": {
+        "type": "String"
+      }
+    }
+  },
+  "libSearchVideosHint": "Zoek video's…",
+  "libClearSearchTooltip": "Zoekopdracht wissen",
+  "libMoreActionsTooltip": "Meer",
+  "libScanAllLocalDone": "Apparaatscan klaar: {count} video's gevonden",
+  "@libScanAllLocalDone": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libMigrateLegacyMenu": "Oude privévideo's migreren",
+  "libScanAllLocalMenu": "Scan alle apparaatvideo's",
+  "libCacheTasksMenu": "Downloads & cache",
+  "libManageSourceTooltip": "Bronopties",
+  "libFilterUnwatched": "Onbekeken",
+  "libFilterCached": "Gecachet",
+  "libEmptyLocalTrashTooltip": "Lokale Prullenbak legen",
+  "libScanProgressWebDav": "WebDAV scannen: {dirs} mappen · {videos} video's · {concurrency}×",
+  "@libScanProgressWebDav": {
+    "placeholders": {
+      "dirs": {
+        "type": "String"
+      },
+      "videos": {
+        "type": "String"
+      },
+      "concurrency": {
+        "type": "String"
+      }
+    }
+  },
+  "libScanProgressOther": "{protocol} scannen: {dirs} mappen · {videos} video's{skipped}",
+  "@libScanProgressOther": {
+    "placeholders": {
+      "protocol": {
+        "type": "String"
+      },
+      "dirs": {
+        "type": "String"
+      },
+      "videos": {
+        "type": "String"
+      },
+      "skipped": {
+        "type": "String"
+      }
+    }
+  },
+  "libScanProgressSkippedSuffix": " · {count} overgeslagen",
+  "@libScanProgressSkippedSuffix": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libStopBtn": "Stop",
+  "libAddNetworkSourceBtn": "Netwerkbron toevoegen",
+  "libCurrentFolderEmpty": "Geen video's in deze map",
+  "libBackToRootBtn": "Terug naar hoofdmap",
+  "libFolderLockProName": "Verborgen privémappen",
+  "libFolderLockProDesc": "Vergrendelde mappen zijn alleen zichtbaar in AIxPlayer en verborgen in de galerij. Upgrade naar Pro.",
+  "libSpeedTestTitle": "Snelheidstest · {name}",
+  "@libSpeedTestTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "libSpeedTestRunning": "Latentie en leessnelheid testen…",
+  "libSpeedTestLatency": "Latentie: {ms} ms",
+  "@libSpeedTestLatency": {
+    "placeholders": {
+      "ms": {
+        "type": "String"
+      }
+    }
+  },
+  "libSpeedTestReadSpeed": "Leessnelheid: {mbps} MB/s ({bits} Mbps)",
+  "@libSpeedTestReadSpeed": {
+    "placeholders": {
+      "mbps": {
+        "type": "String"
+      },
+      "bits": {
+        "type": "String"
+      }
+    }
+  },
+  "libSpeedTestSample": "Steekproef: {mb} MB / {sec}s",
+  "@libSpeedTestSample": {
+    "placeholders": {
+      "mb": {
+        "type": "String"
+      },
+      "sec": {
+        "type": "String"
+      }
+    }
+  },
+  "libSpeedTestNoVideos": "Geen video's in deze bron om snelheid te meten",
+  "libSpeedTestNoSample": "Kon doorvoersnelheid niet meten",
+  "libSpeedTestQuality": "Beoordeling: {quality}",
+  "@libSpeedTestQuality": {
+    "placeholders": {
+      "quality": {
+        "type": "String"
+      }
+    }
+  },
+  "libSpeedTestFailed": "Snelheidstest mislukt",
+  "libSpeedTestRetestBtn": "Opnieuw",
+  "libCardViewsBadge": "👁 {count}",
+  "@libCardViewsBadge": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libListPlaysCount": "{count}×",
+  "@libListPlaysCount": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  }
+}

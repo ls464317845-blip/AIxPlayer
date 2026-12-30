@@ -1,0 +1,3539 @@
+{
+  "@@locale": "zh",
+  "tabFeed": "刷片",
+  "tabLibrary": "资源库",
+  "tabLocalLibrary": "本地库",
+  "tabNetworkLibrary": "网络库",
+  "tabBrowser": "浏览器",
+  "tabSettings": "设置",
+  "settingsTitle": "设置",
+  "sectionAppearanceLanguage": "外观与语言",
+  "themeTitle": "界面主题",
+  "languageTitle": "应用语言",
+  "followSystem": "跟随系统（优先）",
+  "followSystemShort": "跟随系统",
+  "followSystemSubtitle": "自动匹配设备系统语言，优先精校前 20 大全球常用语言",
+  "searchLanguageHint": "搜索国家或语言名称…",
+  "languagePickerTitle": "选择语言（前 20 大语言精校）",
+  "themeIosDark": "iOS 深色",
+  "themeIosLight": "iOS 浅色",
+  "themeObsidian": "星云紫曜",
+  "themeAurora": "极光青曜",
+  "themeSakura": "柔雾绯樱",
+  "themeCatppuccin": "Catppuccin 摩卡",
+  "themeTokyoNight": "东京夜色",
+  "themeNordFrost": "北欧冰霜",
+  "themeRosePineDawn": "玫瑰松晨曦",
+  "themeEverforest": "常青森林",
+  "sectionPlaybackStorage": "删除策略与缓存",
+  "deleteMoveToTrashTitle": "移入 .swipe_trash（推荐防误删）",
+  "deleteMoveToTrashSubtitle": "清理后可前往回收站恢复或统一清空",
+  "deletePermanentTitle": "二次确认后彻底删除",
+  "deletePermanentSubtitle": "直接从本地存储或 NAS 物理删除，不可恢复",
+  "thumbnailCacheTitle": "封面缩略图缓存",
+  "thumbnailCacheSubtitle": ".nomedia 隔离 · 上限 {cap} · 已占用 {size} MB",
+  "@thumbnailCacheSubtitle": {
+    "placeholders": {
+      "cap": {
+        "type": "String"
+      },
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "clearCacheButton": "清理",
+  "cacheClearedSnack": "已清空封面缩略图缓存",
+  "sectionPrivacy": "隐私与安全保护",
+  "privacyCurtainTitle": "切后台模糊遮罩并暂停",
+  "privacyCurtainSubtitle": "离开应用瞬间模糊屏幕，防止旁人窥屏",
+  "secureScreenTitle": "防截屏与隐藏后台预览",
+  "secureScreenSubtitle": "Android 多任务卡片不显示当前画面",
+  "appLockTitle": "应用隐私锁（PIN 码）",
+  "appLockSubtitle": "冷启动或返回前台时要求解锁",
+  "biometricTitle": "允许指纹 / 面容生物识别",
+  "sectionAiEngine": "AI 识片与模型配置",
+  "aiSubtitle": "支持具备图片识别能力的多模态视觉模型（本地部署或在线 API），用于自动生成简介、标签与语义搜片。",
+  "saveAndTestConnection": "保存并测试连接",
+  "testingConnection": "测试中…",
+  "favorite": "收藏",
+  "favorited": "已收藏",
+  "notInterested": "不感兴趣",
+  "undoNotInterested": "取消不感兴趣",
+  "markedNotInterestedSnack": "已标记不感兴趣",
+  "undoAction": "撤销",
+  "manageTags": "管理标签",
+  "tagInputHint": "输入标签（可用逗号分隔）…",
+  "addTagButton": "添加",
+  "saveButton": "保存",
+  "existingTagsTitle": "已有标签",
+  "enterFullscreen": "全屏观看",
+  "exitFullscreen": "退出全屏",
+  "exitClearScreen": "退出清屏",
+  "audioOnlyHeader": "听视频模式 · 后台持续播放",
+  "switchToVideo": "切回画面",
+  "emptyFeedTitle": "还没有可刷的视频",
+  "emptyFeedSubtitle": "前往「资源库」添加本地文件夹或局域网 NAS (SMB) 共享，即可流畅刷片。",
+  "scanLocalNow": "一键加载本机视频",
+  "goToLibrary": "前往资源库",
+  "viewsUnit": "次",
+  "libraryTitle": "资源库",
+  "localLibraryTitle": "本地库",
+  "networkLibraryTitle": "网络库",
+  "allSources": "全部源",
+  "filterAll": "全部",
+  "filterFavorites": "收藏",
+  "filterDisliked": "不感兴趣",
+  "filterTrash": "回收站",
+  "searchLibraryHint": "搜索片名或标签…",
+  "tagMatchAny": "满足任一",
+  "tagMatchAll": "同时满足",
+  "clearTagFilter": "清除标签筛选",
+  "batchSelect": "批量选择",
+  "exitBatchSelect": "退出多选",
+  "selectAll": "全选",
+  "deselectAll": "取消全选",
+  "restoreInterested": "恢复推荐",
+  "deleteSelected": "删除所选",
+  "autoPlayNext": "自动播放",
+  "autoPlayNextHint": "播完自动切换到下一个视频",
+  "cleanupToTrash": "清理 / 移至回收站",
+  "tagFilterLabel": "标签",
+  "commonCancel": "取消",
+  "commonConfirm": "确定",
+  "commonSave": "保存",
+  "commonCopy": "复制",
+  "commonClose": "关闭",
+  "commonDelete": "删除",
+  "commonEdit": "编辑",
+  "commonAdd": "添加",
+  "commonRetry": "重试",
+  "commonDone": "完成",
+  "commonReset": "重置",
+  "commonClear": "清空",
+  "commonBack": "返回",
+  "commonGotIt": "知道了",
+  "commonUnknown": "未知",
+  "commonEnabled": "已开启",
+  "commonDisabled": "已关闭",
+  "commonLoading": "加载中…",
+  "commonRefresh": "刷新",
+  "commonSearch": "搜索",
+  "commonMore": "更多",
+  "commonOk": "好",
+  "commonYes": "是",
+  "commonNo": "否",
+  "commonNever": "永不",
+  "commonSeconds": "{count} 秒",
+  "@commonSeconds": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "proBadge": "PRO",
+  "proTitle": "AIxPlayer Pro",
+  "proLifetimeMember": "AIxPlayer Pro 会员",
+  "proHeroSubtitle": "离线激活 · 免登录账号 · 免费版基础功能永久可用",
+  "proActivatedStatus": "当前已激活：{tier}（编号 {id}）",
+  "@proActivatedStatus": {
+    "placeholders": {
+      "tier": {
+        "type": "String"
+      },
+      "id": {
+        "type": "String"
+      }
+    }
+  },
+  "proPromoBanner": "得益于 AI 时代把研发成本打低，两档亲民定价：1 年 ¥4.9 · 永久 ¥9.9",
+  "proBenefitsTitle": "Pro 专属权益",
+  "proBenefitVaultTitle": "隐私文件夹锁定隐藏",
+  "proBenefitVaultSub": "写入 .nomedia 仅在 AIxPlayer 内可见，不出现在手机系统相册",
+  "proBenefitAiTitle": "AI 智能整理与搜片套件",
+  "proBenefitAiSub": "关键帧识片自动打标、自然语言语义搜片、智能推荐流与 AI 分类模板",
+  "proBenefitThemesTitle": "10 套精选主题与个性外观",
+  "proBenefitThemesSub": "基础开放 4 套（iOS 深色 / 浅色 / 极光青曜 / 星云紫曜），Pro 再解锁 6 套精选主题与自定义收藏图标",
+  "proBenefitDownloadsTitle": "流媒体无限高速下载",
+  "proBenefitDownloadsSub": "解除免费版每日 3 次下载限制，畅享多线程并发与断点续传",
+  "proBenefitStatsTitle": "深度报告与硬盘瘦身",
+  "proBenefitStatsSub": "重复视频指纹查重、冷门大文件清理及日/周/月/年观影统计报告",
+  "proBenefitPriorityTitle": "优先需求通道与抢先内测",
+  "proBenefitPrioritySub": "合理共性需求优先排期评估，新版本功能第一时间体验",
+  "proPromoSectionTitle": "两档亲民定价",
+  "proPromoSectionSub": "按需选择，付款后自动发放离线激活码（AIX-...），无需注册登录",
+  "proPromoTag": "推荐",
+  "proPromoPermanentNote": "真·永久买断 · 无到期日 · 后续功能持续更新",
+  "proPromoOriginalPrice": "原价 ¥24.9",
+  "proHowToBuyTitle": "如何获取激活码",
+  "proHowToBuyStepsZh": "1. 点击下方按钮前往官方授权商城\n2. 选择档位付款，自动获取专属离线激活码（AIX-...）\n3. 返回 App 粘贴激活码，秒解锁全部 Pro",
+  "proOfficialQqGroup": "官方 QQ 群：{group}",
+  "@proOfficialQqGroup": {
+    "placeholders": {
+      "group": {
+        "type": "String"
+      }
+    }
+  },
+  "proCopiedQqGroup": "已复制 QQ 群号：{group}",
+  "@proCopiedQqGroup": {
+    "placeholders": {
+      "group": {
+        "type": "String"
+      }
+    }
+  },
+  "proCopiedQqGroupGuide": "已复制 QQ 群号 {group}，去 QQ 搜索加群联系群主吧",
+  "@proCopiedQqGroupGuide": {
+    "placeholders": {
+      "group": {
+        "type": "String"
+      }
+    }
+  },
+  "proCopyQqBuyBtn": "复制 QQ 群号联系群主购买",
+  "proHowToBuyStepsIntl": "1. Tap below to open the official GitHub repository in your browser\n2. Open an Issue to contact the author and request a Pro license key (AIX-...)\n3. Paste your key back in the app to unlock all Pro features offline",
+  "proOfficialGithubLabel": "GitHub：{url}",
+  "@proOfficialGithubLabel": {
+    "placeholders": {
+      "url": {
+        "type": "String"
+      }
+    }
+  },
+  "proCopiedGithubGuide": "已复制 GitHub 地址：{url}",
+  "@proCopiedGithubGuide": {
+    "placeholders": {
+      "url": {
+        "type": "String"
+      }
+    }
+  },
+  "proCopyGithubBtn": "复制 GitHub 地址联系作者获取",
+  "proEnterExistingKeyBtn": "我已有激活码，立即激活",
+  "proFeatureDialogTitle": "{feature}（Pro 功能）",
+  "@proFeatureDialogTitle": {
+    "placeholders": {
+      "feature": {
+        "type": "String"
+      }
+    }
+  },
+  "proFeatureDialogDefaultDesc": "「{feature}」为 Pro 专属功能。基础播放、手动标签、本地 .nfo 解析、4 套免费主题与每日 3 次嗅探下载均保持免费使用。",
+  "@proFeatureDialogDefaultDesc": {
+    "placeholders": {
+      "feature": {
+        "type": "String"
+      }
+    }
+  },
+  "proFeatureDialogPromo": "亲民两档可选（离线激活，到期后基础功能仍永久免费）：\n· 1 年会员 ¥4.9\n· 永久会员 ¥9.9（主推）",
+  "proFeatureDialogContactZh": "官方 QQ 群（售后 · 交流 · 反馈问题 · 定制需求）：\n{group}",
+  "@proFeatureDialogContactZh": {
+    "placeholders": {
+      "group": {
+        "type": "String"
+      }
+    }
+  },
+  "proFeatureDialogContactIntl": "Contact on GitHub to obtain a license key:\n{url}",
+  "@proFeatureDialogContactIntl": {
+    "placeholders": {
+      "url": {
+        "type": "String"
+      }
+    }
+  },
+  "proEnterCodeBtn": "输入激活码",
+  "proBuyCodeBtn": "购买激活码",
+  "proActivateDialogTitle": "激活 AIxPlayer Pro",
+  "proActivateDesc": "粘贴以 AIX- 开头的离线激活码，无需联网即可验证解锁全部 Pro 功能。",
+  "proActivateEmptyErr": "请输入激活码（以 AIX- 开头）",
+  "proActivateInvalidErr": "激活码无效、已过期或格式不正确，请核对后重试",
+  "proActivatedSnack": "已激活 {tier}（编号 {id}）",
+  "@proActivatedSnack": {
+    "placeholders": {
+      "tier": {
+        "type": "String"
+      },
+      "id": {
+        "type": "String"
+      }
+    }
+  },
+  "proActivatePromoHintZh": "还没有激活码？1 年 ¥4.9 / 永久 ¥9.9，点下方前往官方授权商城自动发卡；售后与需求定制可加 QQ 群 {group}。",
+  "@proActivatePromoHintZh": {
+    "placeholders": {
+      "group": {
+        "type": "String"
+      }
+    }
+  },
+  "proActivatePromoHintIntl": "No license key yet? Contact the author via GitHub ({url}) to request a lifetime Pro activation key.",
+  "@proActivatePromoHintIntl": {
+    "placeholders": {
+      "url": {
+        "type": "String"
+      }
+    }
+  },
+  "proActivateBuyRowBtn": "购买激活码 · 查看 Pro 权益与价格",
+  "proClearLicenseBtn": "清除授权",
+  "proActivateNowBtn": "立即激活",
+  "proTierFounder50": "首发创世会员",
+  "proTierEarly100": "创世早鸟会员",
+  "proTierEarly300": "早鸟永久会员",
+  "proTierEarly500": "抢先永久会员",
+  "proTierDefault": "Pro 永久会员",
+  "speedQualityLatencyOnly": "仅完成延迟测试",
+  "speedQualityUltra": "极速（畅播 4K 原盘）",
+  "speedQualitySmooth": "流畅（轻松 1080p / 4K）",
+  "speedQualityGood": "良好（流畅 1080p）",
+  "speedQualitySlow": "偏慢（高码率可能卡顿）",
+  "cacheStrategyInstant": "立即缓存",
+  "cacheStrategyBalanced": "智能均衡",
+  "cacheStrategyDeepWatch": "深度观看后缓存（默认）",
+  "cacheStrategyDisabled": "仅流式不缓存",
+  "cacheStrategyInstantDesc": "起播即后台缓存整片，适合高速 Wi-Fi 下反复刷片",
+  "cacheStrategyBalancedDesc": "观看 ≥ 5 秒或进度 ≥ 30% 时缓存，避免误划浪费空间",
+  "cacheStrategyDeepWatchDesc": "观看 ≥ 15 秒或进度 ≥ 60% 时缓存，更省存储空间",
+  "cacheStrategyDisabledDesc": "仅实时流式播放，不占用本地视频缓存空间",
+  "cacheRetention1Day": "1 天",
+  "cacheRetention3Days": "3 天",
+  "cacheRetention7Days": "7 天（默认）",
+  "cacheRetention30Days": "30 天",
+  "cacheRetentionForever": "永久保留",
+  "cacheMaxSize2GbDefault": "2 GB（默认）",
+  "cacheTriggerAuto": "自动缓存",
+  "cacheTriggerManual": "手动缓存",
+  "cachePausedDownload": "已暂停下载",
+  "cacheCanceledDownload": "已取消下载",
+  "aiModeStrict": "严格限定已有",
+  "aiModePreferExisting": "优先已有 + 少量补充",
+  "aiModeFree": "自由生成",
+  "aiModeStrictDesc": "仅从已勾选分类的预设标签中归类，绝不自造新标签；无匹配时不强行打标。",
+  "aiModePreferExistingDesc": "优先匹配已有分类与标签，仅在明显缺失时补充 1~2 个新标签。",
+  "aiModeFreeDesc": "完全由 AI 根据画面和标题自由总结生成标签。",
+  "portraitAutoClear1s": "1 秒",
+  "portraitAutoClear3s": "3 秒（默认）",
+  "portraitAutoClear5s": "5 秒",
+  "portraitAutoClear10s": "10 秒",
+  "portraitAutoClearNever": "永不隐藏",
+  "favIconHeart": "柔和爱心",
+  "favIconStar": "圆润星标",
+  "favIconBookmark": "书签丝带",
+  "favIconDiamond": "璀璨菱钻",
+  "favIconSparkle": "星芒闪烁",
+  "favIconCustom": "自定义图标",
+  "favIconHidden": "隐藏图标",
+  "edgeSpeedTiered": "分档竖条（推荐）",
+  "edgeSpeedCapsule": "苹果粗胶囊条",
+  "edgeSpeedTieredDesc": "清晰显示 2x / 1.5x / 1.25x / 1x / 0.75x 五档，盲操最直观",
+  "edgeSpeedCapsuleDesc": "半透明窄胶囊填充条，更少遮挡画面，调完 1 秒自动消失",
+  "edgeActionVariableSpeed": "多档倍速条",
+  "edgeActionFixed2xLock": "固定 2 倍速（下滑锁定）",
+  "edgeActionMenu": "打开播放菜单",
+  "edgeActionDeleteSlide": "删除当前视频（下滑确认）",
+  "edgeActionFixed2xLockShort": "固定 2 倍速",
+  "edgeActionMenuShort": "播放菜单",
+  "edgeActionDeleteSlideShort": "下滑删除",
+  "edgeActionVariableSpeedDesc": "长按弹出 5 档竖向倍速条，上下滑选档，松手即生效",
+  "edgeActionFixed2xLockDesc": "长按临时 2x，滑到底部小锁松手锁定；原地松手恢复原速",
+  "edgeActionMenuDesc": "不区分边缘，统一打开播放选项菜单",
+  "edgeActionDeleteSlideDesc": "长按在拇指旁浮现删除气泡，轻滑进入松手删除；滑开或原地松手取消",
+  "videoFitContain": "适应画面",
+  "videoFitCover": "铺满全屏",
+  "videoFitFill": "拉伸铺满",
+  "libBrowseFolder": "文件夹层级",
+  "libBrowseGrid2": "双列海报网格",
+  "libBrowseGrid3": "三列紧凑网格",
+  "libBrowseList": "详细列表",
+  "feedSourceAll": "全部视频",
+  "feedSourceLocalOnly": "仅本地库",
+  "feedSourceNetworkOnly": "仅网络库",
+  "feedSourceCustom": "自定义数据源",
+  "feedSourceAllDesc": "混合刷取本地库与网络库的全部视频",
+  "feedSourceLocalOnlyDesc": "仅刷取本机与本地目录中的视频",
+  "feedSourceNetworkOnlyDesc": "仅刷取 SMB / WebDAV / 网络订阅源中的视频",
+  "feedSourceCustomDesc": "仅刷取已勾选的具体数据源",
+  "netThumbAlways": "始终自动抽取",
+  "netThumbCachedOnly": "按需抽取（推荐）",
+  "netThumbDisabled": "关闭网络封面",
+  "netThumbAlwaysDesc": "浏览网络库时自动抽取可见视频封面，播放时也会自动补抽",
+  "netThumbCachedOnlyDesc": "浏览时不后台拉流，已缓存/已下载或播放满 3 秒自动保存封面，省流量且不卡播放",
+  "netThumbDisabledDesc": "不自动抽取或保存网络视频封面，仅显示海报占位图",
+  "thumbCacheCap1GbDefault": "1 GB（默认）",
+  "iosDestAsk": "每次下载时询问",
+  "iosDestAskDesc": "每次下载前选择保存位置",
+  "iosDestPhotos": "系统相册",
+  "iosDestPhotosDesc": "保存后可在 iPhone「照片」App 中直接查看",
+  "iosDestFiles": "文件 App · AIxPlayer",
+  "iosDestFilesDesc": "仅保存在应用沙盒目录，不自动添加到系统相册",
+  "iosDestPrivate": "仅 AIxPlayer 可见",
+  "iosDestPrivateDesc": "保存在应用私有目录，卸载应用将删除视频",
+  "iosDestDialogTitle": "选择下载保存位置",
+  "iosDestRemember": "记住我的选择",
+  "dupReasonFingerprint": "大小与头尾指纹完全一致",
+  "dupReasonNameSize": "文件大小与名称完全一致",
+  "dupReasonSimilarTitle": "标准化片名相同（可能为不同清晰度或副本）",
+  "updateErrRateLimited": "访问 GitHub 过于频繁，请稍后重试",
+  "updateErrHttp": "检查失败（HTTP {code}）",
+  "@updateErrHttp": {
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "updateErrNoVersion": "未读取到远端版本号",
+  "updateErrTimeout": "连接超时，当前网络可能无法访问 GitHub",
+  "updateErrParse": "版本信息解析失败",
+  "updateErrNetwork": "网络异常，当前可能无法访问 GitHub",
+  "updateUnknownVersion": "未知版本",
+  "updateDlUnsupported": "当前平台不支持应用内下载安装 APK",
+  "updateDlUnsupportedWeb": "Web 平台不支持应用内下载安装 APK",
+  "updateDlFailedHttp": "下载失败（HTTP {code}）",
+  "@updateDlFailedHttp": {
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "updateDlEmptyFile": "下载文件为空",
+  "updateDlCanceled": "已取消下载",
+  "privacyBiometricReason": "请验证指纹或面容以解锁 AIxPlayer",
+  "privacyLockTitle": "AIxPlayer 已锁定",
+  "privacyLockSubtitle": "请输入 PIN 码或使用生物识别解锁",
+  "privacyPinHint": "输入 PIN 码",
+  "privacyPinWrong": "PIN 码错误，请重试",
+  "privacyUnlockBtn": "解锁",
+  "privacyBiometricBtn": "生物识别解锁",
+  "privacyVaultUnavailableWeb": "Web 预览模式不支持隐藏文件夹",
+  "defaultLocalSourceName": "本机媒体库（默认）",
+  "defaultBrowserDownloadTag": "浏览器下载",
+  "folderHideInvalidPath": "无效的文件夹路径",
+  "folderHideWebUnsupported": "Web 预览模式不支持操作本机系统相册可见性",
+  "folderHideSimulated": "已标记为隐藏（非移动平台模拟成功）",
+  "folderUnhideDone": "已取消隐藏",
+  "folderHideCleared": "已清理隐藏状态",
+  "folderHideNoNativeResult": "原生通道未返回结果",
+  "folderHideIosHint": "iOS 暂不支持通过 .nomedia 隐藏系统相册，请在「设置」开启应用隐私锁 (Face ID)",
+  "folderHideRecorded": "已记录隐藏目录",
+  "folderUnhideRecorded": "已取消隐藏目录",
+  "folderHideFailed": "无法修改文件夹隐藏状态",
+  "llmTestConnected": "连接成功 (HTTP {code})",
+  "@llmTestConnected": {
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "llmTestBadStatus": "服务返回异常状态码: HTTP {code}",
+  "@llmTestBadStatus": {
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "llmTestFailed": "连接失败: {error}",
+  "@llmTestFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "errNetworkOpenStream": "无法打开网络视频流",
+  "errNetworkEmptyStream": "空视频流",
+  "errSmbConnectFailed": "SMB 连接失败：{detail}",
+  "@errSmbConnectFailed": {
+    "placeholders": {
+      "detail": {
+        "type": "String"
+      }
+    }
+  },
+  "errSmbAuthFailed": "SMB 认证失败，请检查用户名和密码",
+  "errSmbShareNotFound": "未找到指定的 SMB 共享目录",
+  "errWebdavConnectFailed": "WebDAV 连接失败：{detail}",
+  "@errWebdavConnectFailed": {
+    "placeholders": {
+      "detail": {
+        "type": "String"
+      }
+    }
+  },
+  "errWebdavAuthFailed": "WebDAV 认证失败，请检查账号密码或令牌",
+  "errWebdavNotFound": "WebDAV 路径不存在（HTTP 404）",
+  "errNfsConnectFailed": "NFS 连接失败：{detail}",
+  "@errNfsConnectFailed": {
+    "placeholders": {
+      "detail": {
+        "type": "String"
+      }
+    }
+  },
+  "errNfsMountFailed": "NFS 挂载失败，请检查导出路径与权限",
+  "errSourceTimeout": "连接超时，请检查网络或服务器地址",
+  "errGenericFailed": "操作失败：{detail}",
+  "@errGenericFailed": {
+    "placeholders": {
+      "detail": {
+        "type": "String"
+      }
+    }
+  },
+  "brwSiteBingSearch": "Bing 搜索",
+  "brwSiteBilibili": "哔哩哔哩",
+  "brwBookmarkRemoved": "已取消书签收藏",
+  "brwBookmarkAdded": "已添加到书签",
+  "brwBookmarkAddedToFolder": "已添加到「{folder}」分组",
+  "@brwBookmarkAddedToFolder": {
+    "placeholders": {
+      "folder": {
+        "type": "String"
+      }
+    }
+  },
+  "brwSniffedTag": "浏览器嗅探",
+  "brwSniffedSourceName": "浏览器嗅探资源",
+  "brwSavedToNetworkLib": "已保存到「资源库 → 网络库」",
+  "brwDailyLimitTitle": "今日下载次数已用完",
+  "brwDailyLimitBody": "免费版每日可下载 {limit} 次（今日已用 {usedToday}/{limit} 次），明日 0:00 自动重置。嗅探在线播放与收藏到网络库不受次数限制，升级 Pro 即可解锁无限次下载。",
+  "@brwDailyLimitBody": {
+    "placeholders": {
+      "limit": {
+        "type": "String"
+      },
+      "usedToday": {
+        "type": "String"
+      }
+    }
+  },
+  "brwViewProBenefits": "查看 Pro 权益",
+  "brwDownloadStartedTo": "开始下载到 {target}…",
+  "@brwDownloadStartedTo": {
+    "placeholders": {
+      "target": {
+        "type": "String"
+      }
+    }
+  },
+  "brwViewProgress": "查看进度",
+  "brwDownloadedTo": "已下载到 {target}",
+  "@brwDownloadedTo": {
+    "placeholders": {
+      "target": {
+        "type": "String"
+      }
+    }
+  },
+  "brwPlayNow": "立即播放",
+  "brwDownloadInterrupted": "下载中断（可前往任务页断点续传）：{error}",
+  "@brwDownloadInterrupted": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "brwExportBookmarksDialogTitle": "导出 Chrome 通用书签文件",
+  "brwBookmarksExported": "书签已导出（可直接导入 Chrome/Edge）",
+  "brwBookmarksCopiedHtml": "已复制 Chrome 书签 HTML 到剪贴板",
+  "brwImportBookmarksDialogTitle": "导入 Chrome / Edge 书签 HTML 文件",
+  "brwImportNoValidBookmarks": "未在文件中解析到有效书签",
+  "brwBookmarksImportedCount": "成功导入 {count} 条新书签",
+  "@brwBookmarksImportedCount": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "brwBookmarksSheetTitle": "书签收藏 ({count})",
+  "@brwBookmarksSheetTitle": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "brwImportBtn": "导入",
+  "brwExportChromeBtn": "导出 Chrome",
+  "brwAllCount": "全部 ({count})",
+  "@brwAllCount": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "brwUngrouped": "未分组",
+  "brwBookmarksEmpty": "暂无书签，浏览网页时点击地址栏星标即可收藏",
+  "brwBookmarkFolderEmpty": "当前分组暂无书签",
+  "brwMoveFolderTooltip": "移动分组",
+  "brwHistorySheetTitle": "浏览历史 ({count})",
+  "@brwHistorySheetTitle": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "brwClearAll": "一键清空",
+  "brwHistoryEmpty": "暂无浏览历史",
+  "brwErudaExecFailed": "[AIxPlayer] Eruda 执行失败: {error}",
+  "@brwErudaExecFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "brwOpenPageFirstForScript": "请先打开一个网页再运行脚本",
+  "brwScriptRanOnPage": "已在当前页运行「{name}」",
+  "@brwScriptRanOnPage": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "brwHome": "主页",
+  "brwHomeSearchHint": "搜索或输入网址",
+  "brwGoTooltip": "前往",
+  "brwFrequentSites": "常用站点",
+  "brwMyBookmarks": "我的书签",
+  "brwManageExport": "管理 / 导出",
+  "brwNavBack": "后退",
+  "brwNavForward": "前进",
+  "brwStopLoading": "停止加载",
+  "brwMenuTooltip": "浏览器菜单",
+  "brwMenuBookmarks": "书签",
+  "brwMenuHistory": "历史记录",
+  "brwMenuDownloads": "下载任务",
+  "brwMenuUserscripts": "Via 脚本",
+  "brwAdblockOn": "去广告: 开",
+  "brwAdblockOff": "去广告: 关",
+  "brwAddBookmark": "添加书签",
+  "brwReloadPage": "刷新页面",
+  "brwBackToHome": "回到主页",
+  "brwAddressBarHint": "输入网址或搜索关键词",
+  "brwUnbookmarkTooltip": "取消收藏",
+  "brwBookmarkTooltip": "收藏书签",
+  "brwDownloadingBannerPct": "正在下载 ({count})：{title} · {pct}%",
+  "@brwDownloadingBannerPct": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      },
+      "title": {
+        "type": "String"
+      },
+      "pct": {
+        "type": "String"
+      }
+    }
+  },
+  "brwDownloadingBannerSize": "正在下载 ({count})：{title} · {size}",
+  "@brwDownloadingBannerSize": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      },
+      "title": {
+        "type": "String"
+      },
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "brwView": "查看",
+  "brwPageLoadFailed": "页面加载失败：{desc} ({type})",
+  "@brwPageLoadFailed": {
+    "placeholders": {
+      "desc": {
+        "type": "String"
+      },
+      "type": {
+        "type": "String"
+      }
+    }
+  },
+  "brwReturnHome": "返回主页",
+  "brwFoundVideosCount": "发现 {count} 个视频",
+  "@brwFoundVideosCount": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "brwSniffedVideosCount": "嗅探到 {count} 个视频",
+  "@brwSniffedVideosCount": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "brwProbingDurationSize": "探测时长与大小…",
+  "brwNoSniffedVideos": "暂未嗅探到可下载的视频资源",
+  "brwRenameFileTooltip": "修改文件名",
+  "brwProbing": "探测中…",
+  "brwVariantHighest": "{label} (最高清)",
+  "@brwVariantHighest": {
+    "placeholders": {
+      "label": {
+        "type": "String"
+      }
+    }
+  },
+  "brwPlay": "播放",
+  "brwDownload": "下载",
+  "brwCustomFileNameTitle": "自定义文件名",
+  "brwDownloadFileNameLabel": "下载文件名（不含扩展名）",
+  "brwSelectedFileEmpty": "所选文件内容为空",
+  "brwScriptImported": "已导入脚本：{name}",
+  "@brwScriptImported": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "brwImportFailed": "导入失败：{error}",
+  "@brwImportFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "brwUserscriptSheetTitle": "Via / 用户脚本管理 ({count})",
+  "@brwUserscriptSheetTitle": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "brwErudaTitle": "页面调试器（Eruda）",
+  "brwErudaSubtitle": "CDN 按需加载（0 体积增量），开启后显示悬浮调试球",
+  "brwRun": "运行",
+  "brwPasteUserscriptLabel": "粘贴 JS 用户脚本（支持 // ==UserScript==）",
+  "brwImportFile": "导入文件",
+  "brwAddScript": "添加脚本",
+  "brwConsoleLogsTitle": "控制台日志 ({count})",
+  "@brwConsoleLogsTitle": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "brwConsoleLogsEmpty": "暂无日志（网页 console 输出和脚本报错会显示在这里）",
+  "brwEditScriptTitle": "编辑脚本",
+  "brwScriptNameLabel": "脚本名称",
+  "brwScriptMatchesLabel": "匹配规则（逗号分隔，如 *://*/*）",
+  "brwScriptCodeLabel": "JS 代码",
+  "brwNameLabel": "名称",
+  "brwFolderInputLabel": "分组（留空为未分组，或输入新分组名）",
+  "brwMoveBookmarkFolderTitle": "移动书签分组",
+  "brwFolderNameInputLabel": "分组名称（留空为未分组）",
+  "brwOpenWindowTitle": "打开窗口",
+  "brwCloseWindowTooltip": "关闭窗口",
+  "feedModeSequential": "顺序播放",
+  "feedModeListLoop": "列表循环",
+  "feedModeSingleLoop": "单片循环",
+  "feedModeShuffleNoRepeat": "无重复随机",
+  "feedModeSmartRecommend": "智能推荐",
+  "feedModeUnwatchedRecommend": "未看推荐",
+  "feedDefaultLocalSourceName": "本机媒体库 (默认)",
+  "feedAiNotConfiguredTitle": "尚未配置 AI",
+  "feedAiNotConfiguredContent": "尚未配置 AI，请先前往设置配置",
+  "feedAiGoToSettingsBtn": "去配置",
+  "feedIntroTitle": "刷片小提示",
+  "feedIntroContent": "· 长按屏幕可随时设置「刷片内容来源」（支持精确到本地或 NAS 文件夹）、倍速、视频详情、亮度与 200% 音量增益。\n· 按住加速并下滑至底部锁区可锁定/解锁倍速。",
+  "feedIntroDontShowAgain": "不再提示",
+  "feedIntroConfirm": "确认",
+  "feedLocalCacheDeleted": "已删除本地缓存",
+  "feedLocalCacheStarted": "已开始后台缓存到本地",
+  "feedAlreadyDownloadedPermanent": "该视频已永久下载到本地",
+  "feedPromotingCacheToDownload": "正在将本地缓存转存为永久下载…",
+  "feedPromotedToDestination": "已转存到 {dest}",
+  "@feedPromotedToDestination": {
+    "placeholders": {
+      "dest": {
+        "type": "String"
+      }
+    }
+  },
+  "feedPromoteFailedRetry": "转存失败，请重试",
+  "feedPermanentDownloadStarted": "已开始永久下载到 {dest}",
+  "@feedPermanentDownloadStarted": {
+    "placeholders": {
+      "dest": {
+        "type": "String"
+      }
+    }
+  },
+  "feedResumedAtPosition": "已为您定位至 {time}",
+  "@feedResumedAtPosition": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "feedProSmartRecommendTitle": "AI 智能推荐流",
+  "feedProSmartRecommendDesc": "AI 智能推荐流将在 Pro 版本中开放。当前顺序、列表循环、单片循环与无重复随机播放均免费可用。",
+  "feedProAiEnrichTitle": "AI 识片与自动打标",
+  "feedProAiEnrichDesc": "多模态 AI 关键帧识片与自动打标将在 Pro 版本中开放。手动标签与本地 .nfo 解析均保持免费使用。",
+  "feedCastSystemHint": "请在系统设置中打开“无线投屏 / 屏幕镜像”进行投屏",
+  "feedAiEnriching": "正在识别并生成标签…",
+  "feedAiEnrichSuccess": "{source}完成：已生成 {count} 个标签",
+  "@feedAiEnrichSuccess": {
+    "placeholders": {
+      "source": {
+        "type": "String"
+      },
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "feedAiEnrichFailed": "识片/刮削失败：{error}",
+  "@feedAiEnrichFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "feedDeletePermanentTitle": "确认彻底物理删除？",
+  "feedDeletePermanentContent": "将永久删除“{title}”，SMB 远程删除不会进入回收站，操作不可恢复。",
+  "@feedDeletePermanentContent": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "feedDeletePermanentConfirmBtn": "彻底删除",
+  "feedDeleteMissingCleaned": "文件已不存在，已清理残留记录：{title}",
+  "@feedDeleteMissingCleaned": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "feedDeleteMissingOrNoPerm": "删除失败：文件不存在或没有权限",
+  "feedDeletePermanentDone": "已彻底删除：{title}",
+  "@feedDeletePermanentDone": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "feedDeleteFailed": "删除失败：{error}",
+  "@feedDeleteFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "feedTrashCanceled": "已取消清理，视频未被移动",
+  "feedTrashFailed": "清理失败：{error}",
+  "@feedTrashFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "feedMovedToTrash": "已移入回收站：{title}",
+  "@feedMovedToTrash": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "feedUndoTrashFailed": "撤销失败：{error}",
+  "@feedUndoTrashFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "feedUnfavoritedToast": "已取消收藏",
+  "feedNetworkSlowWithSpeed": "网络较慢 · 建议约 {speed}，可长按缓存",
+  "@feedNetworkSlowWithSpeed": {
+    "placeholders": {
+      "speed": {
+        "type": "String"
+      }
+    }
+  },
+  "feedNetworkSlowGeneric": "网络较慢 · 建议切换稳定网络或长按缓存",
+  "feedVideoLoadFailed": "视频加载失败",
+  "feedVideoLoadFailedDetail": "视频加载失败：{error}",
+  "@feedVideoLoadFailedDetail": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "feedNetworkPlayFailed": "当前无法播放网络视频，请检查网络或确认服务器在线后再试",
+  "feedReloadVideo": "重新加载",
+  "feedUnlockScreenTooltip": "解锁屏幕",
+  "feedLockScreenTooltip": "锁定屏幕",
+  "feedSpeedLabel": "倍速",
+  "feedAiRecommendBadge": "AI 推荐 · {reason}",
+  "@feedAiRecommendBadge": {
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "feedNoPlayableVideo": "暂无可播放视频",
+  "feedSourceSummaryAll": "全部视频（本地 + 网络）",
+  "feedSourceSummaryCustomEmpty": "自定义（未勾选）",
+  "feedSourceSummaryCustomSourcesFolders": "自定义（{sources} 源 · {folders} 文件夹）",
+  "@feedSourceSummaryCustomSourcesFolders": {
+    "placeholders": {
+      "sources": {
+        "type": "String"
+      },
+      "folders": {
+        "type": "String"
+      }
+    }
+  },
+  "feedSourceSummaryCustomSelectedCount": "自定义（已选 {count} 源）",
+  "@feedSourceSummaryCustomSelectedCount": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "feedSourceSummaryCustomNames": "自定义：{names}",
+  "@feedSourceSummaryCustomNames": {
+    "placeholders": {
+      "names": {
+        "type": "String"
+      }
+    }
+  },
+  "feedSourceSummaryCustomNamesMore": "自定义：{names} 等 {count} 源",
+  "@feedSourceSummaryCustomNamesMore": {
+    "placeholders": {
+      "names": {
+        "type": "String"
+      },
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "feedSourceListSeparator": "、",
+  "feedFolderRootName": "（根目录）",
+  "feedSourceSheetTitle": "刷片内容来源",
+  "feedSourcePickHeader": "选择数据源与文件夹（{selected}/{total}）",
+  "@feedSourcePickHeader": {
+    "placeholders": {
+      "selected": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "feedSourceDeselectAll": "全不选",
+  "feedSourceNoConfigured": "暂无已配置的数据源，请先前往「资源库」扫描本机或添加网络源。",
+  "feedSourceAllFoldersSubtitle": "{type} · 全部文件夹",
+  "@feedSourceAllFoldersSubtitle": {
+    "placeholders": {
+      "type": {
+        "type": "String"
+      }
+    }
+  },
+  "feedSourceLimitedFoldersSubtitle": "{type} · 已限定 {count} 个文件夹",
+  "@feedSourceLimitedFoldersSubtitle": {
+    "placeholders": {
+      "type": {
+        "type": "String"
+      },
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "feedSourceCollapseFoldersTooltip": "收起文件夹",
+  "feedSourceExpandFoldersTooltip": "按树状目录多选文件夹",
+  "feedSourceCollapseAll": "全部收起",
+  "feedSourceExpandAll": "全部展开",
+  "feedSourceRestoreAllFolders": "恢复全部文件夹",
+  "feedOptFavoriteTapToCancel": "点击取消",
+  "feedOptNotFavorited": "未收藏",
+  "feedOptAiEnrichTitle": "AI 识片 / 刮削打标",
+  "feedOptCachedDeleteTitle": "已缓存到本地 · 删除缓存",
+  "feedOptCacheToLocalTitle": "缓存到本地",
+  "feedOptCachedBadge": "已缓存",
+  "feedOptTempCleanableBadge": "临时可清理",
+  "feedOptDownloadedTitle": "已永久下载到相册",
+  "feedOptDownloadingTitle": "正在永久下载到相册…",
+  "feedOptPromoteCacheTitle": "将缓存转存为永久下载",
+  "feedOptDownloadPermanentTitle": "下载到相册（永久保存）",
+  "feedOptDownloadedBadge": "已下载",
+  "feedOptDownloadingBadge": "下载中",
+  "feedOptQuickPromoteBadge": "秒转存",
+  "feedOptExemptCleanBadge": "不受清理",
+  "feedOptVideoDetailsTitle": "视频详情",
+  "feedOptVideoDetailsTrailing": "编码 / 分辨率 / 码率",
+  "feedOptBrightnessTitle": "提高亮度",
+  "feedOptResetDefault": "恢复默认",
+  "feedOptVolumeTitle": "提高音量",
+  "feedOptVolumeBoostBadge": "{percent}%（增益）",
+  "@feedOptVolumeBoostBadge": {
+    "placeholders": {
+      "percent": {
+        "type": "String"
+      }
+    }
+  },
+  "feedOptVolumeBoostLabel": "{percent}% 增益",
+  "@feedOptVolumeBoostLabel": {
+    "placeholders": {
+      "percent": {
+        "type": "String"
+      }
+    }
+  },
+  "feedOptVideoFitTitle": "画面比例",
+  "feedOptVideoZoomTitle": "画面缩放",
+  "feedOptPlaybackOrderTitle": "播放顺序",
+  "feedOptCastTitle": "投屏",
+  "feedOptCastTrailing": "无线投屏设置",
+  "feedOptAudioOnlyTitle": "听视频",
+  "feedOptAudioOnlyOnTrailing": "已开启 (点击关闭)",
+  "feedOptAudioOnlyOffTrailing": "省电熄屏/后台听音",
+  "feedOptClearScreenTitle": "清屏播放",
+  "feedOptRotateScreenTitle": "旋转屏幕",
+  "feedOptClearScreenOffTrailing": "隐藏按钮与文字",
+  "feedDetailsSourceLocal": "本地媒体库",
+  "feedDetailsSourceSmb": "SMB 局域网共享",
+  "feedDetailsSourceWebdav": "WebDAV 远程库",
+  "feedDetailsSourceNfs": "NFS 局域网共享",
+  "feedDetailsSourceRemoteFeed": "网络订阅 / 嗅探流",
+  "feedDetailsSourceScript": "扩展源",
+  "feedDetailsVideoBitrate": "视频 {rate}",
+  "@feedDetailsVideoBitrate": {
+    "placeholders": {
+      "rate": {
+        "type": "String"
+      }
+    }
+  },
+  "feedDetailsAudioBitrate": "音频 {rate}",
+  "@feedDetailsAudioBitrate": {
+    "placeholders": {
+      "rate": {
+        "type": "String"
+      }
+    }
+  },
+  "feedDetailsFieldTitle": "标题",
+  "feedDetailsFieldContainer": "封装格式",
+  "feedDetailsFieldVideoCodec": "视频编码",
+  "feedDetailsFieldAudioCodec": "音频编码",
+  "feedDetailsFieldResolution": "分辨率",
+  "feedDetailsFieldFps": "帧率",
+  "feedDetailsFieldBitrate": "码率",
+  "feedDetailsFieldDuration": "时长",
+  "feedDetailsFieldSize": "文件大小",
+  "feedDetailsFieldSource": "来源",
+  "feedDetailsFieldPath": "路径 / 地址",
+  "feedSpeedPickerTitle": "播放倍速",
+  "feedSpeedNormal1x": "1.0x 正常",
+  "feedZoomRestoredToast": "恢复画面",
+  "feedZoomPercentToast": "画面 {pct}%",
+  "@feedZoomPercentToast": {
+    "placeholders": {
+      "pct": {
+        "type": "String"
+      }
+    }
+  },
+  "feedSpeedRestored1xToast": "已恢复 1 倍速",
+  "feedSpeedLocked2xToast": "已锁定 2 倍速",
+  "feedSpeedSwitchedToast": "已切换为 {speed}",
+  "@feedSpeedSwitchedToast": {
+    "placeholders": {
+      "speed": {
+        "type": "String"
+      }
+    }
+  },
+  "feedZoomResetButton": "还原",
+  "feedDeleteReleaseConfirm": "松手删除",
+  "feedDeleteSlideInHint": "滑入删除",
+  "feedSpeedReleaseRestore1x": "松手恢复 1 倍速",
+  "feedSpeedReleaseLock2x": "松手锁定 2 倍速",
+  "feedSpeedSlideDownLock2x": "下滑至此处锁定 2 倍速",
+  "feedSpeedSlideSelectHint": "上下滑选档 · 松手生效 {speed}",
+  "@feedSpeedSlideSelectHint": {
+    "placeholders": {
+      "speed": {
+        "type": "String"
+      }
+    }
+  },
+  "setFavIconTitle": "收藏图标样式",
+  "setFavIconBuiltinSection": "内置柔和图标",
+  "setFavIconCustomSection": "自定义导入图标",
+  "setFavIconCustomFeatureName": "自定义收藏图标",
+  "setFavIconCustomProDesc": "导入本地图片作为收藏图标将在 Pro 版本中开放。内置多种精致图标样式均可免费使用。",
+  "setFavIconWebUnsupported": "Web 预览暂不支持本地图片导入",
+  "setFavIconPickerTitle": "选择自定义收藏图标",
+  "setFavIconImportedSnack": "已导入并应用自定义收藏图标",
+  "setFavIconImportRowTitle": "从相册导入图标（PNG / JPG）",
+  "setFavIconImportSelectedSub": "已导入自定义图标，点击可重新选择",
+  "setFavIconImportEmptySub": "推荐使用透明背景 PNG 图标",
+  "setFavIconClearRestore": "清除自定义图标并恢复默认",
+  "setFavIconDisplayModeSection": "显示模式",
+  "setFavIconHiddenSub": "不在播放界面显示收藏图标，长按菜单显示收藏状态，竖屏双击切换并弹出文字提示",
+  "setGestureTitle": "手势设置",
+  "setGesturePortraitSection": "竖屏刷片模式",
+  "setGestureLandscapeSection": "全屏横屏模式",
+  "setGestureVerticalSection": "垂直滑动调节（左 1/4 · 右 1/4）",
+  "setGestureLeftBrightnessTitle": "左边垂直滑动调节亮度",
+  "setGestureLeftBrightnessSub": "屏幕左侧 1/4 上下滑调节亮度（5%~100%）",
+  "setGestureRightVolumeTitle": "右边垂直滑动调节音量",
+  "setGestureRightVolumeSub": "屏幕右侧 1/4 上下滑调节音量（0%~200%）",
+  "setGestureEdgeSection": "长按侧边功能（经典模式 · 左 1/4 / 右 1/4）",
+  "setGestureLeftEdgeTitle": "左侧边缘长按",
+  "setGestureLeftEdgeSheetTitle": "左侧边缘长按功能",
+  "setGestureRightEdgeTitle": "右侧边缘长按",
+  "setGestureRightEdgeSheetTitle": "右侧边缘长按功能",
+  "setGestureQuickBothVariable": "两侧多档倍速",
+  "setGestureQuickBothFixed2x": "两侧固定 2x",
+  "setGestureSpeedBarSection": "长按侧边倍速条样式",
+  "setGestureClassicTitle": "经典刷片手势",
+  "setGestureClassicSub": "单击暂停/播放 · 双击收藏 · 长按打开播放菜单",
+  "setGestureDouyinTitle": "抖音精选模式",
+  "setGestureDouyinSub": "单击显隐进度条与标题 · 双击暂停/播放 · 长按倍速播放",
+  "setVideoFitTitle": "画面比例与铺满",
+  "setVideoFitLandscapeSection": "全屏横屏模式（默认推荐：铺满全屏）",
+  "setVideoFitPortraitSection": "竖屏刷片模式（默认推荐：适应画面）",
+  "setVideoFitContainTitle": "适应画面（原始比例）",
+  "setVideoFitContainSub": "完整保留画面内容，比例不匹配时可能留黑边",
+  "setVideoFitCoverTitle": "铺满全屏（等比裁剪）",
+  "setVideoFitCoverSub": "等比放大填满屏幕消除黑边，边缘会轻微裁剪",
+  "setVideoFitFillTitle": "拉伸铺满（强制填满）",
+  "setVideoFitFillSub": "画面无裁剪铺满屏幕，比例不同时可能轻微变形",
+  "setNetFeedTitle": "网络订阅与 WebDAV 设置",
+  "setNetFeedSavedSnack": "网络订阅与 WebDAV 设置已保存",
+  "setNetFeedIntro": "为 M3U/JSON 订阅源与远程流媒体配置全局默认请求头与刷新策略。单个源可独立覆盖这些参数。",
+  "setNetFeedUaLabel": "默认 User-Agent（可选）",
+  "setNetFeedRefererLabel": "默认 Referer（防盗链，可选）",
+  "setNetFeedRefreshTitle": "订阅自动刷新周期",
+  "setNetFeedRefreshSub": "每 {hours} 小时检查更新",
+  "@setNetFeedRefreshSub": {
+    "placeholders": {
+      "hours": {
+        "type": "String"
+      }
+    }
+  },
+  "setNetFeedHoursUnit": "{hours} 小时",
+  "@setNetFeedHoursUnit": {
+    "placeholders": {
+      "hours": {
+        "type": "String"
+      }
+    }
+  },
+  "setNetFeedDaysUnit": "{days} 天",
+  "@setNetFeedDaysUnit": {
+    "placeholders": {
+      "days": {
+        "type": "String"
+      }
+    }
+  },
+  "setNetCacheTitle": "网络缓存设置",
+  "setNetCacheThumbClearedSnack": "已清空视频封面缓存",
+  "setNetCacheClearedSnack": "已清空网络视频缓存",
+  "setNetCacheStrategySheetTitle": "网络视频缓存策略",
+  "setNetCacheThumbPolicySheetTitle": "网络视频封面抽取策略",
+  "setNetCacheRetentionSheetTitle": "网络缓存保留时间",
+  "setNetCacheThumbCapSheetTitle": "封面缓存上限",
+  "setNetCacheRemoteFolderUpdatedSnack": "已更新预览图子目录，重新扫描网络库后生效",
+  "setNetCacheMaxSizeSheetTitle": "网络缓存容量上限",
+  "setNetCacheIosLocTitle": "iOS 下载保存位置",
+  "setNetCacheStorageSection": "存储占用与清理",
+  "setNetCacheUsageTitle": "网络视频缓存占用",
+  "setNetCacheUsageSub": "已占用 {size}（{count} 个视频）· 上限 {cap}",
+  "@setNetCacheUsageSub": {
+    "placeholders": {
+      "size": {
+        "type": "String"
+      },
+      "count": {
+        "type": "String"
+      },
+      "cap": {
+        "type": "String"
+      }
+    }
+  },
+  "setNetCacheTasksTitle": "缓存任务与进度",
+  "setNetCacheTasksActive": "{count} 个进行中",
+  "@setNetCacheTasksActive": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "setNetCacheTasksViewList": "查看列表",
+  "setNetCachePolicySection": "自动缓存策略与保留规则",
+  "setNetCacheStrategyTitle": "缓存触发策略",
+  "setNetCacheRetentionTitle": "缓存保留时间",
+  "setNetCacheMaxSizeTitle": "缓存容量上限",
+  "setNetCacheThumbPolicyTitle": "网络视频封面抽取",
+  "setNetCacheSidecarTitle": "优先读取 NAS 现成预览图",
+  "setNetCacheSidecarSub": "扫描时自动匹配同目录及预览子目录的同名图片，未命中时按上方策略处理",
+  "setNetCacheRemoteFolderTitle": "预览图子目录名",
+  "setNetCacheThumbCurrentSize": "当前已占 {size}",
+  "@setNetCacheThumbCurrentSize": {
+    "placeholders": {
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "setNetCacheRemoteFolderDesc": "多个目录名用逗号分隔。扫描视频目录时，会优先匹配同目录及这些子目录中的同名 JPG/PNG/WebP 预览图。",
+  "setNetCacheRestoreDefault": "恢复默认",
+  "setPlaybackTitle": "播放与显示设置",
+  "setPlaybackImmersiveSection": "沉浸式全屏观看",
+  "setPlaybackImmersiveTitle": "沉浸式全屏观看（隐藏状态栏）",
+  "setPlaybackImmersiveSub": "刷片、资源库与浏览器播放视频时自动隐藏顶部状态栏（时间、电量等），从顶部边缘下滑可临时查看",
+  "setPlaybackAutoClearSection": "竖屏自动清屏（经典刷片模式）",
+  "setPlaybackAutoClearDesc": "经典模式下播放视频无操作达到设定时长后自动隐藏浮层与底部栏，轻点屏幕可唤醒。",
+  "setPlaybackAutoClearCustomChip": "定时自动隐藏",
+  "setPlaybackAutoClearDelayLabel": "自动清屏延时",
+  "setPlaybackAutoClearDelayHint": "例如：3",
+  "setPlaybackSecondsSuffix": "秒",
+  "setPlaybackAutoClearDelayHelper": "范围 1 ~ 600 秒（默认 3 秒）",
+  "setPlaybackHideBottomBarTitle": "刷片时隐藏底部导航栏",
+  "setPlaybackHideBottomBarSub": "进入刷片页即隐藏底部 4 个 Tab，切视频不闪动",
+  "setPlaybackBottomBarWakeLabel": "底栏唤起方式",
+  "setPlaybackWakeBackOnly": "仅返回键唤起",
+  "setPlaybackWakeTapOrBack": "轻点屏幕 / 返回键",
+  "setPlaybackWakeBackOnlyDesc": "轻点暂停/播放不弹出底栏，仅按返回键时显示底部 4 个 Tab。",
+  "setPlaybackWakeTapOrBackDesc": "轻点暂停/唤出控件或按返回键时显示底部 4 个 Tab。",
+  "setPlaybackAutoResumeSection": "自动续播（记住上次进度）",
+  "setPlaybackAutoResumeTitle": "开启自动续播",
+  "setPlaybackAutoResumeSub": "再次打开视频时自动跳到上次播放进度",
+  "setPlaybackResumeMinLabel": "触发续播的最小时长",
+  "setPlaybackMinutesSuffix": "分钟",
+  "setPlaybackResumeMinHelper": "填 0 表示不限时长（默认 ≥ 3 分钟，避免短视频误跳）",
+  "setPlaybackResumeToastTitle": "续播时右侧轻提示",
+  "setPlaybackResumeToastSub": "跳转后在右下角显示简短的「已为您定位至 XX:XX」提示",
+  "setPlaybackResumeSafeRule": "安全规则：仅在上次已播 ≥ 10 秒，且剩余 ≥ 15 秒（进度 < 95%）时触发续播。",
+  "setPlaybackInfoSection": "画面信息提示",
+  "setPlaybackResBadgeTitle": "开播分辨率提示",
+  "setPlaybackResBadgeSub": "视频开播或切换时，在顶部显示分辨率（如 1920 x 1080），3 秒后自动消失",
+  "setPlaybackZoomResetTitle": "显示缩放还原按钮",
+  "setPlaybackZoomResetSub": "双指放大画面后显示「还原」按钮；关闭后仍可通过双指轻点还原",
+  "setPlaybackVisualSection": "画面与图标",
+  "setPlaybackVideoFitSub": "竖屏 {portrait} · 全屏 {landscape}",
+  "@setPlaybackVideoFitSub": {
+    "placeholders": {
+      "portrait": {
+        "type": "String"
+      },
+      "landscape": {
+        "type": "String"
+      }
+    }
+  },
+  "setUpdateCopiedUrlSnack": "已复制下载链接，请在浏览器中打开",
+  "setUpdateAvailableTitle": "发现新版本 {tag}",
+  "@setUpdateAvailableTitle": {
+    "placeholders": {
+      "tag": {
+        "type": "String"
+      }
+    }
+  },
+  "setUpdateCurrentVersion": "当前版本：{version}{sizeSuffix}",
+  "@setUpdateCurrentVersion": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      },
+      "sizeSuffix": {
+        "type": "String"
+      }
+    }
+  },
+  "setUpdateDefaultNotes": "新版本已发布，直接覆盖安装即可保留现有媒体库、标签与书签数据。",
+  "setUpdateIgnoreBtn": "忽略此版本",
+  "setUpdateLaterBtn": "稍后",
+  "setUpdateNowBtn": "立即更新",
+  "setUpdateCheckFailedTitle": "检查更新失败",
+  "setUpdateCheckFailedBody": "{message}\n\n你可以稍后重试，或直接打开国内下载页（蒲公英）/ GitHub Releases 下载安装包，也可以在 QQ 群文件获取。",
+  "@setUpdateCheckFailedBody": {
+    "placeholders": {
+      "message": {
+        "type": "String"
+      }
+    }
+  },
+  "setUpdateGithubDlBtn": "GitHub 下载",
+  "setUpdateMirrorDlBtn": "国内下载页",
+  "setUpdateInAppBrowserDlBtn": "应用内浏览器更新",
+  "setUpdateExtBrowserDlBtn": "应用外浏览器更新",
+  "setUpdateMirrorLinkLabel": "国内快速下载：",
+  "setUpdateInstallLaunchFailed": "未能自动拉起系统安装器，请改用浏览器下载安装。",
+  "setUpdateDownloadingPct": "下载中…",
+  "setUpdateDownloadingTitle": "正在下载 {tag}",
+  "@setUpdateDownloadingTitle": {
+    "placeholders": {
+      "tag": {
+        "type": "String"
+      }
+    }
+  },
+  "setUpdateNeedsPermTitle": "需要安装权限",
+  "setUpdateDlFailedTitle": "更新下载失败",
+  "setUpdateNeedsPermBody": "安装包已下载完成。\n\n请在系统设置中开启「允许 AIxPlayer 安装未知应用」，返回后点击「重试安装」即可直接覆盖升级。",
+  "setUpdateDlFailedBody": "{error}\n\n你也可以改用浏览器打开下载页。",
+  "@setUpdateDlFailedBody": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "setUpdateNetworkErrorFallback": "网络异常",
+  "setUpdateRetryInstallBtn": "重试安装",
+  "setStatsTitle": "观影偏好与统计报告",
+  "setStatsPeriodDay": "日",
+  "setStatsPeriodWeek": "周",
+  "setStatsPeriodMonth": "月",
+  "setStatsPeriodYear": "年",
+  "setStatsPeriodCustom": "自定义",
+  "setStatsWindowAll": "全部历史累计",
+  "setStatsWindowYear": "{year} 年",
+  "@setStatsWindowYear": {
+    "placeholders": {
+      "year": {
+        "type": "String"
+      }
+    }
+  },
+  "setStatsWindowCustom": "自定义时间段",
+  "setStatsAdvFilterTitle": "高级时间筛选",
+  "setStatsQuickRanges": "快捷时间段",
+  "setStatsYesterday": "昨天",
+  "setStatsLast7Days": "近 7 天",
+  "setStatsLast30Days": "近 30 天",
+  "setStatsLastMonth": "上个月",
+  "setStatsLastYear": "去年",
+  "setStatsDatePickerHelp": "选择任意几天 / 几周 / 几个月",
+  "setStatsCustomRangeBtn": "自定义日期范围（可跨日 / 周 / 月）",
+  "setStatsDurZeroMin": "0 分钟",
+  "setStatsDurMin": "{mins} 分钟",
+  "@setStatsDurMin": {
+    "placeholders": {
+      "mins": {
+        "type": "String"
+      }
+    }
+  },
+  "setStatsDurHours": "{hours} 小时",
+  "@setStatsDurHours": {
+    "placeholders": {
+      "hours": {
+        "type": "String"
+      }
+    }
+  },
+  "setStatsDurHoursMin": "{hours} 小时 {mins} 分",
+  "@setStatsDurHoursMin": {
+    "placeholders": {
+      "hours": {
+        "type": "String"
+      },
+      "mins": {
+        "type": "String"
+      }
+    }
+  },
+  "setStatsAdvFilterTooltip": "高级筛选（自定义日期范围）",
+  "setStatsPeriodHint": "按影片最近观看时间归入对应周期 · 点击日期可高级筛选",
+  "setStatsHeroAllLabel": "估算累计观影时长",
+  "setStatsHeroPeriodLabel": "{period}内估算观影时长",
+  "@setStatsHeroPeriodLabel": {
+    "placeholders": {
+      "period": {
+        "type": "String"
+      }
+    }
+  },
+  "setStatsMetricPlays": "累计播放",
+  "setStatsMetricPlaysVal": "{count} 次",
+  "@setStatsMetricPlaysVal": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "setStatsMetricCompletion": "平均完播",
+  "setStatsMetricFavRatio": "收藏占比",
+  "setStatsRankTitle": "影片播放排行（点击直接播放）",
+  "setStatsRankRewatched": "最常重温",
+  "setStatsRankLongest": "耗时最长",
+  "setStatsRankRecent": "近期观看",
+  "setStatsRankEmptyAll": "暂无观影记录，去刷几条视频后再来看看吧",
+  "setStatsRankEmptyPeriod": "{period}内暂无观影记录",
+  "@setStatsRankEmptyPeriod": {
+    "placeholders": {
+      "period": {
+        "type": "String"
+      }
+    }
+  },
+  "setStatsRankPlayerTitle": "观影排行",
+  "setStatsLibraryTitle": "片库构成与容量",
+  "setStatsNetworkLibLabel": "网络库 (NAS)",
+  "setStatsStorageVal": "{count} 部 · {size}",
+  "@setStatsStorageVal": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      },
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "setStatsCatRankTitle": "偏好分类排行",
+  "setStatsCatRankSub": "综合播放次数、完播率与收藏权重计算",
+  "setStatsCatRankEmpty": "暂无足够观影与分类数据",
+  "setStatsCatMatchPct": "{pct}% 匹配",
+  "@setStatsCatMatchPct": {
+    "placeholders": {
+      "pct": {
+        "type": "String"
+      }
+    }
+  },
+  "setStatsTagRankTitle": "高频偏好标签 Top 8",
+  "setStatsTagRankEmpty": "暂无标签观影记录",
+  "setStatsTagCount": "#{tag} ({count} 部)",
+  "@setStatsTagCount": {
+    "placeholders": {
+      "tag": {
+        "type": "String"
+      },
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "setStatsUngrouped": "未分组",
+  "setStatsRowMeta": "播放 {plays} 次 · 耗时 {watch} · 完播 {completion}% · {size}",
+  "@setStatsRowMeta": {
+    "placeholders": {
+      "plays": {
+        "type": "String"
+      },
+      "watch": {
+        "type": "String"
+      },
+      "completion": {
+        "type": "String"
+      },
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "setPinSaveFailedSnack": "PIN 码保存失败，请检查系统安全存储权限",
+  "setPinSavedSnack": "已加密保存 PIN 码并开启应用锁",
+  "setLlmTestingStatus": "正在测试接口连通性...",
+  "setUpdateUpToDateSnack": "已是最新版本（{version}）",
+  "@setUpdateUpToDateSnack": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "setUpdateNetworkRetryFallback": "网络异常，请稍后重试",
+  "setLangSectionTop20": "常用语言（前 20 · 精校）",
+  "setLangSectionExtended": "更多语言（扩展支持）",
+  "setGestureShortClassic": "经典刷片",
+  "setGestureShortDouyin": "抖音精选",
+  "setStartupTabTitle": "默认启动页面",
+  "setStartupTabSub": "下次启动 App 时默认打开：{tab}",
+  "@setStartupTabSub": {
+    "placeholders": {
+      "tab": {
+        "type": "String"
+      }
+    }
+  },
+  "setFeedSourceAllSummary": "全部视频（本地 + 网络）",
+  "setFeedSourceCustomEmpty": "自定义（未勾选）",
+  "setFeedSourceCustomFolders": "自定义（{sources} 源 · {folders} 文件夹）",
+  "@setFeedSourceCustomFolders": {
+    "placeholders": {
+      "sources": {
+        "type": "String"
+      },
+      "folders": {
+        "type": "String"
+      }
+    }
+  },
+  "setFeedSourceCustomCount": "自定义（已选 {sources} 源）",
+  "@setFeedSourceCustomCount": {
+    "placeholders": {
+      "sources": {
+        "type": "String"
+      }
+    }
+  },
+  "setFeedSourceCustomNames": "自定义：{names}",
+  "@setFeedSourceCustomNames": {
+    "placeholders": {
+      "names": {
+        "type": "String"
+      }
+    }
+  },
+  "setFeedSourceCustomNamesMore": "自定义：{names} 等 {count} 源",
+  "@setFeedSourceCustomNamesMore": {
+    "placeholders": {
+      "names": {
+        "type": "String"
+      },
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "setAiHelpTitle": "支持的协议与模型说明",
+  "setAiHelpS1Title": "1. 接口协议",
+  "setAiHelpS1Body": "使用标准 OpenAI 兼容 Chat Completions 协议：\n• 测试连通性：GET <Base URL>/models\n• 识片/搜片/推荐：POST <Base URL>/chat/completions\n• 认证方式：Authorization: Bearer <API Key>（本地服务可留空）",
+  "setAiHelpS2Title": "2. 模型要求（重要）",
+  "setAiHelpS2Body": "AI 识片通过 image_url（data:image/jpeg;base64,...）提交关键帧，因此必须填写支持图片识别（Vision / 多模态）的模型；纯文本模型仅可用于语义搜片与推荐，无法识别视频画面。",
+  "setAiHelpS3Title": "3. 常见 Base URL 示例",
+  "setAiHelpS3Body": "• Ollama（本地/局域网）：http://192.168.1.100:11434/v1\n  常用视觉模型：qwen2.5-vl:7b、gemma3\n• LM Studio：http://192.168.1.100:1234/v1\n• Google AI Studio（Gemini 兼容端点）：\n  https://generativelanguage.googleapis.com/v1beta/openai\n• 其他兼容服务（vLLM、OpenAI、OpenRouter、硅基流动、通义千问兼容模式等）：填写以 /v1 结尾的 Base URL、对应 API Key 及视觉模型名称。",
+  "setAiHelpS4Title": "4. 隐私说明",
+  "setAiHelpS4Body": "仅在你主动触发 AI 识片、搜片或推荐时，才会向你填写的接口发送抽帧画面或元数据；使用局域网地址时数据不会上传公网。",
+  "setThemeLockedFeatureName": "{name} 主题",
+  "@setThemeLockedFeatureName": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "setThemeLockedProDesc": "免费版内置「iOS 深色 / iOS 浅色 / 极光青」3 套基础主题；其余 7 套精选高颜值主题将在 Pro 版本中开放。",
+  "setSectionAdvanced": "高级功能",
+  "setAutoPlayEnterFeedTitle": "进入刷片自动播放",
+  "setAutoPlayEnterFeedSub": "关闭后进入或切回刷片页时保持暂停，防止公共场合突然出声",
+  "setFeedSourceTitle": "刷片内容来源",
+  "setGestureEntrySub": "竖屏 {portrait} · 全屏 {landscape}",
+  "@setGestureEntrySub": {
+    "placeholders": {
+      "portrait": {
+        "type": "String"
+      },
+      "landscape": {
+        "type": "String"
+      }
+    }
+  },
+  "setPlaybackImmersivePrefix": "沉浸全屏 · ",
+  "setPlaybackClearPrefix": "清屏 {label}",
+  "@setPlaybackClearPrefix": {
+    "placeholders": {
+      "label": {
+        "type": "String"
+      }
+    }
+  },
+  "setPlaybackResumeMinShort": "续播 ≥{min} 分钟",
+  "@setPlaybackResumeMinShort": {
+    "placeholders": {
+      "min": {
+        "type": "String"
+      }
+    }
+  },
+  "setPlaybackResumeAnyShort": "续播 不限时长",
+  "setPlaybackResumeOffShort": "已关闭续播",
+  "setNetCacheEntrySub": "已占用 {size} · {strategy} · {retention}",
+  "@setNetCacheEntrySub": {
+    "placeholders": {
+      "size": {
+        "type": "String"
+      },
+      "strategy": {
+        "type": "String"
+      },
+      "retention": {
+        "type": "String"
+      }
+    }
+  },
+  "setSectionNetworkSources": "网络源与扩展脚本",
+  "setNetFeedEntrySub": "M3U/JSON 默认请求头与每 {hours} 小时刷新",
+  "@setNetFeedEntrySub": {
+    "placeholders": {
+      "hours": {
+        "type": "String"
+      }
+    }
+  },
+  "setSectionStats": "观影统计与偏好",
+  "setStatsEntryTitle": "观影偏好与时长报告",
+  "setStatsEntrySub": "查看累计观影时长、完播率、最爱分类与高频标签排行",
+  "setStatsProFeatureName": "观影偏好与时长统计报告",
+  "setStatsProDesc": "累计观影时长、偏好排行与片库数据分析报告将在 Pro 版本中开放。",
+  "setAiHelpEntrySub": "查看 OpenAI 兼容协议、视觉模型要求与常用 Base URL 示例",
+  "setAiModelLabel": "模型名称",
+  "setAiApiKeyLabel": "API Key（可选）",
+  "setAiTmdbKeyLabel": "TMDB API Key（可选 · 优先刮削影视海报与标签）",
+  "setAiTmdbKeyHint": "留空则优先读取本地 .nfo，未命中时走 AI 识片",
+  "setAiStrategyTitle": "AI 分类与打标策略",
+  "setAiCategoryMgrTitle": "分类与标签管理",
+  "setAiCategoryMgrSub": "{cats} 个分类 · {tags} 个 AI 可用标签（支持批量创建）",
+  "@setAiCategoryMgrSub": {
+    "placeholders": {
+      "cats": {
+        "type": "String"
+      },
+      "tags": {
+        "type": "String"
+      }
+    }
+  },
+  "setSectionCommunityPro": "交流群与 Pro 授权",
+  "setProActivatedTileTitle": "AIxPlayer Pro · 已激活",
+  "setProActivateTileTitle": "激活 AIxPlayer Pro",
+  "setProActivatedTileSub": "{tier}（编号 {id}）",
+  "@setProActivatedTileSub": {
+    "placeholders": {
+      "tier": {
+        "type": "String"
+      },
+      "id": {
+        "type": "String"
+      }
+    }
+  },
+  "setProActivateTileSub": "输入离线激活码（AIX-...），解锁全部高级功能",
+  "setQqGroupTitle": "AIxPlayer 官方 QQ 群",
+  "setQqGroupSub": "群号：{group}（售后 · 交流 · 反馈问题 · 定制需求）",
+  "@setQqGroupSub": {
+    "placeholders": {
+      "group": {
+        "type": "String"
+      }
+    }
+  },
+  "setVersionLoading": "正在读取版本信息…",
+  "setLicenseProLabel": "Pro（{tier}）",
+  "@setLicenseProLabel": {
+    "placeholders": {
+      "tier": {
+        "type": "String"
+      }
+    }
+  },
+  "setLicenseProDebug": "Pro（开发调试）",
+  "setLicenseFree": "免费版",
+  "setAppVersionTitle": "软件版本",
+  "setVersionCopiedSnack": "已复制版本与环境信息",
+  "setCheckUpdateTitle": "检查更新",
+  "setCheckUpdateChecking": "正在检查最新版本…",
+  "setCheckUpdateIdle": "自动后台检查失败静默，仅手动检查提示",
+  "setPinDialogTitle": "设置应用隐私 PIN 码",
+  "setPinDialogLabel": "输入 4～6 位数字 PIN",
+  "setPinDialogMinErr": "请输入至少 4 位数字 PIN",
+  "libSizeFilterLabel": "大小",
+  "libSizeUnlimited": "不限",
+  "libSizeFilterTitle": "筛选文件大小",
+  "libSizeRangeInvalid": "范围无效",
+  "libSizeMatchedCount": "命中 {matched} / {total}",
+  "@libSizeMatchedCount": {
+    "placeholders": {
+      "matched": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "libSizeQuickRanges": "快捷范围",
+  "libSizeDragToAdjust": "拖动调整范围",
+  "libSizeNoLimit": "不限大小",
+  "libSizeExactInputHint": "精确输入（留空表示不限）",
+  "libSizeMin": "最小",
+  "libSizeMax": "最大",
+  "libSizeMinGreaterThanMax": "最小值不能大于最大值",
+  "libSizeIncludeUnknown": "包含大小未知的视频",
+  "libSizeIncludeUnknownSub": "启用大小范围时，是否保留体积信息为 0 的条目",
+  "libSizeApplyMatched": "应用（命中 {matched}）",
+  "@libSizeApplyMatched": {
+    "placeholders": {
+      "matched": {
+        "type": "String"
+      }
+    }
+  },
+  "libSizeApplyUnlimited": "应用（不限）",
+  "libColdExportLine": "{path}  # {size} | 播放{count}次",
+  "@libColdExportLine": {
+    "placeholders": {
+      "path": {
+        "type": "String"
+      },
+      "size": {
+        "type": "String"
+      },
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libColdExportCopied": "已复制 {count} 条待 H.265 压缩文件路径到剪贴板",
+  "@libColdExportCopied": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libColdConfirmMoveTitle": "确认移入回收站",
+  "libColdConfirmMoveBody": "你已勾选 {count} 个视频（共 {size}）。\n移入回收站后仍可从待清理筛选中恢复，确定执行？",
+  "@libColdConfirmMoveBody": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      },
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "libColdConfirmMoveBtn": "确认移入",
+  "libColdConfirmEmptyTitle": "确认清空回收站",
+  "libColdConfirmEmptyBody": "清空回收站将永久删除其中所有视频文件，操作不可恢复！确定继续？",
+  "libColdEmptyConfirmBtn": "永久清空",
+  "libColdSelectedSummary": "已勾选 {selected} / {total} 个（{size}）",
+  "@libColdSelectedSummary": {
+    "placeholders": {
+      "selected": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      },
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "libColdEmptyState": "暂无长期吃灰的大体积视频，硬盘很健康！",
+  "libColdItemSub": "{size} · 播放 {count} 次 · {path}",
+  "@libColdItemSub": {
+    "placeholders": {
+      "size": {
+        "type": "String"
+      },
+      "count": {
+        "type": "String"
+      },
+      "path": {
+        "type": "String"
+      }
+    }
+  },
+  "libDupNoneFound": "未发现重复视频",
+  "libDupSummary": "精确重复 {exact} 组（可省 {reclaim}）· 疑似 {suspected} 组",
+  "@libDupSummary": {
+    "placeholders": {
+      "exact": {
+        "type": "String"
+      },
+      "reclaim": {
+        "type": "String"
+      },
+      "suspected": {
+        "type": "String"
+      }
+    }
+  },
+  "libDupSelectExtras": "一键勾选多余副本",
+  "libDupEmptyState": "太棒了，暂未扫描到重复视频！",
+  "libDupExactBadge": "精确重复",
+  "libDupSuspectedBadge": "疑似同片",
+  "libDupGroupMeta": "{reason} · {count} 份",
+  "@libDupGroupMeta": {
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      },
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libDupRecommendedKeep": "建议保留",
+  "libDupItemSub": "{size} · 播放{count}次 · {path}",
+  "@libDupItemSub": {
+    "placeholders": {
+      "size": {
+        "type": "String"
+      },
+      "count": {
+        "type": "String"
+      },
+      "path": {
+        "type": "String"
+      }
+    }
+  },
+  "libCleanupAssistantTitle": "硬盘瘦身助手",
+  "libColdEmptyTrashBtn": "清空回收站",
+  "libCleanupTabCold": "冷门大文件 ({count})",
+  "@libCleanupTabCold": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libCleanupTabDup": "重复视频 ({count})",
+  "@libCleanupTabDup": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libColdExportBtn": "导出转码清单",
+  "libCleanupMoveToTrashBtn": "移入回收站 ({count})",
+  "@libCleanupMoveToTrashBtn": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libFolderGoUp": "返回上一级",
+  "libFolderSubInfoWithSubs": "{videos} 个视频 · {subs} 个子文件夹 · {size}",
+  "@libFolderSubInfoWithSubs": {
+    "placeholders": {
+      "videos": {
+        "type": "String"
+      },
+      "subs": {
+        "type": "String"
+      },
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "libFolderSubInfo": "{videos} 个视频 · {size}",
+  "@libFolderSubInfo": {
+    "placeholders": {
+      "videos": {
+        "type": "String"
+      },
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "libFolderAppOnlyBadge": "仅本App可见",
+  "libFolderActions": "文件夹操作",
+  "libFolderOpen": "打开文件夹",
+  "libFolderPlayAll": "播放此文件夹全部视频",
+  "libFolderUnhideMenu": "取消隐藏（恢复相册可见）",
+  "libFolderHideMenu": "锁定隐藏（仅本 App 可见）",
+  "libAiSearchEx1": "最近看过的收藏视频",
+  "libAiSearchEx2": "超过10分钟的科幻或动作片",
+  "libAiSearchEx3": "NAS里适合下饭的搞笑视频",
+  "libAiSearchEx4": "画质高且带海边或旅行标签的视频",
+  "libAiSearchFailed": "AI 搜片失败：{error}",
+  "@libAiSearchFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "libAiSearchAllIndexed": "当前范围视频均已建立索引",
+  "libAiSearchBackfillDone": "已完成 {count} 部视频索引补全",
+  "@libAiSearchBackfillDone": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libAiSearchBackfillInterrupted": "补全中断：{error}",
+  "@libAiSearchBackfillInterrupted": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "libAiSearchTitle": "AI 语义搜片",
+  "libAiSearchPlayAll": "连播 ({count})",
+  "@libAiSearchPlayAll": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libAiSearchHint": "用自然语言描述你想找的视频…",
+  "libAiSearchSubmit": "搜片",
+  "libAiSearchScopeAll": "全部片库",
+  "libAiSearchScopeLocal": "仅本地库",
+  "libAiSearchScopeNetwork": "仅网络库 (NAS)",
+  "libAiSearchTryLabel": "试试这样搜：",
+  "libAiSearchIntentLlm": "AI 语义解析 · 命中 {count} 部",
+  "@libAiSearchIntentLlm": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libAiSearchIntentOffline": "本地离线意图解析 · 命中 {count} 部",
+  "@libAiSearchIntentOffline": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libAiSearchBackfilling": "正在静默补全索引 ({done}/{total})…",
+  "@libAiSearchBackfilling": {
+    "placeholders": {
+      "done": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "libAiSearchUnindexedHint": "还有 {count} 部视频无简介/标签索引",
+  "@libAiSearchUnindexedHint": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libAiSearchBackfillBtn": "补全前10部",
+  "libAiSearchEmpty": "未找到匹配视频，可以换个描述或先补全索引",
+  "libBadgeLocal": "本地",
+  "libCachePromoteSuccess": "已转存到 {dest}（永久保存）",
+  "@libCachePromoteSuccess": {
+    "placeholders": {
+      "dest": {
+        "type": "String"
+      }
+    }
+  },
+  "libCachePromoteFailed": "转存失败，缓存文件可能已失效",
+  "libCacheTasksTitle": "下载与缓存任务",
+  "libCacheClearFinished": "清除已完成",
+  "libCacheTabDownloadsActive": "下载 ({total}) · {active} 进行中",
+  "@libCacheTabDownloadsActive": {
+    "placeholders": {
+      "total": {
+        "type": "String"
+      },
+      "active": {
+        "type": "String"
+      }
+    }
+  },
+  "libCacheTabDownloads": "下载 ({total})",
+  "@libCacheTabDownloads": {
+    "placeholders": {
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "libCacheTabCachesActive": "缓存 ({total}) · {active} 进行中",
+  "@libCacheTabCachesActive": {
+    "placeholders": {
+      "total": {
+        "type": "String"
+      },
+      "active": {
+        "type": "String"
+      }
+    }
+  },
+  "libCacheTabCaches": "缓存 ({total})",
+  "@libCacheTabCaches": {
+    "placeholders": {
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "libCountAll": "全部 ({count})",
+  "@libCountAll": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libCacheFilterActive": "进行中 ({count})",
+  "@libCacheFilterActive": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libCacheFilterCompleted": "已完成 ({count})",
+  "@libCacheFilterCompleted": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libCacheEmptyDownloadsAll": "暂无永久下载任务\n视频保存在 Movies/AIxPlayer，不受缓存自动清理影响",
+  "libCacheEmptyDownloadsActive": "当前没有进行中的下载任务",
+  "libCacheEmptyDownloadsCompleted": "暂无已完成的下载任务",
+  "libCacheEmptyCachesAll": "暂无临时缓存任务\n播放网络视频或长按「缓存到本地」后将在此显示实时进度",
+  "libCacheEmptyCachesActive": "当前没有进行中的缓存任务",
+  "libCacheEmptyCachesCompleted": "暂无已完成的缓存任务",
+  "libCacheStatusQueued": "排队等待中…",
+  "libCacheStatusDownloadingUnknown": "已下载 {received}…",
+  "@libCacheStatusDownloadingUnknown": {
+    "placeholders": {
+      "received": {
+        "type": "String"
+      }
+    }
+  },
+  "libCacheStatusPaused": "已暂停 · {received} / {total} · {pct}%",
+  "@libCacheStatusPaused": {
+    "placeholders": {
+      "received": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      },
+      "pct": {
+        "type": "String"
+      }
+    }
+  },
+  "libCacheStatusPausedUnknown": "已暂停 · 已下载 {received}",
+  "@libCacheStatusPausedUnknown": {
+    "placeholders": {
+      "received": {
+        "type": "String"
+      }
+    }
+  },
+  "libCacheStatusCompleted": "已完成 · {received}",
+  "@libCacheStatusCompleted": {
+    "placeholders": {
+      "received": {
+        "type": "String"
+      }
+    }
+  },
+  "libCacheStatusCancelled": "已取消",
+  "libCacheStatusFailed": "失败：{error}",
+  "@libCacheStatusFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "libCacheUnknownError": "未知错误",
+  "libCacheTooltipPause": "暂停下载",
+  "libCacheTooltipResume": "继续下载",
+  "libCacheTooltipCancel": "取消下载",
+  "libCacheTooltipDeleteTask": "删除任务",
+  "libCacheTooltipPromote": "转为永久下载",
+  "libCacheTooltipPlayDownload": "播放下载视频",
+  "libCacheTooltipPlayCache": "播放缓存视频",
+  "libTagBatchCreateCatsTitle": "批量创建分类组",
+  "libTagBatchCreateCatsSub": "支持换行、逗号或顿号分隔，一次创建多个分类组：",
+  "libTagBatchCreateCatsHint": "例如：题材, 风格, 人物\n或每行一个分类名称",
+  "libTagCreateAction": "创建",
+  "libTagBatchCreatedCatsSnack": "已批量添加 {count} 个分类组",
+  "@libTagBatchCreatedCatsSnack": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libTagBatchAddToCatTitle": "批量添加标签到「{category}」",
+  "@libTagBatchAddToCatTitle": {
+    "placeholders": {
+      "category": {
+        "type": "String"
+      }
+    }
+  },
+  "libTagBatchAddToCatSub": "支持逗号、顿号、#号或换行分隔，一次导入多个标签（原在其他分类的标签将自动移动到本分类）：",
+  "libTagBatchAddToCatHint": "例如：动作, 科幻, 悬疑\n或 #剧情 #高画质",
+  "libTagBatchAddedToCatSnack": "已添加 {count} 个标签到「{category}」",
+  "@libTagBatchAddedToCatSnack": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      },
+      "category": {
+        "type": "String"
+      }
+    }
+  },
+  "libTagRenameCatTitle": "重命名分类",
+  "libTagCatNameLabel": "分类名称",
+  "libTagPickColorTitle": "选择「{category}」色标",
+  "@libTagPickColorTitle": {
+    "placeholders": {
+      "category": {
+        "type": "String"
+      }
+    }
+  },
+  "libTagApplyTplTitle": "套用分类模板",
+  "libTagAiGenTplBtn": "AI 生成模板",
+  "libTagTplMergeTitle": "追加合并到现有分类（推荐）",
+  "libTagTplMergeOnSub": "保留已有分类和标签，仅补充模板中的新项",
+  "libTagTplMergeOffSub": "将清空当前自定义分类并替换为所选模板",
+  "libTagTplAppliedSnack": "已套用「{title}」模板",
+  "@libTagTplAppliedSnack": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "libTagTplApplyBtn": "套用",
+  "libTagAiGenTplProName": "AI 一键生成分类模板",
+  "libTagAiGenTplProDesc": "AI 根据片库内容智能生成分类模板将在 Pro 版本中开放。内置模板与手动分类/标签管理保持免费使用。",
+  "libTagAiGenTplDoneSnack": "已通过 AI 生成并合并 {count} 个分类组",
+  "@libTagAiGenTplDoneSnack": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libTagNeedAtLeastOneCat": "请先创建至少一个分类组",
+  "libTagMoveSelectedTitle": "将选中的 {count} 个标签移动到",
+  "@libTagMoveSelectedTitle": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libTagCatExistingCount": "已有 {count} 个标签",
+  "@libTagCatExistingCount": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libTagMovedCountSnack": "已移动 {count} 个标签",
+  "@libTagMovedCountSnack": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libTagNeedTwoToMerge": "请至少选择 2 个标签再合并",
+  "libTagMergedSnack": "已将 {count} 个标签合并为 #{target}",
+  "@libTagMergedSnack": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      },
+      "target": {
+        "type": "String"
+      }
+    }
+  },
+  "libTagBatchDeleteTitle": "确认批量删除标签",
+  "libTagBatchDeleteBody": "将从分类和所有视频中移除选中的 {count} 个标签（不会删除视频文件本身）。确定继续？",
+  "@libTagBatchDeleteBody": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libTagRemoveBtn": "移除",
+  "libTagBatchDeletedSnack": "已清理 {count} 个标签",
+  "@libTagBatchDeletedSnack": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libTagUngrouped": "未分组",
+  "libTagSingleActionSub": "当前分类：{category} · 关联 {count} 个视频",
+  "@libTagSingleActionSub": {
+    "placeholders": {
+      "category": {
+        "type": "String"
+      },
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libTagMoveToOtherCat": "移动到其他分类",
+  "libTagRenameSyncAll": "重命名（同步所有视频）",
+  "libTagRemoveFromCatKeepUngrouped": "移出当前分类（保留在未分组）",
+  "libTagDeleteFromAllVideos": "从所有视频彻底移除",
+  "libTagRenameTitle": "重命名标签",
+  "libTagNewNameLabel": "新标签名",
+  "libTagRenamedSnack": "已将 #{oldTag} 重命名为 #{newTag}",
+  "@libTagRenamedSnack": {
+    "placeholders": {
+      "oldTag": {
+        "type": "String"
+      },
+      "newTag": {
+        "type": "String"
+      }
+    }
+  },
+  "libTagUngroupedSnack": "已将 #{tag} 移出分类",
+  "@libTagUngroupedSnack": {
+    "placeholders": {
+      "tag": {
+        "type": "String"
+      }
+    }
+  },
+  "libTagDeletedSnack": "已从所有视频移除 #{tag}",
+  "@libTagDeletedSnack": {
+    "placeholders": {
+      "tag": {
+        "type": "String"
+      }
+    }
+  },
+  "libTagAiPolicyTitle": "AI 识片分类策略",
+  "libTagAiBuildTplShort": "AI 建模板",
+  "libTagCatGroupHeader": "分类组 ({count})",
+  "@libTagCatGroupHeader": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libTagTemplatesBtn": "模板",
+  "libTagBatchCreateShort": "批量新建",
+  "libTagCatCardCollapse": "{count} 个标签 · 点击收起",
+  "@libTagCatCardCollapse": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libTagCatCardExpand": "{count} 个标签 · 点击展开",
+  "@libTagCatCardExpand": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libTagCatDeletedSnack": "已删除分类「{category}」",
+  "@libTagCatDeletedSnack": {
+    "placeholders": {
+      "category": {
+        "type": "String"
+      }
+    }
+  },
+  "libTagBatchAddTagsMenu": "批量添加标签",
+  "libTagDeleteCatMenu": "删除分类",
+  "libTagCatEmptyHint": "暂无标签，点击下方按钮批量添加",
+  "libTagBatchAddShort": "批量加标签",
+  "libTagSearchHint": "搜索标签名…",
+  "libTagFilterUngrouped": "未分组 ({count})",
+  "@libTagFilterUngrouped": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libTagFilterUnused": "0视频空标签 ({count})",
+  "@libTagFilterUnused": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libTagSelectAllVisible": "全选当前",
+  "libTagEmptyFilter": "当前筛选下没有标签",
+  "libTagPoolItemSub": "{category} · {count} 个视频",
+  "@libTagPoolItemSub": {
+    "placeholders": {
+      "category": {
+        "type": "String"
+      },
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libTagSelectedCount": "已选 {count} 个",
+  "@libTagSelectedCount": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libTagManagerTitle": "分类与标签",
+  "libTagMultiSelectTooltip": "多选整理",
+  "libTagPoolTab": "标签库 ({count})",
+  "@libTagPoolTab": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libTagMoveCatBtn": "移动分类",
+  "libTagMergeBtn": "合并",
+  "libTagCleanupBtn": "清理",
+  "libTagParsedCount": "识别到 {count} 项：",
+  "@libTagParsedCount": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libTagMergeDialogTitle": "合并 {count} 个标签",
+  "@libTagMergeDialogTitle": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libTagMergeDialogSub": "以下标签将合并为一个统一标签，并同步更新所有视频记录：",
+  "libTagMergeTargetLabel": "合并后的目标标签名",
+  "libTagMergeConfirmBtn": "确认合并",
+  "libTagAiTplEmptyErr": "AI 未返回有效分类结构，请补充描述后重试",
+  "libTagAiTplGenFailed": "生成失败：{error}",
+  "@libTagAiTplGenFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "libTagAiTplDialogTitle": "AI 智能生成分类方案",
+  "libTagAiTplDialogSub": "输入你的片库类型或偏好（可留空，AI 会结合现有视频标题和标签自动设计分类组与标签）：",
+  "libTagAiTplDialogHint": "例如：二次元番剧与MMD、户外露营Vlog、欧美科幻电影…",
+  "libTagAiTplGenerating": "生成中…",
+  "libTagAiTplGenAndMerge": "生成并合并",
+  "libSrcPasswordSavedKeep": "密码（已保存，留空保留）",
+  "libSrcPasswordKeepOrig": "密码（留空保留原密码）",
+  "libSrcPasswordKeep": "密码（留空保留）",
+  "libSrcPasswordOptional": "密码（可选）",
+  "libSrcNeedHost": "请先填写主机 / IP 地址",
+  "libSrcFetchingShares": "正在获取共享文件夹列表…",
+  "libSrcNoSharesFound": "连接成功，但未发现可见共享文件夹，请手动输入或检查账号权限",
+  "libSrcSharesFound": "发现 {count} 个共享文件夹，请勾选",
+  "@libSrcSharesFound": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libSrcHostMultiSharesName": "{host} ({count}个共享)",
+  "@libSrcHostMultiSharesName": {
+    "placeholders": {
+      "host": {
+        "type": "String"
+      },
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libSrcSelectedOneShare": "已选择共享：{share}",
+  "@libSrcSelectedOneShare": {
+    "placeholders": {
+      "share": {
+        "type": "String"
+      }
+    }
+  },
+  "libSrcSelectedMultiShares": "已选择 {count} 个共享：{shares}",
+  "@libSrcSelectedMultiShares": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      },
+      "shares": {
+        "type": "String"
+      }
+    }
+  },
+  "libSrcFetchSharesFailed": "获取共享列表失败：{error}",
+  "@libSrcFetchSharesFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "libSrcFetchingExports": "正在获取 NFS 导出列表…",
+  "libSrcNoExportsFound": "连接成功，但未发现可见导出路径，请手动输入（如 /volume1/video）",
+  "libSrcExportsFound": "发现 {count} 个导出路径，请选择",
+  "@libSrcExportsFound": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libSrcPickNfsExportTitle": "选择 NFS 导出路径 ({host})",
+  "@libSrcPickNfsExportTitle": {
+    "placeholders": {
+      "host": {
+        "type": "String"
+      }
+    }
+  },
+  "libSrcSelectedExport": "已选择导出：{exportPath}",
+  "@libSrcSelectedExport": {
+    "placeholders": {
+      "exportPath": {
+        "type": "String"
+      }
+    }
+  },
+  "libSrcFetchExportsFailed": "获取导出列表失败：{error}",
+  "@libSrcFetchExportsFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "libSrcNeedHostAndExport": "请先填写主机地址和导出路径",
+  "libSrcNeedExportPath": "请先填写或浏览选择导出路径",
+  "libSrcTestingNfs": "正在测试 NFS 连接…",
+  "libSrcTestNfsOk": "连接成功，NFS 导出目录可访问",
+  "libSrcTestFailed": "连接失败：{error}",
+  "@libSrcTestFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "libSrcNeedWebDavUrl": "请先填写 WebDAV 地址",
+  "libSrcTestingWebDav": "正在测试 WebDAV 连接…",
+  "libSrcDefaultWebDavName": "WebDAV 网盘",
+  "libSrcTestWebDavOk": "连接成功，WebDAV 目录可访问",
+  "libSrcCloudGuideTitle": "115 / 夸克 / 阿里云盘挂载步骤",
+  "libSrcCloudGuideStep1": "1. 在电脑、NAS 或软路由上部署 OpenList（AList）或 CloudDrive2，并登录你的 115 / 夸克 / 阿里云盘 / 百度网盘账号。",
+  "libSrcCloudGuideStep2": "2. 开启 WebDAV 服务（OpenList 建议开启「302 重定向」播放，直连网盘 CDN 不占服务器带宽）。",
+  "libSrcCloudGuideStep3": "3. 回到本弹窗填入 http://局域网IP:端口/dav 及 WebDAV 账号密码，点击「测试连接」验证后保存即可刷片。",
+  "libSrcCloudGuideNote": "注：115 官方开放平台 API 目前暂停服务，通过 WebDAV 挂载是最稳定、无封号风险的方式。",
+  "libSrcNeedHostAndShare": "请先填写主机地址并选择共享文件夹",
+  "libSrcTestingConn": "正在测试连接…",
+  "libSrcTestSmbOk": "连接成功，共享目录可访问",
+  "libSrcWebDemoDir": "Web 演示目录",
+  "libSrcPickLocalDirTitle": "选择本地视频文件夹",
+  "libSrcDefaultLocalFolder": "本地文件夹",
+  "libSrcDefaultLocalDirName": "本地目录",
+  "libSrcDefaultFeedName": "网络订阅源",
+  "libSrcNeedNfsExport": "请先填写或浏览选择 NFS 导出路径",
+  "libSrcNeedSmbShare": "请先填写或勾选共享文件夹",
+  "libSrcEditLocalTitle": "编辑本地目录",
+  "libSrcEditNetworkTitle": "编辑网络资源",
+  "libAddLocalDir": "添加本地目录",
+  "libAddNetworkResource": "添加网络资源",
+  "libSrcAddTitle": "添加数据源",
+  "libSrcLocalFolderSeg": "本地文件夹",
+  "libSrcProtocolLabel": "协议类型",
+  "libSrcProtoWebDav": "WebDAV（含网盘挂载）",
+  "libSrcProtoFeed": "M3U / JSON 订阅",
+  "libSrcDisplayNameLabel": "显示名称（可选）",
+  "libSrcWebDavUrlLabel": "WebDAV 地址",
+  "libSrcUserOptionalLabel": "用户名（可选）",
+  "libSrcCloudHintTitle": "看 115 / 夸克 / 阿里云盘 / 百度网盘？",
+  "libSrcCloudGuideBtn": "挂载说明",
+  "libSrcCloudHintSub": "通过 OpenList / AList / CloudDrive2 挂载为 WebDAV 后填入上方地址（支持 302 直链播放）。",
+  "libSrcOpenListName": "OpenList 网盘",
+  "libSrcCloudDrive2Name": "CloudDrive2 网盘",
+  "libSrcHostRequiredLabel": "主机 / IP 地址 *",
+  "libSrcPortLabel": "端口",
+  "libSrcExportPathRequiredLabel": "导出路径 *",
+  "libSrcNfsExportHelper": "NAS 需开启「非特权端口」(insecure)；删除/回收站需 rw 权限",
+  "libSrcBrowseBtn": "浏览",
+  "libSrcSubdirOptionalLabel": "子目录（可选）",
+  "libSrcFeedUrlLabel": "订阅 URL",
+  "libSrcFeedFormatLabel": "订阅格式",
+  "libSrcFeedFormatAuto": "自动识别 (M3U/JSON)",
+  "libSrcFeedFormatM3u": "M3U / M3U8 列表",
+  "libSrcFeedFormatJson": "标准 JSON / 苹果 CMS",
+  "libSrcRefererOptionalLabel": "Referer（可选）",
+  "libSrcAllLocalVideosChip": "本机全部视频",
+  "libSrcLocalLibraryShort": "本机媒体库",
+  "libSrcDirPathLabel": "目录路径",
+  "libSrcPickBtn": "选择",
+  "libSrcSmbUserLabel": "用户名（匿名留空）",
+  "libSrcShareRequiredLabel": "共享文件夹 *",
+  "libSrcShareHint": "movies 或点右侧多选",
+  "libSrcShareHelper": "点「浏览」可勾选多个共享，勿含 /",
+  "libSrcMultiShareRootHelper": "多共享模式下默认扫描各共享根目录",
+  "libSrcDomainOptionalLabel": "工作组 / 域（可选）",
+  "libSrcTestConnBtn": "测试连接",
+  "libSrcSaveAndScanBtn": "保存并扫描",
+  "libSrcPickSmbSharesTitle": "选择共享文件夹 ({host})",
+  "@libSrcPickSmbSharesTitle": {
+    "placeholders": {
+      "host": {
+        "type": "String"
+      }
+    }
+  },
+  "libSrcSelectedSharesCount": "已选 {selected} / {total}",
+  "@libSrcSelectedSharesCount": {
+    "placeholders": {
+      "selected": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "libSrcConfirmCountBtn": "确定 ({count})",
+  "@libSrcConfirmCountBtn": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libWebDemoLibrary": "Web 演示媒体库",
+  "libOfflineSourcesSuffix": "（共 {count} 个网络源暂时离线）",
+  "@libOfflineSourcesSuffix": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libBatchEnrichDone": "已完成 {count} 个视频的 AI 识片/刮削",
+  "@libBatchEnrichDone": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libBatchEnrichFailed": "识片/刮削失败：{error}",
+  "@libBatchEnrichFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "libBatchCacheDone": "已缓存 {count} 个网络视频到本地",
+  "@libBatchCacheDone": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libBatchCacheFailed": "缓存失败：{error}",
+  "@libBatchCacheFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "libBatchClearCacheDone": "已清除 {count} 个本地缓存",
+  "@libBatchClearCacheDone": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libBatchRestoreInterestedDone": "已恢复 {count} 个视频",
+  "@libBatchRestoreInterestedDone": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libBatchRestoreTrashDone": "已从回收站恢复 {count} 个视频",
+  "@libBatchRestoreTrashDone": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libBatchRestoreTrashPartial": "已恢复 {restored} 个，{failed} 个未恢复，请检查原目录或同名文件",
+  "@libBatchRestoreTrashPartial": {
+    "placeholders": {
+      "restored": {
+        "type": "String"
+      },
+      "failed": {
+        "type": "String"
+      }
+    }
+  },
+  "libRestoreCancelled": "已取消恢复",
+  "libRestoreFailed": "恢复失败：{error}",
+  "@libRestoreFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "libBatchDeletePermTitle": "确认永久删除",
+  "libBatchDeletePermBody": "确定要永久删除选中的 {count} 个视频（共 {size}）吗？此操作无法撤销。",
+  "@libBatchDeletePermBody": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      },
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "libPermDeleteBtn": "永久删除",
+  "libBatchDeletedPermSnack": "已永久删除 {count} 个视频",
+  "@libBatchDeletedPermSnack": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libBatchMovedTrashSnack": "已移入回收站：{count} 个视频",
+  "@libBatchMovedTrashSnack": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libCleanupCancelled": "已取消清理",
+  "libDeleteSourceTitle": "删除数据源",
+  "libDeleteSourceBody": "确定要移除数据源「{name}」吗？\n这将清除该源在媒体库中的索引记录，不会删除设备或 NAS 上的原始视频文件。",
+  "@libDeleteSourceBody": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "libSourceRemovedSnack": "已移除数据源「{name}」",
+  "@libSourceRemovedSnack": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "libSourceEditConfig": "修改配置",
+  "libSourceRescan": "重新扫描",
+  "libSourceSpeedTest": "网络测速",
+  "libScanCancelledNote": "（已手动停止，保留已扫描内容）",
+  "libScanLimitNote": "（已达单次扫描上限，建议指定子目录精准扫描）",
+  "libScanSkippedNote": "，跳过 {count} 个异常目录",
+  "@libScanSkippedNote": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libScanRemovedNote": "，已清理 {count} 个失效记录",
+  "@libScanRemovedNote": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libScanDoneRemote": "扫描完成：在「{name}」发现 {count} 个视频{removed}{skipped}{limit}{cancelled}",
+  "@libScanDoneRemote": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "count": {
+        "type": "String"
+      },
+      "removed": {
+        "type": "String"
+      },
+      "skipped": {
+        "type": "String"
+      },
+      "limit": {
+        "type": "String"
+      },
+      "cancelled": {
+        "type": "String"
+      }
+    }
+  },
+  "libScanDoneLocalRemoved": "扫描完成：在「{name}」发现 {count} 个视频，已清理 {removed} 个失效记录",
+  "@libScanDoneLocalRemoved": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "count": {
+        "type": "String"
+      },
+      "removed": {
+        "type": "String"
+      }
+    }
+  },
+  "libScanDoneLocal": "扫描完成：在「{name}」发现 {count} 个视频",
+  "@libScanDoneLocal": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libScanFailed": "扫描失败：{error}",
+  "@libScanFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "libAllFilesAccessTitle": "开启「所有文件访问权限」",
+  "libAllFilesAccessBody": "首次隐藏文件夹需要开启「所有文件访问权限」，仅需开启一次，之后即可一键自动隐藏/恢复任意文件夹。",
+  "libAllFilesAccessGrantBtn": "去开启",
+  "libAllFilesAccessDeniedSnack": "未开启「所有文件访问权限」，已取消隐藏",
+  "libMigrateLegacyTitle": "迁移旧版私密视频？",
+  "libMigrateLegacyBody": "迁移后可从资源库和刷片中直接播放，仅受现有应用锁保护，不再单独验证身份。",
+  "libMigrateLegacyDone": "已迁移 {count} 个视频到私密下载",
+  "@libMigrateLegacyDone": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libMigrateLegacyFailed": "迁移未完成：{error}",
+  "@libMigrateLegacyFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "libContinueBtn": "继续",
+  "libLockHideShort": "锁定隐藏",
+  "libIosMoveProDesc": "将相册视频移入应用私有目录。",
+  "libIosFilesAppName": "「文件」App",
+  "libIosRestoreTitle": "恢复 {count} 个视频到{dest}？",
+  "@libIosRestoreTitle": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      },
+      "dest": {
+        "type": "String"
+      }
+    }
+  },
+  "libIosLockTitle": "锁定隐藏 {count} 个视频？",
+  "@libIosLockTitle": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libIosRestoreFilesBody": "恢复后视频会在{dest} 中可见。",
+  "@libIosRestoreFilesBody": {
+    "placeholders": {
+      "dest": {
+        "type": "String"
+      }
+    }
+  },
+  "libIosRestorePhotosBody": "恢复后视频会在{dest} 中可见。相册将创建新的视频项目。",
+  "@libIosRestorePhotosBody": {
+    "placeholders": {
+      "dest": {
+        "type": "String"
+      }
+    }
+  },
+  "libIosLockBody": "将导入约 {size} 的视频，校验成功后由系统确认删除原片。这也会影响 iCloud 和其他同步设备。卸载 AIxPlayer 会删除私密视频，请先备份。可取消后多选部分视频。",
+  "@libIosLockBody": {
+    "placeholders": {
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "libIosRestoredSnack": "已恢复到{dest}",
+  "@libIosRestoredSnack": {
+    "placeholders": {
+      "dest": {
+        "type": "String"
+      }
+    }
+  },
+  "libIosMovedPrivateSnack": "已移入私密相册，仅 AIxPlayer 可见",
+  "libIosMoveFailedSnack": "操作未完成，请刷新资源库核对：{error}",
+  "@libIosMoveFailedSnack": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "libIosLockFolderTitle": "锁定隐藏整个文件夹？",
+  "libIosLockFolderBody": "文件夹中的所有文件都会从「文件」App 移入 AIxPlayer，卸载应用会删除这些文件。请先备份。",
+  "libToggleFolderVisFailed": "切换文件夹可见性失败",
+  "libFolderHiddenSnack": "已锁定隐藏「{name}」（仅本 App 可见）",
+  "@libFolderHiddenSnack": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "libFolderUnhiddenSnack": "已取消隐藏「{name}」（已通知系统相册重新扫描）",
+  "@libFolderUnhiddenSnack": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "libLocalRefreshedNew": "已刷新，新发现 {count} 个本地视频",
+  "@libLocalRefreshedNew": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libLocalRefreshedUpToDate": "本地媒体库已是最新（共 {count} 个视频）",
+  "@libLocalRefreshedUpToDate": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libNetRefreshFailed": "网络库刷新失败，请检查网络连接后重试",
+  "libNetRefreshFailNote": "，{count} 个源刷新失败",
+  "@libNetRefreshFailNote": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libNetRefreshed": "网络库已刷新（共 {count} 个视频{removed}{failed}）",
+  "@libNetRefreshed": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      },
+      "removed": {
+        "type": "String"
+      },
+      "failed": {
+        "type": "String"
+      }
+    }
+  },
+  "libCleanupProName": "重复视频检测与硬盘瘦身助手",
+  "libCleanupProDesc": "冷门大文件分析与重复视频指纹查重清理将在 Pro 版本中开放。日常删除与回收站保持免费使用。",
+  "libCleanupFailed": "清理失败：{error}",
+  "@libCleanupFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "libIosUnknownLocalSource": "无法确认本地视频来源",
+  "libIosDeletedCount": "已删除 {count} 个视频",
+  "@libIosDeletedCount": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libIosDeletedPartial": "已删除 {count} 个，{failed} 个未删除，已保留记录",
+  "@libIosDeletedPartial": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      },
+      "failed": {
+        "type": "String"
+      }
+    }
+  },
+  "libLocalTrashEmpty": "本地回收站为空",
+  "libEmptyLocalTrashTitle": "清空本地回收站？",
+  "libEmptyLocalTrashPhotosBody": "将删除全部本地待清理视频（共 {count} 个，{size}），包括当前筛选未显示的项目。App 内文件删除后无法恢复。系统会先确认相册删除，取消将停止本次全部清空。",
+  "@libEmptyLocalTrashPhotosBody": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      },
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "libEmptyLocalTrashBody": "将删除全部本地待清理视频（共 {count} 个，{size}），包括当前筛选未显示的项目。App 内文件删除后无法恢复。",
+  "@libEmptyLocalTrashBody": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      },
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "libConfirmEmptyBtn": "确认清空",
+  "libEmptyTrashCancelled": "已取消本次清空，所有视频均已保留",
+  "libEmptyTrashFailed": "清空未完成：{error}",
+  "@libEmptyTrashFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "libEmptiedSwipeTrash": "已清空 .swipe_trash，共释放 {count} 个文件",
+  "@libEmptiedSwipeTrash": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libRestoredItemSnack": "已恢复：{title}",
+  "@libRestoredItemSnack": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "libAiSearchProName": "AI 自然语言语义搜片",
+  "libAiSearchProDesc": "跨库 AI 语义搜片与重排将在 Pro 版本中开放。标题关键词搜索与分类/标签筛选均保持免费使用。",
+  "libViewSwitchedSnack": "视图已切换：{mode}",
+  "@libViewSwitchedSnack": {
+    "placeholders": {
+      "mode": {
+        "type": "String"
+      }
+    }
+  },
+  "libPickBrowseModeTitle": "选择视频视图布局",
+  "libSortNewestShort": "最近更新",
+  "libSortOldestShort": "最早更新",
+  "libSortNameAscShort": "名称 A-Z",
+  "libSortNameDescShort": "名称 Z-A",
+  "libSortSizeDescShort": "体积最大",
+  "libSortSizeAscShort": "体积最小",
+  "libSortDurationDescShort": "时长最长",
+  "libSortDurationAscShort": "时长最短",
+  "libSortLastPlayed": "最近观看",
+  "libSortPlayCountDescShort": "浏览最多",
+  "libSortPlayCountAscShort": "浏览最少",
+  "libSortColdLargeShort": "冷门大文件",
+  "libEmptyTrashIos": "回收站为空",
+  "libEmptyTrashSwipe": "回收站（.swipe_trash）为空",
+  "libEmptyUnwatched": "暂无未看过的视频",
+  "libEmptyDisliked": "暂无「不感兴趣」的视频",
+  "libEmptyCached": "暂无已缓存的网络视频",
+  "libEmptySizeFilter": "没有匹配当前文件大小范围（{range}）的视频",
+  "@libEmptySizeFilter": {
+    "placeholders": {
+      "range": {
+        "type": "String"
+      }
+    }
+  },
+  "libEmptyTagFilter": "没有匹配当前分类/标签筛选的视频",
+  "libEmptyNetwork": "暂无网络视频，支持 SMB / NFS / WebDAV（含网盘挂载）",
+  "libEmptyLocal": "暂无本地视频，点击右上角扫描或添加本地文件夹",
+  "libTagFilterSheetTitle": "分类与标签筛选",
+  "libManageCatsBtn": "管理分类",
+  "libSearchCatOrTagHint": "搜索分类或标签…",
+  "libCatGroupSelected": "已选整组",
+  "libFilterWholeCat": "按整组筛选",
+  "libCatTagFilterChip": "分类/标签",
+  "libCatTagFilterChipCount": "分类/标签({count})",
+  "@libCatTagFilterChipCount": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libSortNewestOpt": "最近更新（日期倒序）",
+  "libSortOldestOpt": "最早更新（日期顺序）",
+  "libSortSizeDescOpt": "体积从大到小",
+  "libSortSizeAscOpt": "体积从小到大",
+  "libSortNameAscOpt": "按名称 A-Z",
+  "libSortNameDescOpt": "按名称 Z-A",
+  "libSortDurationDescOpt": "时长从长到短",
+  "libSortDurationAscOpt": "时长从短到长",
+  "libSortPlayCountDescOpt": "最常看优先",
+  "libSortPlayCountAscOpt": "播放次数从少到多",
+  "libSortColdLargeOpt": "冷门大文件优先",
+  "libCloseSortMenu": "关闭排序菜单",
+  "libOfflineBannerSummaryMulti": "{first}（共 {count} 个网络源离线）",
+  "@libOfflineBannerSummaryMulti": {
+    "placeholders": {
+      "first": {
+        "type": "String"
+      },
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libOfflineBannerBody": "{summary}\n当前显示本地缓存记录，已缓存视频仍可播放。",
+  "@libOfflineBannerBody": {
+    "placeholders": {
+      "summary": {
+        "type": "String"
+      }
+    }
+  },
+  "libCheckingSourcesBtn": "检测中",
+  "libSortModeTooltip": "排序方式",
+  "libClearFiltersBtn": "清除筛选",
+  "libRestoreToPhotosBtn": "恢复到相册",
+  "libRestoreBtn": "恢复",
+  "libBatchClearCacheBtn": "清除缓存",
+  "libBatchCacheSelectedBtn": "缓存选中",
+  "libBatchAiEnrichBtn": "AI 刮削",
+  "libIosMovingBanner": "正在迁移并校验视频，请保持应用在前台",
+  "libBrowseModeTooltip": "{mode}（点击切换 · 长按选布局）",
+  "@libBrowseModeTooltip": {
+    "placeholders": {
+      "mode": {
+        "type": "String"
+      }
+    }
+  },
+  "libSearchVideosHint": "搜索视频…",
+  "libClearSearchTooltip": "清空搜索",
+  "libMoreActionsTooltip": "更多操作",
+  "libScanAllLocalDone": "本机媒体库扫描完成：发现 {count} 个视频",
+  "@libScanAllLocalDone": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libMigrateLegacyMenu": "迁移旧版私密视频",
+  "libScanAllLocalMenu": "扫描本机全部视频",
+  "libCacheTasksMenu": "缓存任务与进度",
+  "libManageSourceTooltip": "管理数据源",
+  "libFilterUnwatched": "未看过",
+  "libFilterCached": "已缓存",
+  "libEmptyLocalTrashTooltip": "清空本地回收站",
+  "libScanProgressWebDav": "正在扫描 WebDAV：已扫 {dirs} 个目录 · 发现 {videos} 个视频 · 并发 {concurrency}",
+  "@libScanProgressWebDav": {
+    "placeholders": {
+      "dirs": {
+        "type": "String"
+      },
+      "videos": {
+        "type": "String"
+      },
+      "concurrency": {
+        "type": "String"
+      }
+    }
+  },
+  "libScanProgressOther": "正在扫描 {protocol}：已扫 {dirs} 个目录 · 发现 {videos} 个视频{skipped}",
+  "@libScanProgressOther": {
+    "placeholders": {
+      "protocol": {
+        "type": "String"
+      },
+      "dirs": {
+        "type": "String"
+      },
+      "videos": {
+        "type": "String"
+      },
+      "skipped": {
+        "type": "String"
+      }
+    }
+  },
+  "libScanProgressSkippedSuffix": " · 跳过 {count}",
+  "@libScanProgressSkippedSuffix": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libStopBtn": "停止",
+  "libAddNetworkSourceBtn": "添加网络源",
+  "libCurrentFolderEmpty": "当前文件夹暂无视频",
+  "libBackToRootBtn": "返回根目录",
+  "libFolderLockProName": "锁定隐藏文件夹",
+  "libFolderLockProDesc": "锁定后该文件夹内的视频仅在 AIxPlayer 内可见，不会出现在手机系统相册中。激活 Pro 即可解锁使用。",
+  "libSpeedTestTitle": "网络测速 · {name}",
+  "@libSpeedTestTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "libSpeedTestRunning": "正在测试连接延迟与实际读取速度…",
+  "libSpeedTestLatency": "连接延迟：{ms} ms",
+  "@libSpeedTestLatency": {
+    "placeholders": {
+      "ms": {
+        "type": "String"
+      }
+    }
+  },
+  "libSpeedTestReadSpeed": "读取速度：{mbps} MB/s （{bits} Mbps）",
+  "@libSpeedTestReadSpeed": {
+    "placeholders": {
+      "mbps": {
+        "type": "String"
+      },
+      "bits": {
+        "type": "String"
+      }
+    }
+  },
+  "libSpeedTestSample": "采样：{mb} MB / {sec} 秒",
+  "@libSpeedTestSample": {
+    "placeholders": {
+      "mb": {
+        "type": "String"
+      },
+      "sec": {
+        "type": "String"
+      }
+    }
+  },
+  "libSpeedTestNoVideos": "当前源暂无视频，未进行吞吐测速",
+  "libSpeedTestNoSample": "未能采样到有效吞吐数据",
+  "libSpeedTestQuality": "流畅度评估：{quality}",
+  "@libSpeedTestQuality": {
+    "placeholders": {
+      "quality": {
+        "type": "String"
+      }
+    }
+  },
+  "libSpeedTestFailed": "测速失败",
+  "libSpeedTestRetestBtn": "重新测速",
+  "libCardViewsBadge": "👁 {count} 次",
+  "@libCardViewsBadge": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libListPlaysCount": "{count} 次播放",
+  "@libListPlaysCount": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "proBenefitNasUploadTitle": "手机视频上传至 NAS",
+  "proBenefitNasUploadSub": "支持 SMB / WebDAV / NFS 全协议批量与整目录上传，可选自动释放手机空间。",
+  "nasUploadFeatureName": "上传视频到 NAS",
+  "nasUploadProDesc": "支持将手机本地视频（单条、批量或整个文件夹）高速上传至 SMB / WebDAV / NFS 数据源，支持目录浏览与新建、冲突策略及上传后自动清理手机空间。",
+  "nasUploadActionLabel": "上传到 NAS",
+  "nasUploadFolderActionLabel": "上传文件夹到 NAS",
+  "nasUploadPickLocalBtn": "上传本地视频",
+  "nasUploadSheetTitle": "上传到 NAS",
+  "nasUploadSummaryCount": "待上传 {count} 个视频（{size}）",
+  "@nasUploadSummaryCount": {
+    "placeholders": {
+      "count": { "type": "String" },
+      "size": { "type": "String" }
+    }
+  },
+  "nasUploadNoSourcesTitle": "尚未配置可写入的 NAS 数据源",
+  "nasUploadNoSourcesSub": "请先在「资源库 → 网络库」添加 SMB、WebDAV 或 NFS 数据源，再上传本地视频。",
+  "nasUploadSelectTargetLabel": "目标 NAS 数据源",
+  "nasUploadTargetDirLabel": "目标目录",
+  "nasUploadRootDirLabel": "根目录",
+  "nasUploadNewFolderBtn": "新建文件夹",
+  "nasUploadNewFolderTitle": "新建远端文件夹",
+  "nasUploadNewFolderHint": "输入文件夹名称（如 手机备份）",
+  "nasUploadDirEmpty": "当前目录下暂无子文件夹",
+  "nasUploadConflictLabel": "同名文件处理",
+  "nasUploadConflictRename": "自动重命名",
+  "nasUploadConflictSkip": "跳过",
+  "nasUploadConflictOverwrite": "覆盖",
+  "nasUploadDeleteLocalTitle": "上传成功后清理本地源文件",
+  "nasUploadDeleteLocalSub": "仅清理成功上传的视频，按删除设置移入回收站或删除以释放手机空间",
+  "nasUploadStartBtn": "开始上传",
+  "nasUploadEnqueuedToast": "已添加 {count} 个视频到上传队列",
+  "@nasUploadEnqueuedToast": {
+    "placeholders": {
+      "count": { "type": "String" }
+    }
+  },
+  "nasUploadViewProgressBtn": "查看进度",
+  "libCacheTabUploads": "上传 ({count})",
+  "@libCacheTabUploads": {
+    "placeholders": {
+      "count": { "type": "String" }
+    }
+  },
+  "libCacheTabUploadsActive": "上传 ({count}·{active}进行中)",
+  "@libCacheTabUploadsActive": {
+    "placeholders": {
+      "count": { "type": "String" },
+      "active": { "type": "String" }
+    }
+  },
+  "proTierYear1": "1 年会员",
+  "proTierYear3": "3 年会员",
+  "proTierYear5": "5 年会员",
+  "proActivatedStatusWithExpiry": "当前已激活：{tier}（编号 {id}）· 有效至 {date}（剩余 {days} 天）",
+  "@proActivatedStatusWithExpiry": {
+    "placeholders": {
+      "tier": { "type": "String" },
+      "id": { "type": "String" },
+      "date": { "type": "String" },
+      "days": { "type": "int" }
+    }
+  },
+  "proValidUntilShort": "有效至 {date}",
+  "@proValidUntilShort": {
+    "placeholders": {
+      "date": { "type": "String" }
+    }
+  },
+  "proClockRollbackWarning": "检测到设备系统时间被回调，期限会员已暂时挂起。请恢复系统自动日期和时间后重试（永久会员不受影响）。",
+  "proPlanYear1Title": "1 年会员",
+  "proPlanYear1Sub": "适合轻量体验 · 一年全功能畅享",
+  "proPlanYear3Title": "3 年会员",
+  "proPlanYear3Sub": "历史档位（已停售）",
+  "proPlanLifetimeTitle": "永久会员",
+  "proPlanLifetimeSub": "仅比 1 年多 ¥5 · 真·永久买断 · 后续功能持续更新",
+  "proPlanRecommendedBadge": "主推",
+  "proFreeAlwaysAvailableNote": "免费版已涵盖本地/NAS 播放、手动标签、4 套主题与每日 3 次嗅探下载；期限 Pro 到期后，基础免费功能永远可用。",
+  "proCopiedMallUrl": "已复制商城链接：{url}",
+  "@proCopiedMallUrl": {
+    "placeholders": {
+      "url": { "type": "String" }
+    }
+  },
+  "proCopiedMallUrlGuide": "已复制官方授权商城链接，粘贴到浏览器即可下单自动发卡",
+  "proCopyMallBuyBtn": "复制官方授权商城链接",
+  "proOpenMallBuyBtn": "前往官方授权商城购买",
+  "proOpenGithubBtn": "前往 GitHub 联系作者",
+  "proSupportQqFooter": "售后 · 交流 · 反馈问题 · 定制需求：官方 QQ 群 {group}（点此复制）",
+  "@proSupportQqFooter": {
+    "placeholders": {
+      "group": { "type": "String" }
+    }
+  },
+  "welcomeDialogTitle": "欢迎使用 AIxPlayer",
+  "welcomeTagline": "一款比抖音还好的本地刷片播放器",
+  "welcomePoint1Title": "隐私与安全承诺",
+  "welcomePoint1Body": "本 App 绝不会上传你的任何本地文件，无广告、无遥测、没有任何后台病毒或恶意行为，项目开源可查。",
+  "welcomePoint2Title": "免费版日常已经够用",
+  "welcomePoint2Body": "本地 / NAS 流畅播放、手动标签、4 套免费主题与每日 3 次嗅探下载均保持免费，纯粹用爱发电。",
+  "welcomePoint3Title": "来自开发者的一句话",
+  "welcomePoint3Body": "作者拥有数年移动端开发经验，用顶尖御三家付费档大模型消耗百亿级 Token、数周熬夜打磨完成。体验完如果觉得顺手，欢迎开个会员支持一下——得益于 AI 时代把软件价格打了下来，也希望让好作品能活下去、持续更新迭代。",
+  "welcomeViewDetailsBtn": "查看详情",
+  "welcomeConfirmBtn": "我知道了，开始使用",
+  "aboutAppTitle": "关于软件和作者",
+  "aboutAppEntrySub": "版本、检查更新与开发者说明",
+  "aboutTrustBadges": "无广告 · 无遥测 · 数据仅留本地",
+  "aboutPrivacyTitle": "隐私与安全承诺",
+  "aboutPrivacyPoint1": "绝不会上传你的本地视频、相册或任何私人文件。",
+  "aboutPrivacyPoint2": "没有任何后台病毒、木马、静默偷跑或隐藏收集行为。",
+  "aboutPrivacyPoint3": "没有开屏广告、没有商业追踪，观影记录只留在你自己的设备里。",
+  "aboutPrivacyPoint4": "项目保持开源接受监督；Pro 授权码采用纯本地 Ed25519 离线验签，无需注册账号。",
+  "aboutAuthorTitle": "关于作者与这件作品",
+  "aboutAuthorParagraph1": "我是一名有数年移动端开发经验的独立开发者。为了做一款真正顺手、私密、不耍流氓的本地与 NAS 短视频播放器，在 AI 时代借助顶尖御三家付费档大模型、消耗百亿级 Token，连续好几个星期熬夜通宵把 AIxPlayer 一点点打磨了出来。",
+  "aboutAuthorParagraph2": "免费版本对绝大多数普通玩家来说已经完全够用——纯粹用爱发电，你可以放心一直使用。",
+  "aboutAuthorParagraph3": "如果你体验完觉得它确实好用、帮到了你，不妨开个会员支持一下。价格定得很克制（1 年 ¥4.9 / 永久 ¥9.9），得益于 AI 时代把软件研发成本打了下来，我也希望能把好工具卖得足够亲民，让真正用心的作品能够活下去，持续更新迭代、越做越好。",
+  "aboutLinksTitle": "支持与交流",
+  "aboutViewProBtn": "查看 Pro 权益与亲民两档定价",
+  "aboutCopyQqBtn": "复制官方 QQ 群 {group}",
+  "@aboutCopyQqBtn": {
+    "placeholders": {
+      "group": { "type": "String" }
+    }
+  },
+  "aboutCopyQqSub": "售后 · 交流 · 反馈问题 · 定制需求",
+  "aboutCopyGithubBtn": "复制 GitHub 开源仓库地址",
+  "proPasteKeyTooltip": "从剪贴板粘贴",
+  "proActivateBuyCardTitle": "还没有激活码？查看权益与购买",
+  "proActivateBuyCardSubZh": "1 年 ¥4.9 · 永久 ¥9.9",
+  "proActivateBuyCardSubIntl": "View Pro benefits & get a license key",
+  "proActivateSupportQqLine": "QQ 群 {group}（售后/定制 · 点复制）",
+  "@proActivateSupportQqLine": {
+    "placeholders": {
+      "group": { "type": "String" }
+    }
+  },
+  "proActivateSupportQqBuyLine": "QQ 群 {group}（购买/售后/定制 · 点复制）",
+  "@proActivateSupportQqBuyLine": {
+    "placeholders": {
+      "group": { "type": "String" }
+    }
+  },
+  "proHowToBuyStepsQqZh": "1. 复制下方官方 QQ 群号并申请入群\n2. 联系群主获取专属离线激活码（AIX-...）\n3. 返回 App 粘贴激活码，秒解锁全部 Pro",
+  "proCopyQqGroupBuyBtn": "复制 QQ 群号 {group} 联系购买",
+  "@proCopyQqGroupBuyBtn": {
+    "placeholders": {
+      "group": { "type": "String" }
+    }
+  },
+  "proPlanSelectedDialogTitle": "{plan}（{price}）",
+  "@proPlanSelectedDialogTitle": {
+    "placeholders": {
+      "plan": { "type": "String" },
+      "price": { "type": "String" }
+    }
+  },
+  "proPlanSelectedDialogBodyQq": "当前采用离线激活码方式发放，请加入官方 QQ 群 {group} 联系群主，备注「{plan}」即可购买。获取激活码（AIX-...）后返回本页粘贴即可秒解锁。",
+  "@proPlanSelectedDialogBodyQq": {
+    "placeholders": {
+      "group": { "type": "String" },
+      "plan": { "type": "String" }
+    }
+  },
+  "proPlanSelectedDialogBodyMall": "点击下方前往官方授权商城，选择「{plan}」付款后即可自动获取专属离线激活码（AIX-...）。",
+  "@proPlanSelectedDialogBodyMall": {
+    "placeholders": {
+      "plan": { "type": "String" }
+    }
+  },
+  "proPlanSelectedDialogBodyIntl": "请点击下方访问官方 GitHub 仓库提交 Issue，备注「{plan}」即可联系作者申请离线激活码（AIX-...）。",
+  "@proPlanSelectedDialogBodyIntl": {
+    "placeholders": {
+      "plan": { "type": "String" }
+    }
+  },
+  "setNetCachePlaybackSection": "播放缓冲与预加载",
+  "setNetCacheBufferCapTitle": "播放器缓冲上限",
+  "setNetCacheBufferCapSheetTitle": "选择播放器缓冲上限",
+  "setNetCachePreloadModeTitle": "相邻视频预加载",
+  "setNetCachePreloadModeSheetTitle": "选择相邻视频预加载策略",
+  "playerBufferAdaptiveAuto": "智能自适应（推荐）",
+  "playerBufferAdaptiveAutoDesc": "根据实时网速、延迟与视频码率动态调节缓冲上限、拉流窗口与预加载预算",
+  "playerBufferLight8Mb": "8 MB（极速省流）",
+  "playerBufferLight8MbDesc": "最低内存占用、起播零负担，适合低内存设备或远程低速网络",
+  "playerBufferBalanced32Mb": "32 MB（均衡推荐）",
+  "playerBufferBalanced32MbDesc": "兼顾秒开速度与拖拽回看体验（相邻预加载自动保持轻量 4 MB）",
+  "playerBufferLarge64Mb": "64 MB（大缓存）",
+  "playerBufferLarge64MbDesc": "更大的前后向预读内存，适合高码率 4K NAS 视频频繁拖拽回看",
+  "playerBufferUltra128Mb": "128 MB（超大缓存）",
+  "playerBufferUltra128MbDesc": "最大缓冲上限，适合高速局域网与大内存旗舰机型",
+  "feedPreloadOff": "关闭",
+  "feedPreloadOffDesc": "仅加载当前正在播放的视频，零额外 NAS 并发与后台带宽占用",
+  "feedPreloadLight": "轻量预加载（推荐）",
+  "feedPreloadLightDesc": "等当前视频稳定出帧后再预读下一条 4 MB / 2 秒，兼顾切集秒开与带宽",
+  "feedPreloadAggressive": "积极预加载",
+  "feedPreloadAggressiveDesc": "当前视频起播后双向预读相邻视频，适合高速局域网快速来回切换",
+  "libBatchMoveBtn": "移动",
+  "moveToFolderSheetTitle": "移动到文件夹",
+  "moveToFolderSummaryCount": "将物理移动 {count} 个视频",
+  "@moveToFolderSummaryCount": {
+    "placeholders": {
+      "count": { "type": "String" }
+    }
+  },
+  "moveToFolderHintBanner": "文件将物理移动到目标文件夹（其他设备在 NAS 上也可直接看到）；收藏、标签、观看进度和封面会自动保留。",
+  "moveToFolderConfirmBtn": "移动到此处",
+  "moveToFolderLocalRootLabel": "存储根目录",
+  "moveToFolderNewFolderTitle": "新建文件夹",
+  "moveToFolderNewFolderHint": "输入文件夹名称（如 收藏）",
+  "moveToFolderMultiSourceError": "所选视频来自多个不同数据源，请先筛选单个数据源后再批量移动。",
+  "moveToFolderUnsupportedSource": "当前数据源暂不支持移动文件。",
+  "moveToFolderCrossShareUnsupported": "暂不支持跨 SMB 共享根目录移动文件。",
+  "moveToFolderWebDavUnsupported": "当前 WebDAV 服务器不支持服务端移动（MOVE）。",
+  "moveToFolderNeedPermissionTitle": "需要文件管理权限",
+  "moveToFolderNeedPermissionBody": "Android 11+ 将本地视频移动到其他文件夹需要「所有文件访问权限」，是否前往开启？",
+  "moveToFolderProgress": "正在移动 {current}/{total}…",
+  "@moveToFolderProgress": {
+    "placeholders": {
+      "current": { "type": "String" },
+      "total": { "type": "String" }
+    }
+  },
+  "moveToFolderDoneSummary": "移动完成：成功 {moved} 个，跳过 {skipped} 个，失败 {failed} 个",
+  "@moveToFolderDoneSummary": {
+    "placeholders": {
+      "moved": { "type": "String" },
+      "skipped": { "type": "String" },
+      "failed": { "type": "String" }
+    }
+  },
+  "debugLogTitle": "调试日志",
+  "debugLogEntrySubOff": "已禁用 · 仅在排查问题时开启",
+  "debugLogEntrySubOn": "已启用 · {count} 条记录",
+  "@debugLogEntrySubOn": {
+    "placeholders": {
+      "count": { "type": "String" }
+    }
+  },
+  "debugLogSearchHint": "搜索日志内容…",
+  "debugLogPrevMatch": "上一条匹配",
+  "debugLogNextMatch": "下一条匹配",
+  "debugLogFilterAll": "全部",
+  "debugLogFilterError": "错误",
+  "debugLogFilterWarn": "警告",
+  "debugLogFilterPerf": "性能",
+  "debugLogFilterInfo": "信息",
+  "debugLogEmptyDisabled": "调试日志已关闭。\n在下方开启开关后复现卡顿或异常，即可自动采集诊断日志。",
+  "debugLogEmptyNoMatches": "当前筛选或搜索条件下没有匹配的日志。",
+  "debugLogEmptyWaiting": "已开启记录，等待新的日志输出…\n（切换到视频播放页面操作即可看到耗时与状态）",
+  "debugLogCopyBtn": "复制日志",
+  "debugLogExportBtn": "下载 / 导出",
+  "debugLogFeedbackBtn": "复制群反馈模板",
+  "debugLogCopiedSnack": "已复制调试日志（共 {count} 条，已自动脱敏）",
+  "@debugLogCopiedSnack": {
+    "placeholders": {
+      "count": { "type": "String" }
+    }
+  },
+  "debugLogLineCopiedSnack": "已复制该条日志",
+  "debugLogFeedbackCopiedSnack": "已复制反馈模板，粘贴到群里补上现象即可",
+  "debugLogExportedSnack": "日志已导出为文件",
+  "debugLogExportFallbackSnack": "未选择保存位置，已改为复制日志到剪贴板",
+  "debugLogExportDialogTitle": "导出调试日志",
+  "debugLogSwitchTitle": "启用调试日志",
+  "debugLogSwitchSubOn": "仅存本机 · 已记录 {count} 条",
+  "@debugLogSwitchSubOn": {
+    "placeholders": {
+      "count": { "type": "String" }
+    }
+  },
+  "debugLogSwitchSubOff": "默认关闭零开销 · 关闭时仅保留最近异常",
+  "debugLogMaxLinesTitle": "最大日志行数",
+  "debugLogMaxLinesSub": "当前 {current} 行（默认 5000）",
+  "@debugLogMaxLinesSub": {
+    "placeholders": {
+      "current": { "type": "String" }
+    }
+  },
+  "debugLogMaskPathsTitle": "导出时隐藏文件名与路径",
+  "debugLogMaskPathsSub": "密码、Token 与激活码始终自动脱敏",
+  "debugLogClearTitle": "清空全部日志",
+  "debugLogClearSub": "同时清除内存与本地日志文件",
+  "debugLogClearConfirmTitle": "清空调试日志？",
+  "debugLogClearConfirmBody": "将删除当前保存的全部日志记录，此操作不可撤销。",
+  "debugLogClearedSnack": "已清空全部调试日志",
+  "debugLogPrivacyNotice": "纯本地存储 · 绝不自动上传 · 仅在你点击复制或导出时才会输出",
+  "debugLogJumpBottomTooltip": "滚到最新日志",
+  "debugLogClearTooltip": "清空日志"
+}

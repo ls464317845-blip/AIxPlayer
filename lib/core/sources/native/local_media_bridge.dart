@@ -27,6 +27,27 @@ class FolderGalleryVisibilityResult {
   final bool needsPermission;
 }
 
+/// Result returned when moving a local video file to another directory.
+class LocalVideoMoveResult {
+  const LocalVideoMoveResult({
+    required this.ok,
+    this.skipped = false,
+    this.needsPermission = false,
+    this.errorCode = '',
+    this.message = '',
+    this.destPath = '',
+    this.finalFileName = '',
+  });
+
+  final bool ok;
+  final bool skipped;
+  final bool needsPermission;
+  final String errorCode;
+  final String message;
+  final String destPath;
+  final String finalFileName;
+}
+
 /// Platform bridge calling Android's `MediaStore`, hardware thumbnail extractor,
 /// cast settings, and runtime permission APIs.
 ///
@@ -41,7 +62,7 @@ class LocalMediaBridge {
   /// Requests Android runtime video permission (`READ_MEDIA_VIDEO` /
   /// `READ_EXTERNAL_STORAGE`). Returns `true` when granted or unsupported.
   static Future<bool> requestVideoPermission() async {
-    if (!Platform.isAndroid) return true;
+    if (!Platform.isAndroid && !Platform.isIOS) return true;
     try {
       final granted = await _channel.invokeMethod<bool>('requestVideoPermission');
       return granted ?? true;
@@ -57,7 +78,7 @@ class LocalMediaBridge {
     required String sourceId,
     String? folderPath,
   }) async {
-    if (!Platform.isAndroid) return const [];
+    if (!Platform.isAndroid && !Platform.isIOS) return const [];
     try {
       final rawList = await _channel.invokeListMethod<Map<dynamic, dynamic>>(
         'queryMediaStoreVideos',
@@ -72,8 +93,11 @@ class LocalMediaBridge {
         final sizeBytes = (entry['sizeBytes'] as num?)?.toInt() ?? 0;
         final durationMs = (entry['durationMs'] as num?)?.toInt() ?? 0;
         final updatedAtMs = (entry['updatedAtMs'] as num?)?.toInt() ?? 0;
+        final modifiedAt = updatedAtMs > 0
+            ? DateTime.fromMillisecondsSinceEpoch(updatedAtMs)
+            : null;
         return MediaItem(
-          id: computeMediaId(sourceId, rel.isNotEmpty ? rel : uri),
+          id: computeMediaId(sourceId, entry['identityPath']?.toString() ?? (rel.isNotEmpty ? rel : uri)),
           sourceId: sourceId,
           sourceType: MediaSourceType.local,
           relativePath: rel,
@@ -81,9 +105,8 @@ class LocalMediaBridge {
           uri: uri,
           sizeBytes: sizeBytes,
           durationMs: durationMs,
-          updatedAt: updatedAtMs > 0
-              ? DateTime.fromMillisecondsSinceEpoch(updatedAtMs)
-              : null,
+          fileModifiedAt: modifiedAt,
+          updatedAt: modifiedAt,
         );
       }).toList(growable: false);
     } on MissingPluginException {
@@ -93,13 +116,46 @@ class LocalMediaBridge {
     }
   }
 
+  /// Resolves an iOS `phasset://` URI to a readable local file path without
+  /// copying the asset into the app sandbox.
+  static Future<String?> resolvePhotoAssetPath(String uri) async {
+    if (!Platform.isIOS || !uri.startsWith('phasset://')) return null;
+    try {
+      return await _channel.invokeMethod<String>(
+        'resolvePhotoAssetUrl',
+        {'uri': uri},
+      );
+    } on MissingPluginException {
+      return null;
+    } on PlatformException {
+      return null;
+    }
+  }
+
+  /// Checks whether an iOS `phasset://` asset still exists in Photos.
+  /// Returns `'exists'`, `'missing'`, or `'unknown'`.
+  static Future<String> checkPhotoAssetStatus(String uri) async {
+    if (!Platform.isIOS || !uri.startsWith('phasset://')) return 'unknown';
+    try {
+      final status = await _channel.invokeMethod<String>(
+        'checkPhotoAssetStatus',
+        {'uri': uri},
+      );
+      return status ?? 'unknown';
+    } on MissingPluginException {
+      return 'unknown';
+    } on PlatformException {
+      return 'unknown';
+    }
+  }
+
   /// Extracts a local video thumbnail using Android's hardware `ThumbnailUtils`
   /// / `MediaMetadataRetriever` into [outputPath].
   static Future<bool> extractLocalThumbnail({
     required String videoPath,
     required String outputPath,
   }) async {
-    if (!Platform.isAndroid) return false;
+    if (!Platform.isAndroid && !Platform.isIOS) return false;
     try {
       final ok = await _channel.invokeMethod<bool>(
         'extractLocalThumbnail',
@@ -140,7 +196,7 @@ class LocalMediaBridge {
   /// Returns `true` when confirmed, `false` when cancelled, or `null` when
   /// unsupported / non-MediaStore so callers can fall back to `File.delete`.
   static Future<bool?> deleteMediaItems(List<String> paths) async {
-    if (!Platform.isAndroid) return null;
+    if (!Platform.isAndroid && !Platform.isIOS) return null;
     try {
       final ok = await _channel.invokeMethod<bool>(
         'deleteMediaItems',
@@ -300,7 +356,7 @@ class LocalMediaBridge {
     final trimmed = folderPath.trim();
     if (trimmed.isEmpty) return const [];
 
-    if (Platform.isAndroid) {
+    if (Platform.isAndroid || Platform.isIOS) {
       try {
         final rawList = await _channel.invokeListMethod<Map<dynamic, dynamic>>(
           'scanHiddenFolderVideos',
@@ -330,6 +386,9 @@ class LocalMediaBridge {
       final sizeBytes = (entry['sizeBytes'] as num?)?.toInt() ?? 0;
       final durationMs = (entry['durationMs'] as num?)?.toInt() ?? 0;
       final updatedAtMs = (entry['updatedAtMs'] as num?)?.toInt() ?? 0;
+      final modifiedAt = updatedAtMs > 0
+          ? DateTime.fromMillisecondsSinceEpoch(updatedAtMs)
+          : null;
       return MediaItem(
         id: computeMediaId(sourceId, rel.isNotEmpty ? rel : uri),
         sourceId: sourceId,
@@ -339,9 +398,8 @@ class LocalMediaBridge {
         uri: uri,
         sizeBytes: sizeBytes,
         durationMs: durationMs,
-        updatedAt: updatedAtMs > 0
-            ? DateTime.fromMillisecondsSinceEpoch(updatedAtMs)
-            : null,
+        fileModifiedAt: modifiedAt,
+        updatedAt: modifiedAt,
       );
     }).toList(growable: false);
   }
@@ -381,6 +439,7 @@ class LocalMediaBridge {
                   title: p.basenameWithoutExtension(base),
                   uri: entity.path,
                   sizeBytes: stat.size,
+                  fileModifiedAt: stat.modified,
                   updatedAt: stat.modified,
                 ),
               );
@@ -396,5 +455,75 @@ class LocalMediaBridge {
 
     await walk(rootDir);
     return results;
+  }
+
+  /// Moves a local video file into [targetDir] with Android 11+ permission
+  /// checks and MediaScanner indexing. Returns `null` when unsupported so
+  /// desktop/test callers can use direct `dart:io` fallback.
+  static Future<LocalVideoMoveResult?> moveLocalVideo({
+    required String sourcePath,
+    required String targetDir,
+    required String fileName,
+    bool overwrite = false,
+  }) async {
+    if (!Platform.isAndroid) return null;
+    try {
+      final raw = await _channel.invokeMapMethod<String, dynamic>(
+        'moveLocalVideo',
+        {
+          'sourcePath': sourcePath,
+          'targetDir': targetDir,
+          'fileName': fileName,
+          'overwrite': overwrite,
+        },
+      );
+      if (raw == null) return null;
+      return LocalVideoMoveResult(
+        ok: raw['ok'] == true,
+        skipped: raw['skipped'] == true,
+        needsPermission: raw['needsPermission'] == true,
+        errorCode: (raw['errorCode'] ?? '').toString(),
+        message: (raw['message'] ?? '').toString(),
+        destPath: (raw['destPath'] ?? '').toString(),
+        finalFileName: (raw['finalFileName'] ?? fileName).toString(),
+      );
+    } on MissingPluginException {
+      return null;
+    } on PlatformException catch (e) {
+      return LocalVideoMoveResult(
+        ok: false,
+        errorCode: e.code,
+        message: e.message ?? 'moveLocalVideo failed',
+      );
+    }
+  }
+
+  /// Decodes and resizes raw image [bytes] (JPG/PNG/WebP) to fit within
+  /// [maxDim] pixels on Android's native `BitmapFactory` and writes a compact
+  /// JPEG to [outputPath]. Returns `false` when unsupported or failed so
+  /// callers can fall back to writing raw bytes.
+  static Future<bool> resizeImageToJpeg({
+    required Uint8List bytes,
+    required String outputPath,
+    int maxDim = 480,
+    int quality = 82,
+  }) async {
+    if (!Platform.isAndroid || bytes.isEmpty || outputPath.isEmpty) return false;
+    try {
+      final ok = await _channel.invokeMethod<bool>(
+        'resizeImageToJpeg',
+        {
+          'bytes': bytes,
+          'outputPath': outputPath,
+          'maxDim': maxDim,
+          'quality': quality,
+        },
+      );
+      return ok ?? false;
+    } on MissingPluginException {
+      return false;
+    } on PlatformException {
+      return false;
+    }
   }
 }

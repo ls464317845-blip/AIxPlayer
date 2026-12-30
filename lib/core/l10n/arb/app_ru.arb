@@ -1,0 +1,3248 @@
+{
+  "@@locale": "ru",
+  "tabFeed": "Лента",
+  "tabLibrary": "Медиатека",
+  "tabLocalLibrary": "Локально",
+  "tabNetworkLibrary": "Сеть",
+  "tabBrowser": "Браузер",
+  "tabSettings": "Настройки",
+  "settingsTitle": "Настройки",
+  "sectionAppearanceLanguage": "Оформление и язык",
+  "themeTitle": "Тема интерфейса",
+  "languageTitle": "Язык приложения",
+  "followSystem": "Системный (по умолчанию)",
+  "followSystemShort": "Системный",
+  "followSystemSubtitle": "Автоподбор языка устройства; приоритет для топ-20 языков",
+  "searchLanguageHint": "Поиск страны или языка…",
+  "languagePickerTitle": "Выбор языка (топ-20 с вычиткой)",
+  "themeIosDark": "iOS Тёмная",
+  "themeIosLight": "iOS Светлая",
+  "themeObsidian": "Кинообсидиан",
+  "themeAurora": "Сияние",
+  "themeSakura": "Сакура",
+  "themeCatppuccin": "Catppuccin Мокко",
+  "themeTokyoNight": "Ночной Токио",
+  "themeNordFrost": "Нордический иней",
+  "themeRosePineDawn": "Рассвет Rosé Pine",
+  "themeEverforest": "Вечнозелёный лес",
+  "sectionPlaybackStorage": "Удаление и кэш",
+  "deleteMoveToTrashTitle": "В .swipe_trash (безопасно)",
+  "deleteMoveToTrashSubtitle": "Можно восстановить или очистить в корзине",
+  "deletePermanentTitle": "Удалять навсегда с подтверждением",
+  "deletePermanentSubtitle": "Физическое удаление с устройства или NAS без возврата",
+  "thumbnailCacheTitle": "Кэш обложек",
+  "thumbnailCacheSubtitle": ".nomedia · лимит {cap} · занято {size} MB",
+  "@thumbnailCacheSubtitle": {
+    "placeholders": {
+      "cap": {
+        "type": "String"
+      },
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "clearCacheButton": "Очистить",
+  "cacheClearedSnack": "Кэш обложек очищен",
+  "sectionPrivacy": "Приватность и защита",
+  "privacyCurtainTitle": "Размывать и ставить на паузу в фоне",
+  "privacyCurtainSubtitle": "Скрывать экран при выходе из приложения",
+  "secureScreenTitle": "Защита от скриншотов и превью",
+  "secureScreenSubtitle": "Скрывать кадр в списке недавних задач Android",
+  "appLockTitle": "Блокировка приложения (PIN)",
+  "appLockSubtitle": "Запрашивать код при запуске и возврате",
+  "biometricTitle": "Вход по отпечатку / лицу",
+  "sectionAiEngine": "ИИ-распознавание и модели",
+  "aiSubtitle": "Мультимодальные модели с поддержкой изображений (локально или API) для описаний, тегов и умного поиска.",
+  "saveAndTestConnection": "Сохранить и проверить",
+  "testingConnection": "Проверка…",
+  "favorite": "В избранное",
+  "favorited": "В избранном",
+  "notInterested": "Не интересно",
+  "undoNotInterested": "Вернуть интерес",
+  "markedNotInterestedSnack": "Отмечено как неинтересное",
+  "undoAction": "Отмена",
+  "manageTags": "Теги",
+  "tagInputHint": "Введите теги через запятую…",
+  "addTagButton": "Добавить",
+  "saveButton": "Сохранить",
+  "existingTagsTitle": "Существующие теги",
+  "enterFullscreen": "На весь экран",
+  "exitFullscreen": "Выйти из полного экрана",
+  "exitClearScreen": "Выйти из чистого экрана",
+  "audioOnlyHeader": "Аудиорежим · играет в фоне",
+  "switchToVideo": "К видео",
+  "emptyFeedTitle": "Пока нет видео для ленты",
+  "emptyFeedSubtitle": "Добавьте локальную папку или NAS (SMB) в «Медиатеке», чтобы смотреть ленту.",
+  "scanLocalNow": "Загрузить видео с устройства",
+  "goToLibrary": "В медиатеку",
+  "viewsUnit": "просм.",
+  "libraryTitle": "Медиатека",
+  "localLibraryTitle": "Локально",
+  "networkLibraryTitle": "Сеть",
+  "allSources": "Все источники",
+  "filterAll": "Все",
+  "filterFavorites": "Избранное",
+  "filterDisliked": "Не интересно",
+  "filterTrash": "Корзина",
+  "searchLibraryHint": "Поиск по названию или тегам…",
+  "tagMatchAny": "Любой из",
+  "tagMatchAll": "Все теги",
+  "clearTagFilter": "Сбросить теги",
+  "batchSelect": "Выбрать",
+  "exitBatchSelect": "Готово",
+  "selectAll": "Выбрать все",
+  "deselectAll": "Снять выбор",
+  "restoreInterested": "Вернуть",
+  "deleteSelected": "Удалить выбранные",
+  "autoPlayNext": "Автовоспроизведение",
+  "autoPlayNextHint": "Переходить к следующему видео по окончании",
+  "cleanupToTrash": "В корзину / очистить",
+  "tagFilterLabel": "Теги",
+  "commonCancel": "Отмена",
+  "commonConfirm": "Подтвердить",
+  "commonSave": "Сохранить",
+  "commonCopy": "Копировать",
+  "commonClose": "Закрыть",
+  "commonDelete": "Удалить",
+  "commonEdit": "Изменить",
+  "commonAdd": "Добавить",
+  "commonRetry": "Повторить",
+  "commonDone": "Готово",
+  "commonReset": "Сбросить",
+  "commonClear": "Очистить",
+  "commonBack": "Назад",
+  "commonGotIt": "Понятно",
+  "commonUnknown": "Неизвестно",
+  "commonEnabled": "Вкл.",
+  "commonDisabled": "Выкл.",
+  "commonLoading": "Загрузка…",
+  "commonRefresh": "Обновить",
+  "commonSearch": "Поиск",
+  "commonMore": "Ещё",
+  "commonOk": "ОК",
+  "commonYes": "Да",
+  "commonNo": "Нет",
+  "commonNever": "Никогда",
+  "commonSeconds": "{count} с",
+  "@commonSeconds": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "proBadge": "PRO",
+  "proTitle": "AIxPlayer Pro",
+  "proLifetimeMember": "Вечный доступ AIxPlayer Pro",
+  "proHeroSubtitle": "Разовая покупка · офлайн на всех устройствах · будущие функции включены",
+  "proActivatedStatus": "Активно: {tier} (№ {id})",
+  "@proActivatedStatus": {
+    "placeholders": {
+      "tier": {
+        "type": "String"
+      },
+      "id": {
+        "type": "String"
+      }
+    }
+  },
+  "proPromoBanner": "Промо-цена ¥4.9 (вместо ¥24.9) на 3 месяца, лицензия навсегда.",
+  "proBenefitsTitle": "Преимущества Pro",
+  "proBenefitVaultTitle": "Скрытие приватных папок",
+  "proBenefitVaultSub": "Записывает .nomedia: папки видны только в AIxPlayer, не в галерее",
+  "proBenefitAiTitle": "Набор ИИ-организации и поиска",
+  "proBenefitAiSub": "Автотеги по кадрам, семантический поиск, умная лента и ИИ-шаблоны",
+  "proBenefitThemesTitle": "10 тем и кастомизация",
+  "proBenefitThemesSub": "Catppuccin, Tokyo Night, Nord, Rosé Pine и свои иконки избранного",
+  "proBenefitDownloadsTitle": "Безлимитная загрузка потоков",
+  "proBenefitDownloadsSub": "Без лимита 3 загрузки в день, многопоточность и докачка",
+  "proBenefitStatsTitle": "Отчёты и очистка диска",
+  "proBenefitStatsSub": "Поиск дубликатов, крупных невостребованных файлов и статистика",
+  "proBenefitPriorityTitle": "Приоритет идей и ранний доступ",
+  "proBenefitPrioritySub": "Быстрое рассмотрение пожеланий и доступ к бета-функциям",
+  "proPromoSectionTitle": "Разовая покупка по акции",
+  "proPromoSectionSub": "Акция длится 3 месяца; купленная лицензия действует бессрочно",
+  "proPromoTag": "Акция",
+  "proPromoPermanentNote": "Навсегда · после акции обычная цена ¥24.9",
+  "proPromoOriginalPrice": "Обычно ¥24.9",
+  "proHowToBuyTitle": "Как получить ключ",
+  "proHowToBuyStepsZh": "1. Скопируйте номер официальной группы QQ ниже и подайте заявку\n2. Свяжитесь с администратором для получения ключа (AIX-...)\n3. Вставьте ключ в приложении для офлайн-активации Pro",
+  "proOfficialQqGroup": "Официальная группа QQ: {group}",
+  "@proOfficialQqGroup": {
+    "placeholders": {
+      "group": {
+        "type": "String"
+      }
+    }
+  },
+  "proCopiedQqGroup": "Номер группы QQ скопирован: {group}",
+  "@proCopiedQqGroup": {
+    "placeholders": {
+      "group": {
+        "type": "String"
+      }
+    }
+  },
+  "proCopiedQqGroupGuide": "Номер группы QQ {group} скопирован — найдите группу в QQ",
+  "@proCopiedQqGroupGuide": {
+    "placeholders": {
+      "group": {
+        "type": "String"
+      }
+    }
+  },
+  "proCopyQqBuyBtn": "Скопировать QQ-группу для покупки",
+  "proHowToBuyStepsIntl": "1. Скопируйте или откройте официальный репозиторий GitHub ниже\n2. Создайте Issue, чтобы связаться с автором и запросить ключ Pro (AIX-...)\n3. Вставьте ключ в приложении для офлайн-активации всех функций Pro",
+  "proOfficialGithubLabel": "GitHub: {url}",
+  "@proOfficialGithubLabel": {
+    "placeholders": {
+      "url": {
+        "type": "String"
+      }
+    }
+  },
+  "proCopiedGithubGuide": "Ссылка GitHub скопирована: {url}",
+  "@proCopiedGithubGuide": {
+    "placeholders": {
+      "url": {
+        "type": "String"
+      }
+    }
+  },
+  "proCopyGithubBtn": "Скопировать GitHub для связи с автором",
+  "proEnterExistingKeyBtn": "У меня есть ключ — активировать",
+  "proFeatureDialogTitle": "{feature} (Pro)",
+  "@proFeatureDialogTitle": {
+    "placeholders": {
+      "feature": {
+        "type": "String"
+      }
+    }
+  },
+  "proFeatureDialogDefaultDesc": "«{feature}» — функция Pro. Базовое воспроизведение, ручные теги, локальные NFO, базовые темы и 3 загрузки в день остаются бесплатными.",
+  "@proFeatureDialogDefaultDesc": {
+    "placeholders": {
+      "feature": {
+        "type": "String"
+      }
+    }
+  },
+  "proFeatureDialogPromo": "Акция на вечную лицензию:\n· ¥4.9 (вместо ¥24.9)\n· Действует 3 месяца, затем обычная цена",
+  "proFeatureDialogContactZh": "Для получения ключа:\nГруппа QQ: {group}",
+  "@proFeatureDialogContactZh": {
+    "placeholders": {
+      "group": {
+        "type": "String"
+      }
+    }
+  },
+  "proFeatureDialogContactIntl": "Свяжитесь на GitHub для получения ключа:\n{url}",
+  "@proFeatureDialogContactIntl": {
+    "placeholders": {
+      "url": {
+        "type": "String"
+      }
+    }
+  },
+  "proEnterCodeBtn": "Ввести ключ",
+  "proBuyCodeBtn": "Купить ключ",
+  "proActivateDialogTitle": "Активация AIxPlayer Pro",
+  "proActivateDesc": "Вставьте офлайн-ключ формата AIX-..., чтобы разблокировать все функции Pro без интернета.",
+  "proActivateEmptyErr": "Введите ключ активации (начинается с AIX-)",
+  "proActivateInvalidErr": "Ключ недействителен, истёк или имеет неверный формат",
+  "proActivatedSnack": "Активировано: {tier} (№ {id})",
+  "@proActivatedSnack": {
+    "placeholders": {
+      "tier": {
+        "type": "String"
+      },
+      "id": {
+        "type": "String"
+      }
+    }
+  },
+  "proActivatePromoHintZh": "Нет ключа? Акция: ¥4.9 навсегда (вместо ¥24.9, ещё 3 месяца). Вступите в группу QQ {group}, чтобы получить ключ.",
+  "@proActivatePromoHintZh": {
+    "placeholders": {
+      "group": {
+        "type": "String"
+      }
+    }
+  },
+  "proActivatePromoHintIntl": "Нет ключа? Свяжитесь с автором на GitHub ({url}), чтобы запросить вечный ключ Pro.",
+  "@proActivatePromoHintIntl": {
+    "placeholders": {
+      "url": {
+        "type": "String"
+      }
+    }
+  },
+  "proActivateBuyRowBtn": "Купить ключ · преимущества и цены Pro",
+  "proClearLicenseBtn": "Сбросить лицензию",
+  "proActivateNowBtn": "Активировать",
+  "proTierFounder50": "Основатель",
+  "proTierEarly100": "Ранняя пташка",
+  "proTierEarly300": "Ранний доступ Pro",
+  "proTierEarly500": "Первопроходец Pro",
+  "proTierDefault": "Pro навсегда",
+  "speedQualityLatencyOnly": "Проверена только задержка",
+  "speedQualityUltra": "Ультра (4K без буферизации)",
+  "speedQualitySmooth": "Плавно (1080p / 4K)",
+  "speedQualityGood": "Хорошо (1080p)",
+  "speedQualitySlow": "Медленно (возможны лаги)",
+  "cacheStrategyInstant": "Сразу",
+  "cacheStrategyBalanced": "Баланс",
+  "cacheStrategyDeepWatch": "После просмотра (по умолч.)",
+  "cacheStrategyDisabled": "Без кэша",
+  "cacheStrategyInstantDesc": "Кэшировать целиком с начала — удобно при быстром Wi-Fi",
+  "cacheStrategyBalancedDesc": "Кэшировать после ≥ 5 с или ≥ 30% просмотра",
+  "cacheStrategyDeepWatchDesc": "Кэшировать после ≥ 15 с или ≥ 60% — экономит место",
+  "cacheStrategyDisabledDesc": "Только поток, без сохранения во временный кэш",
+  "cacheRetention1Day": "1 день",
+  "cacheRetention3Days": "3 дня",
+  "cacheRetention7Days": "7 дней (по умолч.)",
+  "cacheRetention30Days": "30 дней",
+  "cacheRetentionForever": "Навсегда",
+  "cacheMaxSize2GbDefault": "2 GB (по умолч.)",
+  "cacheTriggerAuto": "Автокэш",
+  "cacheTriggerManual": "Вручную",
+  "cachePausedDownload": "Загрузка на паузе",
+  "cacheCanceledDownload": "Загрузка отменена",
+  "aiModeStrict": "Только существующие",
+  "aiModePreferExisting": "Существующие + минимум новых",
+  "aiModeFree": "Свободно",
+  "aiModeStrictDesc": "Использовать только заданные теги из выбранных категорий; новые не создавать.",
+  "aiModePreferExistingDesc": "Предпочитать имеющиеся категории и теги, добавляя 1–2 новых при необходимости.",
+  "aiModeFreeDesc": "ИИ свободно создаёт теги на основе кадров и названия.",
+  "portraitAutoClear1s": "1 с",
+  "portraitAutoClear3s": "3 с (по умолч.)",
+  "portraitAutoClear5s": "5 с",
+  "portraitAutoClear10s": "10 с",
+  "portraitAutoClearNever": "Никогда",
+  "favIconHeart": "Сердце",
+  "favIconStar": "Звезда",
+  "favIconBookmark": "Закладка",
+  "favIconDiamond": "Алмаз",
+  "favIconSparkle": "Искра",
+  "favIconCustom": "Своя иконка",
+  "favIconHidden": "Скрыта",
+  "edgeSpeedTiered": "Шкала уровней (реком.)",
+  "edgeSpeedCapsule": "Капсула",
+  "edgeSpeedTieredDesc": "Чётко видны 2x / 1.5x / 1.25x / 1x / 0.75x — удобно вслепую",
+  "edgeSpeedCapsuleDesc": "Узкая полупрозрачная капсула, исчезает через 1 с",
+  "edgeActionVariableSpeed": "Шкала скоростей",
+  "edgeActionFixed2xLock": "Фикс. 2x (фиксация свайпом)",
+  "edgeActionMenu": "Меню плеера",
+  "edgeActionDeleteSlide": "Удалить (свайп для подтверждения)",
+  "edgeActionFixed2xLockShort": "Фикс. 2x",
+  "edgeActionMenuShort": "Меню",
+  "edgeActionDeleteSlideShort": "Свайп-удаление",
+  "edgeActionVariableSpeedDesc": "Удержание открывает 5 скоростей; проведите вверх/вниз и отпустите",
+  "edgeActionFixed2xLockDesc": "Удерживайте для 2x, потяните к замку для фиксации; отпустив на месте, вернёте скорость",
+  "edgeActionMenuDesc": "Открывает меню воспроизведения с любого края",
+  "edgeActionDeleteSlideDesc": "Удержание показывает пузырь удаления; проведите внутрь и отпустите для удаления",
+  "videoFitContain": "Вписать",
+  "videoFitCover": "Заполнить",
+  "videoFitFill": "Растянуть",
+  "libBrowseFolder": "Папки",
+  "libBrowseGrid2": "Сетка (2 колонки)",
+  "libBrowseGrid3": "Сетка (3 колонки)",
+  "libBrowseList": "Список",
+  "feedSourceAll": "Все видео",
+  "feedSourceLocalOnly": "Только локально",
+  "feedSourceNetworkOnly": "Только сеть",
+  "feedSourceCustom": "Свой выбор",
+  "feedSourceAllDesc": "Смешивать все локальные и сетевые видео",
+  "feedSourceLocalOnlyDesc": "Только видео с устройства и локальных папок",
+  "feedSourceNetworkOnlyDesc": "Только SMB / WebDAV / подписки",
+  "feedSourceCustomDesc": "Только отмеченные источники",
+  "netThumbAlways": "Всегда извлекать",
+  "netThumbCachedOnly": "По требованию (реком.)",
+  "netThumbDisabled": "Отключить обложки",
+  "netThumbAlwaysDesc": "Автоматически извлекать кадры для видимых сетевых видео",
+  "netThumbCachedOnlyDesc": "Не тянуть поток в списке; сохранять обложку после кэша/загрузки или 3 с просмотра",
+  "netThumbDisabledDesc": "Не извлекать сетевые обложки, показывать заглушку",
+  "thumbCacheCap1GbDefault": "1 GB (по умолч.)",
+  "iosDestAsk": "Спрашивать каждый раз",
+  "iosDestAskDesc": "Выбирать место сохранения перед каждой загрузкой",
+  "iosDestPhotos": "Фото",
+  "iosDestPhotosDesc": "Сохранять прямо в системную медиатеку «Фото»",
+  "iosDestFiles": "Файлы · AIxPlayer",
+  "iosDestFilesDesc": "Только в папке приложения, без добавления в «Фото»",
+  "iosDestPrivate": "Только в AIxPlayer",
+  "iosDestPrivateDesc": "В приватном каталоге; удалится вместе с приложением",
+  "iosDestDialogTitle": "Куда сохранять загрузку",
+  "iosDestRemember": "Запомнить выбор",
+  "dupReasonFingerprint": "Размер и отпечаток файла совпадают",
+  "dupReasonNameSize": "Имя и размер файла совпадают",
+  "dupReasonSimilarTitle": "Похожее название (возможно, другое качество или копия)",
+  "updateErrRateLimited": "Слишком частые запросы к GitHub, повторите позже",
+  "updateErrHttp": "Ошибка проверки (HTTP {code})",
+  "@updateErrHttp": {
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "updateErrNoVersion": "Не удалось прочитать номер версии",
+  "updateErrTimeout": "Тайм-аут: возможно, нет доступа к GitHub",
+  "updateErrParse": "Не удалось разобрать данные о версии",
+  "updateErrNetwork": "Ошибка сети при обращении к GitHub",
+  "updateUnknownVersion": "Неизвестная версия",
+  "updateDlUnsupported": "Загрузка APK внутри приложения не поддерживается на этой платформе",
+  "updateDlUnsupportedWeb": "Загрузка APK не поддерживается в Web",
+  "updateDlFailedHttp": "Ошибка загрузки (HTTP {code})",
+  "@updateDlFailedHttp": {
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "updateDlEmptyFile": "Скачанный файл пуст",
+  "updateDlCanceled": "Загрузка отменена",
+  "privacyBiometricReason": "Подтвердите отпечаток или лицо, чтобы разблокировать AIxPlayer",
+  "privacyLockTitle": "AIxPlayer заблокирован",
+  "privacyLockSubtitle": "Введите PIN или используйте биометрию",
+  "privacyPinHint": "Введите PIN",
+  "privacyPinWrong": "Неверный PIN, попробуйте снова",
+  "privacyUnlockBtn": "Разблокировать",
+  "privacyBiometricBtn": "Биометрия",
+  "privacyVaultUnavailableWeb": "Скрытие папок недоступно в Web-режиме",
+  "defaultLocalSourceName": "Медиатека устройства (по умолч.)",
+  "defaultBrowserDownloadTag": "Из браузера",
+  "folderHideInvalidPath": "Неверный путь к папке",
+  "folderHideWebUnsupported": "Скрытие от галереи недоступно в Web-режиме",
+  "folderHideSimulated": "Отмечено как скрытое (симуляция на немобильной ОС)",
+  "folderUnhideDone": "Папка снова видна",
+  "folderHideCleared": "Статус скрытия очищен",
+  "folderHideNoNativeResult": "Нет ответа от нативного канала",
+  "folderHideIosHint": "В iOS .nomedia не поддерживается — включите блокировку приложения (Face ID) в «Настройках»",
+  "folderHideRecorded": "Скрытая папка сохранена",
+  "folderUnhideRecorded": "Скрытие папки снято",
+  "folderHideFailed": "Не удалось изменить видимость папки",
+  "llmTestConnected": "Подключено (HTTP {code})",
+  "@llmTestConnected": {
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "llmTestBadStatus": "Ошибка ответа сервера: HTTP {code}",
+  "@llmTestBadStatus": {
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "llmTestFailed": "Ошибка подключения: {error}",
+  "@llmTestFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "errNetworkOpenStream": "Не удалось открыть сетевой видеопоток",
+  "errNetworkEmptyStream": "Пустой видеопоток",
+  "errSmbConnectFailed": "Ошибка SMB: {detail}",
+  "@errSmbConnectFailed": {
+    "placeholders": {
+      "detail": {
+        "type": "String"
+      }
+    }
+  },
+  "errSmbAuthFailed": "Ошибка входа SMB: проверьте логин и пароль",
+  "errSmbShareNotFound": "Общая папка SMB не найдена",
+  "errWebdavConnectFailed": "Ошибка WebDAV: {detail}",
+  "@errWebdavConnectFailed": {
+    "placeholders": {
+      "detail": {
+        "type": "String"
+      }
+    }
+  },
+  "errWebdavAuthFailed": "Ошибка входа WebDAV: проверьте учётные данные",
+  "errWebdavNotFound": "Путь WebDAV не найден (HTTP 404)",
+  "errNfsConnectFailed": "Ошибка NFS: {detail}",
+  "@errNfsConnectFailed": {
+    "placeholders": {
+      "detail": {
+        "type": "String"
+      }
+    }
+  },
+  "errNfsMountFailed": "Ошибка монтирования NFS: проверьте путь и права",
+  "errSourceTimeout": "Тайм-аут: проверьте сеть или адрес сервера",
+  "errGenericFailed": "Ошибка: {detail}",
+  "@errGenericFailed": {
+    "placeholders": {
+      "detail": {
+        "type": "String"
+      }
+    }
+  },
+  "brwSiteBingSearch": "Поиск Bing",
+  "brwSiteBilibili": "Bilibili",
+  "brwBookmarkRemoved": "Закладка удалена",
+  "brwBookmarkAdded": "Добавлено в закладки",
+  "brwBookmarkAddedToFolder": "Добавлено в папку «{folder}»",
+  "@brwBookmarkAddedToFolder": {
+    "placeholders": {
+      "folder": {
+        "type": "String"
+      }
+    }
+  },
+  "brwSniffedTag": "Из сниффера",
+  "brwSniffedSourceName": "Найденные видео (браузер)",
+  "brwSavedToNetworkLib": "Сохранено в «Медиатека → Сеть»",
+  "brwDailyLimitTitle": "Дневной лимит загрузок исчерпан",
+  "brwDailyLimitBody": "В бесплатной версии доступно {limit} загрузки в день (использовано {usedToday}/{limit}), сброс в 0:00. Онлайн-просмотр и сохранение в сетевую медиатеку безлимитны. Pro снимает ограничения.",
+  "@brwDailyLimitBody": {
+    "placeholders": {
+      "limit": {
+        "type": "String"
+      },
+      "usedToday": {
+        "type": "String"
+      }
+    }
+  },
+  "brwViewProBenefits": "Узнать о Pro",
+  "brwDownloadStartedTo": "Загрузка в {target}…",
+  "@brwDownloadStartedTo": {
+    "placeholders": {
+      "target": {
+        "type": "String"
+      }
+    }
+  },
+  "brwViewProgress": "Прогресс",
+  "brwDownloadedTo": "Сохранено в {target}",
+  "@brwDownloadedTo": {
+    "placeholders": {
+      "target": {
+        "type": "String"
+      }
+    }
+  },
+  "brwPlayNow": "Смотреть",
+  "brwDownloadInterrupted": "Загрузка прервана (можно докачать в задачах): {error}",
+  "@brwDownloadInterrupted": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "brwExportBookmarksDialogTitle": "Экспорт закладок Chrome",
+  "brwBookmarksExported": "Закладки экспортированы (совместимы с Chrome/Edge)",
+  "brwBookmarksCopiedHtml": "HTML закладок скопирован в буфер",
+  "brwImportBookmarksDialogTitle": "Импорт закладок Chrome / Edge (HTML)",
+  "brwImportNoValidBookmarks": "Действительные закладки не найдены",
+  "brwBookmarksImportedCount": "Импортировано закладок: {count}",
+  "@brwBookmarksImportedCount": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "brwBookmarksSheetTitle": "Закладки ({count})",
+  "@brwBookmarksSheetTitle": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "brwImportBtn": "Импорт",
+  "brwExportChromeBtn": "Экспорт Chrome",
+  "brwAllCount": "Все ({count})",
+  "@brwAllCount": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "brwUngrouped": "Без папки",
+  "brwBookmarksEmpty": "Закладок нет — нажмите звёздочку в адресной строке",
+  "brwBookmarkFolderEmpty": "В этой папке нет закладок",
+  "brwMoveFolderTooltip": "Переместить в папку",
+  "brwHistorySheetTitle": "История ({count})",
+  "@brwHistorySheetTitle": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "brwClearAll": "Очистить всё",
+  "brwHistoryEmpty": "История пуста",
+  "brwErudaExecFailed": "[AIxPlayer] Ошибка Eruda: {error}",
+  "@brwErudaExecFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "brwOpenPageFirstForScript": "Сначала откройте страницу для запуска скрипта",
+  "brwScriptRanOnPage": "Скрипт «{name}» запущен на странице",
+  "@brwScriptRanOnPage": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "brwHome": "Главная",
+  "brwHomeSearchHint": "Поиск или URL",
+  "brwGoTooltip": "Перейти",
+  "brwFrequentSites": "Частые сайты",
+  "brwMyBookmarks": "Мои закладки",
+  "brwManageExport": "Управление / экспорт",
+  "brwNavBack": "Назад",
+  "brwNavForward": "Вперёд",
+  "brwStopLoading": "Остановить",
+  "brwMenuTooltip": "Меню браузера",
+  "brwMenuBookmarks": "Закладки",
+  "brwMenuHistory": "История",
+  "brwMenuDownloads": "Загрузки",
+  "brwMenuUserscripts": "Скрипты Via",
+  "brwAdblockOn": "Адблок: вкл.",
+  "brwAdblockOff": "Адблок: выкл.",
+  "brwAddBookmark": "В закладки",
+  "brwReloadPage": "Обновить",
+  "brwBackToHome": "На главную",
+  "brwAddressBarHint": "Введите URL или запрос",
+  "brwUnbookmarkTooltip": "Убрать из закладок",
+  "brwBookmarkTooltip": "Добавить в закладки",
+  "brwDownloadingBannerPct": "Загрузка ({count}): {title} · {pct}%",
+  "@brwDownloadingBannerPct": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      },
+      "title": {
+        "type": "String"
+      },
+      "pct": {
+        "type": "String"
+      }
+    }
+  },
+  "brwDownloadingBannerSize": "Загрузка ({count}): {title} · {size}",
+  "@brwDownloadingBannerSize": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      },
+      "title": {
+        "type": "String"
+      },
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "brwView": "Открыть",
+  "brwPageLoadFailed": "Ошибка загрузки: {desc} ({type})",
+  "@brwPageLoadFailed": {
+    "placeholders": {
+      "desc": {
+        "type": "String"
+      },
+      "type": {
+        "type": "String"
+      }
+    }
+  },
+  "brwReturnHome": "На главную",
+  "brwFoundVideosCount": "Найдено видео: {count}",
+  "@brwFoundVideosCount": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "brwSniffedVideosCount": "Перехвачено видео: {count}",
+  "@brwSniffedVideosCount": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "brwProbingDurationSize": "Определение длительности и размера…",
+  "brwNoSniffedVideos": "Видео для загрузки не найдены",
+  "brwRenameFileTooltip": "Переименовать",
+  "brwProbing": "Проверка…",
+  "brwVariantHighest": "{label} (макс.)",
+  "@brwVariantHighest": {
+    "placeholders": {
+      "label": {
+        "type": "String"
+      }
+    }
+  },
+  "brwPlay": "Смотреть",
+  "brwDownload": "Скачать",
+  "brwCustomFileNameTitle": "Имя файла",
+  "brwDownloadFileNameLabel": "Имя файла (без расширения)",
+  "brwSelectedFileEmpty": "Выбранный файл пуст",
+  "brwScriptImported": "Скрипт импортирован: {name}",
+  "@brwScriptImported": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "brwImportFailed": "Ошибка импорта: {error}",
+  "@brwImportFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "brwUserscriptSheetTitle": "Скрипты Via / UserScript ({count})",
+  "@brwUserscriptSheetTitle": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "brwErudaTitle": "Отладчик страниц (Eruda)",
+  "brwErudaSubtitle": "Загружается с CDN по требованию, добавляет плавающую кнопку",
+  "brwRun": "Запуск",
+  "brwPasteUserscriptLabel": "Вставьте JS-скрипт (поддерживается // ==UserScript==)",
+  "brwImportFile": "Из файла",
+  "brwAddScript": "Добавить скрипт",
+  "brwConsoleLogsTitle": "Журнал консоли ({count})",
+  "@brwConsoleLogsTitle": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "brwConsoleLogsEmpty": "Логов пока нет (здесь появится вывод console и ошибки)",
+  "brwEditScriptTitle": "Изменить скрипт",
+  "brwScriptNameLabel": "Название скрипта",
+  "brwScriptMatchesLabel": "Правила URL (через запятую, напр. *://*/*)",
+  "brwScriptCodeLabel": "JS-код",
+  "brwNameLabel": "Название",
+  "brwFolderInputLabel": "Папка (пусто — без папки, или введите новую)",
+  "brwMoveBookmarkFolderTitle": "Переместить закладку",
+  "brwFolderNameInputLabel": "Название папки (пусто — без папки)",
+  "brwOpenWindowTitle": "Открыть окно",
+  "brwCloseWindowTooltip": "Закрыть окно",
+  "feedModeSequential": "По порядку",
+  "feedModeListLoop": "Повтор списка",
+  "feedModeSingleLoop": "Повтор видео",
+  "feedModeShuffleNoRepeat": "Случайно без повторов",
+  "feedModeSmartRecommend": "Умные рекомендации",
+  "feedModeUnwatchedRecommend": "Непросмотренные",
+  "feedDefaultLocalSourceName": "Медиатека устройства (по умолч.)",
+  "feedAiNotConfiguredTitle": "ИИ не настроен",
+  "feedAiNotConfiguredContent": "Сначала настройте ИИ в разделе «Настройки»",
+  "feedAiGoToSettingsBtn": "Настроить",
+  "feedIntroTitle": "Подсказка",
+  "feedIntroContent": "· Долгое нажатие открывает «Источники ленты» (до конкретной папки локально или на NAS), скорость, детали, яркость и громкость до 200%.\n· Удерживайте ускорение и потяните к замку внизу, чтобы зафиксировать скорость.",
+  "feedIntroDontShowAgain": "Больше не показывать",
+  "feedIntroConfirm": "Понятно",
+  "feedLocalCacheDeleted": "Локальный кэш удалён",
+  "feedLocalCacheStarted": "Кэширование запущено в фоне",
+  "feedAlreadyDownloadedPermanent": "Видео уже сохранено навсегда",
+  "feedPromotingCacheToDownload": "Перенос кэша в постоянные загрузки…",
+  "feedPromotedToDestination": "Сохранено в {dest}",
+  "@feedPromotedToDestination": {
+    "placeholders": {
+      "dest": {
+        "type": "String"
+      }
+    }
+  },
+  "feedPromoteFailedRetry": "Не удалось перенести, повторите",
+  "feedPermanentDownloadStarted": "Постоянная загрузка в {dest}",
+  "@feedPermanentDownloadStarted": {
+    "placeholders": {
+      "dest": {
+        "type": "String"
+      }
+    }
+  },
+  "feedResumedAtPosition": "Продолжено с {time}",
+  "@feedResumedAtPosition": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "feedProSmartRecommendTitle": "Умная ИИ-лента",
+  "feedProSmartRecommendDesc": "Умные рекомендации ИИ доступны в Pro. Обычные режимы, повтор и случайный порядок бесплатны.",
+  "feedProAiEnrichTitle": "ИИ-распознавание и автотеги",
+  "feedProAiEnrichDesc": "ИИ-тегирование по кадрам доступно в Pro. Ручные теги и локальные NFO остаются бесплатными.",
+  "feedCastSystemHint": "Включите «Беспроводной экран / Трансляция» в настройках системы",
+  "feedAiEnriching": "Анализ и подбор тегов…",
+  "feedAiEnrichSuccess": "{source}: создано тегов — {count}",
+  "@feedAiEnrichSuccess": {
+    "placeholders": {
+      "source": {
+        "type": "String"
+      },
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "feedAiEnrichFailed": "Ошибка анализа: {error}",
+  "@feedAiEnrichFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "feedDeletePermanentTitle": "Удалить навсегда?",
+  "feedDeletePermanentContent": "«{title}» будет удалено безвозвратно. Файлы SMB не попадают в корзину.",
+  "@feedDeletePermanentContent": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "feedDeletePermanentConfirmBtn": "Удалить навсегда",
+  "feedDeleteMissingCleaned": "Файл не найден, запись удалена: {title}",
+  "@feedDeleteMissingCleaned": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "feedDeleteMissingOrNoPerm": "Ошибка: файл отсутствует или нет прав",
+  "feedDeletePermanentDone": "Удалено навсегда: {title}",
+  "@feedDeletePermanentDone": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "feedDeleteFailed": "Ошибка удаления: {error}",
+  "@feedDeleteFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "feedTrashCanceled": "Очистка отменена, файл не перемещён",
+  "feedTrashFailed": "Ошибка очистки: {error}",
+  "@feedTrashFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "feedMovedToTrash": "В корзине: {title}",
+  "@feedMovedToTrash": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "feedUndoTrashFailed": "Не удалось отменить: {error}",
+  "@feedUndoTrashFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "feedUnfavoritedToast": "Убрано из избранного",
+  "feedNetworkSlowWithSpeed": "Медленная сеть (~{speed}) — можно закэшировать",
+  "@feedNetworkSlowWithSpeed": {
+    "placeholders": {
+      "speed": {
+        "type": "String"
+      }
+    }
+  },
+  "feedNetworkSlowGeneric": "Медленная сеть — попробуйте закэшировать видео",
+  "feedVideoLoadFailed": "Ошибка загрузки видео",
+  "feedVideoLoadFailedDetail": "Ошибка загрузки: {error}",
+  "@feedVideoLoadFailedDetail": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "feedNetworkPlayFailed": "Не удаётся воспроизвести сетевое видео. Проверьте сеть и сервер",
+  "feedReloadVideo": "Перезагрузить",
+  "feedUnlockScreenTooltip": "Разблокировать экран",
+  "feedLockScreenTooltip": "Заблокировать экран",
+  "feedSpeedLabel": "Скорость",
+  "feedAiRecommendBadge": "ИИ · {reason}",
+  "@feedAiRecommendBadge": {
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "feedNoPlayableVideo": "Нет доступных видео",
+  "feedSourceSummaryAll": "Все (локально + сеть)",
+  "feedSourceSummaryCustomEmpty": "Свой выбор (пусто)",
+  "feedSourceSummaryCustomSourcesFolders": "Свой выбор ({sources} ист. · {folders} папок)",
+  "@feedSourceSummaryCustomSourcesFolders": {
+    "placeholders": {
+      "sources": {
+        "type": "String"
+      },
+      "folders": {
+        "type": "String"
+      }
+    }
+  },
+  "feedSourceSummaryCustomSelectedCount": "Свой выбор (источников: {count})",
+  "@feedSourceSummaryCustomSelectedCount": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "feedSourceSummaryCustomNames": "Свой выбор: {names}",
+  "@feedSourceSummaryCustomNames": {
+    "placeholders": {
+      "names": {
+        "type": "String"
+      }
+    }
+  },
+  "feedSourceSummaryCustomNamesMore": "Свой выбор: {names} и ещё {count}",
+  "@feedSourceSummaryCustomNamesMore": {
+    "placeholders": {
+      "names": {
+        "type": "String"
+      },
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "feedSourceListSeparator": ", ",
+  "feedFolderRootName": "(Корень)",
+  "feedSourceSheetTitle": "Источники ленты",
+  "feedSourcePickHeader": "Источники и папки ({selected}/{total})",
+  "@feedSourcePickHeader": {
+    "placeholders": {
+      "selected": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "feedSourceDeselectAll": "Снять все",
+  "feedSourceNoConfigured": "Источники не настроены. Отсканируйте устройство или добавьте сетевой источник в «Медиатеке».",
+  "feedSourceAllFoldersSubtitle": "{type} · все папки",
+  "@feedSourceAllFoldersSubtitle": {
+    "placeholders": {
+      "type": {
+        "type": "String"
+      }
+    }
+  },
+  "feedSourceLimitedFoldersSubtitle": "{type} · папок: {count}",
+  "@feedSourceLimitedFoldersSubtitle": {
+    "placeholders": {
+      "type": {
+        "type": "String"
+      },
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "feedSourceCollapseFoldersTooltip": "Свернуть папки",
+  "feedSourceExpandFoldersTooltip": "Выбрать папки деревом",
+  "feedSourceCollapseAll": "Свернуть всё",
+  "feedSourceExpandAll": "Развернуть всё",
+  "feedSourceRestoreAllFolders": "Все папки",
+  "feedOptFavoriteTapToCancel": "Нажмите для отмены",
+  "feedOptNotFavorited": "Не в избранном",
+  "feedOptAiEnrichTitle": "ИИ-теги / метаданные",
+  "feedOptCachedDeleteTitle": "В кэше · удалить кэш",
+  "feedOptCacheToLocalTitle": "Кэшировать локально",
+  "feedOptCachedBadge": "В кэше",
+  "feedOptTempCleanableBadge": "Временный",
+  "feedOptDownloadedTitle": "Сохранено в галерею",
+  "feedOptDownloadingTitle": "Сохранение в галерею…",
+  "feedOptPromoteCacheTitle": "Перенести кэш в загрузки",
+  "feedOptDownloadPermanentTitle": "Скачать навсегда",
+  "feedOptDownloadedBadge": "Скачано",
+  "feedOptDownloadingBadge": "Загрузка",
+  "feedOptQuickPromoteBadge": "Быстро",
+  "feedOptExemptCleanBadge": "Не очищается",
+  "feedOptVideoDetailsTitle": "О видео",
+  "feedOptVideoDetailsTrailing": "Кодек / разр. / битрейт",
+  "feedOptBrightnessTitle": "Яркость",
+  "feedOptResetDefault": "Сбросить",
+  "feedOptVolumeTitle": "Громкость",
+  "feedOptVolumeBoostBadge": "{percent}% (усил.)",
+  "@feedOptVolumeBoostBadge": {
+    "placeholders": {
+      "percent": {
+        "type": "String"
+      }
+    }
+  },
+  "feedOptVolumeBoostLabel": "Усиление {percent}%",
+  "@feedOptVolumeBoostLabel": {
+    "placeholders": {
+      "percent": {
+        "type": "String"
+      }
+    }
+  },
+  "feedOptVideoFitTitle": "Масштаб кадра",
+  "feedOptVideoZoomTitle": "Масштаб видео",
+  "feedOptPlaybackOrderTitle": "Порядок",
+  "feedOptCastTitle": "Трансляция",
+  "feedOptCastTrailing": "Настройки экрана",
+  "feedOptAudioOnlyTitle": "Только звук",
+  "feedOptAudioOnlyOnTrailing": "Вкл. (нажмите чтобы выкл.)",
+  "feedOptAudioOnlyOffTrailing": "Фоновый звук / экономия",
+  "feedOptClearScreenTitle": "Чистый экран",
+  "feedOptRotateScreenTitle": "Повернуть экран",
+  "feedOptClearScreenOffTrailing": "Скрыть кнопки и текст",
+  "feedDetailsSourceLocal": "Локальная медиатека",
+  "feedDetailsSourceSmb": "SMB (локальная сеть)",
+  "feedDetailsSourceWebdav": "WebDAV",
+  "feedDetailsSourceNfs": "NFS (локальная сеть)",
+  "feedDetailsSourceRemoteFeed": "Подписка / поток",
+  "feedDetailsSourceScript": "Расширение",
+  "feedDetailsVideoBitrate": "Видео {rate}",
+  "@feedDetailsVideoBitrate": {
+    "placeholders": {
+      "rate": {
+        "type": "String"
+      }
+    }
+  },
+  "feedDetailsAudioBitrate": "Аудио {rate}",
+  "@feedDetailsAudioBitrate": {
+    "placeholders": {
+      "rate": {
+        "type": "String"
+      }
+    }
+  },
+  "feedDetailsFieldTitle": "Название",
+  "feedDetailsFieldContainer": "Контейнер",
+  "feedDetailsFieldVideoCodec": "Видеокодек",
+  "feedDetailsFieldAudioCodec": "Аудиокодек",
+  "feedDetailsFieldResolution": "Разрешение",
+  "feedDetailsFieldFps": "Кадры/с",
+  "feedDetailsFieldBitrate": "Битрейт",
+  "feedDetailsFieldDuration": "Длительность",
+  "feedDetailsFieldSize": "Размер",
+  "feedDetailsFieldSource": "Источник",
+  "feedDetailsFieldPath": "Путь / адрес",
+  "feedSpeedPickerTitle": "Скорость",
+  "feedSpeedNormal1x": "1.0x обычная",
+  "feedZoomRestoredToast": "Масштаб сброшен",
+  "feedZoomPercentToast": "Зум {pct}%",
+  "@feedZoomPercentToast": {
+    "placeholders": {
+      "pct": {
+        "type": "String"
+      }
+    }
+  },
+  "feedSpeedRestored1xToast": "Скорость 1x",
+  "feedSpeedLocked2xToast": "Зафиксировано 2x",
+  "feedSpeedSwitchedToast": "Скорость: {speed}",
+  "@feedSpeedSwitchedToast": {
+    "placeholders": {
+      "speed": {
+        "type": "String"
+      }
+    }
+  },
+  "feedZoomResetButton": "Сброс",
+  "feedDeleteReleaseConfirm": "Отпустите для удаления",
+  "feedDeleteSlideInHint": "Сюда для удаления",
+  "feedSpeedReleaseRestore1x": "Отпустите для 1x",
+  "feedSpeedReleaseLock2x": "Отпустите для фиксации 2x",
+  "feedSpeedSlideDownLock2x": "Потяните вниз для фиксации 2x",
+  "feedSpeedSlideSelectHint": "Вверх/вниз · отпустите: {speed}",
+  "@feedSpeedSlideSelectHint": {
+    "placeholders": {
+      "speed": {
+        "type": "String"
+      }
+    }
+  },
+  "setFavIconTitle": "Иконка избранного",
+  "setFavIconBuiltinSection": "Встроенные иконки",
+  "setFavIconCustomSection": "Своя иконка",
+  "setFavIconCustomFeatureName": "Своя иконка избранного",
+  "setFavIconCustomProDesc": "Загрузка своей картинки доступна в Pro. Встроенные иконки бесплатны.",
+  "setFavIconWebUnsupported": "Импорт изображений недоступен в Web-режиме",
+  "setFavIconPickerTitle": "Выбрать иконку избранного",
+  "setFavIconImportedSnack": "Своя иконка импортирована и применена",
+  "setFavIconImportRowTitle": "Импорт из галереи (PNG / JPG)",
+  "setFavIconImportSelectedSub": "Иконка установлена — нажмите, чтобы заменить",
+  "setFavIconImportEmptySub": "Рекомендуется PNG с прозрачным фоном",
+  "setFavIconClearRestore": "Удалить свою иконку и сбросить",
+  "setFavIconDisplayModeSection": "Режим отображения",
+  "setFavIconHiddenSub": "Скрыть иконку на видео; статус виден в меню, двойной тап переключает с подсказкой",
+  "setGestureTitle": "Жесты",
+  "setGesturePortraitSection": "Вертикальный режим",
+  "setGestureLandscapeSection": "Горизонтальный полный экран",
+  "setGestureVerticalSection": "Вертикальный свайп (левые/правые 1/4)",
+  "setGestureLeftBrightnessTitle": "Яркость свайпом слева",
+  "setGestureLeftBrightnessSub": "Вверх/вниз в левой четверти экрана (5%–100%)",
+  "setGestureRightVolumeTitle": "Громкость свайпом справа",
+  "setGestureRightVolumeSub": "Вверх/вниз в правой четверти экрана (0%–200%)",
+  "setGestureEdgeSection": "Удержание краёв (классика · левая/правая 1/4)",
+  "setGestureLeftEdgeTitle": "Удержание слева",
+  "setGestureLeftEdgeSheetTitle": "Действие при удержании слева",
+  "setGestureRightEdgeTitle": "Удержание справа",
+  "setGestureRightEdgeSheetTitle": "Действие при удержании справа",
+  "setGestureQuickBothVariable": "Шкала с обеих сторон",
+  "setGestureQuickBothFixed2x": "2x с обеих сторон",
+  "setGestureSpeedBarSection": "Вид шкалы скорости",
+  "setGestureClassicTitle": "Классические жесты",
+  "setGestureClassicSub": "Тап: пауза · двойной: избранное · удержание: меню",
+  "setGestureDouyinTitle": "Стиль коротких видео",
+  "setGestureDouyinSub": "Тап: скрыть UI · двойной: пауза · удержание: скорость",
+  "setVideoFitTitle": "Масштаб и заполнение",
+  "setVideoFitLandscapeSection": "Горизонтально (реком.: заполнить)",
+  "setVideoFitPortraitSection": "Вертикально (реком.: вписать)",
+  "setVideoFitContainTitle": "Вписать (оригинальные пропорции)",
+  "setVideoFitContainSub": "Весь кадр виден целиком; возможны чёрные полосы",
+  "setVideoFitCoverTitle": "Заполнить (обрезка по краям)",
+  "setVideoFitCoverSub": "Без чёрных полос, с небольшой обрезкой краёв",
+  "setVideoFitFillTitle": "Растянуть (на весь экран)",
+  "setVideoFitFillSub": "Без обрезки, возможны искажения пропорций",
+  "setNetFeedTitle": "Подписки и WebDAV",
+  "setNetFeedSavedSnack": "Настройки подписок и WebDAV сохранены",
+  "setNetFeedIntro": "Глобальные заголовки и интервал обновления для M3U/JSON и потоков. Каждый источник может переопределить их.",
+  "setNetFeedUaLabel": "User-Agent по умолчанию (необяз.)",
+  "setNetFeedRefererLabel": "Referer по умолчанию (необяз.)",
+  "setNetFeedRefreshTitle": "Автообновление подписок",
+  "setNetFeedRefreshSub": "Проверять каждые {hours} ч",
+  "@setNetFeedRefreshSub": {
+    "placeholders": {
+      "hours": {
+        "type": "String"
+      }
+    }
+  },
+  "setNetFeedHoursUnit": "{hours} ч",
+  "@setNetFeedHoursUnit": {
+    "placeholders": {
+      "hours": {
+        "type": "String"
+      }
+    }
+  },
+  "setNetFeedDaysUnit": "{days} дн.",
+  "@setNetFeedDaysUnit": {
+    "placeholders": {
+      "days": {
+        "type": "String"
+      }
+    }
+  },
+  "setNetCacheTitle": "Сетевой кэш",
+  "setNetCacheThumbClearedSnack": "Кэш обложек очищен",
+  "setNetCacheClearedSnack": "Сетевой видеокэш очищен",
+  "setNetCacheStrategySheetTitle": "Стратегия кэширования",
+  "setNetCacheThumbPolicySheetTitle": "Извлечение сетевых обложек",
+  "setNetCacheRetentionSheetTitle": "Срок хранения кэша",
+  "setNetCacheThumbCapSheetTitle": "Лимит кэша обложек",
+  "setNetCacheRemoteFolderUpdatedSnack": "Папки превью обновлены — пересканируйте сеть",
+  "setNetCacheMaxSizeSheetTitle": "Лимит объёма кэша",
+  "setNetCacheIosLocTitle": "Место загрузки на iOS",
+  "setNetCacheStorageSection": "Объём и очистка",
+  "setNetCacheUsageTitle": "Занято видеокэшем",
+  "setNetCacheUsageSub": "{size} (видео: {count}) · лимит {cap}",
+  "@setNetCacheUsageSub": {
+    "placeholders": {
+      "size": {
+        "type": "String"
+      },
+      "count": {
+        "type": "String"
+      },
+      "cap": {
+        "type": "String"
+      }
+    }
+  },
+  "setNetCacheTasksTitle": "Задачи кэша и загрузок",
+  "setNetCacheTasksActive": "Активно: {count}",
+  "@setNetCacheTasksActive": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "setNetCacheTasksViewList": "Список",
+  "setNetCachePolicySection": "Правила автокэша и хранения",
+  "setNetCacheStrategyTitle": "Когда кэшировать",
+  "setNetCacheRetentionTitle": "Хранение кэша",
+  "setNetCacheMaxSizeTitle": "Лимит кэша",
+  "setNetCacheThumbPolicyTitle": "Обложки сетевых видео",
+  "setNetCacheSidecarTitle": "Готовые превью с NAS",
+  "setNetCacheSidecarSub": "Искать одноимённые картинки рядом и в папках превью перед извлечением кадра",
+  "setNetCacheRemoteFolderTitle": "Папки превью",
+  "setNetCacheThumbCurrentSize": "Занято: {size}",
+  "@setNetCacheThumbCurrentSize": {
+    "placeholders": {
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "setNetCacheRemoteFolderDesc": "Имена папок через запятую. При сканировании проверяются одноимённые JPG/PNG/WebP в той же и указанных папках.",
+  "setNetCacheRestoreDefault": "По умолчанию",
+  "setPlaybackTitle": "Воспроизведение и экран",
+  "setPlaybackImmersiveSection": "Полное погружение",
+  "setPlaybackImmersiveTitle": "Скрывать строку состояния",
+  "setPlaybackImmersiveSub": "Прятать время и заряд при просмотре; свайп сверху временно покажет их",
+  "setPlaybackAutoClearSection": "Автоскрытие UI (классика)",
+  "setPlaybackAutoClearDesc": "Скрывать элементы интерфейса после бездействия; тап по экрану вернёт их.",
+  "setPlaybackAutoClearCustomChip": "По таймеру",
+  "setPlaybackAutoClearDelayLabel": "Задержка скрытия",
+  "setPlaybackAutoClearDelayHint": "Напр.: 3",
+  "setPlaybackSecondsSuffix": "с",
+  "setPlaybackAutoClearDelayHelper": "От 1 до 600 с (по умолч. 3 с)",
+  "setPlaybackHideBottomBarTitle": "Скрывать нижнюю панель в ленте",
+  "setPlaybackHideBottomBarSub": "Прятать 4 вкладки в ленте без мерцания при листании",
+  "setPlaybackBottomBarWakeLabel": "Показ нижней панели",
+  "setPlaybackWakeBackOnly": "Только кнопка «Назад»",
+  "setPlaybackWakeTapOrBack": "Тап / кнопка «Назад»",
+  "setPlaybackWakeBackOnlyDesc": "Тап ставит паузу без показа вкладок; панель открывается только кнопкой «Назад».",
+  "setPlaybackWakeTapOrBackDesc": "Панель показывается по тапу или кнопке «Назад».",
+  "setPlaybackAutoResumeSection": "Автопродолжение",
+  "setPlaybackAutoResumeTitle": "Запоминать позицию",
+  "setPlaybackAutoResumeSub": "Открывать видео с последнего места просмотра",
+  "setPlaybackResumeMinLabel": "Мин. длительность для продолжения",
+  "setPlaybackMinutesSuffix": "мин",
+  "setPlaybackResumeMinHelper": "0 — без ограничения (по умолч. ≥ 3 мин)",
+  "setPlaybackResumeToastTitle": "Подсказка при продолжении",
+  "setPlaybackResumeToastSub": "Показывать в углу «Продолжено с XX:XX»",
+  "setPlaybackResumeSafeRule": "Правило: срабатывает при просмотре ≥ 10 с и остатке ≥ 15 с (прогресс < 95%).",
+  "setPlaybackInfoSection": "Подсказки на экране",
+  "setPlaybackResBadgeTitle": "Показывать разрешение",
+  "setPlaybackResBadgeSub": "При старте или смене видео показать разрешение (напр. 1920 x 1080) на 3 с",
+  "setPlaybackZoomResetTitle": "Кнопка сброса зума",
+  "setPlaybackZoomResetSub": "Показывать кнопку «Сброс» после масштабирования; двойной тап двумя пальцами работает всегда",
+  "setPlaybackVisualSection": "Экран и иконки",
+  "setPlaybackVideoFitSub": "Верт.: {portrait} · Полный: {landscape}",
+  "@setPlaybackVideoFitSub": {
+    "placeholders": {
+      "portrait": {
+        "type": "String"
+      },
+      "landscape": {
+        "type": "String"
+      }
+    }
+  },
+  "setUpdateCopiedUrlSnack": "Ссылка скопирована, откройте её в браузере",
+  "setUpdateAvailableTitle": "Доступна версия {tag}",
+  "@setUpdateAvailableTitle": {
+    "placeholders": {
+      "tag": {
+        "type": "String"
+      }
+    }
+  },
+  "setUpdateCurrentVersion": "Текущая версия: {version}{sizeSuffix}",
+  "@setUpdateCurrentVersion": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      },
+      "sizeSuffix": {
+        "type": "String"
+      }
+    }
+  },
+  "setUpdateDefaultNotes": "Вышла новая версия. Установите поверх — медиатека, теги и закладки сохранятся.",
+  "setUpdateIgnoreBtn": "Пропустить",
+  "setUpdateLaterBtn": "Позже",
+  "setUpdateNowBtn": "Обновить",
+  "setUpdateCheckFailedTitle": "Не удалось проверить обновления",
+  "setUpdateCheckFailedBody": "{message}\n\nПовторите позже или скачайте пакет на зеркале / GitHub Releases, а также в группе QQ.",
+  "@setUpdateCheckFailedBody": {
+    "placeholders": {
+      "message": {
+        "type": "String"
+      }
+    }
+  },
+  "setUpdateGithubDlBtn": "Скачать с GitHub",
+  "setUpdateMirrorDlBtn": "Зеркало",
+  "setUpdateInstallLaunchFailed": "Не удалось открыть установщик — скачайте пакет через браузер.",
+  "setUpdateDownloadingPct": "Загрузка…",
+  "setUpdateDownloadingTitle": "Загрузка {tag}",
+  "@setUpdateDownloadingTitle": {
+    "placeholders": {
+      "tag": {
+        "type": "String"
+      }
+    }
+  },
+  "setUpdateNeedsPermTitle": "Нужно разрешение на установку",
+  "setUpdateDlFailedTitle": "Ошибка загрузки обновления",
+  "setUpdateNeedsPermBody": "Пакет загружен.\n\nРазрешите «AIxPlayer» установку из неизвестных источников в настройках системы, затем нажмите «Повторить установку».",
+  "setUpdateDlFailedBody": "{error}\n\nМожно также открыть страницу загрузки в браузере.",
+  "@setUpdateDlFailedBody": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "setUpdateNetworkErrorFallback": "Ошибка сети",
+  "setUpdateRetryInstallBtn": "Повторить установку",
+  "setStatsTitle": "Статистика и предпочтения",
+  "setStatsPeriodDay": "День",
+  "setStatsPeriodWeek": "Неделя",
+  "setStatsPeriodMonth": "Месяц",
+  "setStatsPeriodYear": "Год",
+  "setStatsPeriodCustom": "Период",
+  "setStatsWindowAll": "За всё время",
+  "setStatsWindowYear": "{year} год",
+  "@setStatsWindowYear": {
+    "placeholders": {
+      "year": {
+        "type": "String"
+      }
+    }
+  },
+  "setStatsWindowCustom": "Выбранный период",
+  "setStatsAdvFilterTitle": "Расширенный фильтр",
+  "setStatsQuickRanges": "Быстрый выбор",
+  "setStatsYesterday": "Вчера",
+  "setStatsLast7Days": "7 дней",
+  "setStatsLast30Days": "30 дней",
+  "setStatsLastMonth": "Прошлый месяц",
+  "setStatsLastYear": "Прошлый год",
+  "setStatsDatePickerHelp": "Выберите любые даты / недели / месяцы",
+  "setStatsCustomRangeBtn": "Свой диапазон дат",
+  "setStatsDurZeroMin": "0 мин",
+  "setStatsDurMin": "{mins} мин",
+  "@setStatsDurMin": {
+    "placeholders": {
+      "mins": {
+        "type": "String"
+      }
+    }
+  },
+  "setStatsDurHours": "{hours} ч",
+  "@setStatsDurHours": {
+    "placeholders": {
+      "hours": {
+        "type": "String"
+      }
+    }
+  },
+  "setStatsDurHoursMin": "{hours} ч {mins} мин",
+  "@setStatsDurHoursMin": {
+    "placeholders": {
+      "hours": {
+        "type": "String"
+      },
+      "mins": {
+        "type": "String"
+      }
+    }
+  },
+  "setStatsAdvFilterTooltip": "Расширенный фильтр дат",
+  "setStatsPeriodHint": "Учитывается дата последнего просмотра · нажмите дату для фильтра",
+  "setStatsHeroAllLabel": "Общее время просмотра",
+  "setStatsHeroPeriodLabel": "Время за {period}",
+  "@setStatsHeroPeriodLabel": {
+    "placeholders": {
+      "period": {
+        "type": "String"
+      }
+    }
+  },
+  "setStatsMetricPlays": "Просмотров",
+  "setStatsMetricPlaysVal": "{count}",
+  "@setStatsMetricPlaysVal": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "setStatsMetricCompletion": "Досмотр",
+  "setStatsMetricFavRatio": "Избранное",
+  "setStatsRankTitle": "Топ видео (нажмите для просмотра)",
+  "setStatsRankRewatched": "Чаще других",
+  "setStatsRankLongest": "Дольше всего",
+  "setStatsRankRecent": "Недавние",
+  "setStatsRankEmptyAll": "История пока пуста — посмотрите несколько видео",
+  "setStatsRankEmptyPeriod": "За {period} просмотров не было",
+  "@setStatsRankEmptyPeriod": {
+    "placeholders": {
+      "period": {
+        "type": "String"
+      }
+    }
+  },
+  "setStatsRankPlayerTitle": "Топ просмотров",
+  "setStatsLibraryTitle": "Состав и объём медиатеки",
+  "setStatsNetworkLibLabel": "Сеть (NAS)",
+  "setStatsStorageVal": "{count} видео · {size}",
+  "@setStatsStorageVal": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      },
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "setStatsCatRankTitle": "Любимые категории",
+  "setStatsCatRankSub": "По просмотрам, досмотру и избранному",
+  "setStatsCatRankEmpty": "Недостаточно данных о просмотрах и категориях",
+  "setStatsCatMatchPct": "{pct}% совпадение",
+  "@setStatsCatMatchPct": {
+    "placeholders": {
+      "pct": {
+        "type": "String"
+      }
+    }
+  },
+  "setStatsTagRankTitle": "Топ-8 тегов",
+  "setStatsTagRankEmpty": "Нет данных по тегам",
+  "setStatsTagCount": "#{tag} ({count})",
+  "@setStatsTagCount": {
+    "placeholders": {
+      "tag": {
+        "type": "String"
+      },
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "setStatsUngrouped": "Без папки",
+  "setStatsRowMeta": "Просм.: {plays} · Время: {watch} · Досмотр: {completion}% · {size}",
+  "@setStatsRowMeta": {
+    "placeholders": {
+      "plays": {
+        "type": "String"
+      },
+      "watch": {
+        "type": "String"
+      },
+      "completion": {
+        "type": "String"
+      },
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "setPinSaveFailedSnack": "Не удалось сохранить PIN — проверьте права хранилища",
+  "setPinSavedSnack": "PIN зашифрован и блокировка включена",
+  "setLlmTestingStatus": "Проверка доступности API…",
+  "setUpdateUpToDateSnack": "Установлена последняя версия ({version})",
+  "@setUpdateUpToDateSnack": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "setUpdateNetworkRetryFallback": "Ошибка сети, повторите позже",
+  "setLangSectionTop20": "Популярные языки (топ-20)",
+  "setLangSectionExtended": "Дополнительные языки",
+  "setGestureShortClassic": "Классика",
+  "setGestureShortDouyin": "Короткие",
+  "setStartupTabTitle": "Стартовый экран",
+  "setStartupTabSub": "При запуске открывать: {tab}",
+  "@setStartupTabSub": {
+    "placeholders": {
+      "tab": {
+        "type": "String"
+      }
+    }
+  },
+  "setFeedSourceAllSummary": "Все видео (локально + сеть)",
+  "setFeedSourceCustomEmpty": "Свой выбор (пусто)",
+  "setFeedSourceCustomFolders": "Свой выбор ({sources} ист. · {folders} папок)",
+  "@setFeedSourceCustomFolders": {
+    "placeholders": {
+      "sources": {
+        "type": "String"
+      },
+      "folders": {
+        "type": "String"
+      }
+    }
+  },
+  "setFeedSourceCustomCount": "Свой выбор (источников: {sources})",
+  "@setFeedSourceCustomCount": {
+    "placeholders": {
+      "sources": {
+        "type": "String"
+      }
+    }
+  },
+  "setFeedSourceCustomNames": "Свой выбор: {names}",
+  "@setFeedSourceCustomNames": {
+    "placeholders": {
+      "names": {
+        "type": "String"
+      }
+    }
+  },
+  "setFeedSourceCustomNamesMore": "Свой выбор: {names} и ещё {count}",
+  "@setFeedSourceCustomNamesMore": {
+    "placeholders": {
+      "names": {
+        "type": "String"
+      },
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "setAiHelpTitle": "Протоколы и модели",
+  "setAiHelpS1Title": "1. Протокол API",
+  "setAiHelpS1Body": "Совместим с OpenAI Chat Completions:\n• Проверка: GET <Base URL>/models\n• Теги/поиск/рекомендации: POST <Base URL>/chat/completions\n• Авторизация: Authorization: Bearer <API Key> (локально можно пусто)",
+  "setAiHelpS2Title": "2. Требования к модели",
+  "setAiHelpS2Body": "Для распознавания кадров передаётся image_url (data:image/jpeg;base64,...), поэтому нужна мультимодальная модель (Vision). Текстовые модели работают только для поиска и рекомендаций.",
+  "setAiHelpS3Title": "3. Примеры Base URL",
+  "setAiHelpS3Body": "• Ollama (локально/LAN): http://192.168.1.100:11434/v1\n  Модели: qwen2.5-vl:7b, gemma3\n• LM Studio: http://192.168.1.100:1234/v1\n• Google AI Studio (совместим с Gemini):\n  https://generativelanguage.googleapis.com/v1beta/openai\n• Другие сервисы (vLLM, OpenAI, OpenRouter, SiliconFlow, Qwen): укажите Base URL с /v1, API Key и имя Vision-модели.",
+  "setAiHelpS4Title": "4. Приватность",
+  "setAiHelpS4Body": "Кадры и метаданные отправляются на ваш API только при ручном запуске функций ИИ. При локальном адресе данные не покидают сеть.",
+  "setThemeLockedFeatureName": "Тема «{name}»",
+  "@setThemeLockedFeatureName": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "setThemeLockedProDesc": "В бесплатной версии доступны 3 темы (iOS Тёмная / iOS Светлая / Сияние). Остальные 7 тем входят в Pro.",
+  "setSectionAdvanced": "Дополнительно",
+  "setAutoPlayEnterFeedTitle": "Автозапуск в ленте",
+  "setAutoPlayEnterFeedSub": "Если выключено, лента остаётся на паузе при входе — без внезапного звука",
+  "setFeedSourceTitle": "Источники ленты",
+  "setGestureEntrySub": "Верт.: {portrait} · Полный: {landscape}",
+  "@setGestureEntrySub": {
+    "placeholders": {
+      "portrait": {
+        "type": "String"
+      },
+      "landscape": {
+        "type": "String"
+      }
+    }
+  },
+  "setPlaybackImmersivePrefix": "Иммерсив · ",
+  "setPlaybackClearPrefix": "Скрытие {label}",
+  "@setPlaybackClearPrefix": {
+    "placeholders": {
+      "label": {
+        "type": "String"
+      }
+    }
+  },
+  "setPlaybackResumeMinShort": "Позиция ≥{min} мин",
+  "@setPlaybackResumeMinShort": {
+    "placeholders": {
+      "min": {
+        "type": "String"
+      }
+    }
+  },
+  "setPlaybackResumeAnyShort": "Позиция всегда",
+  "setPlaybackResumeOffShort": "Позиция выкл.",
+  "setNetCacheEntrySub": "Занято {size} · {strategy} · {retention}",
+  "@setNetCacheEntrySub": {
+    "placeholders": {
+      "size": {
+        "type": "String"
+      },
+      "strategy": {
+        "type": "String"
+      },
+      "retention": {
+        "type": "String"
+      }
+    }
+  },
+  "setSectionNetworkSources": "Сетевые источники и скрипты",
+  "setNetFeedEntrySub": "Заголовки M3U/JSON и обновление каждые {hours} ч",
+  "@setNetFeedEntrySub": {
+    "placeholders": {
+      "hours": {
+        "type": "String"
+      }
+    }
+  },
+  "setSectionStats": "Статистика и вкусы",
+  "setStatsEntryTitle": "Отчёт о просмотрах",
+  "setStatsEntrySub": "Время просмотра, досмотр, любимые категории и теги",
+  "setStatsProFeatureName": "Отчёт о просмотрах и предпочтениях",
+  "setStatsProDesc": "Подробная статистика времени, рейтинги и анализ медиатеки доступны в Pro.",
+  "setAiHelpEntrySub": "Протокол OpenAI, требования к Vision и примеры Base URL",
+  "setAiModelLabel": "Модель",
+  "setAiApiKeyLabel": "API Key (необяз.)",
+  "setAiTmdbKeyLabel": "TMDB API Key (необяз. · приоритет постеров)",
+  "setAiTmdbKeyHint": "Пусто — сначала локальный .nfo, затем ИИ",
+  "setAiStrategyTitle": "Стратегия ИИ-тегов",
+  "setAiCategoryMgrTitle": "Категории и теги",
+  "setAiCategoryMgrSub": "Категорий: {cats} · ИИ-тегов: {tags}",
+  "@setAiCategoryMgrSub": {
+    "placeholders": {
+      "cats": {
+        "type": "String"
+      },
+      "tags": {
+        "type": "String"
+      }
+    }
+  },
+  "setSectionCommunityPro": "Сообщество и Pro",
+  "setProActivatedTileTitle": "AIxPlayer Pro · активно",
+  "setProActivateTileTitle": "Активировать AIxPlayer Pro",
+  "setProActivatedTileSub": "{tier} (№ {id})",
+  "@setProActivatedTileSub": {
+    "placeholders": {
+      "tier": {
+        "type": "String"
+      },
+      "id": {
+        "type": "String"
+      }
+    }
+  },
+  "setProActivateTileSub": "Введите офлайн-ключ (AIX-...) для разблокировки функций",
+  "setQqGroupTitle": "Официальная группа QQ AIxPlayer",
+  "setQqGroupSub": "Группа: {group} (отзывы и ключи Pro)",
+  "@setQqGroupSub": {
+    "placeholders": {
+      "group": {
+        "type": "String"
+      }
+    }
+  },
+  "setVersionLoading": "Чтение версии…",
+  "setLicenseProLabel": "Pro ({tier})",
+  "@setLicenseProLabel": {
+    "placeholders": {
+      "tier": {
+        "type": "String"
+      }
+    }
+  },
+  "setLicenseProDebug": "Pro (отладка)",
+  "setLicenseFree": "Бесплатная",
+  "setAppVersionTitle": "Версия приложения",
+  "setVersionCopiedSnack": "Информация о версии скопирована",
+  "setCheckUpdateTitle": "Проверить обновления",
+  "setCheckUpdateChecking": "Проверка последней версии…",
+  "setCheckUpdateIdle": "Фоновая проверка без ошибок; уведомления только вручную",
+  "setPinDialogTitle": "Задать PIN-код",
+  "setPinDialogLabel": "Введите PIN (4–6 цифр)",
+  "setPinDialogMinErr": "Введите PIN минимум из 4 цифр",
+  "libSizeFilterLabel": "Размер",
+  "libSizeUnlimited": "Любой",
+  "libSizeFilterTitle": "Фильтр по размеру",
+  "libSizeRangeInvalid": "Неверный диапазон",
+  "libSizeMatchedCount": "Найдено {matched} / {total}",
+  "@libSizeMatchedCount": {
+    "placeholders": {
+      "matched": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "libSizeQuickRanges": "Быстрые диапазоны",
+  "libSizeDragToAdjust": "Потяните для настройки",
+  "libSizeNoLimit": "Без ограничения",
+  "libSizeExactInputHint": "Точно (пусто — без лимита)",
+  "libSizeMin": "Мин.",
+  "libSizeMax": "Макс.",
+  "libSizeMinGreaterThanMax": "Минимум не может быть больше максимума",
+  "libSizeIncludeUnknown": "Включать файлы с неизвестным размером",
+  "libSizeIncludeUnknownSub": "Сохранять записи с нулевым размером при включённом фильтре",
+  "libSizeApplyMatched": "Применить ({matched})",
+  "@libSizeApplyMatched": {
+    "placeholders": {
+      "matched": {
+        "type": "String"
+      }
+    }
+  },
+  "libSizeApplyUnlimited": "Применить (любой)",
+  "libColdExportLine": "{path}  # {size} | просм.: {count}",
+  "@libColdExportLine": {
+    "placeholders": {
+      "path": {
+        "type": "String"
+      },
+      "size": {
+        "type": "String"
+      },
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libColdExportCopied": "Скопировано путей для H.265: {count}",
+  "@libColdExportCopied": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libColdConfirmMoveTitle": "Переместить в корзину?",
+  "libColdConfirmMoveBody": "Выбрано видео: {count} ({size}).\nИх можно восстановить из корзины. Продолжить?",
+  "@libColdConfirmMoveBody": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      },
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "libColdConfirmMoveBtn": "В корзину",
+  "libColdConfirmEmptyTitle": "Очистить корзину?",
+  "libColdConfirmEmptyBody": "Все видео в корзине будут удалены навсегда! Продолжить?",
+  "libColdEmptyConfirmBtn": "Удалить навсегда",
+  "libColdSelectedSummary": "Выбрано {selected} / {total} ({size})",
+  "@libColdSelectedSummary": {
+    "placeholders": {
+      "selected": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      },
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "libColdEmptyState": "Крупных невостребованных видео нет — диск в порядке!",
+  "libColdItemSub": "{size} · просм.: {count} · {path}",
+  "@libColdItemSub": {
+    "placeholders": {
+      "size": {
+        "type": "String"
+      },
+      "count": {
+        "type": "String"
+      },
+      "path": {
+        "type": "String"
+      }
+    }
+  },
+  "libDupNoneFound": "Дубликаты не найдены",
+  "libDupSummary": "Точных групп: {exact} (освободит {reclaim}) · похожих: {suspected}",
+  "@libDupSummary": {
+    "placeholders": {
+      "exact": {
+        "type": "String"
+      },
+      "reclaim": {
+        "type": "String"
+      },
+      "suspected": {
+        "type": "String"
+      }
+    }
+  },
+  "libDupSelectExtras": "Выбрать лишние копии",
+  "libDupEmptyState": "Отлично, дубликаты не обнаружены!",
+  "libDupExactBadge": "Точный дубль",
+  "libDupSuspectedBadge": "Похожее видео",
+  "libDupGroupMeta": "{reason} · {count} шт.",
+  "@libDupGroupMeta": {
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      },
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libDupRecommendedKeep": "Оставить",
+  "libDupItemSub": "{size} · просм.: {count} · {path}",
+  "@libDupItemSub": {
+    "placeholders": {
+      "size": {
+        "type": "String"
+      },
+      "count": {
+        "type": "String"
+      },
+      "path": {
+        "type": "String"
+      }
+    }
+  },
+  "libCleanupAssistantTitle": "Очистка диска",
+  "libColdEmptyTrashBtn": "Очистить корзину",
+  "libCleanupTabCold": "Крупные редкие ({count})",
+  "@libCleanupTabCold": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libCleanupTabDup": "Дубликаты ({count})",
+  "@libCleanupTabDup": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libColdExportBtn": "Экспорт списка",
+  "libCleanupMoveToTrashBtn": "В корзину ({count})",
+  "@libCleanupMoveToTrashBtn": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libFolderGoUp": "Вверх",
+  "libFolderSubInfoWithSubs": "Видео: {videos} · папок: {subs} · {size}",
+  "@libFolderSubInfoWithSubs": {
+    "placeholders": {
+      "videos": {
+        "type": "String"
+      },
+      "subs": {
+        "type": "String"
+      },
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "libFolderSubInfo": "Видео: {videos} · {size}",
+  "@libFolderSubInfo": {
+    "placeholders": {
+      "videos": {
+        "type": "String"
+      },
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "libFolderAppOnlyBadge": "Только здесь",
+  "libFolderActions": "Действия с папкой",
+  "libFolderOpen": "Открыть папку",
+  "libFolderPlayAll": "Смотреть все видео в папке",
+  "libFolderUnhideMenu": "Показать снова (вернуть в галерею)",
+  "libFolderHideMenu": "Скрыть (только в AIxPlayer)",
+  "libAiSearchEx1": "Недавно просмотренное избранное",
+  "libAiSearchEx2": "Фантастика или боевик длиннее 10 мин",
+  "libAiSearchEx3": "Лёгкая комедия с NAS",
+  "libAiSearchEx4": "Высокое качество с тегом море или путешествие",
+  "libAiSearchFailed": "Ошибка ИИ-поиска: {error}",
+  "@libAiSearchFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "libAiSearchAllIndexed": "Все видео в этом разделе проиндексированы",
+  "libAiSearchBackfillDone": "Проиндексировано видео: {count}",
+  "@libAiSearchBackfillDone": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libAiSearchBackfillInterrupted": "Индексация прервана: {error}",
+  "@libAiSearchBackfillInterrupted": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "libAiSearchTitle": "ИИ-поиск по смыслу",
+  "libAiSearchPlayAll": "Смотреть ({count})",
+  "@libAiSearchPlayAll": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libAiSearchHint": "Опишите видео своими словами…",
+  "libAiSearchSubmit": "Найти",
+  "libAiSearchScopeAll": "Вся медиатека",
+  "libAiSearchScopeLocal": "Локально",
+  "libAiSearchScopeNetwork": "Сеть (NAS)",
+  "libAiSearchTryLabel": "Примеры:",
+  "libAiSearchIntentLlm": "Семантика ИИ · найдено {count}",
+  "@libAiSearchIntentLlm": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libAiSearchIntentOffline": "Офлайн-разбор · найдено {count}",
+  "@libAiSearchIntentOffline": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libAiSearchBackfilling": "Тихая индексация ({done}/{total})…",
+  "@libAiSearchBackfilling": {
+    "placeholders": {
+      "done": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "libAiSearchUnindexedHint": "Без описания/тегов: {count} видео",
+  "@libAiSearchUnindexedHint": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libAiSearchBackfillBtn": "Индекс 10 шт.",
+  "libAiSearchEmpty": "Ничего не найдено — измените запрос или дополните индекс",
+  "libBadgeLocal": "Локально",
+  "libCachePromoteSuccess": "Сохранено в {dest} (навсегда)",
+  "@libCachePromoteSuccess": {
+    "placeholders": {
+      "dest": {
+        "type": "String"
+      }
+    }
+  },
+  "libCachePromoteFailed": "Ошибка переноса — файл кэша недоступен",
+  "libCacheTasksTitle": "Загрузки и кэш",
+  "libCacheClearFinished": "Убрать готовые",
+  "libCacheTabDownloadsActive": "Загрузки ({total}) · {active} акт.",
+  "@libCacheTabDownloadsActive": {
+    "placeholders": {
+      "total": {
+        "type": "String"
+      },
+      "active": {
+        "type": "String"
+      }
+    }
+  },
+  "libCacheTabDownloads": "Загрузки ({total})",
+  "@libCacheTabDownloads": {
+    "placeholders": {
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "libCacheTabCachesActive": "Кэш ({total}) · {active} акт.",
+  "@libCacheTabCachesActive": {
+    "placeholders": {
+      "total": {
+        "type": "String"
+      },
+      "active": {
+        "type": "String"
+      }
+    }
+  },
+  "libCacheTabCaches": "Кэш ({total})",
+  "@libCacheTabCaches": {
+    "placeholders": {
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "libCountAll": "Все ({count})",
+  "@libCountAll": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libCacheFilterActive": "Активные ({count})",
+  "@libCacheFilterActive": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libCacheFilterCompleted": "Готовые ({count})",
+  "@libCacheFilterCompleted": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libCacheEmptyDownloadsAll": "Постоянных загрузок нет\nФайлы в Movies/AIxPlayer не удаляются автоочисткой",
+  "libCacheEmptyDownloadsActive": "Нет активных загрузок",
+  "libCacheEmptyDownloadsCompleted": "Нет завершённых загрузок",
+  "libCacheEmptyCachesAll": "Временного кэша нет\nПросмотр сети или «Кэшировать» покажет прогресс здесь",
+  "libCacheEmptyCachesActive": "Нет активных кэш-задач",
+  "libCacheEmptyCachesCompleted": "Нет завершённых кэш-задач",
+  "libCacheStatusQueued": "В очереди…",
+  "libCacheStatusDownloadingUnknown": "Загружено {received}…",
+  "@libCacheStatusDownloadingUnknown": {
+    "placeholders": {
+      "received": {
+        "type": "String"
+      }
+    }
+  },
+  "libCacheStatusPaused": "Пауза · {received} / {total} · {pct}%",
+  "@libCacheStatusPaused": {
+    "placeholders": {
+      "received": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      },
+      "pct": {
+        "type": "String"
+      }
+    }
+  },
+  "libCacheStatusPausedUnknown": "Пауза · загружено {received}",
+  "@libCacheStatusPausedUnknown": {
+    "placeholders": {
+      "received": {
+        "type": "String"
+      }
+    }
+  },
+  "libCacheStatusCompleted": "Готово · {received}",
+  "@libCacheStatusCompleted": {
+    "placeholders": {
+      "received": {
+        "type": "String"
+      }
+    }
+  },
+  "libCacheStatusCancelled": "Отменено",
+  "libCacheStatusFailed": "Ошибка: {error}",
+  "@libCacheStatusFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "libCacheUnknownError": "Неизвестная ошибка",
+  "libCacheTooltipPause": "Пауза",
+  "libCacheTooltipResume": "Продолжить",
+  "libCacheTooltipCancel": "Отменить",
+  "libCacheTooltipDeleteTask": "Удалить задачу",
+  "libCacheTooltipPromote": "Сохранить навсегда",
+  "libCacheTooltipPlayDownload": "Смотреть загрузку",
+  "libCacheTooltipPlayCache": "Смотреть кэш",
+  "libTagBatchCreateCatsTitle": "Создать категории списком",
+  "libTagBatchCreateCatsSub": "Разделяйте переносом строки или запятой:",
+  "libTagBatchCreateCatsHint": "Напр.: Жанр, Стиль, Люди\nили по одной в строке",
+  "libTagCreateAction": "Создать",
+  "libTagBatchCreatedCatsSnack": "Добавлено категорий: {count}",
+  "@libTagBatchCreatedCatsSnack": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libTagBatchAddToCatTitle": "Добавить теги в «{category}»",
+  "@libTagBatchAddToCatTitle": {
+    "placeholders": {
+      "category": {
+        "type": "String"
+      }
+    }
+  },
+  "libTagBatchAddToCatSub": "Через запятую, # или с новой строки (существующие перенесутся сюда):",
+  "libTagBatchAddToCatHint": "Напр.: боевик, фантастика\nили #драма #4K",
+  "libTagBatchAddedToCatSnack": "Добавлено {count} тегов в «{category}»",
+  "@libTagBatchAddedToCatSnack": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      },
+      "category": {
+        "type": "String"
+      }
+    }
+  },
+  "libTagRenameCatTitle": "Переименовать категорию",
+  "libTagCatNameLabel": "Название категории",
+  "libTagPickColorTitle": "Цвет для «{category}»",
+  "@libTagPickColorTitle": {
+    "placeholders": {
+      "category": {
+        "type": "String"
+      }
+    }
+  },
+  "libTagApplyTplTitle": "Применить шаблон",
+  "libTagAiGenTplBtn": "ИИ-шаблон",
+  "libTagTplMergeTitle": "Объединить с текущими (реком.)",
+  "libTagTplMergeOnSub": "Сохранить существующие и добавить новые из шаблона",
+  "libTagTplMergeOffSub": "Заменить текущие категории выбранным шаблоном",
+  "libTagTplAppliedSnack": "Применён шаблон «{title}»",
+  "@libTagTplAppliedSnack": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "libTagTplApplyBtn": "Применить",
+  "libTagAiGenTplProName": "ИИ-генерация шаблона категорий",
+  "libTagAiGenTplProDesc": "Создание шаблона по вашей медиатеке доступно в Pro. Встроенные шаблоны бесплатны.",
+  "libTagAiGenTplDoneSnack": "ИИ добавил категорий: {count}",
+  "@libTagAiGenTplDoneSnack": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libTagNeedAtLeastOneCat": "Сначала создайте хотя бы одну категорию",
+  "libTagMoveSelectedTitle": "Переместить {count} тегов в",
+  "@libTagMoveSelectedTitle": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libTagCatExistingCount": "Тегов: {count}",
+  "@libTagCatExistingCount": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libTagMovedCountSnack": "Перемещено тегов: {count}",
+  "@libTagMovedCountSnack": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libTagNeedTwoToMerge": "Выберите минимум 2 тега для объединения",
+  "libTagMergedSnack": "Объединено {count} тегов в #{target}",
+  "@libTagMergedSnack": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      },
+      "target": {
+        "type": "String"
+      }
+    }
+  },
+  "libTagBatchDeleteTitle": "Удалить выбранные теги?",
+  "libTagBatchDeleteBody": "Будет убрано {count} тегов из категорий и видео (файлы не удаляются). Продолжить?",
+  "@libTagBatchDeleteBody": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libTagRemoveBtn": "Убрать",
+  "libTagBatchDeletedSnack": "Удалено тегов: {count}",
+  "@libTagBatchDeletedSnack": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libTagUngrouped": "Без группы",
+  "libTagSingleActionSub": "Категория: {category} · видео: {count}",
+  "@libTagSingleActionSub": {
+    "placeholders": {
+      "category": {
+        "type": "String"
+      },
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libTagMoveToOtherCat": "В другую категорию",
+  "libTagRenameSyncAll": "Переименовать везде",
+  "libTagRemoveFromCatKeepUngrouped": "Убрать из категории (оставить без группы)",
+  "libTagDeleteFromAllVideos": "Удалить со всех видео",
+  "libTagRenameTitle": "Переименовать тег",
+  "libTagNewNameLabel": "Новое имя тега",
+  "libTagRenamedSnack": "#{oldTag} переименован в #{newTag}",
+  "@libTagRenamedSnack": {
+    "placeholders": {
+      "oldTag": {
+        "type": "String"
+      },
+      "newTag": {
+        "type": "String"
+      }
+    }
+  },
+  "libTagUngroupedSnack": "#{tag} убран из категории",
+  "@libTagUngroupedSnack": {
+    "placeholders": {
+      "tag": {
+        "type": "String"
+      }
+    }
+  },
+  "libTagDeletedSnack": "#{tag} удалён со всех видео",
+  "@libTagDeletedSnack": {
+    "placeholders": {
+      "tag": {
+        "type": "String"
+      }
+    }
+  },
+  "libTagAiPolicyTitle": "Стратегия ИИ-тегов",
+  "libTagAiBuildTplShort": "ИИ-шаблон",
+  "libTagCatGroupHeader": "Категории ({count})",
+  "@libTagCatGroupHeader": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libTagTemplatesBtn": "Шаблоны",
+  "libTagBatchCreateShort": "Списком",
+  "libTagCatCardCollapse": "Тегов: {count} · свернуть",
+  "@libTagCatCardCollapse": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libTagCatCardExpand": "Тегов: {count} · раскрыть",
+  "@libTagCatCardExpand": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libTagCatDeletedSnack": "Удалена категория «{category}»",
+  "@libTagCatDeletedSnack": {
+    "placeholders": {
+      "category": {
+        "type": "String"
+      }
+    }
+  },
+  "libTagBatchAddTagsMenu": "Добавить теги списком",
+  "libTagDeleteCatMenu": "Удалить категорию",
+  "libTagCatEmptyHint": "Тегов пока нет — добавьте их кнопкой ниже",
+  "libTagBatchAddShort": "Добавить теги",
+  "libTagSearchHint": "Поиск тегов…",
+  "libTagFilterUngrouped": "Без группы ({count})",
+  "@libTagFilterUngrouped": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libTagFilterUnused": "Пустые ({count})",
+  "@libTagFilterUnused": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libTagSelectAllVisible": "Выбрать все",
+  "libTagEmptyFilter": "По фильтру тегов нет",
+  "libTagPoolItemSub": "{category} · видео: {count}",
+  "@libTagPoolItemSub": {
+    "placeholders": {
+      "category": {
+        "type": "String"
+      },
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libTagSelectedCount": "Выбрано: {count}",
+  "@libTagSelectedCount": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libTagManagerTitle": "Категории и теги",
+  "libTagMultiSelectTooltip": "Массовый выбор",
+  "libTagPoolTab": "Теги ({count})",
+  "@libTagPoolTab": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libTagMoveCatBtn": "Переместить",
+  "libTagMergeBtn": "Объединить",
+  "libTagCleanupBtn": "Удалить",
+  "libTagParsedCount": "Найдено: {count}",
+  "@libTagParsedCount": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libTagMergeDialogTitle": "Объединить теги ({count})",
+  "@libTagMergeDialogTitle": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libTagMergeDialogSub": "Выбранные теги станут одним общим тегом на всех видео:",
+  "libTagMergeTargetLabel": "Итоговое имя тега",
+  "libTagMergeConfirmBtn": "Объединить",
+  "libTagAiTplEmptyErr": "ИИ не вернул корректную структуру — уточните запрос",
+  "libTagAiTplGenFailed": "Ошибка генерации: {error}",
+  "@libTagAiTplGenFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "libTagAiTplDialogTitle": "ИИ-схема категорий",
+  "libTagAiTplDialogSub": "Опишите тип вашей медиатеки (можно пусто — ИИ изучит названия и теги):",
+  "libTagAiTplDialogHint": "Напр.: аниме, кемпинг-влоги, научная фантастика…",
+  "libTagAiTplGenerating": "Генерация…",
+  "libTagAiTplGenAndMerge": "Создать и добавить",
+  "libSrcPasswordSavedKeep": "Пароль (сохранён, пусто — оставить)",
+  "libSrcPasswordKeepOrig": "Пароль (пусто — оставить прежний)",
+  "libSrcPasswordKeep": "Пароль (пусто — оставить)",
+  "libSrcPasswordOptional": "Пароль (необяз.)",
+  "libSrcNeedHost": "Укажите хост или IP-адрес",
+  "libSrcFetchingShares": "Получение списка общих папок…",
+  "libSrcNoSharesFound": "Подключено, но общих папок не найдено — введите вручную",
+  "libSrcSharesFound": "Найдено общих папок: {count}",
+  "@libSrcSharesFound": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libSrcHostMultiSharesName": "{host} (папок: {count})",
+  "@libSrcHostMultiSharesName": {
+    "placeholders": {
+      "host": {
+        "type": "String"
+      },
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libSrcSelectedOneShare": "Выбрана папка: {share}",
+  "@libSrcSelectedOneShare": {
+    "placeholders": {
+      "share": {
+        "type": "String"
+      }
+    }
+  },
+  "libSrcSelectedMultiShares": "Выбрано папок ({count}): {shares}",
+  "@libSrcSelectedMultiShares": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      },
+      "shares": {
+        "type": "String"
+      }
+    }
+  },
+  "libSrcFetchSharesFailed": "Не удалось получить папки: {error}",
+  "@libSrcFetchSharesFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "libSrcFetchingExports": "Получение списка экспортов NFS…",
+  "libSrcNoExportsFound": "Подключено, но экспортов не найдено — введите путь (напр. /volume1/video)",
+  "libSrcExportsFound": "Найдено экспортов: {count}",
+  "@libSrcExportsFound": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libSrcPickNfsExportTitle": "Экспорт NFS ({host})",
+  "@libSrcPickNfsExportTitle": {
+    "placeholders": {
+      "host": {
+        "type": "String"
+      }
+    }
+  },
+  "libSrcSelectedExport": "Выбран экспорт: {exportPath}",
+  "@libSrcSelectedExport": {
+    "placeholders": {
+      "exportPath": {
+        "type": "String"
+      }
+    }
+  },
+  "libSrcFetchExportsFailed": "Не удалось получить экспорты: {error}",
+  "@libSrcFetchExportsFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "libSrcNeedHostAndExport": "Укажите хост и путь экспорта",
+  "libSrcNeedExportPath": "Укажите или выберите путь экспорта",
+  "libSrcTestingNfs": "Проверка NFS…",
+  "libSrcTestNfsOk": "Подключено: экспорт NFS доступен",
+  "libSrcTestFailed": "Ошибка подключения: {error}",
+  "@libSrcTestFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "libSrcNeedWebDavUrl": "Укажите адрес WebDAV",
+  "libSrcTestingWebDav": "Проверка WebDAV…",
+  "libSrcDefaultWebDavName": "Диск WebDAV",
+  "libSrcTestWebDavOk": "Подключено: каталог WebDAV доступен",
+  "libSrcCloudGuideTitle": "Подключение 115 / Quark / Aliyun Drive",
+  "libSrcCloudGuideStep1": "1. Запустите OpenList (AList) или CloudDrive2 на ПК, NAS или роутере и войдите в облачный диск.",
+  "libSrcCloudGuideStep2": "2. Включите WebDAV (в OpenList рекомендуется «302 Redirect» для прямой потоковой передачи).",
+  "libSrcCloudGuideStep3": "3. Укажите здесь http://IP:порт/dav и логин/пароль WebDAV, проверьте соединение и сохраните.",
+  "libSrcCloudGuideNote": "Примечание: официальный API 115 приостановлен — WebDAV сейчас самый стабильный вариант.",
+  "libSrcNeedHostAndShare": "Укажите хост и выберите общую папку",
+  "libSrcTestingConn": "Проверка подключения…",
+  "libSrcTestSmbOk": "Подключено: общая папка доступна",
+  "libSrcWebDemoDir": "Демо-папка Web",
+  "libSrcPickLocalDirTitle": "Выбрать локальную папку",
+  "libSrcDefaultLocalFolder": "Локальная папка",
+  "libSrcDefaultLocalDirName": "Локальный каталог",
+  "libSrcDefaultFeedName": "Сетевая подписка",
+  "libSrcNeedNfsExport": "Укажите или выберите экспорт NFS",
+  "libSrcNeedSmbShare": "Укажите или выберите общую папку",
+  "libSrcEditLocalTitle": "Изменить локальную папку",
+  "libSrcEditNetworkTitle": "Изменить сетевой источник",
+  "libAddLocalDir": "Добавить папку",
+  "libAddNetworkResource": "Добавить сеть",
+  "libSrcAddTitle": "Добавить источник",
+  "libSrcLocalFolderSeg": "Локальная папка",
+  "libSrcProtocolLabel": "Протокол",
+  "libSrcProtoWebDav": "WebDAV (вкл. облака)",
+  "libSrcProtoFeed": "Подписка M3U / JSON",
+  "libSrcDisplayNameLabel": "Название (необяз.)",
+  "libSrcWebDavUrlLabel": "Адрес WebDAV",
+  "libSrcUserOptionalLabel": "Логин (необяз.)",
+  "libSrcCloudHintTitle": "Смотреть 115 / Quark / Aliyun / Baidu?",
+  "libSrcCloudGuideBtn": "Инструкция",
+  "libSrcCloudHintSub": "Смонтируйте через OpenList / AList / CloudDrive2 как WebDAV (с поддержкой 302).",
+  "libSrcOpenListName": "Диск OpenList",
+  "libSrcCloudDrive2Name": "Диск CloudDrive2",
+  "libSrcHostRequiredLabel": "Хост / IP *",
+  "libSrcPortLabel": "Порт",
+  "libSrcExportPathRequiredLabel": "Путь экспорта *",
+  "libSrcNfsExportHelper": "На NAS включите insecure; для удаления нужны права rw",
+  "libSrcBrowseBtn": "Обзор",
+  "libSrcSubdirOptionalLabel": "Подпапка (необяз.)",
+  "libSrcFeedUrlLabel": "URL подписки",
+  "libSrcFeedFormatLabel": "Формат",
+  "libSrcFeedFormatAuto": "Авто (M3U/JSON)",
+  "libSrcFeedFormatM3u": "Список M3U / M3U8",
+  "libSrcFeedFormatJson": "JSON / AppleCMS",
+  "libSrcRefererOptionalLabel": "Referer (необяз.)",
+  "libSrcAllLocalVideosChip": "Все видео устройства",
+  "libSrcLocalLibraryShort": "Локальная библиотека",
+  "libSrcDirPathLabel": "Путь к папке",
+  "libSrcPickBtn": "Выбрать",
+  "libSrcSmbUserLabel": "Логин (пусто — анонимно)",
+  "libSrcShareRequiredLabel": "Общая папка *",
+  "libSrcShareHint": "movies или «Обзор»",
+  "libSrcShareHelper": "Через «Обзор» можно выбрать несколько папок (без /)",
+  "libSrcMultiShareRootHelper": "При выборе нескольких папок сканируются их корни",
+  "libSrcDomainOptionalLabel": "Домен / группа (необяз.)",
+  "libSrcTestConnBtn": "Проверить",
+  "libSrcSaveAndScanBtn": "Сохранить и сканировать",
+  "libSrcPickSmbSharesTitle": "Общие папки ({host})",
+  "@libSrcPickSmbSharesTitle": {
+    "placeholders": {
+      "host": {
+        "type": "String"
+      }
+    }
+  },
+  "libSrcSelectedSharesCount": "Выбрано {selected} / {total}",
+  "@libSrcSelectedSharesCount": {
+    "placeholders": {
+      "selected": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "libSrcConfirmCountBtn": "ОК ({count})",
+  "@libSrcConfirmCountBtn": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libWebDemoLibrary": "Демо-медиатека Web",
+  "libOfflineSourcesSuffix": " (офлайн источников: {count})",
+  "@libOfflineSourcesSuffix": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libBatchEnrichDone": "Обработано видео (ИИ): {count}",
+  "@libBatchEnrichDone": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libBatchEnrichFailed": "Ошибка анализа: {error}",
+  "@libBatchEnrichFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "libBatchCacheDone": "Закэшировано видео: {count}",
+  "@libBatchCacheDone": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libBatchCacheFailed": "Ошибка кэширования: {error}",
+  "@libBatchCacheFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "libBatchClearCacheDone": "Очищено кэш-файлов: {count}",
+  "@libBatchClearCacheDone": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libBatchRestoreInterestedDone": "Восстановлено видео: {count}",
+  "@libBatchRestoreInterestedDone": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libBatchRestoreTrashDone": "Восстановлено из корзины: {count}",
+  "@libBatchRestoreTrashDone": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libBatchRestoreTrashPartial": "Восстановлено {restored}, не удалось: {failed} — проверьте папку",
+  "@libBatchRestoreTrashPartial": {
+    "placeholders": {
+      "restored": {
+        "type": "String"
+      },
+      "failed": {
+        "type": "String"
+      }
+    }
+  },
+  "libRestoreCancelled": "Восстановление отменено",
+  "libRestoreFailed": "Ошибка восстановления: {error}",
+  "@libRestoreFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "libBatchDeletePermTitle": "Удалить навсегда?",
+  "libBatchDeletePermBody": "Удалить выбранные видео ({count} шт., {size}) безвозвратно?",
+  "@libBatchDeletePermBody": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      },
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "libPermDeleteBtn": "Удалить навсегда",
+  "libBatchDeletedPermSnack": "Удалено навсегда: {count}",
+  "@libBatchDeletedPermSnack": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libBatchMovedTrashSnack": "В корзине: {count}",
+  "@libBatchMovedTrashSnack": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libCleanupCancelled": "Очистка отменена",
+  "libDeleteSourceTitle": "Удалить источник",
+  "libDeleteSourceBody": "Удалить «{name}» из медиатеки?\nИндекс удалится, но исходные файлы на устройстве или NAS останутся.",
+  "@libDeleteSourceBody": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "libSourceRemovedSnack": "Источник «{name}» удалён",
+  "@libSourceRemovedSnack": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "libSourceEditConfig": "Настроить",
+  "libSourceRescan": "Пересканировать",
+  "libSourceSpeedTest": "Тест скорости",
+  "libScanCancelledNote": " (остановлено, найденное сохранено)",
+  "libScanLimitNote": " (достигнут лимит, укажите подпапку)",
+  "libScanSkippedNote": ", пропущено папок: {count}",
+  "@libScanSkippedNote": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libScanRemovedNote": ", удалено записей: {count}",
+  "@libScanRemovedNote": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libScanDoneRemote": "Готово: в «{name}» найдено {count}{removed}{skipped}{limit}{cancelled}",
+  "@libScanDoneRemote": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "count": {
+        "type": "String"
+      },
+      "removed": {
+        "type": "String"
+      },
+      "skipped": {
+        "type": "String"
+      },
+      "limit": {
+        "type": "String"
+      },
+      "cancelled": {
+        "type": "String"
+      }
+    }
+  },
+  "libScanDoneLocalRemoved": "Готово: в «{name}» найдено {count}, очищено {removed}",
+  "@libScanDoneLocalRemoved": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "count": {
+        "type": "String"
+      },
+      "removed": {
+        "type": "String"
+      }
+    }
+  },
+  "libScanDoneLocal": "Готово: в «{name}» найдено {count}",
+  "@libScanDoneLocal": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libScanFailed": "Ошибка сканирования: {error}",
+  "@libScanFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "libAllFilesAccessTitle": "Доступ ко всем файлам",
+  "libAllFilesAccessBody": "Для первого скрытия папки требуется один раз разрешить доступ ко всем файлам.",
+  "libAllFilesAccessGrantBtn": "Открыть настройки",
+  "libAllFilesAccessDeniedSnack": "Нет доступа ко всем файлам — скрытие отменено",
+  "libMigrateLegacyTitle": "Перенести старые приватные видео?",
+  "libMigrateLegacyBody": "После переноса они появятся в медиатеке и ленте под защитой общей блокировки приложения.",
+  "libMigrateLegacyDone": "Перенесено видео: {count}",
+  "@libMigrateLegacyDone": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libMigrateLegacyFailed": "Ошибка переноса: {error}",
+  "@libMigrateLegacyFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "libContinueBtn": "Продолжить",
+  "libLockHideShort": "Скрыть",
+  "libIosMoveProDesc": "Перенос видео из «Фото» в приватный каталог приложения.",
+  "libIosFilesAppName": "«Файлы»",
+  "libIosRestoreTitle": "Восстановить {count} видео в {dest}?",
+  "@libIosRestoreTitle": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      },
+      "dest": {
+        "type": "String"
+      }
+    }
+  },
+  "libIosLockTitle": "Скрыть {count} видео?",
+  "@libIosLockTitle": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libIosRestoreFilesBody": "После восстановления видео появятся в {dest}.",
+  "@libIosRestoreFilesBody": {
+    "placeholders": {
+      "dest": {
+        "type": "String"
+      }
+    }
+  },
+  "libIosRestorePhotosBody": "Видео появятся в {dest} как новые элементы.",
+  "@libIosRestorePhotosBody": {
+    "placeholders": {
+      "dest": {
+        "type": "String"
+      }
+    }
+  },
+  "libIosLockBody": "Будет импортировано ~{size}, затем система запросит удаление оригиналов (затронет iCloud). Удаление AIxPlayer удалит приватные видео — сделайте копию.",
+  "@libIosLockBody": {
+    "placeholders": {
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "libIosRestoredSnack": "Восстановлено в {dest}",
+  "@libIosRestoredSnack": {
+    "placeholders": {
+      "dest": {
+        "type": "String"
+      }
+    }
+  },
+  "libIosMovedPrivateSnack": "Перенесено в приватный раздел AIxPlayer",
+  "libIosMoveFailedSnack": "Не завершено, обновите медиатеку: {error}",
+  "@libIosMoveFailedSnack": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "libIosLockFolderTitle": "Скрыть всю папку?",
+  "libIosLockFolderBody": "Все файлы будут перенесены из «Файлов» в AIxPlayer и удалятся вместе с приложением. Сделайте копию.",
+  "libToggleFolderVisFailed": "Не удалось изменить видимость папки",
+  "libFolderHiddenSnack": "Папка «{name}» скрыта (только AIxPlayer)",
+  "@libFolderHiddenSnack": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "libFolderUnhiddenSnack": "Папка «{name}» снова видна в галерее",
+  "@libFolderUnhiddenSnack": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "libLocalRefreshedNew": "Обновлено: новых видео {count}",
+  "@libLocalRefreshedNew": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libLocalRefreshedUpToDate": "Медиатека актуальна (всего {count})",
+  "@libLocalRefreshedUpToDate": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libNetRefreshFailed": "Не удалось обновить сеть — проверьте соединение",
+  "libNetRefreshFailNote": ", ошибок: {count}",
+  "@libNetRefreshFailNote": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libNetRefreshed": "Сеть обновлена (всего {count}{removed}{failed})",
+  "@libNetRefreshed": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      },
+      "removed": {
+        "type": "String"
+      },
+      "failed": {
+        "type": "String"
+      }
+    }
+  },
+  "libCleanupProName": "Поиск дубликатов и очистка диска",
+  "libCleanupProDesc": "Поиск дубликатов и редких крупных файлов доступен в Pro. Обычное удаление и корзина бесплатны.",
+  "libCleanupFailed": "Ошибка очистки: {error}",
+  "@libCleanupFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "libIosUnknownLocalSource": "Не удалось определить локальный источник",
+  "libIosDeletedCount": "Удалено видео: {count}",
+  "@libIosDeletedCount": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libIosDeletedPartial": "Удалено {count}, не удалось: {failed} (записи сохранены)",
+  "@libIosDeletedPartial": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      },
+      "failed": {
+        "type": "String"
+      }
+    }
+  },
+  "libLocalTrashEmpty": "Локальная корзина пуста",
+  "libEmptyLocalTrashTitle": "Очистить локальную корзину?",
+  "libEmptyLocalTrashPhotosBody": "Будут удалены все видео в корзине ({count} шт., {size}). Файлы в приложении не восстанавливаются. Отмена системного окна остановит очистку.",
+  "@libEmptyLocalTrashPhotosBody": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      },
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "libEmptyLocalTrashBody": "Будут удалены все видео в корзине ({count} шт., {size}). Файлы в приложении не восстанавливаются.",
+  "@libEmptyLocalTrashBody": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      },
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "libConfirmEmptyBtn": "Очистить",
+  "libEmptyTrashCancelled": "Очистка отменена, видео сохранены",
+  "libEmptyTrashFailed": "Ошибка очистки: {error}",
+  "@libEmptyTrashFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "libEmptiedSwipeTrash": "Корзина .swipe_trash очищена ({count})",
+  "@libEmptiedSwipeTrash": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libRestoredItemSnack": "Восстановлено: {title}",
+  "@libRestoredItemSnack": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "libAiSearchProName": "ИИ-поиск по смыслу",
+  "libAiSearchProDesc": "Кросс-библиотечный ИИ-поиск доступен в Pro. Обычный поиск и теги бесплатны.",
+  "libViewSwitchedSnack": "Вид: {mode}",
+  "@libViewSwitchedSnack": {
+    "placeholders": {
+      "mode": {
+        "type": "String"
+      }
+    }
+  },
+  "libPickBrowseModeTitle": "Выбор вида медиатеки",
+  "libSortNewestShort": "Новые",
+  "libSortOldestShort": "Старые",
+  "libSortNameAscShort": "Имя А–Я",
+  "libSortNameDescShort": "Имя Я–А",
+  "libSortSizeDescShort": "Крупнее",
+  "libSortSizeAscShort": "Мельче",
+  "libSortDurationDescShort": "Длиннее",
+  "libSortDurationAscShort": "Короче",
+  "libSortLastPlayed": "Недавние",
+  "libSortPlayCountDescShort": "Популярные",
+  "libSortPlayCountAscShort": "Редкие",
+  "libSortColdLargeShort": "Крупные редкие",
+  "libEmptyTrashIos": "Корзина пуста",
+  "libEmptyTrashSwipe": "Корзина (.swipe_trash) пуста",
+  "libEmptyUnwatched": "Нет непросмотренных видео",
+  "libEmptyDisliked": "Нет неинтересных видео",
+  "libEmptyCached": "Нет кэшированных сетевых видео",
+  "libEmptySizeFilter": "Нет видео в диапазоне ({range})",
+  "@libEmptySizeFilter": {
+    "placeholders": {
+      "range": {
+        "type": "String"
+      }
+    }
+  },
+  "libEmptyTagFilter": "Нет видео по выбранным тегам",
+  "libEmptyNetwork": "Нет сетевых видео — добавьте SMB / NFS / WebDAV",
+  "libEmptyLocal": "Нет локальных видео — отсканируйте или добавьте папку",
+  "libTagFilterSheetTitle": "Фильтр по категориям и тегам",
+  "libManageCatsBtn": "Категории",
+  "libSearchCatOrTagHint": "Поиск категории или тега…",
+  "libCatGroupSelected": "Группа выбрана",
+  "libFilterWholeCat": "Вся группа",
+  "libCatTagFilterChip": "Теги",
+  "libCatTagFilterChipCount": "Теги ({count})",
+  "@libCatTagFilterChipCount": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libSortNewestOpt": "Сначала новые",
+  "libSortOldestOpt": "Сначала старые",
+  "libSortSizeDescOpt": "По размеру (убыв.)",
+  "libSortSizeAscOpt": "По размеру (возр.)",
+  "libSortNameAscOpt": "По имени A–Z",
+  "libSortNameDescOpt": "По имени Z–A",
+  "libSortDurationDescOpt": "По длительности (убыв.)",
+  "libSortDurationAscOpt": "По длительности (возр.)",
+  "libSortPlayCountDescOpt": "Сначала популярные",
+  "libSortPlayCountAscOpt": "Сначала редкие",
+  "libSortColdLargeOpt": "Сначала крупные редкие",
+  "libCloseSortMenu": "Закрыть сортировку",
+  "libOfflineBannerSummaryMulti": "{first} (офлайн источников: {count})",
+  "@libOfflineBannerSummaryMulti": {
+    "placeholders": {
+      "first": {
+        "type": "String"
+      },
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libOfflineBannerBody": "{summary}\nПоказаны кэшированные записи; кэш доступен для просмотра.",
+  "@libOfflineBannerBody": {
+    "placeholders": {
+      "summary": {
+        "type": "String"
+      }
+    }
+  },
+  "libCheckingSourcesBtn": "Проверка…",
+  "libSortModeTooltip": "Сортировка",
+  "libClearFiltersBtn": "Сбросить фильтры",
+  "libRestoreToPhotosBtn": "В «Фото»",
+  "libRestoreBtn": "Восстановить",
+  "libBatchClearCacheBtn": "Убрать кэш",
+  "libBatchCacheSelectedBtn": "Кэшировать",
+  "libBatchAiEnrichBtn": "ИИ-теги",
+  "libIosMovingBanner": "Перенос и проверка видео — не закрывайте приложение",
+  "libBrowseModeTooltip": "{mode} (тап — сменить · удержание — выбрать)",
+  "@libBrowseModeTooltip": {
+    "placeholders": {
+      "mode": {
+        "type": "String"
+      }
+    }
+  },
+  "libSearchVideosHint": "Поиск видео…",
+  "libClearSearchTooltip": "Очистить поиск",
+  "libMoreActionsTooltip": "Ещё",
+  "libScanAllLocalDone": "Сканирование завершено: найдено {count}",
+  "@libScanAllLocalDone": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libMigrateLegacyMenu": "Перенести старые приватные",
+  "libScanAllLocalMenu": "Сканировать всё устройство",
+  "libCacheTasksMenu": "Загрузки и кэш",
+  "libManageSourceTooltip": "Источники",
+  "libFilterUnwatched": "Не просмотрено",
+  "libFilterCached": "В кэше",
+  "libEmptyLocalTrashTooltip": "Очистить локальную корзину",
+  "libScanProgressWebDav": "WebDAV: папок {dirs} · видео {videos} · потоков {concurrency}",
+  "@libScanProgressWebDav": {
+    "placeholders": {
+      "dirs": {
+        "type": "String"
+      },
+      "videos": {
+        "type": "String"
+      },
+      "concurrency": {
+        "type": "String"
+      }
+    }
+  },
+  "libScanProgressOther": "{protocol}: папок {dirs} · видео {videos}{skipped}",
+  "@libScanProgressOther": {
+    "placeholders": {
+      "protocol": {
+        "type": "String"
+      },
+      "dirs": {
+        "type": "String"
+      },
+      "videos": {
+        "type": "String"
+      },
+      "skipped": {
+        "type": "String"
+      }
+    }
+  },
+  "libScanProgressSkippedSuffix": " · пропущено {count}",
+  "@libScanProgressSkippedSuffix": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libStopBtn": "Стоп",
+  "libAddNetworkSourceBtn": "Добавить сеть",
+  "libCurrentFolderEmpty": "В этой папке нет видео",
+  "libBackToRootBtn": "В корень",
+  "libFolderLockProName": "Скрытие папок",
+  "libFolderLockProDesc": "Скрытые папки видны только в AIxPlayer и не попадают в галерею. Доступно в Pro.",
+  "libSpeedTestTitle": "Тест скорости · {name}",
+  "@libSpeedTestTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "libSpeedTestRunning": "Измерение задержки и скорости чтения…",
+  "libSpeedTestLatency": "Задержка: {ms} ms",
+  "@libSpeedTestLatency": {
+    "placeholders": {
+      "ms": {
+        "type": "String"
+      }
+    }
+  },
+  "libSpeedTestReadSpeed": "Скорость: {mbps} MB/s ({bits} Mbps)",
+  "@libSpeedTestReadSpeed": {
+    "placeholders": {
+      "mbps": {
+        "type": "String"
+      },
+      "bits": {
+        "type": "String"
+      }
+    }
+  },
+  "libSpeedTestSample": "Тест: {mb} MB / {sec} с",
+  "@libSpeedTestSample": {
+    "placeholders": {
+      "mb": {
+        "type": "String"
+      },
+      "sec": {
+        "type": "String"
+      }
+    }
+  },
+  "libSpeedTestNoVideos": "Нет видео для теста пропускной способности",
+  "libSpeedTestNoSample": "Не удалось измерить скорость чтения",
+  "libSpeedTestQuality": "Оценка: {quality}",
+  "@libSpeedTestQuality": {
+    "placeholders": {
+      "quality": {
+        "type": "String"
+      }
+    }
+  },
+  "libSpeedTestFailed": "Ошибка теста",
+  "libSpeedTestRetestBtn": "Повторить",
+  "libCardViewsBadge": "👁 {count}",
+  "@libCardViewsBadge": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libListPlaysCount": "Просм.: {count}",
+  "@libListPlaysCount": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  }
+}

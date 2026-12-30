@@ -2,8 +2,10 @@ import 'dart:async';
 import 'dart:io';
 import 'dart:math';
 
+import 'package:flutter/foundation.dart' show debugPrint, visibleForTesting;
 import 'package:path/path.dart' as p;
 
+import '../../cache/network_cache_policy.dart';
 import 'random_access_byte_source.dart';
 
 /// Resolver callback that returns a [RandomAccessByteSource] for a registered
@@ -20,38 +22,170 @@ typedef ByteSourceResolver = Future<RandomAccessByteSource?> Function(
 /// Protected by a random per-session [sessionToken] query parameter so other
 /// apps on the device cannot enumerate or fetch private streams.
 class SmbStreamProxy {
-  SmbStreamProxy({required this.resolver});
+  SmbStreamProxy({
+    required this.resolver,
+    this.useExternalUpstreamMeter = false,
+  });
 
   final ByteSourceResolver resolver;
 
+  /// When `true`, speed reporting is driven solely by [recordUpstreamBytes]
+  /// (actual SMB / HTTP network reads) rather than loopback pipe writes,
+  /// preventing local disk/RAM cache hits from inflating speed to 300+ MB/s.
+  final bool useExternalUpstreamMeter;
+
   HttpServer? _server;
   String? _sessionToken;
+  Future<void>? _lifecycleLock;
   final StreamController<int> _speedController =
       StreamController<int>.broadcast();
+  final DownloadSpeedTracker _speedTracker =
+      DownloadSpeedTracker(windowMs: 2000);
   Timer? _speedTimer;
-  int _bytesSinceLastTick = 0;
   int _activeStreams = 0;
 
   bool get isRunning => _server != null;
-  int? get port => _server?.port;
+  int? get port {
+    final server = _server;
+    if (server == null) return null;
+    try {
+      return server.port;
+    } catch (_) {
+      return null;
+    }
+  }
   String? get sessionToken => _sessionToken;
 
-  /// Emits real-time SMB proxy transfer speed in bytes/sec while streaming.
+  /// Records [bytes] actually fetched from an upstream network socket
+  /// (excluding local disk/RAM cache hits) for accurate speed display.
+  void recordUpstreamBytes(int bytes) {
+    if (bytes <= 0) return;
+    _speedTracker.record(bytes);
+    _ensureSpeedTimer();
+  }
+
+  /// Emits real-time upstream network transfer speed in bytes/sec while streaming.
   Stream<int> get speedBytesPerSecondStream => _speedController.stream;
 
+  Future<bool> _probePortAlive(int port) async {
+    Socket? socket;
+    try {
+      socket = await Socket.connect(
+        InternetAddress.loopbackIPv4,
+        port,
+        timeout: const Duration(milliseconds: 300),
+      );
+      return true;
+    } catch (_) {
+      return false;
+    } finally {
+      try {
+        socket?.destroy();
+      } catch (_) {}
+    }
+  }
+
+  Future<void> _bindFreshServer() async {
+    final oldServer = _server;
+    _server = null;
+    if (oldServer != null) {
+      try {
+        await oldServer.close(force: true);
+      } catch (_) {}
+    }
+    _sessionToken ??= _generateToken();
+    final server = await HttpServer.bind(InternetAddress.loopbackIPv4, 0);
+    _server = server;
+    server.listen(
+      _handleRequest,
+      onError: (Object error, StackTrace _) {
+        debugPrint('[SmbStreamProxy] server stream error: $error');
+        if (identical(_server, server)) {
+          _server = null;
+        }
+      },
+      onDone: () {
+        if (identical(_server, server)) {
+          _server = null;
+        }
+      },
+    );
+  }
+
   /// Starts the loopback HTTP server on an ephemeral port if not already running.
-  Future<void> start() async {
-    if (_server != null) return;
-    _sessionToken = _generateToken();
-    _server = await HttpServer.bind(InternetAddress.loopbackIPv4, 0);
-    _server!.listen(_handleRequest);
+  ///
+  /// When [verifyAlive] is `true` (defaults to `true` on iOS, where background
+  /// suspension can reclaim listening sockets without closing the Dart handle),
+  /// probes the bound loopback port and automatically rebinds if dead.
+  Future<void> start({bool? verifyAlive}) async {
+    while (_lifecycleLock != null) {
+      await _lifecycleLock;
+    }
+    final completer = Completer<void>();
+    _lifecycleLock = completer.future;
+    try {
+      final server = _server;
+      if (server != null) {
+        final shouldVerify = verifyAlive ?? Platform.isIOS;
+        final boundPort = port;
+        if (boundPort != null &&
+            (!shouldVerify || await _probePortAlive(boundPort))) {
+          return;
+        }
+        debugPrint(
+          '[SmbStreamProxy] loopback port $boundPort is dead (reclaimed by OS); rebinding...',
+        );
+      }
+      await _bindFreshServer();
+    } finally {
+      if (identical(_lifecycleLock, completer.future)) {
+        _lifecycleLock = null;
+      }
+      completer.complete();
+    }
+  }
+
+  /// Verifies that an already-started loopback server is still accepting
+  /// connections and rebinds it if the OS (e.g. iOS background suspension)
+  /// reclaimed the listening socket. No-op if the proxy was never started.
+  Future<void> ensureAlive() async {
+    if (_server == null) return;
+    await start(verifyAlive: true);
+  }
+
+  /// Forces the loopback server to close and rebind on a fresh port.
+  Future<void> restart() async {
+    while (_lifecycleLock != null) {
+      await _lifecycleLock;
+    }
+    final completer = Completer<void>();
+    _lifecycleLock = completer.future;
+    try {
+      await _bindFreshServer();
+    } finally {
+      if (identical(_lifecycleLock, completer.future)) {
+        _lifecycleLock = null;
+      }
+      completer.complete();
+    }
+  }
+
+  /// Test-only helper that closes the OS socket while keeping `_server`
+  /// non-null to simulate iOS background socket reclamation.
+  @visibleForTesting
+  Future<void> simulateOsSocketReclaimForTest() async {
+    final server = _server;
+    if (server != null) {
+      await server.close(force: true);
+      _server = server;
+    }
   }
 
   /// Stops the HTTP server cleanly.
   Future<void> stop() async {
     _speedTimer?.cancel();
     _speedTimer = null;
-    _bytesSinceLastTick = 0;
+    _speedTracker.reset();
     _activeStreams = 0;
     if (!_speedController.isClosed) {
       _speedController.add(0);
@@ -67,8 +201,7 @@ class SmbStreamProxy {
   void _ensureSpeedTimer() {
     if (_speedTimer != null) return;
     _speedTimer = Timer.periodic(const Duration(seconds: 1), (_) {
-      final bps = _bytesSinceLastTick;
-      _bytesSinceLastTick = 0;
+      final bps = _speedTracker.currentSpeed().round();
       if (!_speedController.isClosed) {
         _speedController.add(bps);
       }
@@ -137,6 +270,9 @@ class SmbStreamProxy {
 
       final byteSource = await resolver(sourceId, relativePath);
       if (byteSource == null) {
+        debugPrint(
+          '[SmbStreamProxy] 404 byteSource=null source=$sourceId path=$relativePath',
+        );
         response.statusCode = HttpStatus.notFound;
         await response.close();
         return;
@@ -194,7 +330,8 @@ class SmbStreamProxy {
       // Client disconnected (e.g. user swiped to next video).
     } on HttpException {
       // Connection closed mid-stream.
-    } catch (_) {
+    } catch (e) {
+      debugPrint('[SmbStreamProxy] 500 error: $e');
       try {
         response.statusCode = HttpStatus.internalServerError;
         await response.close();
@@ -208,40 +345,118 @@ class SmbStreamProxy {
   ) async {
     _activeStreams++;
     _ensureSpeedTimer();
-    final subscription = source.listen(
-      (chunk) {
-        _bytesSinceLastTick += chunk.length;
-        response.add(chunk);
-      },
-      cancelOnError: true,
-    );
+    response.bufferOutput = false;
     var clientClosed = false;
+    final doneCompleter = Completer<void>();
+    StreamSubscription<List<int>>? sub;
+    var unflushedBytes = 0;
+    var sentFirstChunk = false;
+
+    void finish([Object? error, StackTrace? st]) {
+      if (doneCompleter.isCompleted) return;
+      if (error != null && !clientClosed) {
+        doneCompleter.completeError(error, st);
+      } else {
+        doneCompleter.complete();
+      }
+    }
+
     unawaited(
       response.done.then<void>(
         (_) {
           clientClosed = true;
-          return subscription.cancel();
+          final activeSub = sub;
+          sub = null;
+          if (activeSub != null) {
+            unawaited(activeSub.cancel().catchError((_) {}));
+          }
+          finish();
         },
         onError: (_) {
           clientClosed = true;
-          return subscription.cancel();
+          final activeSub = sub;
+          sub = null;
+          if (activeSub != null) {
+            unawaited(activeSub.cancel().catchError((_) {}));
+          }
+          finish();
         },
       ),
     );
+
     try {
-      await subscription.asFuture<void>();
+      sub = source.listen(
+        (chunk) {
+          if (clientClosed || chunk.isEmpty) return;
+          if (!useExternalUpstreamMeter) {
+            _speedTracker.record(chunk.length);
+          }
+          try {
+            response.add(chunk);
+          } catch (_) {
+            clientClosed = true;
+            final activeSub = sub;
+            sub = null;
+            if (activeSub != null) {
+              unawaited(activeSub.cancel().catchError((_) {}));
+            }
+            finish();
+            return;
+          }
+          unflushedBytes += chunk.length;
+          // Flush immediately on the very first chunk for instant TTFB, then
+          // every 256 KB to enforce real TCP backpressure when mpv's demuxer
+          // buffer fills up.
+          if (!sentFirstChunk || unflushedBytes >= 256 * 1024) {
+            sentFirstChunk = true;
+            unflushedBytes = 0;
+            final activeSub = sub;
+            activeSub?.pause();
+            response.flush().then<void>(
+              (_) {
+                if (!clientClosed) {
+                  activeSub?.resume();
+                }
+              },
+              onError: (_) {
+                clientClosed = true;
+                if (activeSub != null) {
+                  unawaited(activeSub.cancel().catchError((_) {}));
+                }
+                finish();
+              },
+            );
+          }
+        },
+        onError: (Object e, StackTrace st) {
+          finish(e, st);
+        },
+        onDone: finish,
+        cancelOnError: true,
+      );
+
+      await doneCompleter.future;
+      final activeSub = sub;
+      sub = null;
+      if (activeSub != null) {
+        await activeSub.cancel().catchError((_) {});
+      }
       if (!clientClosed) {
         await response.flush();
         await response.close();
       }
     } on SocketException {
-      await subscription.cancel();
+      // Client disconnected (e.g. seek or swipe).
     } on HttpException {
-      await subscription.cancel();
+      // Connection closed mid-stream.
     } catch (_) {
-      await subscription.cancel();
       if (!clientClosed) rethrow;
     } finally {
+      final leftover = sub;
+      sub = null;
+      if (leftover != null) {
+        unawaited(leftover.cancel().catchError((_) {}));
+      }
       _activeStreams = (_activeStreams - 1).clamp(0, 1 << 20);
     }
   }

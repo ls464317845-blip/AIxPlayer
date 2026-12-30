@@ -1,0 +1,147 @@
+name: Build iOS Unsigned IPA
+
+on:
+  workflow_dispatch:
+    inputs:
+      enable_pro_features:
+        description: 'Build with ENABLE_PRO_FEATURES=true'
+        required: false
+        default: false
+        type: boolean
+
+permissions:
+  contents: read
+
+jobs:
+  build-ios:
+    runs-on: macos-15
+    timeout-minutes: 45
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Select Xcode toolchain
+        run: |
+          mkdir -p ci_logs
+          echo "=== Available Xcodes ===" | tee ci_logs/01_env.log
+          ls -d /Applications/Xcode*.app 2>&1 | tee -a ci_logs/01_env.log || true
+          XCODE_APP=""
+          for candidate in /Applications/Xcode_16.4.app /Applications/Xcode_16.2.app /Applications/Xcode_16.app /Applications/Xcode.app; do
+            if [ -d "$candidate/Contents/Developer" ]; then
+              XCODE_APP="$candidate"
+              break
+            fi
+          done
+          if [ -n "$XCODE_APP" ]; then
+            sudo xcode-select -s "$XCODE_APP/Contents/Developer"
+          fi
+          xcodebuild -version 2>&1 | tee -a ci_logs/01_env.log
+          pod --version 2>&1 | tee -a ci_logs/01_env.log
+          ruby --version 2>&1 | tee -a ci_logs/01_env.log
+
+      - name: Set up Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          flutter-version: '3.44.2'
+          channel: stable
+          cache: true
+
+      - name: Cache Pub packages (includes media_kit libmpv/headers cache)
+        uses: actions/cache@v4
+        with:
+          path: ~/.pub-cache
+          key: ${{ runner.os }}-pub-${{ hashFiles('pubspec.lock') }}
+          restore-keys: |
+            ${{ runner.os }}-pub-
+
+      - name: Cache CocoaPods and Pods
+        uses: actions/cache@v4
+        with:
+          path: |
+            ios/Pods
+            ~/Library/Caches/CocoaPods
+            ~/.cocoapods/repos
+          key: ${{ runner.os }}-cocoapods-${{ hashFiles('pubspec.lock', 'ios/Podfile', 'ios/Podfile.lock') }}
+          restore-keys: |
+            ${{ runner.os }}-cocoapods-${{ hashFiles('pubspec.lock', 'ios/Podfile') }}-
+            ${{ runner.os }}-cocoapods-
+
+      - name: Configure Flutter and install Dart dependencies
+        run: |
+          set -o pipefail
+          flutter config --no-enable-swift-package-manager 2>&1 | tee ci_logs/02_pub_get.log
+          flutter --version 2>&1 | tee -a ci_logs/02_pub_get.log
+          flutter pub get 2>&1 | tee -a ci_logs/02_pub_get.log
+          flutter precache --ios 2>&1 | tee -a ci_logs/02_pub_get.log
+
+      - name: Run build_runner and static checks
+        run: |
+          set -o pipefail
+          dart run build_runner build --delete-conflicting-outputs 2>&1 | tee ci_logs/03_analyze_test.log
+          flutter analyze 2>&1 | tee -a ci_logs/03_analyze_test.log
+
+      - name: Install CocoaPods dependencies
+        run: |
+          set -o pipefail
+          cd ios
+          pod install --repo-update --verbose 2>&1 | tee ../ci_logs/04_pod_install.log
+
+      - name: Build unsigned iOS Release app (ARM64)
+        run: |
+          set -o pipefail
+          EXTRA_DEFINES=""
+          if [ "${{ inputs.enable_pro_features }}" = "true" ]; then
+            EXTRA_DEFINES="--dart-define=ENABLE_PRO_FEATURES=true"
+          fi
+          flutter build ios --release --no-codesign --no-pub --verbose $EXTRA_DEFINES 2>&1 | tee ci_logs/05_flutter_build_ios.log
+
+      - name: Package unsigned IPA
+        run: |
+          set -euo pipefail
+          APP_PATH="build/ios/iphoneos/Runner.app"
+          if [ ! -d "$APP_PATH" ]; then
+            echo "ERROR: $APP_PATH not found"
+            exit 1
+          fi
+          file "$APP_PATH/Runner" 2>&1 | tee ci_logs/06_package_ipa.log
+          lipo -info "$APP_PATH/Runner" 2>&1 | tee -a ci_logs/06_package_ipa.log || true
+
+          VERSION_NAME="$(grep '^version:' pubspec.yaml | awk '{print $2}' | tr '+' '-')"
+          IPA_NAME="AIxPlayer-v${VERSION_NAME}-ios-unsigned.ipa"
+
+          rm -rf build/ipa_staging
+          mkdir -p build/ipa_staging/Payload
+          cp -R "$APP_PATH" build/ipa_staging/Payload/Runner.app
+          (cd build/ipa_staging && zip -qry "../${IPA_NAME}" Payload)
+          mv "build/${IPA_NAME}" "./${IPA_NAME}"
+          shasum -a 256 "${IPA_NAME}" | tee "${IPA_NAME}.sha256" | tee -a ci_logs/06_package_ipa.log
+
+          echo "IPA_FILE=${IPA_NAME}" >> "$GITHUB_ENV"
+
+      - name: Upload unsigned iOS IPA artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: aix-player-ios-unsigned-ipa
+          path: |
+            ${{ env.IPA_FILE }}
+            ${{ env.IPA_FILE }}.sha256
+          if-no-files-found: error
+          retention-days: 30
+
+      - name: Collect extra diagnostics on failure
+        if: failure()
+        run: |
+          mkdir -p ci_logs
+          cp ios/Podfile.lock ci_logs/Podfile.lock.txt 2>/dev/null || true
+          cp ios/Flutter/Generated.xcconfig ci_logs/Generated.xcconfig.txt 2>/dev/null || true
+          find ~/Library/Logs/DiagnosticReports -maxdepth 2 -type f -exec cp {} ci_logs/ \; 2>/dev/null || true
+
+      - name: Upload iOS build diagnostic logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: aix-player-ios-logs
+          path: ci_logs/
+          if-no-files-found: ignore
+          retention-days: 14

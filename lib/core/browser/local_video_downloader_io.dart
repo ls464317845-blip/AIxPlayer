@@ -82,6 +82,8 @@ class LocalVideoDownloader {
     bool Function()? isPaused,
     int concurrency = defaultConcurrency,
     int multiThreadMinBytes = defaultMultiThreadMinBytes,
+    bool saveToPhotos = true,
+    bool savePrivately = false,
     Directory? workDirOverride,
     http.Client? httpClient,
     Future<({String uri, String fileName, int sizeBytes})> Function(
@@ -125,18 +127,17 @@ class LocalVideoDownloader {
       File sourceFile,
       String ext,
     ) async {
-      try {
-        if (onSaveFileOverride != null) {
-          return await onSaveFileOverride(sourceFile, title, ext);
-        }
-        return await saveLocalFileToMovies(
-          sourceFile: sourceFile,
-          title: title,
-          extensionHint: ext,
-        );
-      } finally {
-        await cleanupTaskArtifacts(key, workDirOverride: workDirOverride);
-      }
+      final res = onSaveFileOverride != null
+          ? await onSaveFileOverride(sourceFile, title, ext)
+          : await saveLocalFileToMovies(
+              sourceFile: sourceFile,
+              title: title,
+              extensionHint: ext,
+              saveToPhotos: saveToPhotos,
+              savePrivately: savePrivately,
+            );
+      await cleanupTaskArtifacts(key, workDirOverride: workDirOverride);
+      return res;
     }
 
     if (isHls) {
@@ -1012,6 +1013,8 @@ class LocalVideoDownloader {
     required File sourceFile,
     required String title,
     String? extensionHint,
+    bool saveToPhotos = true,
+    bool savePrivately = false,
   }) async {
     final sizeBytes = await sourceFile.length();
     if (sizeBytes <= 0) {
@@ -1078,8 +1081,55 @@ class LocalVideoDownloader {
         return (uri: savedPath, fileName: fileName, sizeBytes: finalSizeBytes);
       }
 
-      final baseDir =
-          await getDownloadsDirectory() ?? await getApplicationDocumentsDirectory();
+      if (Platform.isIOS) {
+        if (savePrivately) {
+          final root = await getApplicationSupportDirectory();
+          final dir = Directory(p.join(root.path, 'PrivateMedia', '私密下载'));
+          await dir.create(recursive: true);
+          final target = File(p.join(dir.path, fileName));
+          final stage = await dir.createTemp('.incoming-');
+          try {
+            final copy = await effectiveSource.copy(p.join(stage.path, 'video.part'));
+            if (await copy.length() != finalSizeBytes || await target.exists()) {
+              throw StateError('私密下载写入失败或文件重名');
+            }
+            await copy.rename(target.path);
+          } finally {
+            await stage.delete(recursive: true);
+          }
+          return (uri: target.path, fileName: fileName, sizeBytes: finalSizeBytes);
+        }
+        const photosCompatibleExts = {'.mp4', '.mov', '.m4v'};
+        if (saveToPhotos && photosCompatibleExts.contains(ext)) {
+          try {
+            final raw = await _localMediaChannel
+                .invokeMapMethod<String, dynamic>(
+              'saveVideoToPhotos',
+              {'tempPath': effectiveSource.path, 'fileName': fileName},
+            );
+            if (raw != null && raw['saved'] == true) {
+              final readable = raw['readable'] == true;
+              final phUri = (raw['uri'] ?? '').toString();
+              if (readable && phUri.isNotEmpty) {
+                return (
+                  uri: phUri,
+                  fileName: fileName,
+                  sizeBytes: finalSizeBytes,
+                );
+              }
+              // Saved to Photos under addOnly/limited: keep a playable sandbox
+              // copy so AIxPlayer can still play it without re-saving to Photos.
+            }
+          } catch (_) {
+            // Fall back safely to sandbox Documents/AIxPlayer below.
+          }
+        }
+      }
+
+      final baseDir = Platform.isIOS
+          ? await getApplicationDocumentsDirectory()
+          : (await getDownloadsDirectory() ??
+              await getApplicationDocumentsDirectory());
       final outDir = Directory(p.join(baseDir.path, 'AIxPlayer'));
       if (!await outDir.exists()) {
         await outDir.create(recursive: true);

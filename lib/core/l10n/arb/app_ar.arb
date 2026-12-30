@@ -1,0 +1,3248 @@
+{
+  "@@locale": "ar",
+  "tabFeed": "المشاهدة",
+  "tabLibrary": "المكتبة",
+  "tabLocalLibrary": "محلي",
+  "tabNetworkLibrary": "الشبكة",
+  "tabBrowser": "المتصفح",
+  "tabSettings": "الإعدادات",
+  "settingsTitle": "الإعدادات",
+  "sectionAppearanceLanguage": "المظهر واللغة",
+  "themeTitle": "سمة الواجهة",
+  "languageTitle": "لغة التطبيق",
+  "followSystem": "اتباع النظام (مفضّل)",
+  "followSystemShort": "النظام",
+  "followSystemSubtitle": "مطابقة لغة الجهاز تلقائيًا مع تدقيق أفضل 20 لغة عالمية",
+  "searchLanguageHint": "ابحث عن دولة أو لغة…",
+  "languagePickerTitle": "اختر اللغة (أفضل 20 لغة مدققة)",
+  "themeIosDark": "iOS داكن",
+  "themeIosLight": "iOS فاتح",
+  "themeObsidian": "سينما أوبسيديان",
+  "themeAurora": "شفق سماوي",
+  "themeSakura": "ساكورا ضبابية",
+  "themeCatppuccin": "Catppuccin موكا",
+  "themeTokyoNight": "ليل طوكيو",
+  "themeNordFrost": "صقيع الشمال",
+  "themeRosePineDawn": "فجر الورد والصنوبر",
+  "themeEverforest": "غابة دائمة الخضرة",
+  "sectionPlaybackStorage": "سياسة الحذف والتخزين المؤقت",
+  "deleteMoveToTrashTitle": "نقل إلى .swipe_trash (موصى به)",
+  "deleteMoveToTrashSubtitle": "يمكن الاستعادة لاحقًا أو التفريغ من سلة التنظيف",
+  "deletePermanentTitle": "حذف نهائي بعد التأكيد",
+  "deletePermanentSubtitle": "حذف مباشر من التخزين المحلي أو NAS ولا يمكن التراجع عنه",
+  "thumbnailCacheTitle": "ذاكرة الصور المصغرة",
+  "thumbnailCacheSubtitle": "معزول بـ .nomedia · الحد {cap} · المستخدم {size} MB",
+  "@thumbnailCacheSubtitle": {
+    "placeholders": {
+      "cap": {
+        "type": "String"
+      },
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "clearCacheButton": "تنظيف",
+  "cacheClearedSnack": "تم مسح ذاكرة الصور المصغرة",
+  "sectionPrivacy": "الخصوصية والأمان",
+  "privacyCurtainTitle": "تمويه الشاشة وإيقاف مؤقت في الخلفية",
+  "privacyCurtainSubtitle": "يموّه الشاشة فورًا عند مغادرة التطبيق لمنع التطفل",
+  "secureScreenTitle": "منع لقطات الشاشة وإخفاء المعاينة",
+  "secureScreenSubtitle": "إخفاء المحتوى في شاشة المهام المتعددة على Android",
+  "appLockTitle": "قفل التطبيق (رمز PIN)",
+  "appLockSubtitle": "طلب الفتح عند التشغيل أو العودة للواجهة",
+  "biometricTitle": "السماح بالبصمة أو الوجه",
+  "sectionAiEngine": "تحليل AI وإعدادات النموذج",
+  "aiSubtitle": "يدعم نماذج الرؤية متعددة الوسائط (محلي أو API عبر الإنترنت) لتوليد الوصف والوسوم والبحث الدلالي.",
+  "saveAndTestConnection": "حفظ واختبار الاتصال",
+  "testingConnection": "جارٍ الاختبار…",
+  "favorite": "مفضلة",
+  "favorited": "في المفضلة",
+  "notInterested": "غير مهتم",
+  "undoNotInterested": "تراجع عن عدم الاهتمام",
+  "markedNotInterestedSnack": "تم التمييز كغير مهتم",
+  "undoAction": "تراجع",
+  "manageTags": "إدارة الوسوم",
+  "tagInputHint": "أدخل وسومًا (مفصولة بفواصل)…",
+  "addTagButton": "إضافة",
+  "saveButton": "حفظ",
+  "existingTagsTitle": "الوسوم الحالية",
+  "enterFullscreen": "ملء الشاشة",
+  "exitFullscreen": "إنهاء ملء الشاشة",
+  "exitClearScreen": "إظهار العناصر",
+  "audioOnlyHeader": "وضع الاستماع · تشغيل في الخلفية",
+  "switchToVideo": "العودة للفيديو",
+  "emptyFeedTitle": "لا توجد فيديوهات للعرض",
+  "emptyFeedSubtitle": "انتقل إلى «المكتبة» لإضافة مجلد محلي أو مشاركة NAS (SMB) لبدء المشاهدة.",
+  "scanLocalNow": "تحميل فيديوهات الجهاز الآن",
+  "goToLibrary": "الذهاب إلى المكتبة",
+  "viewsUnit": "مشاهدة",
+  "libraryTitle": "المكتبة",
+  "localLibraryTitle": "محلي",
+  "networkLibraryTitle": "الشبكة",
+  "allSources": "كل المصادر",
+  "filterAll": "الكل",
+  "filterFavorites": "المفضلة",
+  "filterDisliked": "غير مهتم",
+  "filterTrash": "سلة التنظيف",
+  "searchLibraryHint": "ابحث بالعنوان أو الوسم…",
+  "tagMatchAny": "مطابقة أي وسم",
+  "tagMatchAll": "مطابقة الكل",
+  "clearTagFilter": "مسح تصفية الوسوم",
+  "batchSelect": "تحديد متعدد",
+  "exitBatchSelect": "إنهاء التحديد",
+  "selectAll": "تحديد الكل",
+  "deselectAll": "إلغاء التحديد",
+  "restoreInterested": "استعادة للاقتراحات",
+  "deleteSelected": "حذف المحدد",
+  "autoPlayNext": "تشغيل تلقائي",
+  "autoPlayNextHint": "الانتقال تلقائيًا إلى الفيديو التالي عند الانتهاء",
+  "cleanupToTrash": "تنظيف / نقل إلى سلة التنظيف",
+  "tagFilterLabel": "وسم",
+  "commonCancel": "إلغاء",
+  "commonConfirm": "تأكيد",
+  "commonSave": "حفظ",
+  "commonCopy": "نسخ",
+  "commonClose": "إغلاق",
+  "commonDelete": "حذف",
+  "commonEdit": "تعديل",
+  "commonAdd": "إضافة",
+  "commonRetry": "إعادة المحاولة",
+  "commonDone": "تم",
+  "commonReset": "إعادة ضبط",
+  "commonClear": "مسح",
+  "commonBack": "رجوع",
+  "commonGotIt": "فهمت",
+  "commonUnknown": "غير معروف",
+  "commonEnabled": "مفعّل",
+  "commonDisabled": "معطّل",
+  "commonLoading": "جارٍ التحميل…",
+  "commonRefresh": "تحديث",
+  "commonSearch": "بحث",
+  "commonMore": "المزيد",
+  "commonOk": "حسنًا",
+  "commonYes": "نعم",
+  "commonNo": "لا",
+  "commonNever": "أبدًا",
+  "commonSeconds": "{count} ثانية",
+  "@commonSeconds": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "proBadge": "PRO",
+  "proTitle": "AIxPlayer Pro",
+  "proLifetimeMember": "عضوية AIxPlayer Pro مدى الحياة",
+  "proHeroSubtitle": "شراء لمرة واحدة · يعمل دون إنترنت · كل المزايا القادمة مشمولة",
+  "proActivatedStatus": "المفعّل حاليًا: {tier} (رقم {id})",
+  "@proActivatedStatus": {
+    "placeholders": {
+      "tier": {
+        "type": "String"
+      },
+      "id": {
+        "type": "String"
+      }
+    }
+  },
+  "proPromoBanner": "عرض ترويجي محدود ¥4.9 (السعر الأصلي ¥24.9)، ينتهي بعد 3 أشهر، صلاحية دائمة.",
+  "proBenefitsTitle": "مزايا Pro الحصرية",
+  "proBenefitVaultTitle": "قفل وإخفاء المجلدات الخاصة",
+  "proBenefitVaultSub": "يكتب ملف .nomedia لتظهر داخل AIxPlayer فقط وتختفي من معرض النظام",
+  "proBenefitAiTitle": "حزمة AI للتنظيم والبحث الذكي",
+  "proBenefitAiSub": "وسم تلقائي للإطارات، بحث دلالي طبيعي، توصيات ذكية وقوالب تصنيف AI",
+  "proBenefitThemesTitle": "10 سمات مميزة ومظهر مخصص",
+  "proBenefitThemesSub": "افتح سمات Catppuccin وTokyo Night وNord وRosé Pine وأيقونة مفضلة مخصصة",
+  "proBenefitDownloadsTitle": "تنزيل بث غير محدود وسريع",
+  "proBenefitDownloadsSub": "تجاوز حد 3 تنزيلات يوميًا مع تعدد الخيوط واستكمال التنزيل",
+  "proBenefitStatsTitle": "تقارير مفصلة وتنظيف التخزين",
+  "proBenefitStatsSub": "كشف المكررات بالبصمة، تنظيف الملفات الكبيرة المهملة وتقارير يومية/سنوية",
+  "proBenefitPriorityTitle": "أولوية الطلبات والنسخ التجريبية",
+  "proBenefitPrioritySub": "أولوية جدولة الطلبات المشتركة وتجربة المزايا الجديدة مبكرًا",
+  "proPromoSectionTitle": "عرض التملك لفترة الترويج",
+  "proPromoSectionSub": "عرض ترويجي ينتهي بعد 3 أشهر، صلاحية دائمة للمشترين دون رسوم إضافية",
+  "proPromoTag": "عرض ترويجي",
+  "proPromoPermanentNote": "تملك دائم · يعود للسعر الأصلي ¥24.9 بعد 3 أشهر",
+  "proPromoOriginalPrice": "الأصلي ¥24.9",
+  "proHowToBuyTitle": "كيفية الحصول على مفتاح التفعيل",
+  "proHowToBuyStepsZh": "1. انسخ رقم مجموعة QQ الرسمية أدناه وانضم إليها\n2. تواصل مع المشرف للحصول على مفتاحك الخاص (AIX-...)\n3. الصق المفتاح في التطبيق لتفعيل جميع مزايا Pro فورًا دون إنترنت",
+  "proOfficialQqGroup": "مجموعة QQ الرسمية: {group}",
+  "@proOfficialQqGroup": {
+    "placeholders": {
+      "group": {
+        "type": "String"
+      }
+    }
+  },
+  "proCopiedQqGroup": "تم نسخ رقم مجموعة QQ: {group}",
+  "@proCopiedQqGroup": {
+    "placeholders": {
+      "group": {
+        "type": "String"
+      }
+    }
+  },
+  "proCopiedQqGroupGuide": "تم نسخ رقم مجموعة QQ {group}، ابحث عنها في QQ وتواصل مع المشرف",
+  "@proCopiedQqGroupGuide": {
+    "placeholders": {
+      "group": {
+        "type": "String"
+      }
+    }
+  },
+  "proCopyQqBuyBtn": "نسخ رقم مجموعة QQ للشراء",
+  "proHowToBuyStepsIntl": "1. انسخ رابط مستودع GitHub الرسمي أدناه أو زره\n2. افتح Issue للتواصل مع المطوّر وطلب مفتاح تفعيل Pro (AIX-...)\n3. الصق المفتاح في التطبيق لفتح جميع مزايا Pro دون إنترنت",
+  "proOfficialGithubLabel": "GitHub: {url}",
+  "@proOfficialGithubLabel": {
+    "placeholders": {
+      "url": {
+        "type": "String"
+      }
+    }
+  },
+  "proCopiedGithubGuide": "تم نسخ رابط GitHub: {url}",
+  "@proCopiedGithubGuide": {
+    "placeholders": {
+      "url": {
+        "type": "String"
+      }
+    }
+  },
+  "proCopyGithubBtn": "نسخ رابط GitHub للتواصل مع المطوّر",
+  "proEnterExistingKeyBtn": "لديّ مفتاح تفعيل، تفعيل الآن",
+  "proFeatureDialogTitle": "{feature} (ميزة Pro)",
+  "@proFeatureDialogTitle": {
+    "placeholders": {
+      "feature": {
+        "type": "String"
+      }
+    }
+  },
+  "proFeatureDialogDefaultDesc": "ميزة «{feature}» مخصصة لمشتركي Pro. يظل التشغيل الأساسي، الوسوم اليدوية، تحليل .nfo المحلي، السمات الأساسية و3 تنزيلات يوميًا مجانية.",
+  "@proFeatureDialogDefaultDesc": {
+    "placeholders": {
+      "feature": {
+        "type": "String"
+      }
+    }
+  },
+  "proFeatureDialogPromo": "عرض التملك الدائم:\n· السعر الترويجي ¥4.9 (الأصلي ¥24.9)\n· ينتهي العرض بعد 3 أشهر ويعود للسعر الأصلي",
+  "proFeatureDialogContactZh": "للحصول على مفتاح التفعيل:\nمجموعة QQ: {group}",
+  "@proFeatureDialogContactZh": {
+    "placeholders": {
+      "group": {
+        "type": "String"
+      }
+    }
+  },
+  "proFeatureDialogContactIntl": "تواصل عبر GitHub للحصول على مفتاح التفعيل:\n{url}",
+  "@proFeatureDialogContactIntl": {
+    "placeholders": {
+      "url": {
+        "type": "String"
+      }
+    }
+  },
+  "proEnterCodeBtn": "إدخال مفتاح",
+  "proBuyCodeBtn": "شراء مفتاح",
+  "proActivateDialogTitle": "تفعيل AIxPlayer Pro",
+  "proActivateDesc": "الصق مفتاح التفعيل دون إنترنت الذي يبدأ بـ AIX- لفتح جميع مزايا Pro.",
+  "proActivateEmptyErr": "يرجى إدخال مفتاح التفعيل (يبدأ بـ AIX-)",
+  "proActivateInvalidErr": "المفتاح غير صالح أو منتهي أو بصيغة خاطئة، تحقق وأعد المحاولة",
+  "proActivatedSnack": "تم تفعيل {tier} (رقم {id})",
+  "@proActivatedSnack": {
+    "placeholders": {
+      "tier": {
+        "type": "String"
+      },
+      "id": {
+        "type": "String"
+      }
+    }
+  },
+  "proActivatePromoHintZh": "ليس لديك مفتاح بعد؟ العرض الترويجي الدائم ¥4.9 (الأصلي ¥24.9، ينتهي بعد 3 أشهر). انضم لمجموعة QQ الرسمية {group} للتواصل مع المشرف.",
+  "@proActivatePromoHintZh": {
+    "placeholders": {
+      "group": {
+        "type": "String"
+      }
+    }
+  },
+  "proActivatePromoHintIntl": "ليس لديك مفتاح تفعيل بعد؟ تواصل مع المطوّر عبر GitHub ({url}) لطلب مفتاح Pro مدى الحياة.",
+  "@proActivatePromoHintIntl": {
+    "placeholders": {
+      "url": {
+        "type": "String"
+      }
+    }
+  },
+  "proActivateBuyRowBtn": "شراء مفتاح · عرض مزايا وأسعار Pro",
+  "proClearLicenseBtn": "مسح الترخيص",
+  "proActivateNowBtn": "تفعيل الآن",
+  "proTierFounder50": "عضو مؤسس أول",
+  "proTierEarly100": "عضو مبكر مؤسس",
+  "proTierEarly300": "عضو مبكر دائم",
+  "proTierEarly500": "عضو سباق دائم",
+  "proTierDefault": "عضو Pro دائم",
+  "speedQualityLatencyOnly": "تم اختبار زمن الاستجابة فقط",
+  "speedQualityUltra": "فائق (تشغيل سلس لـ 4K)",
+  "speedQualitySmooth": "سلس (مريح لـ 1080p / 4K)",
+  "speedQualityGood": "جيد (تشغيل سلس لـ 1080p)",
+  "speedQualitySlow": "بطيء (قد يتقطع بمعدل بت مرتفع)",
+  "cacheStrategyInstant": "تخزين فوري",
+  "cacheStrategyBalanced": "متوازن ذكي",
+  "cacheStrategyDeepWatch": "بعد المشاهدة العميقة (افتراضي)",
+  "cacheStrategyDisabled": "بث مباشر دون تخزين",
+  "cacheStrategyInstantDesc": "يبدأ التخزين المؤقت في الخلفية فور التشغيل، مناسب لـ Wi-Fi السريع",
+  "cacheStrategyBalancedDesc": "يخزن بعد ≥ 5 ثوانٍ أو ≥ 30% لتجنب إهدار المساحة عند التمرير السريع",
+  "cacheStrategyDeepWatchDesc": "يخزن بعد ≥ 15 ثانية أو ≥ 60% لتوفير مساحة أكبر",
+  "cacheStrategyDisabledDesc": "بث مباشر فقط دون استهلاك مساحة تخزين مؤقت محلية",
+  "cacheRetention1Day": "يوم واحد",
+  "cacheRetention3Days": "3 أيام",
+  "cacheRetention7Days": "7 أيام (افتراضي)",
+  "cacheRetention30Days": "30 يومًا",
+  "cacheRetentionForever": "الاحتفاظ دائمًا",
+  "cacheMaxSize2GbDefault": "2 GB (افتراضي)",
+  "cacheTriggerAuto": "تخزين تلقائي",
+  "cacheTriggerManual": "تخزين يدوي",
+  "cachePausedDownload": "تم إيقاف التنزيل مؤقتًا",
+  "cacheCanceledDownload": "تم إلغاء التنزيل",
+  "aiModeStrict": "مقيد بالموجود فقط",
+  "aiModePreferExisting": "تفضيل الموجود + إضافة بسيطة",
+  "aiModeFree": "توليد حر",
+  "aiModeStrictDesc": "يستخدم فقط الوسوم المحددة مسبقًا في التصنيفات المختارة دون اختراع وسوم جديدة.",
+  "aiModePreferExistingDesc": "يفضل التصنيفات والوسوم الحالية ويضيف 1–2 وسمًا جديدًا فقط عند النقص الواضح.",
+  "aiModeFreeDesc": "يولّد AI الوسوم بحرية كاملة من الصورة والعنوان.",
+  "portraitAutoClear1s": "ثانية واحدة",
+  "portraitAutoClear3s": "3 ثوانٍ (افتراضي)",
+  "portraitAutoClear5s": "5 ثوانٍ",
+  "portraitAutoClear10s": "10 ثوانٍ",
+  "portraitAutoClearNever": "عدم الإخفاء أبدًا",
+  "favIconHeart": "قلب ناعم",
+  "favIconStar": "نجمة مستديرة",
+  "favIconBookmark": "شريط إشارة مرجعية",
+  "favIconDiamond": "ألماسة لامعة",
+  "favIconSparkle": "بريق متلألئ",
+  "favIconCustom": "أيقونة مخصصة",
+  "favIconHidden": "إخفاء الأيقونة",
+  "edgeSpeedTiered": "شريط عمودي متدرج (موصى به)",
+  "edgeSpeedCapsule": "شريط كبسولة عريض",
+  "edgeSpeedTieredDesc": "يعرض 2x / 1.5x / 1.25x / 1x / 0.75x بوضوح لسهولة التحكم دون نظر",
+  "edgeSpeedCapsuleDesc": "شريط كبسولة شفاف أقل إشغالًا للشاشة ويختفي تلقائيًا بعد ثانية",
+  "edgeActionVariableSpeed": "شريط سرعات متعددة",
+  "edgeActionFixed2xLock": "سرعة 2x ثابتة (اسحب للقفل)",
+  "edgeActionMenu": "فتح قائمة التشغيل",
+  "edgeActionDeleteSlide": "حذف الفيديو الحالي (اسحب للتأكيد)",
+  "edgeActionFixed2xLockShort": "سرعة 2x ثابتة",
+  "edgeActionMenuShort": "قائمة التشغيل",
+  "edgeActionDeleteSlideShort": "اسحب للحذف",
+  "edgeActionVariableSpeedDesc": "اضغط مطولًا لإظهار شريط 5 سرعات، اسحب للأعلى أو الأسفل ثم أفلت",
+  "edgeActionFixed2xLockDesc": "اضغط مطولًا لسرعة 2x مؤقتة واسحب لقفل الأسفل للتثبيت، أو أفلت للرجوع",
+  "edgeActionMenuDesc": "يفتح قائمة خيارات التشغيل من أي حافة",
+  "edgeActionDeleteSlideDesc": "اضغط مطولًا لإظهار فقاعة الحذف بجانب إبهامك واسحب داخلها للحذف",
+  "videoFitContain": "ملاءمة الشاشة",
+  "videoFitCover": "ملء الشاشة",
+  "videoFitFill": "تمديد لملء الشاشة",
+  "libBrowseFolder": "تسلسل المجلدات",
+  "libBrowseGrid2": "شبكة عمودين",
+  "libBrowseGrid3": "شبكة 3 أعمدة",
+  "libBrowseList": "قائمة مفصلة",
+  "feedSourceAll": "كل الفيديوهات",
+  "feedSourceLocalOnly": "المحلي فقط",
+  "feedSourceNetworkOnly": "الشبكة فقط",
+  "feedSourceCustom": "مصادر مخصصة",
+  "feedSourceAllDesc": "خلط الفيديوهات من المكتبة المحلية ومكتبة الشبكة",
+  "feedSourceLocalOnlyDesc": "عرض فيديوهات الجهاز والمجلدات المحلية فقط",
+  "feedSourceNetworkOnlyDesc": "عرض فيديوهات SMB / WebDAV / خلاصات الشبكة فقط",
+  "feedSourceCustomDesc": "عرض المصادر المحددة يدويًا فقط",
+  "netThumbAlways": "استخراج تلقائي دائمًا",
+  "netThumbCachedOnly": "عند الحاجة (موصى به)",
+  "netThumbDisabled": "تعطيل صور الشبكة",
+  "netThumbAlwaysDesc": "يستخرج أغلفة الفيديوهات المرئية تلقائيًا أثناء التصفح والتشغيل",
+  "netThumbCachedOnlyDesc": "لا يسحب بالخلفية؛ يحفظ الغلاف بعد التخزين المؤقت أو التشغيل 3 ثوانٍ",
+  "netThumbDisabledDesc": "لا يستخرج أغلفة فيديوهات الشبكة ويعرض صورة افتراضية فقط",
+  "thumbCacheCap1GbDefault": "1 GB (افتراضي)",
+  "iosDestAsk": "اسأل عند كل تنزيل",
+  "iosDestAskDesc": "اختر مكان الحفظ قبل كل تنزيل",
+  "iosDestPhotos": "معرض الصور",
+  "iosDestPhotosDesc": "يظهر مباشرة في تطبيق «الصور» على iPhone",
+  "iosDestFiles": "تطبيق الملفات · AIxPlayer",
+  "iosDestFilesDesc": "يُحفظ في مجلد التطبيق دون إضافته إلى الصور",
+  "iosDestPrivate": "مرئي في AIxPlayer فقط",
+  "iosDestPrivateDesc": "يُحفظ في مجلد خاص بالتطبيق ويُحذف عند إزالته",
+  "iosDestDialogTitle": "اختر مكان حفظ التنزيل",
+  "iosDestRemember": "تذكّر اختياري",
+  "dupReasonFingerprint": "الحجم وبصمة البداية والنهاية متطابقان تمامًا",
+  "dupReasonNameSize": "اسم الملف وحجمه متطابقان تمامًا",
+  "dupReasonSimilarTitle": "عنوان موحّد متطابق (قد يكون نسخة أو دقة مختلفة)",
+  "updateErrRateLimited": "كثرة الطلبات إلى GitHub، يرجى المحاولة لاحقًا",
+  "updateErrHttp": "فشل الفحص (HTTP {code})",
+  "@updateErrHttp": {
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "updateErrNoVersion": "تعذرت قراءة رقم الإصدار البعيد",
+  "updateErrTimeout": "انتهت مهلة الاتصال، قد لا يمكن الوصول إلى GitHub",
+  "updateErrParse": "فشل تحليل معلومات الإصدار",
+  "updateErrNetwork": "خطأ في الشبكة، قد لا يمكن الوصول إلى GitHub",
+  "updateUnknownVersion": "إصدار غير معروف",
+  "updateDlUnsupported": "لا يدعم هذا النظام تنزيل وتثبيت APK داخل التطبيق",
+  "updateDlUnsupportedWeb": "منصة Web لا تدعم تنزيل وتثبيت APK",
+  "updateDlFailedHttp": "فشل التنزيل (HTTP {code})",
+  "@updateDlFailedHttp": {
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "updateDlEmptyFile": "الملف الذي تم تنزيله فارغ",
+  "updateDlCanceled": "تم إلغاء التنزيل",
+  "privacyBiometricReason": "يرجى التحقق بالبصمة أو الوجه لفتح AIxPlayer",
+  "privacyLockTitle": "AIxPlayer مقفل",
+  "privacyLockSubtitle": "أدخل رمز PIN أو استخدم التحقق الحيوي للفتح",
+  "privacyPinHint": "أدخل رمز PIN",
+  "privacyPinWrong": "رمز PIN غير صحيح، أعد المحاولة",
+  "privacyUnlockBtn": "فتح",
+  "privacyBiometricBtn": "فتح بالبصمة / الوجه",
+  "privacyVaultUnavailableWeb": "وضع معاينة Web لا يدعم إخفاء المجلدات",
+  "defaultLocalSourceName": "مكتبة الجهاز (افتراضي)",
+  "defaultBrowserDownloadTag": "تنزيل المتصفح",
+  "folderHideInvalidPath": "مسار المجلد غير صالح",
+  "folderHideWebUnsupported": "وضع معاينة Web لا يدعم تعديل ظهور معرض النظام",
+  "folderHideSimulated": "تم التمييز كمخفي (محاكاة على غير الهواتف)",
+  "folderUnhideDone": "تم إلغاء الإخفاء",
+  "folderHideCleared": "تم مسح حالة الإخفاء",
+  "folderHideNoNativeResult": "لم تُرجع القناة الأصلية نتيجة",
+  "folderHideIosHint": "لا يدعم iOS إخفاء ألبوم الصور عبر .nomedia؛ فعّل قفل التطبيق (Face ID) من الإعدادات",
+  "folderHideRecorded": "تم تسجيل المجلد المخفي",
+  "folderUnhideRecorded": "تم إلغاء تسجيل المجلد المخفي",
+  "folderHideFailed": "تعذر تعديل حالة إخفاء المجلد",
+  "llmTestConnected": "تم الاتصال بنجاح (HTTP {code})",
+  "@llmTestConnected": {
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "llmTestBadStatus": "أرجع الخادم رمز حالة غير طبيعي: HTTP {code}",
+  "@llmTestBadStatus": {
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "llmTestFailed": "فشل الاتصال: {error}",
+  "@llmTestFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "errNetworkOpenStream": "تعذر فتح بث الفيديو عبر الشبكة",
+  "errNetworkEmptyStream": "بث فيديو فارغ",
+  "errSmbConnectFailed": "فشل اتصال SMB: {detail}",
+  "@errSmbConnectFailed": {
+    "placeholders": {
+      "detail": {
+        "type": "String"
+      }
+    }
+  },
+  "errSmbAuthFailed": "فشلت مصادقة SMB، تحقق من اسم المستخدم وكلمة المرور",
+  "errSmbShareNotFound": "لم يتم العثور على مجلد مشاركة SMB المحدد",
+  "errWebdavConnectFailed": "فشل اتصال WebDAV: {detail}",
+  "@errWebdavConnectFailed": {
+    "placeholders": {
+      "detail": {
+        "type": "String"
+      }
+    }
+  },
+  "errWebdavAuthFailed": "فشلت مصادقة WebDAV، تحقق من البيانات أو الرمز",
+  "errWebdavNotFound": "مسار WebDAV غير موجود (HTTP 404)",
+  "errNfsConnectFailed": "فشل اتصال NFS: {detail}",
+  "@errNfsConnectFailed": {
+    "placeholders": {
+      "detail": {
+        "type": "String"
+      }
+    }
+  },
+  "errNfsMountFailed": "فشل تحميل NFS، تحقق من مسار التصدير والصلاحيات",
+  "errSourceTimeout": "انتهت مهلة الاتصال، تحقق من الشبكة أو عنوان الخادم",
+  "errGenericFailed": "فشلت العملية: {detail}",
+  "@errGenericFailed": {
+    "placeholders": {
+      "detail": {
+        "type": "String"
+      }
+    }
+  },
+  "brwSiteBingSearch": "بحث Bing",
+  "brwSiteBilibili": "Bilibili",
+  "brwBookmarkRemoved": "تمت إزالة الإشارة المرجعية",
+  "brwBookmarkAdded": "تمت الإضافة إلى الإشارات المرجعية",
+  "brwBookmarkAddedToFolder": "تمت الإضافة إلى مجلد «{folder}»",
+  "@brwBookmarkAddedToFolder": {
+    "placeholders": {
+      "folder": {
+        "type": "String"
+      }
+    }
+  },
+  "brwSniffedTag": "ملتقط من المتصفح",
+  "brwSniffedSourceName": "موارد المتصفح الملتقطة",
+  "brwSavedToNetworkLib": "تم الحفظ في «المكتبة ← الشبكة»",
+  "brwDailyLimitTitle": "اكتمل حد التنزيل اليومي",
+  "brwDailyLimitBody": "تسمح النسخة المجانية بـ {limit} تنزيلات يوميًا (المستخدم اليوم {usedToday}/{limit})، ويتجدد الساعة 0:00. التشغيل المباشر والحفظ في مكتبة الشبكة بلا حد؛ رقِّ إلى Pro لتنزيلات غير محدودة.",
+  "@brwDailyLimitBody": {
+    "placeholders": {
+      "limit": {
+        "type": "String"
+      },
+      "usedToday": {
+        "type": "String"
+      }
+    }
+  },
+  "brwViewProBenefits": "عرض مزايا Pro",
+  "brwDownloadStartedTo": "بدأ التنزيل إلى {target}…",
+  "@brwDownloadStartedTo": {
+    "placeholders": {
+      "target": {
+        "type": "String"
+      }
+    }
+  },
+  "brwViewProgress": "عرض التقدم",
+  "brwDownloadedTo": "تم التنزيل إلى {target}",
+  "@brwDownloadedTo": {
+    "placeholders": {
+      "target": {
+        "type": "String"
+      }
+    }
+  },
+  "brwPlayNow": "تشغيل الآن",
+  "brwDownloadInterrupted": "توقف التنزيل (يمكن الاستكمال من صفحة المهام): {error}",
+  "@brwDownloadInterrupted": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "brwExportBookmarksDialogTitle": "تصدير ملف إشارات Chrome المرجعية",
+  "brwBookmarksExported": "تم تصدير الإشارات (متوافق مع Chrome/Edge)",
+  "brwBookmarksCopiedHtml": "تم نسخ HTML لإشارات Chrome إلى الحافظة",
+  "brwImportBookmarksDialogTitle": "استيراد ملف HTML لإشارات Chrome / Edge",
+  "brwImportNoValidBookmarks": "لم يتم العثور على إشارات صالحة في الملف",
+  "brwBookmarksImportedCount": "تم استيراد {count} إشارة جديدة",
+  "@brwBookmarksImportedCount": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "brwBookmarksSheetTitle": "الإشارات المرجعية ({count})",
+  "@brwBookmarksSheetTitle": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "brwImportBtn": "استيراد",
+  "brwExportChromeBtn": "تصدير Chrome",
+  "brwAllCount": "الكل ({count})",
+  "@brwAllCount": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "brwUngrouped": "غير مصنف",
+  "brwBookmarksEmpty": "لا توجد إشارات بعد؛ اضغط النجمة في شريط العنوان للحفظ",
+  "brwBookmarkFolderEmpty": "لا توجد إشارات في هذا المجلد",
+  "brwMoveFolderTooltip": "نقل إلى مجلد",
+  "brwHistorySheetTitle": "سجل التصفح ({count})",
+  "@brwHistorySheetTitle": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "brwClearAll": "مسح الكل",
+  "brwHistoryEmpty": "لا يوجد سجل تصفح",
+  "brwErudaExecFailed": "[AIxPlayer] فشل تشغيل Eruda: {error}",
+  "@brwErudaExecFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "brwOpenPageFirstForScript": "افتح صفحة ويب أولًا قبل تشغيل السكربت",
+  "brwScriptRanOnPage": "تم تشغيل «{name}» على الصفحة الحالية",
+  "@brwScriptRanOnPage": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "brwHome": "الرئيسية",
+  "brwHomeSearchHint": "ابحث أو أدخل عنوان URL",
+  "brwGoTooltip": "انتقال",
+  "brwFrequentSites": "المواقع المتكررة",
+  "brwMyBookmarks": "إشاراتي المرجعية",
+  "brwManageExport": "إدارة / تصدير",
+  "brwNavBack": "رجوع",
+  "brwNavForward": "تقدم",
+  "brwStopLoading": "إيقاف التحميل",
+  "brwMenuTooltip": "قائمة المتصفح",
+  "brwMenuBookmarks": "الإشارات",
+  "brwMenuHistory": "السجل",
+  "brwMenuDownloads": "التنزيلات",
+  "brwMenuUserscripts": "سكربتات Via",
+  "brwAdblockOn": "حجب الإعلانات: يعمل",
+  "brwAdblockOff": "حجب الإعلانات: متوقف",
+  "brwAddBookmark": "إضافة إشارة",
+  "brwReloadPage": "إعادة تحميل",
+  "brwBackToHome": "العودة للرئيسية",
+  "brwAddressBarHint": "أدخل رابطًا أو كلمات بحث",
+  "brwUnbookmarkTooltip": "إزالة الإشارة",
+  "brwBookmarkTooltip": "إضافة إشارة",
+  "brwDownloadingBannerPct": "جارٍ التنزيل ({count}): {title} · {pct}%",
+  "@brwDownloadingBannerPct": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      },
+      "title": {
+        "type": "String"
+      },
+      "pct": {
+        "type": "String"
+      }
+    }
+  },
+  "brwDownloadingBannerSize": "جارٍ التنزيل ({count}): {title} · {size}",
+  "@brwDownloadingBannerSize": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      },
+      "title": {
+        "type": "String"
+      },
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "brwView": "عرض",
+  "brwPageLoadFailed": "فشل تحميل الصفحة: {desc} ({type})",
+  "@brwPageLoadFailed": {
+    "placeholders": {
+      "desc": {
+        "type": "String"
+      },
+      "type": {
+        "type": "String"
+      }
+    }
+  },
+  "brwReturnHome": "العودة للرئيسية",
+  "brwFoundVideosCount": "تم العثور على {count} فيديو",
+  "@brwFoundVideosCount": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "brwSniffedVideosCount": "تم التقاط {count} فيديو",
+  "@brwSniffedVideosCount": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "brwProbingDurationSize": "جارٍ فحص المدة والحجم…",
+  "brwNoSniffedVideos": "لم يتم التقاط أي فيديوهات قابلة للتنزيل بعد",
+  "brwRenameFileTooltip": "تعديل اسم الملف",
+  "brwProbing": "جارٍ الفحص…",
+  "brwVariantHighest": "{label} (أعلى جودة)",
+  "@brwVariantHighest": {
+    "placeholders": {
+      "label": {
+        "type": "String"
+      }
+    }
+  },
+  "brwPlay": "تشغيل",
+  "brwDownload": "تنزيل",
+  "brwCustomFileNameTitle": "تخصيص اسم الملف",
+  "brwDownloadFileNameLabel": "اسم ملف التنزيل (دون الامتداد)",
+  "brwSelectedFileEmpty": "الملف المحدد فارغ",
+  "brwScriptImported": "تم استيراد السكربت: {name}",
+  "@brwScriptImported": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "brwImportFailed": "فشل الاستيراد: {error}",
+  "@brwImportFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "brwUserscriptSheetTitle": "إدارة سكربتات Via / المستخدم ({count})",
+  "@brwUserscriptSheetTitle": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "brwErudaTitle": "مصحح الصفحة (Eruda)",
+  "brwErudaSubtitle": "يُحمّل عند الحاجة من CDN دون زيادة الحجم، يعرض زرًا عائمًا للتصحيح",
+  "brwRun": "تشغيل",
+  "brwPasteUserscriptLabel": "الصق سكربت JS (يدعم // ==UserScript==)",
+  "brwImportFile": "استيراد ملف",
+  "brwAddScript": "إضافة سكربت",
+  "brwConsoleLogsTitle": "سجلات وحدة التحكم ({count})",
+  "@brwConsoleLogsTitle": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "brwConsoleLogsEmpty": "لا توجد سجلات بعد (تظهر هنا مخرجات console وأخطاء السكربت)",
+  "brwEditScriptTitle": "تعديل السكربت",
+  "brwScriptNameLabel": "اسم السكربت",
+  "brwScriptMatchesLabel": "قواعد المطابقة (مفصولة بفاصلة مثل *://*/*)",
+  "brwScriptCodeLabel": "شيفرة JS",
+  "brwNameLabel": "الاسم",
+  "brwFolderInputLabel": "المجلد (اتركه فارغًا لغير مصنف أو أدخل اسمًا جديدًا)",
+  "brwMoveBookmarkFolderTitle": "نقل الإشارة إلى مجلد",
+  "brwFolderNameInputLabel": "اسم المجلد (اتركه فارغًا لغير مصنف)",
+  "brwOpenWindowTitle": "فتح نافذة",
+  "brwCloseWindowTooltip": "إغلاق النافذة",
+  "feedModeSequential": "تشغيل متسلسل",
+  "feedModeListLoop": "تكرار القائمة",
+  "feedModeSingleLoop": "تكرار الفيديو",
+  "feedModeShuffleNoRepeat": "عشوائي دون تكرار",
+  "feedModeSmartRecommend": "توصيات ذكية",
+  "feedModeUnwatchedRecommend": "غير مشاهد مقترح",
+  "feedDefaultLocalSourceName": "مكتبة الجهاز (افتراضي)",
+  "feedAiNotConfiguredTitle": "AI غير مُعدّ بعد",
+  "feedAiNotConfiguredContent": "لم يتم إعداد AI بعد، يرجى الانتقال إلى الإعدادات أولًا",
+  "feedAiGoToSettingsBtn": "الإعداد",
+  "feedIntroTitle": "تلميحات المشاهدة",
+  "feedIntroContent": "· اضغط مطولًا على الشاشة في أي وقت لضبط «مصدر المحتوى» (حتى مجلدات محددة محليًا أو على NAS)، والسرعة، والتفاصيل، والسطوع، وتعزيز الصوت 200%.\n· اضغط مطولًا للتسريع واسحب لقفل الأسفل لتثبيت السرعة أو فكها.",
+  "feedIntroDontShowAgain": "عدم الإظهار مجددًا",
+  "feedIntroConfirm": "تأكيد",
+  "feedLocalCacheDeleted": "تم حذف التخزين المؤقت المحلي",
+  "feedLocalCacheStarted": "بدأ التخزين المؤقت المحلي في الخلفية",
+  "feedAlreadyDownloadedPermanent": "تم تنزيل هذا الفيديو محليًا بشكل دائم",
+  "feedPromotingCacheToDownload": "جارٍ تحويل التخزين المؤقت إلى تنزيل دائم…",
+  "feedPromotedToDestination": "تم الحفظ الدائم في {dest}",
+  "@feedPromotedToDestination": {
+    "placeholders": {
+      "dest": {
+        "type": "String"
+      }
+    }
+  },
+  "feedPromoteFailedRetry": "فشل التحويل، أعد المحاولة",
+  "feedPermanentDownloadStarted": "بدأ التنزيل الدائم إلى {dest}",
+  "@feedPermanentDownloadStarted": {
+    "placeholders": {
+      "dest": {
+        "type": "String"
+      }
+    }
+  },
+  "feedResumedAtPosition": "تم الاستئناف من {time}",
+  "@feedResumedAtPosition": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "feedProSmartRecommendTitle": "توصيات AI الذكية",
+  "feedProSmartRecommendDesc": "توصيات AI متاحة في نسخة Pro. يظل التشغيل المتسلسل والتكرار والعشوائي دون تكرار مجانيًا.",
+  "feedProAiEnrichTitle": "تحليل AI والوسم التلقائي",
+  "feedProAiEnrichDesc": "تحليل إطارات الفيديو بـ AI والوسم التلقائي متاح في Pro. تظل الوسوم اليدوية وقراءة .nfo مجانية.",
+  "feedCastSystemHint": "افتح «البث اللاسلكي / عكس الشاشة» من إعدادات النظام للبث",
+  "feedAiEnriching": "جارٍ التحليل وتوليد الوسوم…",
+  "feedAiEnrichSuccess": "اكتمل {source}: تم توليد {count} وسم",
+  "@feedAiEnrichSuccess": {
+    "placeholders": {
+      "source": {
+        "type": "String"
+      },
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "feedAiEnrichFailed": "فشل التحليل/الجلب: {error}",
+  "@feedAiEnrichFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "feedDeletePermanentTitle": "تأكيد الحذف النهائي؟",
+  "feedDeletePermanentContent": "سيتم حذف «{title}» نهائيًا. لا ينتقل الحذف عن بُعد على SMB إلى سلة المحذوفات ولا يمكن التراجع.",
+  "@feedDeletePermanentContent": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "feedDeletePermanentConfirmBtn": "حذف نهائي",
+  "feedDeleteMissingCleaned": "الملف غير موجود، تم تنظيف السجل المتبقي: {title}",
+  "@feedDeleteMissingCleaned": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "feedDeleteMissingOrNoPerm": "فشل الحذف: الملف غير موجود أو لا توجد صلاحية",
+  "feedDeletePermanentDone": "تم الحذف نهائيًا: {title}",
+  "@feedDeletePermanentDone": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "feedDeleteFailed": "فشل الحذف: {error}",
+  "@feedDeleteFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "feedTrashCanceled": "تم إلغاء التنظيف ولم يُنقل الفيديو",
+  "feedTrashFailed": "فشل التنظيف: {error}",
+  "@feedTrashFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "feedMovedToTrash": "تم النقل إلى سلة التنظيف: {title}",
+  "@feedMovedToTrash": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "feedUndoTrashFailed": "فشل التراجع: {error}",
+  "@feedUndoTrashFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "feedUnfavoritedToast": "تمت الإزالة من المفضلة",
+  "feedNetworkSlowWithSpeed": "الشبكة بطيئة · يوصى بـ {speed} أو التخزين المؤقت بالضغط المطوّل",
+  "@feedNetworkSlowWithSpeed": {
+    "placeholders": {
+      "speed": {
+        "type": "String"
+      }
+    }
+  },
+  "feedNetworkSlowGeneric": "الشبكة بطيئة · بدّل لشبكة أثبت أو اضغط مطولًا للتخزين المؤقت",
+  "feedVideoLoadFailed": "فشل تحميل الفيديو",
+  "feedVideoLoadFailedDetail": "فشل تحميل الفيديو: {error}",
+  "@feedVideoLoadFailedDetail": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "feedNetworkPlayFailed": "تعذر تشغيل فيديو الشبكة حاليًا، تحقق من الشبكة أو الخادم وأعد المحاولة",
+  "feedReloadVideo": "إعادة التحميل",
+  "feedUnlockScreenTooltip": "إلغاء قفل الشاشة",
+  "feedLockScreenTooltip": "قفل الشاشة",
+  "feedSpeedLabel": "السرعة",
+  "feedAiRecommendBadge": "توصية AI · {reason}",
+  "@feedAiRecommendBadge": {
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "feedNoPlayableVideo": "لا توجد فيديوهات قابلة للتشغيل",
+  "feedSourceSummaryAll": "كل الفيديوهات (محلي + شبكة)",
+  "feedSourceSummaryCustomEmpty": "مخصص (لم يُحدَّد شيء)",
+  "feedSourceSummaryCustomSourcesFolders": "مخصص ({sources} مصدر · {folders} مجلد)",
+  "@feedSourceSummaryCustomSourcesFolders": {
+    "placeholders": {
+      "sources": {
+        "type": "String"
+      },
+      "folders": {
+        "type": "String"
+      }
+    }
+  },
+  "feedSourceSummaryCustomSelectedCount": "مخصص (محدد {count} مصدر)",
+  "@feedSourceSummaryCustomSelectedCount": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "feedSourceSummaryCustomNames": "مخصص: {names}",
+  "@feedSourceSummaryCustomNames": {
+    "placeholders": {
+      "names": {
+        "type": "String"
+      }
+    }
+  },
+  "feedSourceSummaryCustomNamesMore": "مخصص: {names} وغيرها ({count} مصادر)",
+  "@feedSourceSummaryCustomNamesMore": {
+    "placeholders": {
+      "names": {
+        "type": "String"
+      },
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "feedSourceListSeparator": "، ",
+  "feedFolderRootName": "(المجلد الجذري)",
+  "feedSourceSheetTitle": "مصدر محتوى المشاهدة",
+  "feedSourcePickHeader": "اختر المصادر والمجلدات ({selected}/{total})",
+  "@feedSourcePickHeader": {
+    "placeholders": {
+      "selected": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "feedSourceDeselectAll": "إلغاء الكل",
+  "feedSourceNoConfigured": "لا توجد مصادر مُعدة بعد، انتقل إلى «المكتبة» لفحص الجهاز أو إضافة مصدر شبكة.",
+  "feedSourceAllFoldersSubtitle": "{type} · كل المجلدات",
+  "@feedSourceAllFoldersSubtitle": {
+    "placeholders": {
+      "type": {
+        "type": "String"
+      }
+    }
+  },
+  "feedSourceLimitedFoldersSubtitle": "{type} · محدد بـ {count} مجلد",
+  "@feedSourceLimitedFoldersSubtitle": {
+    "placeholders": {
+      "type": {
+        "type": "String"
+      },
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "feedSourceCollapseFoldersTooltip": "طي المجلدات",
+  "feedSourceExpandFoldersTooltip": "تحديد متعدد للمجلدات الشجرية",
+  "feedSourceCollapseAll": "طي الكل",
+  "feedSourceExpandAll": "توسيع الكل",
+  "feedSourceRestoreAllFolders": "استعادة كل المجلدات",
+  "feedOptFavoriteTapToCancel": "اضغط للإزالة",
+  "feedOptNotFavorited": "غير مفضل",
+  "feedOptAiEnrichTitle": "تحليل AI / جلب الوسوم",
+  "feedOptCachedDeleteTitle": "مخزّن محليًا · حذف النسخة المؤقتة",
+  "feedOptCacheToLocalTitle": "تخزين مؤقت محليًا",
+  "feedOptCachedBadge": "مخزّن",
+  "feedOptTempCleanableBadge": "مؤقت قابل للتنظيف",
+  "feedOptDownloadedTitle": "منزّل دائمًا في المعرض",
+  "feedOptDownloadingTitle": "جارٍ التنزيل الدائم إلى المعرض…",
+  "feedOptPromoteCacheTitle": "تحويل التخزين المؤقت لتنزيل دائم",
+  "feedOptDownloadPermanentTitle": "تنزيل إلى المعرض (حفظ دائم)",
+  "feedOptDownloadedBadge": "منزّل",
+  "feedOptDownloadingBadge": "جارٍ التنزيل",
+  "feedOptQuickPromoteBadge": "تحويل فوري",
+  "feedOptExemptCleanBadge": "محمي من التنظيف",
+  "feedOptVideoDetailsTitle": "تفاصيل الفيديو",
+  "feedOptVideoDetailsTrailing": "الترميز / الدقة / معدل البت",
+  "feedOptBrightnessTitle": "السطوع",
+  "feedOptResetDefault": "افتراضي",
+  "feedOptVolumeTitle": "مستوى الصوت",
+  "feedOptVolumeBoostBadge": "{percent}% (تعزيز)",
+  "@feedOptVolumeBoostBadge": {
+    "placeholders": {
+      "percent": {
+        "type": "String"
+      }
+    }
+  },
+  "feedOptVolumeBoostLabel": "تعزيز {percent}%",
+  "@feedOptVolumeBoostLabel": {
+    "placeholders": {
+      "percent": {
+        "type": "String"
+      }
+    }
+  },
+  "feedOptVideoFitTitle": "نسبة العرض",
+  "feedOptVideoZoomTitle": "تكبير الشاشة",
+  "feedOptPlaybackOrderTitle": "ترتيب التشغيل",
+  "feedOptCastTitle": "البث",
+  "feedOptCastTrailing": "إعدادات البث اللاسلكي",
+  "feedOptAudioOnlyTitle": "وضع الاستماع",
+  "feedOptAudioOnlyOnTrailing": "مفعّل (اضغط للإيقاف)",
+  "feedOptAudioOnlyOffTrailing": "استماع في الخلفية وتوفير البطارية",
+  "feedOptClearScreenTitle": "شاشة صافية",
+  "feedOptRotateScreenTitle": "تدوير الشاشة",
+  "feedOptClearScreenOffTrailing": "إخفاء الأزرار والنصوص",
+  "feedDetailsSourceLocal": "مكتبة محلية",
+  "feedDetailsSourceSmb": "مشاركة SMB محلية",
+  "feedDetailsSourceWebdav": "مكتبة WebDAV بعيدة",
+  "feedDetailsSourceNfs": "مشاركة NFS محلية",
+  "feedDetailsSourceRemoteFeed": "اشتراك شبكة / بث ملتقط",
+  "feedDetailsSourceScript": "مصدر إضافة",
+  "feedDetailsVideoBitrate": "الفيديو {rate}",
+  "@feedDetailsVideoBitrate": {
+    "placeholders": {
+      "rate": {
+        "type": "String"
+      }
+    }
+  },
+  "feedDetailsAudioBitrate": "الصوت {rate}",
+  "@feedDetailsAudioBitrate": {
+    "placeholders": {
+      "rate": {
+        "type": "String"
+      }
+    }
+  },
+  "feedDetailsFieldTitle": "العنوان",
+  "feedDetailsFieldContainer": "الصيغة",
+  "feedDetailsFieldVideoCodec": "ترميز الفيديو",
+  "feedDetailsFieldAudioCodec": "ترميز الصوت",
+  "feedDetailsFieldResolution": "الدقة",
+  "feedDetailsFieldFps": "الإطارات/ث",
+  "feedDetailsFieldBitrate": "معدل البت",
+  "feedDetailsFieldDuration": "المدة",
+  "feedDetailsFieldSize": "حجم الملف",
+  "feedDetailsFieldSource": "المصدر",
+  "feedDetailsFieldPath": "المسار / الرابط",
+  "feedSpeedPickerTitle": "سرعة التشغيل",
+  "feedSpeedNormal1x": "1.0x عادي",
+  "feedZoomRestoredToast": "استعادة الحجم",
+  "feedZoomPercentToast": "التكبير {pct}%",
+  "@feedZoomPercentToast": {
+    "placeholders": {
+      "pct": {
+        "type": "String"
+      }
+    }
+  },
+  "feedSpeedRestored1xToast": "تمت العودة لسرعة 1x",
+  "feedSpeedLocked2xToast": "تم قفل السرعة عند 2x",
+  "feedSpeedSwitchedToast": "تم التبديل إلى {speed}",
+  "@feedSpeedSwitchedToast": {
+    "placeholders": {
+      "speed": {
+        "type": "String"
+      }
+    }
+  },
+  "feedZoomResetButton": "إعادة ضبط",
+  "feedDeleteReleaseConfirm": "أفلت للحذف",
+  "feedDeleteSlideInHint": "اسحب هنا للحذف",
+  "feedSpeedReleaseRestore1x": "أفلت للعودة لـ 1x",
+  "feedSpeedReleaseLock2x": "أفلت لقفل 2x",
+  "feedSpeedSlideDownLock2x": "اسحب للأسفل لقفل 2x",
+  "feedSpeedSlideSelectHint": "اسحب لاختيار السرعة · أفلت لتطبيق {speed}",
+  "@feedSpeedSlideSelectHint": {
+    "placeholders": {
+      "speed": {
+        "type": "String"
+      }
+    }
+  },
+  "setFavIconTitle": "نمط أيقونة المفضلة",
+  "setFavIconBuiltinSection": "أيقونات مدمجة ناعمة",
+  "setFavIconCustomSection": "أيقونة مخصصة مستوردة",
+  "setFavIconCustomFeatureName": "أيقونة مفضلة مخصصة",
+  "setFavIconCustomProDesc": "استيراد صورة محلية كأيقونة مفضلة متاح في Pro. الأيقونات المدمجة مجانية تمامًا.",
+  "setFavIconWebUnsupported": "معاينة Web لا تدعم استيراد الصور المحلية",
+  "setFavIconPickerTitle": "اختر أيقونة مفضلة مخصصة",
+  "setFavIconImportedSnack": "تم استيراد أيقونة المفضلة المخصصة وتطبيقها",
+  "setFavIconImportRowTitle": "استيراد من المعرض (PNG / JPG)",
+  "setFavIconImportSelectedSub": "تم استيراد أيقونة، اضغط لإعادة الاختيار",
+  "setFavIconImportEmptySub": "يوصى بأيقونة PNG بخلفية شفافة",
+  "setFavIconClearRestore": "مسح الأيقونة المخصصة واستعادة الافتراضي",
+  "setFavIconDisplayModeSection": "وضع العرض",
+  "setFavIconHiddenSub": "يخفي أيقونة المفضلة من شاشة التشغيل مع بقائها في قائمة الضغط المطوّل وعند النقر المزدوج",
+  "setGestureTitle": "إعدادات الإيماءات",
+  "setGesturePortraitSection": "الوضع العمودي",
+  "setGestureLandscapeSection": "ملء الشاشة الأفقي",
+  "setGestureVerticalSection": "السحب العمودي (يسار 1/4 · يمين 1/4)",
+  "setGestureLeftBrightnessTitle": "سحب اليسار لضبط السطوع",
+  "setGestureLeftBrightnessSub": "اسحب أعلى/أسفل في الربع الأيسر (5%~100%)",
+  "setGestureRightVolumeTitle": "سحب اليمين لضبط الصوت",
+  "setGestureRightVolumeSub": "اسحب أعلى/أسفل في الربع الأيمن (0%~200%)",
+  "setGestureEdgeSection": "الضغط المطوّل على الحواف (الوضع الكلاسيكي)",
+  "setGestureLeftEdgeTitle": "ضغط مطوّل على الحافة اليسرى",
+  "setGestureLeftEdgeSheetTitle": "وظيفة الحافة اليسرى",
+  "setGestureRightEdgeTitle": "ضغط مطوّل على الحافة اليمنى",
+  "setGestureRightEdgeSheetTitle": "وظيفة الحافة اليمنى",
+  "setGestureQuickBothVariable": "متعدد السرعات للجانبين",
+  "setGestureQuickBothFixed2x": "سرعة 2x للجانبين",
+  "setGestureSpeedBarSection": "نمط شريط السرعة الجانبي",
+  "setGestureClassicTitle": "إيماءات كلاسيكية",
+  "setGestureClassicSub": "نقرة إيقاف/تشغيل · نقرتان مفضلة · مطوّل قائمة التشغيل",
+  "setGestureDouyinTitle": "وضع Douyin المميز",
+  "setGestureDouyinSub": "نقرة إظهار/إخفاء الشريط · نقرتان إيقاف/تشغيل · مطوّل تسريع",
+  "setVideoFitTitle": "نسبة العرض والملء",
+  "setVideoFitLandscapeSection": "الوضع الأفقي (موصى به: ملء الشاشة)",
+  "setVideoFitPortraitSection": "الوضع العمودي (موصى به: ملاءمة الشاشة)",
+  "setVideoFitContainTitle": "ملاءمة الشاشة (النسبة الأصلية)",
+  "setVideoFitContainSub": "يحفظ المحتوى كاملًا وقد يظهر شريط أسود عند اختلاف النسبة",
+  "setVideoFitCoverTitle": "ملء الشاشة (قص متناسب)",
+  "setVideoFitCoverSub": "يملأ الشاشة بالتناسب دون حواف سوداء مع قص طفيف",
+  "setVideoFitFillTitle": "تمديد لملء الشاشة",
+  "setVideoFitFillSub": "يملأ الشاشة دون قص وقد يحدث تشوه طفيف عند اختلاف النسبة",
+  "setNetFeedTitle": "إعدادات اشتراكات الشبكة وWebDAV",
+  "setNetFeedSavedSnack": "تم حفظ إعدادات اشتراكات الشبكة وWebDAV",
+  "setNetFeedIntro": "اضبط الرؤوس الافتراضية وسياسة التحديث لاشتراكات M3U/JSON والبث البعيد. يمكن لكل مصدر تجاوزها.",
+  "setNetFeedUaLabel": "User-Agent الافتراضي (اختياري)",
+  "setNetFeedRefererLabel": "Referer الافتراضي (اختياري)",
+  "setNetFeedRefreshTitle": "فترة التحديث التلقائي للاشتراك",
+  "setNetFeedRefreshSub": "فحص التحديثات كل {hours} ساعة",
+  "@setNetFeedRefreshSub": {
+    "placeholders": {
+      "hours": {
+        "type": "String"
+      }
+    }
+  },
+  "setNetFeedHoursUnit": "{hours} ساعة",
+  "@setNetFeedHoursUnit": {
+    "placeholders": {
+      "hours": {
+        "type": "String"
+      }
+    }
+  },
+  "setNetFeedDaysUnit": "{days} يوم",
+  "@setNetFeedDaysUnit": {
+    "placeholders": {
+      "days": {
+        "type": "String"
+      }
+    }
+  },
+  "setNetCacheTitle": "إعدادات التخزين المؤقت للشبكة",
+  "setNetCacheThumbClearedSnack": "تم مسح ذاكرة أغلفة الفيديو",
+  "setNetCacheClearedSnack": "تم مسح ذاكرة فيديو الشبكة",
+  "setNetCacheStrategySheetTitle": "سياسة تخزين فيديو الشبكة",
+  "setNetCacheThumbPolicySheetTitle": "سياسة استخراج أغلفة الشبكة",
+  "setNetCacheRetentionSheetTitle": "مدة الاحتفاظ بالتخزين المؤقت",
+  "setNetCacheThumbCapSheetTitle": "الحد الأقصى لذاكرة الأغلفة",
+  "setNetCacheRemoteFolderUpdatedSnack": "تم تحديث مجلدات المعاينة؛ أعد فحص مكتبة الشبكة للتطبيق",
+  "setNetCacheMaxSizeSheetTitle": "الحد الأقصى لذاكرة فيديو الشبكة",
+  "setNetCacheIosLocTitle": "مكان حفظ تنزيلات iOS",
+  "setNetCacheStorageSection": "المساحة المستخدمة والتنظيف",
+  "setNetCacheUsageTitle": "مساحة فيديو الشبكة المؤقتة",
+  "setNetCacheUsageSub": "المستخدم {size} ({count} فيديو) · الحد {cap}",
+  "@setNetCacheUsageSub": {
+    "placeholders": {
+      "size": {
+        "type": "String"
+      },
+      "count": {
+        "type": "String"
+      },
+      "cap": {
+        "type": "String"
+      }
+    }
+  },
+  "setNetCacheTasksTitle": "مهام التخزين والتقدم",
+  "setNetCacheTasksActive": "{count} قيد التنفيذ",
+  "@setNetCacheTasksActive": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "setNetCacheTasksViewList": "عرض القائمة",
+  "setNetCachePolicySection": "سياسة التخزين التلقائي والاحتفاظ",
+  "setNetCacheStrategyTitle": "سياسة بدء التخزين",
+  "setNetCacheRetentionTitle": "مدة الاحتفاظ",
+  "setNetCacheMaxSizeTitle": "حد السعة",
+  "setNetCacheThumbPolicyTitle": "استخراج أغلفة الشبكة",
+  "setNetCacheSidecarTitle": "أولوية صور المعاينة الجاهزة من NAS",
+  "setNetCacheSidecarSub": "يطابق الصور بنفس الاسم في نفس المجلد ومجلدات المعاينة تلقائيًا",
+  "setNetCacheRemoteFolderTitle": "أسماء مجلدات صور المعاينة",
+  "setNetCacheThumbCurrentSize": "المستخدم حاليًا {size}",
+  "@setNetCacheThumbCurrentSize": {
+    "placeholders": {
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "setNetCacheRemoteFolderDesc": "افصل الأسماء بفواصل. يبحث التطبيق عن صور JPG/PNG/WebP بنفس الاسم في المجلد نفسه وهذه المجلدات الفرعية.",
+  "setNetCacheRestoreDefault": "استعادة الافتراضي",
+  "setPlaybackTitle": "إعدادات التشغيل والعرض",
+  "setPlaybackImmersiveSection": "ملء الشاشة الغامر",
+  "setPlaybackImmersiveTitle": "وضع غامر (إخفاء شريط الحالة)",
+  "setPlaybackImmersiveSub": "يخفي شريط الحالة أثناء التشغيل في المشاهدة والمكتبة والمتصفح؛ اسحب من الأعلى لإظهاره مؤقتًا",
+  "setPlaybackAutoClearSection": "إخفاء تلقائي عمودي (الوضع الكلاسيكي)",
+  "setPlaybackAutoClearDesc": "يخفي الأزرار والشريط السفلي تلقائيًا بعد فترة خمول، والمس الشاشة لإظهارها.",
+  "setPlaybackAutoClearCustomChip": "إخفاء مؤقّت",
+  "setPlaybackAutoClearDelayLabel": "تأخير الإخفاء التلقائي",
+  "setPlaybackAutoClearDelayHint": "مثال: 3",
+  "setPlaybackSecondsSuffix": "ثانية",
+  "setPlaybackAutoClearDelayHelper": "النطاق 1 ~ 600 ثانية (افتراضي 3 ثوانٍ)",
+  "setPlaybackHideBottomBarTitle": "إخفاء شريط التبويب أثناء المشاهدة",
+  "setPlaybackHideBottomBarSub": "يخفي التبويبات الأربعة فور دخول صفحة المشاهدة دون وميض",
+  "setPlaybackBottomBarWakeLabel": "طريقة إظهار الشريط السفلي",
+  "setPlaybackWakeBackOnly": "زر الرجوع فقط",
+  "setPlaybackWakeTapOrBack": "لمس الشاشة / زر الرجوع",
+  "setPlaybackWakeBackOnlyDesc": "النقر للتشغيل لا يُظهر الشريط؛ يظهر فقط عند الضغط على زر الرجوع.",
+  "setPlaybackWakeTapOrBackDesc": "يظهر الشريط عند النقر لإظهار العناصر أو الضغط على زر الرجوع.",
+  "setPlaybackAutoResumeSection": "الاستئناف التلقائي (حفظ التقدم)",
+  "setPlaybackAutoResumeTitle": "تفعيل الاستئناف التلقائي",
+  "setPlaybackAutoResumeSub": "الانتقال تلقائيًا إلى آخر موضع عند إعادة فتح الفيديو",
+  "setPlaybackResumeMinLabel": "الحد الأدنى لمدة الاستئناف",
+  "setPlaybackMinutesSuffix": "دقيقة",
+  "setPlaybackResumeMinHelper": "0 يعني بلا حد (افتراضي ≥ 3 دقائق لتجنب المقاطع القصيرة)",
+  "setPlaybackResumeToastTitle": "تنبيه جانبي عند الاستئناف",
+  "setPlaybackResumeToastSub": "يعرض تنبيهًا موجزًا «تم الاستئناف من XX:XX» أسفل الشاشة",
+  "setPlaybackResumeSafeRule": "قاعدة الأمان: يعمل فقط عند تشغيل ≥ 10 ثوانٍ وتبقي ≥ 15 ثانية (أقل من 95%).",
+  "setPlaybackInfoSection": "مؤشرات الشاشة",
+  "setPlaybackResBadgeTitle": "عرض الدقة عند البدء",
+  "setPlaybackResBadgeSub": "يعرض الدقة (مثل 1920 x 1080) أعلى الشاشة لمدة 3 ثوانٍ عند البدء أو التبديل",
+  "setPlaybackZoomResetTitle": "عرض زر إعادة ضبط التكبير",
+  "setPlaybackZoomResetSub": "يعرض زر «إعادة ضبط» بعد التكبير بإصبعين؛ يمكنك دائمًا النقر بإصبعين للإعادة",
+  "setPlaybackVisualSection": "الشاشة والأيقونات",
+  "setPlaybackVideoFitSub": "عمودي {portrait} · أفقي {landscape}",
+  "@setPlaybackVideoFitSub": {
+    "placeholders": {
+      "portrait": {
+        "type": "String"
+      },
+      "landscape": {
+        "type": "String"
+      }
+    }
+  },
+  "setUpdateCopiedUrlSnack": "تم نسخ رابط التنزيل، افتحه في المتصفح",
+  "setUpdateAvailableTitle": "إصدار جديد متاح {tag}",
+  "@setUpdateAvailableTitle": {
+    "placeholders": {
+      "tag": {
+        "type": "String"
+      }
+    }
+  },
+  "setUpdateCurrentVersion": "الإصدار الحالي: {version}{sizeSuffix}",
+  "@setUpdateCurrentVersion": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      },
+      "sizeSuffix": {
+        "type": "String"
+      }
+    }
+  },
+  "setUpdateDefaultNotes": "صدر تحديث جديد. التثبيت المباشر يحتفظ ببيانات المكتبة والوسوم والإشارات.",
+  "setUpdateIgnoreBtn": "تجاهل هذا الإصدار",
+  "setUpdateLaterBtn": "لاحقًا",
+  "setUpdateNowBtn": "تحديث الآن",
+  "setUpdateCheckFailedTitle": "فشل فحص التحديثات",
+  "setUpdateCheckFailedBody": "{message}\n\nيمكنك المحاولة لاحقًا أو فتح صفحة التنزيل البديلة / GitHub Releases، أو الحصول عليه من مجموعة QQ.",
+  "@setUpdateCheckFailedBody": {
+    "placeholders": {
+      "message": {
+        "type": "String"
+      }
+    }
+  },
+  "setUpdateGithubDlBtn": "تنزيل من GitHub",
+  "setUpdateMirrorDlBtn": "صفحة تنزيل بديلة",
+  "setUpdateInstallLaunchFailed": "تعذر تشغيل مثبّت النظام تلقائيًا، نزّل وثبّت عبر المتصفح.",
+  "setUpdateDownloadingPct": "جارٍ التنزيل…",
+  "setUpdateDownloadingTitle": "جارٍ تنزيل {tag}",
+  "@setUpdateDownloadingTitle": {
+    "placeholders": {
+      "tag": {
+        "type": "String"
+      }
+    }
+  },
+  "setUpdateNeedsPermTitle": "يتطلب إذن التثبيت",
+  "setUpdateDlFailedTitle": "فشل تنزيل التحديث",
+  "setUpdateNeedsPermBody": "اكتمل تنزيل الحزمة.\n\nفعّل «السماح لـ AIxPlayer بتثبيت التطبيقات المجهولة» في إعدادات النظام ثم اضغط «إعادة المحاولة».",
+  "setUpdateDlFailedBody": "{error}\n\nيمكنك فتح صفحة التنزيل عبر المتصفح بدلًا من ذلك.",
+  "@setUpdateDlFailedBody": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "setUpdateNetworkErrorFallback": "خطأ في الشبكة",
+  "setUpdateRetryInstallBtn": "إعادة التثبيت",
+  "setStatsTitle": "تفضيلات وإحصائيات المشاهدة",
+  "setStatsPeriodDay": "يوم",
+  "setStatsPeriodWeek": "أسبوع",
+  "setStatsPeriodMonth": "شهر",
+  "setStatsPeriodYear": "سنة",
+  "setStatsPeriodCustom": "مخصص",
+  "setStatsWindowAll": "كامل السجل",
+  "setStatsWindowYear": "سنة {year}",
+  "@setStatsWindowYear": {
+    "placeholders": {
+      "year": {
+        "type": "String"
+      }
+    }
+  },
+  "setStatsWindowCustom": "فترة مخصصة",
+  "setStatsAdvFilterTitle": "تصفية زمنية متقدمة",
+  "setStatsQuickRanges": "نطاقات سريعة",
+  "setStatsYesterday": "أمس",
+  "setStatsLast7Days": "آخر 7 أيام",
+  "setStatsLast30Days": "آخر 30 يومًا",
+  "setStatsLastMonth": "الشهر الماضي",
+  "setStatsLastYear": "السنة الماضية",
+  "setStatsDatePickerHelp": "اختر أي أيام / أسابيع / أشهر",
+  "setStatsCustomRangeBtn": "نطاق تاريخ مخصص",
+  "setStatsDurZeroMin": "0 دقيقة",
+  "setStatsDurMin": "{mins} دقيقة",
+  "@setStatsDurMin": {
+    "placeholders": {
+      "mins": {
+        "type": "String"
+      }
+    }
+  },
+  "setStatsDurHours": "{hours} ساعة",
+  "@setStatsDurHours": {
+    "placeholders": {
+      "hours": {
+        "type": "String"
+      }
+    }
+  },
+  "setStatsDurHoursMin": "{hours} س {mins} د",
+  "@setStatsDurHoursMin": {
+    "placeholders": {
+      "hours": {
+        "type": "String"
+      },
+      "mins": {
+        "type": "String"
+      }
+    }
+  },
+  "setStatsAdvFilterTooltip": "تصفية متقدمة (نطاق مخصص)",
+  "setStatsPeriodHint": "تُصنّف حسب آخر مشاهدة · اضغط التاريخ للتصفية المتقدمة",
+  "setStatsHeroAllLabel": "إجمالي وقت المشاهدة التقديري",
+  "setStatsHeroPeriodLabel": "وقت المشاهدة التقديري ({period})",
+  "@setStatsHeroPeriodLabel": {
+    "placeholders": {
+      "period": {
+        "type": "String"
+      }
+    }
+  },
+  "setStatsMetricPlays": "إجمالي التشغيل",
+  "setStatsMetricPlaysVal": "{count} مرة",
+  "@setStatsMetricPlaysVal": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "setStatsMetricCompletion": "متوسط الإكمال",
+  "setStatsMetricFavRatio": "نسبة المفضلة",
+  "setStatsRankTitle": "ترتيب الفيديوهات (اضغط للتشغيل)",
+  "setStatsRankRewatched": "الأكثر إعادةً",
+  "setStatsRankLongest": "الأطول وقتًا",
+  "setStatsRankRecent": "المشاهد مؤخرًا",
+  "setStatsRankEmptyAll": "لا توجد سجلات بعد؛ شاهد بعض الفيديوهات وعد لاحقًا",
+  "setStatsRankEmptyPeriod": "لا توجد سجلات مشاهدة خلال {period}",
+  "@setStatsRankEmptyPeriod": {
+    "placeholders": {
+      "period": {
+        "type": "String"
+      }
+    }
+  },
+  "setStatsRankPlayerTitle": "ترتيب المشاهدة",
+  "setStatsLibraryTitle": "تكوين المكتبة وحجمها",
+  "setStatsNetworkLibLabel": "مكتبة الشبكة (NAS)",
+  "setStatsStorageVal": "{count} فيديو · {size}",
+  "@setStatsStorageVal": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      },
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "setStatsCatRankTitle": "التصنيفات المفضلة",
+  "setStatsCatRankSub": "محسوبة حسب المشاهدات والإكمال والمفضلة",
+  "setStatsCatRankEmpty": "لا توجد بيانات كافية بعد",
+  "setStatsCatMatchPct": "تطابق {pct}%",
+  "@setStatsCatMatchPct": {
+    "placeholders": {
+      "pct": {
+        "type": "String"
+      }
+    }
+  },
+  "setStatsTagRankTitle": "أبرز 8 وسوم مفضلة",
+  "setStatsTagRankEmpty": "لا توجد سجلات وسوم بعد",
+  "setStatsTagCount": "#{tag} ({count})",
+  "@setStatsTagCount": {
+    "placeholders": {
+      "tag": {
+        "type": "String"
+      },
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "setStatsUngrouped": "غير مصنف",
+  "setStatsRowMeta": "تشغيل {plays} · وقت {watch} · إكمال {completion}% · {size}",
+  "@setStatsRowMeta": {
+    "placeholders": {
+      "plays": {
+        "type": "String"
+      },
+      "watch": {
+        "type": "String"
+      },
+      "completion": {
+        "type": "String"
+      },
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "setPinSaveFailedSnack": "فشل حفظ رمز PIN، تحقق من صلاحية التخزين الآمن",
+  "setPinSavedSnack": "تم تشفير رمز PIN وحفظه وتفعيل قفل التطبيق",
+  "setLlmTestingStatus": "جارٍ اختبار اتصال الواجهة...",
+  "setUpdateUpToDateSnack": "لديك أحدث إصدار بالفعل ({version})",
+  "@setUpdateUpToDateSnack": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "setUpdateNetworkRetryFallback": "خطأ في الشبكة، أعد المحاولة لاحقًا",
+  "setLangSectionTop20": "اللغات الشائعة (أفضل 20 · مدققة)",
+  "setLangSectionExtended": "لغات إضافية (دعم موسّع)",
+  "setGestureShortClassic": "كلاسيكي",
+  "setGestureShortDouyin": "Douyin",
+  "setStartupTabTitle": "صفحة البدء الافتراضية",
+  "setStartupTabSub": "يُفتح التطبيق افتراضيًا على: {tab}",
+  "@setStartupTabSub": {
+    "placeholders": {
+      "tab": {
+        "type": "String"
+      }
+    }
+  },
+  "setFeedSourceAllSummary": "كل الفيديوهات (محلي + شبكة)",
+  "setFeedSourceCustomEmpty": "مخصص (لم يُحدَّد شيء)",
+  "setFeedSourceCustomFolders": "مخصص ({sources} مصدر · {folders} مجلد)",
+  "@setFeedSourceCustomFolders": {
+    "placeholders": {
+      "sources": {
+        "type": "String"
+      },
+      "folders": {
+        "type": "String"
+      }
+    }
+  },
+  "setFeedSourceCustomCount": "مخصص (محدد {sources} مصدر)",
+  "@setFeedSourceCustomCount": {
+    "placeholders": {
+      "sources": {
+        "type": "String"
+      }
+    }
+  },
+  "setFeedSourceCustomNames": "مخصص: {names}",
+  "@setFeedSourceCustomNames": {
+    "placeholders": {
+      "names": {
+        "type": "String"
+      }
+    }
+  },
+  "setFeedSourceCustomNamesMore": "مخصص: {names} وغيرها ({count} مصادر)",
+  "@setFeedSourceCustomNamesMore": {
+    "placeholders": {
+      "names": {
+        "type": "String"
+      },
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "setAiHelpTitle": "البروتوكولات والنماذج المدعومة",
+  "setAiHelpS1Title": "1. بروتوكول الواجهة",
+  "setAiHelpS1Body": "يستخدم بروتوكول Chat Completions المتوافق مع OpenAI:\n• اختبار الاتصال: GET <Base URL>/models\n• التحليل والبحث والتوصيات: POST <Base URL>/chat/completions\n• المصادقة: Authorization: Bearer <API Key> (يمكن تركه فارغًا للخادم المحلي)",
+  "setAiHelpS2Title": "2. متطلبات النموذج (مهم)",
+  "setAiHelpS2Body": "يرسل تحليل AI الإطارات عبر image_url (data:image/jpeg;base64,...)؛ لذا يجب اختيار نموذج يدعم الرؤية (Vision / متعدد الوسائط). النماذج النصية فقط تصلح للبحث والتوصيات.",
+  "setAiHelpS3Title": "3. أمثلة شائعة لـ Base URL",
+  "setAiHelpS3Body": "• Ollama (محلي/LAN): http://192.168.1.100:11434/v1\n  نماذج شائعة: qwen2.5-vl:7b وgemma3\n• LM Studio: http://192.168.1.100:1234/v1\n• Google AI Studio (نقطة Gemini المتوافقة):\n  https://generativelanguage.googleapis.com/v1beta/openai\n• خدمات متوافقة أخرى (vLLM، OpenAI، OpenRouter وغيرها): أدخل Base URL ينتهي بـ /v1 مع API Key واسم نموذج الرؤية.",
+  "setAiHelpS4Title": "4. الخصوصية",
+  "setAiHelpS4Body": "لا تُرسل الإطارات أو البيانات الوصفية إلا عند تفعيل ميزات AI يدويًا، ولا تغادر شبكتك عند استخدام عنوان محلي.",
+  "setThemeLockedFeatureName": "سمة {name}",
+  "@setThemeLockedFeatureName": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "setThemeLockedProDesc": "تتضمن النسخة المجانية 3 سمات أساسية (iOS داكن / iOS فاتح / شفق سماوي)، والـ 7 سمات الأخرى متاحة في Pro.",
+  "setSectionAdvanced": "مزايا متقدمة",
+  "setAutoPlayEnterFeedTitle": "تشغيل تلقائي عند فتح المشاهدة",
+  "setAutoPlayEnterFeedSub": "عند الإيقاف يبقى الفيديو متوقفًا مؤقتًا لتجنب الصوت المفاجئ في الأماكن العامة",
+  "setFeedSourceTitle": "مصدر محتوى المشاهدة",
+  "setGestureEntrySub": "عمودي {portrait} · أفقي {landscape}",
+  "@setGestureEntrySub": {
+    "placeholders": {
+      "portrait": {
+        "type": "String"
+      },
+      "landscape": {
+        "type": "String"
+      }
+    }
+  },
+  "setPlaybackImmersivePrefix": "وضع غامر · ",
+  "setPlaybackClearPrefix": "إخفاء {label}",
+  "@setPlaybackClearPrefix": {
+    "placeholders": {
+      "label": {
+        "type": "String"
+      }
+    }
+  },
+  "setPlaybackResumeMinShort": "استئناف ≥{min} د",
+  "@setPlaybackResumeMinShort": {
+    "placeholders": {
+      "min": {
+        "type": "String"
+      }
+    }
+  },
+  "setPlaybackResumeAnyShort": "استئناف بلا حد",
+  "setPlaybackResumeOffShort": "الاستئناف متوقف",
+  "setNetCacheEntrySub": "المستخدم {size} · {strategy} · {retention}",
+  "@setNetCacheEntrySub": {
+    "placeholders": {
+      "size": {
+        "type": "String"
+      },
+      "strategy": {
+        "type": "String"
+      },
+      "retention": {
+        "type": "String"
+      }
+    }
+  },
+  "setSectionNetworkSources": "مصادر الشبكة والسكربتات",
+  "setNetFeedEntrySub": "رؤوس M3U/JSON وتحديث كل {hours} ساعة",
+  "@setNetFeedEntrySub": {
+    "placeholders": {
+      "hours": {
+        "type": "String"
+      }
+    }
+  },
+  "setSectionStats": "إحصائيات وتفضيلات المشاهدة",
+  "setStatsEntryTitle": "تقرير تفضيلات ووقت المشاهدة",
+  "setStatsEntrySub": "عرض إجمالي الوقت ونسبة الإكمال والتصنيفات والوسوم المفضلة",
+  "setStatsProFeatureName": "تقرير إحصائيات المشاهدة",
+  "setStatsProDesc": "إجمالي وقت المشاهدة والترتيب وتحليل المكتبة متاح في نسخة Pro.",
+  "setAiHelpEntrySub": "اطلع على بروتوكول OpenAI ومتطلبات الرؤية وأمثلة Base URL",
+  "setAiModelLabel": "اسم النموذج",
+  "setAiApiKeyLabel": "API Key (اختياري)",
+  "setAiTmdbKeyLabel": "TMDB API Key (اختياري · لجلب الملصقات والوسوم)",
+  "setAiTmdbKeyHint": "اتركه فارغًا لقراءة .nfo المحلي أولًا ثم AI عند عدم التطابق",
+  "setAiStrategyTitle": "استراتيجية التصنيف والوسم بـ AI",
+  "setAiCategoryMgrTitle": "إدارة التصنيفات والوسوم",
+  "setAiCategoryMgrSub": "{cats} تصنيف · {tags} وسم لـ AI (يدعم الإنشاء المجمع)",
+  "@setAiCategoryMgrSub": {
+    "placeholders": {
+      "cats": {
+        "type": "String"
+      },
+      "tags": {
+        "type": "String"
+      }
+    }
+  },
+  "setSectionCommunityPro": "المجتمع وترخيص Pro",
+  "setProActivatedTileTitle": "AIxPlayer Pro · مفعّل",
+  "setProActivateTileTitle": "تفعيل AIxPlayer Pro",
+  "setProActivatedTileSub": "{tier} (رقم {id})",
+  "@setProActivatedTileSub": {
+    "placeholders": {
+      "tier": {
+        "type": "String"
+      },
+      "id": {
+        "type": "String"
+      }
+    }
+  },
+  "setProActivateTileSub": "أدخل مفتاح التفعيل دون إنترنت (AIX-...) لفتح كل المزايا",
+  "setQqGroupTitle": "مجموعة QQ الرسمية لـ AIxPlayer",
+  "setQqGroupSub": "المجموعة: {group} (ملاحظات، نقاش، مفاتيح Pro)",
+  "@setQqGroupSub": {
+    "placeholders": {
+      "group": {
+        "type": "String"
+      }
+    }
+  },
+  "setVersionLoading": "جارٍ قراءة معلومات الإصدار…",
+  "setLicenseProLabel": "Pro ({tier})",
+  "@setLicenseProLabel": {
+    "placeholders": {
+      "tier": {
+        "type": "String"
+      }
+    }
+  },
+  "setLicenseProDebug": "Pro (تصحيح التطوير)",
+  "setLicenseFree": "مجاني",
+  "setAppVersionTitle": "إصدار التطبيق",
+  "setVersionCopiedSnack": "تم نسخ معلومات الإصدار والبيئة",
+  "setCheckUpdateTitle": "التحقق من التحديثات",
+  "setCheckUpdateChecking": "جارٍ التحقق من أحدث إصدار…",
+  "setCheckUpdateIdle": "الفحص الخلفي صامت؛ تظهر التنبيهات عند الفحص اليدوي فقط",
+  "setPinDialogTitle": "تعيين رمز PIN للخصوصية",
+  "setPinDialogLabel": "أدخل 4 إلى 6 أرقام لـ PIN",
+  "setPinDialogMinErr": "يرجى إدخال 4 أرقام على الأقل",
+  "libSizeFilterLabel": "الحجم",
+  "libSizeUnlimited": "بلا حد",
+  "libSizeFilterTitle": "تصفية حجم الملف",
+  "libSizeRangeInvalid": "نطاق غير صالح",
+  "libSizeMatchedCount": "المطابق {matched} / {total}",
+  "@libSizeMatchedCount": {
+    "placeholders": {
+      "matched": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "libSizeQuickRanges": "نطاقات سريعة",
+  "libSizeDragToAdjust": "اسحب لضبط النطاق",
+  "libSizeNoLimit": "دون حد للحجم",
+  "libSizeExactInputHint": "إدخال دقيق (اتركه فارغًا لبلا حد)",
+  "libSizeMin": "الأدنى",
+  "libSizeMax": "الأقصى",
+  "libSizeMinGreaterThanMax": "لا يمكن أن يكون الأدنى أكبر من الأقصى",
+  "libSizeIncludeUnknown": "تضمين الفيديوهات غير معروفة الحجم",
+  "libSizeIncludeUnknownSub": "الاحتفاظ بالعناصر ذات الحجم 0 عند تصفية النطاق",
+  "libSizeApplyMatched": "تطبيق ({matched} مطابق)",
+  "@libSizeApplyMatched": {
+    "placeholders": {
+      "matched": {
+        "type": "String"
+      }
+    }
+  },
+  "libSizeApplyUnlimited": "تطبيق (بلا حد)",
+  "libColdExportLine": "{path}  # {size} | تشغيل {count} مرة",
+  "@libColdExportLine": {
+    "placeholders": {
+      "path": {
+        "type": "String"
+      },
+      "size": {
+        "type": "String"
+      },
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libColdExportCopied": "تم نسخ {count} مسارًا لضغط H.265 إلى الحافظة",
+  "@libColdExportCopied": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libColdConfirmMoveTitle": "تأكيد النقل لسلة التنظيف",
+  "libColdConfirmMoveBody": "حددّت {count} فيديو ({size}).\nيمكن استعادتها لاحقًا من تصفية سلة التنظيف. هل تريد المتابعة؟",
+  "@libColdConfirmMoveBody": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      },
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "libColdConfirmMoveBtn": "تأكيد النقل",
+  "libColdConfirmEmptyTitle": "تأكيد تفريغ سلة التنظيف",
+  "libColdConfirmEmptyBody": "سيؤدي التفريغ لحذف جميع الفيديوهات بداخلها نهائيًا ولا يمكن التراجع! هل تريد المتابعة؟",
+  "libColdEmptyConfirmBtn": "تفريغ نهائي",
+  "libColdSelectedSummary": "محدد {selected} / {total} ({size})",
+  "@libColdSelectedSummary": {
+    "placeholders": {
+      "selected": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      },
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "libColdEmptyState": "لا توجد فيديوهات كبيرة مهملة؛ مساحتك ممتازة!",
+  "libColdItemSub": "{size} · تشغيل {count} · {path}",
+  "@libColdItemSub": {
+    "placeholders": {
+      "size": {
+        "type": "String"
+      },
+      "count": {
+        "type": "String"
+      },
+      "path": {
+        "type": "String"
+      }
+    }
+  },
+  "libDupNoneFound": "لم يتم العثور على مكررات",
+  "libDupSummary": "مكررات دقيقة: {exact} (توفير {reclaim}) · مشتبه بها: {suspected}",
+  "@libDupSummary": {
+    "placeholders": {
+      "exact": {
+        "type": "String"
+      },
+      "reclaim": {
+        "type": "String"
+      },
+      "suspected": {
+        "type": "String"
+      }
+    }
+  },
+  "libDupSelectExtras": "تحديد النسخ الزائدة",
+  "libDupEmptyState": "رائع، لم يتم العثور على فيديوهات مكررة!",
+  "libDupExactBadge": "تطابق تام",
+  "libDupSuspectedBadge": "مشتبه به",
+  "libDupGroupMeta": "{reason} · {count} نسخ",
+  "@libDupGroupMeta": {
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      },
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libDupRecommendedKeep": "يوصى بإبقائه",
+  "libDupItemSub": "{size} · تشغيل {count} · {path}",
+  "@libDupItemSub": {
+    "placeholders": {
+      "size": {
+        "type": "String"
+      },
+      "count": {
+        "type": "String"
+      },
+      "path": {
+        "type": "String"
+      }
+    }
+  },
+  "libCleanupAssistantTitle": "مساعد تنظيف التخزين",
+  "libColdEmptyTrashBtn": "تفريغ السلة",
+  "libCleanupTabCold": "ملفات كبيرة مهملة ({count})",
+  "@libCleanupTabCold": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libCleanupTabDup": "مكررات ({count})",
+  "@libCleanupTabDup": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libColdExportBtn": "تصدير قائمة الترميز",
+  "libCleanupMoveToTrashBtn": "نقل للسلة ({count})",
+  "@libCleanupMoveToTrashBtn": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libFolderGoUp": "للأعلى",
+  "libFolderSubInfoWithSubs": "{videos} فيديو · {subs} مجلد فرعي · {size}",
+  "@libFolderSubInfoWithSubs": {
+    "placeholders": {
+      "videos": {
+        "type": "String"
+      },
+      "subs": {
+        "type": "String"
+      },
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "libFolderSubInfo": "{videos} فيديو · {size}",
+  "@libFolderSubInfo": {
+    "placeholders": {
+      "videos": {
+        "type": "String"
+      },
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "libFolderAppOnlyBadge": "التطبيق فقط",
+  "libFolderActions": "إجراءات المجلد",
+  "libFolderOpen": "فتح المجلد",
+  "libFolderPlayAll": "تشغيل كل فيديوهات المجلد",
+  "libFolderUnhideMenu": "إلغاء الإخفاء (إظهار بالمعرض)",
+  "libFolderHideMenu": "قفل وإخفاء (التطبيق فقط)",
+  "libAiSearchEx1": "مفضلاتي التي شاهدتها مؤخرًا",
+  "libAiSearchEx2": "أفلام خيال علمي أو حركة أطول من 10 دقائق",
+  "libAiSearchEx3": "فيديوهات مضحكة على NAS",
+  "libAiSearchEx4": "فيديوهات عالية الجودة بوسم شاطئ أو سفر",
+  "libAiSearchFailed": "فشل بحث AI: {error}",
+  "@libAiSearchFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "libAiSearchAllIndexed": "تمت فهرسة جميع الفيديوهات في النطاق الحالي",
+  "libAiSearchBackfillDone": "تم إكمال فهرسة {count} فيديو",
+  "@libAiSearchBackfillDone": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libAiSearchBackfillInterrupted": "توقف الإكمال: {error}",
+  "@libAiSearchBackfillInterrupted": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "libAiSearchTitle": "بحث AI الدلالي",
+  "libAiSearchPlayAll": "تشغيل الكل ({count})",
+  "@libAiSearchPlayAll": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libAiSearchHint": "صف الفيديو الذي تبحث عنه بلغة طبيعية…",
+  "libAiSearchSubmit": "بحث",
+  "libAiSearchScopeAll": "كل المكتبات",
+  "libAiSearchScopeLocal": "محلي فقط",
+  "libAiSearchScopeNetwork": "الشبكة فقط (NAS)",
+  "libAiSearchTryLabel": "جرّب البحث هكذا:",
+  "libAiSearchIntentLlm": "تحليل AI الدلالي · {count} نتيجة",
+  "@libAiSearchIntentLlm": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libAiSearchIntentOffline": "تحليل محلي دون إنترنت · {count} نتيجة",
+  "@libAiSearchIntentOffline": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libAiSearchBackfilling": "جارٍ إكمال الفهرس في الخلفية ({done}/{total})…",
+  "@libAiSearchBackfilling": {
+    "placeholders": {
+      "done": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "libAiSearchUnindexedHint": "يوجد {count} فيديو بدون وصف أو وسوم",
+  "@libAiSearchUnindexedHint": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libAiSearchBackfillBtn": "إكمال أول 10",
+  "libAiSearchEmpty": "لم يتم العثور على نتائج؛ جرّب وصفًا آخر أو أكمل الفهرس",
+  "libBadgeLocal": "محلي",
+  "libCachePromoteSuccess": "تم الحفظ الدائم في {dest}",
+  "@libCachePromoteSuccess": {
+    "placeholders": {
+      "dest": {
+        "type": "String"
+      }
+    }
+  },
+  "libCachePromoteFailed": "فشل التحويل، قد يكون الملف المؤقت غير صالح",
+  "libCacheTasksTitle": "مهام التنزيل والتخزين",
+  "libCacheClearFinished": "مسح المكتملة",
+  "libCacheTabDownloadsActive": "التنزيلات ({total}) · {active} نشط",
+  "@libCacheTabDownloadsActive": {
+    "placeholders": {
+      "total": {
+        "type": "String"
+      },
+      "active": {
+        "type": "String"
+      }
+    }
+  },
+  "libCacheTabDownloads": "التنزيلات ({total})",
+  "@libCacheTabDownloads": {
+    "placeholders": {
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "libCacheTabCachesActive": "المؤقت ({total}) · {active} نشط",
+  "@libCacheTabCachesActive": {
+    "placeholders": {
+      "total": {
+        "type": "String"
+      },
+      "active": {
+        "type": "String"
+      }
+    }
+  },
+  "libCacheTabCaches": "المؤقت ({total})",
+  "@libCacheTabCaches": {
+    "placeholders": {
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "libCountAll": "الكل ({count})",
+  "@libCountAll": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libCacheFilterActive": "نشط ({count})",
+  "@libCacheFilterActive": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libCacheFilterCompleted": "مكتمل ({count})",
+  "@libCacheFilterCompleted": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libCacheEmptyDownloadsAll": "لا توجد تنزيلات دائمة بعد\nتُحفظ الفيديوهات في Movies/AIxPlayer ولا يشملها التنظيف التلقائي",
+  "libCacheEmptyDownloadsActive": "لا توجد تنزيلات نشطة حاليًا",
+  "libCacheEmptyDownloadsCompleted": "لا توجد تنزيلات مكتملة بعد",
+  "libCacheEmptyCachesAll": "لا توجد مهام تخزين مؤقت\nتظهر هنا عند تشغيل فيديو شبكة أو اختيار «تخزين مؤقت محليًا»",
+  "libCacheEmptyCachesActive": "لا توجد مهام مؤقتة نشطة حاليًا",
+  "libCacheEmptyCachesCompleted": "لا توجد مهام مؤقتة مكتملة بعد",
+  "libCacheStatusQueued": "في قائمة الانتظار…",
+  "libCacheStatusDownloadingUnknown": "تم تنزيل {received}…",
+  "@libCacheStatusDownloadingUnknown": {
+    "placeholders": {
+      "received": {
+        "type": "String"
+      }
+    }
+  },
+  "libCacheStatusPaused": "متوقف مؤقتًا · {received} / {total} · {pct}%",
+  "@libCacheStatusPaused": {
+    "placeholders": {
+      "received": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      },
+      "pct": {
+        "type": "String"
+      }
+    }
+  },
+  "libCacheStatusPausedUnknown": "متوقف مؤقتًا · تم تنزيل {received}",
+  "@libCacheStatusPausedUnknown": {
+    "placeholders": {
+      "received": {
+        "type": "String"
+      }
+    }
+  },
+  "libCacheStatusCompleted": "مكتمل · {received}",
+  "@libCacheStatusCompleted": {
+    "placeholders": {
+      "received": {
+        "type": "String"
+      }
+    }
+  },
+  "libCacheStatusCancelled": "ملغى",
+  "libCacheStatusFailed": "فشل: {error}",
+  "@libCacheStatusFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "libCacheUnknownError": "خطأ غير معروف",
+  "libCacheTooltipPause": "إيقاف مؤقت",
+  "libCacheTooltipResume": "استكمال التنزيل",
+  "libCacheTooltipCancel": "إلغاء التنزيل",
+  "libCacheTooltipDeleteTask": "حذف المهمة",
+  "libCacheTooltipPromote": "تحويل لتنزيل دائم",
+  "libCacheTooltipPlayDownload": "تشغيل الفيديو المنزّل",
+  "libCacheTooltipPlayCache": "تشغيل الفيديو المؤقت",
+  "libTagBatchCreateCatsTitle": "إنشاء مجموعات تصنيف دفعة واحدة",
+  "libTagBatchCreateCatsSub": "افصل بأسطر أو فواصل لإنشاء عدة مجموعات:",
+  "libTagBatchCreateCatsHint": "مثال: النوع، الأسلوب، الشخصيات\nأو تصنيف في كل سطر",
+  "libTagCreateAction": "إنشاء",
+  "libTagBatchCreatedCatsSnack": "تمت إضافة {count} مجموعة تصنيف",
+  "@libTagBatchCreatedCatsSnack": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libTagBatchAddToCatTitle": "إضافة وسوم مجمّعة إلى «{category}»",
+  "@libTagBatchAddToCatTitle": {
+    "placeholders": {
+      "category": {
+        "type": "String"
+      }
+    }
+  },
+  "libTagBatchAddToCatSub": "افصل بفواصل أو # أو أسطر لاستيراد عدة وسوم (تُنقل الوسوم من التصنيفات الأخرى تلقائيًا):",
+  "libTagBatchAddToCatHint": "مثال: حركة، خيال علمي، تشويق\nأو #دراما #دقة_عالية",
+  "libTagBatchAddedToCatSnack": "تمت إضافة {count} وسم إلى «{category}»",
+  "@libTagBatchAddedToCatSnack": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      },
+      "category": {
+        "type": "String"
+      }
+    }
+  },
+  "libTagRenameCatTitle": "إعادة تسمية التصنيف",
+  "libTagCatNameLabel": "اسم التصنيف",
+  "libTagPickColorTitle": "اختيار لون «{category}»",
+  "@libTagPickColorTitle": {
+    "placeholders": {
+      "category": {
+        "type": "String"
+      }
+    }
+  },
+  "libTagApplyTplTitle": "تطبيق قالب تصنيف",
+  "libTagAiGenTplBtn": "توليد قالب AI",
+  "libTagTplMergeTitle": "دمج مع التصنيفات الحالية (موصى به)",
+  "libTagTplMergeOnSub": "يحفظ التصنيفات والوسوم الحالية ويضيف الجديد فقط",
+  "libTagTplMergeOffSub": "يمسح التصنيفات الحالية ويستبدلها بالقالب المختار",
+  "libTagTplAppliedSnack": "تم تطبيق قالب «{title}»",
+  "@libTagTplAppliedSnack": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "libTagTplApplyBtn": "تطبيق",
+  "libTagAiGenTplProName": "توليد قالب تصنيف بـ AI",
+  "libTagAiGenTplProDesc": "توليد القوالب تلقائيًا بالذكاء الاصطناعي متاح في Pro. القوالب المدمجة والإدارة اليدوية مجانية.",
+  "libTagAiGenTplDoneSnack": "تم توليد ودمج {count} مجموعة تصنيف عبر AI",
+  "@libTagAiGenTplDoneSnack": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libTagNeedAtLeastOneCat": "أنشئ مجموعة تصنيف واحدة على الأقل أولًا",
+  "libTagMoveSelectedTitle": "نقل {count} وسم محدد إلى",
+  "@libTagMoveSelectedTitle": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libTagCatExistingCount": "يحتوي على {count} وسم",
+  "@libTagCatExistingCount": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libTagMovedCountSnack": "تم نقل {count} وسم",
+  "@libTagMovedCountSnack": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libTagNeedTwoToMerge": "اختر وسمين على الأقل للدمج",
+  "libTagMergedSnack": "تم دمج {count} وسم في #{target}",
+  "@libTagMergedSnack": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      },
+      "target": {
+        "type": "String"
+      }
+    }
+  },
+  "libTagBatchDeleteTitle": "تأكيد حذف الوسوم المجمع",
+  "libTagBatchDeleteBody": "ستُزال {count} وسوم محددة من التصنيفات وكل الفيديوهات (لن تُحذف ملفات الفيديو). متابعة؟",
+  "@libTagBatchDeleteBody": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libTagRemoveBtn": "إزالة",
+  "libTagBatchDeletedSnack": "تمت إزالة {count} وسم",
+  "@libTagBatchDeletedSnack": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libTagUngrouped": "غير مصنف",
+  "libTagSingleActionSub": "التصنيف الحالي: {category} · مرتبط بـ {count} فيديو",
+  "@libTagSingleActionSub": {
+    "placeholders": {
+      "category": {
+        "type": "String"
+      },
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libTagMoveToOtherCat": "نقل إلى تصنيف آخر",
+  "libTagRenameSyncAll": "إعادة تسمية (تحديث كل الفيديوهات)",
+  "libTagRemoveFromCatKeepUngrouped": "إزالة من التصنيف (إبقاء غير مصنف)",
+  "libTagDeleteFromAllVideos": "إزالة نهائية من كل الفيديوهات",
+  "libTagRenameTitle": "إعادة تسمية الوسم",
+  "libTagNewNameLabel": "اسم الوسم الجديد",
+  "libTagRenamedSnack": "تمت إعادة تسمية #{oldTag} إلى #{newTag}",
+  "@libTagRenamedSnack": {
+    "placeholders": {
+      "oldTag": {
+        "type": "String"
+      },
+      "newTag": {
+        "type": "String"
+      }
+    }
+  },
+  "libTagUngroupedSnack": "تمت إزالة #{tag} من التصنيف",
+  "@libTagUngroupedSnack": {
+    "placeholders": {
+      "tag": {
+        "type": "String"
+      }
+    }
+  },
+  "libTagDeletedSnack": "تمت إزالة #{tag} من كل الفيديوهات",
+  "@libTagDeletedSnack": {
+    "placeholders": {
+      "tag": {
+        "type": "String"
+      }
+    }
+  },
+  "libTagAiPolicyTitle": "سياسة تصنيف AI",
+  "libTagAiBuildTplShort": "قالب AI",
+  "libTagCatGroupHeader": "مجموعات التصنيف ({count})",
+  "@libTagCatGroupHeader": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libTagTemplatesBtn": "قوالب",
+  "libTagBatchCreateShort": "إنشاء مجمع",
+  "libTagCatCardCollapse": "{count} وسم · اضغط للطي",
+  "@libTagCatCardCollapse": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libTagCatCardExpand": "{count} وسم · اضغط للتوسيع",
+  "@libTagCatCardExpand": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libTagCatDeletedSnack": "تم حذف تصنيف «{category}»",
+  "@libTagCatDeletedSnack": {
+    "placeholders": {
+      "category": {
+        "type": "String"
+      }
+    }
+  },
+  "libTagBatchAddTagsMenu": "إضافة وسوم مجمّعة",
+  "libTagDeleteCatMenu": "حذف التصنيف",
+  "libTagCatEmptyHint": "لا توجد وسوم بعد؛ اضغط أدناه للإضافة المجمّعة",
+  "libTagBatchAddShort": "إضافة وسوم",
+  "libTagSearchHint": "ابحث عن وسم…",
+  "libTagFilterUngrouped": "غير مصنف ({count})",
+  "@libTagFilterUngrouped": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libTagFilterUnused": "غير مستخدم ({count})",
+  "@libTagFilterUnused": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libTagSelectAllVisible": "تحديد الظاهر",
+  "libTagEmptyFilter": "لا توجد وسوم مطابقة للتصفية",
+  "libTagPoolItemSub": "{category} · {count} فيديو",
+  "@libTagPoolItemSub": {
+    "placeholders": {
+      "category": {
+        "type": "String"
+      },
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libTagSelectedCount": "محدد {count}",
+  "@libTagSelectedCount": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libTagManagerTitle": "التصنيفات والوسوم",
+  "libTagMultiSelectTooltip": "تنظيم متعدد",
+  "libTagPoolTab": "كل الوسوم ({count})",
+  "@libTagPoolTab": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libTagMoveCatBtn": "نقل تصنيف",
+  "libTagMergeBtn": "دمج",
+  "libTagCleanupBtn": "تنظيف",
+  "libTagParsedCount": "تم التعرف على {count} عنصر:",
+  "@libTagParsedCount": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libTagMergeDialogTitle": "دمج {count} وسوم",
+  "@libTagMergeDialogTitle": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libTagMergeDialogSub": "ستُدمج الوسوم التالية في وسم موحّد وتُحدّث كل السجلات:",
+  "libTagMergeTargetLabel": "اسم الوسم المستهدف",
+  "libTagMergeConfirmBtn": "تأكيد الدمج",
+  "libTagAiTplEmptyErr": "لم يُرجع AI بنية صالحة، أضف وصفًا وأعد المحاولة",
+  "libTagAiTplGenFailed": "فشل التوليد: {error}",
+  "@libTagAiTplGenFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "libTagAiTplDialogTitle": "توليد خطة تصنيف بـ AI",
+  "libTagAiTplDialogSub": "أدخل نوع مكتبتك أو تفضيلك (اختياري؛ سيحلل AI العناوين والوسوم الحالية تلقائيًا):",
+  "libTagAiTplDialogHint": "مثال: أنمي وMMD، ترحال وتخييم، أفلام خيال علمي…",
+  "libTagAiTplGenerating": "جارٍ التوليد…",
+  "libTagAiTplGenAndMerge": "توليد ودمج",
+  "libSrcPasswordSavedKeep": "كلمة المرور (محفوظة، اتركها للإبقاء)",
+  "libSrcPasswordKeepOrig": "كلمة المرور (اتركها لإبقاء الأصلية)",
+  "libSrcPasswordKeep": "كلمة المرور (اتركها للإبقاء)",
+  "libSrcPasswordOptional": "كلمة المرور (اختياري)",
+  "libSrcNeedHost": "أدخل المضيف أو عنوان IP أولًا",
+  "libSrcFetchingShares": "جارٍ جلب قائمة المجلدات المشتركة…",
+  "libSrcNoSharesFound": "نجح الاتصال لكن لم يُعثر على مشاركات مرئية؛ أدخل يدويًا أو تحقق من الصلاحيات",
+  "libSrcSharesFound": "تم العثور على {count} مشاركة، يرجى التحديد",
+  "@libSrcSharesFound": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libSrcHostMultiSharesName": "{host} ({count} مشاركات)",
+  "@libSrcHostMultiSharesName": {
+    "placeholders": {
+      "host": {
+        "type": "String"
+      },
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libSrcSelectedOneShare": "المشاركة المحددة: {share}",
+  "@libSrcSelectedOneShare": {
+    "placeholders": {
+      "share": {
+        "type": "String"
+      }
+    }
+  },
+  "libSrcSelectedMultiShares": "تم تحديد {count} مشاركات: {shares}",
+  "@libSrcSelectedMultiShares": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      },
+      "shares": {
+        "type": "String"
+      }
+    }
+  },
+  "libSrcFetchSharesFailed": "فشل جلب المشاركات: {error}",
+  "@libSrcFetchSharesFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "libSrcFetchingExports": "جارٍ جلب قائمة تصديرات NFS…",
+  "libSrcNoExportsFound": "نجح الاتصال لكن لم يُعثر على تصديرات مرئية؛ أدخل يدويًا (مثل /volume1/video)",
+  "libSrcExportsFound": "تم العثور على {count} مسار تصدير، يرجى الاختيار",
+  "@libSrcExportsFound": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libSrcPickNfsExportTitle": "اختر مسار تصدير NFS ({host})",
+  "@libSrcPickNfsExportTitle": {
+    "placeholders": {
+      "host": {
+        "type": "String"
+      }
+    }
+  },
+  "libSrcSelectedExport": "التصدير المحدد: {exportPath}",
+  "@libSrcSelectedExport": {
+    "placeholders": {
+      "exportPath": {
+        "type": "String"
+      }
+    }
+  },
+  "libSrcFetchExportsFailed": "فشل جلب التصديرات: {error}",
+  "@libSrcFetchExportsFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "libSrcNeedHostAndExport": "أدخل عنوان المضيف ومسار التصدير أولًا",
+  "libSrcNeedExportPath": "أدخل مسار التصدير أو اختره بالمتصفح أولًا",
+  "libSrcTestingNfs": "جارٍ اختبار اتصال NFS…",
+  "libSrcTestNfsOk": "نجح الاتصال ويمكن الوصول لتصدير NFS",
+  "libSrcTestFailed": "فشل الاتصال: {error}",
+  "@libSrcTestFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "libSrcNeedWebDavUrl": "أدخل رابط WebDAV أولًا",
+  "libSrcTestingWebDav": "جارٍ اختبار اتصال WebDAV…",
+  "libSrcDefaultWebDavName": "قرص WebDAV",
+  "libSrcTestWebDavOk": "نجح الاتصال ويمكن الوصول لمجلد WebDAV",
+  "libSrcCloudGuideTitle": "خطوات ربط 115 / Quark / Aliyun Drive",
+  "libSrcCloudGuideStep1": "1. ثبّت OpenList (AList) أو CloudDrive2 على الحاسوب أو NAS وسجّل الدخول لحساب السحابة.",
+  "libSrcCloudGuideStep2": "2. فعّل خدمة WebDAV (يوصى في OpenList بتفعيل «توجيه 302» للبث المباشر دون استهلاك نطاق الخادم).",
+  "libSrcCloudGuideStep3": "3. عُد وأدخل http://IP:port/dav مع بيانات الدخول ثم اضغط «اختبار الاتصال» واحفظ.",
+  "libSrcCloudGuideNote": "ملاحظة: واجهة 115 الرسمية متوقفة حاليًا؛ الربط عبر WebDAV هو الأكثر استقرارًا وأمانًا.",
+  "libSrcNeedHostAndShare": "أدخل عنوان المضيف واختر مجلد المشاركة أولًا",
+  "libSrcTestingConn": "جارٍ اختبار الاتصال…",
+  "libSrcTestSmbOk": "نجح الاتصال ويمكن الوصول لمجلد المشاركة",
+  "libSrcWebDemoDir": "مجلد عرض Web",
+  "libSrcPickLocalDirTitle": "اختر مجلد فيديو محلي",
+  "libSrcDefaultLocalFolder": "مجلد محلي",
+  "libSrcDefaultLocalDirName": "دليل محلي",
+  "libSrcDefaultFeedName": "مصدر اشتراك شبكة",
+  "libSrcNeedNfsExport": "أدخل أو اختر مسار تصدير NFS أولًا",
+  "libSrcNeedSmbShare": "أدخل أو حدد مجلد مشاركة أولًا",
+  "libSrcEditLocalTitle": "تعديل المجلد المحلي",
+  "libSrcEditNetworkTitle": "تعديل مورد الشبكة",
+  "libAddLocalDir": "إضافة مجلد محلي",
+  "libAddNetworkResource": "إضافة مورد شبكة",
+  "libSrcAddTitle": "إضافة مصدر بيانات",
+  "libSrcLocalFolderSeg": "مجلد محلي",
+  "libSrcProtocolLabel": "نوع البروتوكول",
+  "libSrcProtoWebDav": "WebDAV (يشمل ربط السحابة)",
+  "libSrcProtoFeed": "اشتراك M3U / JSON",
+  "libSrcDisplayNameLabel": "اسم العرض (اختياري)",
+  "libSrcWebDavUrlLabel": "عنوان WebDAV",
+  "libSrcUserOptionalLabel": "اسم المستخدم (اختياري)",
+  "libSrcCloudHintTitle": "مشاهدة 115 / Quark / Aliyun / Baidu Netdisk؟",
+  "libSrcCloudGuideBtn": "دليل الربط",
+  "libSrcCloudHintSub": "اربطها عبر OpenList / AList / CloudDrive2 كـ WebDAV ثم أدخل العنوان أعلاه (يدعم روابط 302).",
+  "libSrcOpenListName": "سحابة OpenList",
+  "libSrcCloudDrive2Name": "سحابة CloudDrive2",
+  "libSrcHostRequiredLabel": "المضيف / عنوان IP *",
+  "libSrcPortLabel": "المنفذ",
+  "libSrcExportPathRequiredLabel": "مسار التصدير *",
+  "libSrcNfsExportHelper": "يلزم تفعيل insecure في NAS، وصلاحية rw للحذف أو سلة التنظيف",
+  "libSrcBrowseBtn": "تصفح",
+  "libSrcSubdirOptionalLabel": "مجلد فرعي (اختياري)",
+  "libSrcFeedUrlLabel": "رابط الاشتراك URL",
+  "libSrcFeedFormatLabel": "تنسيق الاشتراك",
+  "libSrcFeedFormatAuto": "تعرّف تلقائي (M3U/JSON)",
+  "libSrcFeedFormatM3u": "قائمة M3U / M3U8",
+  "libSrcFeedFormatJson": "JSON قياسي / AppleCMS",
+  "libSrcRefererOptionalLabel": "Referer (اختياري)",
+  "libSrcAllLocalVideosChip": "كل فيديوهات الجهاز",
+  "libSrcLocalLibraryShort": "مكتبة الجهاز",
+  "libSrcDirPathLabel": "مسار المجلد",
+  "libSrcPickBtn": "اختيار",
+  "libSrcSmbUserLabel": "اسم المستخدم (فارغ للمجهول)",
+  "libSrcShareRequiredLabel": "مجلد المشاركة *",
+  "libSrcShareHint": "movies أو اضغط تصفح للتحديد",
+  "libSrcShareHelper": "اضغط «تصفح» لاختيار عدة مشاركات، دون /",
+  "libSrcMultiShareRootHelper": "يفحص جذر كل مشاركة في وضع المشاركات المتعددة",
+  "libSrcDomainOptionalLabel": "مجموعة العمل / النطاق (اختياري)",
+  "libSrcTestConnBtn": "اختبار الاتصال",
+  "libSrcSaveAndScanBtn": "حفظ وفحص",
+  "libSrcPickSmbSharesTitle": "اختر مجلدات المشاركة ({host})",
+  "@libSrcPickSmbSharesTitle": {
+    "placeholders": {
+      "host": {
+        "type": "String"
+      }
+    }
+  },
+  "libSrcSelectedSharesCount": "محدد {selected} / {total}",
+  "@libSrcSelectedSharesCount": {
+    "placeholders": {
+      "selected": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "libSrcConfirmCountBtn": "تأكيد ({count})",
+  "@libSrcConfirmCountBtn": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libWebDemoLibrary": "مكتبة عرض Web",
+  "libOfflineSourcesSuffix": "({count} مصادر شبكة غير متصلة مؤقتًا)",
+  "@libOfflineSourcesSuffix": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libBatchEnrichDone": "اكتمل تحليل/جلب {count} فيديو",
+  "@libBatchEnrichDone": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libBatchEnrichFailed": "فشل التحليل/الجلب: {error}",
+  "@libBatchEnrichFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "libBatchCacheDone": "تم تخزين {count} فيديو شبكة مؤقتًا محليًا",
+  "@libBatchCacheDone": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libBatchCacheFailed": "فشل التخزين المؤقت: {error}",
+  "@libBatchCacheFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "libBatchClearCacheDone": "تم مسح {count} نسخة مؤقتة محلية",
+  "@libBatchClearCacheDone": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libBatchRestoreInterestedDone": "تمت استعادة {count} فيديو",
+  "@libBatchRestoreInterestedDone": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libBatchRestoreTrashDone": "تمت استعادة {count} فيديو من سلة التنظيف",
+  "@libBatchRestoreTrashDone": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libBatchRestoreTrashPartial": "استُعيد {restored} وفشل {failed}، تحقق من المجلد الأصلي أو الأسماء المكررة",
+  "@libBatchRestoreTrashPartial": {
+    "placeholders": {
+      "restored": {
+        "type": "String"
+      },
+      "failed": {
+        "type": "String"
+      }
+    }
+  },
+  "libRestoreCancelled": "تم إلغاء الاستعادة",
+  "libRestoreFailed": "فشلت الاستعادة: {error}",
+  "@libRestoreFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "libBatchDeletePermTitle": "تأكيد الحذف النهائي",
+  "libBatchDeletePermBody": "هل أنت متأكد من حذف {count} فيديو ({size}) نهائيًا؟ لا يمكن التراجع.",
+  "@libBatchDeletePermBody": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      },
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "libPermDeleteBtn": "حذف نهائي",
+  "libBatchDeletedPermSnack": "تم حذف {count} فيديو نهائيًا",
+  "@libBatchDeletedPermSnack": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libBatchMovedTrashSnack": "تم نقل {count} فيديو إلى سلة التنظيف",
+  "@libBatchMovedTrashSnack": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libCleanupCancelled": "تم إلغاء التنظيف",
+  "libDeleteSourceTitle": "حذف مصدر البيانات",
+  "libDeleteSourceBody": "إزالة المصدر «{name}»؟\nسيُزال فهرسه من المكتبة دون حذف ملفات الفيديو الأصلية على الجهاز أو NAS.",
+  "@libDeleteSourceBody": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "libSourceRemovedSnack": "تمت إزالة المصدر «{name}»",
+  "@libSourceRemovedSnack": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "libSourceEditConfig": "تعديل الإعدادات",
+  "libSourceRescan": "إعادة الفحص",
+  "libSourceSpeedTest": "اختبار السرعة",
+  "libScanCancelledNote": "(توقف يدويًا مع حفظ ما فُحص)",
+  "libScanLimitNote": "(بلغ حد الفحص الواحد، يُفضّل تحديد مجلد فرعي)",
+  "libScanSkippedNote": "، وتخطي {count} مجلد به خطأ",
+  "@libScanSkippedNote": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libScanRemovedNote": "، وتنظيف {count} سجل تالف",
+  "@libScanRemovedNote": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libScanDoneRemote": "اكتمل الفحص: {count} فيديو في «{name}»{removed}{skipped}{limit}{cancelled}",
+  "@libScanDoneRemote": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "count": {
+        "type": "String"
+      },
+      "removed": {
+        "type": "String"
+      },
+      "skipped": {
+        "type": "String"
+      },
+      "limit": {
+        "type": "String"
+      },
+      "cancelled": {
+        "type": "String"
+      }
+    }
+  },
+  "libScanDoneLocalRemoved": "اكتمل الفحص: {count} فيديو في «{name}»، وتنظيف {removed} سجل تالف",
+  "@libScanDoneLocalRemoved": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "count": {
+        "type": "String"
+      },
+      "removed": {
+        "type": "String"
+      }
+    }
+  },
+  "libScanDoneLocal": "اكتمل الفحص: {count} فيديو في «{name}»",
+  "@libScanDoneLocal": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libScanFailed": "فشل الفحص: {error}",
+  "@libScanFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "libAllFilesAccessTitle": "تفعيل «الوصول إلى كل الملفات»",
+  "libAllFilesAccessBody": "يتطلب إخفاء المجلد أول مرة إذن «الوصول إلى كل الملفات» لمرة واحدة فقط، وبعدها يمكنك إخفاء/استعادة أي مجلد بضغطة.",
+  "libAllFilesAccessGrantBtn": "تفعيل",
+  "libAllFilesAccessDeniedSnack": "لم يُمنح إذن الوصول لكل الملفات، أُلغي الإخفاء",
+  "libMigrateLegacyTitle": "ترحيل الفيديوهات الخاصة القديمة؟",
+  "libMigrateLegacyBody": "بعد الترحيل ستعمل مباشرة من المكتبة والمشاهدة ومحمية بقفل التطبيق فقط دون تحقق منفصل.",
+  "libMigrateLegacyDone": "تم ترحيل {count} فيديو إلى التنزيلات الخاصة",
+  "@libMigrateLegacyDone": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libMigrateLegacyFailed": "لم يكتمل الترحيل: {error}",
+  "@libMigrateLegacyFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "libContinueBtn": "متابعة",
+  "libLockHideShort": "قفل وإخفاء",
+  "libIosMoveProDesc": "نقل فيديوهات الألبوم إلى المجلد الخاص بالتطبيق.",
+  "libIosFilesAppName": "تطبيق «الملفات»",
+  "libIosRestoreTitle": "استعادة {count} فيديو إلى {dest}؟",
+  "@libIosRestoreTitle": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      },
+      "dest": {
+        "type": "String"
+      }
+    }
+  },
+  "libIosLockTitle": "قفل وإخفاء {count} فيديو؟",
+  "@libIosLockTitle": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libIosRestoreFilesBody": "ستظهر الفيديوهات في {dest} بعد الاستعادة.",
+  "@libIosRestoreFilesBody": {
+    "placeholders": {
+      "dest": {
+        "type": "String"
+      }
+    }
+  },
+  "libIosRestorePhotosBody": "ستظهر الفيديوهات في {dest} بعد الاستعادة وسيُنشأ عنصر فيديو جديد بالألبوم.",
+  "@libIosRestorePhotosBody": {
+    "placeholders": {
+      "dest": {
+        "type": "String"
+      }
+    }
+  },
+  "libIosLockBody": "سيتم استيراد نحو {size} من الفيديو وطلب تأكيد النظام لحذف الأصل بعد التحقق. يؤثر ذلك أيضًا على iCloud والأجهزة المتزامنة. حذف AIxPlayer يحذف الفيديوهات الخاصة، لذا خذ نسخة احتياطية.",
+  "@libIosLockBody": {
+    "placeholders": {
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "libIosRestoredSnack": "تمت الاستعادة إلى {dest}",
+  "@libIosRestoredSnack": {
+    "placeholders": {
+      "dest": {
+        "type": "String"
+      }
+    }
+  },
+  "libIosMovedPrivateSnack": "تم النقل للألبوم الخاص المرئي في AIxPlayer فقط",
+  "libIosMoveFailedSnack": "لم تكتمل العملية، حدّث المكتبة للتحقق: {error}",
+  "@libIosMoveFailedSnack": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "libIosLockFolderTitle": "قفل وإخفاء المجلد كاملًا؟",
+  "libIosLockFolderBody": "ستُنقل كل ملفات المجلد من تطبيق «الملفات» إلى AIxPlayer وتُحذف عند إزالة التطبيق. خذ نسخة احتياطية أولًا.",
+  "libToggleFolderVisFailed": "فشل تبديل ظهور المجلد",
+  "libFolderHiddenSnack": "تم قفل وإخفاء «{name}» (مرئي في التطبيق فقط)",
+  "@libFolderHiddenSnack": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "libFolderUnhiddenSnack": "تم إلغاء إخفاء «{name}» (تم إشعار المعرض لإعادة الفحص)",
+  "@libFolderUnhiddenSnack": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "libLocalRefreshedNew": "تم التحديث، عُثر على {count} فيديو محلي جديد",
+  "@libLocalRefreshedNew": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libLocalRefreshedUpToDate": "المكتبة المحلية محدّثة ({count} فيديو)",
+  "@libLocalRefreshedUpToDate": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libNetRefreshFailed": "فشل تحديث مكتبة الشبكة، تحقق من الاتصال وأعد المحاولة",
+  "libNetRefreshFailNote": "، وفشل تحديث {count} مصدر",
+  "@libNetRefreshFailNote": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libNetRefreshed": "تم تحديث مكتبة الشبكة ({count} فيديو{removed}{failed})",
+  "@libNetRefreshed": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      },
+      "removed": {
+        "type": "String"
+      },
+      "failed": {
+        "type": "String"
+      }
+    }
+  },
+  "libCleanupProName": "كشف المكررات ومساعد تنظيف التخزين",
+  "libCleanupProDesc": "تحليل الملفات الكبيرة المهملة وكشف المكررات بالبصمة متاح في Pro. الحذف العادي وسلة التنظيف مجانيان.",
+  "libCleanupFailed": "فشل التنظيف: {error}",
+  "@libCleanupFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "libIosUnknownLocalSource": "تعذر تحديد مصدر الفيديو المحلي",
+  "libIosDeletedCount": "تم حذف {count} فيديو",
+  "@libIosDeletedCount": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libIosDeletedPartial": "حُذف {count} وتعذر حذف {failed} واحتُفظ بسجلاتهما",
+  "@libIosDeletedPartial": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      },
+      "failed": {
+        "type": "String"
+      }
+    }
+  },
+  "libLocalTrashEmpty": "سلة التنظيف المحلية فارغة",
+  "libEmptyLocalTrashTitle": "تفريغ سلة التنظيف المحلية؟",
+  "libEmptyLocalTrashPhotosBody": "سيُحذف كل محتوى سلة التنظيف ({count} فيديو، {size}) بما يشمل غير الظاهرة بالتصفية الحالية. لا يمكن استعادة المحذوف داخل التطبيق، وإلغاء تأكيد الصور يوقف العملية كلها.",
+  "@libEmptyLocalTrashPhotosBody": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      },
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "libEmptyLocalTrashBody": "سيُحذف كل محتوى سلة التنظيف ({count} فيديو، {size}) بما يشمل غير الظاهرة بالتصفية الحالية ولا يمكن استعادتها.",
+  "@libEmptyLocalTrashBody": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      },
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "libConfirmEmptyBtn": "تأكيد التفريغ",
+  "libEmptyTrashCancelled": "أُلغي التفريغ وتم الاحتفاظ بجميع الفيديوهات",
+  "libEmptyTrashFailed": "لم يكتمل التفريغ: {error}",
+  "@libEmptyTrashFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "libEmptiedSwipeTrash": "تم تفريغ .swipe_trash وتحرير {count} ملف",
+  "@libEmptiedSwipeTrash": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libRestoredItemSnack": "تمت استعادة: {title}",
+  "@libRestoredItemSnack": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "libAiSearchProName": "بحث AI الدلالي الطبيعي",
+  "libAiSearchProDesc": "بحث AI الدلالي وإعادة الترتيب عبر المكتبات متاح في Pro. البحث بالكلمات وتصفية الوسوم مجانيان.",
+  "libViewSwitchedSnack": "تم تغيير العرض: {mode}",
+  "@libViewSwitchedSnack": {
+    "placeholders": {
+      "mode": {
+        "type": "String"
+      }
+    }
+  },
+  "libPickBrowseModeTitle": "اختيار تخطيط عرض الفيديو",
+  "libSortNewestShort": "الأحدث",
+  "libSortOldestShort": "الأقدم",
+  "libSortNameAscShort": "الاسم أ–ي",
+  "libSortNameDescShort": "الاسم ي–أ",
+  "libSortSizeDescShort": "الأكبر حجمًا",
+  "libSortSizeAscShort": "الأصغر حجمًا",
+  "libSortDurationDescShort": "الأطول مدة",
+  "libSortDurationAscShort": "الأقصر مدة",
+  "libSortLastPlayed": "المشاهد مؤخرًا",
+  "libSortPlayCountDescShort": "الأكثر مشاهدة",
+  "libSortPlayCountAscShort": "الأقل مشاهدة",
+  "libSortColdLargeShort": "كبيرة مهملة",
+  "libEmptyTrashIos": "سلة التنظيف فارغة",
+  "libEmptyTrashSwipe": "سلة التنظيف (.swipe_trash) فارغة",
+  "libEmptyUnwatched": "لا توجد فيديوهات غير مشاهدة",
+  "libEmptyDisliked": "لا توجد فيديوهات «غير مهتم»",
+  "libEmptyCached": "لا توجد فيديوهات شبكة مخزنة مؤقتًا",
+  "libEmptySizeFilter": "لا توجد فيديوهات مطابقة لنطاق الحجم ({range})",
+  "@libEmptySizeFilter": {
+    "placeholders": {
+      "range": {
+        "type": "String"
+      }
+    }
+  },
+  "libEmptyTagFilter": "لا توجد فيديوهات مطابقة لتصفية التصنيف/الوسم",
+  "libEmptyNetwork": "لا توجد فيديوهات شبكة؛ يدعم SMB / NFS / WebDAV",
+  "libEmptyLocal": "لا توجد فيديوهات محلية؛ اضغط الفحص أو أضف مجلدًا محليًا",
+  "libTagFilterSheetTitle": "تصفية التصنيفات والوسوم",
+  "libManageCatsBtn": "إدارة التصنيفات",
+  "libSearchCatOrTagHint": "ابحث عن تصنيف أو وسم…",
+  "libCatGroupSelected": "المجموعة محددة",
+  "libFilterWholeCat": "تصفية بالمجموعة كاملة",
+  "libCatTagFilterChip": "تصنيف/وسم",
+  "libCatTagFilterChipCount": "تصنيف/وسم ({count})",
+  "@libCatTagFilterChipCount": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libSortNewestOpt": "الأحدث (التاريخ تنازليًا)",
+  "libSortOldestOpt": "الأقدم (التاريخ تصاعديًا)",
+  "libSortSizeDescOpt": "الحجم من الأكبر للأصغر",
+  "libSortSizeAscOpt": "الحجم من الأصغر للأكبر",
+  "libSortNameAscOpt": "الاسم تصاعديًا (A-Z)",
+  "libSortNameDescOpt": "الاسم تنازليًا (Z-A)",
+  "libSortDurationDescOpt": "المدة من الأطول للأقصر",
+  "libSortDurationAscOpt": "المدة من الأقصر للأطول",
+  "libSortPlayCountDescOpt": "الأكثر مشاهدة أولًا",
+  "libSortPlayCountAscOpt": "الأقل مشاهدة أولًا",
+  "libSortColdLargeOpt": "الملفات الكبيرة المهملة أولًا",
+  "libCloseSortMenu": "إغلاق قائمة الفرز",
+  "libOfflineBannerSummaryMulti": "{first} ({count} مصادر شبكة غير متصلة)",
+  "@libOfflineBannerSummaryMulti": {
+    "placeholders": {
+      "first": {
+        "type": "String"
+      },
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libOfflineBannerBody": "{summary}\nتُعرض السجلات المحلية المؤقتة ويمكن تشغيل الفيديوهات المخزنة.",
+  "@libOfflineBannerBody": {
+    "placeholders": {
+      "summary": {
+        "type": "String"
+      }
+    }
+  },
+  "libCheckingSourcesBtn": "جارٍ الفحص",
+  "libSortModeTooltip": "طريقة الفرز",
+  "libClearFiltersBtn": "مسح التصفية",
+  "libRestoreToPhotosBtn": "استعادة للمعرض",
+  "libRestoreBtn": "استعادة",
+  "libBatchClearCacheBtn": "مسح المؤقت",
+  "libBatchCacheSelectedBtn": "تخزين المحدد",
+  "libBatchAiEnrichBtn": "تحليل AI",
+  "libIosMovingBanner": "جارٍ نقل الفيديوهات والتحقق منها، أبقِ التطبيق في الواجهة",
+  "libBrowseModeTooltip": "{mode} (اضغط للتبديل · مطوّل للاختيار)",
+  "@libBrowseModeTooltip": {
+    "placeholders": {
+      "mode": {
+        "type": "String"
+      }
+    }
+  },
+  "libSearchVideosHint": "ابحث عن فيديو…",
+  "libClearSearchTooltip": "مسح البحث",
+  "libMoreActionsTooltip": "المزيد من الإجراءات",
+  "libScanAllLocalDone": "اكتمل فحص مكتبة الجهاز: {count} فيديو",
+  "@libScanAllLocalDone": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libMigrateLegacyMenu": "ترحيل الفيديوهات الخاصة القديمة",
+  "libScanAllLocalMenu": "فحص كل فيديوهات الجهاز",
+  "libCacheTasksMenu": "مهام التخزين والتقدم",
+  "libManageSourceTooltip": "إدارة المصادر",
+  "libFilterUnwatched": "غير مشاهد",
+  "libFilterCached": "مخزّن",
+  "libEmptyLocalTrashTooltip": "تفريغ سلة التنظيف المحلية",
+  "libScanProgressWebDav": "جارٍ فحص WebDAV: {dirs} مجلد · {videos} فيديو · تزامن {concurrency}",
+  "@libScanProgressWebDav": {
+    "placeholders": {
+      "dirs": {
+        "type": "String"
+      },
+      "videos": {
+        "type": "String"
+      },
+      "concurrency": {
+        "type": "String"
+      }
+    }
+  },
+  "libScanProgressOther": "جارٍ فحص {protocol}: {dirs} مجلد · {videos} فيديو{skipped}",
+  "@libScanProgressOther": {
+    "placeholders": {
+      "protocol": {
+        "type": "String"
+      },
+      "dirs": {
+        "type": "String"
+      },
+      "videos": {
+        "type": "String"
+      },
+      "skipped": {
+        "type": "String"
+      }
+    }
+  },
+  "libScanProgressSkippedSuffix": " · تخطي {count}",
+  "@libScanProgressSkippedSuffix": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libStopBtn": "إيقاف",
+  "libAddNetworkSourceBtn": "إضافة مصدر شبكة",
+  "libCurrentFolderEmpty": "لا توجد فيديوهات في المجلد الحالي",
+  "libBackToRootBtn": "العودة للجذر",
+  "libFolderLockProName": "قفل وإخفاء المجلدات",
+  "libFolderLockProDesc": "بعد القفل تظهر فيديوهات المجلد داخل AIxPlayer فقط وتختفي من معرض النظام. فعّل Pro لفتحها.",
+  "libSpeedTestTitle": "اختبار السرعة · {name}",
+  "@libSpeedTestTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "libSpeedTestRunning": "جارٍ اختبار التأخير وسرعة القراءة الفعلية…",
+  "libSpeedTestLatency": "زمن الاستجابة: {ms} ms",
+  "@libSpeedTestLatency": {
+    "placeholders": {
+      "ms": {
+        "type": "String"
+      }
+    }
+  },
+  "libSpeedTestReadSpeed": "سرعة القراءة: {mbps} MB/s ({bits} Mbps)",
+  "@libSpeedTestReadSpeed": {
+    "placeholders": {
+      "mbps": {
+        "type": "String"
+      },
+      "bits": {
+        "type": "String"
+      }
+    }
+  },
+  "libSpeedTestSample": "العينة: {mb} MB / {sec} ثانية",
+  "@libSpeedTestSample": {
+    "placeholders": {
+      "mb": {
+        "type": "String"
+      },
+      "sec": {
+        "type": "String"
+      }
+    }
+  },
+  "libSpeedTestNoVideos": "لا توجد فيديوهات في المصدر لقياس السرعة",
+  "libSpeedTestNoSample": "تعذر أخذ عينة صالحة للسرعة",
+  "libSpeedTestQuality": "تقييم السلاسة: {quality}",
+  "@libSpeedTestQuality": {
+    "placeholders": {
+      "quality": {
+        "type": "String"
+      }
+    }
+  },
+  "libSpeedTestFailed": "فشل اختبار السرعة",
+  "libSpeedTestRetestBtn": "إعادة الاختبار",
+  "libCardViewsBadge": "👁 {count}",
+  "@libCardViewsBadge": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libListPlaysCount": "{count} مشاهدة",
+  "@libListPlaysCount": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  }
+}

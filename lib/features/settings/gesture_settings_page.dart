@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../core/l10n/app_localizations.dart';
 import '../../core/providers/app_providers.dart';
 import '../../core/theme/app_themes.dart';
 
@@ -11,18 +12,23 @@ class GestureSettingsPage extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = AppLocalizations.of(context);
     final prefs = ref.watch(appPreferencesProvider);
     final notifier = ref.read(appPreferencesProvider.notifier);
     final tokens = AppThemeTokens.of(context);
     final accent = Theme.of(context).colorScheme.primary;
 
     return Scaffold(
-      appBar: AppBar(title: const Text('手势设置')),
+      appBar: AppBar(title: Text(l10n.s.setGestureTitle)),
       body: ListView(
         padding: const EdgeInsets.fromLTRB(16, 12, 16, 36),
         children: [
-          _SectionLabel(label: '竖屏刷片模式', color: tokens.mutedText),
+          _SectionLabel(
+            label: l10n.s.setGesturePortraitSection,
+            color: tokens.mutedText,
+          ),
           _PresetCard(
+            l10n: l10n,
             tokens: tokens,
             accent: accent,
             selected: prefs.portraitGesturePreset,
@@ -30,51 +36,199 @@ class GestureSettingsPage extends ConsumerWidget {
           ),
           const SizedBox(height: 20),
           _SectionLabel(
-            label: '竖屏自动清屏（经典刷片模式）',
+            label: l10n.s.setGestureLandscapeSection,
             color: tokens.mutedText,
           ),
-          Container(
-            padding: const EdgeInsets.all(14),
-            decoration: BoxDecoration(
-              color: tokens.cardBackground,
-              borderRadius: BorderRadius.circular(14),
-              border: Border.all(color: tokens.hairlineSeparator, width: 0.7),
-            ),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                const Text(
-                  '经典模式下播放视频无操作达到设定时长后自动隐藏浮层与底部栏，轻点屏幕可唤醒',
-                  style: TextStyle(fontSize: 13),
-                ),
-                const SizedBox(height: 12),
-                Wrap(
-                  spacing: 8,
-                  runSpacing: 8,
-                  children: PortraitAutoClearDelay.values.map((delay) {
-                    final active = prefs.portraitAutoClearDelay == delay;
-                    return ChoiceChip(
-                      key: Key('gesture_auto_clear_${delay.name}'),
-                      label: Text(delay.label),
-                      selected: active,
-                      onSelected: (_) =>
-                          notifier.setPortraitAutoClearDelay(delay),
-                    );
-                  }).toList(growable: false),
-                ),
-              ],
-            ),
-          ),
-          const SizedBox(height: 20),
-          _SectionLabel(label: '全屏横屏模式', color: tokens.mutedText),
           _PresetCard(
+            l10n: l10n,
             tokens: tokens,
             accent: accent,
             selected: prefs.landscapeGesturePreset,
             onSelect: notifier.setLandscapeGesturePreset,
           ),
           const SizedBox(height: 20),
-          _SectionLabel(label: '长按侧边倍速条样式', color: tokens.mutedText),
+          _SectionLabel(
+            label: l10n.s.setGestureVerticalSection,
+            color: tokens.mutedText,
+          ),
+          Container(
+            decoration: BoxDecoration(
+              borderRadius: BorderRadius.circular(14),
+              border: Border.all(color: tokens.hairlineSeparator, width: 0.7),
+            ),
+            child: Material(
+              color: tokens.cardBackground,
+              borderRadius: BorderRadius.circular(14),
+              clipBehavior: Clip.antiAlias,
+              child: Column(
+                children: [
+                  SwitchListTile(
+                    key: const Key('gesture_left_swipe_brightness_switch'),
+                    dense: true,
+                    title: Text(
+                      l10n.s.setGestureLeftBrightnessTitle,
+                      style: const TextStyle(
+                        fontSize: 14,
+                        fontWeight: FontWeight.w500,
+                      ),
+                    ),
+                    subtitle: Text(
+                      l10n.s.setGestureLeftBrightnessSub,
+                      style: TextStyle(fontSize: 12, color: tokens.mutedText),
+                    ),
+                    value: prefs.leftVerticalSwipeBrightness,
+                    onChanged: notifier.setLeftVerticalSwipeBrightness,
+                  ),
+                  Divider(
+                    height: 1,
+                    indent: 14,
+                    endIndent: 14,
+                    color: tokens.hairlineSeparator,
+                  ),
+                  SwitchListTile(
+                    key: const Key('gesture_right_swipe_volume_switch'),
+                    dense: true,
+                    title: Text(
+                      l10n.s.setGestureRightVolumeTitle,
+                      style: const TextStyle(
+                        fontSize: 14,
+                        fontWeight: FontWeight.w500,
+                      ),
+                    ),
+                    subtitle: Text(
+                      l10n.s.setGestureRightVolumeSub,
+                      style: TextStyle(fontSize: 12, color: tokens.mutedText),
+                    ),
+                    value: prefs.rightVerticalSwipeVolume,
+                    onChanged: notifier.setRightVerticalSwipeVolume,
+                  ),
+                ],
+              ),
+            ),
+          ),
+          const SizedBox(height: 20),
+          _SectionLabel(
+            label: l10n.s.setGestureEdgeSection,
+            color: tokens.mutedText,
+          ),
+          Container(
+            decoration: BoxDecoration(
+              borderRadius: BorderRadius.circular(14),
+              border: Border.all(color: tokens.hairlineSeparator, width: 0.7),
+            ),
+            child: Material(
+              color: tokens.cardBackground,
+              borderRadius: BorderRadius.circular(14),
+              clipBehavior: Clip.antiAlias,
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  ListTile(
+                    key: const Key('gesture_left_edge_action_tile'),
+                    dense: true,
+                    leading: Icon(Icons.west_rounded, size: 18, color: accent),
+                    title: Text(
+                      l10n.s.setGestureLeftEdgeTitle,
+                      style: const TextStyle(
+                        fontSize: 14,
+                        fontWeight: FontWeight.w500,
+                      ),
+                    ),
+                    subtitle: Text(
+                      prefs.leftEdgeLongPressAction.localizedLabel(l10n),
+                      style: TextStyle(fontSize: 12, color: tokens.mutedText),
+                    ),
+                    trailing: const Icon(Icons.chevron_right_rounded, size: 20),
+                    onTap: () => _pickEdgeAction(
+                      context,
+                      title: l10n.s.setGestureLeftEdgeSheetTitle,
+                      current: prefs.leftEdgeLongPressAction,
+                      onSelected: notifier.setLeftEdgeLongPressAction,
+                    ),
+                  ),
+                  Divider(
+                    height: 1,
+                    indent: 14,
+                    endIndent: 14,
+                    color: tokens.hairlineSeparator,
+                  ),
+                  ListTile(
+                    key: const Key('gesture_right_edge_action_tile'),
+                    dense: true,
+                    leading: Icon(Icons.east_rounded, size: 18, color: accent),
+                    title: Text(
+                      l10n.s.setGestureRightEdgeTitle,
+                      style: const TextStyle(
+                        fontSize: 14,
+                        fontWeight: FontWeight.w500,
+                      ),
+                    ),
+                    subtitle: Text(
+                      prefs.rightEdgeLongPressAction.localizedLabel(l10n),
+                      style: TextStyle(fontSize: 12, color: tokens.mutedText),
+                    ),
+                    trailing: const Icon(Icons.chevron_right_rounded, size: 20),
+                    onTap: () => _pickEdgeAction(
+                      context,
+                      title: l10n.s.setGestureRightEdgeSheetTitle,
+                      current: prefs.rightEdgeLongPressAction,
+                      onSelected: notifier.setRightEdgeLongPressAction,
+                    ),
+                  ),
+                  Divider(
+                    height: 1,
+                    indent: 14,
+                    endIndent: 14,
+                    color: tokens.hairlineSeparator,
+                  ),
+                  Padding(
+                    padding: const EdgeInsets.fromLTRB(14, 10, 14, 12),
+                    child: Wrap(
+                      spacing: 8,
+                      runSpacing: 8,
+                      children: [
+                        _QuickComboChip(
+                          label: l10n.s.setGestureQuickBothVariable,
+                          selected: prefs.leftEdgeLongPressAction ==
+                                  EdgeLongPressAction.variableSpeed &&
+                              prefs.rightEdgeLongPressAction ==
+                                  EdgeLongPressAction.variableSpeed,
+                          onTap: () {
+                            notifier.setLeftEdgeLongPressAction(
+                              EdgeLongPressAction.variableSpeed,
+                            );
+                            notifier.setRightEdgeLongPressAction(
+                              EdgeLongPressAction.variableSpeed,
+                            );
+                          },
+                        ),
+                        _QuickComboChip(
+                          label: l10n.s.setGestureQuickBothFixed2x,
+                          selected: prefs.leftEdgeLongPressAction ==
+                                  EdgeLongPressAction.fixed2xLock &&
+                              prefs.rightEdgeLongPressAction ==
+                                  EdgeLongPressAction.fixed2xLock,
+                          onTap: () {
+                            notifier.setLeftEdgeLongPressAction(
+                              EdgeLongPressAction.fixed2xLock,
+                            );
+                            notifier.setRightEdgeLongPressAction(
+                              EdgeLongPressAction.fixed2xLock,
+                            );
+                          },
+                        ),
+                      ],
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ),
+          const SizedBox(height: 20),
+          _SectionLabel(
+            label: l10n.s.setGestureSpeedBarSection,
+            color: tokens.mutedText,
+          ),
           Container(
             decoration: BoxDecoration(
               borderRadius: BorderRadius.circular(14),
@@ -102,14 +256,14 @@ class GestureSettingsPage extends ConsumerWidget {
                           key: Key('gesture_speed_bar_style_${style.name}'),
                           dense: true,
                           title: Text(
-                            style.label,
+                            style.localizedLabel(l10n),
                             style: TextStyle(
                               fontSize: 14,
                               fontWeight: active ? FontWeight.w600 : FontWeight.w500,
                             ),
                           ),
                           subtitle: Text(
-                            style.description,
+                            style.localizedDescription(l10n),
                             style: TextStyle(fontSize: 12, color: tokens.mutedText),
                           ),
                           trailing: Icon(
@@ -130,6 +284,109 @@ class GestureSettingsPage extends ConsumerWidget {
           ),
         ],
       ),
+    );
+  }
+
+  Future<void> _pickEdgeAction(
+    BuildContext context, {
+    required String title,
+    required EdgeLongPressAction current,
+    required ValueChanged<EdgeLongPressAction> onSelected,
+  }) async {
+    final accent = Theme.of(context).colorScheme.primary;
+    final tokens = AppThemeTokens.of(context);
+    final l10n = AppLocalizations.of(context);
+    await showModalBottomSheet<void>(
+      context: context,
+      showDragHandle: true,
+      isScrollControlled: true,
+      builder: (sheetContext) => SafeArea(
+        child: ConstrainedBox(
+          constraints: BoxConstraints(
+            maxHeight: MediaQuery.sizeOf(sheetContext).height * 0.85,
+          ),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Padding(
+                padding: const EdgeInsets.fromLTRB(20, 4, 20, 8),
+                child: Text(
+                  title,
+                  style: const TextStyle(
+                    fontSize: 16,
+                    fontWeight: FontWeight.w600,
+                  ),
+                ),
+              ),
+              Flexible(
+                child: SingleChildScrollView(
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      for (final action in EdgeLongPressAction.values)
+                        ListTile(
+                          key: Key('edge_action_option_${action.name}'),
+                          dense: true,
+                          title: Text(
+                            action.localizedLabel(l10n),
+                            style: TextStyle(
+                              fontSize: 14,
+                              fontWeight: action == current
+                                  ? FontWeight.w600
+                                  : FontWeight.w500,
+                            ),
+                          ),
+                          subtitle: Text(
+                            action.localizedDescription(l10n),
+                            style: TextStyle(
+                              fontSize: 12,
+                              color: tokens.mutedText,
+                            ),
+                          ),
+                          trailing: Icon(
+                            action == current
+                                ? Icons.check_circle_rounded
+                                : Icons.radio_button_unchecked_rounded,
+                            color: action == current ? accent : tokens.mutedText,
+                            size: 20,
+                          ),
+                          onTap: () {
+                            onSelected(action);
+                            Navigator.of(sheetContext).pop();
+                          },
+                        ),
+                      const SizedBox(height: 12),
+                    ],
+                  ),
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _QuickComboChip extends StatelessWidget {
+  const _QuickComboChip({
+    required this.label,
+    required this.selected,
+    required this.onTap,
+  });
+
+  final String label;
+  final bool selected;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    return ChoiceChip(
+      label: Text(label, style: const TextStyle(fontSize: 12)),
+      selected: selected,
+      onSelected: (_) => onTap(),
+      visualDensity: VisualDensity.compact,
     );
   }
 }
@@ -158,12 +415,14 @@ class _SectionLabel extends StatelessWidget {
 
 class _PresetCard extends StatelessWidget {
   const _PresetCard({
+    required this.l10n,
     required this.tokens,
     required this.accent,
     required this.selected,
     required this.onSelect,
   });
 
+  final AppLocalizations l10n;
   final AppThemeTokens tokens;
   final Color accent;
   final GesturePreset selected;
@@ -180,8 +439,8 @@ class _PresetCard extends StatelessWidget {
       child: Column(
         children: [
           _PresetOptionRow(
-            title: '经典刷片手势',
-            subtitle: '单击暂停/播放 · 双击收藏 · 长按打开播放菜单',
+            title: l10n.s.setGestureClassicTitle,
+            subtitle: l10n.s.setGestureClassicSub,
             selected: selected == GesturePreset.classicSwipe,
             accent: accent,
             mutedText: tokens.mutedText,
@@ -189,8 +448,8 @@ class _PresetCard extends StatelessWidget {
           ),
           Divider(height: 1, indent: 16, color: tokens.hairlineSeparator),
           _PresetOptionRow(
-            title: '抖音精选模式',
-            subtitle: '单击显隐进度条与标题 · 双击暂停/播放 · 长按倍速播放',
+            title: l10n.s.setGestureDouyinTitle,
+            subtitle: l10n.s.setGestureDouyinSub,
             selected: selected == GesturePreset.douyinSelected,
             accent: accent,
             mutedText: tokens.mutedText,

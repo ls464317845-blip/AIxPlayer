@@ -28,8 +28,22 @@
 	<string>使用面容 ID 解锁应用隐私保护锁</string>
 	<key>NSLocalNetworkUsageDescription</key>
 	<string>用于访问局域网 NAS / SMB 共享视频与本地大模型服务</string>
+	<key>NSPhotoLibraryUsageDescription</key>
+	<string>用于读取相册中的视频文件并添加到媒体库</string>
+	<key>NSPhotoLibraryAddUsageDescription</key>
+	<string>用于将下载或缓存的视频保存到系统相册</string>
+	<key>UIFileSharingEnabled</key>
+	<true/>
+	<key>LSSupportsOpeningDocumentsInPlace</key>
+	<true/>
+	<key>UIBackgroundModes</key>
+	<array>
+		<string>audio</string>
+	</array>
 	<key>NSAppTransportSecurity</key>
 	<dict>
+		<key>NSAllowsArbitraryLoads</key>
+		<true/>
 		<key>NSAllowsLocalNetworking</key>
 		<true/>
 	</dict>

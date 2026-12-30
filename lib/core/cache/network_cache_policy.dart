@@ -1,6 +1,8 @@
 import 'dart:collection';
 import 'dart:math' as math;
 
+import '../l10n/app_localizations.dart';
+
 /// Strategy controlling when a streaming network (SMB) video is persisted to
 /// local `.nomedia` disk cache.
 enum NetworkCacheStrategy {
@@ -46,6 +48,20 @@ extension NetworkCacheStrategyX on NetworkCacheStrategy {
         NetworkCacheStrategy.disabled => '仅实时流式播放，不占用本地视频缓存空间',
       };
 
+  String localizedTitle(AppLocalizations l10n) => switch (this) {
+        NetworkCacheStrategy.instant => l10n.s.cacheStrategyInstant,
+        NetworkCacheStrategy.balanced => l10n.s.cacheStrategyBalanced,
+        NetworkCacheStrategy.deepWatch => l10n.s.cacheStrategyDeepWatch,
+        NetworkCacheStrategy.disabled => l10n.s.cacheStrategyDisabled,
+      };
+
+  String localizedSubtitle(AppLocalizations l10n) => switch (this) {
+        NetworkCacheStrategy.instant => l10n.s.cacheStrategyInstantDesc,
+        NetworkCacheStrategy.balanced => l10n.s.cacheStrategyBalancedDesc,
+        NetworkCacheStrategy.deepWatch => l10n.s.cacheStrategyDeepWatchDesc,
+        NetworkCacheStrategy.disabled => l10n.s.cacheStrategyDisabledDesc,
+      };
+
   bool shouldTrigger({
     required int activePlayMs,
     required double progressRatio,
@@ -82,6 +98,14 @@ extension NetworkCacheRetentionX on NetworkCacheRetention {
         NetworkCacheRetention.thirtyDays => '30 天',
         NetworkCacheRetention.forever => '永久保留',
       };
+
+  String localizedLabel(AppLocalizations l10n) => switch (this) {
+        NetworkCacheRetention.oneDay => l10n.s.cacheRetention1Day,
+        NetworkCacheRetention.threeDays => l10n.s.cacheRetention3Days,
+        NetworkCacheRetention.sevenDays => l10n.s.cacheRetention7Days,
+        NetworkCacheRetention.thirtyDays => l10n.s.cacheRetention30Days,
+        NetworkCacheRetention.forever => l10n.s.cacheRetentionForever,
+      };
 }
 
 /// Maximum disk quota for cached network videos (LRU eviction when exceeded).
@@ -106,6 +130,13 @@ extension NetworkCacheMaxSizeX on NetworkCacheMaxSize {
         NetworkCacheMaxSize.gb2 => '2 GB（默认）',
         NetworkCacheMaxSize.gb5 => '5 GB',
       };
+
+  String localizedLabel(AppLocalizations l10n) => switch (this) {
+        NetworkCacheMaxSize.mb500 => '500 MB',
+        NetworkCacheMaxSize.gb1 => '1 GB',
+        NetworkCacheMaxSize.gb2 => l10n.s.cacheMaxSize2GbDefault,
+        NetworkCacheMaxSize.gb5 => '5 GB',
+      };
 }
 
 /// Lifecycle state of a single network video cache download task.
@@ -128,6 +159,11 @@ extension CacheTriggerSourceX on CacheTriggerSource {
   String get label => switch (this) {
         CacheTriggerSource.auto => '自动缓存',
         CacheTriggerSource.manual => '手动缓存',
+      };
+
+  String localizedLabel(AppLocalizations l10n) => switch (this) {
+        CacheTriggerSource.auto => l10n.s.cacheTriggerAuto,
+        CacheTriggerSource.manual => l10n.s.cacheTriggerManual,
       };
 }
 

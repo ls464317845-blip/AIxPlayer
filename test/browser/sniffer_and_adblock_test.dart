@@ -21,6 +21,19 @@ void main() {
       expect(filter.shouldBlock(Uri.parse('https://sub.ads.custom.test/banner.js')), isTrue);
       expect(filter.shouldBlock(Uri.parse('https://cdn.example.com/video.mp4')), isFalse);
       expect(filter.buildCssHideScript(), contains('__swipe_adblock_css'));
+
+      final regex = RegExp(
+        AdblockFilter.buildUrlFilterRegex('doubleclick.net'),
+        caseSensitive: false,
+      );
+      expect(regex.hasMatch('https://doubleclick.net/pixel.js'), isTrue);
+      expect(regex.hasMatch('https://ad.doubleclick.net/gampad'), isTrue);
+      expect(
+        regex.hasMatch(
+          'https://accounts.google.com/o/oauth2/v2/auth?ref=doubleclick.net',
+        ),
+        isFalse,
+      );
     });
   });
 

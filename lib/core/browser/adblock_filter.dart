@@ -46,6 +46,13 @@ class AdblockFilter {
   final Set<String> _customBlockedHosts;
   final List<String> _customCssSelectors;
 
+  /// Builds a domain-bounded regex for WebView `ContentBlockerTrigger` so
+  /// redirect/OAuth query parameters containing an ad host are not blocked.
+  static String buildUrlFilterRegex(String host) {
+    final escaped = RegExp.escape(host.trim().toLowerCase());
+    return '^https?://([^/]+\\.)?$escaped([/:?#]|\$)';
+  }
+
   /// Returns `true` if [uri] matches a blocked ad/tracker host.
   bool shouldBlock(Uri uri) {
     final host = uri.host.trim().toLowerCase();

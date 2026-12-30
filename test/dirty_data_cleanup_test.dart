@@ -12,6 +12,7 @@ import 'package:aix_player/core/storage/in_memory_media_stats_repository.dart';
 import 'package:aix_player/core/thumbnails/thumbnail_service.dart';
 import 'package:aix_player/features/feed/feed_controller.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:path/path.dart' as p;
 
@@ -142,6 +143,43 @@ void main() {
   });
 
   group('FeedController dirty data cleanup', () {
+    test('Android trash refreshes library and preserves focus and recoverable rows', () async {
+      debugDefaultTargetPlatformOverride = TargetPlatform.android;
+      addTearDown(() => debugDefaultTargetPlatformOverride = null);
+      final repo = InMemoryMediaStatsRepository();
+      final removed = MediaItem(
+        id: 'removed',
+        sourceId: 'local',
+        sourceType: MediaSourceType.local,
+        relativePath: 'removed.mp4',
+        title: 'removed',
+        uri: p.join(tempDir.path, 'removed.mp4'),
+      );
+      await repo.upsertDiscoveredItems([removed]);
+      await repo.setTrashed(itemId: removed.id, isTrashed: true);
+      final container = ProviderContainer(overrides: [
+        mediaStatsRepositoryProvider.overrideWithValue(repo),
+        thumbnailServiceProvider.overrideWithValue(_SpyThumbnailService()),
+      ]);
+      addTearDown(container.dispose);
+      final ctrl = container.read(feedControllerProvider.notifier);
+      ctrl.setQueue([
+        removed.copyWith(id: 'alias'),
+        removed.copyWith(id: 'current', uri: '/current.mp4'),
+        removed.copyWith(id: 'next', uri: '/next.mp4'),
+      ], initialIndex: 1);
+      final revision = container.read(localLibraryRevisionProvider);
+      ctrl.onItemTrashed(removed);
+      expect(container.read(localLibraryRevisionProvider), revision + 1);
+      final feed = container.read(feedControllerProvider);
+      expect(feed.items.map((e) => e.id), ['current', 'next']);
+      expect(feed.currentItem?.id, 'current');
+      expect(await ctrl.pruneMissingLocalItems(), 0);
+      await repo.upsertDiscoveredItems([removed.copyWith(id: 'old_visible_alias')]);
+      expect(await ctrl.pruneMissingLocalItems(), 1);
+      expect((await repo.queryLibrary(trashedOnly: true)).single.id, removed.id);
+    });
+
     test('syncLocalMediaIncremental prunes missing local files and deletes thumbnails', () async {
       final aliveFile = File(p.join(tempDir.path, 'alive.mp4'));
       await aliveFile.writeAsBytes([1, 2, 3, 4]);
@@ -240,7 +278,9 @@ void main() {
         title: 'b',
         uri: p.join(tempDir.path, 'b.mp4'),
       );
-      await repo.upsertDiscoveredItems([item1, item2]);
+      final alias = item1.copyWith(id: 'alias', sourceId: 'other');
+      await repo.upsertDiscoveredItems([item1, item2, alias]);
+      await repo.setTrashed(itemId: alias.id, isTrashed: true);
 
       final spyThumb = _SpyThumbnailService();
       final container = ProviderContainer(
@@ -255,10 +295,164 @@ void main() {
       ctrl.setQueue([item1, item2]);
       await ctrl.deleteItemRecords(['del_1']);
 
-      expect(spyThumb.deletedIds, ['del_1']);
+      expect(spyThumb.deletedIds, containsAll(['del_1', 'alias']));
+      expect(await repo.queryLibrary(trashedOnly: true), isEmpty);
       expect(container.read(feedControllerProvider).items.map((e) => e.id), ['keep_2']);
       final dbItems = await repo.queryLibrary(excludeDisliked: false);
       expect(dbItems.map((e) => e.id), ['keep_2']);
+    });
+
+    test('pruneMissingRemoteItems removes deleted NAS rows and thumbnails while protecting trash and skipped dirs', () async {
+      final repo = InMemoryMediaStatsRepository();
+      final alive = MediaItem(
+        id: 'smb_alive',
+        sourceId: 'nas_1',
+        sourceType: MediaSourceType.smb,
+        relativePath: 'Movies/alive.mp4',
+        title: 'alive',
+        uri: '/share/Movies/alive.mp4',
+      );
+      final deleted = MediaItem(
+        id: 'smb_deleted',
+        sourceId: 'nas_1',
+        sourceType: MediaSourceType.smb,
+        relativePath: 'Movies/gone.mp4',
+        title: 'gone',
+        uri: '/share/Movies/gone.mp4',
+        thumbnailPath: '/cache/gone.jpg',
+      );
+      final deletedDisliked = MediaItem(
+        id: 'smb_disliked_deleted',
+        sourceId: 'nas_1',
+        sourceType: MediaSourceType.smb,
+        relativePath: 'Movies/disliked_gone.mp4',
+        title: 'disliked_gone',
+        uri: '/share/Movies/disliked_gone.mp4',
+        isDisliked: true,
+      );
+      final skippedFolderItem = MediaItem(
+        id: 'smb_skipped_dir',
+        sourceId: 'nas_1',
+        sourceType: MediaSourceType.smb,
+        relativePath: 'Private/locked/secret.mp4',
+        title: 'secret',
+        uri: '/share/Private/locked/secret.mp4',
+      );
+      final siblingPrefixItem = MediaItem(
+        id: 'smb_sibling_prefix',
+        sourceId: 'nas_1',
+        sourceType: MediaSourceType.smb,
+        relativePath: 'Private/locked2/gone.mp4',
+        title: 'sibling_gone',
+        uri: '/share/Private/locked2/gone.mp4',
+      );
+      final trashed = MediaItem(
+        id: 'smb_trashed',
+        sourceId: 'nas_1',
+        sourceType: MediaSourceType.smb,
+        relativePath: 'Movies/trashed.mp4',
+        title: 'trashed',
+        uri: '/share/.swipe_trash/trashed.mp4',
+        isTrashed: true,
+      );
+      final otherSource = MediaItem(
+        id: 'other_nas_item',
+        sourceId: 'nas_2',
+        sourceType: MediaSourceType.smb,
+        relativePath: 'Movies/other.mp4',
+        title: 'other',
+        uri: '/other/Movies/other.mp4',
+      );
+      final feedItem = MediaItem(
+        id: 'feed_1',
+        sourceId: 'feed_src',
+        sourceType: MediaSourceType.remoteFeed,
+        relativePath: 'ep1.m3u8',
+        title: 'ep1',
+        uri: 'https://example.com/ep1.m3u8',
+      );
+      await repo.upsertDiscoveredItems([
+        alive,
+        deleted,
+        deletedDisliked,
+        skippedFolderItem,
+        siblingPrefixItem,
+        trashed,
+        otherSource,
+        feedItem,
+      ]);
+
+      final spyThumb = _SpyThumbnailService();
+      final container = ProviderContainer(
+        overrides: [
+          mediaStatsRepositoryProvider.overrideWithValue(repo),
+          thumbnailServiceProvider.overrideWithValue(spyThumb),
+        ],
+      );
+      addTearDown(container.dispose);
+
+      final ctrl = container.read(feedControllerProvider.notifier);
+      ctrl.setQueue([alive, deleted, skippedFolderItem, otherSource]);
+
+      // Empty skipped prefix aborts safely (no deletion).
+      expect(
+        await ctrl.pruneMissingRemoteItems(
+          sourceId: 'nas_1',
+          sourceType: MediaSourceType.smb,
+          discoveredIds: {'smb_alive'},
+          skippedDirPrefixes: {''},
+        ),
+        0,
+      );
+
+      // Paginated remoteFeed is never pruned.
+      expect(
+        await ctrl.pruneMissingRemoteItems(
+          sourceId: 'feed_src',
+          sourceType: MediaSourceType.remoteFeed,
+          discoveredIds: const {},
+        ),
+        0,
+      );
+
+      // Real full-tree diff prune with one skipped subdirectory.
+      final removedCount = await ctrl.pruneMissingRemoteItems(
+        sourceId: 'nas_1',
+        sourceType: MediaSourceType.smb,
+        discoveredIds: {'smb_alive'},
+        skippedDirPrefixes: {'/Private/locked/'},
+      );
+      expect(removedCount, 3);
+      expect(
+        spyThumb.deletedIds.toSet(),
+        {'smb_deleted', 'smb_disliked_deleted', 'smb_sibling_prefix'},
+      );
+      final remainingNas1 = await repo.queryLibrary(
+        sourceId: 'nas_1',
+        sourceType: MediaSourceType.smb,
+        excludeDisliked: false,
+      );
+      expect(
+        remainingNas1.map((e) => e.id).toSet(),
+        {'smb_alive', 'smb_skipped_dir'},
+      );
+      expect(
+        (await repo.queryLibrary(sourceId: 'nas_1', trashedOnly: true))
+            .map((e) => e.id),
+        ['smb_trashed'],
+      );
+      expect(
+        (await repo.queryLibrary(sourceId: 'nas_2')).map((e) => e.id),
+        ['other_nas_item'],
+      );
+      expect(
+        (await repo.queryLibrary(sourceId: 'feed_src')).map((e) => e.id),
+        ['feed_1'],
+      );
+      expect(
+        container.read(feedControllerProvider).items.map((e) => e.id).toSet(),
+        {'smb_alive', 'smb_skipped_dir', 'other_nas_item'},
+      );
     });
   });
 }

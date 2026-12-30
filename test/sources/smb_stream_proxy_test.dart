@@ -76,4 +76,33 @@ void main() {
     expect(resp.statusCode, HttpStatus.requestedRangeNotSatisfiable);
     expect(resp.headers['content-range'], 'bytes */1024');
   });
+
+  test('rebinds automatically when OS reclaims loopback socket (iOS background)', () async {
+    final oldPort = proxy.port;
+    expect(oldPort, isNotNull);
+
+    // Simulate iOS reclaiming the listening socket while Dart still holds _server.
+    await proxy.simulateOsSocketReclaimForTest();
+    expect(proxy.isRunning, isTrue);
+
+    await proxy.ensureAlive();
+    expect(proxy.isRunning, isTrue);
+    expect(proxy.port, isNotNull);
+
+    final uri = proxy.buildStreamUri(sourceId: 'nas_1', relativePath: 'movie.mp4');
+    final resp = await client.get(
+      uri,
+      headers: {'Range': 'bytes=0-15'},
+    );
+    expect(resp.statusCode, HttpStatus.partialContent);
+    expect(resp.bodyBytes, payload.sublist(0, 16));
+  });
+
+  test('restart binds a fresh live server and keeps serving requests', () async {
+    await proxy.restart();
+    final uri = proxy.buildStreamUri(sourceId: 'nas_1', relativePath: 'movie.mp4');
+    final resp = await client.get(uri);
+    expect(resp.statusCode, HttpStatus.ok);
+    expect(resp.bodyBytes, payload);
+  });
 }

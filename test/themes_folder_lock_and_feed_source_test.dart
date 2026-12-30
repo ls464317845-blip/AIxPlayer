@@ -458,8 +458,9 @@ void main() {
         await tester.pumpAndSettle();
 
         expect(find.text('打开文件夹'), findsOneWidget);
+        expect(find.text('上传文件夹到 NAS'), findsOneWidget);
         expect(find.text('锁定隐藏（仅本 App 可见）'), findsOneWidget);
-        expect(find.text('PRO'), findsOneWidget);
+        expect(find.text('PRO'), findsNWidgets(2));
 
         await tester.tap(find.text('锁定隐藏（仅本 App 可见）'));
         await tester.pumpAndSettle();

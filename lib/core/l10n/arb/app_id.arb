@@ -1,0 +1,3248 @@
+{
+  "@@locale": "id",
+  "tabFeed": "Beranda",
+  "tabLibrary": "Pustaka",
+  "tabLocalLibrary": "Lokal",
+  "tabNetworkLibrary": "Jaringan",
+  "tabBrowser": "Peramban",
+  "tabSettings": "Setelan",
+  "settingsTitle": "Setelan",
+  "sectionAppearanceLanguage": "Tampilan & Bahasa",
+  "themeTitle": "Tema",
+  "languageTitle": "Bahasa",
+  "followSystem": "Ikuti Sistem (Disarankan)",
+  "followSystemShort": "Sistem",
+  "followSystemSubtitle": "Sesuai bahasa perangkat, dengan terjemahan pilihan untuk 20 bahasa utama",
+  "searchLanguageHint": "Cari bahasa atau wilayah…",
+  "languagePickerTitle": "Pilih Bahasa (20 Bahasa Pilihan)",
+  "themeIosDark": "iOS Gelap",
+  "themeIosLight": "iOS Terang",
+  "themeObsidian": "Emas Obsidian",
+  "themeAurora": "Cyan Aurora",
+  "themeSakura": "Kabut Sakura",
+  "themeCatppuccin": "Catppuccin Mocha",
+  "themeTokyoNight": "Tokyo Night",
+  "themeNordFrost": "Nord Frost",
+  "themeRosePineDawn": "Rosé Pine Dawn",
+  "themeEverforest": "Everforest",
+  "sectionPlaybackStorage": "Penghapusan & Cache",
+  "deleteMoveToTrashTitle": "Pindah ke .swipe_trash (Disarankan)",
+  "deleteMoveToTrashSubtitle": "Pulihkan atau kosongkan nanti dari filter Sampah",
+  "deletePermanentTitle": "Hapus Permanen Setelah Konfirmasi",
+  "deletePermanentSubtitle": "Langsung menghapus file dari penyimpanan lokal atau NAS (tidak bisa dibatalkan)",
+  "thumbnailCacheTitle": "Cache Gambar Mini",
+  "thumbnailCacheSubtitle": "Tersembunyi dengan .nomedia · Batas {cap} · Dipakai {size} MB",
+  "@thumbnailCacheSubtitle": {
+    "placeholders": {
+      "cap": {
+        "type": "String"
+      },
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "clearCacheButton": "Bersihkan",
+  "cacheClearedSnack": "Cache gambar mini dibersihkan",
+  "sectionPrivacy": "Privasi & Keamanan",
+  "privacyCurtainTitle": "Buramkan & Jeda di Latar",
+  "privacyCurtainSubtitle": "Memburamkan layar segera saat keluar dari aplikasi",
+  "secureScreenTitle": "Blokir Tangkapan Layar & Pratinjau",
+  "secureScreenSubtitle": "Sembunyikan frame di daftar aplikasi terbaru Android (FLAG_SECURE)",
+  "appLockTitle": "Kunci Aplikasi (PIN)",
+  "appLockSubtitle": "Minta buka kunci saat dibuka atau kembali",
+  "biometricTitle": "Izinkan Buka Kunci Biometrik",
+  "sectionAiEngine": "Analisis AI & Model",
+  "aiSubtitle": "Mendukung model multimodal berkemampuan visi (lokal atau API cloud) untuk ringkasan otomatis, tag, dan pencarian semantik.",
+  "saveAndTestConnection": "Simpan & Uji",
+  "testingConnection": "Menguji…",
+  "favorite": "Favorit",
+  "favorited": "Difavoritkan",
+  "notInterested": "Tidak Tertarik",
+  "undoNotInterested": "Batal Tidak Tertarik",
+  "markedNotInterestedSnack": "Ditandai tidak tertarik",
+  "undoAction": "Urungkan",
+  "manageTags": "Kelola Tag",
+  "tagInputHint": "Masukkan tag (pisah dengan koma)…",
+  "addTagButton": "Tambah",
+  "saveButton": "Simpan",
+  "existingTagsTitle": "Tag yang Ada",
+  "enterFullscreen": "Layar Penuh",
+  "exitFullscreen": "Keluar Layar Penuh",
+  "exitClearScreen": "Tampilkan Kontrol",
+  "audioOnlyHeader": "Mode Audio · Diputar di latar",
+  "switchToVideo": "Tampilkan Video",
+  "emptyFeedTitle": "Belum Ada Video",
+  "emptyFeedSubtitle": "Buka Pustaka untuk menambah folder lokal atau share NAS (SMB) di LAN lalu mulai geser.",
+  "scanLocalNow": "Muat Video Perangkat",
+  "goToLibrary": "Buka Pustaka",
+  "viewsUnit": "tontonan",
+  "libraryTitle": "Pustaka",
+  "localLibraryTitle": "Lokal",
+  "networkLibraryTitle": "Jaringan",
+  "allSources": "Semua Sumber",
+  "filterAll": "Semua",
+  "filterFavorites": "Favorit",
+  "filterDisliked": "Tidak Disukai",
+  "filterTrash": "Sampah",
+  "searchLibraryHint": "Cari judul atau tag…",
+  "tagMatchAny": "Cocok Salah Satu",
+  "tagMatchAll": "Cocok Semua",
+  "clearTagFilter": "Hapus Filter Tag",
+  "batchSelect": "Pilih",
+  "exitBatchSelect": "Selesai",
+  "selectAll": "Pilih Semua",
+  "deselectAll": "Batal Pilih",
+  "restoreInterested": "Pulihkan",
+  "deleteSelected": "Hapus",
+  "autoPlayNext": "Putar Berikutnya Otomatis",
+  "autoPlayNextHint": "Otomatis lanjut saat video berakhir",
+  "cleanupToTrash": "Pindah ke Sampah",
+  "tagFilterLabel": "Tag",
+  "commonCancel": "Batal",
+  "commonConfirm": "Konfirmasi",
+  "commonSave": "Simpan",
+  "commonCopy": "Salin",
+  "commonClose": "Tutup",
+  "commonDelete": "Hapus",
+  "commonEdit": "Edit",
+  "commonAdd": "Tambah",
+  "commonRetry": "Coba Lagi",
+  "commonDone": "Selesai",
+  "commonReset": "Reset",
+  "commonClear": "Bersihkan",
+  "commonBack": "Kembali",
+  "commonGotIt": "Mengerti",
+  "commonUnknown": "Tidak Diketahui",
+  "commonEnabled": "Aktif",
+  "commonDisabled": "Mati",
+  "commonLoading": "Memuat…",
+  "commonRefresh": "Segarkan",
+  "commonSearch": "Cari",
+  "commonMore": "Lainnya",
+  "commonOk": "OK",
+  "commonYes": "Ya",
+  "commonNo": "Tidak",
+  "commonNever": "Tidak Pernah",
+  "commonSeconds": "{count} dtk",
+  "@commonSeconds": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "proBadge": "PRO",
+  "proTitle": "AIxPlayer Pro",
+  "proLifetimeMember": "AIxPlayer Pro Seumur Hidup",
+  "proHeroSubtitle": "Sekali bayar · Offline lintas perangkat · Semua pembaruan termasuk",
+  "proActivatedStatus": "Aktif: {tier} (ID {id})",
+  "@proActivatedStatus": {
+    "placeholders": {
+      "tier": {
+        "type": "String"
+      },
+      "id": {
+        "type": "String"
+      }
+    }
+  },
+  "proPromoBanner": "Promo terbatas: ¥4.9 (normal ¥24.9). Berakhir 3 bulan lagi. Lisensi seumur hidup.",
+  "proBenefitsTitle": "Manfaat Pro",
+  "proBenefitVaultTitle": "Folder Pribadi Tersembunyi",
+  "proBenefitVaultSub": "Menulis .nomedia agar folder hanya terlihat di AIxPlayer dan tersembunyi dari galeri sistem",
+  "proBenefitAiTitle": "Paket Tag & Pencarian AI",
+  "proBenefitAiSub": "Tag otomatis dari frame, pencarian bahasa alami, rekomendasi pintar, dan templat taksonomi AI",
+  "proBenefitThemesTitle": "10 Tema Pilihan & Ikon Kustom",
+  "proBenefitThemesSub": "Membuka Catppuccin, Tokyo Night, Nord, Rosé Pine, dan ikon favorit kustom",
+  "proBenefitDownloadsTitle": "Unduhan Cepat Tanpa Batas",
+  "proBenefitDownloadsSub": "Menghapus batas 3/hari gratis dengan unduhan multi-thread dan lanjut otomatis",
+  "proBenefitStatsTitle": "Statistik Mendalam & Pembersihan Disk",
+  "proBenefitStatsSub": "Pencari duplikat sidik jari, pembersihan file besar jarang ditonton, dan laporan harian/mingguan/bulanan/tahunan",
+  "proBenefitPriorityTitle": "Dukungan Prioritas & Akses Awal",
+  "proBenefitPrioritySub": "Permintaan fitur populer diprioritaskan, plus akses awal ke versi baru",
+  "proPromoSectionTitle": "Harga Promo Peluncuran",
+  "proPromoSectionSub": "Promo terbatas 3 bulan. Lisensi yang dibeli berlaku selamanya tanpa biaya tambahan.",
+  "proPromoTag": "PROMO",
+  "proPromoPermanentNote": "Lisensi seumur hidup · Kembali ke ¥24.9 setelah 3 bulan",
+  "proPromoOriginalPrice": "Normal ¥24.9",
+  "proHowToBuyTitle": "Cara Mendapatkan Kunci Lisensi",
+  "proHowToBuyStepsZh": "1. Salin nomor grup QQ resmi di bawah dan bergabung\n2. Hubungi admin untuk mendapatkan kunci lisensi (AIX-...)\n3. Tempel kembali di aplikasi untuk membuka semua fitur Pro secara offline",
+  "proOfficialQqGroup": "Grup QQ Resmi: {group}",
+  "@proOfficialQqGroup": {
+    "placeholders": {
+      "group": {
+        "type": "String"
+      }
+    }
+  },
+  "proCopiedQqGroup": "Grup QQ disalin: {group}",
+  "@proCopiedQqGroup": {
+    "placeholders": {
+      "group": {
+        "type": "String"
+      }
+    }
+  },
+  "proCopiedQqGroupGuide": "Grup QQ {group} disalin. Cari di QQ untuk bergabung dan hubungi admin.",
+  "@proCopiedQqGroupGuide": {
+    "placeholders": {
+      "group": {
+        "type": "String"
+      }
+    }
+  },
+  "proCopyQqBuyBtn": "Salin Grup QQ untuk Membeli",
+  "proHowToBuyStepsIntl": "1. Salin atau kunjungi repositori GitHub resmi di bawah\n2. Buka Issue untuk menghubungi pembuat dan meminta kunci lisensi Pro (AIX-...)\n3. Tempel kunci kembali di aplikasi untuk membuka semua fitur Pro secara offline",
+  "proOfficialGithubLabel": "GitHub: {url}",
+  "@proOfficialGithubLabel": {
+    "placeholders": {
+      "url": {
+        "type": "String"
+      }
+    }
+  },
+  "proCopiedGithubGuide": "URL GitHub disalin: {url}",
+  "@proCopiedGithubGuide": {
+    "placeholders": {
+      "url": {
+        "type": "String"
+      }
+    }
+  },
+  "proCopyGithubBtn": "Salin URL GitHub untuk Hubungi Pembuat",
+  "proEnterExistingKeyBtn": "Saya Punya Kunci · Aktifkan Sekarang",
+  "proFeatureDialogTitle": "{feature} (Pro)",
+  "@proFeatureDialogTitle": {
+    "placeholders": {
+      "feature": {
+        "type": "String"
+      }
+    }
+  },
+  "proFeatureDialogDefaultDesc": "\"{feature}\" adalah fitur Pro. Pemutaran inti, tag manual, pembacaan .nfo lokal, tema dasar, dan 3 unduhan/hari tetap gratis.",
+  "@proFeatureDialogDefaultDesc": {
+    "placeholders": {
+      "feature": {
+        "type": "String"
+      }
+    }
+  },
+  "proFeatureDialogPromo": "Promo seumur hidup terbatas:\n· Harga promo ¥4.9 (normal ¥24.9)\n· Berakhir dalam 3 bulan, lalu kembali ke harga normal",
+  "proFeatureDialogContactZh": "Dapatkan kunci lisensi:\nGrup QQ: {group}",
+  "@proFeatureDialogContactZh": {
+    "placeholders": {
+      "group": {
+        "type": "String"
+      }
+    }
+  },
+  "proFeatureDialogContactIntl": "Hubungi di GitHub untuk mendapatkan kunci lisensi:\n{url}",
+  "@proFeatureDialogContactIntl": {
+    "placeholders": {
+      "url": {
+        "type": "String"
+      }
+    }
+  },
+  "proEnterCodeBtn": "Masukkan Kunci",
+  "proBuyCodeBtn": "Dapatkan Pro",
+  "proActivateDialogTitle": "Aktifkan AIxPlayer Pro",
+  "proActivateDesc": "Tempel kunci lisensi offline yang diawali AIX- untuk membuka semua fitur Pro tanpa internet.",
+  "proActivateEmptyErr": "Masukkan kunci lisensi yang diawali AIX-",
+  "proActivateInvalidErr": "Kunci lisensi tidak valid, kedaluwarsa, atau salah format. Periksa kembali lalu coba lagi.",
+  "proActivatedSnack": "{tier} diaktifkan (ID {id})",
+  "@proActivatedSnack": {
+    "placeholders": {
+      "tier": {
+        "type": "String"
+      },
+      "id": {
+        "type": "String"
+      }
+    }
+  },
+  "proActivatePromoHintZh": "Belum punya kunci? Promo seumur hidup ¥4.9 (normal ¥24.9, berakhir 3 bulan lagi). Gabung grup QQ resmi {group} untuk mendapatkannya.",
+  "@proActivatePromoHintZh": {
+    "placeholders": {
+      "group": {
+        "type": "String"
+      }
+    }
+  },
+  "proActivatePromoHintIntl": "Belum punya kunci? Hubungi pembuat via GitHub ({url}) untuk meminta kunci aktivasi Pro seumur hidup.",
+  "@proActivatePromoHintIntl": {
+    "placeholders": {
+      "url": {
+        "type": "String"
+      }
+    }
+  },
+  "proActivateBuyRowBtn": "Dapatkan Kunci · Lihat Manfaat & Harga Pro",
+  "proClearLicenseBtn": "Hapus Lisensi",
+  "proActivateNowBtn": "Aktifkan",
+  "proTierFounder50": "Anggota Pendiri",
+  "proTierEarly100": "Pendiri Early Bird",
+  "proTierEarly300": "Seumur Hidup Early Bird",
+  "proTierEarly500": "Seumur Hidup Akses Awal",
+  "proTierDefault": "Pro Seumur Hidup",
+  "speedQualityLatencyOnly": "Uji latensi saja",
+  "speedQualityUltra": "Ultra (lancar 4K remux)",
+  "speedQualitySmooth": "Lancar (nyaman 1080p / 4K)",
+  "speedQualityGood": "Baik (lancar 1080p)",
+  "speedQualitySlow": "Lambat (bitrate tinggi mungkin tersendat)",
+  "cacheStrategyInstant": "Cache Langsung",
+  "cacheStrategyBalanced": "Seimbang Pintar",
+  "cacheStrategyDeepWatch": "Tonton Dalam (Default)",
+  "cacheStrategyDisabled": "Streaming Saja (Tanpa Cache)",
+  "cacheStrategyInstantDesc": "Menyimpan seluruh video di latar begitu pemutaran dimulai; cocok untuk Wi-Fi cepat",
+  "cacheStrategyBalancedDesc": "Menyimpan cache setelah ≥ 5 dtk atau ≥ 30% diputar agar tidak boros ruang saat dilewati cepat",
+  "cacheStrategyDeepWatchDesc": "Menyimpan cache setelah ≥ 15 dtk atau ≥ 60% diputar untuk menghemat penyimpanan",
+  "cacheStrategyDisabledDesc": "Streaming langsung tanpa menyimpan file cache lokal",
+  "cacheRetention1Day": "1 hari",
+  "cacheRetention3Days": "3 hari",
+  "cacheRetention7Days": "7 hari (Default)",
+  "cacheRetention30Days": "30 hari",
+  "cacheRetentionForever": "Selamanya",
+  "cacheMaxSize2GbDefault": "2 GB (Default)",
+  "cacheTriggerAuto": "Cache otomatis",
+  "cacheTriggerManual": "Cache manual",
+  "cachePausedDownload": "Dijeda",
+  "cacheCanceledDownload": "Dibatalkan",
+  "aiModeStrict": "Ketat (Hanya yang Ada)",
+  "aiModePreferExisting": "Utamakan yang Ada + Sedikit Baru",
+  "aiModeFree": "Generasi Bebas",
+  "aiModeStrictDesc": "Hanya menetapkan tag bawaan dari kategori terpilih; tidak pernah membuat tag baru.",
+  "aiModePreferExistingDesc": "Mencocokkan tag yang ada terlebih dahulu dan menambah 1–2 tag baru hanya bila perlu.",
+  "aiModeFreeDesc": "Biarkan AI membuat tag secara bebas dari frame dan judul.",
+  "portraitAutoClear1s": "1 dtk",
+  "portraitAutoClear3s": "3 dtk (Default)",
+  "portraitAutoClear5s": "5 dtk",
+  "portraitAutoClear10s": "10 dtk",
+  "portraitAutoClearNever": "Tidak Pernah",
+  "favIconHeart": "Hati Lembut",
+  "favIconStar": "Bintang Bulat",
+  "favIconBookmark": "Pita Markah",
+  "favIconDiamond": "Berlian Cerah",
+  "favIconSparkle": "Kilau",
+  "favIconCustom": "Ikon Kustom",
+  "favIconHidden": "Tersembunyi",
+  "edgeSpeedTiered": "Bilah Bertingkat (Disarankan)",
+  "edgeSpeedCapsule": "Bilah Kapsul Apple",
+  "edgeSpeedTieredDesc": "Menampilkan tingkat 2x / 1.5x / 1.25x / 1x / 0.75x dengan jelas agar mudah dikontrol tanpa melihat",
+  "edgeSpeedCapsuleDesc": "Bilah isi tipis transparan yang minim menghalangi layar; memudar setelah 1 dtk",
+  "edgeActionVariableSpeed": "Bilah Multi-Kecepatan",
+  "edgeActionFixed2xLock": "2x Tetap (Geser Bawah untuk Kunci)",
+  "edgeActionMenu": "Buka Menu Putar",
+  "edgeActionDeleteSlide": "Hapus Video (Geser untuk Konfirmasi)",
+  "edgeActionFixed2xLockShort": "2x Tetap",
+  "edgeActionMenuShort": "Menu",
+  "edgeActionDeleteSlideShort": "Geser Hapus",
+  "edgeActionVariableSpeedDesc": "Tahan untuk membuka bilah kecepatan 5 tingkat; geser atas/bawah lalu lepas untuk menerapkan",
+  "edgeActionFixed2xLockDesc": "Tahan untuk 2x, geser ke bawah ke ikon kunci untuk menahan; lepas di tempat untuk kembali",
+  "edgeActionMenuDesc": "Membuka menu opsi pemutaran dari kedua tepi layar",
+  "edgeActionDeleteSlideDesc": "Menampilkan gelembung hapus di samping ibu jari; geser masuk lalu lepas untuk menghapus",
+  "videoFitContain": "Pas",
+  "videoFitCover": "Isi Layar",
+  "videoFitFill": "Regangkan",
+  "libBrowseFolder": "Folder",
+  "libBrowseGrid2": "Kisi 2 Kolom",
+  "libBrowseGrid3": "Kisi 3 Kolom",
+  "libBrowseList": "Daftar",
+  "feedSourceAll": "Semua Video",
+  "feedSourceLocalOnly": "Lokal Saja",
+  "feedSourceNetworkOnly": "Jaringan Saja",
+  "feedSourceCustom": "Sumber Kustom",
+  "feedSourceAllDesc": "Campurkan video dari pustaka lokal dan jaringan",
+  "feedSourceLocalOnlyDesc": "Hanya video dari perangkat ini dan folder lokal",
+  "feedSourceNetworkOnlyDesc": "Hanya video dari SMB / WebDAV / NFS / feed jarak jauh",
+  "feedSourceCustomDesc": "Hanya video dari sumber dan folder terpilih",
+  "netThumbAlways": "Selalu Ekstrak",
+  "netThumbCachedOnly": "Sesuai Kebutuhan (Disarankan)",
+  "netThumbDisabled": "Mati",
+  "netThumbAlwaysDesc": "Otomatis mengekstrak sampul yang terlihat saat menjelajah dan memutar",
+  "netThumbCachedOnlyDesc": "Tanpa streaming latar saat menjelajah; menyimpan sampul saat dicache, diunduh, atau diputar 3 dtk",
+  "netThumbDisabledDesc": "Jangan ekstrak atau simpan sampul video jaringan; tampilkan placeholder saja",
+  "thumbCacheCap1GbDefault": "1 GB (Default)",
+  "iosDestAsk": "Tanya Setiap Kali",
+  "iosDestAskDesc": "Pilih lokasi simpan sebelum setiap unduhan",
+  "iosDestPhotos": "Foto",
+  "iosDestPhotosDesc": "Video tersimpan langsung muncul di aplikasi Foto iPhone",
+  "iosDestFiles": "File · AIxPlayer",
+  "iosDestFilesDesc": "Disimpan di folder File aplikasi tanpa menambah ke Foto",
+  "iosDestPrivate": "AIxPlayer Saja",
+  "iosDestPrivateDesc": "Disimpan privat di dalam aplikasi; terhapus jika dicopot",
+  "iosDestDialogTitle": "Pilih Tujuan Unduhan",
+  "iosDestRemember": "Ingat pilihan saya",
+  "dupReasonFingerprint": "Ukuran dan sidik jari awal/akhir identik",
+  "dupReasonNameSize": "Nama file dan ukuran identik",
+  "dupReasonSimilarTitle": "Judul ternormalisasi cocok (mungkin beda kualitas)",
+  "updateErrRateLimited": "Batas permintaan GitHub tercapai. Silakan coba lagi nanti.",
+  "updateErrHttp": "Pemeriksaan gagal (HTTP {code})",
+  "@updateErrHttp": {
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "updateErrNoVersion": "Tidak dapat membaca versi jarak jauh",
+  "updateErrTimeout": "Koneksi habis waktu. GitHub mungkin tidak dapat dijangkau.",
+  "updateErrParse": "Gagal mengurai info versi",
+  "updateErrNetwork": "Kesalahan jaringan. GitHub mungkin tidak dapat dijangkau.",
+  "updateUnknownVersion": "Versi tidak diketahui",
+  "updateDlUnsupported": "Pembaruan APK dalam aplikasi tidak didukung di platform ini",
+  "updateDlUnsupportedWeb": "Pembaruan APK dalam aplikasi tidak didukung di Web",
+  "updateDlFailedHttp": "Unduhan gagal (HTTP {code})",
+  "@updateDlFailedHttp": {
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "updateDlEmptyFile": "File yang diunduh kosong",
+  "updateDlCanceled": "Unduhan dibatalkan",
+  "privacyBiometricReason": "Autentikasi untuk membuka AIxPlayer",
+  "privacyLockTitle": "AIxPlayer Terkunci",
+  "privacyLockSubtitle": "Masukkan PIN atau gunakan biometrik untuk membuka",
+  "privacyPinHint": "Masukkan PIN",
+  "privacyPinWrong": "PIN salah. Coba lagi.",
+  "privacyUnlockBtn": "Buka Kunci",
+  "privacyBiometricBtn": "Gunakan Biometrik",
+  "privacyVaultUnavailableWeb": "Folder tersembunyi tidak didukung di pratinjau Web",
+  "defaultLocalSourceName": "Pustaka Perangkat (Default)",
+  "defaultBrowserDownloadTag": "Unduhan Peramban",
+  "folderHideInvalidPath": "Jalur folder tidak valid",
+  "folderHideWebUnsupported": "Tidak dapat mengubah visibilitas galeri di pratinjau Web",
+  "folderHideSimulated": "Ditandai tersembunyi (simulasi di platform non-seluler)",
+  "folderUnhideDone": "Ditampilkan kembali",
+  "folderHideCleared": "Status tersembunyi dibersihkan",
+  "folderHideNoNativeResult": "Tidak ada hasil dari bridge native",
+  "folderHideIosHint": "iOS tidak mendukung menyembunyikan Foto dengan .nomedia. Aktifkan Kunci Aplikasi (Face ID) di Setelan sebagai gantinya.",
+  "folderHideRecorded": "Folder tersembunyi dicatat",
+  "folderUnhideRecorded": "Catatan folder tersembunyi dihapus",
+  "folderHideFailed": "Tidak dapat memperbarui visibilitas folder",
+  "llmTestConnected": "Terhubung (HTTP {code})",
+  "@llmTestConnected": {
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "llmTestBadStatus": "Status tak terduga: HTTP {code}",
+  "@llmTestBadStatus": {
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "llmTestFailed": "Koneksi gagal: {error}",
+  "@llmTestFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "errNetworkOpenStream": "Tidak dapat membuka aliran video jaringan",
+  "errNetworkEmptyStream": "Aliran video kosong",
+  "errSmbConnectFailed": "Koneksi SMB gagal: {detail}",
+  "@errSmbConnectFailed": {
+    "placeholders": {
+      "detail": {
+        "type": "String"
+      }
+    }
+  },
+  "errSmbAuthFailed": "Autentikasi SMB gagal. Periksa nama pengguna dan kata sandi.",
+  "errSmbShareNotFound": "Share SMB tidak ditemukan",
+  "errWebdavConnectFailed": "Koneksi WebDAV gagal: {detail}",
+  "@errWebdavConnectFailed": {
+    "placeholders": {
+      "detail": {
+        "type": "String"
+      }
+    }
+  },
+  "errWebdavAuthFailed": "Autentikasi WebDAV gagal. Periksa kredensial atau token.",
+  "errWebdavNotFound": "Jalur WebDAV tidak ditemukan (HTTP 404)",
+  "errNfsConnectFailed": "Koneksi NFS gagal: {detail}",
+  "@errNfsConnectFailed": {
+    "placeholders": {
+      "detail": {
+        "type": "String"
+      }
+    }
+  },
+  "errNfsMountFailed": "Mount NFS gagal. Periksa jalur ekspor dan izin.",
+  "errSourceTimeout": "Koneksi habis waktu. Periksa jaringan atau alamat server.",
+  "errGenericFailed": "Operasi gagal: {detail}",
+  "@errGenericFailed": {
+    "placeholders": {
+      "detail": {
+        "type": "String"
+      }
+    }
+  },
+  "brwSiteBingSearch": "Bing Search",
+  "brwSiteBilibili": "Bilibili",
+  "brwBookmarkRemoved": "Markah dihapus",
+  "brwBookmarkAdded": "Ditambahkan ke markah",
+  "brwBookmarkAddedToFolder": "Ditambahkan ke \"{folder}\"",
+  "@brwBookmarkAddedToFolder": {
+    "placeholders": {
+      "folder": {
+        "type": "String"
+      }
+    }
+  },
+  "brwSniffedTag": "Terdeteksi",
+  "brwSniffedSourceName": "Video Web Terdeteksi",
+  "brwSavedToNetworkLib": "Disimpan ke Pustaka → Jaringan",
+  "brwDailyLimitTitle": "Batas Unduhan Harian Tercapai",
+  "brwDailyLimitBody": "Paket gratis mengizinkan {limit} unduhan/hari (terpakai {usedToday}/{limit} hari ini), direset pukul 00:00. Putar online dan simpan ke Pustaka Jaringan tanpa batas. Upgrade ke Pro untuk unduhan tanpa batas.",
+  "@brwDailyLimitBody": {
+    "placeholders": {
+      "limit": {
+        "type": "String"
+      },
+      "usedToday": {
+        "type": "String"
+      }
+    }
+  },
+  "brwViewProBenefits": "Lihat Manfaat Pro",
+  "brwDownloadStartedTo": "Mengunduh ke {target}…",
+  "@brwDownloadStartedTo": {
+    "placeholders": {
+      "target": {
+        "type": "String"
+      }
+    }
+  },
+  "brwViewProgress": "Lihat Progres",
+  "brwDownloadedTo": "Diunduh ke {target}",
+  "@brwDownloadedTo": {
+    "placeholders": {
+      "target": {
+        "type": "String"
+      }
+    }
+  },
+  "brwPlayNow": "Putar",
+  "brwDownloadInterrupted": "Unduhan terganggu (lanjutkan di Tugas): {error}",
+  "@brwDownloadInterrupted": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "brwExportBookmarksDialogTitle": "Ekspor Markah Chrome",
+  "brwBookmarksExported": "Markah diekspor (kompatibel Chrome/Edge)",
+  "brwBookmarksCopiedHtml": "HTML markah Chrome disalin ke papan klip",
+  "brwImportBookmarksDialogTitle": "Impor HTML Markah Chrome / Edge",
+  "brwImportNoValidBookmarks": "Tidak ada markah valid di dalam file",
+  "brwBookmarksImportedCount": "Mengimpor {count} markah baru",
+  "@brwBookmarksImportedCount": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "brwBookmarksSheetTitle": "Markah ({count})",
+  "@brwBookmarksSheetTitle": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "brwImportBtn": "Impor",
+  "brwExportChromeBtn": "Ekspor",
+  "brwAllCount": "Semua ({count})",
+  "@brwAllCount": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "brwUngrouped": "Tanpa Grup",
+  "brwBookmarksEmpty": "Belum ada markah. Ketuk bintang di bilah alamat untuk menyimpan halaman.",
+  "brwBookmarkFolderEmpty": "Tidak ada markah di folder ini",
+  "brwMoveFolderTooltip": "Pindah ke Folder",
+  "brwHistorySheetTitle": "Riwayat ({count})",
+  "@brwHistorySheetTitle": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "brwClearAll": "Hapus Semua",
+  "brwHistoryEmpty": "Belum ada riwayat penjelajahan",
+  "brwErudaExecFailed": "[AIxPlayer] Kesalahan Eruda: {error}",
+  "@brwErudaExecFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "brwOpenPageFirstForScript": "Buka halaman web sebelum menjalankan skrip",
+  "brwScriptRanOnPage": "Menjalankan \"{name}\" di halaman saat ini",
+  "@brwScriptRanOnPage": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "brwHome": "Beranda",
+  "brwHomeSearchHint": "Cari atau masukkan URL",
+  "brwGoTooltip": "Buka",
+  "brwFrequentSites": "Akses Cepat",
+  "brwMyBookmarks": "Markah Saya",
+  "brwManageExport": "Kelola / Ekspor",
+  "brwNavBack": "Kembali",
+  "brwNavForward": "Maju",
+  "brwStopLoading": "Hentikan",
+  "brwMenuTooltip": "Menu Peramban",
+  "brwMenuBookmarks": "Markah",
+  "brwMenuHistory": "Riwayat",
+  "brwMenuDownloads": "Unduhan",
+  "brwMenuUserscripts": "Skrip Pengguna",
+  "brwAdblockOn": "Blokir Iklan: Aktif",
+  "brwAdblockOff": "Blokir Iklan: Mati",
+  "brwAddBookmark": "Tambah Markah",
+  "brwReloadPage": "Muat Ulang",
+  "brwBackToHome": "Beranda",
+  "brwAddressBarHint": "Masukkan URL atau kata kunci pencarian",
+  "brwUnbookmarkTooltip": "Hapus Markah",
+  "brwBookmarkTooltip": "Simpan Markah",
+  "brwDownloadingBannerPct": "Mengunduh ({count}): {title} · {pct}%",
+  "@brwDownloadingBannerPct": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      },
+      "title": {
+        "type": "String"
+      },
+      "pct": {
+        "type": "String"
+      }
+    }
+  },
+  "brwDownloadingBannerSize": "Mengunduh ({count}): {title} · {size}",
+  "@brwDownloadingBannerSize": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      },
+      "title": {
+        "type": "String"
+      },
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "brwView": "Lihat",
+  "brwPageLoadFailed": "Gagal memuat: {desc} ({type})",
+  "@brwPageLoadFailed": {
+    "placeholders": {
+      "desc": {
+        "type": "String"
+      },
+      "type": {
+        "type": "String"
+      }
+    }
+  },
+  "brwReturnHome": "Ke Beranda",
+  "brwFoundVideosCount": "{count} video ditemukan",
+  "@brwFoundVideosCount": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "brwSniffedVideosCount": "Terdeteksi {count} video",
+  "@brwSniffedVideosCount": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "brwProbingDurationSize": "Mendeteksi durasi & ukuran…",
+  "brwNoSniffedVideos": "Belum ada video yang dapat diunduh",
+  "brwRenameFileTooltip": "Ganti Nama File",
+  "brwProbing": "Mendeteksi…",
+  "brwVariantHighest": "{label} (Terbaik)",
+  "@brwVariantHighest": {
+    "placeholders": {
+      "label": {
+        "type": "String"
+      }
+    }
+  },
+  "brwPlay": "Putar",
+  "brwDownload": "Unduh",
+  "brwCustomFileNameTitle": "Nama File Kustom",
+  "brwDownloadFileNameLabel": "Nama file (tanpa ekstensi)",
+  "brwSelectedFileEmpty": "File yang dipilih kosong",
+  "brwScriptImported": "Skrip diimpor: {name}",
+  "@brwScriptImported": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "brwImportFailed": "Impor gagal: {error}",
+  "@brwImportFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "brwUserscriptSheetTitle": "Skrip Pengguna ({count})",
+  "@brwUserscriptSheetTitle": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "brwErudaTitle": "Debugger Web (Eruda)",
+  "brwErudaSubtitle": "Dimuat dari CDN saat perlu (tanpa menambah ukuran aplikasi)",
+  "brwRun": "Jalankan",
+  "brwPasteUserscriptLabel": "Tempel skrip JS (mendukung // ==UserScript==)",
+  "brwImportFile": "Impor File",
+  "brwAddScript": "Tambah Skrip",
+  "brwConsoleLogsTitle": "Log Konsol ({count})",
+  "@brwConsoleLogsTitle": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "brwConsoleLogsEmpty": "Belum ada log (keluaran konsol dan error skrip muncul di sini)",
+  "brwEditScriptTitle": "Edit Skrip",
+  "brwScriptNameLabel": "Nama skrip",
+  "brwScriptMatchesLabel": "Pola kecocokan (pisah koma, mis. *://*/*)",
+  "brwScriptCodeLabel": "Kode JS",
+  "brwNameLabel": "Nama",
+  "brwFolderInputLabel": "Folder (kosongkan untuk tanpa grup)",
+  "brwMoveBookmarkFolderTitle": "Pindahkan Folder Markah",
+  "brwFolderNameInputLabel": "Nama folder (kosongkan untuk tanpa grup)",
+  "brwOpenWindowTitle": "Buka Jendela",
+  "brwCloseWindowTooltip": "Tutup Jendela",
+  "feedModeSequential": "Berurutan",
+  "feedModeListLoop": "Ulangi Daftar",
+  "feedModeSingleLoop": "Ulangi Satu",
+  "feedModeShuffleNoRepeat": "Acak",
+  "feedModeSmartRecommend": "Pilihan Pintar",
+  "feedModeUnwatchedRecommend": "Belum Ditonton Dulu",
+  "feedDefaultLocalSourceName": "Pustaka Perangkat (Default)",
+  "feedAiNotConfiguredTitle": "AI Belum Dikonfigurasi",
+  "feedAiNotConfiguredContent": "AI belum dikonfigurasi. Silakan atur di Setelan terlebih dahulu.",
+  "feedAiGoToSettingsBtn": "Buka Setelan",
+  "feedIntroTitle": "Tips Cepat",
+  "feedIntroContent": "· Tekan lama di mana saja untuk memilih Sumber Beranda (hingga folder lokal atau NAS), kecepatan, detail video, kecerahan, dan penguat volume 200%.\n· Tahan untuk mempercepat dan geser ke ikon kunci di bawah untuk mengunci/membuka kecepatan.",
+  "feedIntroDontShowAgain": "Jangan Tampilkan Lagi",
+  "feedIntroConfirm": "OK",
+  "feedLocalCacheDeleted": "Cache lokal dihapus",
+  "feedLocalCacheStarted": "Menyimpan cache lokal di latar",
+  "feedAlreadyDownloadedPermanent": "Sudah tersimpan permanen di perangkat",
+  "feedPromotingCacheToDownload": "Menyimpan cache sebagai unduhan permanen…",
+  "feedPromotedToDestination": "Disimpan ke {dest}",
+  "@feedPromotedToDestination": {
+    "placeholders": {
+      "dest": {
+        "type": "String"
+      }
+    }
+  },
+  "feedPromoteFailedRetry": "Gagal menyimpan. Silakan coba lagi.",
+  "feedPermanentDownloadStarted": "Mengunduh permanen ke {dest}",
+  "@feedPermanentDownloadStarted": {
+    "placeholders": {
+      "dest": {
+        "type": "String"
+      }
+    }
+  },
+  "feedResumedAtPosition": "Dilanjutkan dari {time}",
+  "@feedResumedAtPosition": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "feedProSmartRecommendTitle": "Pilihan Pintar AI",
+  "feedProSmartRecommendDesc": "Pilihan Pintar AI adalah fitur Pro. Berurutan, Ulangi Daftar, Ulangi Satu, dan Acak tetap gratis.",
+  "feedProAiEnrichTitle": "Penandaan Visual AI",
+  "feedProAiEnrichDesc": "Penandaan frame AI multimodal adalah fitur Pro. Tag manual dan pembacaan .nfo lokal tetap gratis.",
+  "feedCastSystemHint": "Buka Layar Nirkabel / Pencerminan Layar di setelan sistem untuk mentransmisikan",
+  "feedAiEnriching": "Menganalisis & membuat tag…",
+  "feedAiEnrichSuccess": "{source} selesai: {count} tag dibuat",
+  "@feedAiEnrichSuccess": {
+    "placeholders": {
+      "source": {
+        "type": "String"
+      },
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "feedAiEnrichFailed": "Analisis gagal: {error}",
+  "@feedAiEnrichFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "feedDeletePermanentTitle": "Hapus Permanen?",
+  "feedDeletePermanentContent": "Hapus permanen \"{title}\"? Penghapusan SMB jarak jauh melewati Sampah dan tidak bisa dibatalkan.",
+  "@feedDeletePermanentContent": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "feedDeletePermanentConfirmBtn": "Hapus Selamanya",
+  "feedDeleteMissingCleaned": "File hilang; catatan dibersihkan: {title}",
+  "@feedDeleteMissingCleaned": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "feedDeleteMissingOrNoPerm": "Gagal menghapus: file hilang atau izin ditolak",
+  "feedDeletePermanentDone": "Dihapus permanen: {title}",
+  "@feedDeletePermanentDone": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "feedDeleteFailed": "Gagal menghapus: {error}",
+  "@feedDeleteFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "feedTrashCanceled": "Dibatalkan. Video tidak dipindahkan.",
+  "feedTrashFailed": "Gagal memindahkan ke Sampah: {error}",
+  "@feedTrashFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "feedMovedToTrash": "Dipindahkan ke Sampah: {title}",
+  "@feedMovedToTrash": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "feedUndoTrashFailed": "Gagal mengurungkan: {error}",
+  "@feedUndoTrashFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "feedUnfavoritedToast": "Dihapus dari Favorit",
+  "feedNetworkSlowWithSpeed": "Jaringan lambat (~{speed}). Tekan lama untuk cache.",
+  "@feedNetworkSlowWithSpeed": {
+    "placeholders": {
+      "speed": {
+        "type": "String"
+      }
+    }
+  },
+  "feedNetworkSlowGeneric": "Jaringan lambat. Coba koneksi lebih cepat atau tekan lama untuk cache.",
+  "feedVideoLoadFailed": "Gagal memuat video",
+  "feedVideoLoadFailedDetail": "Gagal memuat video: {error}",
+  "@feedVideoLoadFailedDetail": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "feedNetworkPlayFailed": "Tidak dapat memutar video jaringan. Periksa koneksi atau status server.",
+  "feedReloadVideo": "Muat Ulang",
+  "feedUnlockScreenTooltip": "Buka Kunci Layar",
+  "feedLockScreenTooltip": "Kunci Layar",
+  "feedSpeedLabel": "Kecepatan",
+  "feedAiRecommendBadge": "Pilihan AI · {reason}",
+  "@feedAiRecommendBadge": {
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "feedNoPlayableVideo": "Tidak ada video yang dapat diputar",
+  "feedSourceSummaryAll": "Semua video (Lokal + Jaringan)",
+  "feedSourceSummaryCustomEmpty": "Kustom (belum dipilih)",
+  "feedSourceSummaryCustomSourcesFolders": "Kustom ({sources} sumber · {folders} folder)",
+  "@feedSourceSummaryCustomSourcesFolders": {
+    "placeholders": {
+      "sources": {
+        "type": "String"
+      },
+      "folders": {
+        "type": "String"
+      }
+    }
+  },
+  "feedSourceSummaryCustomSelectedCount": "Kustom ({count} sumber)",
+  "@feedSourceSummaryCustomSelectedCount": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "feedSourceSummaryCustomNames": "Kustom: {names}",
+  "@feedSourceSummaryCustomNames": {
+    "placeholders": {
+      "names": {
+        "type": "String"
+      }
+    }
+  },
+  "feedSourceSummaryCustomNamesMore": "Kustom: {names} +{count} lagi",
+  "@feedSourceSummaryCustomNamesMore": {
+    "placeholders": {
+      "names": {
+        "type": "String"
+      },
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "feedSourceListSeparator": ", ",
+  "feedFolderRootName": "(Root)",
+  "feedSourceSheetTitle": "Sumber Beranda",
+  "feedSourcePickHeader": "Sumber & Folder ({selected}/{total})",
+  "@feedSourcePickHeader": {
+    "placeholders": {
+      "selected": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "feedSourceDeselectAll": "Bersihkan",
+  "feedSourceNoConfigured": "Belum ada sumber. Buka Pustaka untuk memindai video perangkat atau menambah sumber jaringan.",
+  "feedSourceAllFoldersSubtitle": "{type} · Semua folder",
+  "@feedSourceAllFoldersSubtitle": {
+    "placeholders": {
+      "type": {
+        "type": "String"
+      }
+    }
+  },
+  "feedSourceLimitedFoldersSubtitle": "{type} · {count} folder dipilih",
+  "@feedSourceLimitedFoldersSubtitle": {
+    "placeholders": {
+      "type": {
+        "type": "String"
+      },
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "feedSourceCollapseFoldersTooltip": "Ciutkan folder",
+  "feedSourceExpandFoldersTooltip": "Pilih folder dari daftar",
+  "feedSourceCollapseAll": "Ciutkan Semua",
+  "feedSourceExpandAll": "Bentangkan Semua",
+  "feedSourceRestoreAllFolders": "Pulihkan Semua Folder",
+  "feedOptFavoriteTapToCancel": "Ketuk untuk menghapus",
+  "feedOptNotFavorited": "Belum disimpan",
+  "feedOptAiEnrichTitle": "Analisis AI / Ambil Tag",
+  "feedOptCachedDeleteTitle": "Tercache Lokal · Hapus Cache",
+  "feedOptCacheToLocalTitle": "Cache Lokal",
+  "feedOptCachedBadge": "Tercache",
+  "feedOptTempCleanableBadge": "Sementara",
+  "feedOptDownloadedTitle": "Tersimpan di Galeri",
+  "feedOptDownloadingTitle": "Menyimpan ke Galeri…",
+  "feedOptPromoteCacheTitle": "Simpan Cache Permanen",
+  "feedOptDownloadPermanentTitle": "Unduh ke Galeri (Permanen)",
+  "feedOptDownloadedBadge": "Tersimpan",
+  "feedOptDownloadingBadge": "Mengunduh",
+  "feedOptQuickPromoteBadge": "Instan",
+  "feedOptExemptCleanBadge": "Dilindungi",
+  "feedOptVideoDetailsTitle": "Detail Video",
+  "feedOptVideoDetailsTrailing": "Codec / Resolusi / Bitrate",
+  "feedOptBrightnessTitle": "Kecerahan",
+  "feedOptResetDefault": "Reset",
+  "feedOptVolumeTitle": "Volume",
+  "feedOptVolumeBoostBadge": "{percent}% (Penguat)",
+  "@feedOptVolumeBoostBadge": {
+    "placeholders": {
+      "percent": {
+        "type": "String"
+      }
+    }
+  },
+  "feedOptVolumeBoostLabel": "penguat {percent}%",
+  "@feedOptVolumeBoostLabel": {
+    "placeholders": {
+      "percent": {
+        "type": "String"
+      }
+    }
+  },
+  "feedOptVideoFitTitle": "Rasio Aspek",
+  "feedOptVideoZoomTitle": "Zoom Layar",
+  "feedOptPlaybackOrderTitle": "Urutan Putar",
+  "feedOptCastTitle": "Transmisi",
+  "feedOptCastTrailing": "Layar Nirkabel",
+  "feedOptAudioOnlyTitle": "Mode Audio",
+  "feedOptAudioOnlyOnTrailing": "Aktif (ketuk untuk matikan)",
+  "feedOptAudioOnlyOffTrailing": "Audio latar belakang",
+  "feedOptClearScreenTitle": "Tampilan Bersih",
+  "feedOptRotateScreenTitle": "Putar Layar",
+  "feedOptClearScreenOffTrailing": "Sembunyikan tombol & teks",
+  "feedDetailsSourceLocal": "Pustaka Lokal",
+  "feedDetailsSourceSmb": "Share SMB",
+  "feedDetailsSourceWebdav": "WebDAV",
+  "feedDetailsSourceNfs": "Share NFS",
+  "feedDetailsSourceRemoteFeed": "Feed / Stream Jarak Jauh",
+  "feedDetailsSourceScript": "Sumber Ekstensi",
+  "feedDetailsVideoBitrate": "Video {rate}",
+  "@feedDetailsVideoBitrate": {
+    "placeholders": {
+      "rate": {
+        "type": "String"
+      }
+    }
+  },
+  "feedDetailsAudioBitrate": "Audio {rate}",
+  "@feedDetailsAudioBitrate": {
+    "placeholders": {
+      "rate": {
+        "type": "String"
+      }
+    }
+  },
+  "feedDetailsFieldTitle": "Judul",
+  "feedDetailsFieldContainer": "Kontainer",
+  "feedDetailsFieldVideoCodec": "Codec Video",
+  "feedDetailsFieldAudioCodec": "Codec Audio",
+  "feedDetailsFieldResolution": "Resolusi",
+  "feedDetailsFieldFps": "Frame Rate",
+  "feedDetailsFieldBitrate": "Bitrate",
+  "feedDetailsFieldDuration": "Durasi",
+  "feedDetailsFieldSize": "Ukuran File",
+  "feedDetailsFieldSource": "Sumber",
+  "feedDetailsFieldPath": "Jalur / URL",
+  "feedSpeedPickerTitle": "Kecepatan Putar",
+  "feedSpeedNormal1x": "1.0x Normal",
+  "feedZoomRestoredToast": "Zoom direset",
+  "feedZoomPercentToast": "Zoom {pct}%",
+  "@feedZoomPercentToast": {
+    "placeholders": {
+      "pct": {
+        "type": "String"
+      }
+    }
+  },
+  "feedSpeedRestored1xToast": "Kecepatan direset ke 1x",
+  "feedSpeedLocked2xToast": "Dikunci di 2x",
+  "feedSpeedSwitchedToast": "Kecepatan diatur ke {speed}",
+  "@feedSpeedSwitchedToast": {
+    "placeholders": {
+      "speed": {
+        "type": "String"
+      }
+    }
+  },
+  "feedZoomResetButton": "Reset",
+  "feedDeleteReleaseConfirm": "Lepas untuk Hapus",
+  "feedDeleteSlideInHint": "Geser untuk Hapus",
+  "feedSpeedReleaseRestore1x": "Lepas untuk 1x",
+  "feedSpeedReleaseLock2x": "Lepas untuk kunci 2x",
+  "feedSpeedSlideDownLock2x": "Geser bawah untuk kunci 2x",
+  "feedSpeedSlideSelectHint": "Geser untuk pilih · Lepas untuk {speed}",
+  "@feedSpeedSlideSelectHint": {
+    "placeholders": {
+      "speed": {
+        "type": "String"
+      }
+    }
+  },
+  "setFavIconTitle": "Ikon Favorit",
+  "setFavIconBuiltinSection": "Ikon Bawaan",
+  "setFavIconCustomSection": "Ikon Kustom",
+  "setFavIconCustomFeatureName": "Ikon Favorit Kustom",
+  "setFavIconCustomProDesc": "Mengimpor gambar kustom sebagai ikon favorit adalah fitur Pro. Ikon bawaan tetap gratis.",
+  "setFavIconWebUnsupported": "Impor gambar tidak didukung di pratinjau Web",
+  "setFavIconPickerTitle": "Pilih Ikon Favorit Kustom",
+  "setFavIconImportedSnack": "Ikon favorit kustom diterapkan",
+  "setFavIconImportRowTitle": "Impor dari Foto (PNG / JPG)",
+  "setFavIconImportSelectedSub": "Ikon kustom aktif · Ketuk untuk mengganti",
+  "setFavIconImportEmptySub": "Disarankan PNG transparan",
+  "setFavIconClearRestore": "Hapus Ikon Kustom",
+  "setFavIconDisplayModeSection": "Mode Tampilan",
+  "setFavIconHiddenSub": "Menyembunyikan tombol di pemutar; status tetap ada di menu tekan lama dan notifikasi ketuk ganda",
+  "setGestureTitle": "Gestur",
+  "setGesturePortraitSection": "Beranda Potret",
+  "setGestureLandscapeSection": "Layar Penuh Lanskap",
+  "setGestureVerticalSection": "Geser Vertikal (1/4 Kiri / Kanan)",
+  "setGestureLeftBrightnessTitle": "Geser Kiri untuk Kecerahan",
+  "setGestureLeftBrightnessSub": "Geser atas/bawah di seperempat kiri (5%–100%)",
+  "setGestureRightVolumeTitle": "Geser Kanan untuk Volume",
+  "setGestureRightVolumeSub": "Geser atas/bawah di seperempat kanan (0%–200%)",
+  "setGestureEdgeSection": "Tekan Lama Tepi (Klasik · 1/4 Kiri / Kanan)",
+  "setGestureLeftEdgeTitle": "Tahan Tepi Kiri",
+  "setGestureLeftEdgeSheetTitle": "Aksi Tahan Tepi Kiri",
+  "setGestureRightEdgeTitle": "Tahan Tepi Kanan",
+  "setGestureRightEdgeSheetTitle": "Aksi Tahan Tepi Kanan",
+  "setGestureQuickBothVariable": "Keduanya Multi-Kecepatan",
+  "setGestureQuickBothFixed2x": "Keduanya 2x Tetap",
+  "setGestureSpeedBarSection": "Gaya Bilah Kecepatan Tepi",
+  "setGestureClassicTitle": "Geser Klasik",
+  "setGestureClassicSub": "Ketuk: jeda/putar · Ketuk ganda: favorit · Tahan: menu",
+  "setGestureDouyinTitle": "Mode Video Pendek",
+  "setGestureDouyinSub": "Ketuk: tombol UI · Ketuk ganda: jeda/putar · Tahan: kecepatan",
+  "setVideoFitTitle": "Rasio Aspek & Skala",
+  "setVideoFitLandscapeSection": "Layar Penuh Lanskap (Disarankan: Isi)",
+  "setVideoFitPortraitSection": "Beranda Potret (Disarankan: Pas)",
+  "setVideoFitContainTitle": "Pas (Rasio Asli)",
+  "setVideoFitContainSub": "Menampilkan seluruh frame; mungkin ada bilah hitam",
+  "setVideoFitCoverTitle": "Isi Layar (Potong)",
+  "setVideoFitCoverSub": "Skala proporsional menghilangkan bilah hitam dengan sedikit potongan tepi",
+  "setVideoFitFillTitle": "Regangkan (Pas Layar)",
+  "setVideoFitFillSub": "Mengisi layar tanpa memotong; rasio mungkin sedikit berubah",
+  "setNetFeedTitle": "Setelan Feed & WebDAV",
+  "setNetFeedSavedSnack": "Setelan Feed & WebDAV disimpan",
+  "setNetFeedIntro": "Atur header default global dan interval penyegaran untuk feed M3U/JSON. Setiap sumber dapat menimpanya.",
+  "setNetFeedUaLabel": "User-Agent Default (opsional)",
+  "setNetFeedRefererLabel": "Referer Default (opsional)",
+  "setNetFeedRefreshTitle": "Interval Segar Otomatis",
+  "setNetFeedRefreshSub": "Periksa pembaruan setiap {hours} jam",
+  "@setNetFeedRefreshSub": {
+    "placeholders": {
+      "hours": {
+        "type": "String"
+      }
+    }
+  },
+  "setNetFeedHoursUnit": "{hours} j",
+  "@setNetFeedHoursUnit": {
+    "placeholders": {
+      "hours": {
+        "type": "String"
+      }
+    }
+  },
+  "setNetFeedDaysUnit": "{days} hr",
+  "@setNetFeedDaysUnit": {
+    "placeholders": {
+      "days": {
+        "type": "String"
+      }
+    }
+  },
+  "setNetCacheTitle": "Cache Jaringan",
+  "setNetCacheThumbClearedSnack": "Cache gambar mini dibersihkan",
+  "setNetCacheClearedSnack": "Cache video jaringan dibersihkan",
+  "setNetCacheStrategySheetTitle": "Kebijakan Pemicu Cache",
+  "setNetCacheThumbPolicySheetTitle": "Ekstraksi Sampul Jaringan",
+  "setNetCacheRetentionSheetTitle": "Masa Simpan Cache",
+  "setNetCacheThumbCapSheetTitle": "Batas Cache Gambar Mini",
+  "setNetCacheRemoteFolderUpdatedSnack": "Subfolder pratinjau diperbarui. Pindai ulang pustaka jaringan untuk menerapkan.",
+  "setNetCacheMaxSizeSheetTitle": "Batas Ukuran Cache",
+  "setNetCacheIosLocTitle": "Lokasi Unduhan iOS",
+  "setNetCacheStorageSection": "Penyimpanan & Pembersihan",
+  "setNetCacheUsageTitle": "Cache Video Jaringan",
+  "setNetCacheUsageSub": "Dipakai {size} ({count} video) · Batas {cap}",
+  "@setNetCacheUsageSub": {
+    "placeholders": {
+      "size": {
+        "type": "String"
+      },
+      "count": {
+        "type": "String"
+      },
+      "cap": {
+        "type": "String"
+      }
+    }
+  },
+  "setNetCacheTasksTitle": "Tugas Cache & Progres",
+  "setNetCacheTasksActive": "{count} aktif",
+  "@setNetCacheTasksActive": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "setNetCacheTasksViewList": "Lihat Daftar",
+  "setNetCachePolicySection": "Cache Otomatis & Retensi",
+  "setNetCacheStrategyTitle": "Pemicu Cache",
+  "setNetCacheRetentionTitle": "Masa Simpan",
+  "setNetCacheMaxSizeTitle": "Batas Cache",
+  "setNetCacheThumbPolicyTitle": "Ekstraksi Sampul Jaringan",
+  "setNetCacheSidecarTitle": "Utamakan Gambar Pratinjau NAS",
+  "setNetCacheSidecarSub": "Mencocokkan gambar bernama sama di folder yang sama atau subfolder pratinjau sebelum mengekstrak",
+  "setNetCacheRemoteFolderTitle": "Nama Subfolder Pratinjau",
+  "setNetCacheThumbCurrentSize": "Dipakai {size}",
+  "@setNetCacheThumbCurrentSize": {
+    "placeholders": {
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "setNetCacheRemoteFolderDesc": "Nama folder dipisah koma. Gambar JPG/PNG/WebP yang cocok diutamakan.",
+  "setNetCacheRestoreDefault": "Reset Default",
+  "setPlaybackTitle": "Pemutaran & Tampilan",
+  "setPlaybackImmersiveSection": "Layar Penuh Imersif",
+  "setPlaybackImmersiveTitle": "Sembunyikan Bilah Status di Video",
+  "setPlaybackImmersiveSub": "Menyembunyikan jam dan baterai saat menonton; geser dari tepi atas untuk melihat",
+  "setPlaybackAutoClearSection": "Sembunyikan UI Otomatis (Mode Klasik)",
+  "setPlaybackAutoClearDesc": "Menyembunyikan kontrol dan tab bawah saat tidak aktif di mode Klasik. Ketuk untuk menampilkan lagi.",
+  "setPlaybackAutoClearCustomChip": "Tunda Kustom",
+  "setPlaybackAutoClearDelayLabel": "Tunda sembunyi otomatis",
+  "setPlaybackAutoClearDelayHint": "mis. 3",
+  "setPlaybackSecondsSuffix": "dtk",
+  "setPlaybackAutoClearDelayHelper": "Rentang: 1–600 detik (default 3 dtk)",
+  "setPlaybackHideBottomBarTitle": "Sembunyikan Tab Bawah di Beranda",
+  "setPlaybackHideBottomBarSub": "Menyembunyikan 4 tab di Beranda agar pergantian video tetap stabil",
+  "setPlaybackBottomBarWakeLabel": "Tampilkan Tab Bawah Saat",
+  "setPlaybackWakeBackOnly": "Tombol Kembali Saja",
+  "setPlaybackWakeTapOrBack": "Ketuk atau Tombol Kembali",
+  "setPlaybackWakeBackOnlyDesc": "Ketuk jeda/putar tetap menyembunyikan tab; tekan Kembali untuk menampilkan 4 tab.",
+  "setPlaybackWakeTapOrBackDesc": "Mengetuk untuk kontrol atau menekan Kembali akan menampilkan 4 tab.",
+  "setPlaybackAutoResumeSection": "Lanjutkan Putar Otomatis",
+  "setPlaybackAutoResumeTitle": "Lanjutkan Posisi Terakhir",
+  "setPlaybackAutoResumeSub": "Otomatis melompat ke bagian terakhir ditonton",
+  "setPlaybackResumeMinLabel": "Durasi video minimum",
+  "setPlaybackMinutesSuffix": "mnt",
+  "setPlaybackResumeMinHelper": "0 = tanpa batas (default ≥ 3 mnt untuk melewati klip pendek)",
+  "setPlaybackResumeToastTitle": "Tampilkan Notifikasi Lanjut",
+  "setPlaybackResumeToastSub": "Menampilkan petunjuk singkat \"Dilanjutkan dari XX:XX\" di kanan bawah",
+  "setPlaybackResumeSafeRule": "Aturan aman: hanya dilanjutkan jika ≥ 10 dtk diputar dan sisa ≥ 15 dtk (< 95%).",
+  "setPlaybackInfoSection": "Info di Layar",
+  "setPlaybackResBadgeTitle": "Lencana Resolusi",
+  "setPlaybackResBadgeSub": "Menampilkan resolusi (mis. 1920 x 1080) di atas selama 3 dtk saat video dimulai",
+  "setPlaybackZoomResetTitle": "Tombol Reset Zoom",
+  "setPlaybackZoomResetSub": "Menampilkan tombol Reset saat diperbesar; ketuk dua jari juga mereset",
+  "setPlaybackVisualSection": "Tampilan & Ikon",
+  "setPlaybackVideoFitSub": "Potret {portrait} · Lanskap {landscape}",
+  "@setPlaybackVideoFitSub": {
+    "placeholders": {
+      "portrait": {
+        "type": "String"
+      },
+      "landscape": {
+        "type": "String"
+      }
+    }
+  },
+  "setUpdateCopiedUrlSnack": "Tautan unduhan disalin. Buka di peramban Anda.",
+  "setUpdateAvailableTitle": "Versi Baru {tag}",
+  "@setUpdateAvailableTitle": {
+    "placeholders": {
+      "tag": {
+        "type": "String"
+      }
+    }
+  },
+  "setUpdateCurrentVersion": "Saat ini: {version}{sizeSuffix}",
+  "@setUpdateCurrentVersion": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      },
+      "sizeSuffix": {
+        "type": "String"
+      }
+    }
+  },
+  "setUpdateDefaultNotes": "Rilis baru tersedia. Pasang menimpa aplikasi saat ini untuk mempertahankan pustaka, tag, dan markah.",
+  "setUpdateIgnoreBtn": "Abaikan",
+  "setUpdateLaterBtn": "Nanti",
+  "setUpdateNowBtn": "Perbarui",
+  "setUpdateCheckFailedTitle": "Gagal Memeriksa Pembaruan",
+  "setUpdateCheckFailedBody": "{message}\n\nCoba lagi nanti, atau unduh dari GitHub Releases / halaman cermin, atau file grup QQ.",
+  "@setUpdateCheckFailedBody": {
+    "placeholders": {
+      "message": {
+        "type": "String"
+      }
+    }
+  },
+  "setUpdateGithubDlBtn": "GitHub",
+  "setUpdateMirrorDlBtn": "Cermin",
+  "setUpdateInstallLaunchFailed": "Tidak dapat membuka pemasang sistem. Silakan unduh dan pasang melalui peramban.",
+  "setUpdateDownloadingPct": "Mengunduh…",
+  "setUpdateDownloadingTitle": "Mengunduh {tag}",
+  "@setUpdateDownloadingTitle": {
+    "placeholders": {
+      "tag": {
+        "type": "String"
+      }
+    }
+  },
+  "setUpdateNeedsPermTitle": "Perlu Izin Pemasangan",
+  "setUpdateDlFailedTitle": "Gagal Mengunduh Pembaruan",
+  "setUpdateNeedsPermBody": "APK selesai diunduh.\n\nIzinkan AIxPlayer memasang aplikasi tidak dikenal di setelan sistem, lalu ketuk Coba Pasang Lagi.",
+  "setUpdateDlFailedBody": "{error}\n\nAnda juga dapat membuka halaman unduhan di peramban.",
+  "@setUpdateDlFailedBody": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "setUpdateNetworkErrorFallback": "Kesalahan jaringan",
+  "setUpdateRetryInstallBtn": "Coba Pasang Lagi",
+  "setStatsTitle": "Statistik & Wawasan Tontonan",
+  "setStatsPeriodDay": "Hari",
+  "setStatsPeriodWeek": "Minggu",
+  "setStatsPeriodMonth": "Bulan",
+  "setStatsPeriodYear": "Tahun",
+  "setStatsPeriodCustom": "Kustom",
+  "setStatsWindowAll": "Sepanjang Waktu",
+  "setStatsWindowYear": "{year}",
+  "@setStatsWindowYear": {
+    "placeholders": {
+      "year": {
+        "type": "String"
+      }
+    }
+  },
+  "setStatsWindowCustom": "Rentang Kustom",
+  "setStatsAdvFilterTitle": "Filter Tanggal Lanjutan",
+  "setStatsQuickRanges": "Rentang Cepat",
+  "setStatsYesterday": "Kemarin",
+  "setStatsLast7Days": "7 Hari Terakhir",
+  "setStatsLast30Days": "30 Hari Terakhir",
+  "setStatsLastMonth": "Bulan Lalu",
+  "setStatsLastYear": "Tahun Lalu",
+  "setStatsDatePickerHelp": "Pilih rentang tanggal mana saja",
+  "setStatsCustomRangeBtn": "Rentang Tanggal Kustom",
+  "setStatsDurZeroMin": "0 mnt",
+  "setStatsDurMin": "{mins} mnt",
+  "@setStatsDurMin": {
+    "placeholders": {
+      "mins": {
+        "type": "String"
+      }
+    }
+  },
+  "setStatsDurHours": "{hours} jam",
+  "@setStatsDurHours": {
+    "placeholders": {
+      "hours": {
+        "type": "String"
+      }
+    }
+  },
+  "setStatsDurHoursMin": "{hours} jam {mins} mnt",
+  "@setStatsDurHoursMin": {
+    "placeholders": {
+      "hours": {
+        "type": "String"
+      },
+      "mins": {
+        "type": "String"
+      }
+    }
+  },
+  "setStatsAdvFilterTooltip": "Filter lanjutan (rentang tanggal kustom)",
+  "setStatsPeriodHint": "Dikelompokkan berdasarkan tanggal tonton terakhir · Ketuk tanggal untuk filter kustom",
+  "setStatsHeroAllLabel": "Perkiraan Total Waktu Tonton",
+  "setStatsHeroPeriodLabel": "Waktu Tonton ({period})",
+  "@setStatsHeroPeriodLabel": {
+    "placeholders": {
+      "period": {
+        "type": "String"
+      }
+    }
+  },
+  "setStatsMetricPlays": "Putaran",
+  "setStatsMetricPlaysVal": "{count}",
+  "@setStatsMetricPlaysVal": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "setStatsMetricCompletion": "Rata-rata Selesai",
+  "setStatsMetricFavRatio": "Favorit",
+  "setStatsRankTitle": "Video Teratas (Ketuk untuk Putar)",
+  "setStatsRankRewatched": "Paling Diulang",
+  "setStatsRankLongest": "Tonton Terlama",
+  "setStatsRankRecent": "Baru Ditonton",
+  "setStatsRankEmptyAll": "Belum ada riwayat tonton. Tonton beberapa video untuk melihat statistik.",
+  "setStatsRankEmptyPeriod": "Tidak ada riwayat tonton dalam {period}",
+  "@setStatsRankEmptyPeriod": {
+    "placeholders": {
+      "period": {
+        "type": "String"
+      }
+    }
+  },
+  "setStatsRankPlayerTitle": "Video Teratas",
+  "setStatsLibraryTitle": "Rincian Pustaka",
+  "setStatsNetworkLibLabel": "Jaringan (NAS)",
+  "setStatsStorageVal": "{count} video · {size}",
+  "@setStatsStorageVal": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      },
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "setStatsCatRankTitle": "Kategori Teratas",
+  "setStatsCatRankSub": "Dibobot berdasarkan jumlah putar, penyelesaian, dan favorit",
+  "setStatsCatRankEmpty": "Data tonton dan kategori belum cukup",
+  "setStatsCatMatchPct": "cocok {pct}%",
+  "@setStatsCatMatchPct": {
+    "placeholders": {
+      "pct": {
+        "type": "String"
+      }
+    }
+  },
+  "setStatsTagRankTitle": "8 Tag Teratas",
+  "setStatsTagRankEmpty": "Belum ada riwayat tonton bertag",
+  "setStatsTagCount": "#{tag} ({count})",
+  "@setStatsTagCount": {
+    "placeholders": {
+      "tag": {
+        "type": "String"
+      },
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "setStatsUngrouped": "Tanpa Grup",
+  "setStatsRowMeta": "{plays} putar · {watch} · {completion}% selesai · {size}",
+  "@setStatsRowMeta": {
+    "placeholders": {
+      "plays": {
+        "type": "String"
+      },
+      "watch": {
+        "type": "String"
+      },
+      "completion": {
+        "type": "String"
+      },
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "setPinSaveFailedSnack": "Gagal menyimpan PIN. Periksa izin penyimpanan aman.",
+  "setPinSavedSnack": "PIN dienkripsi dan Kunci Aplikasi diaktifkan",
+  "setLlmTestingStatus": "Menguji koneksi…",
+  "setUpdateUpToDateSnack": "Sudah versi terbaru ({version})",
+  "@setUpdateUpToDateSnack": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "setUpdateNetworkRetryFallback": "Kesalahan jaringan. Silakan coba lagi nanti.",
+  "setLangSectionTop20": "Bahasa Populer (20 Utama · Pilihan)",
+  "setLangSectionExtended": "Bahasa Lainnya (Tambahan)",
+  "setGestureShortClassic": "Klasik",
+  "setGestureShortDouyin": "Video Pendek",
+  "setStartupTabTitle": "Tab Awal",
+  "setStartupTabSub": "Tab default saat dibuka: {tab}",
+  "@setStartupTabSub": {
+    "placeholders": {
+      "tab": {
+        "type": "String"
+      }
+    }
+  },
+  "setFeedSourceAllSummary": "Semua video (Lokal + Jaringan)",
+  "setFeedSourceCustomEmpty": "Kustom (belum dipilih)",
+  "setFeedSourceCustomFolders": "Kustom ({sources} sumber · {folders} folder)",
+  "@setFeedSourceCustomFolders": {
+    "placeholders": {
+      "sources": {
+        "type": "String"
+      },
+      "folders": {
+        "type": "String"
+      }
+    }
+  },
+  "setFeedSourceCustomCount": "Kustom ({sources} sumber)",
+  "@setFeedSourceCustomCount": {
+    "placeholders": {
+      "sources": {
+        "type": "String"
+      }
+    }
+  },
+  "setFeedSourceCustomNames": "Kustom: {names}",
+  "@setFeedSourceCustomNames": {
+    "placeholders": {
+      "names": {
+        "type": "String"
+      }
+    }
+  },
+  "setFeedSourceCustomNamesMore": "Kustom: {names} +{count} lagi",
+  "@setFeedSourceCustomNamesMore": {
+    "placeholders": {
+      "names": {
+        "type": "String"
+      },
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "setAiHelpTitle": "Protokol & Model yang Didukung",
+  "setAiHelpS1Title": "1. Protokol API",
+  "setAiHelpS1Body": "Menggunakan Chat Completions kompatibel OpenAI:\n• Uji: GET <Base URL>/models\n• Analisis / Cari / Pilihan: POST <Base URL>/chat/completions\n• Autentikasi: Authorization: Bearer <API Key> (opsional untuk server lokal)",
+  "setAiHelpS2Title": "2. Persyaratan Model (Penting)",
+  "setAiHelpS2Body": "Analisis frame mengirim image_url (data:image/jpeg;base64,...), jadi diperlukan model visi/multimodal. Model teks saja hanya berfungsi untuk pencarian semantik dan rekomendasi.",
+  "setAiHelpS3Title": "3. Contoh Base URL",
+  "setAiHelpS3Body": "• Ollama (lokal/LAN): http://192.168.1.100:11434/v1\n  Model visi: qwen2.5-vl:7b, gemma3\n• LM Studio: http://192.168.1.100:1234/v1\n• Google AI Studio (kompatibel Gemini):\n  https://generativelanguage.googleapis.com/v1beta/openai\n• API kompatibel lain (vLLM, OpenAI, OpenRouter, dll.): masukkan Base URL berakhiran /v1, API key, dan ID model visi.",
+  "setAiHelpS4Title": "4. Privasi",
+  "setAiHelpS4Body": "Frame dan metadata hanya dikirim saat Anda memicu analisis AI, pencarian, atau rekomendasi. Endpoint LAN tidak pernah mengirim data ke internet publik.",
+  "setThemeLockedFeatureName": "Tema {name}",
+  "@setThemeLockedFeatureName": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "setThemeLockedProDesc": "Paket gratis mencakup 3 tema (iOS Gelap, iOS Terang, Cyan Aurora). 7 tema pilihan lainnya dibuka dengan Pro.",
+  "setSectionAdvanced": "Lanjutan",
+  "setAutoPlayEnterFeedTitle": "Putar Otomatis Saat Masuk Beranda",
+  "setAutoPlayEnterFeedSub": "Jika mati, Beranda tetap dijeda saat dibuka agar suara tidak langsung terdengar",
+  "setFeedSourceTitle": "Sumber Beranda",
+  "setGestureEntrySub": "Potret {portrait} · Lanskap {landscape}",
+  "@setGestureEntrySub": {
+    "placeholders": {
+      "portrait": {
+        "type": "String"
+      },
+      "landscape": {
+        "type": "String"
+      }
+    }
+  },
+  "setPlaybackImmersivePrefix": "Imersif · ",
+  "setPlaybackClearPrefix": "Sembunyikan {label}",
+  "@setPlaybackClearPrefix": {
+    "placeholders": {
+      "label": {
+        "type": "String"
+      }
+    }
+  },
+  "setPlaybackResumeMinShort": "Lanjut ≥{min} mnt",
+  "@setPlaybackResumeMinShort": {
+    "placeholders": {
+      "min": {
+        "type": "String"
+      }
+    }
+  },
+  "setPlaybackResumeAnyShort": "Lanjut semua",
+  "setPlaybackResumeOffShort": "Lanjut mati",
+  "setNetCacheEntrySub": "Dipakai {size} · {strategy} · {retention}",
+  "@setNetCacheEntrySub": {
+    "placeholders": {
+      "size": {
+        "type": "String"
+      },
+      "strategy": {
+        "type": "String"
+      },
+      "retention": {
+        "type": "String"
+      }
+    }
+  },
+  "setSectionNetworkSources": "Sumber Jaringan & Skrip",
+  "setNetFeedEntrySub": "Header default M3U/JSON · segarkan tiap {hours} jam",
+  "@setNetFeedEntrySub": {
+    "placeholders": {
+      "hours": {
+        "type": "String"
+      }
+    }
+  },
+  "setSectionStats": "Statistik & Preferensi",
+  "setStatsEntryTitle": "Laporan Statistik Tontonan",
+  "setStatsEntrySub": "Waktu tonton, tingkat selesai, kategori & tag teratas",
+  "setStatsProFeatureName": "Laporan Statistik Tontonan",
+  "setStatsProDesc": "Total waktu tonton, peringkat preferensi, dan analitik pustaka dibuka dengan Pro.",
+  "setAiHelpEntrySub": "Protokol kompatibel OpenAI, syarat visi & contoh URL",
+  "setAiModelLabel": "Nama Model",
+  "setAiApiKeyLabel": "API Key (opsional)",
+  "setAiTmdbKeyLabel": "TMDB API Key (opsional · poster & tag)",
+  "setAiTmdbKeyHint": "Kosongkan untuk mengutamakan .nfo lokal, lalu kembali ke analisis AI",
+  "setAiStrategyTitle": "Kebijakan Tag AI",
+  "setAiCategoryMgrTitle": "Kategori & Tag",
+  "setAiCategoryMgrSub": "{cats} kategori · {tags} tag AI (dukung buat massal)",
+  "@setAiCategoryMgrSub": {
+    "placeholders": {
+      "cats": {
+        "type": "String"
+      },
+      "tags": {
+        "type": "String"
+      }
+    }
+  },
+  "setSectionCommunityPro": "Komunitas & Lisensi Pro",
+  "setProActivatedTileTitle": "AIxPlayer Pro · Aktif",
+  "setProActivateTileTitle": "Aktifkan AIxPlayer Pro",
+  "setProActivatedTileSub": "{tier} (ID {id})",
+  "@setProActivatedTileSub": {
+    "placeholders": {
+      "tier": {
+        "type": "String"
+      },
+      "id": {
+        "type": "String"
+      }
+    }
+  },
+  "setProActivateTileSub": "Masukkan kunci offline (AIX-...) untuk membuka semua fitur Pro",
+  "setQqGroupTitle": "Grup QQ AIxPlayer",
+  "setQqGroupSub": "Grup: {group} (masukan, dukungan & kunci Pro)",
+  "@setQqGroupSub": {
+    "placeholders": {
+      "group": {
+        "type": "String"
+      }
+    }
+  },
+  "setVersionLoading": "Membaca versi…",
+  "setLicenseProLabel": "Pro ({tier})",
+  "@setLicenseProLabel": {
+    "placeholders": {
+      "tier": {
+        "type": "String"
+      }
+    }
+  },
+  "setLicenseProDebug": "Pro (Debug)",
+  "setLicenseFree": "Gratis",
+  "setAppVersionTitle": "Versi Aplikasi",
+  "setVersionCopiedSnack": "Info versi dan lingkungan disalin",
+  "setCheckUpdateTitle": "Periksa Pembaruan",
+  "setCheckUpdateChecking": "Memeriksa rilis terbaru…",
+  "setCheckUpdateIdle": "Pemeriksaan latar senyap; pemeriksaan manual memberi tahu",
+  "setPinDialogTitle": "Atur PIN Privasi",
+  "setPinDialogLabel": "Masukkan 4–6 digit",
+  "setPinDialogMinErr": "Masukkan minimal 4 digit",
+  "libSizeFilterLabel": "Ukuran",
+  "libSizeUnlimited": "Semua",
+  "libSizeFilterTitle": "Filter berdasarkan Ukuran File",
+  "libSizeRangeInvalid": "Rentang tidak valid",
+  "libSizeMatchedCount": "{matched} / {total} cocok",
+  "@libSizeMatchedCount": {
+    "placeholders": {
+      "matched": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "libSizeQuickRanges": "Preset",
+  "libSizeDragToAdjust": "Seret untuk menyesuaikan",
+  "libSizeNoLimit": "Tanpa batas",
+  "libSizeExactInputHint": "Nilai tepat (kosong = tanpa batas)",
+  "libSizeMin": "Min",
+  "libSizeMax": "Maks",
+  "libSizeMinGreaterThanMax": "Min tidak boleh melebihi Maks",
+  "libSizeIncludeUnknown": "Sertakan ukuran tak dikenal",
+  "libSizeIncludeUnknownSub": "Pertahankan item dengan ukuran 0 saat memfilter",
+  "libSizeApplyMatched": "Terapkan ({matched})",
+  "@libSizeApplyMatched": {
+    "placeholders": {
+      "matched": {
+        "type": "String"
+      }
+    }
+  },
+  "libSizeApplyUnlimited": "Terapkan (Semua)",
+  "libColdExportLine": "{path}  # {size} | {count} putar",
+  "@libColdExportLine": {
+    "placeholders": {
+      "path": {
+        "type": "String"
+      },
+      "size": {
+        "type": "String"
+      },
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libColdExportCopied": "Menyalin {count} jalur untuk transcode H.265",
+  "@libColdExportCopied": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libColdConfirmMoveTitle": "Pindah ke Sampah?",
+  "libColdConfirmMoveBody": "{count} video dipilih ({size}).\nAnda masih bisa memulihkannya dari Sampah. Lanjutkan?",
+  "@libColdConfirmMoveBody": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      },
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "libColdConfirmMoveBtn": "Pindahkan",
+  "libColdConfirmEmptyTitle": "Kosongkan Sampah?",
+  "libColdConfirmEmptyBody": "Semua video di Sampah akan dihapus permanen. Tindakan ini tidak bisa dibatalkan.",
+  "libColdEmptyConfirmBtn": "Kosongkan Selamanya",
+  "libColdSelectedSummary": "{selected} / {total} dipilih ({size})",
+  "@libColdSelectedSummary": {
+    "placeholders": {
+      "selected": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      },
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "libColdEmptyState": "Tidak ada video besar yang jarang ditonton. Penyimpanan terlihat rapi!",
+  "libColdItemSub": "{size} · {count} putar · {path}",
+  "@libColdItemSub": {
+    "placeholders": {
+      "size": {
+        "type": "String"
+      },
+      "count": {
+        "type": "String"
+      },
+      "path": {
+        "type": "String"
+      }
+    }
+  },
+  "libDupNoneFound": "Tidak ada duplikat ditemukan",
+  "libDupSummary": "{exact} grup persis (hemat {reclaim}) · {suspected} mirip",
+  "@libDupSummary": {
+    "placeholders": {
+      "exact": {
+        "type": "String"
+      },
+      "reclaim": {
+        "type": "String"
+      },
+      "suspected": {
+        "type": "String"
+      }
+    }
+  },
+  "libDupSelectExtras": "Pilih Ekstra",
+  "libDupEmptyState": "Bagus! Tidak ada video duplikat terdeteksi.",
+  "libDupExactBadge": "Persis",
+  "libDupSuspectedBadge": "Mirip",
+  "libDupGroupMeta": "{reason} · {count} salinan",
+  "@libDupGroupMeta": {
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      },
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libDupRecommendedKeep": "Simpan",
+  "libDupItemSub": "{size} · {count} putar · {path}",
+  "@libDupItemSub": {
+    "placeholders": {
+      "size": {
+        "type": "String"
+      },
+      "count": {
+        "type": "String"
+      },
+      "path": {
+        "type": "String"
+      }
+    }
+  },
+  "libCleanupAssistantTitle": "Pembersihan Penyimpanan",
+  "libColdEmptyTrashBtn": "Kosongkan Sampah",
+  "libCleanupTabCold": "Besar Jarang ({count})",
+  "@libCleanupTabCold": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libCleanupTabDup": "Duplikat ({count})",
+  "@libCleanupTabDup": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libColdExportBtn": "Ekspor Daftar",
+  "libCleanupMoveToTrashBtn": "Sampah ({count})",
+  "@libCleanupMoveToTrashBtn": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libFolderGoUp": "Naik Satu Level",
+  "libFolderSubInfoWithSubs": "{videos} video · {subs} folder · {size}",
+  "@libFolderSubInfoWithSubs": {
+    "placeholders": {
+      "videos": {
+        "type": "String"
+      },
+      "subs": {
+        "type": "String"
+      },
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "libFolderSubInfo": "{videos} video · {size}",
+  "@libFolderSubInfo": {
+    "placeholders": {
+      "videos": {
+        "type": "String"
+      },
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "libFolderAppOnlyBadge": "Aplikasi Saja",
+  "libFolderActions": "Aksi Folder",
+  "libFolderOpen": "Buka Folder",
+  "libFolderPlayAll": "Putar Semua di Folder",
+  "libFolderUnhideMenu": "Tampilkan (Tampil di Galeri)",
+  "libFolderHideMenu": "Kunci & Sembunyikan (Aplikasi Saja)",
+  "libAiSearchEx1": "Favorit yang baru saya tonton",
+  "libAiSearchEx2": "Fiksi ilmiah atau aksi di atas 10 mnt",
+  "libAiSearchEx3": "Klip NAS lucu untuk makan siang",
+  "libAiSearchEx4": "Video pantai atau perjalanan HD",
+  "libAiSearchFailed": "Pencarian AI gagal: {error}",
+  "@libAiSearchFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "libAiSearchAllIndexed": "Semua video dalam cakupan sudah diindeks",
+  "libAiSearchBackfillDone": "Mengindeks {count} video",
+  "@libAiSearchBackfillDone": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libAiSearchBackfillInterrupted": "Pengindeksan terganggu: {error}",
+  "@libAiSearchBackfillInterrupted": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "libAiSearchTitle": "Pencarian Semantik AI",
+  "libAiSearchPlayAll": "Putar ({count})",
+  "@libAiSearchPlayAll": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libAiSearchHint": "Jelaskan apa yang ingin Anda tonton…",
+  "libAiSearchSubmit": "Cari",
+  "libAiSearchScopeAll": "Semua",
+  "libAiSearchScopeLocal": "Lokal",
+  "libAiSearchScopeNetwork": "Jaringan (NAS)",
+  "libAiSearchTryLabel": "Coba tanya:",
+  "libAiSearchIntentLlm": "Niat AI · {count} hasil",
+  "@libAiSearchIntentLlm": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libAiSearchIntentOffline": "Niat offline · {count} hasil",
+  "@libAiSearchIntentOffline": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libAiSearchBackfilling": "Mengindeks diam-diam ({done}/{total})…",
+  "@libAiSearchBackfilling": {
+    "placeholders": {
+      "done": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "libAiSearchUnindexedHint": "{count} video belum punya indeks ringkasan/tag",
+  "@libAiSearchUnindexedHint": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libAiSearchBackfillBtn": "Indeks 10 Berikutnya",
+  "libAiSearchEmpty": "Tidak ada hasil. Coba ubah kalimat atau indeks lebih banyak video.",
+  "libBadgeLocal": "Lokal",
+  "libCachePromoteSuccess": "Disimpan permanen ke {dest}",
+  "@libCachePromoteSuccess": {
+    "placeholders": {
+      "dest": {
+        "type": "String"
+      }
+    }
+  },
+  "libCachePromoteFailed": "Gagal menyimpan. File cache mungkin hilang.",
+  "libCacheTasksTitle": "Unduhan & Cache",
+  "libCacheClearFinished": "Bersihkan Selesai",
+  "libCacheTabDownloadsActive": "Unduhan ({total}) · {active} aktif",
+  "@libCacheTabDownloadsActive": {
+    "placeholders": {
+      "total": {
+        "type": "String"
+      },
+      "active": {
+        "type": "String"
+      }
+    }
+  },
+  "libCacheTabDownloads": "Unduhan ({total})",
+  "@libCacheTabDownloads": {
+    "placeholders": {
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "libCacheTabCachesActive": "Cache ({total}) · {active} aktif",
+  "@libCacheTabCachesActive": {
+    "placeholders": {
+      "total": {
+        "type": "String"
+      },
+      "active": {
+        "type": "String"
+      }
+    }
+  },
+  "libCacheTabCaches": "Cache ({total})",
+  "@libCacheTabCaches": {
+    "placeholders": {
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "libCountAll": "Semua ({count})",
+  "@libCountAll": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libCacheFilterActive": "Aktif ({count})",
+  "@libCacheFilterActive": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libCacheFilterCompleted": "Selesai ({count})",
+  "@libCacheFilterCompleted": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libCacheEmptyDownloadsAll": "Belum ada unduhan permanen\nDisimpan ke Movies/AIxPlayer dan bebas dari pembersihan cache",
+  "libCacheEmptyDownloadsActive": "Tidak ada unduhan aktif",
+  "libCacheEmptyDownloadsCompleted": "Tidak ada unduhan selesai",
+  "libCacheEmptyCachesAll": "Belum ada cache sementara\nPutar video jaringan atau ketuk Cache Lokal untuk melihat progres",
+  "libCacheEmptyCachesActive": "Tidak ada tugas cache aktif",
+  "libCacheEmptyCachesCompleted": "Tidak ada tugas cache selesai",
+  "libCacheStatusQueued": "Antre…",
+  "libCacheStatusDownloadingUnknown": "Diunduh {received}…",
+  "@libCacheStatusDownloadingUnknown": {
+    "placeholders": {
+      "received": {
+        "type": "String"
+      }
+    }
+  },
+  "libCacheStatusPaused": "Dijeda · {received} / {total} · {pct}%",
+  "@libCacheStatusPaused": {
+    "placeholders": {
+      "received": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      },
+      "pct": {
+        "type": "String"
+      }
+    }
+  },
+  "libCacheStatusPausedUnknown": "Dijeda · {received}",
+  "@libCacheStatusPausedUnknown": {
+    "placeholders": {
+      "received": {
+        "type": "String"
+      }
+    }
+  },
+  "libCacheStatusCompleted": "Selesai · {received}",
+  "@libCacheStatusCompleted": {
+    "placeholders": {
+      "received": {
+        "type": "String"
+      }
+    }
+  },
+  "libCacheStatusCancelled": "Dibatalkan",
+  "libCacheStatusFailed": "Gagal: {error}",
+  "@libCacheStatusFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "libCacheUnknownError": "Kesalahan tidak diketahui",
+  "libCacheTooltipPause": "Jeda",
+  "libCacheTooltipResume": "Lanjutkan",
+  "libCacheTooltipCancel": "Batal",
+  "libCacheTooltipDeleteTask": "Hapus Tugas",
+  "libCacheTooltipPromote": "Simpan Permanen",
+  "libCacheTooltipPlayDownload": "Putar Unduhan",
+  "libCacheTooltipPlayCache": "Putar Cache",
+  "libTagBatchCreateCatsTitle": "Buat Kategori Massal",
+  "libTagBatchCreateCatsSub": "Pisahkan dengan baris baru atau koma untuk membuat beberapa kategori sekaligus:",
+  "libTagBatchCreateCatsHint": "mis. Genre, Gaya, Pemeran\natau satu per baris",
+  "libTagCreateAction": "Buat",
+  "libTagBatchCreatedCatsSnack": "Membuat {count} kategori",
+  "@libTagBatchCreatedCatsSnack": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libTagBatchAddToCatTitle": "Tambah Tag ke \"{category}\"",
+  "@libTagBatchAddToCatTitle": {
+    "placeholders": {
+      "category": {
+        "type": "String"
+      }
+    }
+  },
+  "libTagBatchAddToCatSub": "Pisahkan dengan koma, #, atau baris baru (tag di kategori lain akan pindah ke sini):",
+  "libTagBatchAddToCatHint": "mis. Aksi, Fiksi Ilmiah, Misteri\natau #Drama #HD",
+  "libTagBatchAddedToCatSnack": "Menambahkan {count} tag ke \"{category}\"",
+  "@libTagBatchAddedToCatSnack": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      },
+      "category": {
+        "type": "String"
+      }
+    }
+  },
+  "libTagRenameCatTitle": "Ganti Nama Kategori",
+  "libTagCatNameLabel": "Nama kategori",
+  "libTagPickColorTitle": "Pilih Warna untuk \"{category}\"",
+  "@libTagPickColorTitle": {
+    "placeholders": {
+      "category": {
+        "type": "String"
+      }
+    }
+  },
+  "libTagApplyTplTitle": "Terapkan Templat",
+  "libTagAiGenTplBtn": "Buat dengan AI",
+  "libTagTplMergeTitle": "Gabung dengan yang ada (Disarankan)",
+  "libTagTplMergeOnSub": "Mempertahankan kategori & tag saat ini; hanya menambah yang kurang",
+  "libTagTplMergeOffSub": "Mengganti kategori kustom saat ini dengan templat terpilih",
+  "libTagTplAppliedSnack": "Menerapkan templat \"{title}\"",
+  "@libTagTplAppliedSnack": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "libTagTplApplyBtn": "Terapkan",
+  "libTagAiGenTplProName": "Generator Templat Kategori AI",
+  "libTagAiGenTplProDesc": "Membuat templat kategori dari pustaka Anda dengan AI adalah fitur Pro. Templat bawaan tetap gratis.",
+  "libTagAiGenTplDoneSnack": "Membuat dan menggabungkan {count} kategori",
+  "@libTagAiGenTplDoneSnack": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libTagNeedAtLeastOneCat": "Buat minimal satu kategori terlebih dahulu",
+  "libTagMoveSelectedTitle": "Pindahkan {count} Tag Terpilih Ke",
+  "@libTagMoveSelectedTitle": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libTagCatExistingCount": "{count} tag",
+  "@libTagCatExistingCount": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libTagMovedCountSnack": "Memindahkan {count} tag",
+  "@libTagMovedCountSnack": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libTagNeedTwoToMerge": "Pilih minimal 2 tag untuk digabung",
+  "libTagMergedSnack": "Menggabungkan {count} tag menjadi #{target}",
+  "@libTagMergedSnack": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      },
+      "target": {
+        "type": "String"
+      }
+    }
+  },
+  "libTagBatchDeleteTitle": "Hapus Tag Terpilih?",
+  "libTagBatchDeleteBody": "Menghapus {count} tag dari kategori dan semua video (file video tidak dihapus).",
+  "@libTagBatchDeleteBody": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libTagRemoveBtn": "Hapus",
+  "libTagBatchDeletedSnack": "Menghapus {count} tag",
+  "@libTagBatchDeletedSnack": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libTagUngrouped": "Tanpa Grup",
+  "libTagSingleActionSub": "Kategori: {category} · {count} video",
+  "@libTagSingleActionSub": {
+    "placeholders": {
+      "category": {
+        "type": "String"
+      },
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libTagMoveToOtherCat": "Pindah ke Kategori",
+  "libTagRenameSyncAll": "Ganti Nama (semua video)",
+  "libTagRemoveFromCatKeepUngrouped": "Hapus dari Kategori (biarkan tanpa grup)",
+  "libTagDeleteFromAllVideos": "Hapus dari Semua Video",
+  "libTagRenameTitle": "Ganti Nama Tag",
+  "libTagNewNameLabel": "Nama tag baru",
+  "libTagRenamedSnack": "Mengganti #{oldTag} menjadi #{newTag}",
+  "@libTagRenamedSnack": {
+    "placeholders": {
+      "oldTag": {
+        "type": "String"
+      },
+      "newTag": {
+        "type": "String"
+      }
+    }
+  },
+  "libTagUngroupedSnack": "Menghapus #{tag} dari kategori",
+  "@libTagUngroupedSnack": {
+    "placeholders": {
+      "tag": {
+        "type": "String"
+      }
+    }
+  },
+  "libTagDeletedSnack": "Menghapus #{tag} dari semua video",
+  "@libTagDeletedSnack": {
+    "placeholders": {
+      "tag": {
+        "type": "String"
+      }
+    }
+  },
+  "libTagAiPolicyTitle": "Kebijakan Tag AI",
+  "libTagAiBuildTplShort": "Templat AI",
+  "libTagCatGroupHeader": "Kategori ({count})",
+  "@libTagCatGroupHeader": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libTagTemplatesBtn": "Templat",
+  "libTagBatchCreateShort": "Buat Massal",
+  "libTagCatCardCollapse": "{count} tag · Ketuk untuk ciutkan",
+  "@libTagCatCardCollapse": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libTagCatCardExpand": "{count} tag · Ketuk untuk bentangkan",
+  "@libTagCatCardExpand": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libTagCatDeletedSnack": "Menghapus kategori \"{category}\"",
+  "@libTagCatDeletedSnack": {
+    "placeholders": {
+      "category": {
+        "type": "String"
+      }
+    }
+  },
+  "libTagBatchAddTagsMenu": "Tambah Tag Massal",
+  "libTagDeleteCatMenu": "Hapus Kategori",
+  "libTagCatEmptyHint": "Belum ada tag. Ketuk di bawah untuk menambah massal.",
+  "libTagBatchAddShort": "Tambah Tag",
+  "libTagSearchHint": "Cari tag…",
+  "libTagFilterUngrouped": "Tanpa Grup ({count})",
+  "@libTagFilterUngrouped": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libTagFilterUnused": "Tak Terpakai ({count})",
+  "@libTagFilterUnused": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libTagSelectAllVisible": "Pilih yang Tampil",
+  "libTagEmptyFilter": "Tidak ada tag yang cocok",
+  "libTagPoolItemSub": "{category} · {count} video",
+  "@libTagPoolItemSub": {
+    "placeholders": {
+      "category": {
+        "type": "String"
+      },
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libTagSelectedCount": "{count} dipilih",
+  "@libTagSelectedCount": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libTagManagerTitle": "Kategori & Tag",
+  "libTagMultiSelectTooltip": "Pilih Banyak",
+  "libTagPoolTab": "Semua Tag ({count})",
+  "@libTagPoolTab": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libTagMoveCatBtn": "Pindah",
+  "libTagMergeBtn": "Gabung",
+  "libTagCleanupBtn": "Hapus",
+  "libTagParsedCount": "Terdeteksi {count}:",
+  "@libTagParsedCount": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libTagMergeDialogTitle": "Gabung {count} Tag",
+  "@libTagMergeDialogTitle": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libTagMergeDialogSub": "Tag ini akan digabung menjadi satu tag di semua video:",
+  "libTagMergeTargetLabel": "Nama tag tujuan",
+  "libTagMergeConfirmBtn": "Gabung",
+  "libTagAiTplEmptyErr": "AI tidak mengembalikan kategori valid. Tambahkan deskripsi lalu coba lagi.",
+  "libTagAiTplGenFailed": "Gagal membuat: {error}",
+  "@libTagAiTplGenFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "libTagAiTplDialogTitle": "Generator Kategori AI",
+  "libTagAiTplDialogSub": "Jelaskan jenis pustaka atau preferensi Anda (opsional; AI juga memeriksa judul & tag yang ada):",
+  "libTagAiTplDialogHint": "mis. Anime & MMD, Vlog berkemah, Film fiksi ilmiah…",
+  "libTagAiTplGenerating": "Membuat…",
+  "libTagAiTplGenAndMerge": "Buat & Gabung",
+  "libSrcPasswordSavedKeep": "Kata sandi (tersimpan · kosongkan untuk mempertahankan)",
+  "libSrcPasswordKeepOrig": "Kata sandi (kosongkan untuk tetap)",
+  "libSrcPasswordKeep": "Kata sandi (kosongkan untuk tetap)",
+  "libSrcPasswordOptional": "Kata sandi (opsional)",
+  "libSrcNeedHost": "Masukkan host atau alamat IP terlebih dahulu",
+  "libSrcFetchingShares": "Mengambil share SMB…",
+  "libSrcNoSharesFound": "Terhubung, tetapi tidak ada share terlihat. Masukkan manual atau periksa izin.",
+  "libSrcSharesFound": "Ditemukan {count} share. Pilih untuk menambahkan.",
+  "@libSrcSharesFound": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libSrcHostMultiSharesName": "{host} ({count} share)",
+  "@libSrcHostMultiSharesName": {
+    "placeholders": {
+      "host": {
+        "type": "String"
+      },
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libSrcSelectedOneShare": "Share dipilih: {share}",
+  "@libSrcSelectedOneShare": {
+    "placeholders": {
+      "share": {
+        "type": "String"
+      }
+    }
+  },
+  "libSrcSelectedMultiShares": "Memilih {count} share: {shares}",
+  "@libSrcSelectedMultiShares": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      },
+      "shares": {
+        "type": "String"
+      }
+    }
+  },
+  "libSrcFetchSharesFailed": "Gagal mengambil share: {error}",
+  "@libSrcFetchSharesFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "libSrcFetchingExports": "Mengambil ekspor NFS…",
+  "libSrcNoExportsFound": "Terhubung, tetapi tidak ada ekspor terlihat. Masukkan manual (mis. /volume1/video).",
+  "libSrcExportsFound": "Ditemukan {count} ekspor. Pilih satu.",
+  "@libSrcExportsFound": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libSrcPickNfsExportTitle": "Pilih Ekspor NFS ({host})",
+  "@libSrcPickNfsExportTitle": {
+    "placeholders": {
+      "host": {
+        "type": "String"
+      }
+    }
+  },
+  "libSrcSelectedExport": "Ekspor dipilih: {exportPath}",
+  "@libSrcSelectedExport": {
+    "placeholders": {
+      "exportPath": {
+        "type": "String"
+      }
+    }
+  },
+  "libSrcFetchExportsFailed": "Gagal mengambil ekspor: {error}",
+  "@libSrcFetchExportsFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "libSrcNeedHostAndExport": "Masukkan host dan jalur ekspor terlebih dahulu",
+  "libSrcNeedExportPath": "Masukkan atau jelajahi jalur ekspor terlebih dahulu",
+  "libSrcTestingNfs": "Menguji koneksi NFS…",
+  "libSrcTestNfsOk": "Terhubung. Ekspor NFS dapat diakses.",
+  "libSrcTestFailed": "Koneksi gagal: {error}",
+  "@libSrcTestFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "libSrcNeedWebDavUrl": "Masukkan URL WebDAV terlebih dahulu",
+  "libSrcTestingWebDav": "Menguji koneksi WebDAV…",
+  "libSrcDefaultWebDavName": "Drive WebDAV",
+  "libSrcTestWebDavOk": "Terhubung. Direktori WebDAV dapat diakses.",
+  "libSrcCloudGuideTitle": "Memasang Cloud Drive melalui WebDAV",
+  "libSrcCloudGuideStep1": "1. Jalankan OpenList (AList) atau CloudDrive2 di PC, NAS, atau router lalu masuk ke akun cloud drive Anda.",
+  "libSrcCloudGuideStep2": "2. Aktifkan WebDAV (pengalihan 302 disarankan di OpenList untuk streaming CDN langsung).",
+  "libSrcCloudGuideStep3": "3. Masukkan http://<LAN-IP>:<port>/dav dan kredensial di sini, ketuk Uji, lalu simpan.",
+  "libSrcCloudGuideNote": "Catatan: Memasang lewat WebDAV adalah metode paling stabil dan aman bagi akun saat API cloud resmi dibatasi.",
+  "libSrcNeedHostAndShare": "Masukkan host dan pilih share terlebih dahulu",
+  "libSrcTestingConn": "Menguji koneksi…",
+  "libSrcTestSmbOk": "Terhubung. Share dapat diakses.",
+  "libSrcWebDemoDir": "Folder Demo Web",
+  "libSrcPickLocalDirTitle": "Pilih Folder Video Lokal",
+  "libSrcDefaultLocalFolder": "Folder Lokal",
+  "libSrcDefaultLocalDirName": "Direktori Lokal",
+  "libSrcDefaultFeedName": "Feed Jarak Jauh",
+  "libSrcNeedNfsExport": "Masukkan atau pilih jalur ekspor NFS terlebih dahulu",
+  "libSrcNeedSmbShare": "Masukkan atau pilih share SMB terlebih dahulu",
+  "libSrcEditLocalTitle": "Edit Folder Lokal",
+  "libSrcEditNetworkTitle": "Edit Sumber Jaringan",
+  "libAddLocalDir": "Tambah Folder Lokal",
+  "libAddNetworkResource": "Tambah Sumber Jaringan",
+  "libSrcAddTitle": "Tambah Sumber",
+  "libSrcLocalFolderSeg": "Folder Lokal",
+  "libSrcProtocolLabel": "Protokol",
+  "libSrcProtoWebDav": "WebDAV (termasuk Cloud Mount)",
+  "libSrcProtoFeed": "Feed M3U / JSON",
+  "libSrcDisplayNameLabel": "Nama Tampilan (opsional)",
+  "libSrcWebDavUrlLabel": "URL WebDAV",
+  "libSrcUserOptionalLabel": "Nama Pengguna (opsional)",
+  "libSrcCloudHintTitle": "Streaming dari Cloud Drive?",
+  "libSrcCloudGuideBtn": "Panduan",
+  "libSrcCloudHintSub": "Pasang lewat OpenList / AList / CloudDrive2 sebagai WebDAV lalu masukkan URL di atas (dukung 302).",
+  "libSrcOpenListName": "Drive OpenList",
+  "libSrcCloudDrive2Name": "Drive CloudDrive2",
+  "libSrcHostRequiredLabel": "Host / IP *",
+  "libSrcPortLabel": "Port",
+  "libSrcExportPathRequiredLabel": "Jalur Ekspor *",
+  "libSrcNfsExportHelper": "Aktifkan port tidak aman di NAS; rw diperlukan untuk hapus/sampah",
+  "libSrcBrowseBtn": "Jelajahi",
+  "libSrcSubdirOptionalLabel": "Subfolder (opsional)",
+  "libSrcFeedUrlLabel": "URL Feed",
+  "libSrcFeedFormatLabel": "Format",
+  "libSrcFeedFormatAuto": "Otomatis (M3U/JSON)",
+  "libSrcFeedFormatM3u": "Daftar Putar M3U / M3U8",
+  "libSrcFeedFormatJson": "JSON / MacCMS",
+  "libSrcRefererOptionalLabel": "Referer (opsional)",
+  "libSrcAllLocalVideosChip": "Semua Video Perangkat",
+  "libSrcLocalLibraryShort": "Pustaka Perangkat",
+  "libSrcDirPathLabel": "Jalur Folder",
+  "libSrcPickBtn": "Jelajahi",
+  "libSrcSmbUserLabel": "Nama Pengguna (kosong = tamu)",
+  "libSrcShareRequiredLabel": "Share *",
+  "libSrcShareHint": "movies atau jelajahi",
+  "libSrcShareHelper": "Ketuk Jelajahi untuk pilih banyak share; tanpa /",
+  "libSrcMultiShareRootHelper": "Memindai root dari setiap share terpilih",
+  "libSrcDomainOptionalLabel": "Workgroup / Domain (opsional)",
+  "libSrcTestConnBtn": "Uji",
+  "libSrcSaveAndScanBtn": "Simpan & Pindai",
+  "libSrcPickSmbSharesTitle": "Pilih Share ({host})",
+  "@libSrcPickSmbSharesTitle": {
+    "placeholders": {
+      "host": {
+        "type": "String"
+      }
+    }
+  },
+  "libSrcSelectedSharesCount": "{selected} / {total} dipilih",
+  "@libSrcSelectedSharesCount": {
+    "placeholders": {
+      "selected": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "libSrcConfirmCountBtn": "OK ({count})",
+  "@libSrcConfirmCountBtn": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libWebDemoLibrary": "Pustaka Demo Web",
+  "libOfflineSourcesSuffix": " ({count} offline)",
+  "@libOfflineSourcesSuffix": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libBatchEnrichDone": "Menganalisis {count} video",
+  "@libBatchEnrichDone": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libBatchEnrichFailed": "Analisis gagal: {error}",
+  "@libBatchEnrichFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "libBatchCacheDone": "Menyimpan {count} video ke cache lokal",
+  "@libBatchCacheDone": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libBatchCacheFailed": "Gagal menyimpan cache: {error}",
+  "@libBatchCacheFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "libBatchClearCacheDone": "Membersihkan {count} cache lokal",
+  "@libBatchClearCacheDone": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libBatchRestoreInterestedDone": "Memulihkan {count} video",
+  "@libBatchRestoreInterestedDone": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libBatchRestoreTrashDone": "Memulihkan {count} video dari Sampah",
+  "@libBatchRestoreTrashDone": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libBatchRestoreTrashPartial": "Memulihkan {restored}, {failed} gagal. Periksa folder asli atau konflik nama file.",
+  "@libBatchRestoreTrashPartial": {
+    "placeholders": {
+      "restored": {
+        "type": "String"
+      },
+      "failed": {
+        "type": "String"
+      }
+    }
+  },
+  "libRestoreCancelled": "Pemulihan dibatalkan",
+  "libRestoreFailed": "Pemulihan gagal: {error}",
+  "@libRestoreFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "libBatchDeletePermTitle": "Hapus Permanen?",
+  "libBatchDeletePermBody": "Hapus permanen {count} video terpilih ({size})? Tidak bisa dibatalkan.",
+  "@libBatchDeletePermBody": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      },
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "libPermDeleteBtn": "Hapus Selamanya",
+  "libBatchDeletedPermSnack": "Menghapus permanen {count} video",
+  "@libBatchDeletedPermSnack": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libBatchMovedTrashSnack": "Memindahkan {count} video ke Sampah",
+  "@libBatchMovedTrashSnack": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libCleanupCancelled": "Dibatalkan",
+  "libDeleteSourceTitle": "Hapus Sumber",
+  "libDeleteSourceBody": "Hapus \"{name}\"?\nIni membersihkan entri pustaka tanpa menghapus file asli di perangkat atau NAS.",
+  "@libDeleteSourceBody": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "libSourceRemovedSnack": "Menghapus \"{name}\"",
+  "@libSourceRemovedSnack": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "libSourceEditConfig": "Edit",
+  "libSourceRescan": "Pindai Ulang",
+  "libSourceSpeedTest": "Uji Kecepatan",
+  "libScanCancelledNote": " (dihentikan lebih awal; hasil tersimpan)",
+  "libScanLimitNote": " (batas pindai tercapai; coba subfolder)",
+  "libScanSkippedNote": ", {count} dir gagal dilewati",
+  "@libScanSkippedNote": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libScanRemovedNote": ", {count} entri lama dibersihkan",
+  "@libScanRemovedNote": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libScanDoneRemote": "Pindai selesai: {count} video di \"{name}\"{removed}{skipped}{limit}{cancelled}",
+  "@libScanDoneRemote": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "count": {
+        "type": "String"
+      },
+      "removed": {
+        "type": "String"
+      },
+      "skipped": {
+        "type": "String"
+      },
+      "limit": {
+        "type": "String"
+      },
+      "cancelled": {
+        "type": "String"
+      }
+    }
+  },
+  "libScanDoneLocalRemoved": "Pindai selesai: {count} video di \"{name}\", {removed} entri lama dibersihkan",
+  "@libScanDoneLocalRemoved": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "count": {
+        "type": "String"
+      },
+      "removed": {
+        "type": "String"
+      }
+    }
+  },
+  "libScanDoneLocal": "Pindai selesai: {count} video di \"{name}\"",
+  "@libScanDoneLocal": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libScanFailed": "Gagal memindai: {error}",
+  "@libScanFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "libAllFilesAccessTitle": "Izinkan Akses Semua File",
+  "libAllFilesAccessBody": "Menyembunyikan folder memerlukan Akses Semua File sekali. Setelah itu, sembunyi dan pulihkan cukup satu ketukan.",
+  "libAllFilesAccessGrantBtn": "Izinkan",
+  "libAllFilesAccessDeniedSnack": "Akses Semua File ditolak. Penyembunyian folder dibatalkan.",
+  "libMigrateLegacyTitle": "Migrasi Video Pribadi Lama?",
+  "libMigrateLegacyBody": "Video hasil migrasi diputar langsung di Pustaka dan Beranda di bawah Kunci Aplikasi, tanpa perintah terpisah.",
+  "libMigrateLegacyDone": "Memigrasi {count} video ke unduhan pribadi",
+  "@libMigrateLegacyDone": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libMigrateLegacyFailed": "Migrasi belum selesai: {error}",
+  "@libMigrateLegacyFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "libContinueBtn": "Lanjutkan",
+  "libLockHideShort": "Kunci & Sembunyikan",
+  "libIosMoveProDesc": "Pindahkan video Foto ke penyimpanan privat aplikasi.",
+  "libIosFilesAppName": "File",
+  "libIosRestoreTitle": "Pulihkan {count} video ke {dest}?",
+  "@libIosRestoreTitle": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      },
+      "dest": {
+        "type": "String"
+      }
+    }
+  },
+  "libIosLockTitle": "Kunci & sembunyikan {count} video?",
+  "@libIosLockTitle": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libIosRestoreFilesBody": "Video yang dipulihkan akan muncul di {dest}.",
+  "@libIosRestoreFilesBody": {
+    "placeholders": {
+      "dest": {
+        "type": "String"
+      }
+    }
+  },
+  "libIosRestorePhotosBody": "Video yang dipulihkan akan muncul di {dest} sebagai item baru.",
+  "@libIosRestorePhotosBody": {
+    "placeholders": {
+      "dest": {
+        "type": "String"
+      }
+    }
+  },
+  "libIosLockBody": "Sekitar {size} akan diimpor; iOS akan meminta menghapus file asli setelah verifikasi. Memengaruhi iCloud & perangkat sinkron. Mencopot AIxPlayer menghapus video privat—cadangkan dulu.",
+  "@libIosLockBody": {
+    "placeholders": {
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "libIosRestoredSnack": "Dipulihkan ke {dest}",
+  "@libIosRestoredSnack": {
+    "placeholders": {
+      "dest": {
+        "type": "String"
+      }
+    }
+  },
+  "libIosMovedPrivateSnack": "Dipindah ke penyimpanan privat (AIxPlayer saja)",
+  "libIosMoveFailedSnack": "Belum selesai. Segarkan Pustaka untuk cek: {error}",
+  "@libIosMoveFailedSnack": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "libIosLockFolderTitle": "Kunci & Sembunyikan Seluruh Folder?",
+  "libIosLockFolderBody": "Semua file pindah dari File ke AIxPlayer dan akan terhapus jika aplikasi dicopot. Cadangkan dulu.",
+  "libToggleFolderVisFailed": "Gagal mengubah visibilitas folder",
+  "libFolderHiddenSnack": "Menyembunyikan \"{name}\" (Aplikasi saja)",
+  "@libFolderHiddenSnack": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "libFolderUnhiddenSnack": "Menampilkan \"{name}\" (memicu pindai ulang galeri)",
+  "@libFolderUnhiddenSnack": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "libLocalRefreshedNew": "Disegarkan: {count} video lokal baru",
+  "@libLocalRefreshedNew": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libLocalRefreshedUpToDate": "Pustaka lokal sudah terbaru ({count} video)",
+  "@libLocalRefreshedUpToDate": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libNetRefreshFailed": "Gagal menyegarkan jaringan. Periksa koneksi Anda.",
+  "libNetRefreshFailNote": ", {count} sumber gagal",
+  "@libNetRefreshFailNote": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libNetRefreshed": "Jaringan disegarkan ({count} video{removed}{failed})",
+  "@libNetRefreshed": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      },
+      "removed": {
+        "type": "String"
+      },
+      "failed": {
+        "type": "String"
+      }
+    }
+  },
+  "libCleanupProName": "Duplikat & Pembersihan Penyimpanan",
+  "libCleanupProDesc": "Analisis file besar jarang ditonton dan pembersihan duplikat sidik jari adalah fitur Pro. Hapus biasa dan Sampah tetap gratis.",
+  "libCleanupFailed": "Pembersihan gagal: {error}",
+  "@libCleanupFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "libIosUnknownLocalSource": "Tidak dapat memverifikasi sumber video lokal",
+  "libIosDeletedCount": "Menghapus {count} video",
+  "@libIosDeletedCount": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libIosDeletedPartial": "Menghapus {count}, {failed} gagal (catatan dipertahankan)",
+  "@libIosDeletedPartial": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      },
+      "failed": {
+        "type": "String"
+      }
+    }
+  },
+  "libLocalTrashEmpty": "Sampah lokal kosong",
+  "libEmptyLocalTrashTitle": "Kosongkan Sampah Lokal?",
+  "libEmptyLocalTrashPhotosBody": "Menghapus semua video Sampah lokal ({count}, {size}), termasuk item yang terfilter. File dalam aplikasi tidak bisa dipulihkan. Membatalkan dialog Foto menghentikan seluruh operasi.",
+  "@libEmptyLocalTrashPhotosBody": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      },
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "libEmptyLocalTrashBody": "Menghapus semua video Sampah lokal ({count}, {size}), termasuk item yang terfilter. File dalam aplikasi tidak bisa dipulihkan.",
+  "@libEmptyLocalTrashBody": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      },
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "libConfirmEmptyBtn": "Kosongkan",
+  "libEmptyTrashCancelled": "Dibatalkan. Semua video disimpan.",
+  "libEmptyTrashFailed": "Belum selesai: {error}",
+  "@libEmptyTrashFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "libEmptiedSwipeTrash": ".swipe_trash dikosongkan ({count} file dibebaskan)",
+  "@libEmptiedSwipeTrash": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libRestoredItemSnack": "Dipulihkan: {title}",
+  "@libRestoredItemSnack": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "libAiSearchProName": "Pencarian Semantik AI",
+  "libAiSearchProDesc": "Pencarian semantik AI lintas pustaka dan pemeringkatan ulang adalah fitur Pro. Pencarian kata kunci dan filter tag tetap gratis.",
+  "libViewSwitchedSnack": "Tata letak: {mode}",
+  "@libViewSwitchedSnack": {
+    "placeholders": {
+      "mode": {
+        "type": "String"
+      }
+    }
+  },
+  "libPickBrowseModeTitle": "Pilih Tata Letak Tampilan",
+  "libSortNewestShort": "Terbaru",
+  "libSortOldestShort": "Terlama",
+  "libSortNameAscShort": "Nama A–Z",
+  "libSortNameDescShort": "Nama Z–A",
+  "libSortSizeDescShort": "Terbesar",
+  "libSortSizeAscShort": "Terkecil",
+  "libSortDurationDescShort": "Terpanjang",
+  "libSortDurationAscShort": "Terpendek",
+  "libSortLastPlayed": "Baru Diputar",
+  "libSortPlayCountDescShort": "Terbanyak",
+  "libSortPlayCountAscShort": "Tersedikit",
+  "libSortColdLargeShort": "Besar & Jarang",
+  "libEmptyTrashIos": "Sampah kosong",
+  "libEmptyTrashSwipe": "Sampah (.swipe_trash) kosong",
+  "libEmptyUnwatched": "Tidak ada video belum ditonton",
+  "libEmptyDisliked": "Tidak ada video tidak disukai",
+  "libEmptyCached": "Tidak ada video jaringan tercache",
+  "libEmptySizeFilter": "Tidak ada video cocok rentang ukuran ({range})",
+  "@libEmptySizeFilter": {
+    "placeholders": {
+      "range": {
+        "type": "String"
+      }
+    }
+  },
+  "libEmptyTagFilter": "Tidak ada video cocok kategori/tag terpilih",
+  "libEmptyNetwork": "Belum ada video jaringan. Mendukung SMB / NFS / WebDAV.",
+  "libEmptyLocal": "Belum ada video lokal. Pindai perangkat atau tambah folder.",
+  "libTagFilterSheetTitle": "Filter Kategori & Tag",
+  "libManageCatsBtn": "Kelola",
+  "libSearchCatOrTagHint": "Cari kategori atau tag…",
+  "libCatGroupSelected": "Grup dipilih",
+  "libFilterWholeCat": "Filter Grup",
+  "libCatTagFilterChip": "Tag",
+  "libCatTagFilterChipCount": "Tag ({count})",
+  "@libCatTagFilterChipCount": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libSortNewestOpt": "Terbaru Dulu",
+  "libSortOldestOpt": "Terlama Dulu",
+  "libSortSizeDescOpt": "Ukuran: Terbesar Dulu",
+  "libSortSizeAscOpt": "Ukuran: Terkecil Dulu",
+  "libSortNameAscOpt": "Nama: A–Z",
+  "libSortNameDescOpt": "Nama: Z–A",
+  "libSortDurationDescOpt": "Durasi: Terpanjang Dulu",
+  "libSortDurationAscOpt": "Durasi: Terpendek Dulu",
+  "libSortPlayCountDescOpt": "Terbanyak Diputar Dulu",
+  "libSortPlayCountAscOpt": "Tersedikit Diputar Dulu",
+  "libSortColdLargeOpt": "File Besar Jarang Dulu",
+  "libCloseSortMenu": "Tutup Menu Urutkan",
+  "libOfflineBannerSummaryMulti": "{first} ({count} offline)",
+  "@libOfflineBannerSummaryMulti": {
+    "placeholders": {
+      "first": {
+        "type": "String"
+      },
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libOfflineBannerBody": "{summary}\nMenampilkan entri tercache; video tercache tetap bisa diputar.",
+  "@libOfflineBannerBody": {
+    "placeholders": {
+      "summary": {
+        "type": "String"
+      }
+    }
+  },
+  "libCheckingSourcesBtn": "Memeriksa",
+  "libSortModeTooltip": "Urutkan",
+  "libClearFiltersBtn": "Hapus Filter",
+  "libRestoreToPhotosBtn": "Pulihkan ke Foto",
+  "libRestoreBtn": "Pulihkan",
+  "libBatchClearCacheBtn": "Hapus Cache",
+  "libBatchCacheSelectedBtn": "Cache",
+  "libBatchAiEnrichBtn": "Tag AI",
+  "libIosMovingBanner": "Memindah & memverifikasi video. Biarkan aplikasi terbuka.",
+  "libBrowseModeTooltip": "{mode} (ketuk untuk ganti · tahan untuk pilih)",
+  "@libBrowseModeTooltip": {
+    "placeholders": {
+      "mode": {
+        "type": "String"
+      }
+    }
+  },
+  "libSearchVideosHint": "Cari video…",
+  "libClearSearchTooltip": "Hapus pencarian",
+  "libMoreActionsTooltip": "Lainnya",
+  "libScanAllLocalDone": "Pindai perangkat selesai: {count} video ditemukan",
+  "@libScanAllLocalDone": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libMigrateLegacyMenu": "Migrasi Video Pribadi Lama",
+  "libScanAllLocalMenu": "Pindai Semua Video Perangkat",
+  "libCacheTasksMenu": "Unduhan & Cache",
+  "libManageSourceTooltip": "Opsi Sumber",
+  "libFilterUnwatched": "Belum Ditonton",
+  "libFilterCached": "Tercache",
+  "libEmptyLocalTrashTooltip": "Kosongkan Sampah Lokal",
+  "libScanProgressWebDav": "Memindai WebDAV: {dirs} dir · {videos} video · {concurrency}×",
+  "@libScanProgressWebDav": {
+    "placeholders": {
+      "dirs": {
+        "type": "String"
+      },
+      "videos": {
+        "type": "String"
+      },
+      "concurrency": {
+        "type": "String"
+      }
+    }
+  },
+  "libScanProgressOther": "Memindai {protocol}: {dirs} dir · {videos} video{skipped}",
+  "@libScanProgressOther": {
+    "placeholders": {
+      "protocol": {
+        "type": "String"
+      },
+      "dirs": {
+        "type": "String"
+      },
+      "videos": {
+        "type": "String"
+      },
+      "skipped": {
+        "type": "String"
+      }
+    }
+  },
+  "libScanProgressSkippedSuffix": " · {count} dilewati",
+  "@libScanProgressSkippedSuffix": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libStopBtn": "Berhenti",
+  "libAddNetworkSourceBtn": "Tambah Sumber Jaringan",
+  "libCurrentFolderEmpty": "Tidak ada video di folder ini",
+  "libBackToRootBtn": "Kembali ke Root",
+  "libFolderLockProName": "Folder Pribadi Tersembunyi",
+  "libFolderLockProDesc": "Folder terkunci hanya terlihat di AIxPlayer dan tersembunyi dari galeri sistem. Upgrade ke Pro untuk membuka.",
+  "libSpeedTestTitle": "Uji Kecepatan · {name}",
+  "@libSpeedTestTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "libSpeedTestRunning": "Menguji latensi dan kecepatan baca…",
+  "libSpeedTestLatency": "Latensi: {ms} ms",
+  "@libSpeedTestLatency": {
+    "placeholders": {
+      "ms": {
+        "type": "String"
+      }
+    }
+  },
+  "libSpeedTestReadSpeed": "Kecepatan baca: {mbps} MB/s ({bits} Mbps)",
+  "@libSpeedTestReadSpeed": {
+    "placeholders": {
+      "mbps": {
+        "type": "String"
+      },
+      "bits": {
+        "type": "String"
+      }
+    }
+  },
+  "libSpeedTestSample": "Sampel: {mb} MB / {sec} dtk",
+  "@libSpeedTestSample": {
+    "placeholders": {
+      "mb": {
+        "type": "String"
+      },
+      "sec": {
+        "type": "String"
+      }
+    }
+  },
+  "libSpeedTestNoVideos": "Tidak ada video di sumber ini untuk uji kecepatan",
+  "libSpeedTestNoSample": "Tidak dapat mengukur kecepatan baca",
+  "libSpeedTestQuality": "Penilaian putar: {quality}",
+  "@libSpeedTestQuality": {
+    "placeholders": {
+      "quality": {
+        "type": "String"
+      }
+    }
+  },
+  "libSpeedTestFailed": "Uji kecepatan gagal",
+  "libSpeedTestRetestBtn": "Uji Ulang",
+  "libCardViewsBadge": "👁 {count}",
+  "@libCardViewsBadge": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libListPlaysCount": "{count} putar",
+  "@libListPlaysCount": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  }
+}

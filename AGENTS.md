@@ -6,7 +6,7 @@
 
 ## 1. 项目概览 (Project Overview)
 
-- **项目名称 / 品牌**：**AIxPlayer**（Dart 包名 `aix_player`，Android `applicationId` / iOS `Bundle Identifier` 为 `dev.aixplayer.app`，当前版本 `0.2.3+7`）—— 跨平台 Flutter 本地与局域网 NAS（SMB / WebDAV / 订阅）短视频刷片播放器（支持 Android、iOS/iPadOS、Desktop 及 Web 预览）。
+- **项目名称 / 品牌**：**AIxPlayer**（Dart 包名 `aix_player`，Android `applicationId` / iOS `Bundle Identifier` 为 `dev.aixplayer.app`，当前版本 `0.2.28+32`）—— 跨平台 Flutter 本地与局域网 NAS（SMB / WebDAV / 订阅）短视频刷片播放器（支持 Android、iOS/iPadOS、Desktop 及 Web 预览）。
 - **本地路径**：仓库根目录（`<repo_root>`）
 - **GitHub 远端**：`https://github.com/youppos/AIxPlayer.git`（主分支 `main`，自动发版 Tag `v*`）
 - **真机调试设备**：Android 真机（如 Android 16 / SDK 36，运行 `adb devices` 获取 `<device_id>`）
@@ -35,7 +35,7 @@
 - `lib/core/models/media_item.dart`：核心实体 `MediaItem`，包含播放次数、进度、完播率、收藏、不感兴趣、待清理、AI 简介、`tags`、`thumbnailPath` 与 `TagMatchMode`；提供 `deduplicateLocalMediaItems` 按物理 `uri` 去重重叠本地源（如 `mediastore://all` 与自定义 `DCIM` 源），保留元数据最完整的记录。
 - `lib/core/models/tag_category.dart`：「分类组 → 标签」两级体系模型（`TagCategory`、`TagTaxonomy`、`TagTaxonomyTemplate` 4 套内置模板）、`AiClassificationMode`（`strict` 严格限定 / `preferExisting` 优先已有 / `free` 自由生成）及批量输入解析 `parseBatchTagInput` / `parseBatchCategoryNames`。
 - `lib/core/models/source_config.dart`：本地目录、全机媒体库与 SMB 数据源配置模型（支持编辑已有配置且留空保留原密码）。
-- `lib/core/database/app_database.dart` / `app_database.g.dart`：Drift SQLite（`schemaVersion = 2`），通过 `database_factory.dart` 区分 Native 与 Web。
+- `lib/core/database/app_database.dart` / `app_database.g.dart`：Drift SQLite（`schemaVersion = 4`，`fileModifiedAt` 与 `updatedAt` 解耦，防止播放/收藏/封面刷新影响「最近更新」日期排序），通过 `database_factory.dart` 区分 Native 与 Web。
 - `lib/core/storage/media_stats_repository.dart` / `in_memory_media_stats_repository.dart`：提供增删改查、多标签筛选、冷门大文件查询（`findColdItems`）及全局标签整理（`getTagUsageCounts`、`renameTagGlobally`、`mergeTagsGlobally`、`deleteTagGlobally`）。
 - `lib/core/storage/duplicate_video_finder.dart` + `local_file_fingerprint.dart`（`_io.dart` / `_web.dart`）：分层检测**精确重复**（同大小 + 同名或本地头尾 64 KB 采样指纹）与**疑似同片**（标准化去分辨率/后缀片名一致），并推荐保留最佳副本。
 
@@ -53,7 +53,7 @@
   - `browser_storage.dart` / `browser_persistence.dart`（`_io.dart` / `_web.dart`）：书签（支持 `folder` 分组字段及 Chrome Netscape HTML `<H3>` 文件夹层级导入/导出）、历史记录与最近访问 URL（`browser_last_url_v1`）持久化。
   - `hls_downloader.dart` / `local_video_downloader.dart` / `download_foreground_bridge.dart`（`_io.dart` / `_web.dart`）：支持 `.mp4`（支持 `Accept-Ranges` 且 ≥ 2 MB 时自动多线程分段并发 + 每段断点续传）及 `.m3u8`（6 并发分片池 `HlsConcurrentDownloader`、Master Playlist、`AES-128-CBC`、`#EXT-X-MAP` 含 `BYTERANGE` 的 fMP4 初始化分片、任意分片集合级断点续传、分段进度可视化 `segmentProgress`、容器自动识别 `.mp4`/`.ts`）下载并写入系统公共 `Movies/AIxPlayer`；未完成分片持久化至 `ApplicationSupportDirectory/downloads/`。
 - `MainActivity.kt` & `DownloadForegroundService.kt`：Android 权限申请（含 `POST_NOTIFICATIONS`、`MANAGE_EXTERNAL_STORAGE` 一次性跳转授权）、`EventChannel('dev.aixplayer.app/local_media_events')` 实时媒体/电报目录监听、窗口亮度控制、`.nomedia` 文件夹隐藏与恢复、`dataSync` 前台服务与 `WakeLock`/`WifiLock` 后台下载保活、MediaStore 扫描、硬件缩略图提取（兼容 `.trashed-`）、`saveVideoToMovies`、Android 11+ Scoped Storage 回收站/删除确认，以及无线投屏设置跳转。
-- `thumbnail_service_io.dart` / `thumbnail_service_web.dart` + `local_thumbnail_image.dart`：`.nomedia` 隔离目录 500 MB LRU 缩略图缓存（文件名为 `sha256(itemId).jpg`），提供 `deleteThumbnail` / `deleteThumbnails` 在删除视频或清理失效记录时同步删除封面缓存并取消排队任务。
+- `thumbnail_service_io.dart` / `thumbnail_service_web.dart` + `local_thumbnail_image.dart`：`.nomedia` 隔离目录默认 1 GB（可选 500 MB/1 GB/2 GB/5 GB，`ThumbnailCacheMaxSize`）LRU 缩略图缓存（文件名为 `sha256(itemId).jpg`），提供 `deleteThumbnail` / `deleteThumbnails` 在删除视频或清理失效记录时同步删除封面缓存并取消排队任务。支持优先读取 NAS 现成预览图（`remote_thumbnail_matcher.dart`：扫描 SMB/WebDAV/NFS 时匹配同目录同名图及 `预览/.thumbnails/thumbs/thumbnails` 子目录，`aix-remote-thumb://` 前缀存入 `thumbnailPath`，3 并发 + 100ms 防抖拉取，Android 原生 `resizeImageToJpeg` 压缩至 480px）。
 - `local_file_probe.dart`（`_io.dart` / `_web.dart`）：`probeLocalFileExists(uri)` 三态探测——仅对明确的本地文件路径（`/...`、`C:\...`、`file://`）返回 `true`/`false`，对 `content://`、`http(s)://`、`smb://`、`mock://` 或权限异常一律返回 `null`（视为未知，绝不据此删除）。
 
 ### 2.6 四大核心业务模块 (`lib/features/`)
@@ -101,9 +101,9 @@ Set-Location <repo_root>
   ```powershell
   flutter test --no-pub --concurrency=1
   ```
-- **构建 Android Debug APK**：
+- **构建 Android Debug APK**（加 `--target-platform android-arm64` 仅编译主流真机 ABI 以提速）：
   ```powershell
-  flutter build apk --debug --no-pub
+  flutter build apk --debug --no-pub --target-platform android-arm64
   ```
   （如本地存在已忽略的 `.env.local`，可附加 `--dart-define-from-file=.env.local` 预充测试环境 AI 配置）
 - **真机覆盖安装**：
@@ -128,7 +128,7 @@ Set-Location <repo_root>
 ### 3.4 正式签名与 GitHub Actions 自动发版 (`v*` Tag → Release)
 - **正式签名配置**：`android/app/build.gradle.kts` 通过读取 `android/key.properties`（指向 `android/keystore/aixplayer-release.jks`，均已 `.gitignore` 隔离）加载 `release` 签名；若外部 Fork 环境不存在 `key.properties` 则自动回退 `debug` 签名以保证可编译性。
 - **云端 Secrets**：GitHub 仓库已配置 `ANDROID_KEYSTORE_BASE64`、`ANDROID_STORE_PASSWORD`、`ANDROID_KEY_PASSWORD`、`ANDROID_KEY_ALIAS`。
-- **发版触发流程**：`.github/workflows/build-apk.yml` 监听 `v*` 标签推送及 `workflow_dispatch` 手动触发，依次执行 `flutter pub get` → AGP 9 插件 ProGuard 兼容修补 → `build_runner` → `flutter analyze` → `flutter test --no-pub --concurrency=1` → `flutter build apk --release --split-per-abi --no-pub`，提取 `arm64-v8a` APK（命名为 `AIxPlayer-<tag>-arm64-v8a.apk`）并附带 SHA-256 自动发布到 GitHub Releases。
+- **发版触发流程**：`.github/workflows/build-apk.yml` 监听 `v*` 与 `android-v-*` 标签推送及 `workflow_dispatch` 手动触发，依次执行 `flutter pub get`（含 `~/.pub-cache` 缓存）→ AGP 9 插件 ProGuard 兼容修补 → 按需 `build_runner`（提交含 `[codegen]` 或手动勾选时）→ `flutter analyze` → 按需 `flutter test --no-pub --concurrency=4`（提交含 `[full-test]` 或手动勾选时）→ `flutter build apk --release --split-per-abi --target-platform android-arm64 --no-pub`（保留 `2000 + N` `versionCode` 偏移兼容覆盖升级），提取 `arm64-v8a` APK 并附带 SHA-256 自动发布到 GitHub Releases 与蒲公英。
 - **标准发新版本操作**：更新 `pubspec.yaml` 版本号并提交推送 `main` 后，执行 `git tag vX.Y.Z; git push origin vX.Y.Z` 即可全自动发版。
 
 ---
@@ -185,6 +185,13 @@ Set-Location <repo_root>
     - 徽章必须写成同一行内联 HTML `<a><img/></a>`，不要用多行 Markdown 徽章（IDE 预览图片未加载时会竖排大片留白）；用户明确不喜欢大量加粗，正文与卡片避免 `**`/`<b>`。
     - shields 静态徽章文字中的半角 `?` 必须编码为 `%3F`（中文可用全角 `？`），否则会被当作查询参数截断。
     - 中文 README 不写价格、不放邮箱；联系方式**只保留 QQ 群 `1080525648`**（严禁在任何代码或文档中写入作者邮箱）。修改 `README.md` 时同步修改 `README_EN.md`。
+22. **Windows 终端 Git 推送/拉取超时（代理未传给 Git）**
+    - 浏览器能打开 GitHub 但终端 `git push` / `git ls-remote` 报 `Connection was reset` 或 `Failed to connect to github.com port 443` 时，通常是因为终端没有继承 Windows 系统代理（当前常见为 `127.0.0.1:9674`）。
+    - **不要修改 `git config --global`**；先读取系统代理，再用 `-c http.proxy` / `-c https.proxy` 临时指定代理执行 Git 命令：
+      ```powershell
+      $proxy = (Get-ItemProperty 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Internet Settings').ProxyServer
+      if ($proxy) { git -c http.proxy="http://$proxy" -c https.proxy="http://$proxy" push origin main }
+      ```
 
 ---
 

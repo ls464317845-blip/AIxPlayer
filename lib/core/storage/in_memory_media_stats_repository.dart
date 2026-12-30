@@ -1,5 +1,6 @@
 import '../models/media_item.dart';
 import '../models/source_config.dart';
+import '../sources/media_source.dart';
 import 'media_stats_repository.dart';
 
 /// In-memory [MediaStatsRepository] used for Web preview and deterministic tests.
@@ -31,7 +32,10 @@ class InMemoryMediaStatsRepository implements MediaStatsRepository {
     for (final item in items) {
       final existing = _items[item.id];
       if (existing == null) {
-        _items[item.id] = item.copyWith(updatedAt: item.updatedAt ?? now);
+        _items[item.id] = item.copyWith(
+          fileModifiedAt: item.fileModifiedAt ?? item.updatedAt ?? now,
+          updatedAt: item.updatedAt ?? now,
+        );
       } else {
         _items[item.id] = existing.copyWith(
           title: item.title,
@@ -53,6 +57,7 @@ class InMemoryMediaStatsRepository implements MediaStatsRepository {
                   item.thumbnailPath!.isNotEmpty)
               ? item.thumbnailPath
               : existing.thumbnailPath,
+          fileModifiedAt: item.fileModifiedAt ?? existing.fileModifiedAt,
           updatedAt: now,
         );
       }
@@ -193,6 +198,30 @@ class InMemoryMediaStatsRepository implements MediaStatsRepository {
   }
 
   @override
+  Future<MediaItem> migrateMovedItem({
+    required MediaItem oldItem,
+    required String newRelativePath,
+    required String newUri,
+    required String newTitle,
+  }) async {
+    final normRel = newRelativePath.replaceAll('\\', '/');
+    final newId = computeMediaId(oldItem.sourceId, normRel);
+    final meta = _items[oldItem.id] ?? oldItem;
+    final migrated = meta.copyWith(
+      id: newId,
+      relativePath: normRel,
+      uri: newUri,
+      title: newTitle,
+      updatedAt: DateTime.now(),
+    );
+    if (newId != oldItem.id) {
+      _items.remove(oldItem.id);
+    }
+    _items[newId] = migrated;
+    return migrated;
+  }
+
+  @override
   Future<List<MediaItem>> queryLibrary({
     String? sourceId,
     MediaSourceType? sourceType,
@@ -265,13 +294,35 @@ class InMemoryMediaStatsRepository implements MediaStatsRepository {
   int _compareItems(MediaItem a, MediaItem b, LibrarySort sort) {
     switch (sort) {
       case LibrarySort.newestAdded:
-        final aTime = a.updatedAt ?? DateTime.fromMillisecondsSinceEpoch(0);
-        final bTime = b.updatedAt ?? DateTime.fromMillisecondsSinceEpoch(0);
-        return bTime.compareTo(aTime);
+        final aTime = a.fileModifiedAt ??
+            a.updatedAt ??
+            DateTime.fromMillisecondsSinceEpoch(0);
+        final bTime = b.fileModifiedAt ??
+            b.updatedAt ??
+            DateTime.fromMillisecondsSinceEpoch(0);
+        final cmp = bTime.compareTo(aTime);
+        return cmp != 0 ? cmp : b.id.compareTo(a.id);
+      case LibrarySort.oldestAdded:
+        final aTime = a.fileModifiedAt ??
+            a.updatedAt ??
+            DateTime.fromMillisecondsSinceEpoch(0);
+        final bTime = b.fileModifiedAt ??
+            b.updatedAt ??
+            DateTime.fromMillisecondsSinceEpoch(0);
+        final cmp = aTime.compareTo(bTime);
+        return cmp != 0 ? cmp : a.id.compareTo(b.id);
       case LibrarySort.nameAsc:
         return a.title.toLowerCase().compareTo(b.title.toLowerCase());
+      case LibrarySort.nameDesc:
+        return b.title.toLowerCase().compareTo(a.title.toLowerCase());
       case LibrarySort.sizeDesc:
         return b.sizeBytes.compareTo(a.sizeBytes);
+      case LibrarySort.sizeAsc:
+        return a.sizeBytes.compareTo(b.sizeBytes);
+      case LibrarySort.durationDesc:
+        return b.durationMs.compareTo(a.durationMs);
+      case LibrarySort.durationAsc:
+        return a.durationMs.compareTo(b.durationMs);
       case LibrarySort.playCountAsc:
         return a.playCount.compareTo(b.playCount);
       case LibrarySort.playCountDesc:

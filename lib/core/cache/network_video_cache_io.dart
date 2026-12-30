@@ -11,6 +11,7 @@ import 'package:path_provider/path_provider.dart';
 import '../browser/download_foreground_bridge.dart';
 import '../browser/local_video_downloader_io.dart';
 import '../models/media_item.dart';
+import '../sources/native/local_media_bridge.dart';
 import 'network_cache_policy.dart';
 
 /// Disk cache for streamed network (SMB) videos, isolated with `.nomedia`
@@ -69,7 +70,7 @@ class NetworkVideoCache {
     if (active.isEmpty) {
       if (_foregroundServiceActive) {
         _foregroundServiceActive = false;
-        unawaited(DownloadForegroundBridge.stop());
+        unawaited(DownloadForegroundBridge.clearTransferChannel('download'));
       }
       return;
     }
@@ -84,8 +85,9 @@ class NetworkVideoCache {
         ? (primary.progress! * 100).round().clamp(0, 100)
         : -1;
     unawaited(
-      DownloadForegroundBridge.startOrUpdate(
-        title: primary.title,
+      DownloadForegroundBridge.updateTransferChannel(
+        'download',
+        title: '',
         progressPercent: pct,
         activeCount: active.length,
       ),
@@ -149,6 +151,21 @@ class NetworkVideoCache {
     }
   }
 
+  /// Pauses all active or queued automatic background cache tasks except
+  /// [exceptItemId]. Manual cache tasks and permanent downloads keep running.
+  void pauseAutoCacheTasks({String? exceptItemId}) {
+    final snapshot = List<NetworkCacheTaskInfo>.of(_tasks.values);
+    for (final task in snapshot) {
+      if (task.isLocalDownload ||
+          task.triggerSource != CacheTriggerSource.auto ||
+          !task.isActive ||
+          task.itemId == exceptItemId) {
+        continue;
+      }
+      pauseTask(task.itemId);
+    }
+  }
+
   /// Resumes a paused or failed download/cache task from its checkpoint.
   Future<void> resumeTask(String itemId) async {
     _pausedIds.remove(itemId);
@@ -162,6 +179,9 @@ class NetworkVideoCache {
         isHls: persisted.isHls,
         headers: persisted.headers,
         existingTaskId: itemId,
+        originItemId: persisted.originItemId,
+        saveToPhotos: persisted.saveToPhotos,
+        savePrivately: persisted.savePrivately,
       );
       return;
     }
@@ -283,7 +303,16 @@ class NetworkVideoCache {
               'failed' => CacheTaskStatus.failed,
               _ => CacheTaskStatus.paused,
             };
-            final restoredLocalUri = map['localUri']?.toString();
+            var restoredLocalUri = map['localUri']?.toString();
+            if (Platform.isIOS && restoredLocalUri != null &&
+                restoredLocalUri.contains('/Library/Application Support/PrivateMedia/')) {
+              final support = await getApplicationSupportDirectory();
+              final suffix = restoredLocalUri.split('/Library/Application Support/').last;
+              final candidate = p.join(support.path, suffix);
+              if (p.isWithin(p.join(support.path, 'PrivateMedia'), candidate)) {
+                restoredLocalUri = candidate;
+              }
+            }
             if (restoredStatus == CacheTaskStatus.completed &&
                 spec.originItemId != null &&
                 spec.originItemId!.isNotEmpty &&
@@ -422,6 +451,9 @@ class NetworkVideoCache {
     required bool isHls,
     Map<String, String> headers = const {},
     String? existingTaskId,
+    String? originItemId,
+    bool saveToPhotos = true,
+    bool savePrivately = false,
   }) async {
     final taskId = existingTaskId ??
         'local_dl_${url.hashCode}_${DateTime.now().millisecondsSinceEpoch}';
@@ -436,6 +468,9 @@ class NetworkVideoCache {
       title: title,
       isHls: isHls,
       headers: headers,
+      originItemId: originItemId,
+      saveToPhotos: saveToPhotos,
+      savePrivately: savePrivately,
     );
 
     final prev = _tasks[taskId];
@@ -464,6 +499,8 @@ class NetworkVideoCache {
         isHls: isHls,
         taskId: taskId,
         headers: headers,
+        saveToPhotos: saveToPhotos,
+        savePrivately: savePrivately,
         isCancelled: () => isExternalTaskCancelled(taskId),
         isPaused: () => isExternalTaskPaused(taskId),
         onDetailedProgress: (snapshot) {
@@ -506,6 +543,7 @@ class NetworkVideoCache {
         ),
       );
       unawaited(_persistDownloadManifest());
+      if (originItemId != null) _downloadedLocalUriByOriginId[originItemId] = res.uri;
       await onLocalDownloadCompleted?.call((
         uri: res.uri,
         fileName: res.fileName,
@@ -640,13 +678,36 @@ class NetworkVideoCache {
     }
   }
 
+  Future<void> remapLocalDownloads(Map<String, String> paths) async {
+    _downloadedLocalUriByOriginId.updateAll((_, uri) => paths[uri] ?? uri);
+    for (final task in _tasks.values.toList()) {
+      final next = paths[task.localUri];
+      if (next != null) _upsertTask(task.copyWith(localUri: next));
+    }
+    await _persistDownloadManifest();
+  }
+
   /// Returns the local `file://` or `content://` URI if [originItemId] has
-  /// already been permanently downloaded to `Movies/AIxPlayer`.
+  /// already been permanently downloaded.
   Future<Uri?> getDownloadedFileUri(String originItemId) async {
     final raw = _downloadedLocalUriByOriginId[originItemId];
     if (raw == null || raw.isEmpty) return null;
     if (raw.startsWith('content://')) {
       return Uri.tryParse(raw);
+    }
+    if (raw.startsWith('phasset://')) {
+      final resolved = await LocalMediaBridge.resolvePhotoAssetPath(raw);
+      if (resolved != null && resolved.isNotEmpty) {
+        final file = File(resolved);
+        if (await file.exists() && (await file.length()) > 0) {
+          return Uri.file(resolved);
+        }
+      }
+      final status = await LocalMediaBridge.checkPhotoAssetStatus(raw);
+      if (status == 'missing') {
+        _downloadedLocalUriByOriginId.remove(originItemId);
+      }
+      return null;
     }
     final file = File(raw);
     if (await file.exists() && (await file.length()) > 0) {
@@ -657,12 +718,14 @@ class NetworkVideoCache {
   }
 
   /// Promotes an already-cached temporary video in `network_video_cache/` to a
-  /// permanent download in `Movies/AIxPlayer` without re-downloading, then
-  /// removes the temporary cache copy to avoid duplicate storage.
+  /// permanent download without re-downloading, then removes the temporary cache
+  /// copy to avoid duplicate storage.
   Future<({String uri, String fileName, int sizeBytes})?>
       promoteCacheToDownload(
     String itemId, {
     String? title,
+    bool saveToPhotos = true,
+    bool savePrivately = false,
   }) async {
     final cachedPath = await getCachedFilePath(itemId);
     if (cachedPath == null) return null;
@@ -673,6 +736,8 @@ class NetworkVideoCache {
       sourceFile: File(cachedPath),
       title: displayTitle,
       extensionHint: p.extension(cachedPath),
+      saveToPhotos: saveToPhotos,
+      savePrivately: savePrivately,
     );
     final taskId =
         'dl_cache_${_cacheKey(itemId).substring(0, 12)}_${DateTime.now().millisecondsSinceEpoch}';
@@ -680,6 +745,8 @@ class NetworkVideoCache {
     _persistedDownloads[taskId] = _PersistedDownloadSpec(
       taskId: taskId,
       url: 'cache://$itemId',
+      saveToPhotos: saveToPhotos,
+      savePrivately: savePrivately,
       title: displayTitle,
       isHls: false,
       headers: const {},
@@ -719,6 +786,8 @@ class NetworkVideoCache {
       enqueueNetworkItemDownload({
     required MediaItem item,
     Future<Stream<List<int>>?> Function()? openStream,
+    bool saveToPhotos = true,
+    bool savePrivately = false,
   }) async {
     final existingUri = await getDownloadedFileUri(item.id);
     if (existingUri != null || _activeDownloadOriginIds.contains(item.id)) {
@@ -729,7 +798,12 @@ class NetworkVideoCache {
       );
     }
 
-    final promoted = await promoteCacheToDownload(item.id, title: item.title);
+    final promoted = await promoteCacheToDownload(
+      item.id,
+      title: item.title,
+      saveToPhotos: saveToPhotos,
+      savePrivately: savePrivately,
+    );
     if (promoted != null) return promoted;
     if (openStream == null) return null;
 
@@ -752,6 +826,8 @@ class NetworkVideoCache {
       title: displayTitle,
       isHls: false,
       headers: item.httpHeaders,
+      saveToPhotos: saveToPhotos,
+      savePrivately: savePrivately,
       originItemId: item.id,
     );
     _upsertTask(
@@ -840,6 +916,8 @@ class NetworkVideoCache {
         sourceFile: tempFile,
         title: displayTitle,
         extensionHint: ext,
+        saveToPhotos: saveToPhotos,
+        savePrivately: savePrivately,
       );
       await _safeDelete(tempFile);
       tempFile = null;
@@ -870,10 +948,12 @@ class NetworkVideoCache {
       } catch (_) {}
       return res;
     } catch (e) {
+      final streamStillOpen = sink != null;
       try {
         await sink?.close();
       } catch (_) {}
-      if (tempFile != null) {
+      // Only discard partial stream files; keep completed tempFile if saving failed.
+      if (streamStillOpen && tempFile != null) {
         await _safeDelete(tempFile);
       }
       _upsertTask(
@@ -918,6 +998,14 @@ class NetworkVideoCache {
     return dir;
   }
 
+  /// Returns the range-cache file prefix (`<cacheDir>/<sha256>`) for [itemId].
+  ///
+  /// The interval-based cache appends `.rcache` and `.rcache.idx` to this path.
+  Future<String> rangeCacheBasePath(String itemId) async {
+    final dir = await _ensureCacheDir();
+    return p.join(dir.path, _cacheKey(itemId));
+  }
+
   String _cacheKey(String itemId) {
     return sha256.convert(utf8.encode(itemId)).toString();
   }
@@ -934,7 +1022,10 @@ class NetworkVideoCache {
     await for (final entity in dir.list(followLinks: false)) {
       if (entity is! File) continue;
       final name = p.basename(entity.path);
-      if (name.startsWith('$key.') && !name.endsWith('.tmp')) {
+      if (name.startsWith('$key.') &&
+          !name.endsWith('.tmp') &&
+          !name.endsWith('.rcache') &&
+          !name.endsWith('.rcache.idx')) {
         return entity;
       }
     }
@@ -1015,6 +1106,7 @@ class NetworkVideoCache {
 
         _inFlight.add(itemId);
         _cancelledIds.remove(itemId);
+        _pausedIds.remove(itemId);
         final displayTitle = title.isEmpty ? itemId : title;
         final now = DateTime.now();
         _upsertTask(
@@ -1113,6 +1205,21 @@ class NetworkVideoCache {
     IOSink? sink;
     try {
       final stream = await openStream();
+      if (_cancelledIds.contains(itemId) || _pausedIds.contains(itemId)) {
+        final cancelled = _cancelledIds.contains(itemId);
+        _upsertTask(
+          NetworkCacheTaskInfo(
+            itemId: itemId,
+            title: displayTitle,
+            status:
+                cancelled ? CacheTaskStatus.cancelled : CacheTaskStatus.paused,
+            triggerSource: triggerSource,
+            totalBytes: expectedTotalBytes,
+            updatedAt: DateTime.now(),
+          ),
+        );
+        return;
+      }
       if (stream == null) {
         _upsertTask(
           NetworkCacheTaskInfo(
@@ -1275,12 +1382,16 @@ class NetworkVideoCache {
       final name = p.basename(entity.path);
       if (name == '.nomedia' ||
           name == 'cache_manifest.json' ||
-          name.endsWith('.tmp')) {
+          name.endsWith('.tmp') ||
+          name.endsWith('.rcache.idx')) {
         continue;
       }
       final stat = await entity.stat();
       if (maxAge != null && now.difference(stat.modified) > maxAge) {
         await _safeDelete(entity);
+        if (name.endsWith('.rcache')) {
+          await _safeDelete(File('${entity.path}.idx'));
+        }
         continue;
       }
       entries.add((file: entity, size: stat.size, modified: stat.modified));
@@ -1293,6 +1404,9 @@ class NetworkVideoCache {
     for (final entry in entries) {
       if (totalBytes <= maxBytes) break;
       await _safeDelete(entry.file);
+      if (entry.file.path.endsWith('.rcache')) {
+        await _safeDelete(File('${entry.file.path}.idx'));
+      }
       totalBytes -= entry.size;
     }
   }
@@ -1310,7 +1424,8 @@ class NetworkVideoCache {
       final name = p.basename(entity.path);
       if (name == '.nomedia' ||
           name == 'cache_manifest.json' ||
-          name.endsWith('.tmp')) {
+          name.endsWith('.tmp') ||
+          name.endsWith('.rcache.idx')) {
         continue;
       }
       final stat = await entity.stat();
@@ -1323,12 +1438,19 @@ class NetworkVideoCache {
   /// Deletes a single cached video by [itemId], returning `true` if removed.
   Future<bool> removeCachedItem(String itemId) async {
     final file = await _findExistingCacheFile(itemId);
+    final basePath = await rangeCacheBasePath(itemId);
+    final rangeFile = File('$basePath.rcache');
+    final rangeIdxFile = File('$basePath.rcache.idx');
+    final hadRange = await rangeFile.exists() || await rangeIdxFile.exists();
+    await _safeDelete(rangeFile);
+    await _safeDelete(rangeIdxFile);
+    await _safeDelete(File('$basePath.rcache.idx.tmp'));
     final removedTask = _tasks.remove(itemId);
     if (removedTask != null) {
       _emitTasks();
       await _saveCacheManifest();
     }
-    if (file == null || !await file.exists()) return false;
+    if (file == null || !await file.exists()) return hadRange;
     await _safeDelete(file);
     return true;
   }
@@ -1347,7 +1469,9 @@ class NetworkVideoCache {
       final name = p.basename(entity.path);
       if (name == '.nomedia' ||
           name == 'cache_manifest.json' ||
-          name.endsWith('.tmp')) {
+          name.endsWith('.tmp') ||
+          name.endsWith('.rcache') ||
+          name.endsWith('.rcache.idx')) {
         continue;
       }
       final dotIdx = name.indexOf('.');
@@ -1422,6 +1546,8 @@ class _PersistedDownloadSpec {
     required this.isHls,
     required this.headers,
     this.originItemId,
+    this.saveToPhotos = true,
+    this.savePrivately = false,
   });
 
   final String taskId;
@@ -1430,6 +1556,8 @@ class _PersistedDownloadSpec {
   final bool isHls;
   final Map<String, String> headers;
   final String? originItemId;
+  final bool saveToPhotos;
+  final bool savePrivately;
 
   Map<String, dynamic> toJson() => {
         'taskId': taskId,
@@ -1438,6 +1566,8 @@ class _PersistedDownloadSpec {
         'isHls': isHls,
         'headers': headers,
         if (originItemId != null) 'originItemId': originItemId,
+        'saveToPhotos': saveToPhotos,
+        'savePrivately': savePrivately,
       };
 
   factory _PersistedDownloadSpec.fromJson(Map<String, dynamic> map) {
@@ -1455,6 +1585,8 @@ class _PersistedDownloadSpec {
       isHls: map['isHls'] == true,
       headers: headers,
       originItemId: map['originItemId']?.toString(),
+      saveToPhotos: map['saveToPhotos'] != false,
+      savePrivately: map['savePrivately'] == true,
     );
   }
 }

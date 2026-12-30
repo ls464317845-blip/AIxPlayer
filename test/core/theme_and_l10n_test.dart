@@ -28,13 +28,14 @@ void main() {
     });
   });
 
-  group('Top 100 languages & system fallback', () {
-    test('contains 100 distinct languages supported by Material & Cupertino delegates', () {
-      expect(kTop100Languages.length, 100);
-      final codes = kTop100Languages.map((e) => e.code).toSet();
-      expect(codes.length, 100);
+  group('Top 20 + extended languages & system fallback', () {
+    test('contains 20 priority languages plus extended languages supported by Material & Cupertino delegates', () {
+      expect(kTop20Languages.length, 20);
+      expect(kAllSelectableLanguages.length, greaterThan(20));
+      final codes = kAllSelectableLanguages.map((e) => e.code).toSet();
+      expect(codes.length, kAllSelectableLanguages.length);
 
-      for (final option in kTop100Languages) {
+      for (final option in kAllSelectableLanguages) {
         expect(
           GlobalMaterialLocalizations.delegate.isSupported(option.locale),
           isTrue,
@@ -46,11 +47,17 @@ void main() {
           reason: '${option.code} must be supported by GlobalCupertinoLocalizations',
         );
       }
+
+      expect(AppLocalizations(const Locale('ar', 'SA')).isRtl, isTrue);
+      expect(AppLocalizations(const Locale('zh', 'CN')).isChinese, isTrue);
+      expect(AppLocalizations(const Locale('zh', 'TW')).isChinese, isTrue);
+      expect(AppLocalizations(const Locale('en', 'US')).isChinese, isFalse);
     });
 
     test('prioritizes system locale when preference is system', () {
       expect(resolvePreferredLocale('system'), isNull);
       expect(resolvePreferredLocale('ja_JP'), const Locale('ja', 'JP'));
+      expect(resolvePreferredLocale('zh_HK'), const Locale('zh', 'TW'));
 
       final resolvedJa = resolveSystemFallbackLocale(
         const Locale('ja', 'JP'),
@@ -63,6 +70,12 @@ void main() {
         AppLocalizations.supportedLocales,
       );
       expect(resolvedHant, const Locale('zh', 'TW'));
+
+      final resolvedUnknown = resolveSystemFallbackLocale(
+        const Locale('xx', 'ZZ'),
+        AppLocalizations.supportedLocales,
+      );
+      expect(resolvedUnknown, const Locale('en', 'US'));
     });
   });
 }

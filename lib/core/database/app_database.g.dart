@@ -890,6 +890,18 @@ class $MediaItemsTable extends MediaItems
     requiredDuringInsert: false,
     defaultValue: const Constant('{}'),
   );
+  static const VerificationMeta _fileModifiedAtMeta = const VerificationMeta(
+    'fileModifiedAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> fileModifiedAt =
+      GeneratedColumn<DateTime>(
+        'file_modified_at',
+        aliasedName,
+        true,
+        type: DriftSqlType.dateTime,
+        requiredDuringInsert: false,
+      );
   static const VerificationMeta _updatedAtMeta = const VerificationMeta(
     'updatedAt',
   );
@@ -925,6 +937,7 @@ class $MediaItemsTable extends MediaItems
     thumbnailPath,
     posterUrl,
     headersJson,
+    fileModifiedAt,
     updatedAt,
   ];
   @override
@@ -1095,6 +1108,15 @@ class $MediaItemsTable extends MediaItems
         ),
       );
     }
+    if (data.containsKey('file_modified_at')) {
+      context.handle(
+        _fileModifiedAtMeta,
+        fileModifiedAt.isAcceptableOrUnknown(
+          data['file_modified_at']!,
+          _fileModifiedAtMeta,
+        ),
+      );
+    }
     if (data.containsKey('updated_at')) {
       context.handle(
         _updatedAtMeta,
@@ -1194,6 +1216,10 @@ class $MediaItemsTable extends MediaItems
         DriftSqlType.string,
         data['${effectivePrefix}headers_json'],
       )!,
+      fileModifiedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}file_modified_at'],
+      ),
       updatedAt: attachedDatabase.typeMapping.read(
         DriftSqlType.dateTime,
         data['${effectivePrefix}updated_at'],
@@ -1229,6 +1255,7 @@ class MediaItemData extends DataClass implements Insertable<MediaItemData> {
   final String? thumbnailPath;
   final String? posterUrl;
   final String headersJson;
+  final DateTime? fileModifiedAt;
   final DateTime updatedAt;
   const MediaItemData({
     required this.id,
@@ -1252,6 +1279,7 @@ class MediaItemData extends DataClass implements Insertable<MediaItemData> {
     this.thumbnailPath,
     this.posterUrl,
     required this.headersJson,
+    this.fileModifiedAt,
     required this.updatedAt,
   });
   @override
@@ -1284,6 +1312,9 @@ class MediaItemData extends DataClass implements Insertable<MediaItemData> {
       map['poster_url'] = Variable<String>(posterUrl);
     }
     map['headers_json'] = Variable<String>(headersJson);
+    if (!nullToAbsent || fileModifiedAt != null) {
+      map['file_modified_at'] = Variable<DateTime>(fileModifiedAt);
+    }
     map['updated_at'] = Variable<DateTime>(updatedAt);
     return map;
   }
@@ -1317,6 +1348,9 @@ class MediaItemData extends DataClass implements Insertable<MediaItemData> {
           ? const Value.absent()
           : Value(posterUrl),
       headersJson: Value(headersJson),
+      fileModifiedAt: fileModifiedAt == null && nullToAbsent
+          ? const Value.absent()
+          : Value(fileModifiedAt),
       updatedAt: Value(updatedAt),
     );
   }
@@ -1348,6 +1382,7 @@ class MediaItemData extends DataClass implements Insertable<MediaItemData> {
       thumbnailPath: serializer.fromJson<String?>(json['thumbnailPath']),
       posterUrl: serializer.fromJson<String?>(json['posterUrl']),
       headersJson: serializer.fromJson<String>(json['headersJson']),
+      fileModifiedAt: serializer.fromJson<DateTime?>(json['fileModifiedAt']),
       updatedAt: serializer.fromJson<DateTime>(json['updatedAt']),
     );
   }
@@ -1376,6 +1411,7 @@ class MediaItemData extends DataClass implements Insertable<MediaItemData> {
       'thumbnailPath': serializer.toJson<String?>(thumbnailPath),
       'posterUrl': serializer.toJson<String?>(posterUrl),
       'headersJson': serializer.toJson<String>(headersJson),
+      'fileModifiedAt': serializer.toJson<DateTime?>(fileModifiedAt),
       'updatedAt': serializer.toJson<DateTime>(updatedAt),
     };
   }
@@ -1402,6 +1438,7 @@ class MediaItemData extends DataClass implements Insertable<MediaItemData> {
     Value<String?> thumbnailPath = const Value.absent(),
     Value<String?> posterUrl = const Value.absent(),
     String? headersJson,
+    Value<DateTime?> fileModifiedAt = const Value.absent(),
     DateTime? updatedAt,
   }) => MediaItemData(
     id: id ?? this.id,
@@ -1427,6 +1464,9 @@ class MediaItemData extends DataClass implements Insertable<MediaItemData> {
         : this.thumbnailPath,
     posterUrl: posterUrl.present ? posterUrl.value : this.posterUrl,
     headersJson: headersJson ?? this.headersJson,
+    fileModifiedAt: fileModifiedAt.present
+        ? fileModifiedAt.value
+        : this.fileModifiedAt,
     updatedAt: updatedAt ?? this.updatedAt,
   );
   MediaItemData copyWithCompanion(MediaItemsCompanion data) {
@@ -1474,6 +1514,9 @@ class MediaItemData extends DataClass implements Insertable<MediaItemData> {
       headersJson: data.headersJson.present
           ? data.headersJson.value
           : this.headersJson,
+      fileModifiedAt: data.fileModifiedAt.present
+          ? data.fileModifiedAt.value
+          : this.fileModifiedAt,
       updatedAt: data.updatedAt.present ? data.updatedAt.value : this.updatedAt,
     );
   }
@@ -1502,6 +1545,7 @@ class MediaItemData extends DataClass implements Insertable<MediaItemData> {
           ..write('thumbnailPath: $thumbnailPath, ')
           ..write('posterUrl: $posterUrl, ')
           ..write('headersJson: $headersJson, ')
+          ..write('fileModifiedAt: $fileModifiedAt, ')
           ..write('updatedAt: $updatedAt')
           ..write(')'))
         .toString();
@@ -1530,6 +1574,7 @@ class MediaItemData extends DataClass implements Insertable<MediaItemData> {
     thumbnailPath,
     posterUrl,
     headersJson,
+    fileModifiedAt,
     updatedAt,
   ]);
   @override
@@ -1557,6 +1602,7 @@ class MediaItemData extends DataClass implements Insertable<MediaItemData> {
           other.thumbnailPath == this.thumbnailPath &&
           other.posterUrl == this.posterUrl &&
           other.headersJson == this.headersJson &&
+          other.fileModifiedAt == this.fileModifiedAt &&
           other.updatedAt == this.updatedAt);
 }
 
@@ -1582,6 +1628,7 @@ class MediaItemsCompanion extends UpdateCompanion<MediaItemData> {
   final Value<String?> thumbnailPath;
   final Value<String?> posterUrl;
   final Value<String> headersJson;
+  final Value<DateTime?> fileModifiedAt;
   final Value<DateTime> updatedAt;
   final Value<int> rowid;
   const MediaItemsCompanion({
@@ -1606,6 +1653,7 @@ class MediaItemsCompanion extends UpdateCompanion<MediaItemData> {
     this.thumbnailPath = const Value.absent(),
     this.posterUrl = const Value.absent(),
     this.headersJson = const Value.absent(),
+    this.fileModifiedAt = const Value.absent(),
     this.updatedAt = const Value.absent(),
     this.rowid = const Value.absent(),
   });
@@ -1631,6 +1679,7 @@ class MediaItemsCompanion extends UpdateCompanion<MediaItemData> {
     this.thumbnailPath = const Value.absent(),
     this.posterUrl = const Value.absent(),
     this.headersJson = const Value.absent(),
+    this.fileModifiedAt = const Value.absent(),
     this.updatedAt = const Value.absent(),
     this.rowid = const Value.absent(),
   }) : id = Value(id),
@@ -1661,6 +1710,7 @@ class MediaItemsCompanion extends UpdateCompanion<MediaItemData> {
     Expression<String>? thumbnailPath,
     Expression<String>? posterUrl,
     Expression<String>? headersJson,
+    Expression<DateTime>? fileModifiedAt,
     Expression<DateTime>? updatedAt,
     Expression<int>? rowid,
   }) {
@@ -1686,6 +1736,7 @@ class MediaItemsCompanion extends UpdateCompanion<MediaItemData> {
       if (thumbnailPath != null) 'thumbnail_path': thumbnailPath,
       if (posterUrl != null) 'poster_url': posterUrl,
       if (headersJson != null) 'headers_json': headersJson,
+      if (fileModifiedAt != null) 'file_modified_at': fileModifiedAt,
       if (updatedAt != null) 'updated_at': updatedAt,
       if (rowid != null) 'rowid': rowid,
     });
@@ -1713,6 +1764,7 @@ class MediaItemsCompanion extends UpdateCompanion<MediaItemData> {
     Value<String?>? thumbnailPath,
     Value<String?>? posterUrl,
     Value<String>? headersJson,
+    Value<DateTime?>? fileModifiedAt,
     Value<DateTime>? updatedAt,
     Value<int>? rowid,
   }) {
@@ -1738,6 +1790,7 @@ class MediaItemsCompanion extends UpdateCompanion<MediaItemData> {
       thumbnailPath: thumbnailPath ?? this.thumbnailPath,
       posterUrl: posterUrl ?? this.posterUrl,
       headersJson: headersJson ?? this.headersJson,
+      fileModifiedAt: fileModifiedAt ?? this.fileModifiedAt,
       updatedAt: updatedAt ?? this.updatedAt,
       rowid: rowid ?? this.rowid,
     );
@@ -1809,6 +1862,9 @@ class MediaItemsCompanion extends UpdateCompanion<MediaItemData> {
     if (headersJson.present) {
       map['headers_json'] = Variable<String>(headersJson.value);
     }
+    if (fileModifiedAt.present) {
+      map['file_modified_at'] = Variable<DateTime>(fileModifiedAt.value);
+    }
     if (updatedAt.present) {
       map['updated_at'] = Variable<DateTime>(updatedAt.value);
     }
@@ -1842,6 +1898,7 @@ class MediaItemsCompanion extends UpdateCompanion<MediaItemData> {
           ..write('thumbnailPath: $thumbnailPath, ')
           ..write('posterUrl: $posterUrl, ')
           ..write('headersJson: $headersJson, ')
+          ..write('fileModifiedAt: $fileModifiedAt, ')
           ..write('updatedAt: $updatedAt, ')
           ..write('rowid: $rowid')
           ..write(')'))
@@ -1878,6 +1935,10 @@ abstract class _$AppDatabase extends GeneratedDatabase {
     'idx_media_items_trashed',
     'CREATE INDEX idx_media_items_trashed ON media_items (is_trashed)',
   );
+  late final Index idxMediaItemsFileModifiedAt = Index(
+    'idx_media_items_file_modified_at',
+    'CREATE INDEX idx_media_items_file_modified_at ON media_items (file_modified_at)',
+  );
   @override
   Iterable<TableInfo<Table, Object?>> get allTables =>
       allSchemaEntities.whereType<TableInfo<Table, Object?>>();
@@ -1891,6 +1952,7 @@ abstract class _$AppDatabase extends GeneratedDatabase {
     idxMediaItemsFavorite,
     idxMediaItemsDisliked,
     idxMediaItemsTrashed,
+    idxMediaItemsFileModifiedAt,
   ];
 }
 
@@ -2242,6 +2304,7 @@ typedef $$MediaItemsTableCreateCompanionBuilder =
       Value<String?> thumbnailPath,
       Value<String?> posterUrl,
       Value<String> headersJson,
+      Value<DateTime?> fileModifiedAt,
       Value<DateTime> updatedAt,
       Value<int> rowid,
     });
@@ -2268,6 +2331,7 @@ typedef $$MediaItemsTableUpdateCompanionBuilder =
       Value<String?> thumbnailPath,
       Value<String?> posterUrl,
       Value<String> headersJson,
+      Value<DateTime?> fileModifiedAt,
       Value<DateTime> updatedAt,
       Value<int> rowid,
     });
@@ -2383,6 +2447,11 @@ class $$MediaItemsTableFilterComposer
 
   ColumnFilters<String> get headersJson => $composableBuilder(
     column: $table.headersJson,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get fileModifiedAt => $composableBuilder(
+    column: $table.fileModifiedAt,
     builder: (column) => ColumnFilters(column),
   );
 
@@ -2506,6 +2575,11 @@ class $$MediaItemsTableOrderingComposer
     builder: (column) => ColumnOrderings(column),
   );
 
+  ColumnOrderings<DateTime> get fileModifiedAt => $composableBuilder(
+    column: $table.fileModifiedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
   ColumnOrderings<DateTime> get updatedAt => $composableBuilder(
     column: $table.updatedAt,
     builder: (column) => ColumnOrderings(column),
@@ -2606,6 +2680,11 @@ class $$MediaItemsTableAnnotationComposer
     builder: (column) => column,
   );
 
+  GeneratedColumn<DateTime> get fileModifiedAt => $composableBuilder(
+    column: $table.fileModifiedAt,
+    builder: (column) => column,
+  );
+
   GeneratedColumn<DateTime> get updatedAt =>
       $composableBuilder(column: $table.updatedAt, builder: (column) => column);
 }
@@ -2662,6 +2741,7 @@ class $$MediaItemsTableTableManager
                 Value<String?> thumbnailPath = const Value.absent(),
                 Value<String?> posterUrl = const Value.absent(),
                 Value<String> headersJson = const Value.absent(),
+                Value<DateTime?> fileModifiedAt = const Value.absent(),
                 Value<DateTime> updatedAt = const Value.absent(),
                 Value<int> rowid = const Value.absent(),
               }) => MediaItemsCompanion(
@@ -2686,6 +2766,7 @@ class $$MediaItemsTableTableManager
                 thumbnailPath: thumbnailPath,
                 posterUrl: posterUrl,
                 headersJson: headersJson,
+                fileModifiedAt: fileModifiedAt,
                 updatedAt: updatedAt,
                 rowid: rowid,
               ),
@@ -2712,6 +2793,7 @@ class $$MediaItemsTableTableManager
                 Value<String?> thumbnailPath = const Value.absent(),
                 Value<String?> posterUrl = const Value.absent(),
                 Value<String> headersJson = const Value.absent(),
+                Value<DateTime?> fileModifiedAt = const Value.absent(),
                 Value<DateTime> updatedAt = const Value.absent(),
                 Value<int> rowid = const Value.absent(),
               }) => MediaItemsCompanion.insert(
@@ -2736,6 +2818,7 @@ class $$MediaItemsTableTableManager
                 thumbnailPath: thumbnailPath,
                 posterUrl: posterUrl,
                 headersJson: headersJson,
+                fileModifiedAt: fileModifiedAt,
                 updatedAt: updatedAt,
                 rowid: rowid,
               ),

@@ -18,6 +18,7 @@ Future<bool?> probeLocalFileExists(String uri) async {
       return null;
     }
   } else if (trimmed.startsWith('content://') ||
+      trimmed.startsWith('phasset://') ||
       trimmed.startsWith('http://') ||
       trimmed.startsWith('https://') ||
       trimmed.startsWith('smb://') ||

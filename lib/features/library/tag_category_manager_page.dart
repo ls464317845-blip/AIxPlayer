@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/config/pro_features.dart';
+import '../../core/l10n/app_localizations.dart';
 import '../../core/models/tag_category.dart';
 import '../../core/providers/app_providers.dart';
 import '../../core/storage/media_stats_repository.dart';
@@ -75,29 +76,31 @@ class _TagCategoryManagerPageState extends ConsumerState<TagCategoryManagerPage>
   }
 
   Future<void> _showBatchCreateCategoriesDialog() async {
+    final l10n = AppLocalizations.of(context);
     final result = await showDialog<List<String>>(
       context: context,
       builder: (_) => _BatchInputDialog(
-        title: '批量创建分类组',
-        subtitle: '支持换行、逗号或顿号分隔，一次创建多个分类组：',
-        hintText: '例如：题材, 风格, 人物\n或每行一个分类名称',
-        actionLabel: '创建',
+        title: l10n.s.libTagBatchCreateCatsTitle,
+        subtitle: l10n.s.libTagBatchCreateCatsSub,
+        hintText: l10n.s.libTagBatchCreateCatsHint,
+        actionLabel: l10n.s.libTagCreateAction,
         parser: parseBatchCategoryNames,
       ),
     );
     if (result == null || result.isEmpty) return;
     ref.read(appPreferencesProvider.notifier).addCategoriesBatch(result);
-    _showSnack('已批量添加 ${result.length} 个分类组');
+    _showSnack(l10n.s.libTagBatchCreatedCatsSnack('${result.length}'));
   }
 
   Future<void> _showBatchAddTagsDialog(TagCategory category) async {
+    final l10n = AppLocalizations.of(context);
     final result = await showDialog<List<String>>(
       context: context,
       builder: (_) => _BatchInputDialog(
-        title: '批量添加标签到「${category.name}」',
-        subtitle: '支持逗号、顿号、#号或换行分隔，一次导入多个标签（原在其他分类的标签将自动移动到本分类）：',
-        hintText: '例如：动作, 科幻, 悬疑\n或 #剧情 #高画质',
-        actionLabel: '添加',
+        title: l10n.s.libTagBatchAddToCatTitle(category.name),
+        subtitle: l10n.s.libTagBatchAddToCatSub,
+        hintText: l10n.s.libTagBatchAddToCatHint,
+        actionLabel: l10n.s.addTagButton,
         chipPrefix: '#',
         parser: parseBatchTagInput,
       ),
@@ -108,15 +111,16 @@ class _TagCategoryManagerPageState extends ConsumerState<TagCategoryManagerPage>
           targetCategoryId: category.id,
         );
     setState(() => _expandedCategoryIds.add(category.id));
-    _showSnack('已添加 ${result.length} 个标签到「${category.name}」');
+    _showSnack(l10n.s.libTagBatchAddedToCatSnack('${result.length}', category.name));
   }
 
   Future<void> _showRenameCategoryDialog(TagCategory category) async {
+    final l10n = AppLocalizations.of(context);
     final newName = await showDialog<String>(
       context: context,
       builder: (_) => _SingleTextInputDialog(
-        title: '重命名分类',
-        labelText: '分类名称',
+        title: l10n.s.libTagRenameCatTitle,
+        labelText: l10n.s.libTagCatNameLabel,
         initialValue: category.name,
       ),
     );
@@ -130,7 +134,9 @@ class _TagCategoryManagerPageState extends ConsumerState<TagCategoryManagerPage>
     final picked = await showDialog<int>(
       context: context,
       builder: (ctx) => AlertDialog(
-        title: Text('选择「${category.name}」色标'),
+        title: Text(
+          AppLocalizations.of(ctx).s.libTagPickColorTitle(category.name),
+        ),
         content: Wrap(
           spacing: 12,
           runSpacing: 12,
@@ -166,172 +172,182 @@ class _TagCategoryManagerPageState extends ConsumerState<TagCategoryManagerPage>
 
   Future<void> _showTemplatesSheet() async {
     var mergeWithExisting = true;
+    final l10n = AppLocalizations.of(context);
     final tokens = AppThemeTokens.of(context);
     await showModalBottomSheet<void>(
       context: context,
       isScrollControlled: true,
       useSafeArea: true,
       builder: (sheetCtx) => StatefulBuilder(
-        builder: (ctx, setSheetState) => ConstrainedBox(
-          constraints: BoxConstraints(
-            maxHeight: MediaQuery.sizeOf(ctx).height * 0.78,
-          ),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              const SizedBox(height: 10),
-              Container(
-                width: 38,
-                height: 4,
-                decoration: BoxDecoration(
-                  color: tokens.hairlineSeparator,
-                  borderRadius: BorderRadius.circular(2),
-                ),
-              ),
-              Padding(
-                padding: const EdgeInsets.fromLTRB(16, 12, 12, 6),
-                child: Row(
-                  children: [
-                    const Icon(Icons.style_outlined, size: 20),
-                    const SizedBox(width: 8),
-                    const Expanded(
-                      child: Text(
-                        '套用分类模板',
-                        style: TextStyle(
-                          fontSize: 16,
-                          fontWeight: FontWeight.w700,
-                        ),
-                      ),
-                    ),
-                    TextButton.icon(
-                      onPressed: () {
-                        Navigator.of(sheetCtx).pop();
-                        _showAiGenerateTemplateDialog();
-                      },
-                      icon: const Icon(Icons.auto_awesome, size: 16),
-                      label: const Text('AI 生成模板'),
-                    ),
-                  ],
-                ),
-              ),
-              Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 16),
-                child: SwitchListTile.adaptive(
-                  contentPadding: EdgeInsets.zero,
-                  title: const Text(
-                    '追加合并到现有分类（推荐）',
-                    style: TextStyle(fontSize: 13.5),
+        builder: (ctx, setSheetState) {
+          final sheetL10n = AppLocalizations.of(ctx);
+          return ConstrainedBox(
+            constraints: BoxConstraints(
+              maxHeight: MediaQuery.sizeOf(ctx).height * 0.78,
+            ),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                const SizedBox(height: 10),
+                Container(
+                  width: 38,
+                  height: 4,
+                  decoration: BoxDecoration(
+                    color: tokens.hairlineSeparator,
+                    borderRadius: BorderRadius.circular(2),
                   ),
-                  subtitle: Text(
-                    mergeWithExisting
-                        ? '保留已有分类和标签，仅补充模板中的新项'
-                        : '将清空当前自定义分类并替换为所选模板',
-                    style: TextStyle(fontSize: 11.5, color: tokens.mutedText),
-                  ),
-                  value: mergeWithExisting,
-                  onChanged: (v) => setSheetState(() => mergeWithExisting = v),
                 ),
-              ),
-              const Divider(height: 1),
-              Flexible(
-                child: ListView(
-                  shrinkWrap: true,
-                  padding: const EdgeInsets.fromLTRB(16, 10, 16, 20),
-                  children: [
-                    for (final tpl in TagTaxonomyTemplate.builtInTemplates)
-                      Card(
-                        margin: const EdgeInsets.only(bottom: 10),
-                        child: Padding(
-                          padding: const EdgeInsets.all(14),
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              Row(
-                                children: [
-                                  Expanded(
-                                    child: Column(
-                                      crossAxisAlignment:
-                                          CrossAxisAlignment.start,
-                                      children: [
-                                        Text(
-                                          tpl.title,
-                                          style: const TextStyle(
-                                            fontSize: 15,
-                                            fontWeight: FontWeight.w700,
-                                          ),
-                                        ),
-                                        const SizedBox(height: 2),
-                                        Text(
-                                          tpl.subtitle,
-                                          style: TextStyle(
-                                            fontSize: 12,
-                                            color: tokens.mutedText,
-                                          ),
-                                        ),
-                                      ],
-                                    ),
-                                  ),
-                                  FilledButton.tonal(
-                                    onPressed: () {
-                                      final notifier = ref.read(
-                                        appPreferencesProvider.notifier,
-                                      );
-                                      final next = ref
-                                          .read(appPreferencesProvider)
-                                          .effectiveTagTaxonomy
-                                          .applyCategories(
-                                            tpl.categories,
-                                            mergeWithExisting:
-                                                mergeWithExisting,
-                                          );
-                                      notifier.updateTagTaxonomy(next);
-                                      Navigator.of(sheetCtx).pop();
-                                      _showSnack('已套用「${tpl.title}」模板');
-                                    },
-                                    child: const Text('套用'),
-                                  ),
-                                ],
-                              ),
-                              const SizedBox(height: 8),
-                              Wrap(
-                                spacing: 6,
-                                runSpacing: 6,
-                                children: [
-                                  for (final c in tpl.categories)
-                                    Chip(
-                                      avatar: CircleAvatar(
-                                        radius: 5,
-                                        backgroundColor: Color(c.colorValue),
-                                      ),
-                                      label: Text(
-                                        '${c.name}(${c.tags.length})',
-                                        style: const TextStyle(fontSize: 11.5),
-                                      ),
-                                      visualDensity: VisualDensity.compact,
-                                    ),
-                                ],
-                              ),
-                            ],
+                Padding(
+                  padding: const EdgeInsets.fromLTRB(16, 12, 12, 6),
+                  child: Row(
+                    children: [
+                      const Icon(Icons.style_outlined, size: 20),
+                      const SizedBox(width: 8),
+                      Expanded(
+                        child: Text(
+                          sheetL10n.s.libTagApplyTplTitle,
+                          style: const TextStyle(
+                            fontSize: 16,
+                            fontWeight: FontWeight.w700,
                           ),
                         ),
                       ),
-                  ],
+                      TextButton.icon(
+                        onPressed: () {
+                          Navigator.of(sheetCtx).pop();
+                          _showAiGenerateTemplateDialog();
+                        },
+                        icon: const Icon(Icons.auto_awesome, size: 16),
+                        label: Text(sheetL10n.s.libTagAiGenTplBtn),
+                      ),
+                    ],
+                  ),
                 ),
-              ),
-            ],
-          ),
-        ),
+                Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 16),
+                  child: SwitchListTile.adaptive(
+                    contentPadding: EdgeInsets.zero,
+                    title: Text(
+                      sheetL10n.s.libTagTplMergeTitle,
+                      style: const TextStyle(fontSize: 13.5),
+                    ),
+                    subtitle: Text(
+                      mergeWithExisting
+                          ? sheetL10n.s.libTagTplMergeOnSub
+                          : sheetL10n.s.libTagTplMergeOffSub,
+                      style: TextStyle(fontSize: 11.5, color: tokens.mutedText),
+                    ),
+                    value: mergeWithExisting,
+                    onChanged: (v) =>
+                        setSheetState(() => mergeWithExisting = v),
+                  ),
+                ),
+                const Divider(height: 1),
+                Flexible(
+                  child: ListView(
+                    shrinkWrap: true,
+                    padding: const EdgeInsets.fromLTRB(16, 10, 16, 20),
+                    children: [
+                      for (final tpl in TagTaxonomyTemplate.builtInTemplates)
+                        Card(
+                          margin: const EdgeInsets.only(bottom: 10),
+                          child: Padding(
+                            padding: const EdgeInsets.all(14),
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Row(
+                                  children: [
+                                    Expanded(
+                                      child: Column(
+                                        crossAxisAlignment:
+                                            CrossAxisAlignment.start,
+                                        children: [
+                                          Text(
+                                            tpl.title,
+                                            style: const TextStyle(
+                                              fontSize: 15,
+                                              fontWeight: FontWeight.w700,
+                                            ),
+                                          ),
+                                          const SizedBox(height: 2),
+                                          Text(
+                                            tpl.subtitle,
+                                            style: TextStyle(
+                                              fontSize: 12,
+                                              color: tokens.mutedText,
+                                            ),
+                                          ),
+                                        ],
+                                      ),
+                                    ),
+                                    FilledButton.tonal(
+                                      onPressed: () {
+                                        final notifier = ref.read(
+                                          appPreferencesProvider.notifier,
+                                        );
+                                        final next = ref
+                                            .read(appPreferencesProvider)
+                                            .effectiveTagTaxonomy
+                                            .applyCategories(
+                                              tpl.categories,
+                                              mergeWithExisting:
+                                                  mergeWithExisting,
+                                            );
+                                        notifier.updateTagTaxonomy(next);
+                                        Navigator.of(sheetCtx).pop();
+                                        _showSnack(
+                                          l10n.s.libTagTplAppliedSnack(
+                                            tpl.title,
+                                          ),
+                                        );
+                                      },
+                                      child: Text(sheetL10n.s.libTagTplApplyBtn),
+                                    ),
+                                  ],
+                                ),
+                                const SizedBox(height: 8),
+                                Wrap(
+                                  spacing: 6,
+                                  runSpacing: 6,
+                                  children: [
+                                    for (final c in tpl.categories)
+                                      Chip(
+                                        avatar: CircleAvatar(
+                                          radius: 5,
+                                          backgroundColor: Color(c.colorValue),
+                                        ),
+                                        label: Text(
+                                          '${c.name}(${c.tags.length})',
+                                          style:
+                                              const TextStyle(fontSize: 11.5),
+                                        ),
+                                        visualDensity: VisualDensity.compact,
+                                      ),
+                                  ],
+                                ),
+                              ],
+                            ),
+                          ),
+                        ),
+                    ],
+                  ),
+                ),
+              ],
+            ),
+          );
+        },
       ),
     );
   }
 
   Future<void> _showAiGenerateTemplateDialog() async {
+    final l10n = AppLocalizations.of(context);
     if (!ref.read(proEntitlementProvider).canUseAiSuite) {
       await showProFeatureDialog(
         context,
-        featureName: 'AI 一键生成分类模板',
-        description:
-            'AI 根据片库内容智能生成分类模板将在 Pro 版本中开放。内置模板与手动分类/标签管理保持免费使用。',
+        featureName: l10n.s.libTagAiGenTplProName,
+        description: l10n.s.libTagAiGenTplProDesc,
       );
       return;
     }
@@ -361,44 +377,52 @@ class _TagCategoryManagerPageState extends ConsumerState<TagCategoryManagerPage>
         .effectiveTagTaxonomy
         .applyCategories(generated, mergeWithExisting: true);
     ref.read(appPreferencesProvider.notifier).updateTagTaxonomy(next);
-    _showSnack('已通过 AI 生成并合并 ${generated.length} 个分类组');
+    _showSnack(l10n.s.libTagAiGenTplDoneSnack('${generated.length}'));
   }
 
   Future<void> _batchMoveSelectedTags() async {
     if (_selectedTags.isEmpty) return;
+    final l10n = AppLocalizations.of(context);
     final taxonomy = ref.read(appPreferencesProvider).effectiveTagTaxonomy;
     if (taxonomy.categories.isEmpty) {
-      _showSnack('请先创建至少一个分类组');
+      _showSnack(l10n.s.libTagNeedAtLeastOneCat);
       return;
     }
     final targetId = await showModalBottomSheet<String>(
       context: context,
-      builder: (ctx) => SafeArea(
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Padding(
-              padding: const EdgeInsets.all(16),
-              child: Text(
-                '将选中的 ${_selectedTags.length} 个标签移动到',
-                style:
-                    const TextStyle(fontSize: 16, fontWeight: FontWeight.w600),
-              ),
-            ),
-            for (final cat in taxonomy.categories)
-              ListTile(
-                leading: CircleAvatar(
-                  radius: 8,
-                  backgroundColor: Color(cat.colorValue),
+      builder: (ctx) {
+        final sheetL10n = AppLocalizations.of(ctx);
+        return SafeArea(
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Padding(
+                padding: const EdgeInsets.all(16),
+                child: Text(
+                  sheetL10n.s.libTagMoveSelectedTitle('${_selectedTags.length}'),
+                  style: const TextStyle(
+                    fontSize: 16,
+                    fontWeight: FontWeight.w600,
+                  ),
                 ),
-                title: Text(cat.name),
-                subtitle: Text('已有 ${cat.tags.length} 个标签'),
-                onTap: () => Navigator.pop(ctx, cat.id),
               ),
-            const SizedBox(height: 8),
-          ],
-        ),
-      ),
+              for (final cat in taxonomy.categories)
+                ListTile(
+                  leading: CircleAvatar(
+                    radius: 8,
+                    backgroundColor: Color(cat.colorValue),
+                  ),
+                  title: Text(cat.name),
+                  subtitle: Text(
+                    sheetL10n.s.libTagCatExistingCount('${cat.tags.length}'),
+                  ),
+                  onTap: () => Navigator.pop(ctx, cat.id),
+                ),
+              const SizedBox(height: 8),
+            ],
+          ),
+        );
+      },
     );
     if (targetId == null) return;
     final movedCount = _selectedTags.length;
@@ -410,12 +434,13 @@ class _TagCategoryManagerPageState extends ConsumerState<TagCategoryManagerPage>
       _selectedTags.clear();
       _selectionMode = false;
     });
-    _showSnack('已移动 $movedCount 个标签');
+    _showSnack(l10n.s.libTagMovedCountSnack('$movedCount'));
   }
 
   Future<void> _batchMergeSelectedTags() async {
+    final l10n = AppLocalizations.of(context);
     if (_selectedTags.length < 2) {
-      _showSnack('请至少选择 2 个标签再合并');
+      _showSnack(l10n.s.libTagNeedTwoToMerge);
       return;
     }
     final selectedList = _selectedTags.toList();
@@ -439,30 +464,34 @@ class _TagCategoryManagerPageState extends ConsumerState<TagCategoryManagerPage>
       _selectedTags.clear();
       _selectionMode = false;
     });
-    _showSnack('已将 ${selectedList.length} 个标签合并为 #$targetTag');
+    _showSnack(
+      l10n.s.libTagMergedSnack('${selectedList.length}', targetTag),
+    );
   }
 
   Future<void> _batchDeleteSelectedTags() async {
     if (_selectedTags.isEmpty) return;
+    final l10n = AppLocalizations.of(context);
     final targets = _selectedTags.toList();
     final confirmed = await showDialog<bool>(
       context: context,
-      builder: (ctx) => AlertDialog(
-        title: const Text('确认批量删除标签'),
-        content: Text(
-          '将从分类和所有视频中移除选中的 ${targets.length} 个标签（不会删除视频文件本身）。确定继续？',
-        ),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.pop(ctx, false),
-            child: const Text('取消'),
-          ),
-          FilledButton(
-            onPressed: () => Navigator.pop(ctx, true),
-            child: const Text('移除'),
-          ),
-        ],
-      ),
+      builder: (ctx) {
+        final dL10n = AppLocalizations.of(ctx);
+        return AlertDialog(
+          title: Text(dL10n.s.libTagBatchDeleteTitle),
+          content: Text(dL10n.s.libTagBatchDeleteBody('${targets.length}')),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.pop(ctx, false),
+              child: Text(dL10n.s.commonCancel),
+            ),
+            FilledButton(
+              onPressed: () => Navigator.pop(ctx, true),
+              child: Text(dL10n.s.libTagRemoveBtn),
+            ),
+          ],
+        );
+      },
     );
     if (confirmed != true) return;
 
@@ -478,53 +507,61 @@ class _TagCategoryManagerPageState extends ConsumerState<TagCategoryManagerPage>
       _selectedTags.clear();
       _selectionMode = false;
     });
-    _showSnack('已清理 ${targets.length} 个标签');
+    _showSnack(l10n.s.libTagBatchDeletedSnack('${targets.length}'));
   }
 
   Future<void> _handleSingleTagAction(String tag, TagCategory? currentCat) async {
+    final l10n = AppLocalizations.of(context);
     final action = await showModalBottomSheet<String>(
       context: context,
-      builder: (ctx) => SafeArea(
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            ListTile(
-              title: Text(
-                '#$tag',
-                style: const TextStyle(fontWeight: FontWeight.w700),
-              ),
-              subtitle: Text(
-                '当前分类：${currentCat?.name ?? TagTaxonomy.ungroupedName} · 关联 ${_usageCounts[tag] ?? 0} 个视频',
-              ),
-            ),
-            const Divider(height: 1),
-            ListTile(
-              leading: const Icon(Icons.drive_file_move_outlined),
-              title: const Text('移动到其他分类'),
-              onTap: () => Navigator.pop(ctx, 'move'),
-            ),
-            ListTile(
-              leading: const Icon(Icons.edit_outlined),
-              title: const Text('重命名（同步所有视频）'),
-              onTap: () => Navigator.pop(ctx, 'rename'),
-            ),
-            if (currentCat != null)
+      builder: (ctx) {
+        final sL10n = AppLocalizations.of(ctx);
+        return SafeArea(
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
               ListTile(
-                leading: const Icon(Icons.link_off_outlined),
-                title: const Text('移出当前分类（保留在未分组）'),
-                onTap: () => Navigator.pop(ctx, 'ungroup'),
+                title: Text(
+                  '#$tag',
+                  style: const TextStyle(fontWeight: FontWeight.w700),
+                ),
+                subtitle: Text(
+                  sL10n.s.libTagSingleActionSub(
+                    currentCat?.name ?? sL10n.s.libTagUngrouped,
+                    '${_usageCounts[tag] ?? 0}',
+                  ),
+                ),
               ),
-            ListTile(
-              leading: const Icon(Icons.delete_outline, color: Colors.redAccent),
-              title: const Text(
-                '从所有视频彻底移除',
-                style: TextStyle(color: Colors.redAccent),
+              const Divider(height: 1),
+              ListTile(
+                leading: const Icon(Icons.drive_file_move_outlined),
+                title: Text(sL10n.s.libTagMoveToOtherCat),
+                onTap: () => Navigator.pop(ctx, 'move'),
               ),
-              onTap: () => Navigator.pop(ctx, 'delete'),
-            ),
-          ],
-        ),
-      ),
+              ListTile(
+                leading: const Icon(Icons.edit_outlined),
+                title: Text(sL10n.s.libTagRenameSyncAll),
+                onTap: () => Navigator.pop(ctx, 'rename'),
+              ),
+              if (currentCat != null)
+                ListTile(
+                  leading: const Icon(Icons.link_off_outlined),
+                  title: Text(sL10n.s.libTagRemoveFromCatKeepUngrouped),
+                  onTap: () => Navigator.pop(ctx, 'ungroup'),
+                ),
+              ListTile(
+                leading:
+                    const Icon(Icons.delete_outline, color: Colors.redAccent),
+                title: Text(
+                  sL10n.s.libTagDeleteFromAllVideos,
+                  style: const TextStyle(color: Colors.redAccent),
+                ),
+                onTap: () => Navigator.pop(ctx, 'delete'),
+              ),
+            ],
+          ),
+        );
+      },
     );
 
     if (action == null || !mounted) return;
@@ -541,8 +578,8 @@ class _TagCategoryManagerPageState extends ConsumerState<TagCategoryManagerPage>
         final next = await showDialog<String>(
           context: context,
           builder: (_) => _SingleTextInputDialog(
-            title: '重命名标签',
-            labelText: '新标签名',
+            title: l10n.s.libTagRenameTitle,
+            labelText: l10n.s.libTagNewNameLabel,
             initialValue: tag,
           ),
         );
@@ -555,19 +592,19 @@ class _TagCategoryManagerPageState extends ConsumerState<TagCategoryManagerPage>
               .mergeTagsInTaxonomy(sourceTags: [tag], targetTag: next);
           await ref.read(feedControllerProvider.notifier).reloadFromRepository();
           await _loadUsageCounts();
-          _showSnack('已将 #$tag 重命名为 #$next');
+          _showSnack(l10n.s.libTagRenamedSnack(tag, next));
         }
         break;
       case 'ungroup':
         ref.read(appPreferencesProvider.notifier).removeTagFromCategories(tag);
-        _showSnack('已将 #$tag 移出分类');
+        _showSnack(l10n.s.libTagUngroupedSnack(tag));
         break;
       case 'delete':
         await ref.read(mediaStatsRepositoryProvider).deleteTagGlobally(tag);
         ref.read(appPreferencesProvider.notifier).removeTagFromCategories(tag);
         await ref.read(feedControllerProvider.notifier).reloadFromRepository();
         await _loadUsageCounts();
-        _showSnack('已从所有视频移除 #$tag');
+        _showSnack(l10n.s.libTagDeletedSnack(tag));
         break;
     }
   }
@@ -576,6 +613,7 @@ class _TagCategoryManagerPageState extends ConsumerState<TagCategoryManagerPage>
     BuildContext context,
     AppPreferences prefs,
     TagTaxonomy taxonomy,
+    AppLocalizations l10n,
   ) {
     final tokens = AppThemeTokens.of(context);
     final surfaceColor = Theme.of(context).colorScheme.surface;
@@ -599,10 +637,10 @@ class _TagCategoryManagerPageState extends ConsumerState<TagCategoryManagerPage>
                 children: [
                   Icon(Icons.auto_awesome, size: 18, color: accent),
                   const SizedBox(width: 8),
-                  const Expanded(
+                  Expanded(
                     child: Text(
-                      'AI 识片分类策略',
-                      style: TextStyle(
+                      l10n.s.libTagAiPolicyTitle,
+                      style: const TextStyle(
                         fontWeight: FontWeight.w600,
                         fontSize: 14,
                       ),
@@ -611,7 +649,7 @@ class _TagCategoryManagerPageState extends ConsumerState<TagCategoryManagerPage>
                   TextButton.icon(
                     onPressed: _showAiGenerateTemplateDialog,
                     icon: const Icon(Icons.auto_fix_high, size: 16),
-                    label: const Text('AI 建模板'),
+                    label: Text(l10n.s.libTagAiBuildTplShort),
                   ),
                 ],
               ),
@@ -622,7 +660,7 @@ class _TagCategoryManagerPageState extends ConsumerState<TagCategoryManagerPage>
                 children: [
                   for (final mode in AiClassificationMode.values)
                     ChoiceChip(
-                      label: Text(mode.label),
+                      label: Text(mode.localizedLabel(l10n)),
                       selected: prefs.aiClassificationMode == mode,
                       onSelected: (_) {
                         ref
@@ -634,7 +672,7 @@ class _TagCategoryManagerPageState extends ConsumerState<TagCategoryManagerPage>
               ),
               const SizedBox(height: 6),
               Text(
-                prefs.aiClassificationMode.description,
+                prefs.aiClassificationMode.localizedDescription(l10n),
                 style: TextStyle(fontSize: 12, color: tokens.mutedText),
               ),
             ],
@@ -644,7 +682,7 @@ class _TagCategoryManagerPageState extends ConsumerState<TagCategoryManagerPage>
         Row(
           children: [
             Text(
-              '分类组 (${taxonomy.categories.length})',
+              l10n.s.libTagCatGroupHeader('${taxonomy.categories.length}'),
               style: const TextStyle(
                 fontSize: 15,
                 fontWeight: FontWeight.w700,
@@ -654,12 +692,12 @@ class _TagCategoryManagerPageState extends ConsumerState<TagCategoryManagerPage>
             TextButton.icon(
               onPressed: _showTemplatesSheet,
               icon: const Icon(Icons.style_outlined, size: 18),
-              label: const Text('模板'),
+              label: Text(l10n.s.libTagTemplatesBtn),
             ),
             TextButton.icon(
               onPressed: _showBatchCreateCategoriesDialog,
               icon: const Icon(Icons.add, size: 18),
-              label: const Text('批量新建'),
+              label: Text(l10n.s.libTagBatchCreateShort),
             ),
           ],
         ),
@@ -689,7 +727,8 @@ class _TagCategoryManagerPageState extends ConsumerState<TagCategoryManagerPage>
                         });
                       },
                       child: Padding(
-                        padding: const EdgeInsets.fromLTRB(14, 10, 6, 10),
+                        padding:
+                            const EdgeInsetsDirectional.fromSTEB(14, 10, 6, 10),
                         child: Row(
                           children: [
                             InkWell(
@@ -713,7 +752,13 @@ class _TagCategoryManagerPageState extends ConsumerState<TagCategoryManagerPage>
                                     ),
                                   ),
                                   Text(
-                                    '${cat.tags.length} 个标签 · 点击${expanded ? '收起' : '展开'}',
+                                    expanded
+                                        ? l10n.s.libTagCatCardCollapse(
+                                            '${cat.tags.length}',
+                                          )
+                                        : l10n.s.libTagCatCardExpand(
+                                            '${cat.tags.length}',
+                                          ),
                                     style: TextStyle(
                                       fontSize: 11.5,
                                       color: tokens.mutedText,
@@ -753,21 +798,23 @@ class _TagCategoryManagerPageState extends ConsumerState<TagCategoryManagerPage>
                                   ref
                                       .read(appPreferencesProvider.notifier)
                                       .deleteCategory(cat.id);
-                                  _showSnack('已删除分类「${cat.name}」');
+                                  _showSnack(
+                                    l10n.s.libTagCatDeletedSnack(cat.name),
+                                  );
                                 }
                               },
-                              itemBuilder: (_) => const [
+                              itemBuilder: (_) => [
                                 PopupMenuItem(
                                   value: 'batch_tags',
-                                  child: Text('批量添加标签'),
+                                  child: Text(l10n.s.libTagBatchAddTagsMenu),
                                 ),
                                 PopupMenuItem(
                                   value: 'rename',
-                                  child: Text('重命名分类'),
+                                  child: Text(l10n.s.libTagRenameCatTitle),
                                 ),
                                 PopupMenuItem(
                                   value: 'delete',
-                                  child: Text('删除分类'),
+                                  child: Text(l10n.s.libTagDeleteCatMenu),
                                 ),
                               ],
                             ),
@@ -784,7 +831,7 @@ class _TagCategoryManagerPageState extends ConsumerState<TagCategoryManagerPage>
                           children: [
                             if (cat.tags.isEmpty)
                               Text(
-                                '暂无标签，点击下方按钮批量添加',
+                                l10n.s.libTagCatEmptyHint,
                                 style: TextStyle(
                                   fontSize: 12,
                                   color: tokens.mutedText,
@@ -812,11 +859,11 @@ class _TagCategoryManagerPageState extends ConsumerState<TagCategoryManagerPage>
                               ),
                             const SizedBox(height: 8),
                             Align(
-                              alignment: Alignment.centerLeft,
+                              alignment: AlignmentDirectional.centerStart,
                               child: TextButton.icon(
                                 onPressed: () => _showBatchAddTagsDialog(cat),
                                 icon: const Icon(Icons.playlist_add, size: 18),
-                                label: const Text('批量加标签'),
+                                label: Text(l10n.s.libTagBatchAddShort),
                               ),
                             ),
                           ],
@@ -832,7 +879,11 @@ class _TagCategoryManagerPageState extends ConsumerState<TagCategoryManagerPage>
     );
   }
 
-  Widget _buildTagsTab(BuildContext context, TagTaxonomy taxonomy) {
+  Widget _buildTagsTab(
+    BuildContext context,
+    TagTaxonomy taxonomy,
+    AppLocalizations l10n,
+  ) {
     final tokens = AppThemeTokens.of(context);
     final accent = Theme.of(context).colorScheme.primary;
     final allTags = sanitizeMediaTags([
@@ -864,7 +915,7 @@ class _TagCategoryManagerPageState extends ConsumerState<TagCategoryManagerPage>
             controller: _tagSearchCtrl,
             onChanged: (v) => setState(() => _tagSearch = v),
             decoration: InputDecoration(
-              hintText: '搜索标签名…',
+              hintText: l10n.s.libTagSearchHint,
               prefixIcon: const Icon(Icons.search_rounded, size: 18),
               suffixIcon: _tagSearch.isNotEmpty
                   ? IconButton(
@@ -888,21 +939,21 @@ class _TagCategoryManagerPageState extends ConsumerState<TagCategoryManagerPage>
           child: Row(
             children: [
               ChoiceChip(
-                label: Text('全部 (${allTags.length})'),
+                label: Text(l10n.s.libCountAll('${allTags.length}')),
                 selected: _tagFilter == _TagPoolFilter.all,
                 onSelected: (_) =>
                     setState(() => _tagFilter = _TagPoolFilter.all),
               ),
               const SizedBox(width: 8),
               ChoiceChip(
-                label: Text('未分组 (${ungrouped.length})'),
+                label: Text(l10n.s.libTagFilterUngrouped('${ungrouped.length}')),
                 selected: _tagFilter == _TagPoolFilter.ungrouped,
                 onSelected: (_) =>
                     setState(() => _tagFilter = _TagPoolFilter.ungrouped),
               ),
               const SizedBox(width: 8),
               ChoiceChip(
-                label: Text('0视频空标签 (${unused.length})'),
+                label: Text(l10n.s.libTagFilterUnused('${unused.length}')),
                 selected: _tagFilter == _TagPoolFilter.unused,
                 onSelected: (_) =>
                     setState(() => _tagFilter = _TagPoolFilter.unused),
@@ -911,7 +962,7 @@ class _TagCategoryManagerPageState extends ConsumerState<TagCategoryManagerPage>
               if (visibleTags.isNotEmpty)
                 ActionChip(
                   avatar: const Icon(Icons.select_all, size: 16),
-                  label: const Text('全选当前'),
+                  label: Text(l10n.s.libTagSelectAllVisible),
                   onPressed: () {
                     setState(() {
                       _selectionMode = true;
@@ -927,7 +978,7 @@ class _TagCategoryManagerPageState extends ConsumerState<TagCategoryManagerPage>
           child: visibleTags.isEmpty
               ? Center(
                   child: Text(
-                    '当前筛选下没有标签',
+                    l10n.s.libTagEmptyFilter,
                     style: TextStyle(color: tokens.mutedText),
                   ),
                 )
@@ -968,7 +1019,10 @@ class _TagCategoryManagerPageState extends ConsumerState<TagCategoryManagerPage>
                         ),
                       ),
                       subtitle: Text(
-                        '${cat?.name ?? TagTaxonomy.ungroupedName} · $count 个视频',
+                        l10n.s.libTagPoolItemSub(
+                          cat?.name ?? l10n.s.libTagUngrouped,
+                          '$count',
+                        ),
                         style: TextStyle(fontSize: 12, color: tokens.mutedText),
                       ),
                       trailing: _selectionMode
@@ -997,6 +1051,7 @@ class _TagCategoryManagerPageState extends ConsumerState<TagCategoryManagerPage>
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
     final prefs = ref.watch(appPreferencesProvider);
     final tokens = AppThemeTokens.of(context);
     final surfaceColor = Theme.of(context).colorScheme.surface;
@@ -1015,11 +1070,15 @@ class _TagCategoryManagerPageState extends ConsumerState<TagCategoryManagerPage>
       child: Scaffold(
       appBar: AppBar(
         title: Text(
-          _selectionMode ? '已选 ${_selectedTags.length} 个' : '分类与标签',
+          _selectionMode
+              ? l10n.s.libTagSelectedCount('${_selectedTags.length}')
+              : l10n.s.libTagManagerTitle,
         ),
         actions: [
           IconButton(
-            tooltip: _selectionMode ? '退出多选' : '多选整理',
+            tooltip: _selectionMode
+                ? l10n.exitBatchSelect
+                : l10n.s.libTagMultiSelectTooltip,
             icon: Icon(
               _selectionMode ? Icons.close : Icons.checklist_rounded,
             ),
@@ -1034,7 +1093,7 @@ class _TagCategoryManagerPageState extends ConsumerState<TagCategoryManagerPage>
             },
           ),
           IconButton(
-            tooltip: '批量创建分类组',
+            tooltip: l10n.s.libTagBatchCreateCatsTitle,
             icon: const Icon(Icons.create_new_folder_outlined),
             onPressed: _showBatchCreateCategoriesDialog,
           ),
@@ -1042,10 +1101,13 @@ class _TagCategoryManagerPageState extends ConsumerState<TagCategoryManagerPage>
         bottom: TabBar(
           controller: _tabController,
           tabs: [
-            Tab(text: '分类组 (${taxonomy.categories.length})'),
             Tab(
-              text:
-                  '标签库 (${sanitizeMediaTags([...taxonomy.allConfiguredTags(), ..._usageCounts.keys]).length})',
+              text: l10n.s.libTagCatGroupHeader('${taxonomy.categories.length}'),
+            ),
+            Tab(
+              text: l10n.s.libTagPoolTab(
+                '${sanitizeMediaTags([...taxonomy.allConfiguredTags(), ..._usageCounts.keys]).length}',
+              ),
             ),
           ],
         ),
@@ -1072,7 +1134,7 @@ class _TagCategoryManagerPageState extends ConsumerState<TagCategoryManagerPage>
                           Icons.drive_file_move_outlined,
                           size: 18,
                         ),
-                        label: const Text('移动分类'),
+                        label: Text(l10n.s.libTagMoveCatBtn),
                       ),
                     ),
                     const SizedBox(width: 8),
@@ -1082,7 +1144,7 @@ class _TagCategoryManagerPageState extends ConsumerState<TagCategoryManagerPage>
                             ? null
                             : _batchMergeSelectedTags,
                         icon: const Icon(Icons.merge_type_rounded, size: 18),
-                        label: const Text('合并'),
+                        label: Text(l10n.s.libTagMergeBtn),
                       ),
                     ),
                     const SizedBox(width: 8),
@@ -1095,7 +1157,7 @@ class _TagCategoryManagerPageState extends ConsumerState<TagCategoryManagerPage>
                             ? null
                             : _batchDeleteSelectedTags,
                         icon: const Icon(Icons.delete_outline, size: 18),
-                        label: const Text('清理'),
+                        label: Text(l10n.s.libTagCleanupBtn),
                       ),
                     ),
                   ],
@@ -1108,8 +1170,8 @@ class _TagCategoryManagerPageState extends ConsumerState<TagCategoryManagerPage>
           : TabBarView(
               controller: _tabController,
               children: [
-                _buildCategoriesTab(context, prefs, taxonomy),
-                _buildTagsTab(context, taxonomy),
+                _buildCategoriesTab(context, prefs, taxonomy, l10n),
+                _buildTagsTab(context, taxonomy, l10n),
               ],
             ),
     ),
@@ -1149,13 +1211,14 @@ class _BatchInputDialogState extends State<_BatchInputDialog> {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
     final tokens = AppThemeTokens.of(context);
     final parsed = widget.parser(_controller.text);
     return AlertDialog(
       backgroundColor: Theme.of(context).colorScheme.surface,
       title: Text(widget.title),
-      content: SizedBox(
-        width: 360,
+      content: ConstrainedBox(
+        constraints: const BoxConstraints(maxWidth: 360),
         child: SingleChildScrollView(
           child: Column(
             mainAxisSize: MainAxisSize.min,
@@ -1179,7 +1242,7 @@ class _BatchInputDialogState extends State<_BatchInputDialog> {
               if (parsed.isNotEmpty) ...[
                 const SizedBox(height: 10),
                 Text(
-                  '识别到 ${parsed.length} 项：',
+                  l10n.s.libTagParsedCount('${parsed.length}'),
                   style: TextStyle(fontSize: 12, color: tokens.mutedText),
                 ),
                 const SizedBox(height: 6),
@@ -1205,7 +1268,7 @@ class _BatchInputDialogState extends State<_BatchInputDialog> {
       actions: [
         TextButton(
           onPressed: () => Navigator.of(context).pop(),
-          child: const Text('取消'),
+          child: Text(l10n.s.commonCancel),
         ),
         FilledButton(
           onPressed:
@@ -1249,6 +1312,7 @@ class _SingleTextInputDialogState extends State<_SingleTextInputDialog> {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
     return AlertDialog(
       title: Text(widget.title),
       content: TextField(
@@ -1262,11 +1326,11 @@ class _SingleTextInputDialogState extends State<_SingleTextInputDialog> {
       actions: [
         TextButton(
           onPressed: () => Navigator.of(context).pop(),
-          child: const Text('取消'),
+          child: Text(l10n.s.commonCancel),
         ),
         FilledButton(
           onPressed: () => Navigator.of(context).pop(_controller.text.trim()),
-          child: const Text('保存'),
+          child: Text(l10n.s.commonSave),
         ),
       ],
     );
@@ -1299,16 +1363,17 @@ class _MergeTagsDialogState extends State<_MergeTagsDialog> {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
     return AlertDialog(
-      title: Text('合并 ${widget.selectedTags.length} 个标签'),
+      title: Text(l10n.s.libTagMergeDialogTitle('${widget.selectedTags.length}')),
       content: SingleChildScrollView(
         child: Column(
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            const Text(
-              '以下标签将合并为一个统一标签，并同步更新所有视频记录：',
-              style: TextStyle(fontSize: 12),
+            Text(
+              l10n.s.libTagMergeDialogSub,
+              style: const TextStyle(fontSize: 12),
             ),
             const SizedBox(height: 8),
             Wrap(
@@ -1326,9 +1391,9 @@ class _MergeTagsDialogState extends State<_MergeTagsDialog> {
             TextField(
               controller: _controller,
               autofocus: true,
-              decoration: const InputDecoration(
-                labelText: '合并后的目标标签名',
-                border: OutlineInputBorder(),
+              decoration: InputDecoration(
+                labelText: l10n.s.libTagMergeTargetLabel,
+                border: const OutlineInputBorder(),
               ),
             ),
           ],
@@ -1337,11 +1402,11 @@ class _MergeTagsDialogState extends State<_MergeTagsDialog> {
       actions: [
         TextButton(
           onPressed: () => Navigator.of(context).pop(),
-          child: const Text('取消'),
+          child: Text(l10n.s.commonCancel),
         ),
         FilledButton(
           onPressed: () => Navigator.of(context).pop(_controller.text.trim()),
-          child: const Text('确认合并'),
+          child: Text(l10n.s.libTagMergeConfirmBtn),
         ),
       ],
     );
@@ -1393,7 +1458,7 @@ class _AiTemplateDialogState extends State<_AiTemplateDialog> {
       if (cats.isEmpty) {
         setState(() {
           _busy = false;
-          _error = 'AI 未返回有效分类结构，请补充描述后重试';
+          _error = AppLocalizations.of(context).s.libTagAiTplEmptyErr;
         });
         return;
       }
@@ -1402,50 +1467,53 @@ class _AiTemplateDialogState extends State<_AiTemplateDialog> {
       if (!mounted) return;
       setState(() {
         _busy = false;
-        _error = '生成失败：$e';
+        _error = AppLocalizations.of(context).s.libTagAiTplGenFailed('$e');
       });
     }
   }
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
     final tokens = AppThemeTokens.of(context);
     return AlertDialog(
-      title: const Text('AI 智能生成分类方案'),
-      content: SizedBox(
-        width: 360,
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text(
-              '输入你的片库类型或偏好（可留空，AI 会结合现有视频标题和标签自动设计分类组与标签）：',
-              style: TextStyle(fontSize: 12, color: tokens.mutedText),
-            ),
-            const SizedBox(height: 10),
-            TextField(
-              controller: _controller,
-              maxLines: 3,
-              enabled: !_busy,
-              decoration: const InputDecoration(
-                hintText: '例如：二次元番剧与MMD、户外露营Vlog、欧美科幻电影…',
-                border: OutlineInputBorder(),
-              ),
-            ),
-            if (_error != null) ...[
-              const SizedBox(height: 8),
+      title: Text(l10n.s.libTagAiTplDialogTitle),
+      content: ConstrainedBox(
+        constraints: const BoxConstraints(maxWidth: 360),
+        child: SingleChildScrollView(
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
               Text(
-                _error!,
-                style: const TextStyle(fontSize: 12, color: Colors.redAccent),
+                l10n.s.libTagAiTplDialogSub,
+                style: TextStyle(fontSize: 12, color: tokens.mutedText),
               ),
+              const SizedBox(height: 10),
+              TextField(
+                controller: _controller,
+                maxLines: 3,
+                enabled: !_busy,
+                decoration: InputDecoration(
+                  hintText: l10n.s.libTagAiTplDialogHint,
+                  border: const OutlineInputBorder(),
+                ),
+              ),
+              if (_error != null) ...[
+                const SizedBox(height: 8),
+                Text(
+                  _error!,
+                  style: const TextStyle(fontSize: 12, color: Colors.redAccent),
+                ),
+              ],
             ],
-          ],
+          ),
         ),
       ),
       actions: [
         TextButton(
           onPressed: _busy ? null : () => Navigator.of(context).pop(),
-          child: const Text('取消'),
+          child: Text(l10n.s.commonCancel),
         ),
         FilledButton.icon(
           onPressed: _busy ? null : _submit,
@@ -1456,7 +1524,9 @@ class _AiTemplateDialogState extends State<_AiTemplateDialog> {
                   child: CircularProgressIndicator(strokeWidth: 2),
                 )
               : const Icon(Icons.auto_awesome, size: 16),
-          label: Text(_busy ? '生成中…' : '生成并合并'),
+          label: Text(
+            _busy ? l10n.s.libTagAiTplGenerating : l10n.s.libTagAiTplGenAndMerge,
+          ),
         ),
       ],
     );
