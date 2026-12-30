@@ -1,0 +1,51 @@
+workflows:
+  aixplayer-ios-ipa:
+    name: AIxPlayer iOS unsigned IPA
+    instance_type: mac_mini_m2
+    max_build_duration: 120
+    environment:
+      flutter: 3.44.2
+      xcode: latest
+      cocoapods: default
+    cache:
+      cache_paths:
+        - $HOME/.pub-cache
+        - $HOME/Library/Caches/CocoaPods
+    scripts:
+      - name: Configure Flutter and get packages
+        script: |
+          set -euo pipefail
+          flutter config --no-enable-swift-package-manager
+          flutter --version
+          flutter pub get
+          flutter precache --ios
+      - name: Run build_runner
+        script: |
+          set -euo pipefail
+          dart run build_runner build --delete-conflicting-outputs
+      - name: Install CocoaPods dependencies
+        script: |
+          set -euo pipefail
+          cd ios
+          pod install --repo-update
+      - name: Build unsigned iOS Release app
+        script: |
+          set -euo pipefail
+          flutter build ios --release --no-codesign --no-pub
+      - name: Package unsigned IPA
+        script: |
+          set -euo pipefail
+          APP_PATH="build/ios/iphoneos/Runner.app"
+          test -d "$APP_PATH"
+          VERSION_NAME="$(grep '^version:' pubspec.yaml | awk '{print $2}' | tr '+' '-')"
+          IPA_NAME="AIxPlayer-v${VERSION_NAME}-ios-unsigned.ipa"
+          rm -rf build/ipa_staging
+          mkdir -p build/ipa_staging/Payload
+          cp -R "$APP_PATH" build/ipa_staging/Payload/Runner.app
+          (cd build/ipa_staging && zip -qry "../${IPA_NAME}" Payload)
+          mv "build/${IPA_NAME}" "./${IPA_NAME}"
+          shasum -a 256 "${IPA_NAME}" | tee "${IPA_NAME}.sha256"
+          ls -lh "${IPA_NAME}"
+    artifacts:
+      - AIxPlayer-*-ios-unsigned.ipa
+      - AIxPlayer-*-ios-unsigned.ipa.sha256
